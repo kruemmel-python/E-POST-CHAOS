@@ -97,5 +97,10 @@ int main(){
     ev=-1;evTime=0;shots.clear();scene=Pause;screen("pausemenu");
     scene=Lobby;page=3;records={15,28,2,851,4,0,7,587,31};screen("pass");
     setRound(0,Classic,devId,1);p[1].hp=0;winner=0;scene=Result;run.stats[0].kos=3;run.stats[0].falls=1;run.stats[1].falls=3;run.stats[1].kos=1;screen("result");
+    scene=Lobby;page=0;book={};course::enter(1);frame=31;screen("course");course::stop();
+    personnel::hero=10;personnel::opened=true;personnel::task=2;screen("dossier");personnel::opened=false;
+    setRound(0,Classic,0,1,4);mode[2]=p[2].mode=2;p[2].hp=0;
+    council::accept(2,desk::sheet.id,1,1);screen("council");
+    scene=Lobby;settings::open();settings::switchTab(2);screen("effects");settings::close();
     clearText();SDL_DestroyRenderer(r);SDL_DestroySurface(paper);SDL_Quit();
 }

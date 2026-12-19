@@ -1,8 +1,8 @@
 #pragma once
-// Protocol 6: length-prefixed messages, bounded integers, positions in quarter pixels.
+// Protocol 7: length-prefixed messages, bounded integers, positions in quarter pixels.
 // Only fields used for drawing are received. The host owns the entire simulation.
 namespace online {
-constexpr int remote=8, version=6;
+constexpr int remote=8, version=7;
 int seat=-1, replayPercent=0;
 struct Writer {
     string data;
@@ -40,6 +40,14 @@ string makeView(){
     Writer w;w.byte('S');w.byte(version);w.byte(scene);w.byte(opt.rule);w.byte(opt.stage);
     for(int i=0;i<4;i++){w.byte(slot[i]);w.byte(mode[i]);}
     if(scene==Lobby)return w.data;
+    w.number(desk::sheet.id);w.byte(desk::sheet.peak);w.byte(desk::sheet.decisive+1);
+    auto& panel=council::panel;
+    w.byte(panel.who+1);w.byte(panel.kind);w.number(panel.end);
+    for(int v:panel.votes)w.byte(v);
+    for(auto& line:desk::sheet.line){
+        w.byte(line.signal);w.number(line.when);
+        if(scene==Result)for(int n:line.awards)w.number(n);
+    }
     w.byte(rule);w.byte(stage);w.byte(chapter);w.byte(winner+1);
     w.number(limit);w.number(frame);w.byte(ev+1);w.word(evTime);w.byte(shake);
     w.byte(run.dummy);w.byte(run.passed);w.number(run.count);
@@ -74,6 +82,17 @@ bool receiveView(const string& data){
     int selected[4],devices[4];
     for(int i=0;i<4;i++){selected[i]=in.byte(castSize-1);devices[i]=in.byte(remote);}
     if(next!=Lobby){
+        desk::Sheet sheet{};
+        sheet.id=in.number();sheet.peak=in.byte(1);sheet.decisive=in.byte(4)-1;
+        council::Panel panel{};
+        panel.who=in.byte(4)-1;panel.kind=in.byte(5);panel.end=in.number();
+        if(sheet.id<0||panel.end<0||(panel.who>=0&&!panel.kind))return false;
+        for(int& v:panel.votes)v=in.byte(6);
+        for(auto& line:sheet.line){
+            line.signal=in.byte(7);line.when=in.number();
+            if(next==Result)for(int& n:line.awards){n=in.number();if(n<0)return false;}
+        }
+        sheet.frozen=next==Result;
         int kind=in.byte(RuleCount-1),location=in.byte(6),mission=in.byte(5),winId=in.byte(4)-1;
         Snapshot view{};
         int end=in.number();view.frame=in.number();view.ev=in.byte(4)-1;view.evTime=in.word();view.shake=in.byte(20);
@@ -103,16 +122,27 @@ bool receiveView(const string& data){
         for(auto& e:view.effects){e.x=in.point();e.y=in.point();e.color=in.number();e.msg=in.text();}
         if(!in.done()||view.evTime>450||view.frame< -150||end<0||end>10800||(view.ev<0&&view.evTime)||
            (kind==Chief&&(!b.maximum||b.health>b.maximum)))return false;
+        if(next==Result){
+            for(const auto& l:sheet.line)if(l.awards[0]>1||(winId<0&&l.awards[0]))return false;
+        }
         if(next==Round&&view.shake>shake)tone(165,38,.10f);
         if(next==Round&&view.frame>=0&&frame<0)tone(780,950,.14f);
         if(next==Result&&scene!=Result)tone(350,940,.49f);
         rule=kind;stage=location;chapter=mission;winner=winId;limit=end;autoNext=delay;
+        council::panel=panel;desk::sheet=sheet;
         replayPercent=percent;project(view);
     }
     if(!in.done())return false;
     opt.rule=pick;opt.stage=arena;
     std::copy_n(selected,4,slot);std::copy_n(devices,4,mode);scene=next;
     return true;
+}
+bool pairedMice(int owner){
+    int left=0,right=0,total=0;
+    for(const auto& m:shots)if(m.owner==owner){
+        ++total;left+=m.kind==8;right+=m.kind==9;
+    }
+    return total==2&&left==1&&right==1;
 }
 unsigned pack(Keys k){
     return unsigned(k.move+1)|(k.jump<<2)|(k.hit<<3)|(k.special<<4)|(k.guard<<5)|(k.heavy<<6);

@@ -4,17 +4,17 @@
 
 <p align="center">
   <strong>2D-Plattformkampf für bis zu vier Spieler in der Spätschicht</strong><br>
-  Windows x64 · 0.8.2 · Deutsch · Lokal &amp; online
+  Windows x64 · 0.9.0 · Deutsch · Lokal &amp; online
 </p>
 
 <p align="center">
-  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v0.8.2/EPostChaos-0.8.2-Windows-x64.zip"><strong>Für Windows x64 herunterladen</strong></a> ·
+  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v0.9.0/EPostChaos-0.9.0-Windows-x64.zip"><strong>Windows x64 herunterladen</strong></a> ·
   <a href="./Spielanleitung.pdf">Spielanleitung (PDF)</a> ·
   <a href="./docs/Mehrspieler.md">Mehrspieler &amp; Headset</a> ·
   <a href="./Labor/README.md">Prüfstand</a>
 </p>
 
-[Neu in 0.8.2](docs/Neuerungen.md) · Spätere Eingabeabfrage vor dem Bildwechsel bei 60 Hz.
+[Neu in 0.9.0](docs/Neuerungen.md) · Erster Arbeitstag, Personalakten und Betriebsrat.
 
 Kaffee-Klaus setzt zum Koffein-Sprint an. Kerstins Brief trifft dich ein zweites Mal auf dem Rückweg. Und während du noch überlegst, wer den Papierstau behebt, wechselt das Förderband die Richtung.
 
@@ -24,7 +24,19 @@ In **E-POST CHAOS** treibst du mit jedem Treffer den Stress deiner Gegner hoch. 
 | :---: | :---: |
 | [![Vier Figuren kämpfen über dem Förderband. Unten stehen Stress und übrige Leben.](docs/images/kuvertierhalle.png)](docs/images/kuvertierhalle.png) | [![Zwei Spieler weichen dem Stempel des mechanischen Bürostuhls aus.](docs/images/chefvisite.png)](docs/images/chefvisite.png) |
 
-## Neu in 0.8.2
+## Neu in 0.9.0
+
+| Dein Ziel | Weg im Spiel |
+| --- | --- |
+| Ohne Vorkenntnisse loslegen | Lokal F9 für acht Übungen oder Enter für das erste Duell |
+| Die Nachtuniform verdienen | F4 und Leertaste, dann Aufgabe wählen und im Kampf erfüllen |
+| Nach dem letzten Leben dabei bleiben | Angriff für Applaus, links oder rechts für die nächste Arena |
+| Leistungen vergleichen | Tab auf dem Ergebnisbildschirm |
+| Ruhe ins Spiel bringen | O und zweimal Tab für Untertitel, Lautstärken und Effekte |
+
+Ritas Wischsalto hat jetzt die größere Reichweite. Torstens Schlüsselwirbel bleibt im Nahkampf stärker beim Stressaufbau. Für Online-Partien brauchen alle die aktuelle Version 0.9.0 und eine neue Einladung. [Ergebnisse der Balanceprüfung](docs/Entwicklung.md#abnahme-090)
+
+## Kampf und Bildtakt
 
 Das Spiel stimmt die Eingabeabfrage auf den Bildwechsel ab. VSync bleibt aktiv. Bei hohem Zeichenaufwand startet der nächste Durchlauf früher. Die Warnweste schützt jetzt auch nach dem ersten endgültigen Ausscheiden in einer Viererrunde volle 3,5 Sekunden.
 
@@ -32,7 +44,7 @@ Sobald jemand bei Feierabend zu viert endgültig ausscheidet, kommen die übrige
 
 ## Die erste Runde
 
-1. Lade das [Windows-ZIP](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v0.8.2/EPostChaos-0.8.2-Windows-x64.zip) herunter und entpacke es vollständig in einen eigenen Ordner.
+1. Lade das [Windows-ZIP für 0.9.0](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v0.9.0/EPostChaos-0.9.0-Windows-x64.zip) herunter und entpacke es vollständig in einen eigenen Ordner.
 2. Starte `EPostChaos.exe`. Lass `SDL3.dll`, `libiconv-2.dll`, `EPostTLS.dll` und `Spielanleitung.pdf` im selben Ordner wie die EXE.
 3. Drücke im Schichtplan <kbd>Enter</kbd>. Du spielst Kaffee-Klaus gegen Techniker Torsten. Beide starten mit drei Leben.
 
@@ -94,7 +106,7 @@ Alle fünf Mehrspielermodi funktionieren online. Bei Solo-Einsätzen und reinen 
 
 ## Handbuch und Entwicklung
 
-- **[Bebildertes Handbuch](Spielanleitung.pdf)** · 35 Seiten mit Figurenprofilen, Arenen, Kampftechniken und Übungen. Im Spiel öffnest du es mit <kbd>F8</kbd>. Eine [Textfassung](Spielanleitung.txt) liegt ebenfalls bei.
+- **[Bebildertes Handbuch](Spielanleitung.pdf)** · 39 Seiten mit Figurenprofilen, Arenen, Kampftechniken und Übungen. Im Spiel öffnest du es mit <kbd>F8</kbd>. Eine [Textfassung](Spielanleitung.txt) liegt ebenfalls bei.
 - **[Projekt bauen und testen](docs/Entwicklung.md)** · KR Compiler IDE, C++20, Rust und SDL3. Der Leitfaden beschreibt den Windows-Build, die Tests und die Erzeugung des Handbuchs.
 
 ## Entwickler

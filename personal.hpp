@@ -1,0 +1,118 @@
+#pragma once
+namespace personnel {
+bool opened=false;
+int hero=0,task=0,detail=-1;
+const string mastery[]={
+ "Koffein-Sprint trifft 3 Gegner auf einmal · 4 Plätze",
+ "5 Angriffe in Folge blocken, ohne Schaden zu nehmen",
+ "Ein zurückkehrender Spezialbrief erzielt einen K. o.",
+ "Eine Überstunden-Welle trifft 2 Gegner · ab 3 Plätzen",
+ "Über 150 % Stress erreichen und die Runde gewinnen",
+ "Ein Wischsalto trifft 3 Gegner · 4 Plätze",
+ "Ein Paketbogen trifft einen Gegner in der Luft",
+ "Eine Rundmail trifft 2 Gegner · ab 3 Plätzen",
+ "Eine Tonersalve trifft 2 Gegner · ab 3 Plätzen",
+ "Block und Abtauchen treffen denselben Gegner in 45 Ticks",
+ "Ein Doppelklick trifft auf dem Rückweg mit beiden Mäusen"};
+const string sayings[]={"Kaffee zählt als Arbeitszeit.","Mit Kabelbinder hält das.","Rückporto zahlt die Firma.",
+ "Das war die kurze Besprechung.","Einmal aus und wieder an.","Hier kann man vom Boden essen.",
+ "Passt auch quer.","Antwort an alle? Immer.","Endlich wieder Farbe.","War das schon die Prüfung?","Läuft auf meinem Rechner."};
+void key(SDL_Keycode k){
+    if(k==SDLK_ESCAPE)opened=false;
+    if(k==SDLK_LEFT||k==SDLK_RIGHT)hero=(hero+castSize+(k==SDLK_LEFT?-1:1))%castSize;
+    if(k==SDLK_UP||k==SDLK_DOWN)task=(task+(k==SDLK_UP?2:1))%3;
+    if(k==SDLK_RETURN&&(book.earned[hero]&(1<<task))){book.wear[hero]^=1<<task;saveBook();}
+}
+void pose(int k,float x,float y,float zoom,int equipment){
+    float a=viewOptions.calm()?0:sin(t*(3+k*.32f)),b=abs(a);
+    float dx=0,dy=0,hand=0,leg=0;
+    switch(k){
+        case 0:leg=a;dx=14*a;break;
+        case 1:hand=3*b;break;
+        case 2:hand=a;dx=16*a;break;
+        case 3:dy=-8*b;hand=-b;break;
+        case 4:dx=9*std::round(a);hand=2*a;break;
+        case 5:leg=-a;dy=-29*b;break;
+        case 6:dy=9*b;leg=b;hand=b;break;
+        case 7:hand=3*a;leg=-b;break;
+        case 8:dx=-14*b;leg=a;hand=2*b;break;
+        case 9:dy=-20*b;dx=21*a;leg=b;break;
+        case 10:hand=2*a;leg=a;dy=-9*b;break;
+    }
+    if(equipment&4){dy-=12*b;hand+=b;star(x-73,y-149,21,gold,5,a);}
+    actor(k,x+dx,y+dy,zoom,1,leg,hand,0,false,true,false,equipment);
+}
+void draw(){
+    box(0,0,1280,720,ink);
+    label("PERSONALAKTE    /    "+to_string(hero+1)+" VON 11",640,58,27,pale,1);
+    auto& role=roles[hero];int bits=book.earned[hero];
+    stripe(67,119,331,453,role.shade,24);
+    star(246,333,151,role.color,12);
+    pose(hero,242,443,2.52f,book.wear[hero]|(1<<task));
+    label("‹   "+role.name+"   ›",240,159,36,milk,2);
+    label("VORSCHAU",240,491,18,pale,1);
+    label(bits==7?"Geheimabzeichen   /   Unkündbar":sayings[hero],240,528,17,gold,1,0,299);
+    const string targets[]={"Einen Standardschlag landen","Mit "+role.special+" treffen",mastery[hero]};
+    const string gifts[]={"Einstieg   /   Nachtuniform","Technik   /   Namensschild und Spruch","Meister   /   Goldausweis und Jubel"};
+    for(int j=0;j<3;j++){
+        int y=117+j*154;bool on=(book.wear[hero]>>j)&1,earned=(bits>>j)&1;
+        box(449,y,772,136,j==task?0x38456a:0x262b48);box(449,y,7,136,j==task?gold:role.color);
+        label(gifts[j],821,y+30,22,gold,1);
+        label(targets[j],826,y+71,23,milk,1,0,720);
+        label(earned?(on?"1 / 1    •    angelegt":"1 / 1    •    verfügbar"):"0 / 1    •    offen",826,y+108,18,earned?0x6de67b:pale,1);
+    }
+    label("Duell mit Gegnern, auch gegen KI   /   Runde abschließen   /   Kein Training oder F6",640,614,20,milk,1);
+    label(saveFailed?"Schreibfehler – Profil prüfen":"← →  Figur     ↑ ↓  Aufgabe     Enter / A  Anlegen oder ablegen     Esc / B  Zurück",640,669,20,gold,1);
+}
+void awards(){
+    box(0,0,1280,720,ink);box(56,83,1168,518,0x1e223a);
+    label("SCHICHTABRECHNUNG",640,127,37,gold,1);
+    const string titles[]={"Mitarbeiter des Monats","Stressresistent","Pausenweltmeister","Unfallverursacher","Retourenspezialist","Überstundenkönig"};
+    int y=200;
+    for(int j=0;j<6;j++){
+        int best=0;string names;
+        for(auto& l:desk::sheet.line)best=max(best,l.awards[j]);
+        if(!best||((j==2||j==5)&&best<60))continue;
+        for(int i=0;i<4;i++)if(p[i].mode&&desk::sheet.line[i].awards[j]==best){
+            if(names.size())names+="  +  ";
+            names+="P"+to_string(i+1)+" "+roles[p[i].k].name;
+        }
+        string val=j==0?(rule==Clocked||rule==Collect?to_string(run.stats[winner].points)+" Pkt.":rule==Chief?"Teamsieg":rule==Targets?"10 Briefe":rule==Teams?"Teamsieg":"Sieg"):
+            j==1?to_string(best)+" %":j==2||j==5?to_string(best/60)+" s":to_string(best)+(j==3?" K. o.":" Konter");
+        box(89,y-24,1101,50,0x303451);
+        label(titles[j],263,y,21,pale,1);label(names,710,y,21,milk,1,0,519);label(val,1084,y,23,gold,1);y+=60;
+    }
+    if(y==200)label("Keine Auszeichnung in dieser Schicht.",640,350,25,pale,1);
+    label("Tab / X   Zurück zum Ergebnis",640,569,21,gold,1);
+    label(online::client()?"F5   Online-Raum":"Enter   Weiterspielen     /     R   Zeitlupe     /     Esc   Schichtplan",640,644,20,pale,1);
+}
+}
+int outfit(int i){
+    return p[i].mode&&p[i].mode!=3&&p[i].mode!=8&&!online::client()?book.wear[p[i].k]:0;
+}
+string actionName(int m,int j){
+    int id=bindings::index(m>=4?2:m==2?1:0,j);
+    return id<0?"Stick":bindings::caption(id);
+}
+void trainingHint(){
+    using namespace course;
+    auto key=[](int j){return actionName(mode[0],j);};
+    string jump=key(2),hitKey=key(3),special=key(4),guard=key(6);
+    string tips[]={"Nach links mit "+key(0)+" laufen, mit "+jump+" springen und auf Gold landen",
+        jump+" drücken, loslassen und am höchsten Punkt erneut drücken",
+        "Neben Torsten stehen und "+hitKey+" für einen Schlag drücken",
+        frame<34?"Torsten holt gleich aus. Warte auf das Signal.":"JETZT   "+guard+" halten!",
+        "Am Boden "+guard+" halten und "+hitKey+" drücken",
+        "Bei LOS sofort "+special+" drücken, dann mit "+key(1)+" zur Bühne",
+        first&&p[0].super==100?"Finale bereit! Noch einmal "+special+" drücken":"Torsten mit "+special+" treffen",
+        "Gewinne gegen den Azubi. Ihr habt je ein Leben."};
+    string failed[]={"Weiter links landen","Den zweiten Sprung später auslösen","Näher an Torsten herangehen","Bis zum Treffer blocken",
+        "Block und Schlag gleichzeitig, ohne Richtung","Spezial sofort nach dem Countdown","Zweimal einzeln Spezial drücken","Blocke und wirf den Gegner"};
+    box(0,0,1280,92,ink);
+    label(to_string(step+1)+" / 8     "+title[step],315,23,22,gold,1);
+    label("Tab / Zurück   Weiter      R   Neu      Esc / Start   Pause",922,23,17,pale,1);
+    label(passed?"Geschafft!":delay?failed[step]:tips[step],640,62,26,milk,1,0,1200);
+    if(step<=1){
+        auto d=decks[step==0?1:3];box(d.x,d.y,d.w,9,gold);poster("ZIEL",d.x+d.w/2,d.y+28,21,gold,0,2);
+    }
+}

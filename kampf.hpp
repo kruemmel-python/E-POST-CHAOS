@@ -32,7 +32,7 @@ struct Fighter {
     unsigned mind=0;int nextThink=0;
     Keys ai;
 };
-struct Missile {float x,y,vx,vy;int owner,life,kind,mask=0;};
+struct Missile {float x,y,vx,vy;int owner,life,kind,mask=0;unsigned serial=0;int origin=0;};
 struct FX {float x,y,vx,vy;C color;int life;string msg;};
 struct Pickup {float x=0,y=0;int id=-1,life=0;} drop;
 vector<Missile> shots;
@@ -45,12 +45,15 @@ int autoNext=0;
 bool onlyBots(){
     return std::all_of(p,p+4,[](auto& f){return !f.mode||f.mode==3;});
 }
-string announcement;
+
 int frame=0,winner=-1,shake=0,ev=-1,evTime=0,nextEvent=0,slow=0;
 #include "regeln.hpp"
 int belt(){return stage==0||stage==4?((frame/360)%2?-1:1)*(stage==4?2:1):0;}
 bool active(int i){return p[i].hp>0 && !p[i].wait;}
 int living(){int n=0;for(auto& f:p) n+=f.hp>0;return n;}
+#include <bit>
+#include "funk.hpp"
+#include "ereignisse.hpp"
 void tone(float from,float end,float sec,float gain=.13f);
 void burst(float x,float y,C color,string msg="",int count=12){
     if(!msg.empty())fx.push_back({x,y-32,0,-70,color,48,msg});
@@ -91,11 +94,13 @@ void begin(){
     autoNext=0;
     scene=Round;frame=-150;winner=-1;shake=evTime=slow=0;ev=-1;nextEvent=690;
     shots.clear();fx.clear();drop={};configure();chooseSpawnPoints();
-    announcement=opt.rule==Tour?orders[chapter]:rule==Chief?"Achtung. Der Chef kommt!":rule==Targets?"Zehn Briefe. Die Zeit läuft!":"Alle an die Arbeit!";
+    radio::reset();council::reset();radio::add(opt.rule==Tour?orders[chapter]:rule==Chief?"Achtung. Der Chef kommt!":rule==Targets?"Zehn Briefe. Die Zeit läuft!":"Alle an die Arbeit!",2,250);
     for(int i=0;i<4;i++) spawn(i,true);
     if(rule==Chief)run.chief.action=rnd(3);
+    desk::reset();
     if(rule==Practice&&onlyBots())run.dummy=false;
 }
+#include "lehrgang.hpp"
 #include "kontakte.hpp"
 void wave(int i,float radius,int damage,int power,bool up=false,bool grab=false){
     if(preparing){zones.push_back({i,radius,damage,power,up,grab});return;}
@@ -116,8 +121,8 @@ void collect(int i){
     switch(id){
         case 1:case 4:f.stress=max(0,f.stress-(id==1?20:40));break;
         case 2:f.inv=210;f.respawnGuard=false;break;
-        case 5:f.mask=0;f.move=0;wave(i,260,14,115);break;
-        case 6:f.vx=f.face*970;f.attack=26;f.move=2;f.mask=0;f.cd=44;break;
+        case 5:desk::start(i,desk::Object);f.mask=0;f.move=0;wave(i,260,14,115);break;
+        case 6:desk::start(i,desk::Object);f.vx=f.face*970;f.attack=26;f.move=2;f.mask=0;f.cd=44;break;
         case 8:for(int d:{-1,1})shots.push_back({f.x,f.y-45,d*570.f,0,i,72,1});break;
         case 9:f.vy=-1090;f.ground=-1;f.jumps=2;break;
         default:f.buff=id;f.btime=id==7?720:420;break;
@@ -128,7 +133,7 @@ void eventStart(){
     labEvents++;
 #endif
     const string lines[]={"Papierstau! Fach drei bitte öffnen.","Achtung, Schichtwechsel!","Heute machen wir länger.","Der Bus fährt gleich!"};
-    announcement=lines[ev];
+    radio::add(lines[ev],3,110);
     if(ev==1){
         vector<int> ids;
         for(int i=0;i<4;i++)if(active(i))ids.push_back(i);
@@ -141,6 +146,10 @@ void eventStart(){
     } else if(ev==2) for(auto& f:p) if(f.hp)f.stress=min(999,f.stress+25);
     tone(650,225,.32f);
 }
+// Shared by collision, approach decisions and the visible sweep.
+struct SpinAttack { int radius,damage,power; };
+constexpr SpinAttack keySpin{105,19,113}, mopFlip{118,16,124};
+
 // Projectile travel uses the same launch speeds and lifetimes as the move itself.
 struct PathSpec{float speed;int life;};
 constexpr PathSpec pathSpec[]={{680,15},{0,21},{630,72},{0,21},{742,55},{410,21},{460,114},{520,57},{540,39},{0,21},{735,46}};
@@ -148,9 +157,9 @@ bool canSpecial(const Fighter& f,float dx,float dy,float vx){
     float gap=abs(dx);auto q=pathSpec[f.k];
     switch(f.k){
         case 0:return gap<73+q.speed*q.life*dt&&f.x+sign(dx)*160>170&&f.x+sign(dx)*160<1110;
-        case 1:return gap<118;
+        case 1:return gap<keySpin.radius;
         case 3:return gap<14*13;
-        case 5:return gap<105&&dy<35;
+        case 5:return gap<mopFlip.radius&&dy<35;
         case 9:return abs(gap-164)<116;
     }
     bool returns=f.k==2||f.k==devId;

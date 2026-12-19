@@ -69,7 +69,7 @@ for name,expected in dict(duels=13200,clean=13200,career=600,intro=2000,four=240
     base=root/'Alt'/p.name
     alt=load(base) if base.exists() else []
     if alt:assert list(map(key,rows))==list(map(key,alt))
-    for version,rs in [('0.7.0',alt),('0.8.2',rows),('Reserve',load(root/'Kontrolle'/p.name) if (root/'Kontrolle'/p.name).exists() else [])]:
+    for version,rs in [('0.7.0',alt),('0.9.0',rows),('Reserve',load(root/'Kontrolle'/p.name) if (root/'Kontrolle'/p.name).exists() else [])]:
         if not rs:continue
         if version=='Reserve':assert len(rs)==len(set(map(key,rs)))==expected and all(int(r['seed'])>10000 and r['timeout']=='0' for r in rs)
         if name=='four':info[version]=detail(rs)

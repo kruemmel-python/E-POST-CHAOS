@@ -1,3 +1,16 @@
+# E-POST CHAOS 0.9.0
+
+- **Erster Arbeitstag** führt in acht Stationen zum ersten selbst gewonnenen Duell.
+- **Personalakten** führen für alle elf Figuren drei Aufträge und kosmetische Extras.
+- **Durchsagen** reagieren auf Stress, Gegenwehr, Ausfälle und den Sieger. Untertitel funktionieren unabhängig von Windows-Stimmen.
+- **Schichtabrechnung** zeigt sechs messbare Auszeichnungen. Gleichstände bleiben sichtbar.
+- **Klang und Darstellung** bieten Figurenmotive, Siegesbewegungen und eine Schlussphase der Musik. Im Effektmenü lassen sich Bewegung und Ton anpassen.
+- **Betriebsrat** lässt ausgeschiedene Menschen applaudieren und über die nächste Bühne abstimmen.
+- Das Labor untersucht alle 55 Paarungen und trennt Modellwerte von Windows-Messungen. Die Anpassung betrifft zwei Spezialangriffe.
+- **Balancekorrektur** · Ritas Wischsalto erreicht 118 statt 105 Pixel und schleudert Gegner kräftiger weg. Torstens Schlüsselwirbel erreicht 105 statt 118 Pixel und verursacht weiterhin 19 Stresspunkte. Rita verursacht 16. Die KI und der gezeichnete Bogen verwenden die neuen Reichweiten. Die Änderung gilt gegen alle Gegner.
+
+Die Akte wechselt beim ersten Speichern auf EPOST_BOOK_3. Wer zu einer älteren Version zurückkehren möchte, sichert vorher den Profilordner. Online gilt Protokoll 7.
+
 # Änderungen in 0.8.2
 
 [Startseite](../README.md) · [Netzwerk](Mehrspieler.md) · [Build und Prüfung](Entwicklung.md)

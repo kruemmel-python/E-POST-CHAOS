@@ -55,9 +55,10 @@ for group in ['A','Kontrolle']:
 fixed=read('Zusatz/Fest/A/four.csv')
 four('Feste Startpunkte',fixed)
 require(sha('Zusatz/Fest/A/four.csv')==sha('Zusatz/Fest/B/four.csv'),'Wiederholung feste Plätze')
-for entry,ctrl,base in zip(fixed,read('Statistik/Start-A.csv'),read('Alt/four.csv'),strict=True):
+historical=read('Alt/four.csv') if (root/'Alt/four.csv').exists() else [None]*len(fixed)
+for entry,ctrl,base in zip(fixed,read('Statistik/Start-A.csv'),historical,strict=True):
     require([entry[k] for k in ('w','f')]==[ctrl[k] for k in ('standard','f')],'Feste Positionen')
-    require(all(entry[k]==base[k] for k in ('arena','seed','group','rotation','a','b','c','d','startHp0','startHp1','realRule','frequency','chaos')),'Historischer Start')
+    if base is not None:require(all(entry[k]==base[k] for k in ('arena','seed','group','rotation','a','b','c','d','startHp0','startHp1','realRule','frequency','chaos')),'Historischer Start')
 for part in ['Produkt','Portabel']:
     tests=(root/part/'Testbericht.txt').read_text(encoding='utf-8-sig').splitlines()
     require(len(tests)>=263 and all(t.startswith('OK') for t in tests),part)

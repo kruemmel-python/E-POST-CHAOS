@@ -1,4 +1,61 @@
-# E-POST CHAOS 0.8.2 prüfen
+# Windows-Abnahme für 0.9.0
+
+PowerShell 7 und Python ab 3.10 mit NumPy verwenden. Die PDF-Erstellung benötigt zusätzlich ReportLab. Für die Schnellprobe reicht das GitHub-Repository mit installierter Toolchain. Die vollständige Vergleichsprüfung benötigt zusätzlich das lokale Prüfmaterial aus dem Entwicklungspaket. Dort den Ordner Quellcode als eigenes Projekt öffnen. Die Archive in Prüfstand bleiben außerhalb dieser Wurzel. Die vollständige Basiskopie kommt aus dem Git-Archiv 082.zip zum Commit 282d159.
+
+## Schnellprobe
+
+```powershell
+pwsh -NoProfile -File .\Labor\Abnahme090.ps1 -Modus Kurz
+```
+
+Der Aufruf baut mit KR, führt die Windows-Produkttests aus und kompiliert den Kern für die Lernstationen, Akten, Zähler und Zuschauer. Den Interpreter bei Bedarf über -Python angeben. Ohne die Standardinstallation KR 4.3.2 und OpenSSL die Pfade mit -KR und -OpenSSL übergeben.
+
+## Vollständiger Ablauf
+
+Im entpackten Ordner Quellcode starten. Für eine neue Wiederholung einen frischen Ausgabeordner und eine neu entpackte Basiskopie verwenden. Die Versätze 70000 und 80000 wurden bereits verwendet. Die korrigierte Fassung verwendet 70000 als Regression und 80000 als eigene Schlusskontrolle. Zum Wiederholen vorhandener Messungen dient der Modus Vergleich. Eine neue Schlusskontrolle muss vor jeder Änderung einen noch unbenutzten Versatz schriftlich reservieren.
+
+```powershell
+$Paket = Split-Path (Get-Location).Path -Parent
+$Pruefung = Join-Path $Paket 'Prüfstand'
+$Basis = Join-Path $Paket ('Basis-' + [guid]::NewGuid().ToString('N'))
+Expand-Archive "$Pruefung/082.zip" -DestinationPath $Basis
+$Parameter = @{
+    Projekt = (Get-Location).Path
+    BasisProjekt = $Basis
+    Tools090 = "$Pruefung/Codex090"
+    Historie = "$Pruefung/Quellen-0.7.0.zip"
+    Ausgabe = "$Paket/Messungen"
+    Python = 'python'
+}
+./Labor/Abnahme090.ps1 @Parameter -Modus Komplett -Balance
+```
+
+Der Schalter `-Balance` aktiviert `vergleich090.py --balance` für den Versionsvergleich. Der historische Vergleich ohne Schalter fordert weiterhin Bytegleichheit. Beide Wege prüfen die unveränderten A/B-Wiederholungen. Im Balancevergleich müssen Schlüssel, Startzustand und Regeln übereinstimmen. Änderungen müssen Rita oder Torsten betreffen. Bei gleicher Spielspur darf ausschließlich die Anzahl der angeforderten Spezialangriffe abweichen. Ein durch eine Störung gesperrter Angriff zählt in der Eingabestatistik bereits als Anforderung. Die Probe spezialspur.cpp protokolliert den Fall 70005. Aenderungen.csv enthält jeden betroffenen Fall mit altem und neuem Ergebnis. Die 55er-Tabellen enthalten Standard und Clean separat. Torsten steht vor Rita, für Ritas Siege daher die Niederlagenspalte von Torsten lesen. Remis bleiben im Nenner. Für das zuvor ausgelieferte 0.9.0 stimmen alle historischen Windows-Rohdaten mit 0.8.2 überein.
+
+Die Beispielprüfung lässt den optionalen vierstündigen Lauf aus. Aus dem entpackten Hauptordner prüft `pwsh -NoProfile -File .\Nachweise\Wiederholen.ps1 -Rohdaten` die vorhandenen Messungen ohne neuen Build oder weitere Testpartien.
+
+Für den absichtlich gesperrten letzten Vergleich zusätzlich -FreigabeSchluss und -Versatz mit dem vorab geprüften Wert angeben. Der Aufruf legt vor dem ersten Start eine Verbrauchsmarke an. Die Verzeichnisse Basis und Kandidat müssen getrennte Projekte sein. Im Modus Schluss oder Vergleich zusätzlich -BasisLauf und -KandidatLauf mit den beiden absoluten, von Validieren ausgewiesenen Abnahmeordnern angeben. Dazu müssen die zugehörigen Matrixprogramme unter tmp auf demselben Rechner vorhanden sein. Für die reinen Rohdaten im Paket kann vergleich090.py direkt verwendet werden.
+
+| Modus | Umfang |
+| --- | --- |
+| Basis | Unveränderter Stand, Referenz, 40000 und 50000 |
+| Kandidat | Neuer Stand einschließlich Produkt, Zusatz090, Negativproben, 40000 und 50000 |
+| Vergleich | Die beiden vorhandenen Hauptläufe mit den ergänzenden Fenstern |
+| Schluss | Gepaarter Vergleich und geschützte Reserve |
+| Praxis | TCP-Latenzprofile und Bildwechsel beider Stände, optional vier Stunden Echtzeit |
+| Komplett | Alle Reihen mit den angegebenen Freigaben |
+
+0 bedeutet alle angeforderten automatisierten Prüfungen bestanden. 1 meldet Fehler oder verfehlte verbindliche Ziele. 2 steht für offene Voraussetzungen oder externe Abnahmen ohne bereits festgestellten Fehler. Teilmodi erlauben keine Aussage über die noch offenen Messungen. Validieren.ps1 behält seine eigenen Rückgabewerte. Ein Vergleich ohne historische Quellen wertet unabhängige Kriterien weiterhin aus. Die alten Prüfungen der festgelegten Reihen bleiben bestehen. Ohne alten Quellstand fehlen der historische Build und sein Startvergleich.
+
+## Auswertung lesen
+
+- In den 11×11-Tabellen steht die Zeile für Platz 1, die Spalte für Platz 2. Die Zellen geben Siege, Niederlagen und Remis an. In den 55 Paarungen ist die erstgenannte Figur der Bezug. Für 95-Prozent-Intervalle zieht NumPy 5.000 Stichproben mit Seed 20261219 aus vollständigen Seedblöcken. Die sechs Arenen, beide Sitzordnungen und beide Versionen bleiben zusammen. Die Suche ist explorativ.
+- In Kontakt.csv bezeichnet event die Reihenfolge Start, Wirkung, Block, Blockbruch, Sturz, Sprung, Landung ab 0. action zählt ab 0 für leer, Schlag, schwer, Wurf, Spezial, Finale, Rettung und Objekt. Die Seriennummer gehört zum Besitzer. Bei Sturz nennt owner nur die anerkannte Zurechnung. Die Pläne 0 bis 7 sind Standard, bereinigt, nur Gegenstände, nur Chaos, gespiegelte Aufzeichnung, KI gegen Skript, gespiegelte Skripte und identische Aufzeichnung. Offene Eingabespuren nach Spiegelung und Skripte können Zeitgrenzen erreichen. Diese sind separat ausgewiesene Diagnosen.
+- Die Modellprobe nutzt die Bildtaktklasse beider Projekte. Grundlage ist taktprobe.cpp aus Nachtest82. Der Adapter ergänzt 120 und 144 Hz. Beim echten Bildtest bilden die ersten 120 Bilder den Anlauf. Zeiten vom Auslesen bis zur Rückkehr von Present und vollständige Intervalle bleiben getrennt. Eingabe bis Bildschirm erfordert eine externe synchrone Messung.
+- Die Datei [Spielertest.md](Spielertest.md) beschreibt Geräte und Menschen. Das leere CSV gibt zusammen mit spieler.py den Status OFFEN zurück.
+- Dauer.ps1 startet ausschließlich in einem neuen Testordner. Die EXE braucht während des Laufs eine aktive Desktopsitzung. Sie rotiert Modi und Bühnen, spielt Replays und Revanchen und schreibt Zeit, Fortschritt und Pufferstände. Das Skript beobachtet Handles und Speicher alle fünf Sekunden. Mehr als 30 Sekunden ohne Logfortschritt gelten als Hänger. Die ersten Minuten dienen der Erwärmung. Ein Wachstum des mittleren privaten Speichers um mehr als 64 MiB oder der Handle-Zahl um mehr als 50 löst eine Nachprüfung aus.
+
+## Historische Referenz 0.8.2
 
 Die Messung verwendet den realen KR-Build für Windows x64, die vom Compiler erzeugte C++-Einheit und die statische Rust-Bibliothek mit `launch_speed`. Der Kernadapter trennt die Einheit unmittelbar vor `spiel.hpp`. Nur die Tonausgabe wird im Kern durch eine leere Funktion ersetzt. Der Produktlauf verwendet SDL und die gleiche Eingabefolge aus `spur.hpp`. Die beiden Spuren müssen für alle 900 Aufrufe bytegleich sein.
 

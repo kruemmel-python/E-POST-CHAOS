@@ -184,7 +184,7 @@ void passport(){
         label(hints[i],x+226,y+76,17,got?ink:pale,1);
     }
     label("Runden   "+to_string(a.rounds)+"      K. o.   "+to_string(a.kos)+"      Express   "+(a.targetTime?durationText(a.targetTime):"–")+"      Wellen   "+to_string(a.wave),640,629,23,gold,1);
-    label(saveFailed?"Speicherort nicht verfügbar":"Nur abgeschlossene Partien mit Menschen zählen.     ENTER   Zurück",640,678,18,milk,1);
+    label(saveFailed?"Speicherort nicht verfügbar":"Leertaste / X   Mitarbeiterakten      •      Enter   Zurück",640,678,18,milk,1);
 }
 void extraClick(float x,float y,int button){
     if(y<90){openPage(clamp(int((x-26)/307),0,3));return;}
@@ -211,14 +211,24 @@ void resultScreen(){
     if(rule==Chief)title=winner<0?"ÜBERSTUNDEN!":"CHEF AUSGESTEMPELT!";
     if(rule==Survival)title=to_string(run.count)+" KOLLEGEN GESCHAFFT!";
     if(run.passed&&chapter==5)title="KARRIERE GESCHAFFT!";
-    if(winner>=0){
+    if(winner>=0&&rule!=Teams&&rule!=Chief&&!(opt.rule==Tour&&chapter==3)){
+        static int focusId=-1;
+        static float at=0;
+        if(focusId!=desk::sheet.id){focusId=desk::sheet.id;at=t;}
+        float zoom=desk::sheet.decisive==winner&&!viewOptions.calm()?max(0.f,1-(t-at)*1.8f):0;
+        if(zoom>0)star(640,181,140+70*zoom,milk,15,t*.4f);
         star(640,181,125,gold,12,t*.16f);
-        actor(p[winner].k,640,265,1.81f,1,0,0,0,false,true);
+        personnel::pose(p[winner].k,640,265,1.61f+.26f*zoom,outfit(winner));
     }else {star(640,177,106,red,11,t*.15f);envelope(640,177,103);}
     poster(title,640,289,57,milk,-3);
     string line=winner>=0?roles[p[winner].k].quote:"Morgen ist auch noch eine Schicht.";
+    if(winner>=0&&(outfit(winner)&2))line=personnel::sayings[p[winner].k];
+    if(rule==Chief)line=winner>=0?"Der Chef macht jetzt Pause.":"Urlaub abgelehnt!";
     if(rule==Targets)line=to_string(run.count)+" / 10 Briefe   •   "+durationText(frame);
     if(opt.rule==Tour&&chapter<5&&run.passed)line="Weiter zu Einsatz "+to_string(chapter+2)+"   /   "+orders[chapter+1];
+    if(viewOptions.value[0]&&!radio::caption.empty()&&!solo(opt.rule)&&rule!=Teams&&
+        (winner<0||!(outfit(winner)&2)))line=radio::caption;
+    if(rule==Teams)line=winner<0?"Gleiche Bilanz.":"Gemeinsam ausgestempelt!";
     label(line,640,353,22,gold,1);
     int n=0,j=0;for(auto& f:p)n+=f.mode!=0;
     for(int i=0;i<4;i++)if(p[i].mode){
@@ -227,6 +237,13 @@ void resultScreen(){
         label("P"+to_string(i+1)+"  "+roles[p[i].k].name,x,420,23,tags[i],1);
         label(to_string(a.kos)+" K. o.   /   "+to_string(a.falls)+" Abstürze",x,455,17,milk,1);
         label(rule==Collect||rule==Clocked?to_string(a.points)+" Punkte":to_string(a.hits)+" Treffer",x,491,21,gold,1);
+    }
+    label("TAB / X     Schichtabrechnung",640,630,18,gold,1);
+    int leaders=council::leaders();
+    if(leaders){
+        string names;
+        for(int s=0;s<6;s++)if(leaders&(1<<s))names+=(names.empty()?"":" + ")+stages[s];
+        label("Betriebsrat    "+names+(online::client()?"":"     F3 / Y   Übernehmen    •    Nächste Arena  "+stages[opt.stage]),640,698,18,gold,1,0,1180);
     }
     stripe(385,548,500,59,red);
     string action=run.passed&&chapter<5?"ENTER   Nächster Einsatz":"ENTER   Noch eine Runde";

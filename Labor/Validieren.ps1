@@ -83,26 +83,27 @@ try{
         $file="$root/Ergebnis/Basis/Quellen-0.7.0.zip"
         if(Test-Path $file){$Historie=$file}
         elseif(Test-Path "$root/Quellen-0.7.0.zip"){$Historie="$root/Quellen-0.7.0.zip"}
-        elseif((Test-Path .git)){git archive --format=zip -o "$cache/07.zip" 21dfefb0c32cebc26c7bf1e923d10e96633e1c5c;Confirm-GameExit 'git archive';$Historie="$cache/07.zip"}
+        elseif((Test-Path .git) -and (git rev-parse --verify --quiet '21dfefb0c32cebc26c7bf1e923d10e96633e1c5c^{commit}')){git archive --format=zip -o "$cache/07.zip" 21dfefb0c32cebc26c7bf1e923d10e96633e1c5c;Confirm-GameExit 'git archive';$Historie="$cache/07.zip"}
     }
     if($Historie){
-        Expand-Archive $Historie -DestinationPath "$cache/07"
+        $histRoot=Join-Path ([IO.Path]::GetTempPath()) ('EPost-Historie-'+[guid]::NewGuid().ToString('N'))
+        Expand-Archive $Historie -DestinationPath "$histRoot/07"
         try{
-            & "$cache/07/Bauen.ps1" -KR $KR -Test *> "$run/Altbuild.log"
-            ./Labor/Kern.ps1 -Root "$cache/07" -Out "$cache/alt" -Job matrix -Basis -KR $KR
-            ./Labor/Bilder.ps1 -Root "$cache/07" -KR $KR -Dest "$run/Vorher" -Basis
+            & "$histRoot/07/Bauen.ps1" -KR $KR -Test *> "$run/Altbuild.log"
+            ./Labor/Kern.ps1 -Root "$histRoot/07" -Out "$cache/alt" -Job matrix -Basis -KR $KR
+            ./Labor/Bilder.ps1 -Root "$histRoot/07" -KR $KR -Dest "$run/Vorher" -Basis
             & "$cache/alt/matrix.exe" *> "$run/Alt-Eingaben.log"
             if($LASTEXITCODE -ne 1 -or !(Select-String '12 mutual=0 first=22 blocks=22,0' "$run/Alt-Eingaben.log")){throw '0.7.0 nicht reproduziert'}
             & $Python Labor/lauf.py "$cache/alt/matrix.exe" "$run/Alt" full *> "$run/Alt.log"
             Confirm-GameExit 'Alt'
         }finally{
-            Rename-Item -LiteralPath "$cache/07/main.kr" -NewName 'main.kr.ref'
+            Rename-Item -LiteralPath "$histRoot/07/main.kr" -NewName 'main.kr.ref'
         }
     }else{$incomplete=$true}
     if($Pruefstand -and $Historie){
         foreach($version in 'Alt','Neu'){
             $legacy=$version -eq 'Alt'
-            $src=if($legacy){"$cache/07"}else{$root}
+            $src=if($legacy){"$histRoot/07"}else{$root}
             $where=if($legacy){"$cache/alt"}else{$cache}
             Copy-Item "$cache/Archiv/Labor/code/inputs.cpp" "$where/inputs.cpp"
             ./Labor/Kern.ps1 -Root $src -KR $KR -Out $where -Job originalinputs -Basis:$legacy
@@ -143,10 +144,8 @@ try{
     ./Labor/Ergaenzen.ps1 -Ziel "$run/Zusatz" -KR $KR -Python $Python
     ./Labor/FestePlaetze.ps1 -Ziel "$run/Zusatz/Fest" -KR $KR -Python $Python
     ./Labor/Nachtest.ps1 -Run $run -KR $KR -Python $Python
-    if($Historie){
-        & $Python Labor/ziele.py $run *> "$run/Ziele.log"
-        Confirm-GameExit 'Endkontrolle'
-    }
+    & $Python Labor/ziele.py $run *> "$run/Ziele.log"
+    Confirm-GameExit 'Endkontrolle'
     Get-ChildItem $run -Recurse -File | Sort-Object FullName | ForEach-Object {
         (Get-FileHash -LiteralPath $_.FullName).Hash+'  '+[IO.Path]::GetRelativePath($run,$_.FullName)
     } | Set-Content "$cache/SHA256SUMS.txt"

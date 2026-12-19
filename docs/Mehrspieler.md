@@ -87,3 +87,14 @@ Alle verbundenen PCs teilen sich einen Sprachkanal, auch beim Zuschauen und in d
 | Mikrofon fehlt | Gerät anschließen, in den Einstellungen **F5** drücken und die Auswahl prüfen. Bei Bedarf in Windows den Mikrofonzugriff für Desktop-Apps prüfen. |
 | Sprache löst zu selten oder zu oft aus | Den lokalen Test starten. Bei leiser Stimme die Empfindlichkeit erhöhen, bei Störgeräuschen senken. |
 | Effekte hörbar, Stimmen stumm | **F9**, Stimmenlautstärke und individuelle Stummschaltung prüfen. **M** und **V** steuern Spielton und Durchsagen separat. |
+
+## Betriebsrat ab Version 0.9.0
+
+Alle PCs brauchen Protokoll 7 und eine neue Einladung. Die TLS- und Fingerabdruckprüfung bleibt bestehen.
+Wer im Feierabend, Schichtduell oder der Chefvisite sein letztes Leben verliert, darf mit den eigenen Tasten reagieren.
+Angriff applaudiert. Spezial, Sprung, Ladeschlag und Block wählen vier feste Sprüche. Links oder rechts ändert die Stimme für die nächste Standardarena.
+Es gilt eine Reaktion pro Person in 180 Spielschritten und insgesamt eine in 65 Schritten. Der Host prüft Platz, Runde und Aktionsnummer.
+F3 oder Y übernimmt am Ende einen Vorschlag. Bei Gleichstand wechselt jede Betätigung zum nächsten Spitzenreiter.
+Enter bleibt die sofortige Revanche. Unter **O → Effekte → Betriebsrat** schaltest du Reaktionen lokal aus.
+
+Die geteilte lokale Akte gilt für die hier spielenden Menschen. Gastgeräte erhalten keine Akten, Profile oder Sprachaufnahmen für die Statistik.

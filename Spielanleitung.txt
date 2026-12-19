@@ -1,5 +1,5 @@
 E-POST CHAOS – Feierabend oder Eskalation!
-Windows x64 · Version 0.8.2
+Windows x64 · Version 0.9.0
 
 SCHICHTBEGINN
 
@@ -51,7 +51,7 @@ direkt zurück. KI-Partien sammeln keine Stempel.
 
 F5   ONLINE MIT BIS ZU VIER PCS
 
-Alle verwenden Version 0.8.2. Der Host braucht eine erreichbare IPv4-Adresse
+Alle verwenden Version 0.9.0. Der Host braucht eine erreichbare IPv4-Adresse
 und TCP-Port 47931. Die Verbindung ist direkt mit TLS 1.3 geschützt. Verwende
 ein vertrauenswürdiges lokales Netz oder für Spiele über das Internet ein
 gemeinsames privates VPN. Es gibt keinen Vermittlungsserver, keine Konten
@@ -272,3 +272,35 @@ M schaltet den Ton um. F11 wechselt zum Vollbild.
 Esc pausiert, Q führt aus der Pause in den Schichtplan. Nach der Runde
 startet Enter eine Revanche. Esc führt zurück in den Schichtplan.
 Esc im Schichtplan beendet das Spiel.
+
+NEU IN 0.9.0
+
+F9 oder Back startet lokal den Ersten Arbeitstag im Schichtplan.
+P1 übt als Klaus. Tab oder Back überspringt eine Station. R wiederholt sie.
+Esc, dann Q bricht ab. Auf dem Pad Start, dann X für Neustart oder B für Ende.
+F9 setzt nach der letzten bestandenen Station fort. Nach acht Stationen
+beginnt ein neuer Kurs. Das freie Training bleibt unter F2 > Einarbeitung.
+
+F4 und Leertaste / X öffnen die Personalakten. Links und rechts blättern,
+oben und unten wechseln das Ziel, Enter / A legt ein Extra an oder ab.
+Je Figur zählen ein wirksamer Schlag, ein Spezialtreffer und eine eigene
+Meisteraufgabe. Alle drei ergeben ein geheimes Abzeichen. Die lokale
+PC-Akte gehört den hier spielenden Menschen. Training, Kurs, F6, Abbruch,
+Computer und Gäste schreiben keine Leistungen in die Akte des Hosts.
+Nur der Host wertet Online-Runden aus. Auf Gast-PCs gibt es keine Buchung.
+
+Im Feierabend, Schichtduell und der Chefvisite kannst du nach deinem Aus
+applaudieren (Angriff), kommentieren (Spezial, Sprung, Block, Ladeschlag)
+oder die nächste Arena wählen (links oder rechts). Die Leitung übernimmt
+einen Vorschlag am Ende mit F3 / Y. Bei Gleichstand wird in Bühnenfolge
+ab der nächsten Arena durchgeschaltet. Enter startet sofort die Revanche.
+Tab / X zeigt die Schichtabrechnung. Gleichstände teilen den Titel.
+
+O oder linker Stick, zweimal Tab oder RB, dann Effekte. Dort regelst du
+Witze, Untertitel, Bewegung, Blitze, Partikel, drei Lautstärken und den
+Betriebsrat. F2 / Y speichert. V schaltet die Windows-Stimme um.
+
+Vor dem ersten Start bei Bedarf %APPDATA%\KR\EPostChaos sichern.
+Die erste Speicherung aktualisiert Stempelpass.txt auf EPOST_BOOK_3.
+Ältere Versionen lesen dieses Format nicht. Eine beschädigte Datei bleibt
+unverändert. Der Spielstand enthält keine Gesprächsaufnahmen.

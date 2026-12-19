@@ -1,7 +1,7 @@
 #pragma once
 // Inputs, movement, geometry, then one reduction per target. No contact cancels another.
 struct Zone {int id;float radius;int damage,power;bool up,grab;};
-struct Contact {int victim,dir,damage,power;bool up;int owner;bool grab,glitch;};
+struct Contact {int victim,dir,damage,power;bool up;int owner;bool grab,glitch;desk::Event event{};};
 vector<Zone> zones;
 vector<Contact> contacts;
 bool preparing=false,gathering=false;
@@ -26,12 +26,12 @@ void resolveContacts(){
         if(!active(i)||f.inv||f.roll)continue;
         int damage=0,blocked=0,push=0;
         for(auto c:contacts)if(c.victim==i){
-            if(f.guarding&&!c.grab){++blocked;push+=c.dir;}
+            if(f.guarding&&!c.grab){++blocked;push+=c.dir;c.event.effect=desk::Blocked;desk::contact(c.event);}
             else damage+=c.damage;
         }
         if(blocked){
-            f.block+=16*blocked;f.vx=push?sign(push)*120:0;burst(f.x,f.y-50,pale,"",4);tone(290,130,.06f);
-            if(f.block>=90){f.stun=32;f.guarding=false;burst(f.x,f.y-75,red,"PAUSE!");}
+            f.block+=16*blocked;f.vx=push?sign(push)*120:0;burst(f.x,f.y-50,pale,"",4);
+            if(f.block>=90){desk::contact(desk::make(-1,i,desk::Broken));f.stun=32;f.guarding=false;burst(f.x,f.y-75,red,"PAUSE!");}
         }
         if(!damage)continue;
         bool guarded=blocked>0;
@@ -41,9 +41,10 @@ void resolveContacts(){
             int speed=knockback(f.stress,c.power*128/100,roles[f.k].weight);
             sx+=c.dir*speed*(c.up?65:100);up=max(up,speed*(c.up?105:59));peak=max(peak,speed);
             if(c.glitch)f.glitch=92;
-            if(c.owner<0)continue;
-            if(speed>best){best=speed;owner=c.owner;}
-            else if(speed==best&&owner!=c.owner)owner=-1;
+            desk::contact(c.event);
+            if(c.owner<0){desk::sheet.cause[i]={};continue;}
+            if(speed>best){best=speed;owner=c.owner;desk::sheet.cause[i]=c.event;}
+            else if(speed==best){if(owner!=c.owner)owner=-1;desk::sheet.cause[i]={};}
 #ifdef EPOST_LAB
             if(p[c.owner].mode==3&&c.power>95&&c.damage==12+p[c.owner].strength/3&&c.power==95+p[c.owner].strength)labActions[6]++;
 #endif
@@ -60,13 +61,24 @@ void resolveContacts(){
         f.vx=clamp(sx/100.f,-1750.f,1750.f);f.vy=-up/100.f-165;
         f.ground=-1;f.stun=max(f.stun,clamp(peak/35+5,12,44));f.attack=f.move=0;
         f.inv=12;shake=max(shake,peak>900?10:4);
-        burst(f.x,f.y-48,gold,pops[rnd(4)],18);tone(165,38,.12f,.21f);
+        burst(f.x,f.y-48,gold,pops[rnd(4)],18);
         if(peak>1150)slow=6;
+    }
+    int best=0,role=0;
+    for(auto& c:contacts){
+        auto& l=desk::sheet.line[c.victim];
+        if(l.when==frame&&l.signal>best){best=l.signal;role=p[c.owner<0?c.victim:c.owner].k;}
+    }
+    if(best){
+        const int pitch[]={171,288,740,112,525,305,94,435,208,670,860};
+        const int weight[]={0,100,150,55,80,190,43,130};
+        float base=pitch[role]*weight[best]*.01f;
+        tone(base,best==5||best==7?base*2:base*.29f,.055f+best*.012f,.18f);
     }
     contacts.clear();
 }
-void hit(int i,int dir,int damage,int power,bool rising=false,int attacker=-1,bool grab=false,bool glitch=false){
+void hit(int i,int dir,int damage,int power,bool rising=false,int attacker=-1,bool grab=false,bool glitch=false,const Missile* m=nullptr){
     if(!enemy(i,attacker))return;
-    contacts.push_back({i,dir,damage,power,rising,attacker,grab,glitch});
+    contacts.push_back({i,dir,damage,power,rising,attacker,grab,glitch,desk::make(attacker,i,desk::Landed,m)});
     if(!gathering)resolveContacts();
 }

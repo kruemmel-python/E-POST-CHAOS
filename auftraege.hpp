@@ -50,7 +50,7 @@ void managerAction(){
 }
 void fall(int i){
     const string lines[]={"Erfolgreich ausgestempelt.","Zurück an den Absender!","Empfänger nicht angetroffen.","Die Sendung wurde umgeleitet."};
-    announcement=lines[(max(0,frame)+i)%4];
+    if(p[i].credit&&timed())radio::add(lines[(max(0,frame)+i)%4],1,150);
     auto& f=p[i];f.hp--;f.wait=70;
     auto& s=run.stats[i];s.falls++;
     if(f.credit&&f.last>=0){
@@ -61,6 +61,7 @@ void fall(int i){
     if(rule==Collect)s.points/=2;
     if(rule==Practice||timed()){f.hp=1;f.wait=rule==Practice?24:60;}
     if(rule==Survival&&i==1){run.count++;f.hp=1;f.wait=60;}
+    desk::lost(i);
 }
 void objectives(){
     shiftPlatforms();
@@ -90,7 +91,7 @@ int bestScore(){
     return idx;
 }
 void evaluate(){
-    if(rule==Practice)return;
+    if(rule==Practice||desk::sheet.frozen)return;
     if(rule==Targets){
         if(run.count<10&&frame<limit)return;
         if(run.count>=10)winner=0;
@@ -112,11 +113,14 @@ void evaluate(){
     }
     run.passed=winner==0&&opt.rule==Tour;
     if(opt.rule==Tour&&onlyBots()&&!(run.passed&&chapter==5))autoNext=240;
-    announcement=rule==Chief?(winner<0?"Urlaub abgelehnt!":"Der Chef macht jetzt Pause."):
-        winner>=0?roles[p[winner].k].quote:"Morgen ist auch noch eine Schicht.";
-    scene=Result;tone(350,940,.49f);
+    radio::result(rule==Chief?(winner<0?"Urlaub abgelehnt!":"Der Chef macht jetzt Pause."):
+        winner>=0?roles[p[winner].k].quote:"Morgen ist auch noch eine Schicht.");
+    desk::finish();scene=Result;tone(350,940,.49f);
+    if(course::step>=0||cpuShow)return;
     bool human=false;
     for(int i=0;i<4;i++)if(p[i].mode&&p[i].mode!=3&&p[i].mode!=8){
+        auto& l=desk::sheet.line[i];
+        book.earned[p[i].k]|=int(l.entry)|2*int(l.tech)|4*int(l.master);
         human=true;records.kos+=run.stats[i].kos;
         records.heroes|=1<<p[i].k;
         if(rule==Collect)records.stamps=max(records.stamps,run.stats[i].points);
@@ -130,7 +134,7 @@ void evaluate(){
             if(chapter==5&&progress.next!=6)records.cups++;
             if(chapter+1>=progress.next)progress={chapter+1,p[0].k,opt};
         }
-        saveBook();
+        bookDirty=true;
     }
 }
 string durationText(int ticks){

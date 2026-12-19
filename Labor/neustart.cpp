@@ -10,9 +10,9 @@ int main(int argc,char** argv){
         plans[3]={"Spätschicht",presets[2]};selectedPlan=3;workshop=presets[2];
         begin();frame=5;
         // A persistence fixture only. Do not mix this forced finish into the career statistics.
-        p[1].hp=1;p[1].x=-160;Keys input[4]{};tick(input);
+        p[1].hp=1;p[1].x=-160;Keys input[4]{};tick(input);flushBook();
         if(scene!=Result||!run.passed||saveFailed||!std::filesystem::exists(saveFile))return 4;
-        std::cout<<"Gespeichert durch evaluate nach Testabschluss\n";
+        std::cout<<"Gespeichert durch flushBook nach Testabschluss\n";
     }else if(string(argv[1])=="lesen"){
         readBook();
         if(corrupt||saveFailed||records.rounds!=1||records.heroes!=(1<<10)||records.arenas!=2)return 5;

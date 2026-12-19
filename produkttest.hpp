@@ -20,13 +20,13 @@ void productTests(Check check,Snap snap){
     check(!usable(invalid),"Unerreichbare Plattform abgelehnt");
     opt={};opt.rule=Tour;opt.difficulty=2;opt.gravity=0;opt.frequency=2;opt.hardTour=true;
     slot[0]=4;mode[0]=1;mode[1]=3;mode[2]=mode[3]=0;cpuShow=false;
-    progress={};chapter=0;begin();p[1].hp=0;evaluate();
+    progress={};chapter=0;begin();p[1].hp=0;evaluate();flushBook();
     auto old=records;progress={};readBook();
     check(progress.next==1&&progress.hero==4&&progress.rules.difficulty==2&&progress.rules.hardTour&&progress.rules.frequency==2&&progress.rules.gravity==0,"Checkpoint nach abgeschlossenem Einsatz");
     scene=Lobby;slot[0]=7;startMatch();check(restartAsk,"Fortsetzen angeboten");
     command(SDLK_RETURN);check(chapter==1&&scene==Round&&p[0].k==4&&old.rounds==records.rounds&&old.cups==records.cups,"Fortsetzen ohne Gutschrift");
     scene=Lobby;startMatch();command(SDLK_R);check(chapter==0&&scene==Round,"Letzten Einsatz wiederholen");
-    scene=Lobby;startMatch(false,true);p[1].hp=0;evaluate();readBook();
+    scene=Lobby;startMatch(false,true);p[1].hp=0;evaluate();flushBook();readBook();
     check(progress.next==1&&records.rounds==old.rounds,"KI ohne Profilzugriff");
     scene=Lobby;startMatch();command(SDLK_ESCAPE);check(progress.next==1&&!restartAsk,"Neustart abgesagt");
     startMatch();command(SDLK_N);readBook();check(progress.next==0&&chapter==0,"Neustart bestaetigt");

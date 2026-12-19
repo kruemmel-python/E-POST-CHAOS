@@ -106,6 +106,7 @@ void drawItem(){
 }
 void drawRound(){
     Transform origin{shake*sin(t*93)*.6f,shake*cos(t*72)*.44f};
+    if(viewOptions.calm()||!viewOptions.value[3])origin={};
     tr=origin;
     if(stage)room();else hall();
     stageObjects();
@@ -137,8 +138,8 @@ void drawRound(){
             oval(x,y-48,62+(42-f.attack)*2,66,roles[f.k].color,84);
         }
         if(f.move==3||f.move==5||(f.move==6&&f.k==3&&f.attack<=24)||f.move==8){
-            float d=f.move==3?107.f:f.move==5?max(1,15-f.attack)*13.f:80+max(0,24-f.attack)*16.f;
-            if(f.move==8)d=94;
+            float d=f.move==3?keySpin.radius-11.f:f.move==5?max(1,15-f.attack)*13.f:80+max(0,24-f.attack)*16.f;
+            if(f.move==8)d=mopFlip.radius-11.f;
             oval(x,y-43,d,69,f.move==6?roles[f.k].color:gold,94);
             for(int j=0;j<10;j++){
                 float a=t*16+j*tau/10;
@@ -146,10 +147,21 @@ void drawRound(){
             }
         }
         if(f.move==2||f.roll)for(int j=0;j<6;j++)line(x,y-17-j*10,x-sign(f.vx)*(54+j%3*13),y-17-j*10,5,tags[i]);
-        if(f.inv>12)star(x,y-48,67,(frame/5)%2?milk:gold,12,t*3);
+        if(f.inv>12){
+            bool flash=viewOptions.value[5]&&!viewOptions.calm();
+            star(x,y-48,67,flash&&(frame/5)%2?milk:gold,12,flash?t*3:0);
+        }
         float walk=f.ground<0?.45f:abs(f.vx)>80?sin(t*24):0;
         bool away=f.k==devId&&std::any_of(shots.begin(),shots.end(),[i](const Missile& m){return m.owner==i&&m.kind>=8;});
-        actor(f.k,x,y,f.roll?.6f:1.f,f.face,walk,f.attack?1:0,f.ground<0,f.stun>0,false,away);
+        actor(f.k,x,y,f.roll?.6f:1.f,f.face,walk,f.attack?1:0,f.ground<0,f.stun>0,false,away,outfit(i));
+        auto& l=desk::sheet.line[i];
+        if(scene==Round&&l.signal&&frame>=l.when&&frame-l.when<8+l.signal){
+            int n=l.signal;float radius=25+2*(frame-l.when);
+            if(n==2){for(int d:{-1,1})line(x+d*30,y-81,x+d*30,y-14,6,0x76ceff);}
+            else if(n==6)for(int d:{-1,1})line(x-32,y-48+d*32,x+32,y-48-d*32,7,red);
+            else if(n==4)line(x,y-80,x-f.face*61,y-107,7,milk);
+            else star(x+27*f.face,y-51,radius*.75f,n==7?gold:milk,n==1?4:n==3?6:n==5?8:12,t);
+        }
         if(f.move==1&&f.attack>4)star(x+74*f.face,y-45,17,gold,6);
         if(f.charge)star(x+41*f.face,y-41,9+f.charge*.6f,gold,8,t*10);
         if(f.move==14||f.move==15)star(x+80*f.face,y-45,36,f.move==15?red:milk,7,t);
@@ -158,13 +170,16 @@ void drawRound(){
     tr={};
     auto marks=markers();
     int messages=0;
+    Point shown[4]={{0,0},{0,0},{0,0},{0,0}};
     for(auto& e:fx){
-        if(e.msg.empty())stripe(e.x,e.y,7,5,e.color,3);
+        if(e.msg.empty()){if(viewOptions.value[4]||e.color==milk)stripe(e.x,e.y,7,5,e.color,3);}
         else if(messages<4){
             float x=clamp(e.x,145.f,1135.f),y=clamp(e.y,154.f,549.f);
             for(int j=0;j<4;j++)if(active(j)&&abs(x-marks[j].x)<163&&abs(y-marks[j].y)<37)y=marks[j].y+42;
-            if(y<555)label(e.msg,x,y,23,e.color,2,0,270);
-            messages++;
+            bool clear=y<555;
+            for(int j=0;j<messages;j++)if(abs(x-shown[j].x)<275&&abs(y-shown[j].y)<32)clear=false;
+            for(int j=0;j<4;j++)if(active(j)&&abs(x-p[j].x)<166&&abs(y-p[j].y+57)<60)clear=false;
+            if(clear){shown[messages++]={x,y};label(e.msg,x,y,23,e.color,2,0,270);}
         }
     }
     box(0,615,1280,105,ink);box(0,615,1280,4,0x465675);
@@ -179,7 +194,11 @@ void drawRound(){
         if(rule==Clocked||rule==Collect)label(to_string(run.stats[i].points)+(rule==Clocked?" Pkt.":" Porto"),x+124,677,18,milk,1);
         else if(rule==Practice||rule==Targets)label(to_string(run.stats[i].hits)+" Treffer",x+124,677,15,pale,1);
         else if(f.hp)for(int h=0;h<f.hp;h++)envelope(x+91+min(31,83/max(1,f.hp-1))*h,678,f.hp>3?15:22,c);
-        else label("FEIERABEND",x+124,680,16,pale);
+        else if(council::eligible(i)&&viewOptions.value[9]){
+            int m=f.mode==8?1:f.mode,v=council::panel.votes[i];
+            label(actionName(m,3)+" Applaus",x+125,675,15,pale,1,0,120);
+            label(actionName(m,0)+" / "+actionName(m,1)+"   "+(v?stages[v-1]:"Arena wählen"),x+160,693,13,gold,1,0,202);
+        }else label("FEIERABEND",x+124,680,16,pale);
         label(f.wait&&f.hp?"...":f.hp?to_string(f.stress)+"%":"AUS",x+219,664,43,f.stress>=100?red:milk,0,0,94);
         if(f.hp){
             box(x+79,693,178,5,0x3e4563);box(x+79,693,1.78f*f.super,5,gold);
@@ -191,6 +210,15 @@ void drawRound(){
         else if(f.buff>=0)poster(items[f.buff],x+150,601,18,gold,0,2);
     }
     scoreboard();
+    if(scene==Round&&course::step<0&&evTime<=205&&rule!=Chief){
+        auto& c=council::panel;
+        string text;
+        if(viewOptions.value[0]&&frame<=radio::until)text=radio::caption;
+        if(text.empty()&&viewOptions.value[9]&&c.who>=0&&c.end>frame)
+            text="P"+to_string(c.who+1)+"   "+council::messages[c.kind-1];
+        for(int i=0;i<4;i++)if(active(i)&&marks[i].y<90&&abs(marks[i].x-640)<338)text.clear();
+        if(!text.empty()){box(335,42,610,30,ink);label(text,640,56,18,milk,1,0,580);}
+    }
     if(evTime>0 && evTime>205){
         stripe(393,0,480,76,ink,13);label(events[ev],640,24,30,gold);label(eventInfo[ev],640,57,17,milk,1);
     }
@@ -199,7 +227,7 @@ void drawRound(){
         stripe(205,580,870,31,ink);
         label("Schlag   /   Block + Schlag wirft   /   Zweimal springen   /   Spezial am Rand rettet   /   F1 Hilfe",640,595,17,gold,1,0,821);
     }
-    if(frame<0)poster(opt.rule==Tour?orders[chapter]:goals[rule],640,553,24,milk,-2,3);
+    if(frame<0&&course::step<0)poster(opt.rule==Tour?orders[chapter]:goals[rule],640,553,24,milk,-2,3);
     for(int i=0;i<4;i++)if(active(i)){
         float xx=marks[i].x,yy=marks[i].y;
         if(abs(xx-p[i].x)>5||abs(yy-p[i].y+126)>5)

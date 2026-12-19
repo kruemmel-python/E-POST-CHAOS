@@ -18,12 +18,12 @@ vector<string> addresses;
 std::deque<Uint64> denied;
 string invitation(){
     if(addresses.empty()||roomPin.empty())return {};
-    return "EPOST6|"+addresses[chosenIP]+"|47931|"+code+"|"+roomPin;
+    return "EPOST7|"+addresses[chosenIP]+"|47931|"+code+"|"+roomPin;
 }
 bool parseInvite(string value){
     std::replace(value.begin(),value.end(),'|',' ');
     std::istringstream input(value);string v,ip,target,number,pin,tail;in_addr test{};
-    if(!(input>>v>>ip>>target>>number>>pin)||input>>tail||v!="EPOST6"||target!="47931"||
+    if(!(input>>v>>ip>>target>>number>>pin)||input>>tail||v!="EPOST7"||target!="47931"||
        inet_pton(AF_INET,ip.c_str(),&test)!=1||number.size()!=8||number.find_first_not_of("0123456789")!=string::npos||
        pin.size()!=64||pin.find_first_not_of("0123456789ABCDEF")!=string::npos)return false;
     address=ip;code=number;expectedPin=pin;focus=3;message="Ziel prüfen und mit Enter verbinden";return true;
@@ -127,6 +127,10 @@ void dropPeer(Link& x){
     if(x.id>0){
         int i=x.id;
         voice::players[i].reset();
+        if(scene!=Result&&scene!=Replay){
+            council::panel.votes[i]=0;
+            if(council::panel.who==i)council::panel.who=-1;
+        }
         mode[i]=x.oldMode;
         if(p[i].mode==remote){
             p[i].mode=3;
@@ -210,7 +214,7 @@ bool hostMessage(Link& x,const string& body){
         auto now=SDL_GetTicks();
         while(!denied.empty()&&now-denied.front()>30000)denied.pop_front();
         if(denied.size()>=5||scene!=Lobby)return false;
-        if(body!="EPOST6-"+code){denied.push_back(now);return false;}
+        if(body!="EPOST7-"+code){denied.push_back(now);return false;}
         for(int i=1;i<4;i++)if(mode[i]==0||mode[i]==3){
             x.oldMode=mode[i];x.id=i;mode[i]=remote;
             info("Gast auf P"+to_string(i+1)+" verbunden");
@@ -225,6 +229,12 @@ bool hostMessage(Link& x,const string& body){
             broadcastAudio(x.id,body);
             voice::play(x.id,body.data()+1);
         }
+        return true;
+    }
+    if(body.size()==10&&body[0]=='B'){
+        Reader msg{body};msg.byte();int round=msg.number(),id=msg.number(),what=msg.byte(7,1);
+        if(!msg.done()||round<=0||id<=0)return false;
+        if(p[x.id].mode==remote)council::accept(x.id,round,id,what);
         return true;
     }
     if(body.size()!=2)return false;
@@ -282,7 +292,7 @@ void poll(){
                 leave("TLS oder Hostidentität ungültig. Version und Einladung prüfen.");panel=true;return;
             }
             if(!n)return;
-            if(!server.write("EPOST6-"+code)){leave("TLS-Verbindung beendet.");panel=true;return;}
+            if(!server.write("EPOST7-"+code)){leave("TLS-Verbindung beendet.");panel=true;return;}
             comparePin.clear();state=Joining;
         }
         if(!server.read(clientMessage)){
@@ -296,6 +306,25 @@ void selectRole(int id){
     }
 }
 void advance(Keys* keys,Keys guestInput){
+    static int sequence=0;
+    static int held[4]{};
+    for(int i=0;i<4;i++){
+        bool visitor=client()&&i==seat;
+        if((client()&&!visitor)||(!client()&&p[i].mode==remote))continue;
+        Keys k=visitor?guestInput:keys[i];
+        int what=council::select(k);
+        if(council::eligible(i)){
+            if(visitor)guestInput={};else keys[i]={};
+            if(what&&held[i]!=what&&viewOptions.value[9]&&!panel){
+                int id=++sequence;
+                if(visitor){
+                    Writer w;w.byte('B');w.number(desk::sheet.id);w.number(id);w.byte(what);
+                    if(!server.write(w.data)){leave("Host getrennt.");panel=true;return;}
+                }else council::accept(i,desk::sheet.id,id,what);
+            }
+        }
+        held[i]=what;
+    }
     if(client()){
         if(state==Guest){
             if(panel||scene!=Round||watching())guestInput={};

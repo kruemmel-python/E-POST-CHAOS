@@ -70,16 +70,24 @@ int networkTest(string job){
                     scene=Pause;phase=2;steps=0;
                 }
             }else if(phase==2&&++steps>70){
-                scene=Round;for(int i:{0,2,3})p[i].x=-160;
+                scene=Round;p[2].x=-160;
                 phase=3;steps=0;
-            }else if(phase==3&&++steps>95){
+            }else if(phase==3&&++steps==65){
+                if(council::panel.votes[2]!=1||council::panel.who!=2)break;
+                out<<"Zuschauer P3 und Stimme OK"<<std::endl;
+                p[0].x=p[3].x=-160;
+            }else if(phase==3&&steps>150){
                 if(scene!=Result||winner!=1)break;
                 out<<"Pause und Ergebnis P2 OK"<<std::endl;
                 scene=Lobby;phase=4;steps=0;
             }else if(phase>=4&&phase<8&&++steps>70){
                 scene=Lobby;slot[0]=devId;opt.rule=extra[phase-4];opt.stage=phase-3;startMatch();frame=10;
                 if(scene!=Round)break;
-                if(rule==Clocked)movePlayer(0,{0,false,false,true});
+                if(rule==Clocked){
+                    movePlayer(0,{0,false,false,true});
+                    if(!pairedMice(0))break;
+                    out<<"Doppelklick Tick "<<frame<<" OK"<<std::endl;
+                }
                 ++phase;steps=0;
             }else if(phase==8&&++steps>70){
                 scene=Lobby;opt.rule=Targets;command(SDLK_F6);frame=10;phase=9;steps=0;
@@ -93,12 +101,19 @@ int networkTest(string job){
                 if(decks[1].w!=175||slot[seat]!=seat+4)break;
                 if(!played){guest.hit=seat==1;guest.jump=seat==2;played=true;}
                 hitSeen|=p[0].stress>=12;
+                if(seat==2&&council::eligible(seat)){
+                    guest.hit=council::panel.who!=seat;
+                    if(!guest.hit)guest.move=1;
+                }
                 if(seat==3&&hitSeen&&voiceOK&&talkSteps>35){out<<"Ausstieg im Kampf OK"<<std::endl;done=true;}
             }
             if(scene==Pause)paused=true;
-            if(scene==Result&&winner==1&&hitSeen&&paused)watch=true;
-            if(scene==Round&&rule==Clocked&&p[0].k==devId&&shots.size()==2&&
-                shots.front().kind==8&&shots.back().kind==9&&shots.back().owner==0&&!miceSeen){
+            if(scene==Result&&winner==1&&hitSeen&&paused){
+                if(!desk::sheet.frozen||desk::sheet.line[1].awards[0]!=1||council::leaders()!=1)break;
+                if(!watch)out<<"Abrechnung und Abstimmung P3 OK"<<std::endl;
+                watch=true;
+            }
+            if(scene==Round&&rule==Clocked&&p[0].k==devId&&pairedMice(0)&&!miceSeen){
                 miceSeen=true;out<<"Ralf und beide Maeuse OK"<<std::endl;
             }
             if(scene==Round&&watch&&!watching()&&seen<4&&rule==extra[seen]&&stage==seen+1){

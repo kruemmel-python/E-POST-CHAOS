@@ -25,15 +25,25 @@ struct Speaker {
         voice->SetRate(2);voice->SetVolume(77);
     }
     void update(){
-        bool on=!settings::visible&&speech&&!muted&&scene!=Replay;
+        bool live=(scene==Round||scene==Result)&&!settings::visible&&!online::voiceActive();
+        bool on=live&&speech&&!muted;
         if(voice&&enabled&&!on)voice->Speak(nullptr,SPF_ASYNC|SPF_PURGEBEFORESPEAK,nullptr);
         enabled=on;
-        if(voice&&on&&!announcement.empty()){
+        if(scene==Lobby||scene==Replay)radio::clear();
+        if(!live)return;
+        if(frame>radio::until)radio::caption.clear();
+        bool urgent=false;
+        for(auto& q:radio::queue)urgent|=q.priority>=3&&q.end>=frame;
+        if(!urgent&&!radio::caption.empty())return;
+        if(voice&&on&&!urgent&&voice->WaitUntilDone(0)==S_FALSE)return;
+        auto m=radio::take();
+        if(voice&&on&&!m.text.empty()){
             wchar_t line[300]{};
-            if(MultiByteToWideChar(CP_UTF8,0,announcement.c_str(),-1,line,300))
-                voice->Speak(line,SPF_ASYNC|SPF_PURGEBEFORESPEAK|SPF_IS_NOT_XML,nullptr);
+            voice->SetVolume(WORD(viewOptions.value[8]*10));
+            if(MultiByteToWideChar(CP_UTF8,0,m.text.c_str(),-1,line,300))
+                voice->Speak(line,SPF_ASYNC|(urgent?SPF_PURGEBEFORESPEAK:0)|SPF_IS_NOT_XML,nullptr);
         }
-        announcement.clear();
+        if(m.priority>=3)for(auto& q:radio::queue)if(q.priority<=m.priority)q.priority=0;
     }
     ~Speaker(){
         if(voice){voice->Speak(nullptr,SPF_ASYNC|SPF_PURGEBEFORESPEAK,nullptr);voice->Release();}

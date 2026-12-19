@@ -4,6 +4,7 @@ struct Config {
     Endpoint out,in;
     int sensitivity=1,volume=75;
     bool automatic=false,chat=true,game=true,music=true,speechOn=true,fullscreen=false;
+    Presentation extra{};
 };
 Config draft;
 std::filesystem::path file;
@@ -12,16 +13,17 @@ bool inSession=false;
 string message;
 Config live(){
     return {headset,mic,voice::sensitivity,voice::volume,voice::automatic,voice::enabled,
-            !muted,opt.music,speech,full};
+            !muted,opt.music,speech,full,viewOptions};
 }
 bool writeProfile(const Config& x){
     if(file.empty())return true;
     auto tmp=file;tmp+=".tmp";
     std::ofstream out(tmp);
     // Auto activation is an explicit choice per room, never a startup default.
-    out<<"EPOST_AUDIO_1\n"<<std::quoted(x.out.name)<<" "<<x.out.ordinal<<"\n"
+    out<<"EPOST_AUDIO_2\n"<<std::quoted(x.out.name)<<" "<<x.out.ordinal<<"\n"
        <<std::quoted(x.in.name)<<" "<<x.in.ordinal<<"\n"<<x.sensitivity<<" "<<x.volume
        <<" "<<x.chat<<" "<<x.game<<" "<<x.music<<" "<<x.speechOn<<" "<<x.fullscreen<<"\n";
+    for(int v:x.extra.value)out<<v<<" ";
     out.close();
     return out&&MoveFileExW(tmp.c_str(),file.c_str(),MOVEFILE_REPLACE_EXISTING);
 }
@@ -29,7 +31,7 @@ void saveProfile(){if(!writeProfile(live()))info("Einstellungen konnten nicht ge
 void setValues(const Config& x){
     headset=x.out;mic=x.in;voice::sensitivity=x.sensitivity;voice::volume=x.volume;
     voice::automatic=x.automatic;voice::enabled=x.chat;
-    muted=!x.game;opt.music=x.music;speech=x.speechOn;full=x.fullscreen;
+    viewOptions=x.extra;muted=!x.game;opt.music=x.music;speech=x.speechOn;full=x.fullscreen;
 }
 void loadProfile(){
     std::error_code ec;
@@ -37,7 +39,12 @@ void loadProfile(){
     std::ifstream in(file);string stamp;Config x;
     if(!(in>>stamp>>std::quoted(x.out.name)>>x.out.ordinal>>std::quoted(x.in.name)>>x.in.ordinal
          >>x.sensitivity>>x.volume>>x.chat>>x.game>>x.music>>x.speechOn>>x.fullscreen))return;
-    if(stamp!="EPOST_AUDIO_1"||x.volume<25||x.volume>100||x.volume%25||
+    if(stamp=="EPOST_AUDIO_2"){
+        for(int i=0;i<10;i++){
+            int& v=x.extra.value[i];if(!(in>>v)||v<0||v>limitsView[i])return;
+        }
+    }else if(stamp!="EPOST_AUDIO_1")return;
+    if(x.volume<25||x.volume>100||x.volume%25||
        x.sensitivity<0||x.sensitivity>2||x.in.ordinal<0||x.out.ordinal<0)return;
     setValues(x);
 }
@@ -170,6 +177,9 @@ void choose(int i){
 }
 void change(int dir){
     message.clear();
+    if(tab==2){
+        int n=limitsView[row]+1;auto& v=draft.extra.value[row];v=(v+n+(dir?dir:1))%n;return;
+    }
     if(tab==1){
         bool* values[]={&draft.game,&draft.music,&draft.speechOn,&draft.fullscreen,&draft.chat};
         if(row<5)*values[row]=!*values[row];
@@ -207,11 +217,11 @@ void key(SDL_Keycode k){
         if(k==SDLK_RETURN||k==SDLK_KP_ENTER)choose(choice);
         return;
     }
-    int n=tab?5:8;
+    int n=tab==2?10:tab?5:8;
     if(k==SDLK_ESCAPE)close();
-    else if(k==SDLK_TAB)switchTab(1-tab);
+    else if(k==SDLK_TAB)switchTab((tab+1)%3);
     else if(k==SDLK_UP||k==SDLK_DOWN)row=(row+n+(k==SDLK_UP?-1:1))%n;
-    else if(row<5&&(k==SDLK_LEFT||k==SDLK_RIGHT))change(k==SDLK_LEFT?-1:1);
+    else if((row<5||tab==2)&&(k==SDLK_LEFT||k==SDLK_RIGHT))change(k==SDLK_LEFT?-1:1);
     else if(k==SDLK_RETURN||k==SDLK_KP_ENTER)change(0);
     else if(k==SDLK_F2)apply();
     else if(k==SDLK_F5){refresh();message="Geräteliste aktualisiert.";}
@@ -226,7 +236,8 @@ void click(float x,float y){
         else choice=-1;
         return;
     }
-    if(y>=36&&y<96&&x>=689&&x<1226){switchTab(x<952?0:1);return;}
+    if(y>=36&&y<96&&x>=594&&x<1224){switchTab(int((x-594)/210));return;}
+    if(tab==2&&y>=125&&y<555&&x>=80&&x<1190){row=int((y-125)/43);change(x<640?-1:1);return;}
     if(x>=54&&x<680&&y>=144&&y<554){
         row=int((y-144)/82);change(x<117?-1:x>=616?1:0);return;
     }
@@ -267,7 +278,17 @@ void draw(){
     for(int j=0;j<20;j++)stripe(-280+103*j,0,47,720,0x1c2039,260);
     stripe(-24,30,566,74,gold,18);
     label("EINSTELLUNGEN",266,66,50,ink);
-    for(int i=0;i<2;++i)button(690+270*i,42,261,53,i?"SPIEL":"HEADSET",tab==i?gold:slate,tab==i?ink:milk);
+    for(int i=0;i<3;++i)button(594+210*i,42,201,53,i==2?"EFFEKTE":i?"SPIEL":"HEADSET",tab==i?gold:slate,tab==i?ink:milk);
+    if(tab==2){
+        const string names[]={"Untertitel","Bürowitze","Bewegung reduzieren","Erschütterung","Volle Partikel","Blitze","Effektlautstärke","Musiklautstärke","Durchsagenlautstärke","Betriebsrat"};
+        for(int j=0;j<10;j++){
+            int v=draft.extra.value[j],y=125+j*43;
+            string desc=limitsView[j]==10?to_string(10*v)+" %":!v?"Aus":j==1?(v==1?"Alle 8 s":"Alle 16 s"):"An";
+            box(80,y,1110,39,row==j?gold:slate);
+            label(names[j],407,y+19,21,row==j?ink:milk,1);
+            label("‹   "+desc+"   ›",922,y+19,21,row==j?ink:milk,1);
+        }
+    }else{
     const string titles[][5]={{"Headset  /  Ausgabe","Mikrofon  /  Eingabe","Sprachmodus","Empfindlichkeit","Stimmenlautstärke"},
         {"Spielton","Musik","Windows-Durchsagen","Vollbild","Sprachchat"}};
     const string levels[]={"Niedrig","Mittel","Hoch"};
@@ -300,6 +321,7 @@ void draw(){
         label("SPIEL & TON",966,193,35,gold);
         const string tips[]={"Musik und Effekte folgen dem Headset.","Durchsagen nutzen die Windows-Ausgabe.","M   Spielton     /     V   Durchsagen","F11   Vollbild     /     F9   Sprachchat","F12   Tasten im Schichtplan ändern"};
         for(int i=0;i<5;i++)label(tips[i],966,263+52*i,20,i<2?milk:mint,1,0,474);
+    }
     }
     string tip=tab?"TAB   Bereich wechseln     /     Pfeiltasten   Ändern     /     F2   Speichern":
         draft.automatic?"Automatik für diesen oder den nächsten Raum. Der Test bleibt lokal.":"Der Test prüft die Sprachaktivierung. Niemand im Raum hört mit.";

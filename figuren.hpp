@@ -149,7 +149,7 @@ void developerHead(C skin,bool hurt){
     oval(6,-62,4.7,3.1,0xc67355);oval(6,-63.5,4.1,3.3,0xf29a76);
     oval(5,-64.5,1.8,1,0xffceac);
 }
-void actor(int k,float x,float y,float size,int dir,float walk,float punch,float lift,bool hurt=false,bool pose=false,bool away=false){
+void actor(int k,float x,float y,float size,int dir,float walk,float punch,float lift,bool hurt=false,bool pose=false,bool away=false,int outfit=0){
     auto f=roles[k];
     Transform old=tr;
     tr={old.x+x,old.y+y,size,float(dir)};
@@ -175,6 +175,14 @@ void actor(int k,float x,float y,float size,int dir,float walk,float punch,float
         poly(milk,{{-9,-52},{14,-51},{5,-31}});poly(red,{{4,-49},{9,-35},{4,-30},{1,-36}});
     } else {box(-12,-43,12,8,milk);box(-10,-41,8,3,red);}
     if(k==devId){disc(0,-36,18,19,0x252739,3);oval(2,-39,16,15,0x343649);}
+    if(outfit&1){
+        disc(0,-36,17,17,0x243761,2);line(-13,-31,10,-47,5,0x42ebdb);
+        box(-12,-27,25,4,0x42ebdb);
+    }
+    if(outfit&6){
+        box(-11,-43,23,13,ink);box(-10,-42,21,11,outfit&4?gold:milk);
+        for(int j=0;j<4;j++)box(-8+4*j,-39,2,5,ink);
+    }
     float reach=pose?8:punch*30;
     float hx=24+reach,hy=(pose?-56:-36)-punch*6-lift*9-walk*3;
     line(12,-44,hx,hy,16,ink);line(12,-44,hx,hy,11,f.color);

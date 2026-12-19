@@ -45,7 +45,7 @@ void movePlayer(int i,Keys key){
     if(!f.attack)f.move=0;
     bool free=!f.stun&&!f.roll&&!f.attack;
     if(free&&!f.cd&&key.guard&&key.hit&&f.ground>=0){
-        f.mask=f.charge=0;f.move=15;f.attack=14;f.cd=34;free=false;
+        desk::start(i,desk::Throw);f.mask=f.charge=0;f.move=15;f.attack=14;f.cd=34;free=false;
         if(key.move)f.face=key.move;
         wave(i,65,13,109,true,true);tone(175,340,.12f);
     }else if(free&&!f.cd&&(key.heavy||f.charge)){
@@ -56,7 +56,7 @@ void movePlayer(int i,Keys key){
 #ifdef EPOST_LAB
             if(f.mode==3)labActions[5]++;
 #endif
-            f.strength=f.charge;f.charge=0;f.mask=0;f.move=14;f.attack=17;f.cd=40;
+            desk::start(i,desk::Heavy);f.strength=f.charge;f.charge=0;f.mask=0;f.move=14;f.attack=17;f.cd=40;
             tone(120,51,.14f);
         }
     }
@@ -75,11 +75,12 @@ void movePlayer(int i,Keys key){
         f.vx+=clamp(target-f.vx,-51.f,51.f);
         if(key.move&&free)f.face=key.move;
         if(key.jump&&f.jumps&&!f.guarding){
-            f.vy=-798;f.ground=-1;f.jumps--;tone(330,690,.085f,.07f);
+            f.vy=-798;f.ground=-1;f.jumps--;desk::observe(desk::make(i,i,desk::Jumped));tone(330,690,.085f,.07f);
             burst(f.x,f.y,pale,"",4);
         }
         bool recover=key.special && f.ground<0 && f.rescue && (f.x<185||f.x>1095||f.y>535);
         if(free&&!f.guarding&&(!f.cd||recover)&&(key.hit||key.special)){
+            desk::start(i,recover?desk::Rescue:!key.special?desk::Punch:(f.super>=100||f.buff==7)?desk::Ultimate:desk::Skill);
             f.mask=0;
             f.attack=13;f.cd=style[f.k].recovery;f.move=1;
             if(key.special){
@@ -117,10 +118,10 @@ void movePlayer(int i,Keys key){
     if(!f.roll&&!f.stun){
         if(f.move==1&&f.attack<=10&&f.attack>=5)wave(i,style[f.k].reach,12,style[f.k].power);
         if(f.move==2)wave(i,73,16,104);
-        if(f.move==3)wave(i,118,19,113,true);
+        if(f.move==3)wave(i,keySpin.radius,keySpin.damage,keySpin.power,true);
         if(f.move==5&&f.attack<15)wave(i,(15-f.attack)*13,15,99);
         if(f.move==6)finisher(i);
-        if(f.move==8)wave(i,105,16,106,true);
+        if(f.move==8)wave(i,mopFlip.radius,mopFlip.damage,mopFlip.power,true);
         if(f.move==12&&f.attack<=16)wave(i,116,15,99);
         if(f.move==14&&f.attack<=13&&f.attack>=9)wave(i,98+f.strength*.64f,12+f.strength/3,95+f.strength);
     }
@@ -143,6 +144,9 @@ void movePlayer(int i,Keys key){
         fall(i);shake=16;tone(530,36,.42f,.23f);
     }
 }
+#ifdef EPOST_LAB
+void (*recordKeys)(const Keys*)=nullptr;
+#endif
 void tick(Keys* input){
     if(scene==Result&&autoNext>0&&!--autoNext){
         if(run.passed)++chapter;
@@ -154,7 +158,7 @@ void tick(Keys* input){
         else project(film[playback++/3]);
         return;
     }
-    if(scene!=Round)return;
+    if(scene!=Round||course::hold())return;
     if(slow && --slow%2)return;
     frame++;
     if(frame<=0){if(frame%50==0)tone(frame?350:780,frame?350:950,.14f);return;}
@@ -181,7 +185,19 @@ void tick(Keys* input){
     if(reverseOrder)std::reverse(order.begin(),order.end());
 #endif
     for(int i:order)decisions[i]=p[i].mode==3&&active(i)?bot(i):input[i];
-    for(int i:order)movePlayer(i,decisions[i]);
+#ifdef EPOST_LAB
+    if(recordKeys)recordKeys(decisions);
+#endif
+    course::before(decisions);
+    for(int i:order){
+        size_t first=shots.size();int ground=p[i].ground;
+        movePlayer(i,decisions[i]);
+        if(ground<0&&p[i].ground>=0&&active(i))desk::observe(desk::make(i,i,desk::Land));
+        for(;first<shots.size();first++){
+            shots[first].serial=desk::sheet.line[i].serial;
+            shots[first].origin=desk::sheet.line[i].move;
+        }
+    }
     // After a knockout, shorten idle time in four-way stock matches. Test the whole
     // post-movement roster once so two simultaneous falls cannot depend on seat order.
     if(opt.rule==Classic&&living()<4&&std::all_of(p,p+4,[](const Fighter& f){return f.mode!=0;})){
@@ -221,7 +237,7 @@ void tick(Keys* input){
                 }
                 if(spent)continue;
             }
-            hit(i,s.kind==2?sign(p[i].x-640):s.vx==0?sign(p[i].x-p[s.owner].x):sign(s.vx),damage,damage>=16?121:s.kind==2?66:94,false,s.owner,false,s.kind==3);
+            hit(i,s.kind==2?sign(p[i].x-640):s.vx==0?sign(p[i].x-p[s.owner].x):sign(s.vx),damage,damage>=16?121:s.kind==2?66:94,false,s.owner,false,s.kind==3,&s);
             s.mask|=1<<i;if(s.kind==2)s.life=0;
         }
     }
@@ -229,6 +245,6 @@ void tick(Keys* input){
     gathering=false;resolveContacts();
     if(bossDamage)applyBossHit(bossDamage);
     if(targetClaimed)finishTarget();
-    capture();evaluate();
+    desk::sample();capture();evaluate();course::after();
 }
 

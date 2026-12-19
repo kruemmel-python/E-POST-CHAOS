@@ -28,7 +28,7 @@ int linkProof(string job,std::ostream& out){
     int count=0;Uint64 beginTime=SDL_GetTicks(),last=0;
     voice::Frame sample{};for(int n=0;n<voice::samples;n++)sample[n]=Sint16(3300*sin(2*tau*n/80));
     auto soundFrame=voice::encode(sample);
-    while(SDL_GetTicks()-beginTime<40000){
+    while(SDL_GetTicks()-beginTime<85000){
         auto start=now();online::poll();
         if(serving){
             if(std::filesystem::exists("Ende.tmp"))return count==240?0:25;

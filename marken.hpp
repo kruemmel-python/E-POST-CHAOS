@@ -3,7 +3,7 @@
 // Fixed tie order keeps coincident labels attached to the same player.
 std::array<Point,4> markers(){
     std::array<Point,4> a{Point(0,0),Point(0,0),Point(0,0),Point(0,0)};
-    float top=evTime>205||rule==Chief?99.f:65.f;
+    float top=course::step>=0?112.f:evTime>205||rule==Chief?99.f:65.f;
     for(int i=0;i<4;i++)if(active(i)){
         float x=clamp(p[i].x,30.f,1250.f),y=clamp(p[i].y-126,top,568.f);
         float cost=1e8f;

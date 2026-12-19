@@ -26,7 +26,7 @@ void playMusic(){
     const int bass[]={0,0,5,7,0,3,-2,-5};
     const int lead[]={12,19,15,0,22,19,15,10,12,0,24,19,22,15,12,7};
     int key=scene==Lobby?0:stage;
-    bool intense=scene==Round&&rule==Chief;
+    bool intense=scene==Round&&desk::sheet.peak;
     int n=int(44100*30/(intense?148:116+key*3));
     vector<float> data(n);
     auto pitch=[](int semis){return 110.f*std::pow(2.f,semis/12.f);};
@@ -38,19 +38,27 @@ void playMusic(){
         float hihat=step%2?.016f*sin(a*6301+7*sin(a*3018))*std::exp(-u*19):0;
         float leadSound=(step%8==3?0:.026f)*(sin(a*note)+.33f*sin(a*note*2))*std::exp(-u*3);
         float low=.042f*sin(a*base*(step%4==3?2:1));
-        data[j]=(kick+hihat+leadSound+low)*min(1.f,j/93.f)*min(1.f,(n-j)/465.f);
+        data[j]=viewOptions.value[7]*.1f*(kick+hihat+leadSound+low)*min(1.f,j/93.f)*min(1.f,(n-j)/465.f);
     }
     SDL_PutAudioStreamData(music,data.data(),n*sizeof(float));step=(step+1)%64;
 }
 void tone(float from,float end,float sec,float gain){
-    if(settings::visible||!sound||muted||SDL_GetAudioStreamQueued(sound)>26000)return;
+    if(settings::visible||!sound||muted||!viewOptions.value[6]||SDL_GetAudioStreamQueued(sound)>24000)return;
+    if(gain==.18f&&SDL_GetAudioStreamQueued(sound)>5500)SDL_ClearAudioStream(sound);
     int n=int(sec*44100);
     vector<float> data(n);
     float phase=0;
     for(int i=0;i<n;i++){
         float f=float(i)/n;
         phase+=tau*(from+(end-from)*f)/44100;
-        data[i]=gain*(1-f)*min(1.f,i/115.f)*(sin(phase)+.3f*sin(phase*2));
+        float wave=sin(phase)+.3f*sin(phase*2);
+        if(gain==.18f){
+            float noise=(int(scramble(unsigned(i))%2001)-1000)*.001f;
+            if(from>=680)wave=noise*.8f+.3f*wave;
+            else if(from<210)wave=wave*.8f+noise*.42f;
+            else wave*=f<.23f||f>.5f?1.f:.18f;
+        }
+        data[i]=viewOptions.value[6]*.1f*gain*(1-f)*min(1.f,i/115.f)*wave;
     }
     SDL_PutAudioStreamData(sound,data.data(),n*sizeof(float));
 }
@@ -71,7 +79,9 @@ void padChange(SDL_JoystickID id,bool add){
     for(auto& pad:pads)if(pad && SDL_GetGamepadID(pad)==id){
         if(!add){
             SDL_CloseGamepad(pad);pad=nullptr;
-            if(scene==Round&&!online::client()&&!onlyBots())scene=Pause;
+            bool alive=true;
+            for(int i=0;i<4;i++)if(mode[i]==int(&pad-pads)+4&&council::eligible(i))alive=false;
+            if(scene==Round&&!online::client()&&!onlyBots()&&alive)scene=Pause;
             info("Gamepad getrennt");
         }
         return;
@@ -79,6 +89,15 @@ void padChange(SDL_JoystickID id,bool add){
     if(add)for(auto& pad:pads)if(!pad){pad=SDL_OpenGamepad(id);return;}
 }
 SDL_Keycode mapped(int id){
+    if(settings::visible){
+        if(id==SDL_GAMEPAD_BUTTON_EAST)return SDLK_ESCAPE;
+        if(id==SDL_GAMEPAD_BUTTON_LEFT_SHOULDER||id==SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER)return SDLK_TAB;
+    }
+    if(scene==Lobby&&!settings::visible&&!online::inRoom()&&id==SDL_GAMEPAD_BUTTON_BACK&&(!page||page==1))return SDLK_F9;
+    if(((scene==Lobby&&!page)||scene==Pause||online::panel)&&!settings::visible&&id==SDL_GAMEPAD_BUTTON_LEFT_STICK)return SDLK_O;
+    if(scene==Result&&id==SDL_GAMEPAD_BUTTON_NORTH)return SDLK_F3;
+    if(settings::visible&&id==SDL_GAMEPAD_BUTTON_NORTH)return SDLK_F2;
+    if(scene==Pause&&course::step>=0&&id==SDL_GAMEPAD_BUTTON_WEST)return SDLK_R;
     if(restartAsk){
         if(id==SDL_GAMEPAD_BUTTON_WEST)return SDLK_R;
         if(id==SDL_GAMEPAD_BUTTON_NORTH)return SDLK_N;
@@ -118,6 +137,7 @@ Keys readControls(int m){
 #include "netztest.hpp"
 #include "bildtakt.hpp"
 
+#include "dauerprobe.hpp"
 int play(){
     SDL_SetAppMetadata("E-POST CHAOS",gameVersion,"de.kr.epostchaos");
     if(SDL_getenv("EPOST_TEST"))return testGame();
@@ -126,7 +146,8 @@ int play(){
     if(!smoke)FreeConsole();
     rng.seed((unsigned)SDL_GetPerformanceCounter());
     if(!SDL_Init(SDL_INIT_VIDEO|SDL_INIT_GAMEPAD))return 1;
-    if(!smoke){
+    if(!endurance::open())return 9;
+    if(!smoke&&!endurance::duration){
         if(char* dir=SDL_GetPrefPath("KR","EPostChaos")){
             saveFile=std::filesystem::path(reinterpret_cast<const char8_t*>(dir))/"Stempelpass.txt";SDL_free(dir);readBook();
             bindings::file=saveFile.parent_path()/"Tasten.txt";bindings::load();
@@ -137,7 +158,7 @@ int play(){
     SDL_GetDisplayUsableBounds(SDL_GetPrimaryDisplay(),&bounds);
     int w=min(1280,min(bounds.w-60,(bounds.h-88)*16/9));
     if(!SDL_CreateWindowAndRenderer("E-POST CHAOS - Feierabend oder Eskalation!",w,w*9/16,
-          SDL_WINDOW_RESIZABLE|(smoke?SDL_WINDOW_HIDDEN:0),&win,&r)){
+          SDL_WINDOW_RESIZABLE|(smoke||endurance::duration?SDL_WINDOW_HIDDEN:0),&win,&r)){
         SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR,"E-POST CHAOS",SDL_GetError(),nullptr);
         SDL_Quit();return 2;
     }
@@ -164,7 +185,7 @@ int play(){
     double lag=0;
     int step=0;
     while(!quit){
-        clock.beforeInput();
+        clock.beforeInput();endurance::update();
         if(smoke&&step==0){
             for(auto key:{SDLK_F12,SDLK_RETURN,SDLK_X,SDLK_F2}){
                 SDL_Event e{};e.type=SDL_EVENT_KEY_DOWN;e.key.key=key;
@@ -225,11 +246,18 @@ int play(){
                     break;
                 case SDL_EVENT_GAMEPAD_BUTTON_DOWN:
                     if(bindings::visible&&bindings::waiting){bindings::assign(e.gbutton.button,true);break;}
-                    if(scene!=Round||e.gbutton.button==SDL_GAMEPAD_BUTTON_START)command(mapped(e.gbutton.button));
+                    if(scene==Round){
+                        bool spectator=false;
+                        for(int i=0;i<4;i++)if(mode[i]>=4&&mode[i]<=7&&pads[mode[i]-4]&&
+                            SDL_GetGamepadID(pads[mode[i]-4])==e.gbutton.which&&council::eligible(i))spectator=true;
+                        if(spectator)break;
+                        if(course::step>=0&&e.gbutton.button==SDL_GAMEPAD_BUTTON_BACK)command(SDLK_TAB);
+                        if(e.gbutton.button==SDL_GAMEPAD_BUTTON_START)command(SDLK_ESCAPE);
+                    }else command(mapped(e.gbutton.button));
                     break;
             }
         }
-        headset();
+        if(!endurance::duration)headset();
         while(lag>=dt){
             Keys keys[4]{};
             for(int i=0;i<4;i++){
@@ -249,10 +277,10 @@ int play(){
             Keys guest=local;
             guest.jump&=!previousGuest.jump;guest.hit&=!previousGuest.hit;guest.special&=!previousGuest.special;
             previousGuest=local;
-            if(settings::visible||(!smoke&&SDL_GetKeyboardFocus()!=win)){std::fill_n(keys,4,Keys{});guest={};}
+            if(settings::visible||endurance::duration||(!smoke&&SDL_GetKeyboardFocus()!=win)){std::fill_n(keys,4,Keys{});guest={};}
             online::advance(keys,guest);lag-=dt;
         }
-        speaker.update();playMusic();render();
+        flushBook();speaker.update();playMusic();render();
         if(smoke){
             if(step==0&&(bindings::visible||bindings::current[0]!=SDL_SCANCODE_X))return 7;
             if(step==4)frame=10;
@@ -271,7 +299,7 @@ int play(){
         auto used=end-now;
         if(used<8000000)SDL_DelayNS(8000000-used);
     }
-    settings::close();online::shutdownNet();
+    flushBook();settings::close();online::shutdownNet();
     if(!smoke&&!settings::file.empty())settings::saveProfile();
     if(music)SDL_DestroyAudioStream(music);
     if(sound)SDL_DestroyAudioStream(sound);
