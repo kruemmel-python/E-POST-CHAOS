@@ -23,7 +23,9 @@ void trophy(float x,float y){
     box(x-31,y-35,62,7,milk);star(x,y-11,14,ink,5);
     box(x-26,y+30,52,10,ink);box(x-22,y+29,44,5,gold);
 }
+#include "modimaschinen.hpp"
 void machineSprite(int type,float x,float y,bool hurt=false){
+    if(type>=7&&type<=14){factoryUnit(type,x,y,hurt);return;}
     if(type==6){actor(devId,x,y+55,1.22f,x<640?1:-1,0,0,0,hurt);return;}
     C color=hurt?milk:type==5?0x57ffdf:type==2?0xd89ffe:type==3?0xff9760:gold;
     oval(x,y+55,47,9,ink,93);
@@ -72,16 +74,28 @@ string moveName(){
         {"Milchschaumwelle","Espressohagel","Dampfdüse"},
         {"Kündigungsstempel","Eilzustellung","Sitzungsmarathon"},
         {"Spiegelkopie","Plattform-Hack","Kopierte Angriffe"},
-        {"Doppelklick","Maus-Stempel","Systemneustart"}
+        {"Doppelklick","Maus-Stempel","Systemneustart"},
+        {"Tonerwolke","Dauerauftrag","Papierwand"},
+        {"Zustellregen","Paketwurf","Expresslandung"},
+        {"Abmahnung","Bürowelle","Doppelte Fehlzeit"},
+        {"Dreifachstempel","Gehaltsregen","Stresszulage"},
+        {"Kernwelle","Funkenflug","Überhitzung"},
+        {"Codeverschiebung","Kompilierfehler","Update-Pakete"},
+        {"Leistungsdruck","Systemwechsel","Digitale Kopie"},
+        {"Antrag abgelehnt","Aktensturz","Bürowelle"}
     };
     auto& d=run.shift;
     if(!d.boss)return d.wave%4==1?"Papierregen":d.wave%4==3?"Bodenstempel":"Stoßwelle";
-    return hints[d.boss][run.chief.action];
+    return hints[d.boss][clamp(run.chief.action,0,2)];
 }
 string teamName(int teamId){return teamId?"TEAM B":"TEAM A";}
+#include "modistage.hpp"
+#include "modibild110.hpp"
 void backdrop(){
     if(rule<Cup)return;
     auto& d=run.shift;
+    if(secretRoom()){archive();return;}
+    objectiveArt();
     if(battle()){
         auto& b=run.chief;
         if(b.cycle>=70){
@@ -108,9 +122,15 @@ void hud(){
     string left=rules[rule],right=durationText(limit-frame);
     string center=goals[rule],hint;
     if(rule==Story){
+        if(blackout()){
+            left="Betriebsstillstand   "+to_string(d.mission+1)+" / 15";
+            center=seasonTwo[d.mission].name;hint=eventGoal(d.mission);
+            if(!d.boss)right=to_string(run.count)+" / "+to_string(storyTargets())+"     "+right;
+        }else{
         left=d.mission==10?"Zugabe":"Kapitel "+to_string(d.mission+1)+" / 10";
         center=chapters[d.mission];hint=storyGoal(d.mission);
         if(!d.boss)right=to_string(run.count)+" / "+to_string(goalCount[d.mission])+"     "+right;
+        }
     }
     if(rule==Night)left+="   /   Welle "+to_string(d.wave);
     if(battle()){
@@ -134,7 +154,7 @@ void hud(){
         else if(d.owner>=0||!d.lock)parcel(d.x,d.y,19);
         if(!escort())center="A    "+to_string(d.score[0])+"    :    "+to_string(d.score[1])+"    B     /     bis 5";
     }
-    if(terminals()&&!d.lock&&frame>0){
+    if((secretRoom()||(terminals()&&!d.lock))&&frame>0){
         star(run.tx,run.ty,40,gold,11,t);disc(run.tx,run.ty,26,26,ink);
         disc(run.tx,run.ty,22,22,red);envelope(run.tx,run.ty,27);
     }
@@ -148,6 +168,7 @@ void hud(){
         hint="Bei 100 % mit Block + Ladeschlag gemeinsam angreifen.";
     }
     if(rule==Sandbox)center=d.custom.infinite?"Unbegrenzte Leben   /   K. o. minus Stürze":"Bis zum letzten Leben";
+    if(rule>=Zombie||blackout())extendedHUD(left,center,right,hint);
     if(hideGameHUD)return;
     if(sides(rule)||rule==Chair||rule==Roulette){
         int n=0,j=0;for(auto& f:p)n+=f.mode!=0;
@@ -175,6 +196,7 @@ string ending(int signatures){
     if(signatures>=4)return "Waffenstillstand! P.O.S.T. stempelt jetzt selbst um 16 Uhr aus.";
     return "System gelöscht! Morgen wird wieder alles von Hand sortiert.";
 }
+#include "modipodest.hpp"
 bool result(){
     if(rule<Cup)return false;
     auto& d=run.shift;
@@ -188,7 +210,7 @@ bool result(){
         else if(winner>=0){sub=roundName(d.roundSize)+" geschafft!";next="Zum Turnierbaum";}
         else sub="Leben, Stress und Treffer gleich. Das Duell wird wiederholt.";
     }
-    if(rule==Story){
+    if(rule==Story&&!blackout()){
         title=run.passed?(d.mission==9?"FEIERABEND!":"Einsatz geschafft!"):"Frist verpasst!";
         sub=chapters[d.mission]+"    /    "+to_string(d.signatures)+" Unterschriften";
         if(run.passed&&d.mission==9)sub=ending(d.signatures);
@@ -204,11 +226,8 @@ bool result(){
         title=winner==d.hidden?"Sabotage geglückt!":"Das Team gewinnt!";
         sub=d.hidden<4?"Der Saboteur war P"+to_string(d.hidden+1)+"   "+wardrobe::nameFor(p[d.hidden].k):"Die Rolle bleibt geheim.";
     }
-    if(winner>=0){
-        star(640,163,113,gold,13,t*.18f);
-        personnel::pose(p[winner].k,640,244,1.52f,outfit(winner));
-        if(rule==Cup&&d.charge)trophy(758,167);
-    }else{star(640,163,111,red,10,t*.25f);envelope(640,163,119);}
+    modeReport(title,sub,next);
+    podium();costPanel();
     stripe(165,252,938,69,ink);label(title,640,286,47,milk,0,-1,873);
     stripe(92,326,1086,43,ink);label(sub,640,347,22,gold,1,0,1040);
     int n=0,j=0;for(auto& f:p)n+=f.mode!=0;
@@ -219,6 +238,10 @@ bool result(){
         label(to_string(a.kos)+" K. o.   /   "+to_string(a.falls)+" Stürze",x,455,17,milk,1);
         string data=rule==Chair?to_string(a.points)+" s Amtszeit":rule==Roulette?to_string(a.points)+" Punkte":
             rule==Heist||rule==Football||terminals()||escort()?to_string(a.points)+" Aktionen":to_string(a.hits)+" Treffer";
+        if(rule==Precision||rule==Canteen||rule==Forklift||rule==Dice)
+            data=rule==Precision?to_string(a.points)+" / 10 Ziele":rule==Canteen?timeStamp(a.points):rule==Forklift?to_string(a.points)+" / 3 Runden":to_string(a.points)+" Punkte";
+        if(rule==Detective)data=to_string(d.field.marker[i])+" / 2 Hinweise";
+        if(rule==Royale)data=p[i].hp?"Im Kreis":"Ausgeschieden";
         label(data,x,491,21,gold,1);
     }
     if(!preview&&!online::client()&&(loadError||writeError))label("Schichtfolge nicht gespeichert",640,533,18,red,1);

@@ -111,6 +111,14 @@ void drawRound(){
     if(viewOptions.calm()||!viewOptions.value[3])origin={};
     tr=origin;
     if(stage)room();else hall();
+    if(display::activeFX(display::Crowd)){
+        for(int j=0;j<20;j++){
+            float x=j<10?20+13*j:1260-13*(j-10),y=462+17*(j%3)+sin(t*(desk::sheet.peak?12:4)+j)*7;
+            C c=tags[j%4];box(x-8,y,17,37,ink);oval(x,y-6,10,12,ink);
+            line(x-7,y+6,x-13,y-13,5,ink);line(x+6,y+6,x+12,y-19,4,c);
+            box(x-8,y-9,16,4,c);
+        }
+    }
     stageObjects();modi::backdrop();floorWarnings();
     if(drop.id>=0)drawItem();
     for(auto& s:shots){
@@ -133,9 +141,16 @@ void drawRound(){
         else if(s.kind==6)star(s.x,s.y,42,red,9,t*8);
         else {line(s.x-s.vx*.085f,s.y,s.x,s.y,6,gold);envelope(s.x,s.y,39,s.kind==7?gold:milk);}
     }
-    for(int i=0;i<4;i++)if(active(i)){
+    for(int i=0;i<4;i++)if(active(i)&&!modi::onWheels()&&!modi::invisible(i)){
         auto& f=p[i];float x=f.x,y=f.y;
-        if(f.ground>=0)oval(x,y-1,39,6,ink,130);
+        if(display::activeFX(display::Shadows)){
+            float floor=535;
+            for(auto d:decks)if(x>=d.x&&x<=d.x+d.w&&d.y>=y-1)floor=min(floor,d.y);
+            oval(x,floor,clamp(39-(floor-y)/10,12.f,39.f),6,ink,119);
+        }
+        if(display::activeFX(display::Reflections)&&f.ground==0){
+            oval(x,554,22,6,roles[f.k].color,106);oval(x,565,14,4,roles[f.k].color,74);
+        }
         if(f.guarding){oval(x,y-50,60,65,tags[i],130);oval(x,y-50,55,60,ink,70);}
         if(f.move==6&&f.attack>24){
             oval(x,y-48,62+(42-f.attack)*2,66,roles[f.k].color,84);
@@ -233,13 +248,13 @@ void drawRound(){
         stripe(205,580,870,31,ink);
         label("Schlag   /   Block + Schlag wirft   /   Zweimal springen   /   Spezial am Rand rettet   /   F1 Hilfe",640,595,17,gold,1,0,821);
     }
-    if(frame<0&&course::step<0)poster(opt.rule==Tour?orders[chapter]:goals[rule],640,553,24,milk,-2,3);
-    for(int i=0;i<4;i++)if(active(i)){
+    if(frame<0&&course::step<0)poster(opt.rule==Tour?orders[chapter]:modi::blackout()?"Befreit die Firma aus den Fängen von PLUS 300!":goals[rule],640,553,24,milk,-2,3);
+    for(int i=0;i<4;i++)if(active(i)&&!modi::onWheels()&&!modi::invisible(i)){
         float xx=marks[i].x,yy=marks[i].y;
         if(abs(xx-p[i].x)>5||abs(yy-p[i].y+126)>5)
             line(xx,yy,clamp(p[i].x,0.f,1280.f),clamp(p[i].y-96,42.f,574.f),2,tags[i]);
     }
-    for(int i=0;i<4;i++)if(active(i)){
+    for(int i=0;i<4;i++)if(active(i)&&!modi::onWheels()&&!modi::invisible(i)){
         float xx=marks[i].x,yy=marks[i].y;
         poly(ink,{{xx-9,yy+11},{xx+9,yy+11},{xx,yy+20}});
         stripe(xx-25,yy-14,44,28,ink,6);stripe(xx-22,yy-11,38,22,tags[i],6);

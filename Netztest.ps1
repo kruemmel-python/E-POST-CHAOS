@@ -57,10 +57,18 @@ try {
     $clients=foreach ($job in 'Spieler','TribuneA','TribuneB') {Start-EPostTestPeer $job}
     foreach($participant in $clients){Wait-EPostPeer $participant Raumgast}
     Wait-EPostPeer $room Raumhost
+    Wait-EPostPeer (Start-EPostTestPeer Studio) Studio
+    $initial=Start-EPostTestPeer TauschHost
+    Wait-EPostSignal Tausch.tmp
+    $replacement=Start-EPostTestPeer TauschA
+    $follower=Start-EPostTestPeer TauschB
+    Wait-EPostPeer $initial TauschHost
+    Wait-EPostPeer $replacement TauschA
+    Wait-EPostPeer $follower TauschB
     Get-ChildItem "$dir/Netz-*.txt" | ForEach-Object { $_.Name; Get-Content $_ } | Set-Content "$TestsDir/Netztest.txt" -Encoding UTF8
     Get-Content "$TestsDir/Netztest.txt"
 } finally {
-    foreach ($file in 'Vorher.tmp','Aktuell.tmp','Raum8.tmp'){
+    foreach ($file in 'Vorher.tmp','Aktuell.tmp','Raum8.tmp','Tausch.tmp'){
         $path=Join-Path $dir $file
         if(Test-Path -LiteralPath $path){Remove-Item -LiteralPath $path}
     }

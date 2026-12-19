@@ -4,28 +4,56 @@ bool visible=false,enabled=false,retro=false;
 int tab=0,pick=0,secret=0;
 float entered=0;
 constexpr int count=7;
-const char* sections[]={"SPIELEN","EXTRAS","ZENTRALE"};
+const char* sections[]={"SPIELEN","EXTRAS","ZENTRALE","FIRMA"};
 const char* entries[][count]={
     {"Schnellspiel","Operation Feierabend","Firmenpokal","Nachtschicht","Online spielen","Alle Spielmodi","Erster Arbeitstag"},
     {"Personalakten","Mitarbeiterausweis","Firmenzeitung","Erfolge","Figureneditor","Arena-Werkstatt","Replay-Studio"},
-    {"Einstellungen","Tastenbelegung","Jukebox","Bild & Sprache","Handbuch","Entwickler","Beenden"}
+    {"Einstellungen","Tastenbelegung","Jukebox","Bild & Sprache","Handbuch","Entwickler","Beenden"},
+    {"Firmenrundgang","Statistikbüro","Sammelkarten","Karriere & Aufträge","Firmenwahnsinn","Mod-Verwaltung","Technik & Sicherung"}
 };
 const char* tips[][count]={
     {"Plätze besetzen und loslegen","Zehn Kapitel bis zur Freiheit","Turnier mit bis zu 32 Teilnehmern","Welle für Welle gegen die Maschinen","Gemeinsam im Netzwerk","Regeln und Arenen wählen","Von der ersten Übung zum Sieg"},
     {"Training und Ausrüstung","Profil wechseln und Karriere ansehen","Das war eure letzte Schicht","Alle Trophäen im Überblick","Eigene Kollegen gestalten","Plattformen, Fallen und Versand","Szenen sichten und Clips exportieren"},
-    {"Audio, Mikrofon und Effekte","Zwei Tastaturen und Gamepad","Der Soundtrack zur Spätschicht","Darstellung, Kommentar und Updates","Bebilderte Spielanleitung","Ralf Krümmel und seine Forschung","Jetzt wirklich Feierabend machen"}
+    {"Audio, Mikrofon und Effekte","Zwei Tastaturen und Gamepad","Der Soundtrack zur Spätschicht","Darstellung, Kommentar und Updates","Bebilderte Spielanleitung","Ralf Krümmel und seine Forschung","Jetzt wirklich Feierabend machen"},
+    {"Zwölf Türen und die ganze Belegschaft","Spielbilanz, Heatmap und Export","Vier Editionen und ein Tauschschalter","Wochenziele und Büroausstattung","Den Laden am Laufen halten","Eigene Kampagnen spielen","Ausgabe, Sprache, Effekte und Spielstände"}
 };
-void enter(){visible=true;entered=t;secret=0;}
+string keys,caption;
+int prints=0;
+float hideUntil=0,displayUntil=0;
+void enter(){visible=true;entered=t;secret=0;keys.clear();}
+void reveal(string text){caption=text;displayUntil=t+3;tone(441,880,.19f);}
 void dispatch(int n);
+void reward();
+bool special(SDL_Keycode k){
+    if(k>=SDLK_A&&k<=SDLK_Z)keys+=char('A'+k-SDLK_A);
+    else if(k>=SDLK_0&&k<=SDLK_9)keys+=char('0'+k-SDLK_0);
+    else{keys.clear();return false;}
+    if(keys.size()>10)keys.erase(0,1);
+    if(keys.ends_with("TATARUS")){visible=false;dispatch(19);research=true;}
+    else if(keys.ends_with("KR")){dispatch(26);keys.clear();}
+    else if(keys.ends_with("404"))hideUntil=t+2;
+    else if(keys.ends_with("1337")){reward();reveal("Hacker-Kostüm freigeschaltet!");}
+    else if(keys.ends_with("42"))reveal("Die Antwort liegt in der Personalabteilung.");
+    else if(keys.ends_with("TA")||keys.ends_with("TAT")||keys.ends_with("TATA")||keys.ends_with("TATAR")||keys.ends_with("TATARU"))return true;
+    else return false;
+    keys.clear();return true;
+}
 void point(float x,float y,bool press){
+    if(press){
+        entered=t;
+        if(x>1070&&x<1240&&y>=268&&y<403){if(++prints%10==0)reveal("Drucker im Urlaub. Vertretung ebenfalls.");return;}
+        if(x>=935&&x<1210&&y>=404&&y<=545){reveal("Ralf programmiert gerade den nächsten Bug.");return;}
+        if(x>802&&x<1010&&y>=660){dispatch(21);return;}
+    }
     if(y>=174&&y<226&&x>=52&&x<577){
-        if(press){tab=clamp(int(x-52)/175,0,2);pick=0;}
+        if(press){tab=clamp(int(x-52)/131,0,3);pick=0;}
     }else if(x>=49&&x<=575&&y>=234&&y<234+count*54){
         pick=int(y-234)/54;
         if(press)dispatch(tab*count+pick);
     }
 }
 void key(SDL_Keycode k){
+    entered=t;if(special(k))return;
     const SDL_Keycode code[]={SDLK_R,SDLK_E,SDLK_T,SDLK_R,SDLK_O};
     if(k==code[secret]){
         if(++secret==5){retro=!retro;secret=0;tone(330,940,.22f);}
@@ -35,10 +63,11 @@ void key(SDL_Keycode k){
     if(k==SDLK_UP||k==SDLK_W)pick=(pick+count-1)%count;
     else if(k==SDLK_DOWN||k==SDLK_S)pick=(pick+1)%count;
     else if(k==SDLK_TAB||k==SDLK_RIGHT||k==SDLK_LEFT||k==SDLK_A||k==SDLK_D){
-        tab=(tab+((k==SDLK_LEFT||k==SDLK_A)?2:1))%3;pick=0;
+        tab=(tab+((k==SDLK_LEFT||k==SDLK_A)?3:1))%4;pick=0;
     }else if(k==SDLK_RETURN||k==SDLK_SPACE)dispatch(tab*count+pick);
     else if(k==SDLK_ESCAPE){if(tab==2&&pick==6)quit=true;else{tab=2;pick=6;}return;}
     else if(k==SDLK_O)dispatch(14);
+    else if(k==SDLK_F10)dispatch(21);
     else if(k==SDLK_F5)dispatch(4);
     else if(k==SDLK_F9)dispatch(6);
     else if(k==SDLK_F2)dispatch(5);
@@ -52,6 +81,10 @@ void key(SDL_Keycode k){
     tone(370,490,.04f,.05f);
 }
 void draw(){
+    if(t<hideUntil){box(0,0,1280,720,ink);poster("404",640,315,121,gold);label("Menü nicht gefunden",640,450,40,milk);return;}
+    SYSTEMTIME now;GetLocalTime(&now);
+    bool friday=now.wDayOfWeek==5&&now.wHour==15&&now.wMinute==59;
+    bool monday=now.wDayOfWeek==1&&now.wHour==6;
     const C orange=0xff7946,sky=0x203858,mint=0x56ebce;
     const float clock=viewOptions.calm()?0:t;
     const bool strike=t-entered>80;
@@ -76,7 +109,7 @@ void draw(){
     box(550,379,740,241,0x262844);box(550,382,740,6,orange);
     for(int j=0;j<10;j++)line(930,369,349+j*128,625,3,sky);
     for(int y:{413,450,513,588})box(560,y,720,3,sky);
-    float walker=std::fmod(clock*63,820.f);
+    float walker=std::fmod(clock*(friday?380:63),820.f);
     actor(2,1330-walker,421,.76f,-1,sin(clock*10),0,0);
     // Printer, service panel and flying sheets
     box(1073,314,165,146,ink);box(1079,320,153,124,0x8db5cb);
@@ -103,7 +136,7 @@ void draw(){
     }
     for(int j=0;j<5;j++)parcel(560+std::fmod(clock*92+177*j,880.f),541,24);
     stripe(737,80,413,58,ink,18);
-    label(strike?"STREIK! KEINE ÜBERSTUNDEN!":retro?"RETRO-SCHICHT":phase>11?"FACH 3 ÖFFNEN!":"DIE LETZTE SCHICHT",952,109,35,gold,2,0,391);
+    label(t-entered>=600?"BETRIEBSVERSAMMLUNG":friday?"15:59   /   ALLE RAUS!":monday?"MONTAG   /   300 % STRESS":strike?"STREIK! KEINE ÜBERSTUNDEN!":retro?"RETRO-SCHICHT":phase>11?"FACH 3 ÖFFNEN!":"DIE LETZTE SCHICHT",952,109,35,gold,2,0,391);
     if(strike){box(756,411,12,110,ink);stripe(656,392,214,58,milk);label("FEIERABEND!",770,421,36,red);}
     poly(ink,{{0,0},{659,0},{568,660},{0,660}});
     line(656,0,565,659,8,gold);
@@ -111,7 +144,7 @@ void draw(){
     label("E-POST",172,93,85,milk,0,-3);
     label("CHAOS",410,86,92,gold,0,-3);
     label("FEIERABEND ODER ESKALATION!",282,144,19,pale,1);
-    for(int i=0;i<3;i++){stripe(54+i*175,176,166,43,i==tab?gold:0x303653,6);label(sections[i],139+i*175,197,18,i==tab?ink:milk,1);}
+    for(int i=0;i<4;i++){stripe(54+i*131,176,122,43,i==tab?gold:0x303653,6);label(sections[i],115+i*131,197,16,i==tab?ink:milk,1);}
     for(int i=0;i<count;i++){
         float y=235+54*i;bool hot=pick==i;
         stripe(52,y,hot?519:503,48,hot?red:0x252a47,8);
@@ -123,6 +156,10 @@ void draw(){
     label(tips[tab][pick],299,637,18,gold,1,0,506);
     box(0,659,1280,61,0x0b1021);box(0,659,1280,2,0x3e4563);
     label("← →   Bereich        ↑ ↓   Auswahl        ENTER   Öffnen        F6   KI-Partie",395,690,18,milk,1);
-    label("E-POST   /   1.0.0",1167,690,18,mint,1);
+    if(displayUntil>t){
+        stripe(625,266,605,91,ink);label(caption,927,310,24,gold,1,0,551);
+    }
+    label("F10   Rundgang",904,690,18,gold,1);
+    label("E-POST   /   1.1.0",1167,690,18,mint,1);
 }
 }

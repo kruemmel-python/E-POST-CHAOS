@@ -24,25 +24,35 @@ void playMusic(){
     static int step=0,lastTrack=-1;
     bool listen=hub::panel==16;
     if(settings::visible||(!opt.music&&!listen)||muted||scene==Pause){SDL_ClearAudioStream(music);return;}
-    const int playlist[]={0,1,4,3,2,5,0,0,1,7,3,5,2,2,9,7,6,4,8};
+    const int playlist[]={0,1,4,3,2,5,0,0,1,7,3,5,2,2,9,7,6,4,8,10,11,12,13,14,15,16,17,18,19};
+    static_assert(std::size(playlist)==arenaCount);
     int key=listen?hub::track:scene==Lobby?0:scene==Result?9:rule==Chief?8:
-        stage==6?clamp(run.custom[3],0,9):playlist[stage];
+        frame<0?20+p[0].k%5:
+        stage==6?clamp(run.custom[3],0,24):playlist[stage];
     if(key!=lastTrack){step=0;lastTrack=key;SDL_ClearAudioStream(music);}
     if(SDL_GetAudioStreamQueued(music)>16000)return;
-    const int tempo[]={124,105,143,97,128,112,151,134,92,118};
+    const int tempo[]={124,105,143,97,128,112,151,134,92,118,117,166,123,136,140,110,126,150,95,137,156,119,123,99,148};
     const int bass[][4]={{0,5,7,3},{0,-2,3,5},{0,0,6,5},{0,3,-2,-5},{0,7,6,2},
-        {0,4,7,9},{0,-1,-5,2},{0,5,9,7},{0,-5,1,3},{0,7,5,4}};
+        {0,4,7,9},{0,-1,-5,2},{0,5,9,7},{0,-5,1,3},{0,7,5,4},
+        {0,4,7,5},{0,-5,2,-1},{0,7,5,7},{0,-3,5,10},{0,-5,-3,-2},{0,2,4,5},{0,3,-2,7},{0,7,3,2},
+        {0,-2,-4,-5},{0,5,4,7},{0,1,6,5},{0,3,5,-2},{0,4,5,9},{0,2,3,-5},{0,7,10,5}};
     const int lead[][8]={{12,19,15,0,22,19,15,10},{12,16,19,24,21,19,14,16},{0,12,15,13,0,19,13,15},
         {19,15,12,0,10,7,10,12},{24,19,0,12,18,14,12,19},{12,12,16,19,21,0,16,14},
-        {12,13,19,18,13,24,18,7},{19,21,24,19,26,24,21,24},{7,12,0,13,19,15,12,7},{12,19,24,23,21,16,19,24}};
+        {12,13,19,18,13,24,18,7},{19,21,24,19,26,24,21,24},{7,12,0,13,19,15,12,7},{12,19,24,23,21,16,19,24},
+        {12,0,16,19,0,24,21,19},{7,12,7,13,7,15,13,7},{19,19,21,24,0,21,19,16},
+        {12,10,0,12,15,19,0,17},{24,19,15,10,7,10,15,19},{16,19,24,0,19,16,14,0},
+        {15,12,19,0,22,17,15,12},{12,24,0,22,19,0,14,15},{24,0,23,19,21,0,19,16},
+        {19,12,19,14,19,16,17,19},{12,13,18,24,12,13,18,0},{12,0,12,15,17,0,19,22},
+        {16,19,21,24,19,21,24,28},{7,10,14,15,14,10,12,0},{24,22,19,0,19,17,12,10}};
+    static_assert(std::size(tempo)==25&&std::size(bass)==25&&std::size(lead)==25);
     bool intense=scene==Round&&(desk::sheet.peak||(limit>frame&&limit-frame<900));
-    int n=int(44100*30/(tempo[key]+intense*22));
+    int n=int(44100*30/((hub::firm::modded?hub::mods::activePack().bpm:tempo[key])+intense*22));
     vector<float> data(n);
     auto pitch=[](int semis){return 110.f*std::pow(2.f,semis/12.f);};
     int hero=scene==Lobby||listen?0:p[0].k;
     int root=bass[key][step/8%4]+key%5-3;
     float base=pitch(root);
-    int motif=lead[key][(step+hero%8)%8];
+    int motif=hub::firm::modded?hub::mods::activePack().lead[step%8]:lead[key][(step+hero%8)%8];
     float note=pitch(root+motif+12+hero/8);
     for(int j=0;j<n;j++){
         float u=float(j)/n,a=j*tau/44100.f;
@@ -87,7 +97,7 @@ void headset(){
     bool shortcut=!voice::automatic&&pressed&&(SDL_GetModState()&(SDL_KMOD_CTRL|SDL_KMOD_ALT|SDL_KMOD_GUI));
     bool focus=SDL_GetKeyboardFocus()==win&&!shortcut&&!quit&&!bindings::visible;
     bool room=online::state==online::Guest||(online::host()&&online::people()>0);
-    voice::capture(room&&!online::viewer&&(!online::teamOnly||online::inTeamGame())&&(!online::host()||online::people()>online::observerCount()),focus,pressed||padHeld,online::sendAudio);
+    voice::capture(room&&online::canTalk(),focus,pressed||padHeld,online::sendAudio);
 }
 void padChange(SDL_JoystickID id,bool add){
     for(auto& pad:pads)if(pad && SDL_GetGamepadID(pad)==id){
@@ -103,6 +113,12 @@ void padChange(SDL_JoystickID id,bool add){
     if(add)for(auto& pad:pads)if(!pad){pad=SDL_OpenGamepad(id);return;}
 }
 SDL_Keycode mapped(int id){
+    if(portal::visible||hub::panel>=22||modi::visible||atelier::visible){
+        if(id==SDL_GAMEPAD_BUTTON_BACK)return SDLK_ESCAPE;
+        if(id==SDL_GAMEPAD_BUTTON_NORTH)return atelier::visible?SDLK_F2:SDLK_F6;
+        if(id==SDL_GAMEPAD_BUTTON_LEFT_STICK)return SDLK_F10;
+        if(id==SDL_GAMEPAD_BUTTON_RIGHT_STICK)return SDLK_X;
+    }
     if(settings::visible){
         if(id==SDL_GAMEPAD_BUTTON_EAST)return SDLK_ESCAPE;
         if(id==SDL_GAMEPAD_BUTTON_LEFT_SHOULDER||id==SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER)return SDLK_TAB;
@@ -136,6 +152,7 @@ SDL_Keycode mapped(int id){
         default:return 0;
     }
 }
+#include "steuergriffe.hpp"
 Keys readControls(int m){
     const bool* b=SDL_GetKeyboardState(nullptr);
     if(m==1||m==2)return bindings::keyboard(m-1,b);
@@ -210,6 +227,7 @@ int play(){
     Uint64 last=SDL_GetTicksNS();
     double lag=0;
     int step=0;
+    int stickH=0,stickV=0;
     while(!quit){
         clock.beforeInput();endurance::update();
         if(smoke&&step==0){
@@ -232,7 +250,7 @@ int play(){
         Uint64 now=SDL_GetTicksNS();
         double elapsed=min(.1,double(now-last)*1e-9);last=now;
         if(scene!=Pause)t+=elapsed;
-        lag+=elapsed*modi::rate();
+        lag+=elapsed*modi::rate()*hub::cinema::speed();
         online::poll();
         if(scene!=Lobby)biography=false;
         if(scene!=Lobby&&scene!=Pause)bindings::visible=false;
@@ -271,6 +289,17 @@ int play(){
                 case SDL_EVENT_GAMEPAD_ADDED:padChange(e.gdevice.which,true);break;
                 case SDL_EVENT_GAMEPAD_REMOVED:padChange(e.gdevice.which,false);break;
                 case SDL_EVENT_GAMEPAD_AXIS_MOTION:
+                    if(scene==Lobby&&hub::panel!=22&&!bindings::visible&&
+                        (e.gaxis.axis==SDL_GAMEPAD_AXIS_LEFTX||e.gaxis.axis==SDL_GAMEPAD_AXIS_LEFTY)){
+                        bool vertical=e.gaxis.axis==SDL_GAMEPAD_AXIS_LEFTY;
+                        auto& lastDirection=vertical?stickV:stickH;
+                        if(abs(e.gaxis.value)<9000)lastDirection=0;
+                        if(abs(e.gaxis.value)>19999){
+                            int direction=e.gaxis.value>0?1:-1;
+                            if(lastDirection!=direction)command(vertical?(direction>0?SDLK_DOWN:SDLK_UP):(direction>0?SDLK_RIGHT:SDLK_LEFT));
+                            lastDirection=direction;
+                        }
+                    }
                     if(bindings::visible&&bindings::waiting&&e.gaxis.value>20000){
                         if(e.gaxis.axis==SDL_GAMEPAD_AXIS_LEFT_TRIGGER)bindings::assign(bindings::lt,true);
                         if(e.gaxis.axis==SDL_GAMEPAD_AXIS_RIGHT_TRIGGER)bindings::assign(bindings::rt,true);
@@ -294,10 +323,7 @@ int play(){
             Keys keys[4]{};
             for(int i=0;i<4;i++){
                 Keys k=readControls(mode[i]);
-                keys[i]=k;
-                keys[i].jump=k.jump&&!previous[i].jump;
-                keys[i].hit=k.hit&&!previous[i].hit;
-                keys[i].special=k.special&&!previous[i].special;
+                keys[i]=griffe::read(i,k,previous[i]);
                 previous[i]=k;
             }
             Keys local=readControls(1);
@@ -306,11 +332,10 @@ int play(){
                 local.jump|=g.jump;local.hit|=g.hit;local.special|=g.special;
                 local.guard|=g.guard;local.heavy|=g.heavy;
             }
-            Keys guest=local;
-            guest.jump&=!previousGuest.jump;guest.hit&=!previousGuest.hit;guest.special&=!previousGuest.special;
+            Keys guest=griffe::read(4,local,previousGuest);
             previousGuest=local;
             if(settings::visible||endurance::duration||(!smoke&&SDL_GetKeyboardFocus()!=win)){std::fill_n(keys,4,Keys{});guest={};}
-            hub::previous();online::advance(keys,guest);studio::record();hub::finish();lag-=dt;
+            hub::previous();academy::local=!online::inRoom()&&!customSession;online::advance(keys,guest);hub::mods::advance();hub::cinema::tickFX();if(!customSession)studio::record();hub::finish();lag-=dt;
         }
         flushBook();modi::update();hub::update(elapsed);speaker.update();playMusic();hub::renderFrame(lag/dt);
         if(smoke){
@@ -327,10 +352,11 @@ int play(){
         auto submitted=SDL_GetTicksNS();
         const bool shown=SDL_RenderPresent(r);
         auto end=SDL_GetTicksNS();
-        if(shown)clock.presented(now,submitted,end);else clock.refresh();
+        if(shown)clock.presented(now,submitted,end);else{hub::tech::log(SDL_GetError());clock.refresh();}
         auto used=end-now;
         Uint64 minimum=clock.synced&&clock.period?min<Uint64>(8000000,clock.period*8/10):8000000;
-        if(used<minimum)SDL_DelayNS(minimum-used);
+        if(hub::tech::cap)minimum=1000000000ULL/hub::tech::limits[hub::tech::cap];
+        if(used<minimum)SDL_DelayPrecise(minimum-used);
     }
     hub::shutdown();flushBook();settings::close();online::shutdownNet();
     if(!smoke&&!settings::file.empty())settings::saveProfile();

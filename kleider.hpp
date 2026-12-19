@@ -1,6 +1,7 @@
 #pragma once
 // Local appearances only. Simulation and network data only use the original role id.
 namespace wardrobe {
+bool hacker=false;
 struct Look {
     int costume=0,head=0,hair=0,beard=0,glasses=0,body=0,skin=0,weapon=0,voice=0,victory=0,emote=0;
     string name,line;
@@ -8,9 +9,10 @@ struct Look {
 std::array<Look,castSize> looks{};
 const string& nameFor(int k){return looks[k].name.empty()?roles[k].name:looks[k].name;}
 const string& lineFor(int k){return looks[k].line.empty()?roles[k].quote:looks[k].line;}
+#ifndef EPC_DEDICATED
 constexpr C tones[]={0xffc694,0xf5a473,0xb86f46,0x793f2c,0x4e2c29,0x73c0bf};
 constexpr C hues[]={0x281e28,0x6a391e,0xec992f,0xdb5634,0xcacdd1,0x7d37aa};
-constexpr C wardrobeColors[]={ink,0x33344b,0x754133,0x27e4d4,0xffd24b,0xb481f5,0xeaf0ff,0xff7965};
+constexpr C wardrobeColors[]={ink,0x33344b,0x754133,0x27e4d4,0xffd24b,0xb481f5,0xeaf0ff,0xff7965,0xf5aa24,0xce2558,0x6cb6ff,0x65e39b,0x27fb62};
 void color(Role& role,const Look& l){
     if(!l.costume)return;
     role.color=wardrobeColors[l.costume];
@@ -70,11 +72,73 @@ void prop(int k,float x,float y,float a){
         box(-12,-27,29,35,ink);box(-10,-25,25,28,0x203275);
         for(int j=0;j<4;j++)box(-7,-21+j*6,12+sin(t*6+j)*6,3,0x50e4fb);
         disc(3,5,2,1,milk,1);break;
+        case 21:
+            box(-13,-26,30,35,ink);box(-11,-22,26,29,milk);box(-11,-23,26,6,red);
+            for(int j:{-6,9})line(j,-28,j,-19,4,pale);
+            for(int n=0;n<9;n++)box(-8+n%3*7,-13+n/3*6,5,4,n==5?red:0x688098);
+            break;
+        case 22:{
+            float ex=44*u,ey=44*v;
+            line(0,0,ex,ey,12,ink);
+            for(int j=0;j<7;j++)line(ex*j/7,ey*j/7,ex*(j+1)/7,ey*(j+1)/7,8,j%2?milk:red);
+            disc(0,0,8,7,gold,2);break;
+        }
+        case 23:
+            for(int d:{-1,1}){
+                line(-8*d,5,7*d,-14,8,ink);line(-8*d,5,7*d,-14,5,red);
+                line(7*d,-14,4*d,-25,4,pale);
+            }
+            star(2,-28,6+sin(t*12)*2,gold,6,t*3);break;
+        case 24:
+            line(-7,0,7,-14,8,ink);line(-7,0,7,-14,4,0xc46b4a);
+            disc(9,-17,13,13,0x597c8e);oval(9,-17,9,9,0xc4eafe);line(4,-17,8,-14,3,0x148b65);line(8,-14,14,-21,3,0x148b65);break;
+        case 25:
+            disc(1,-11,11,14,red);box(-10,-13,22,18,ink);box(-8,-15,18,18,red);
+            box(-8,-10,17,8,milk);line(0,-29,0,-22,5,ink);line(-9,-25,16,-30,4,ink);
+            line(-8,-24,-14,-13,4,ink);line(-14,-13,-10,0,6,ink);break;
+        case 26:
+            disc(6,-10,17,17,0x404251);disc(6,-10,11,11,0x859bac);disc(6,-10,6,6,ink);
+            for(int j=0;j<5;j++)oval(6+cos(a+j*tau/5)*8,-10+sin(a+j*tau/5)*8,2,2,ink);
+            break;
+        case 27:
+            disc(6,-8,15,12,0xe5a235);oval(5,-10,10,7,gold);disc(5,-21,4,4,pale,1);
+            box(-12,-5,36,8,ink);box(-10,-3,32,3,pale);line(6,-16,11,-14,3,milk);break;
+        case 28:
+            poly(ink,{{-13,1},{4,-32},{18,1}});poly(0xff762a,{{-10,0},{4,-28},{15,0}});
+            box(-2,-15,11,4,milk);box(-7,-6,20,4,milk);box(-15,0,34,6,ink);break;
+        case 29:
+            box(-12,-27,30,34,ink);box(-10,-25,26,30,0x5bc2dd);
+            for(int j=0;j<4;j++)box(-8,-21+j*6,22,4,j%2?gold:milk);
+            line(-8,-19,8,-5,3,red);line(10,-19,-8,-5,3,red);break;
+        case 30:
+            for(int d:{-1,1})line(d*9,-11,d*14,-31,4,ink);
+            box(-14,-14,33,19,ink);box(-11,-12,27,9,0x426788);
+            for(int j=0;j<4;j++)box(-9+j*6,-8,4,3,j==int(t*4)%4?gold:0x45ffb3);
+            break;
+        case 31:
+            line(0,3,-4,-38,8,ink);line(0,3,-4,-38,4,0xa46e3b);
+            disc(-4,-38,10,10,0xbe8d53);oval(-4,-38,6,6,ink);line(1,1,1,8,7,ink);break;
+        case 32:
+            box(-13,-19,32,23,ink);box(-11,-17,28,18,0x173b4a);
+            for(int j=0;j<3;j++)box(-8+j*9,-9+sin(t*6+j)*2,4,4,0x5efae0);
+            poly(ink,{{-10,3},{-4,9},{1,3}});break;
     }
     tr=before;
 }
 void suit(int k,const Look& l,C c){
-    if(k>=11){
+    if(k>=21&&k!=32){
+        if(k==23||k==25||k==26||k==28){
+            for(int d:{-1,1})line(d*10,-46,d*7,-26,5,milk);
+            box(-15,-36,31,4,gold);
+        }else if(k==30){
+            poly(ink,{{-7,-41},{10,-45},{4,-33}});
+            line(-7,-31,10,-31,3,milk);
+        }else if(k==31){
+            for(int j=-1;j<2;j++){box(j*9-1,-44,3,17,0x8c5343);box(-12,-38+6*j,25,2,0x8c5343);}
+        }else{
+            poly(milk,{{-12,-48},{11,-48},{3,-28}});line(0,-47,3,-35,4,k==22?ink:gold);
+        }
+    }else if(k>=11){
         if(k==16||k==20||k==19||k==11){
             for(int j:{-1,1})line(5*j,-29,12*j,-42,5,k==20?0x24fce8:gold);
             box(-14,-35,28,3,milk);
@@ -114,6 +178,20 @@ void suit(int k,const Look& l,C c){
             disc(j*9,-34,5,5,0xf5eb50,1);oval(j*9,-34,1.8f,1.8f,red);
         }
         line(-12,-27,13,-27,4,0x33eac8);break;
+    case 8:
+        for(int d:{-1,1}){line(0,-28,d*13,-47,5,ink);line(0,-28,d*13,-47,2,0x49fffe);}
+        break;
+    case 9:
+        poly(red,{{-12,-44},{13,-44},{0,-26}});star(0,-38,10,milk,5);break;
+    case 10:
+        for(int j=-2;j<3;j++)disc(j*6,-42,6,5,milk,1);
+        line(-12,-37,13,-37,4,red);break;
+    case 11:
+        disc(0,-34,10,9,0x175c88,2);disc(0,-34,6,5,0x60f9ff,1);break;
+    case 12:
+        box(-14,-46,28,21,0x10201e);
+        for(int j=0;j<5;j++)box(-10+5*j,-41,2,6+(j*7+int(t*8))%10,0x27fb62);
+        break;
     }
 }
 void hat(int k,const Look& l,C hair,C skin,C c){
@@ -153,6 +231,53 @@ void hat(int k,const Look& l,C hair,C skin,C c){
         case 20:
             disc(-2,-84,24,13,0x394765);line(7,-95,7,-105,4,ink);
             disc(7,-105,4,4,c);disc(-21,-68,7,10,c);break;
+        case 21:
+            for(int d:{-1,1})disc(21*d,-71,6,20,hair,2);
+            disc(0,-86,23,9,hair);disc(-5,-98,10,9,hair,2);
+            line(-12,-95,6,-93,4,red);line(-6,-105,3,-90,2,gold);break;
+        case 22:
+            disc(-2,-87,23,11,0x344c6d);
+            box(-23,-88,54,8,ink);box(-22,-86,51,4,c);star(1,-92,6,gold,5);
+            for(int d:{-1,1})line(7,-59,7+d*11,-55,5,hair);
+            break;
+        case 23:
+            disc(-2,-86,24,14,gold);box(-25,-88,54,7,0xf89625);
+            box(-5,-99,12,17,ink);disc(1,-92,6,6,0xfffc8c,1);oval(1,-92,2,3,milk);
+            disc(-21,-68,7,9,0xe36a32);break;
+        case 24:
+            for(int j=0;j<5;j++)disc(-20+j*9,-86,8,8,hair,1.4f);
+            disc(-24,-85,8,15,hair);line(-22,-82,8,-93,4,c);disc(-18,-92,5,4,milk,1);
+            disc(-23,-57,4,4,c,1);break;
+        case 25:
+            disc(-1,-87,24,14,red);box(-26,-86,56,7,ink);box(-24,-85,52,4,gold);
+            poly(milk,{{-5,-97},{9,-97},{7,-87},{1,-84},{-5,-87}});
+            line(1,-95,1,-89,2,red);line(-2,-92,4,-92,2,red);break;
+        case 26:
+            disc(-2,-86,21,11,0x5f5863);box(-30,-87,51,7,ink);box(-28,-85,47,3,gold);
+            for(int j=0;j<7;j++)oval(-10+j*5,-52+abs(j-3),1,1,ink);
+            break;
+        case 27:
+            for(int d:{-1,1})disc(21*d,-75,8,18,hair);
+            disc(-3,-86,23,10,hair);line(-20,-79,-7,-96,4,milk);
+            disc(-20,-70,8,10,0x692b90);line(-20,-66,-12,-56,3,ink);disc(-9,-56,5,3,pale);break;
+        case 28:
+            disc(0,-86,24,15,0x9fe039);box(-27,-88,55,8,ink);box(-25,-86,52,4,c);
+            for(int d:{-1,1})line(7*d,-97,7*d,-88,4,milk);
+            break;
+        case 29:
+            for(int j=0;j<4;j++)disc(-17+j*11,-88,9,9,hair,1);
+            disc(-21,-78,9,15,hair);disc(-21,-61,4,5,gold,1);
+            for(int n=0;n<3;n++)line(-11+n*4,-83,9+n*3,-95,2,c);
+            break;
+        case 30:
+            disc(0,-89,22,10,0x17224a);box(-23,-90,46,9,c);
+            disc(-19,-76,7,9,0x455791);box(-24,-79,9,5,0x9bffd7);
+            for(int j=0;j<3;j++)line(-8+j*7,-87,-5+j*7,-94,3,milk);
+            break;
+        case 31:
+            for(int d:{-1,1}){disc(d*19,-78,7,10,hair);disc(d*18,-82,6,6,pale,1);}
+            oval(2,-85,17,11,skin);line(-9,-83,12,-83,1,0xc68056);
+            oval(8,-57,13,4,hair);break;
         }
     }
     if(l.head){
@@ -166,6 +291,14 @@ void hat(int k,const Look& l,C hair,C skin,C c){
         for(int d:{-1,1})poly(milk,{{d*14.f,-90},{d*33.f,-103},{d*24.f,-83}});
     }
     if(l.costume==4)for(int j=-1;j<=1;j++)poly(gold,{{j*11.f-7,-89},{j*14.f,-106},{j*11.f+7,-89}});
+    if(l.costume==8){line(-23,-80,21,-84,6,0x49fffe);disc(-23,-82,6,7,0xb33ce8);}
+    if(l.costume==9){disc(0,-88,21,10,red);star(0,-91,7,milk,5);}
+    if(l.costume==10){disc(-2,-92,22,10,0x5577be);disc(-6,-102,6,6,milk);box(-24,-88,47,7,milk);}
+    if(l.costume==11){oval(1,-100,24,5,0x7afaff);oval(1,-100,18,2,0x155796);}
+    if(l.costume==12){
+        poly(ink,{{-23,-79},{-28,-100},{0,-106},{24,-98},{24,-80},{-2,-89}});
+        line(-24,-80,-4,-89,3,0x27fb62);line(-4,-89,24,-80,3,0x27fb62);
+    }
     if(l.costume==5){disc(-3,-89,22,8,0xb481f5);disc(-25,-99,6,6,milk);}
 }
 void extras(int k,const Look& l,C c){
@@ -180,7 +313,7 @@ void extras(int k,const Look& l,C c){
         }
         for(int j:{-1,1})line(7,-59,7+j*10,-55,5,hair);
     }
-    int glasses=l.glasses?l.glasses-1:(k==12||k==17?1:k==16?2:k==20?3:0);
+    int glasses=l.glasses?l.glasses-1:(k==12||k==17||k==21||k==24||k==29||k==31?1:k==16||k==26?2:k==20||k==23||k==28?3:0);
     if(glasses){
         for(int j:{0,1}){
             float x=-4+j*19;
@@ -190,4 +323,5 @@ void extras(int k,const Look& l,C c){
         line(-18,-73,25,-73,2,ink);
     }
 }
+#endif
 }

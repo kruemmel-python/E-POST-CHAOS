@@ -5,8 +5,10 @@ fs::path home;
 int profile=0,panel=0,selection=0;
 string note,draft;
 bool editing=false;
-const string ranks[]={"Praktikant","Azubi","Aushilfe","Sachbearbeiter","Fachkraft","Vorarbeiter","Schichtleiter","Abteilungsleiter","Bereichsleiter","Geschäftsführer","Chaos-Legende"};
-const string songs[]={"Feierabend oder Eskalation","Kaffee vor der Arbeit","Papierstau","Die letzte Schicht","Serverraum 404","Tarifverhandlung","TATARUS","Freitag 15:59","Der Geschäftsführer","Endlich Wochenende"};
+const string ranks[]={"Praktikant","Azubi","Auszubildender","Aushilfe","Mitarbeiter","Sachbearbeiter","Fachkraft","Vorarbeiter","Schichtleiter","Teamleiter","Abteilungsleiter","Bereichsleiter","Geschäftsführer","Vorstandsvorsitzender","Chaos-Legende","Firmenlegende","Gott des Feierabends"};
+const string songs[]={"Feierabend oder Eskalation","Kaffee vor der Arbeit","Papierstau","Die letzte Schicht","Serverraum 404","Tarifverhandlung","TATARUS","Freitag 15:59","Der Geschäftsführer","Endlich Wochenende",
+    "Kantinenfunk","Rolltor-Rave","Sommerfest","Aktenstaub","Pausenstreik","Kabelsalat","Lieferblues","Rutschpartie","Schneeschicht","Luftpost",
+    "Fehler 0815","Nachtschalter","Firmenhymne","Verlorenes Päckchen","König der Rampe"};
 enum Metric {XP,Wins,Losses,KO,Coffee,Crates,Hits,Goods,Games,Clean,Short,Long,Perfect,Crash,Support,Debug,Coding,Party,Oops,Printer,Falls,Meeting,Recover,Overtime,Champ,Final,Online,Team,Shift,Raise,Count};
 struct Card {
     string name="Neue Fachkraft";
@@ -20,14 +22,15 @@ struct Card {
         for(int& v:jobs)fn(v);
     }
 } card;
-int rank(){return min(10,card.a[XP]/750);}
+constexpr int thresholds[]={0,750,1050,1500,1900,2250,3000,3750,4500,4900,5250,6000,6750,7100,7500,9000,12000};
+int rank(){return int(std::upper_bound(std::begin(thresholds),std::end(thresholds),card.a[XP])-thresholds)-1;}
 bool immutable=false;
 fs::path file(){return saveFile.parent_path()/"Ausweis.txt";}
 bool save(){
     if(saveFile.empty()||immutable)return false;
     auto path=file(),tmp=path;tmp+=".tmp";
     std::ofstream out(tmp);
-    out<<"EPC_CARD_1 "<<std::quoted(card.name)<<' '<<card.pic<<' '<<card.title<<' '<<card.last<<' '<<card.place<<' '<<card.hero<<' '<<card.top<<' '<<card.score<<' '<<card.month<<"\n";
+    out<<"EPC_CARD_2 "<<std::quoted(card.name)<<' '<<card.pic<<' '<<card.title<<' '<<card.last<<' '<<card.place<<' '<<card.hero<<' '<<card.top<<' '<<card.score<<' '<<card.month<<"\n";
     card.fields([&](int& n){out<<n<<" ";});out<<"END\n";out.close();
     if(!out)return false;
     std::error_code ec;
@@ -42,13 +45,23 @@ void read(){
     if(fs::file_size(file(),ec)>16384||ec)return;
     std::ifstream in(file());
     Card c;string h;
-    if(!(in>>h>>std::quoted(c.name)>>c.pic>>c.title>>c.last>>c.place>>c.hero>>c.top>>c.score>>c.month)||h!="EPC_CARD_1"||!validName(c.name)||c.name.empty())return;
-    if(c.pic<0||c.pic>=castSize||c.title<0||c.title>10||c.last<0||c.last>=RuleCount||c.place<0||c.place>=arenaCount||c.hero<0||c.hero>=castSize||c.top< -1||c.top>=castSize||c.score<0||c.score>100000||c.month<0||c.month>100000)return;
+    if(!(in>>h>>std::quoted(c.name)>>c.pic>>c.title>>c.last>>c.place>>c.hero>>c.top>>c.score>>c.month)||(h!="EPC_CARD_1"&&h!="EPC_CARD_2")||!validName(c.name)||c.name.empty())return;
+    if(c.pic<0||c.pic>=castSize||c.title<0||c.title>16||c.last<0||c.last>=RuleCount||c.place<0||c.place>=arenaCount||c.hero<0||c.hero>=castSize||c.top< -1||c.top>=castSize||c.score<0||c.score>100000||c.month<0||c.month>100000)return;
     bool ok=true;
-    c.fields([&](int& n){if(!(in>>n)||n<0||n>50000000)ok=false;});
+    auto number=[&](int& n){if(!(in>>n)||n<0||n>50000000)ok=false;};
+    if(h=="EPC_CARD_1"){
+        constexpr int earlier[]={0,1,3,5,6,7,8,10,11,12,14};
+        if(c.title>10)return;
+        c.title=earlier[c.title];
+        for(auto& n:c.a)number(n);
+        for(auto row:{c.played,c.won,c.outs,c.rivals,c.chart,c.leader})for(int j=0;j<21;j++)number(row[j]);
+        for(int j=0;j<19;j++)number(c.visits[j]);
+        for(int j=0;j<19;j++)number(c.jobs[j]);
+    }else c.fields(number);
     if(!ok||!(in>>h)||h!="END"||in>>h)return;
     card=c;immutable=false;
 }
+#include "betrieb.hpp"
 struct Prize {string title,task;int have,need;bool done()const{return have>=need;}};
 vector<Prize> prizes(){
     auto& a=card.a;
@@ -73,6 +86,13 @@ vector<Prize> prizes(){
         v.push_back({n+" dreht auf","Drei Siege mit "+n,card.won[k],3});
         v.push_back({n+" räumt ab","Zehn K. o. mit "+n,card.outs[k],10});
     }
+    for(int k=0;k<castSize;k++){
+        auto n=roles[k].name;
+        v.push_back({n+" in Vollzeit","Zehn Schichten mit "+n,card.played[k],10});
+        v.push_back({n+" im Höhenflug","Zehn Siege mit "+n,card.won[k],10});
+        v.push_back({n+" stempelt aus","50 K. o. mit "+n,card.outs[k],50});
+        v.push_back({n+" komplett","Alle vier Karten sammeln",firm::copies(k),4});
+    }
     for(int i=0;i<arenaCount;i++)v.push_back({stages[i],"Zwei Einsätze an diesem Ort",card.visits[i],2});
     for(int i=0;i<RuleCount;i++)if(i!=Practice&&i!=Sandbox)v.push_back({rules[i],"Drei Schichten in diesem Modus",card.jobs[i],3});
     return v;
@@ -90,7 +110,7 @@ int counted=-1;
 void finish(){
     if(scene!=Result||counted==desk::sheet.id||online::client()||!portal::enabled)return;
     counted=desk::sheet.id;
-    if(testBench||course::step>=0||cpuShow||rule==Sandbox||rule==Practice||immutable)return;
+    if(testBench||course::step>=0||cpuShow||rule==Sandbox||rule==Practice||immutable||firm::modded)return;
     int i=0;
     while(i<4&&(!p[i].mode||p[i].mode==3||p[i].mode==8))i++;
     if(i==4)return;
@@ -114,10 +134,11 @@ void finish(){
     a[Support]+=won&&(stage==2||stage==17);a[Debug]+=run.shift.boss==6&&run.passed;
     a[Coding]+=k==devId&&s.hits>=10;a[Party]+=participants==4;a[Oops]+=won&&!s.kos;
     a[Online]+=online::host();a[Team]+=rule==Teams&&won;a[Meeting]+=shiftFX::meetings;
-    a[Champ]+=rule==Cup&&won&&run.shift.charge==1;a[Final]+=rule==Story&&run.passed&&run.shift.mission==9;
+    a[Champ]+=rule==Cup&&won&&run.shift.charge==1;a[Final]+=rule==Story&&run.passed&&run.shift.mission==9&&!run.shift.nextGen;
     if(rule==Night&&run.passed)a[Shift]=max(a[Shift],run.shift.wave);
     if(stage==4&&scramble(roundKey)%13==0)a[Printer]++;
     if(scramble(roundKey+42)%47==0){a[Raise]++;announcements.push_back("Gehalt +50 % … Buchung storniert!");}
+    firm::award(i,won,announcements);
     if(!save()){announcements.push_back("Ausweis konnte nicht gespeichert werden");return;}
     if(level<rank())announcements.push_back("Befördert  /  "+ranks[rank()]);
     auto list=prizes();

@@ -4,7 +4,7 @@ namespace fs=std::filesystem;
 struct Sequence {
     vector<string> frames;
     vector<int> cuts;
-    int hits=0,falls=0,id=-1;
+    int hits=0,falls=0,id=-1,combo=0;
 } tape;
 int slotId=0,index=0,speed=2,remaining=0;
 float cx=640,cy=360,zoom=1,phase=0;
@@ -18,7 +18,9 @@ void record(){
     if(frame<0||(frame&1)||tape.frames.size()>=54000)return;
     int n=int(tape.frames.size()),hits=0,falls=0;
     for(auto s:run.stats){hits+=s.hits;falls+=s.falls;}
-    if((falls>tape.falls||hits>=tape.hits+6)&&(tape.cuts.empty()||n-tape.cuts.back()>86)){
+    int chain=0;for(auto& f:p)if(f.mode)chain=max(chain,f.chain);
+    bool peak=chain>tape.combo&&chain>=3;tape.combo=max(tape.combo,chain);
+    if((peak||falls>tape.falls||hits>=tape.hits+6)&&(tape.cuts.empty()||n-tape.cuts.back()>86)){
         tape.cuts.push_back(n);tape.hits=hits;
     }
     tape.falls=falls;
@@ -28,7 +30,7 @@ bool save(){
     if(saveFile.empty()||tape.frames.empty())return false;
     auto path=location(),tmp=path;tmp+=".tmp";
     std::ofstream out(tmp,std::ios::binary);
-    out<<"EPC8 "<<tape.frames.size()<<" "<<tape.cuts.size()<<"\n";
+    out<<"EPC9 "<<tape.frames.size()<<" "<<tape.cuts.size()<<"\n";
     for(auto n:tape.cuts)out<<n<<"\n";
     for(auto& line:tape.frames){
         out<<line.size()<<"\n";out.write(line.data(),line.size());
@@ -62,13 +64,13 @@ bool load(){
     Restore guard;
     std::ifstream in(path,std::ios::binary);Sequence next;int n,h;string magic;
     char tag[5]{};
-    if(!in.read(tag,4)||string(tag)!="EPC8"||!(in>>n>>h)||n<=0||n>54000||h<0||h>n)return false;
+    if(!in.read(tag,4)||(string(tag)!="EPC8"&&string(tag)!="EPC9")||!(in>>n>>h)||n<=0||n>54000||h<0||h>n)return false;
     for(int j=0;j<h;j++){int pos;if(!(in>>pos)||pos<0||pos>=n||(!next.cuts.empty()&&pos<=next.cuts.back()))return false;next.cuts.push_back(pos);}
     for(int j=0;j<n;j++){
         int len;
         if(!(in>>len)||len<4||len>16384||in.get()!='\n')return false;
         string s(len,0);
-        if(!in.read(s.data(),len)||!online::receiveView(s)||scene!=Round)return false;
+        if(!in.read(s.data(),len)||!online::loadReplayView(s)||scene!=Round)return false;
         next.frames.push_back(std::move(s));
     }
     if(in.peek()!=EOF)return false;

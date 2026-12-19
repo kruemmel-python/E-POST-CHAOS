@@ -1,4 +1,5 @@
 #pragma once
+#include "modiraeder.hpp"
 namespace modi {
 int firstSeat(int sideId=-1,bool live=false){
     for(int i=0;i<4;i++)if(p[i].mode&&(sideId<0||side(i)==sideId)&&(!live||p[i].hp))return i;
@@ -6,15 +7,19 @@ int firstSeat(int sideId=-1,bool live=false){
 }
 constexpr int encounters[]={0,0,1,0,0,2,3,4,0,5,6};
 constexpr int goalCount[]={5,6,0,7,3,0,0,0,8,0,0};
-bool escort(){return rule==Story&&run.shift.mission==4;}
+void chase(int i,Keys& k,float x,float y,bool attack);
+#include "modikrise.hpp"
+bool escort(){return rule==Story&&(blackout()?run.shift.mission==2||run.shift.mission==9:run.shift.mission==4);}
 bool terminals(){return rule==Mole||(rule==Story&&!run.shift.boss&&!escort());}
-bool battle(){return rule==Night||(rule==Story&&run.shift.boss);}
+bool battle(){return rule==Night||rule==Rush||(rule==Story&&run.shift.boss);}
 void target(){
     static constexpr int route[]={0,1,2,3,2,0,3,1};
     auto a=decks[route[run.count%8]];
     run.tx=a.x+a.w*(run.count%8==5?.75f:run.count?0.5f:.35f);
     run.ty=a.y-48;
 }
+int topScorer();
+#include "modischicht.hpp"
 void seedCup(Bracket& b,int n){
     b={};b.size=n;b.stageId=opt.stage;
     // Local controllers occupy separate initial pairings where possible.
@@ -42,10 +47,11 @@ void setup(){
     for(int j=0;j<n;j++)d.activeSeats|=1<<ids[j];
     d.seats[0]=ids[0];d.seats[1]=ids[1];
     if(sides(rule)){
+        for(int i=0;i<4;i++)if(assignedSquad[i]>=0)d.team[i]=assignedSquad[i];
         // Keep the familiar P1/P3 and P2/P4 layout unless a team is empty.
         bool opposite=false;
-        for(int a=1;a<n;a++)if(ids[a]%2!=ids[0]%2)opposite=true;
-        if(!opposite)d.team[ids[1]]=1-ids[0]%2;
+        for(int a=1;a<n;a++)if(d.team[ids[a]]!=d.team[ids[0]])opposite=true;
+        if(!opposite)d.team[ids[1]]=1-d.team[ids[0]];
     }
     if(rule==Cup){
         auto& b=file().cup;
@@ -60,11 +66,26 @@ void setup(){
         d.hidden=secret>=0&&secret<4&&(d.activeSeats&(1<<secret))?secret:ids[roundKey%n];
         secret=-1;limit=max(2700,limit);
     }
+    if(onWheels())setWheels();
     if(rule==Sandbox)d.custom=lab;
     if(rule==Roulette){limit=max(3600,limit);std::copy_n(slot,4,d.switched);}
     if(rule==Combo)limit=5400;
+    if(rule==Precision||rule==Detective||rule==Canteen)limit=4500;
+    if(rule==HotParcel){d.owner=ids[roundKey%n];d.field.cycle=334+int(roundKey%211);limit=6300;}
+    if(rule==Dice){limit=max(7200,limit);d.field.value=roundKey%6;d.field.signs=1<<d.field.value;}
+    if(rule==Detective)d.field.rival=roundKey%4;
+    if(rule==Precision)d.field.value=preview?0:file().second.precision;
+    if(rule==Defense||rule==Zombie){
+        limit=rule==Zombie?5400:6300;
+        d.field.value=100;d.field.token=8+n*2;
+        return;
+    }
     if(!coop(rule))return;
-    if(rule==Story){
+    if(rule==Rush){
+        limit=10800;d.boss=gauntlet[0];d.wave=1;
+    }else if(rule==Story&&secondStory){
+        blackoutSetup();
+    }else if(rule==Story){
         d.mission=min(10,file().mission);stage=rooms[d.mission];d.boss=encounters[d.mission];
         d.signatures=file().signatures;d.choice=decision;
         limit=5400;
@@ -77,7 +98,7 @@ void setup(){
         int diff=std::array<int,7>{1,2,4,0,2,3,5}[clamp(opt.difficulty,0,6)];
         auto& b=run.chief;
         int base=d.boss?152+19*d.boss:52+7*(d.wave%5);
-        b.health=b.maximum=(base+diff*13+min(400,d.wave*5))*(1+n)/2;
+        b.health=b.maximum=(rule==Rush?90+diff*6:base+diff*13+min(400,d.wave*5))*(1+n)/2;
         b.x=640;b.y=455;b.action=(d.boss+d.wave)%3;
     }
 }
@@ -95,6 +116,8 @@ void spawnSeat(int i,int& m,int& k,int& hp){
     if(timed())hp=1;
     if(rule==Roulette)k=d.switched[i];
     if(coop(rule))hp=max(2,opt.lives);
+    if(onWheels())hp=1;
+    if(rule==Rush)hp=max(4,opt.lives);
 }
 float speed(int i){
     auto& d=run.shift;
@@ -103,10 +126,11 @@ float speed(int i){
     if(rule==Roulette&&d.effect==3)return 1.45f;
     return 1.f;
 }
-float scale(){return rule==Sandbox?.70f+.30f*run.shift.custom.scale:1.f;}
+float scale(){return rule==Dice&&run.shift.field.value==0?1.52f:rule==Sandbox?.70f+.30f*run.shift.custom.scale:1.f;}
 float rate(){return scene==Round&&rule==Sandbox?.5f+.5f*run.shift.custom.tempo:1.f;}
 void modifyContacts(){
     if(rule<Cup)return;
+    if(rule>=Zombie)extraContacts();
     for(auto& c:contacts){
         if(rule==Sandbox)c.damage=max(1,c.damage*(1<<run.shift.custom.damage)/2);
         if(rule==Roulette&&run.shift.effect==0)c.power=c.power*3/2;
@@ -172,9 +196,10 @@ void ball(){
 }
 void strike(int i,float x,float y,float reach,float height,int damage,int& mask){
     auto& d=run.shift;auto& b=run.chief;
+    if(specialTarget(i,x,y,reach,height,damage,mask))return;
     if(battle()&&!b.flash&&abs(x-b.x)<reach+51&&abs(y-b.y)<height+48){
         mask|=16;
-        int power=damage+(rule==Night?min(20,d.ability[2])*2:d.choice?3:0);
+        int power=damage+(rule==Night||rule==Rush?min(20,d.ability[2])*2:d.choice?3:0);
         if(d.boss==1&&b.cycle>=85)power+=7;
         if(gathering)bossDamage+=power;
         else {b.health=max(0,b.health-power);b.flash=10;}
@@ -227,7 +252,8 @@ void machine(){
     auto surge=[&](float x,float floor,float speed){
         for(int j:{-1,1})shots.push_back({x,floor,speed*j,0,-1,144,6});
     };
-    switch(d.boss){
+    if(d.boss>=7)techAttack(d.boss,b.action);
+    else switch(d.boss){
         case 0:
             if(d.wave%4==1)rain(4,444);
             else if(d.wave%4==2)surge(b.x,486,346);
@@ -297,13 +323,13 @@ void inShift(){
                 p[i].vy=-745;p[i].ground=-1;
             }
         }
-        if(d.boss==5){
+        if(d.boss==5||d.boss==12||d.boss==13){
             auto& a=decks[3];float now=clamp(layout(stage)[3].x+128.f*sin((165-d.windup)*tau/164.f),1.f,1279.f-a.w);
             for(auto& f:p)if(f.ground==3)f.x+=now-a.x;
             a.x=now;
         }
     }
-    if(battle())machine();
+    if(battle()){if(d.boss==14)managerAction();else machine();}
     if(rule==Story){
         if(d.choice==0&&frame==1)for(auto& f:p)if(f.hp)f.inv=max(f.inv,125);
         if(d.mission==0){
@@ -320,7 +346,10 @@ void inShift(){
 }
 void advance(){
     auto& d=run.shift;
-    if(coop(rule))inShift();
+    if(rule>=Zombie)extraStep();
+    if(blackout())sideQuest();
+    if(secretRoom())return;
+    if(battle()||rule==Story)inShift();
     if(rule==Heist||escort())pass();
     if(rule==Football)ball();
     if(terminals()){
@@ -359,13 +388,13 @@ void chase(int i,Keys& k,float x,float y,bool attack){
     if(f.x<191||f.x>1089||f.y>536)return;
     k={};
     if(abs(dx)>(battle()?46:16)||dx*f.face<0)k.move=sign(dx);
-    if(dy<-57&&abs(dx)<280&&f.vy>=-86&&f.jumps)k.jump=true;
+    if(dy<(battle()&&!secretRoom()?-113:-57)&&abs(dx)<280&&f.vy>=-86&&f.jumps)k.jump=true;
     if(dy>65&&f.ground>0&&abs(dx)<145){k.jump=k.guard=true;k.move=0;}
-    if(attack&&abs(dx)<88&&abs(dy)<77&&!f.cd&&!f.attack){
+    if(attack&&abs(dx)<88&&abs(dy)<(battle()&&!secretRoom()?117:77)&&!f.cd&&!f.attack){
         k.hit=true;
         if(f.super==100&&abs(dx)<72){k.hit=false;k.special=true;}
     }
-    if(battle()&&f.ground>=0){
+    if(battle()&&!secretRoom()&&f.ground>=0){
         auto& b=run.chief;
         int left=(b.phase?112:139)-b.cycle;
         // React to the public warning. Jump over ground stamps, block mail and outages.
@@ -385,6 +414,8 @@ void inputs(Keys* keys){
     auto& d=run.shift;
     for(int i=0;i<4;i++)if(active(i)){
         auto& k=keys[i];auto& f=p[i];
+        if(rule>=Zombie)extraInput(i,k);
+        if(blackout()&&investigate(i,k))continue;
         if(f.mode==3){
             if(battle())chase(i,k,run.chief.x,run.chief.y+45,true);
             if(terminals()){
@@ -442,15 +473,17 @@ int topScorer(){
 }
 // Returns true once, before desk::finish seals the result.
 bool done(){
+    if(rule>=Zombie)return doneExtra();
     auto& d=run.shift;
     if(coop(rule)){
-        bool won=battle()?run.chief.health==0:run.count>=goalCount[d.mission];
+        bool won=battle()?run.chief.health==0:run.count>=storyTargets();
         if(!won&&living()&&frame<limit)return false;
         run.passed=won;
         winner=won?firstSeat():-1;
         if(won){
             auto& s=file();s.dirty=true;
             if(rule==Night)s.wave=min(9999,d.wave+1);
+            else if(blackout())saveStory();
             else{
                 s.mission=min(10,d.mission+1);
                 if(d.mission<10&&d.choice==0)++s.signatures;
@@ -511,11 +544,31 @@ template<class Writer> void write(Writer& w,const Progress& a,int recipient=-1){
     w.point(d.x);w.point(d.y);
     auto& v=d.custom;
     w.byte(v.scale);w.byte(v.tempo);w.byte(v.damage);w.byte(v.infinite);w.byte(v.finals);
+    w.number(d.invoice);w.byte(d.nextGen);
+    bool extra=rule>=Zombie||d.nextGen;
+    w.byte(extra);
+    if(!extra)return;
+    const auto& g=d.field;
+    w.byte(g.rival+1);w.word(g.value);w.word(g.cycle);w.byte(g.token);w.byte(g.remaining);
+    w.byte(g.boost);w.word(g.deadline);
+    for(int q:g.marker)w.byte(q);
+    for(int q:g.power)w.byte(q);
+    for(int q:g.timer)w.word(q);
+    for(int q:g.lap)w.byte(q);
+    w.word(g.signs);w.word(g.jobs);w.word(g.secrets);w.word(g.inside);
+    w.byte(g.task);w.byte(g.found);
+    int count=rule==Forklift?4:rule==Royale||holdout()?16:0;
+    w.byte(count);
+    for(int j=0;j<count;j++){
+        const auto& u=g.npc[j];
+        w.word(u.hp);w.byte(u.id);w.byte(u.lock);
+        w.point(u.x);w.point(u.y);w.point(u.vx);w.point(u.vy);
+    }
 }
 template<class Reader> bool read(Reader& in,Progress& a){
     auto& d=a.shift;
     for(int& q:d.team)q=in.byte(1);
-    d.leader=in.byte(3);d.hidden=in.byte(4);d.wave=in.word();d.mission=in.byte(10);d.boss=in.byte(6);
+    d.leader=in.byte(3);d.hidden=in.byte(4);d.wave=in.word();d.mission=in.byte(14);d.boss=in.byte(14);
     for(int& q:d.score)q=in.word();
     for(int& q:d.meter)q=in.byte(100);
     d.owner=in.byte(4)-1;d.lock=in.byte();d.windup=in.byte();d.charge=in.byte();d.fuse=in.byte();d.roundSize=in.byte(32);
@@ -523,6 +576,27 @@ template<class Reader> bool read(Reader& in,Progress& a){
     d.x=in.point();d.y=in.point();
     auto& v=d.custom;
     v.scale=in.byte(2);v.tempo=in.byte(2);v.damage=in.byte(2);v.infinite=in.byte(1);v.finals=in.byte(1);
+    d.invoice=in.number();if(d.invoice<0)return false;
+    d.nextGen=in.byte(1);
+    if(d.mission>10&&!d.nextGen)return false;
+    if(in.byte(1)){
+        auto& g=d.field;
+        g.rival=in.byte(16)-1;g.value=in.word();g.cycle=in.word();g.token=in.byte();g.remaining=in.byte(16);
+        g.boost=in.byte(4);g.deadline=in.word();
+        for(int& q:g.marker)q=in.byte();
+        for(int& q:g.power)q=in.byte(4);
+        for(int& q:g.timer)q=in.word();
+        for(int& q:g.lap)q=in.byte(3);
+        g.signs=in.word();g.jobs=in.word();g.secrets=in.word();g.inside=in.word();
+        g.task=in.byte(1);g.found=in.byte(1);
+        int count=in.byte(16);
+        for(int j=0;j<count;j++){
+            auto& u=g.npc[j];
+            u.hp=in.word();u.id=in.byte(castSize-1);u.lock=in.byte();
+            u.x=in.point();u.y=in.point();u.vx=in.point();u.vy=in.point();
+        }
+        if(g.inside>600||g.cycle>1000||g.value>10800)return false;
+    }
     return in.ok&&d.wave<=9999;
 }
 }

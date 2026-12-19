@@ -3,8 +3,9 @@
 // Local Windows synthesis. The simulation only queues one current line.
 struct Speaker {
     ISpVoice* voice=nullptr;
-    bool initialized=false,enabled=false;
+    bool initialized=false,enabled=false,en=false;
     void open(){
+        en=language::english;
         initialized=SUCCEEDED(CoInitializeEx(nullptr,COINIT_APARTMENTTHREADED));
         CLSID cls{};
         if(FAILED(CLSIDFromProgID(L"SAPI.SpVoice",&cls)))return;
@@ -14,7 +15,7 @@ struct Speaker {
             ISpObjectTokenCategory* cat=nullptr;
             if(SUCCEEDED(CoCreateInstance(cls,nullptr,CLSCTX_INPROC_SERVER,__uuidof(ISpObjectTokenCategory),(void**)&cat))){
                 IEnumSpObjectTokens* list=nullptr;
-                if(SUCCEEDED(cat->SetId(SPCAT_VOICES,FALSE))&&SUCCEEDED(cat->EnumTokens(L"Language=407",nullptr,&list))){
+                if(SUCCEEDED(cat->SetId(SPCAT_VOICES,FALSE))&&SUCCEEDED(cat->EnumTokens(language::english?L"Language=409":L"Language=407",nullptr,&list))){
                     ISpObjectToken* token=nullptr;
                     if(list->Next(1,&token,nullptr)==S_OK&&token){voice->SetVoice(token);token->Release();}
                     list->Release();
@@ -25,6 +26,11 @@ struct Speaker {
         voice->SetRate(2);voice->SetVolume(77);
     }
     void update(){
+        if(en!=language::english){
+            if(voice){voice->Release();voice=nullptr;}
+            if(initialized)CoUninitialize();
+            open();
+        }
         bool live=(scene==Round||scene==Result)&&!settings::visible&&!online::voiceActive();
         bool on=live&&speech&&!muted;
         if(voice&&enabled&&!on)voice->Speak(nullptr,SPF_ASYNC|SPF_PURGEBEFORESPEAK,nullptr);
@@ -42,7 +48,7 @@ struct Speaker {
             const int speed[]={broadcaster?4:1,-2,4,7};
             voice->SetRate(speed[atelier::voiceChoice()]);
             voice->SetVolume(WORD(viewOptions.value[8]*10));
-            if(MultiByteToWideChar(CP_UTF8,0,m.text.c_str(),-1,line,300))
+            if(MultiByteToWideChar(CP_UTF8,0,language::translate(m.text).c_str(),-1,line,300))
                 voice->Speak(line,SPF_ASYNC|(urgent?SPF_PURGEBEFORESPEAK:0)|SPF_IS_NOT_XML,nullptr);
         }
         if(m.priority>=3)for(auto& q:radio::queue)if(q.priority<=m.priority)q.priority=0;

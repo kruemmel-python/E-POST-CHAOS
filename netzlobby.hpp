@@ -22,6 +22,15 @@ void directoryKey(SDL_Keycode k){
         inBook=!inBook;selected=0;message.clear();return;
     }
     if(k==SDLK_Z){watchOnly=!watchOnly;return;}
+    if(k==SDLK_K&&!inBook){
+        string tag=clipboard();int pick=-1;
+        for(int i=0;i<int(found.size());i++)if(found[i].tag==tag){
+            if(pick>=0){message="Kurzcode doppelt. Adresse direkt auswählen.";return;}
+            pick=i;
+        }
+        if(pick<0){message="Kurzcode aus der Zwischenablage nicht gefunden.";return;}
+        selected=pick;message="Raum gefunden. Adresse prüfen und mit Enter bestätigen.";return;
+    }
     if(list.empty())return;
     int count=int(list.size());
     selected=clamp(selected,0,count-1);
@@ -32,6 +41,7 @@ void directoryKey(SDL_Keycode k){
     if(k==SDLK_N)bookmark(ip,false,true);
     if(inBook&&k==SDLK_DELETE)bookmark(ip,true);
     if(k!=SDLK_RETURN&&k!=SDLK_KP_ENTER)return;
+    if(!inBook&&list[selected].locked&&phrase.empty()){message="Unter D und P das kopierte Passwort einsetzen.";return;}
     address=ip;publicJoin=!inBook;expectedPin.clear();code.clear();
     closeExtras();focus=2;
     if(publicJoin){
@@ -45,7 +55,7 @@ void localReport(){
     auto file=saveFile.parent_path()/"Meldungen.txt";
     std::ofstream out(file,std::ios::app);
     out<<stamp.wYear<<'-'<<stamp.wMonth<<'-'<<stamp.wDay<<" UTC "<<stamp.wHour<<':'<<stamp.wMinute
-       <<"  EPC8  "<<channelName(member)<<"  "<<roles[slot[member]].name<<"  "
+       <<"  EPC9  "<<channelName(member)<<"  "<<roles[slot[member]].name<<"  "
        <<rules[opt.rule]<<"  "<<stages[opt.stage]<<"  Szene "<<scene<<"  Frame "<<frame<<'\n';
     out.close();
     message=out?"Meldung lokal in Meldungen.txt gespeichert. Zum Teilen selbst ergänzen.":"Meldung konnte nicht gespeichert werden.";
@@ -76,9 +86,7 @@ void rosterKey(SDL_Keycode k){
     }
     if(k==SDLK_S){mutePlayer(member);return;}
     if(k==SDLK_T){
-        teamOnly=!teamOnly;voice::stop();
-        if(!host()&&!server.write(string("T")+char(teamOnly))){lostLink();return;}
-        message=teamOnly?"Nur im laufenden Teamspiel hörbar. Der Host vermittelt Sprache.":"Raumkanal aktiv";return;
+        changeRoute(teamOnly?RoomVoice:TeamVoice);return;
     }
     if(!voting)return;
     if(k==SDLK_R||(!host()&&(k==SDLK_RETURN||k==SDLK_KP_ENTER))){
@@ -102,6 +110,7 @@ void rosterKey(SDL_Keycode k){
 }
 void extrasKey(SDL_Keycode k){
     if(k==SDLK_ESCAPE||k==SDLK_F5||k==SDLK_L||k==SDLK_SPACE){closeExtras();return;}
+    if(pane==Pane::Office){officeKey(k);return;}
     if(pane==Pane::Directory)directoryKey(k);
     else rosterKey(k);
 }
@@ -112,7 +121,7 @@ void optionTile(int index,int total,int y,string text,bool on=false){
 }
 void drawDirectory(){
     label("SERVERBROWSER",640,105,47,milk);
-    optionTile(0,3,155,"TAB    LAN   /   "+to_string(found.size()),!inBook);
+    optionTile(0,3,155,"TAB    Räume   /   "+to_string(found.size()),!inBook);
     optionTile(1,3,155,"TAB    Freunde   /   "+to_string(saved.size()),inBook);
     optionTile(2,3,155,watchOnly?"Z    Zuschauen":"Z    Mitspielen",watchOnly);
     auto& list=inBook?saved:found;
@@ -130,11 +139,11 @@ void drawDirectory(){
         label(room.address,542,y+23,20,fg,1);
         label(inBook?"Mit aktuellem Code beitreten":rules[room.rule]+"   /   "+stages[room.arena]+"   /   frei "+to_string(room.free),912,y+23,19,fg,1,0,510);
     }
-    label(message.empty()?"↑  ↓   Auswählen     •     N   Spitzname aus Zwischenablage     •     Esc   Zurück":message,640,568,19,gold,1,0,1100);
+    label(message.empty()?"K   Kurzcode aus Zwischenablage     •     N   Name einfügen     •     D   Passwort und Vermittlung":message,640,568,19,gold,1,0,1100);
     optionTile(0,3,606,"F    Adresse speichern");
     optionTile(1,3,606,inBook?"Entf    Entfernen":"N    Mit Namen speichern");
     optionTile(2,3,606,inBook?"Enter    Adresse übernehmen":"Enter    Verbinden",true);
-    label("UDP 47932    /    Sichtbar im lokalen Netz    •    Fingerabdruck unabhängig vergleichen",640,685,18,pale,1);
+    label("LAN   /   UDP 47932     •     Vermittlung   /   UDP 47934     •     Fingerabdruck unabhängig vergleichen",640,685,18,pale,1);
 }
 void drawRoster(){
     label(viewer?"TRIBÜNE":"RAUM & TEAM",640,106,46,milk);
@@ -147,8 +156,9 @@ void drawRoster(){
         box(x,y,266,274,0x262b49);box(x+6,y+6,254,92,r.shade);
         actor(slot[i],x+126,y+98,.92f,1,0,0,0,false,true);
         stripe(x+6,y+6,78,32,ink,8);label(channelName(i),x+49,y+21,17,milk,1);
-        label(r.name,x+133,y+117,23,milk,1,0,241);
+        label((badge[i].name.empty()?"":badge[i].name+"   /   ")+r.name,x+133,y+117,21,milk,1,0,241);
         string status=!here?(!mode[i]?"Frei":mode[i]==3?"KI":"Lokal"):i==0?"Host":members.prepared[i]?"Bereit":"Wartet";
+        if(badge[i].afk)status="AFK   /   KI";
         int ping=members.rtt[i];
         if(here&&i)status+=ping?"   •   "+to_string(ping)+" ms":"   •   …";
         label(status,x+133,y+153,18,ping>150?red:members.prepared[i]?0x45efcb:pale,1);
@@ -162,7 +172,7 @@ void drawRoster(){
             if(!voiceIn.silenced)box(x+28,y+249,2.1f*voiceIn.gain,6,talking?0x45efcb:pale);
         }
     }
-    label(message.empty()?(viewer?"Passiver Platz ohne Mikrofon und Sprachwiedergabe":"← →  Platz     ↑ ↓  Lautstärke     Q / E  Arena wählen     M  Lokal melden"):message,640,490,18,gold,1,0,1120);
+    label(message.empty()?(viewer?"D   Leitstelle für Tribünenchat und Kamera-Hilfe":"← →  Platz     ↑ ↓  Lautstärke     Q / E  Arena wählen     M  Lokal melden"):message,640,490,18,gold,1,0,1120);
     if(!viewer){
         if(scene==Lobby){
             optionTile(0,4,524,"Q    Arena −");optionTile(1,4,524,"Tab    Arena +");
@@ -170,7 +180,7 @@ void drawRoster(){
             optionTile(3,4,524,host()?"Enter    Wahl übernehmen":requireReady?"Bereitpflicht aktiv":"Freier Start",requireReady);
         }
         optionTile(0,5,577,"↓    Leiser");optionTile(1,5,577,"↑    Lauter");optionTile(2,5,577,"S    Stumm");
-        optionTile(3,5,577,teamOnly?"T    Teamkanal":"T    Raumkanal",teamOnly);optionTile(4,5,577,"M    Melden");
+        optionTile(3,5,577,"T    "+routes[channel],teamOnly);optionTile(4,5,577,"M    Melden");
         if(host()){
             optionTile(0,4,630,scene==Lobby?(listed?"P    Privat schalten":"P    LAN freigeben"):"LAN nur in Lobby",confirmOpen);
             optionTile(1,4,630,"B    IP sperren",confirmKick==member);
@@ -179,6 +189,7 @@ void drawRoster(){
     }else optionTile(0,1,577,"M    Lokal melden");
 }
 void extrasMouse(float x,float y){
+    if(pane==Pane::Office){officeClick(x,y);return;}
     if(x<80||x>=1200)return;
     int col3=int((x-80)*3/1120),col4=int((x-80)/280),col5=int((x-80)/224);
     if(pane==Pane::Directory){

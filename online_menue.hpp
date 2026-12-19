@@ -1,6 +1,7 @@
 #pragma once
 namespace online {
-string channelName(int i){return i?"P"+to_string(i+1):"HOST";}
+string channelName(int i){return i>=4?"T"+to_string(i-3):i?"P"+to_string(i+1):"HOST";}
+#include "netzoffice.hpp"
 bool voiceActive(){
     auto now=SDL_GetTicks();
     if(voice::microphone||now<voice::errorUntil)return true;
@@ -8,12 +9,12 @@ bool voiceActive(){
     return false;
 }
 void voiceBar(float x,float y,float width){
-    if(viewer)return;
+    if(viewer&&!audienceOn())return;
     auto now=SDL_GetTicks();
     bool sending=voice::sending();
     string names;
-    for(int i=0;i<4;i++)if(voice::players[i].activeUntil>now)names+="   "+channelName(i);
-    string text=teamOnly&&!inTeamGame()?"Teamkanal pausiert":!voice::enabled?"F9   SPRACHCHAT AUS":sending?"DU SENDEST"+names:
+    for(int i=0;i<6;i++)if(voice::players[i].activeUntil>now)names+="   "+channelName(i);
+    string text=!canTalk()?routes[channel]+"   /   pausiert":!voice::enabled?"F9   SPRACHCHAT AUS":sending?routes[channel]+"   /   DU SENDEST"+names:
         now<voice::errorUntil?voice::failure:!names.empty()?"SPRACHE"+names:
         host()&&!people()?"Warte auf Gäste":voice::automatic?(voice::microphone?"AUTO   /   Mikrofon bereit":"AUTO   /   pausiert"):
         bindings::ptt()+" halten   /   Sprechen";
@@ -73,7 +74,8 @@ void activate(){
     join();
 }
 void key(SDL_Keycode k){
-    if(retryAt){if(k==SDLK_ESCAPE||k==SDLK_F5){leave();panel=false;}return;}
+    if(retryAt||transfer.due){if(k==SDLK_ESCAPE||k==SDLK_F5){leave();panel=false;}return;}
+    if(k==SDLK_D){if(pane==Pane::Office)closeExtras();else office();return;}
     if(pane!=Pane::Connection){extrasKey(k);return;}
     if(k==SDLK_SPACE||k==SDLK_L){extras();return;}
     if(k==SDLK_Z&&state==Off){watchOnly=!watchOnly;return;}
@@ -93,8 +95,8 @@ void key(SDL_Keycode k){
             return;
         }
     }
-    if(inRoom()&&!viewer&&k==SDLK_5){voice::changeMode();return;}
-    if(inRoom()&&!viewer&&k==SDLK_6){voice::sensitivity=(voice::sensitivity+1)%3;return;}
+    if(inRoom()&&(!viewer||audienceOn())&&k==SDLK_5){voice::changeMode();return;}
+    if(inRoom()&&(!viewer||audienceOn())&&k==SDLK_6){voice::sensitivity=(voice::sensitivity+1)%3;return;}
     if(inRoom()&&k>=SDLK_1&&k<=SDLK_4){mutePlayer(k-SDLK_1);return;}
     if(k==SDLK_ESCAPE||k==SDLK_F5){
         if(state==Connecting||state==Joining)leave();
@@ -126,7 +128,8 @@ void key(SDL_Keycode k){
 }
 void mouse(float x,float y){
     if(y<95&&x>1030){key(SDLK_ESCAPE);return;}
-    if(retryAt)return;
+    if(retryAt||transfer.due)return;
+    if(x>=545&&x<790&&y>=28&&y<=72){key(SDLK_D);return;}
     if(pane!=Pane::Connection){extrasMouse(x,y);return;}
     if(y>=620&&y<661&&x>=80&&x<1200){
         if(state==Off)key(x<453?SDLK_L:x<827?SDLK_Z:SDLK_F);
@@ -161,6 +164,9 @@ void draw(){
     stripe(31,28,234,44,gold);label("E-POST   /   ONLINE",151,49,20,ink,1);
     stripe(798,28,229,44,0x353b5d);label("O   Einstellungen",918,49,19,milk,1);
     label("ESC   Zurück",1146,52,19,milk,1);
+    stripe(550,28,226,44,pane==Pane::Office?gold:0x353b5d);
+    label("D   Leitstelle",668,49,19,pane==Pane::Office?ink:milk,1);
+    if(pane==Pane::Office){drawOffice();return;}
     if(pane==Pane::Directory){drawDirectory();return;}
     if(pane==Pane::Roster){drawRoster();return;}
     label(host()?(listed?"DEIN RAUM   /   OFFEN":"DEIN RAUM"):state==Guest?"VERBUNDEN":"ONLINE-SCHICHT",640,99,59,milk);
@@ -196,10 +202,13 @@ void draw(){
             label("Nur bei identischer Anzeige J drücken. Esc bricht ab.",640,420,19,gold,1);
         }else if(state==Guest){
             label(watching()?"Du schaust zu":"Du spielst mit Tastatur 1 oder Pad 1",640,286,23,gold,1);
-            label(viewer?"Passiver Platz ohne Sprachchat und Eingaben":"Im Schichtplan mit ↑ und ↓ deine Figur wählen. Der Host startet.",640,337,18,milk,1);
+            label(viewer?"Tab im Kampf   /   Kamera wechseln   •   D   /   Tribünenchat":"Im Schichtplan mit ↑ und ↓ deine Figur wählen. Der Host startet.",640,337,18,milk,1);
         }
         if(inRoom()&&!viewer)roomAudio();
-        if(viewer)label("Unter L siehst du Figuren, Abstimmung und Verbindungszeiten.",640,425,22,pale,1);
+        if(viewer){
+            label(audienceOn()?"Tribünenchat aktiv   /   5   Automatik   •   F9   Stumm":"D und C   /   Tribünenchat einschalten, wenn freigegeben",640,409,20,pale,1);
+            voiceBar(640,478,510);
+        }
         int row=inRoom()?552:476;
         for(int i=0;i<2;i++){
             stripe(226+i*426,row,391,54,focus==i?gold:ink);
@@ -216,6 +225,6 @@ void draw(){
         if(!host())optionTile(1,2,620,"F    Adresse speichern");
     }
     bool feedback=inRoom()&&t<until&&!notice.empty();
-    label(feedback?notice:"TLS 1.3   /   TCP 47931   •   Einladung privat teilen   •   LAN-Freigabe nur in vertrauten Netzen",640,687,17,feedback?gold:pale,1,0,1100);
+    label(feedback?notice:"TLS 1.3   /   TCP 47931   •   D   Profil, Passwort und Vermittlung   •   Einladung privat teilen",640,687,17,feedback?gold:pale,1,0,1100);
 }
 }

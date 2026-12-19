@@ -1,5 +1,5 @@
 E-POST CHAOS – Feierabend oder Eskalation!
-Windows x64 · Version 1.0.0
+Windows x64 · Version 1.1.0
 
 SCHICHTBEGINN
 
@@ -51,7 +51,7 @@ direkt zurück. KI-Partien sammeln keine Stempel.
 
 F5   ONLINE MIT VIER SPIELPLÄTZEN UND ZWEI ZUSCHAUERN
 
-Alle verwenden Version 1.0.0. Der Host braucht eine erreichbare IPv4-Adresse
+Alle verwenden Version 1.1.0. Der Host braucht eine erreichbare IPv4-Adresse
 und TCP-Port 47931. Die Verbindung ist direkt mit TLS 1.3 geschützt. Verwende
 ein vertrauenswürdiges lokales Netz oder für Spiele über das Internet ein
 gemeinsames privates VPN. Es gibt keinen zentralen Server, keine Konten
@@ -168,7 +168,7 @@ SCHICHTPLAN
 Links und rechts wählen einen Platz. Oben und unten wechseln die Figur.
 Die Leertaste wechselt zwischen den verfügbaren Eingabegeräten, Computer
 und Aus. Alternativ klickst du auf die Figur oder das Feld darunter.
-Wähle per Klick in der kleinen Porträtleiste direkt eine der 21 Figuren.
+Wähle per Klick in der kleinen Porträtleiste direkt eine der 33 Figuren.
 Mit den Pfeilen im Feld kannst du vor- und zurückschalten.
 
 Für zwei Personen an einer Tastatur drücke im Startmenü einmal rechts,
@@ -305,9 +305,9 @@ Die erste Speicherung aktualisiert Stempelpass.txt auf EPOST_BOOK_3.
 Ältere Versionen lesen dieses Format nicht. Eine beschädigte Datei bleibt
 unverändert. Der Spielstand enthält keine Gesprächsaufnahmen.
 
-VERSION 1.0.0   /   HAUPTMENÜ UND EXTRAS
+VERSION 1.1.0   /   HAUPTMENÜ UND EXTRAS
 
-Links und rechts wechseln zwischen Spielen, Extras und Zentrale.
+Links und rechts wechseln zwischen Spielen, Extras, Zentrale und Firma.
 Oben und unten wählen einen Eintrag, Enter öffnet ihn. Esc führt zurück.
 F10 führt offline direkt aus dem Schichtplan ins Hauptmenü.
 
@@ -325,9 +325,9 @@ Das Schichtroulette wechselt alle 30 Sekunden die Figur und die Regeln.
 In der Chaos-Sandbox lassen sich Tempo, Größe und Ereignis festlegen.
 Die vollständigen Ziele stehen in docs/Modi100.md und im PDF ab Seite 41.
 
-F2 bietet sieben KI-Stufen, 18 feste Arenen sowie die eigene Werkstatt.
+F2 bietet zehn KI-Stufen, 28 feste Arenen sowie die eigene Werkstatt.
 G schaltet Bühnengefahren um. Das Ereignismenü bietet Aus, Klassisch und
-Alle 30. In der Werkstatt wechselt B die Kulisse, P die Bewegung, G die
+Alle 75. In der Werkstatt wechselt B die Kulisse, P die Bewegung, G die
 Falle und J den Song. T startet eine Probe. Esc kehrt zum Entwurf zurück.
 X exportiert Arena.epc ins Profil. F öffnet den Ordner. I lädt die Datei.
 Enter speichert den Entwurf auf dem gewählten Platz.
@@ -336,9 +336,9 @@ Extras enthält vier lokale Ausweise. Name, Titel und Porträt lassen sich
 anpassen. Ein gewertetes Spiel zählt für den ersten lokalen Menschen am
 Host-PC. Reine KI-Partien, Training, Werkstatttest und Sandbox zählen
 nicht für den Ausweis. Die Firmenzeitung zeigt die letzte Schicht, die
-Rangliste und eine erfundene Abrechnung. Die 126 Erfolge zeigen ihre Ziele.
+Rangliste und eine erfundene Abrechnung. Die 314 Erfolge zeigen ihre Ziele.
 Der Figureneditor erklärt mit Tab Ralfs weitere Kombinationen. Details
-zu den Werkzeugen und Kostümen findest du in docs/Figuren100.md.
+zu den Werkzeugen und Kostümen findest du in docs/Figuren110.md.
 
 Das Replay-Studio merkt sich die letzte lokal simulierte Partie bis zu
 30 Minuten. Vor einem neuen Spiel oder Profilwechsel mit S sichern.
@@ -360,3 +360,28 @@ stehen in docs/Mehrspieler.md. Für eine private Runde genügt eine Einladung.
 Unter Zentrale findest du Musik, Fenstergröße, Farben, Textgröße,
 Bewegungsspur, Kamera und Kommentar. Die Update-Schaltfläche öffnet
 die GitHub-Releases im Browser. Es gibt keine automatische Installation.
+
+VERSION 1.1.0   /   NEUE SCHICHTEN
+
+F10 öffnet im Hauptmenü den Firmenrundgang. WASD oder der linke Stick
+bewegen deine Figur. Pfeiltasten wählen Türen direkt. Enter öffnet einen
+Raum, Leertaste spricht eine Person an. Tab führt zur Bürosimulation.
+Nach acht Entscheidungen erscheint das Schichtblatt.
+
+B im Schichtplan bei Operation Feierabend oder Tab auf der Kapitelkarte
+wechselt zu Operation Betriebsstillstand. 15 Kapitel und sechs geheime
+Archive warten. F2 bietet zehn weitere Modi von Zombie-Nachtschicht bis
+Bürostuhl-Battle-Royale. F6 startet mit KI. Siehe docs/Modi110.md.
+
+Unter Extras im Figureneditor zeigt Tab die Kampftechniken. F2 öffnet
+das lokale KI-Training. Die Liga und das Lernen sind optional.
+Das Sprachstudio öffnest du mit O im Schichtplan und dreimal Tab.
+A kalibriert, T startet die lokale Sprachprobe, P spielt sie ab. F2 speichert.
+
+Unter Firma findest du Statistik, Karriereziel, Album und Mods. Das
+Statistikbüro bietet vier Ansichten. Enter exportiert eine CSV-Datei.
+Tab wechselt unter Technik & Sicherung zwischen Ausgabe, Effekten und
+Profilverwaltung. Bestätige Export und Import jeweils zweimal.
+Die Versionsabfrage kontaktiert GitHub nur, wenn du sie aktivierst.
+
+Alle neuen Seiten mit Abbildungen findest du im PDF ab Seite 52.

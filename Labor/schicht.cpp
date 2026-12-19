@@ -88,18 +88,18 @@ int main(){
         match(k);mode[2]=4;mode[3]=5;begin();frame=0;
         for(int j=0;j<4;j++){p[j].ground=0;p[j].y=535;p[j].x=600+j*27.f;p[j].face=j?-1:1;}
         if(k==7)p[2].x=553;
-        if(k==9||k==13||k==16){
+        if(k==9||k==13||k==16||k==22||k==24||k==29){
             p[1].x=677;steps(4,guard,punch);
         }
         if(k==6)p[1].x=955;
-        if(k==17)p[1].stress=100;
+        if(k==17||k==31)p[1].stress=100;
         if(k==10){p[1].x=519;p[2].x=681;p[3].x=1050;}
         if(k==2){p[0].x=1050;p[0].face=-1;p[1].x=770;p[1].stress=235;p[2].x=253;p[3].x=340;}
         for(int n=0;n<142;n++){
             Keys keys[4]{};
             if(!n)keys[0]=special;
             if((k==2&&n==0)||(k==10&&n==0))keys[1]=keys[2]=jump;
-            if((k==6&&n==38)||((k==14||k==20)&&n==0))keys[1]=jump;
+            if((k==6&&n==38)||((k==14||k==20||k==28||k==30)&&n==0))keys[1]=jump;
             tick(keys);
         }
         proof(sheet.line[0].tech,"Technik "+to_string(k));
@@ -123,6 +123,10 @@ int main(){
     proof(council::accept(2,id,3,6)&&council::accept(3,id,3,7)&&council::leaders()==33,"Gleichstand");
     begin();proof(!council::leaders(),"Revanche");
     match();frame=1;
+    auto matchesTopic=[](const radio::Message& m,radio::Topic topic){
+        constexpr int variants=int(std::size(radio::lines[0]));
+        return m.id>=0&&m.id/variants==topic&&m.text==radio::lines[topic][m.id%variants];
+    };
     radio::clear();radio::joke(radio::Stress);radio::add("WARNUNG",3,10);
     proof(radio::take().text=="WARNUNG","Warnung zuerst");
     proof(radio::take().id>=0,"Witz vorhanden");
@@ -132,7 +136,7 @@ int main(){
     proof(radio::take().text.empty(),"479 Ticks gesperrt");
     frame++;proof(radio::take().id>=0,"480 Ticks frei");
     radio::reset();p[0].stress=199;sample();proof(radio::take().text.empty(),"199 Prozent");
-    p[0].stress=200;sample();proof(radio::take().id/3==radio::Stress,"200 Prozent");
+    p[0].stress=200;sample();proof(matchesTopic(radio::take(),radio::Stress),"200 Prozent");
     radio::clear();sample();proof(radio::take().text.empty(),"Kein Wiederholen am Grenzwert");
     opt.rule=Teams;radio::reset();radio::joke(radio::Bug);proof(radio::take().text.empty(),"Team ohne Einzelwitz");
     for(int age:{45,46}){
@@ -152,7 +156,7 @@ int main(){
     match();steps(18,punch);p[1].hp=0;evaluate();auto rounds=records.rounds;evaluate();startFilm();steps(99);stopFilm();
     proof(records.rounds==rounds&&sheet.frozen,"Replay ohne Buchung");
     // Controlled near misses: one fighter less, no return, no air contact or no previous block.
-    for(int k:{0,2,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20}){
+    for(int k:{0,2,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32}){
         match(k);
         if(k==0||k==5){mode[2]=4;begin();frame=0;}
         for(int i=0;i<3;i++){p[i].x=600+i*31.f;p[i].y=535;p[i].ground=0;p[i].face=i?-1:1;}
@@ -176,6 +180,6 @@ int main(){
     radio::reset();radio::joke(radio::Out);frame=182;
     proof(radio::take().text.empty(),"Abgelaufene Durchsage");
     radio::reset();radio::joke(radio::Out);winner=1;p[1].k=10;radio::result("Ende");
-    proof(radio::take().id/3==radio::Win,"Ergebnis überholt Kommentar");
+    proof(matchesTopic(radio::take(),radio::Win),"Ergebnis überholt Kommentar");
     return fails>0;
 }

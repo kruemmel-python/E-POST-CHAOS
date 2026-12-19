@@ -114,5 +114,27 @@ int main(){
     setRound(0,Classic,0,1,4);mode[2]=p[2].mode=2;p[2].hp=0;
     council::accept(2,desk::sheet.id,1,1);screen("council");
     scene=Lobby;settings::open();settings::switchTab(2);screen("effects");settings::close();
+    scene=Lobby;help=biography=portal::visible=false;page=0;modi::visible=false;
+    for(int id=22;id<=28;id++){
+        hub::open(id);
+        if(id==24)hub::selection=devId*4+3;
+        if(id==27){
+            hub::mods::Pack sample;
+            if(!hub::mods::parse("../../Mods/Nachtschalter.epmod",sample))return 8;
+            hub::mods::packs={sample};
+        }
+        screen("firma"+to_string(id));
+        if(id==28){hub::tech::tab=1;screen("effekte110");hub::tech::tab=2;screen("backup110");}
+    }
+    hub::panel=0;
+    for(int id=Zombie;id<RuleCount;id++){
+        opt={};opt.rule=id;opt.stage=19+id-Zombie;mode[0]=1;mode[1]=mode[2]=mode[3]=3;
+        slot[0]=10;slot[1]=32;slot[2]=23;slot[3]=21;cpuShow=true;begin();
+        for(int j=0;j<305&&scene==Round;j++)tick(idle);
+        screen("neu"+to_string(id));scene=Lobby;
+    }
+    cpuShow=false;opt.rule=Story;startMatch();command(SDLK_TAB);screen("story110");command(SDLK_ESCAPE);
+    scene=Lobby;modi::visible=false;atelier::enter();atelier::key(SDLK_F2);screen("ki110");atelier::visible=false;
+    settings::open();settings::switchTab(3);screen("voice110");settings::close();
     clearText();SDL_DestroyRenderer(r);SDL_DestroySurface(paper);SDL_Quit();
 }

@@ -9,8 +9,11 @@ struct Event {
     Move move;
     Effect effect;
     bool back,guarded,eliminated;
+    int damage=0;
 };
 void (*listener)(const Event&)=nullptr;
+void (*audit)(const Event&)=nullptr;
+void (*learner)(const Event&)=nullptr;
 struct Line {
     int life=0,rest=0,streak=0,counters=0,blocks=0,hit=0;
     int recent[4]{},reply[4]{},stress[60]{},head=0;
@@ -39,7 +42,7 @@ Event make(int a,int v,Effect type,const Missile* m=nullptr){
         m?m->serial:a<0?0:sheet.line[a].serial,Move(op),type,
         m&&((k==0&&m->life<=36)||((k==8||k==9)&&m->life<=23)),v>=0&&p[v].guarding,false};
 }
-void observe(Event e){if(listener)listener(e);}
+void observe(Event e){if(listener)listener(e);if(audit)audit(e);if(learner)learner(e);}
 void start(int i,Move move){
     Line& s=sheet.line[i];
     s.move=move;int n=++s.serial%4;
@@ -87,6 +90,10 @@ void contact(Event e){
         case 13:case 16:a.master|=counter;break;
         case 14:case 20:a.master|=p[j].ground<0;break;
         case 17:a.master|=p[j].stress>=100;break;
+        case 21:case 23:case 25:case 26:case 27:case 32:a.master|=count>=2;break;
+        case 22:case 24:case 29:a.master|=counter;break;
+        case 28:case 30:a.master|=p[j].ground<0;break;
+        case 31:a.master|=p[j].stress>=100;break;
     }
 }
 void lost(int i){

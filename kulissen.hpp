@@ -1,8 +1,10 @@
 #pragma once
+#include "betriebshof.hpp"
 void workplace(int id){
     C c=accents[id];
     box(-25,-24,1330,590,skies[id]);
     for(int j=0;j<12;j++)box(-22,j*46,1330,46,c,j*5);
+    if(id>=19)industrial(id);
     if(id==10||id==9||id==18)skyline(id==10);
     if(id==16){
         for(int j=0;j<12;j++){
@@ -73,15 +75,13 @@ void workplace(int id){
 void floorWarnings(){
     using namespace shiftFX;
     if(frame<0)return;
-    const int cycle=frame%360;
+    const int cycle=frame%360;machines();
     auto warn=[](float x,float range){
         box(x-range,531,range*2,9,red);
         for(int j=-1;j<2;j++)label("!",x+j*range*.72f,506,28,int(t*5)%2?gold:milk);
     };
     if(live()){
-        if(stage>=7)for(int j=0;j<3;j++)if(!run.props[j]){
-            parcel(crateX(j),506,26);line(crateX(j)-18,489,crateX(j)+18,521,3,ink);
-        }
+        if(stage>=7)for(int j=0;j<3;j++)damagedProp(j);
         if(stage==8){oval(470,529,135,6,0xd78c33);if(cycle>=208&&cycle<300)warn(830,140);}
         if(stage==10&&cycle>=203&&cycle<305){
             warn(bolt(),68);if(cycle>=292)for(int j=0;j<10;j++)line(bolt()+(j%2)*37,j*53,bolt()+((j+1)%2)*37,(j+1)*53,6,milk);
@@ -89,6 +89,9 @@ void floorWarnings(){
         if((stage==17||(stage==6&&run.custom[2]==3))&&cycle>=194&&cycle<290){warn(347,145);warn(934,145);}
         if((stage==14||stage==18)&&frame%240>=178)warn(640,450);
     }
+    if(chaosActive(43))warn(hazardX(),106);
+    if(chaosActive(61))warn(1280-hazardX(),92);
+    if(chaosActive(71))box(90,364,1100,8,red,176);
     if(chaosActive(29))warn(640,123);
     if(chaosActive(10)||(live()&&(stage==7||stage==9||stage==15||(stage==6&&run.custom[2]==1)))){
         float x=hazardX();

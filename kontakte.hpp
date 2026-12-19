@@ -1,7 +1,7 @@
 #pragma once
 // Inputs, movement, geometry, then one reduction per target. No contact cancels another.
 struct Zone {int id;float radius;int damage,power;bool up,grab;};
-struct Contact {int victim,dir,damage,power;bool up;int owner;bool grab,glitch;desk::Event event{};bool pause=false;};
+struct Contact {int victim,dir,damage,power;bool up;int owner;bool grab,glitch;desk::Event event{};bool pause=false,swapShift=false,spike=false;};
 vector<Zone> zones;
 vector<Contact> contacts;
 bool preparing=false,gathering=false;
@@ -20,30 +20,58 @@ int claimant(float x,float y,float off,float height){
     }
     return result;
 }
+const string comboAwards[]={"GUTE ARBEIT!","LEISTUNGSTRÄGER!","MITARBEITER DES MONATS!",
+    "TARIFVERLETZUNG!","BETRIEBSRAT INFORMIERT!","FRISTLOSE KÜNDIGUNG!","PERSONALABTEILUNG ESKALIERT!"};
+constexpr int comboSteps[]={3,5,8,12,15,20,30};
+int comboAward(int hits){
+    for(int j=0;j<int(std::size(comboSteps));j++)if(hits==comboSteps[j])return j;
+    return -1;
+}
 void resolveContacts(){
+    int swapWith[]={-1,-1,-1,-1};
     for(int i=0;i<4;i++){
         auto& f=p[i];
-        if(!active(i)||f.inv||f.roll)continue;
+        if(!active(i)||f.inv)continue;
+        if(f.roll){
+            if(f.dodge&&std::any_of(contacts.begin(),contacts.end(),[&](const Contact& c){return c.victim==i;})){
+                f.parry=28;f.dodge=0;burst(f.x,f.y-69,gold,"PERFEKT AUSGEWICHEN!",7);
+            }
+            continue;
+        }
+        bool shield=f.k==devId&&f.form==2&&!f.styleTime;
+        bool autoBlock=false;
         int damage=0,blocked=0,push=0;
         for(auto c:contacts)if(c.victim==i){
-            if(f.guarding&&!c.grab){++blocked;push+=c.dir;c.event.effect=desk::Blocked;desk::contact(c.event);}
+            if(f.k==devId&&c.owner>=0&&c.event.move==desk::Skill)f.copy=p[c.owner].k;
+            if((f.guarding||shield)&&!c.grab){
+                autoBlock|=!f.guarding;
+                ++blocked;push+=c.dir;c.event.effect=desk::Blocked;desk::contact(c.event);}
             else damage+=c.damage;
         }
         if(blocked){
+            if(autoBlock){f.styleTime=135;burst(f.x,f.y-71,0x569bff,"AURELIS",6);}
             if(f.move==technique::Right&&!damage)f.strength=1;
+            if(f.guarding&&f.block<=3&&!damage&&!f.attack){
+                f.parry=15;burst(f.x,f.y-64,0x66ffbb,"PERFEKTER BLOCK!",5);
+            }
             f.block+=16*blocked;f.vx=push?sign(push)*120:0;burst(f.x,f.y-50,pale,"",4);
             if(f.block>=90){desk::contact(desk::make(-1,i,desk::Broken));f.stun=32;f.guarding=false;burst(f.x,f.y-75,red,"PAUSE!");}
         }
         if(!damage)continue;
         bool guarded=blocked>0;
         f.stress=min(999,f.stress+damage);
-        int sx=0,up=0,peak=0,best=0,owner=-1;
+        int sx=0,up=0,peak=0,best=0,owner=-1;bool spike=false;
         for(auto c:contacts)if(c.victim==i&&(!guarded||c.grab)){
             int speed=knockback(f.stress,c.power*128/100,roles[f.k].weight);
             sx+=c.dir*speed*(c.up?65:100);up=max(up,speed*(c.up?105:59));peak=max(peak,speed);
             if(c.glitch)f.glitch=92;
             if(c.pause)f.stun=max(f.stun,32);
-            desk::contact(c.event);
+            if(c.spike)spike=true;
+            if(c.swapShift&&c.owner>=0){
+                int& j=swapWith[c.owner];
+                if(j<0||physicalLess(i,j))j=i;
+            }
+            c.event.damage=c.damage;desk::contact(c.event);
             if(c.owner<0){desk::sheet.cause[i]={};continue;}
             if(speed>best){best=speed;owner=c.owner;desk::sheet.cause[i]=c.event;}
             else if(speed==best){if(owner!=c.owner)owner=-1;desk::sheet.cause[i]={};}
@@ -52,19 +80,29 @@ void resolveContacts(){
 #endif
             auto& a=p[c.owner];a.super=min(100,a.super+c.damage);run.stats[c.owner].hits++;
             a.chain=a.combo>0?a.chain+1:1;a.combo=75;
-            if(a.chain>=3)burst(a.x,a.y-98,gold,to_string(a.chain)+"er SERIE!",4);
+            int rank=comboAward(a.chain);
+            if(rank>=0)burst(a.x,a.y-98,gold,to_string(a.chain)+"   "+comboAwards[rank],10);
+            else if(a.chain>=3)burst(a.x,a.y-98,gold,to_string(a.chain)+"er SERIE!",4);
         }
         if(best){f.last=owner;f.credit=owner<0?0:240;}
         if(rule==Collect&&run.stats[i].points){
             --run.stats[i].points;
             run.coins.push_back({clamp(f.x+(sx?sign(sx)*56:0),210.f,1070.f),clamp(f.y-35,215.f,490.f),320});
         }
-        f.charge=0;f.guarding=false;f.super=min(100,f.super+damage/3);
-        f.vx=clamp(sx/100.f,-1750.f,1750.f);f.vy=-up/100.f-165;
+        f.charge=f.held=f.parry=0;f.guarding=false;f.super=min(100,f.super+damage/3);
+        f.vx=clamp(sx/100.f,-1750.f,1750.f);f.vy=spike&&f.ground<0?up/100.f+270:-up/100.f-165;
         f.ground=-1;f.stun=max(f.stun,clamp(peak/35+5,12,44));f.attack=f.move=0;
         f.inv=12;shake=max(shake,peak>900?10:4);
         burst(f.x,f.y-48,gold,pops[rnd(4)],18);
         if(peak>1150)slow=6;
+    }
+    // A contested swap is cancelled instead of depending on seat order.
+    int participants[4]{};
+    for(int i=0;i<4;i++)if(swapWith[i]>=0){++participants[i];++participants[swapWith[i]];}
+    for(int i=0;i<4;i++)if(swapWith[i]>=0&&participants[i]==1&&participants[swapWith[i]]==1){
+        auto& a=p[i];auto& b=p[swapWith[i]];
+        std::swap(a.x,b.x);std::swap(a.y,b.y);b.vx=-b.vx;a.ground=b.ground=-1;
+        burst(a.x,a.y-60,roles[29].color,"SCHICHTTAUSCH!",8);
     }
     int best=0,role=0;
     for(auto& c:contacts){
@@ -72,7 +110,7 @@ void resolveContacts(){
         if(l.when==frame&&l.signal>best){best=l.signal;role=p[c.owner<0?c.victim:c.owner].k;}
     }
     if(best){
-        const int pitch[]={171,288,740,112,525,305,94,435,208,670,860,147,592,162,326,804,119,481,386,136,905};
+        const int pitch[]={171,288,740,112,525,305,94,435,208,670,860,147,592,162,326,804,119,481,386,136,905,677,139,560,470,211,134,813,285,386,754,106,923};
         static_assert(std::size(pitch)==castSize);
         const int weight[]={0,100,150,55,80,190,43,130};
         float base=pitch[role]*weight[best]*.01f;
@@ -86,7 +124,8 @@ void hit(int i,int dir,int damage,int power,bool rising=false,int attacker=-1,bo
     // animation before this contact is resolved.
     int move=attacker>=0&&!m?p[attacker].move:0;
     if(move==technique::Drag)dir=-dir;
-    if(move==technique::Manager)glitch=true;
-    contacts.push_back({i,dir,damage,power,rising,attacker,grab,glitch,desk::make(attacker,i,desk::Landed,m),move==18});
+    if(m&&m->kind==34&&attacker>=0)dir=sign(p[attacker].x-p[i].x);
+    if(move==technique::Manager||move==34)glitch=true;
+    contacts.push_back({i,dir,damage,power,rising,attacker,grab,glitch,desk::make(attacker,i,desk::Landed,m),move==18||move==42,move==40,move==technique::AirDown});
     if(!gathering)resolveContacts();
 }

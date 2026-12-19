@@ -53,10 +53,10 @@ void planKey(SDL_Keycode k){
         return;
     }
     planMessage.clear();
-    if(k==SDLK_B)workshopTools[0]=(workshopTools[0]+1)%13;
+    if(k==SDLK_B)workshopTools[0]=(workshopTools[0]+1)%23;
     if(k==SDLK_P)workshopTools[1]=(workshopTools[1]+1)%4;
     if(k==SDLK_G)workshopTools[2]=(workshopTools[2]+1)%4;
-    if(k==SDLK_J)workshopTools[3]=(workshopTools[3]+1)%10;
+    if(k==SDLK_J)workshopTools[3]=(workshopTools[3]+1)%25;
     if(k==SDLK_X||k==SDLK_I)transferPlan(k==SDLK_I);
     if(k==SDLK_F&&!saveFile.empty())ShellExecuteW(nullptr,L"open",saveFile.parent_path().c_str(),nullptr,nullptr,SW_SHOW);
     if(k==SDLK_T&&usable(workshop)&&!online::inRoom()){
@@ -99,9 +99,9 @@ void adjust(int d){
     if(row==2)opt.lives=1+(opt.lives+4+d)%5;
     if(row==3)opt.seconds=30+(opt.seconds-30+180+d*30)%180;
     if(row==4){
-        constexpr int levels[]={3,0,4,1,5,2,6};
-        int pos=0;while(pos<6&&levels[pos]!=opt.difficulty)++pos;
-        opt.difficulty=levels[(pos+7+d)%7];
+        constexpr int levels[]={3,0,4,1,5,2,6,7,8,9};
+        int pos=0;while(pos<9&&levels[pos]!=opt.difficulty)++pos;
+        opt.difficulty=levels[(pos+10+d)%10];
     }
     if(row==5)opt.frequency=(opt.frequency+3+d)%3;
     if(row==6){
@@ -153,7 +153,7 @@ void optionsPage(){
     const string freq[]={"Aus","Normal","Häufig"},grav[]={"Mond","Normal","Schwer"};
     const string names[]={"Modus","Arena","Leben","Zeitlimit","Computer","Gegenstände","Ereignisse","Schwerkraft","Musik"};
     const string values[]={rules[opt.rule],opt.rule==Tour?(opt.hardTour?"1 Leben":"Standard"):stages[opt.stage],to_string(opt.lives),durationText(opt.seconds*60),
-        difficultyName[opt.difficulty],freq[opt.frequency],opt.chaos?(opt.expanded?"Alle 30":"Klassisch"):"Aus",grav[opt.gravity],opt.music?"An":"Aus"};
+        difficultyName[opt.difficulty],freq[opt.frequency],opt.chaos?(opt.expanded?"Alle 75":"Klassisch"):"Aus",grav[opt.gravity],opt.music?"An":"Aus"};
     const string hints[]={"Wähle einen Modus mit den Pfeiltasten.",opt.rule==Tour?"Einsatz 5 gegen Stefan mit drei Leben oder als Ein-Leben-Challenge.":taglines[opt.stage],
         "Gilt im Einzel-, Team-, Boss- und Endloskampf.","Zeitvertrag, Portojagd und Express-Check nutzen die Uhr.",
         "Bestimmt Reaktion, Blocken und Stärke des Chefs.","Häufigkeit der zufälligen Lieferungen.",
@@ -219,7 +219,7 @@ void passport(){
     label("STEMPELPASS",640,138,55,gold);
     const string names[]={"Eingestempelt","Rausschmeißer","Chefbezwinger","Expresskraft","Schichtheld","Karrieresprung","Portokönig","Multitalent","Außendienst"};
     const string hints[]={"1 Runde beendet","10 K. o.","1 Chef besiegt","Alle 10 Ziele","5 in Dauerschicht","Karriere geschafft","8 Marken in einer Runde","11 Figuren","6 Arenen gespielt"};
-    int scores[]={a.rounds,a.kos,a.chiefs,a.targetTime?1:0,a.wave,a.cups,a.stamps,std::popcount(unsigned(a.heroes)),std::popcount(unsigned(a.arenas))};
+    int scores[]={a.rounds,a.kos,a.chiefs,a.targetTime?1:0,a.wave,a.cups,a.stamps,std::popcount(a.heroes),std::popcount(unsigned(a.arenas))};
     int needs[]={1,10,1,1,5,1,8,11,6};
     for(int i=0;i<9;i++){
         float x=55+(i%3)*397,y=202+(i/3)*130;
@@ -259,16 +259,8 @@ void resultScreen(){
     if(rule==Chief)title=winner<0?"ÜBERSTUNDEN!":"CHEF AUSGESTEMPELT!";
     if(rule==Survival)title=to_string(run.count)+" KOLLEGEN GESCHAFFT!";
     if(run.passed&&chapter==5)title="KARRIERE GESCHAFFT!";
-    if(winner>=0&&rule!=Teams&&rule!=Chief&&!(opt.rule==Tour&&chapter==3)){
-        static int focusId=-1;
-        static float at=0;
-        if(focusId!=desk::sheet.id){focusId=desk::sheet.id;at=t;}
-        float zoom=desk::sheet.decisive==winner&&!viewOptions.calm()?max(0.f,1-(t-at)*1.8f):0;
-        if(zoom>0)star(640,181,140+70*zoom,milk,15,t*.4f);
-        star(640,181,125,gold,12,t*.16f);
-        personnel::pose(p[winner].k,640,265,1.61f+.26f*zoom,outfit(winner));
-    }else {star(640,177,106,red,11,t*.15f);envelope(640,177,103);}
-    poster(title,640,289,57,milk,-3);
+    modi::podium();modi::costPanel();
+    stripe(165,252,938,69,ink);label(title,640,286,47,milk,0,-1,873);
     string line=winner>=0?wardrobe::lineFor(p[winner].k):"Morgen ist auch noch eine Schicht.";
     if(winner>=0&&(outfit(winner)&2))line=personnel::sayings[p[winner].k];
     if(rule==Chief)line=winner>=0?"Der Chef macht jetzt Pause.":"Urlaub abgelehnt!";

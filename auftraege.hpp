@@ -1,4 +1,5 @@
 #pragma once
+void managerAction();
 #include "modikern.hpp"
 void applyBossHit(int damage){
     auto& b=run.chief;b.health=max(0,b.health-damage);b.flash=10;
@@ -121,14 +122,14 @@ void evaluate(){
     if(opt.rule==Tour&&onlyBots()&&!(run.passed&&chapter==5))autoNext=240;
     radio::result(rule==Chief?(winner<0?"Urlaub abgelehnt!":"Der Chef macht jetzt Pause."):
         winner>=0?wardrobe::lineFor(p[winner].k):"Morgen ist auch noch eine Schicht.");
-    desk::finish();scene=Result;tone(350,940,.49f);
-    if(testBench||course::step>=0||cpuShow||rule==Sandbox)return;
+    run.shift.invoice=shiftFX::damage;desk::finish();scene=Result;tone(350,940,.49f);
+    if(testBench||course::step>=0||cpuShow||rule==Sandbox||customSession)return;
     bool human=false;
     for(int i=0;i<4;i++)if(p[i].mode&&p[i].mode!=3&&p[i].mode!=8){
         auto& l=desk::sheet.line[i];
         book.earned[p[i].k]|=int(l.entry)|2*int(l.tech)|4*int(l.master);
         human=true;records.kos+=run.stats[i].kos;
-        records.heroes|=1<<p[i].k;
+        records.heroes|=uint64_t(1)<<p[i].k;
         if(rule==Collect)records.stamps=max(records.stamps,run.stats[i].points);
     }
     if(human){

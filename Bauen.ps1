@@ -1,4 +1,4 @@
-param([string]$KR = 'H:\KR-Compiler\release-stage-v4.3.2\KR-Compiler-Windows-x64-v4.3.2',[switch]$Test,[string]$OpenSSL='C:\msys64\mingw64',[string]$TestsDir=(Join-Path $PSScriptRoot 'Tests'))
+param([string]$KR = 'H:\KR-Compiler\release-stage-v4.3.2\KR-Compiler-Windows-x64-v4.3.2',[switch]$Test,[string]$ServerBin='',[string]$OpenSSL='C:\msys64\mingw64',[string]$TestsDir=(Join-Path $PSScriptRoot 'Tests'))
 $ErrorActionPreference = 'Stop'
 $env:PATH = "$KR\toolchain\bin;$env:PATH"
 $env:RUSTFLAGS='-D warnings'
@@ -24,7 +24,7 @@ if ($Test) {
         if ($process.ExitCode -ne 0) { throw "Test fehlgeschlagen ($($process.ExitCode))" }
     } finally { Remove-Item Env:EPOST_TEST }
 }
-$release = New-Item -ItemType Directory -Force -Path (Join-Path $PSScriptRoot 'EPostChaos-1.0.0')
+$release = New-Item -ItemType Directory -Force -Path (Join-Path $PSScriptRoot 'EPostChaos-1.1.0')
 $manual = Join-Path $PSScriptRoot 'output\pdf\Spielanleitung.pdf'
 if (!(Test-Path -LiteralPath $manual)) { $manual = Join-Path $PSScriptRoot 'Spielanleitung.pdf' }
 if (Test-Path -LiteralPath $manual) {
@@ -46,8 +46,16 @@ foreach ($file in @('libiconv-2.dll','EPostTLS.dll','OpenSSL-Lizenz.txt','SDL3.d
     }
 }
 
-foreach($relative in 'Installieren.ps1','Online/Relay.py','Online/Relaytest.py','docs/Mehrspieler.md','docs/Modi100.md','docs/Figuren100.md','docs/images/schichtplan.png','docs/images/headset.png'){
+foreach($relative in 'Installieren.ps1','Online/Relay.py','Online/Relaytest.py','docs/Mehrspieler.md','docs/Modi100.md','docs/Figuren100.md','docs/images/schichtplan.png','docs/images/headset.png','Mods/Nachtschalter.epmod','docs/Mods.md','docs/Modi110.md','docs/Figuren110.md','Online/Verzeichnis.py','Online/Server.py','Online/Servertest.py','Online/Serverbau.py','Online/Serverkern.cpp'){
     $target=Join-Path $release.FullName $relative
     New-Item -ItemType Directory -Force -Path (Split-Path -Parent $target) | Out-Null
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $relative) -Destination $target
+}
+
+$mods=New-Item -ItemType Directory -Force -Path "$build/Mods"
+Copy-Item -LiteralPath "$PSScriptRoot/Mods/Nachtschalter.epmod" -Destination $mods.FullName
+if($ServerBin){
+    foreach($runtime in 'EPostServer.dll','libepostserver.so'){
+        Copy-Item -LiteralPath (Join-Path $ServerBin $runtime) -Destination (Join-Path $release.FullName "Online/$runtime")
+    }
 }

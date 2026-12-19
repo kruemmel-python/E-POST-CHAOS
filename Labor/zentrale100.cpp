@@ -29,7 +29,12 @@ int main(){
     for(auto k:{SDLK_R,SDLK_E,SDLK_T,SDLK_R,SDLK_O})command(k);
     require(portal::retro&&portal::visible,"Retro");picture("Retro");portal::retro=false;
     for(int n:{10,16,17}){portal::dispatch(n);picture("Panel"+to_string(n));command(SDLK_ESCAPE);}
-    require(hub::prizes().size()>=100,"Trophäen");
+    require(hub::prizes().size()>=300,"Trophäen");
+    for(int n=21;n<28;n++){
+        portal::dispatch(n);require(hub::panel==n+1,"Firmenseite "+to_string(n));picture("Firma"+to_string(n));
+        if(n==27){command(SDLK_TAB);picture("Grafik");command(SDLK_TAB);picture("Sicherung");}
+        command(SDLK_ESCAPE);
+    }
     portal::dispatch(12);
     for(auto k:{SDLK_B,SDLK_P,SDLK_G,SDLK_J,SDLK_X,SDLK_B,SDLK_I})command(k);
     require(workshopTools==std::array<int,4>{1,1,1,1},"Arenaaustausch");
@@ -85,7 +90,7 @@ int main(){
     music=SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK,&spec,nullptr,nullptr);
     if(!music)return 5;
     hub::open(16);opt.music=true;
-    for(int i=0;i<10;i++){
+    for(int i=0;i<25;i++){
         hub::track=i;playMusic();
         require(SDL_GetAudioStreamQueued(music)>0,"Jukebox "+to_string(i+1));
         SDL_ClearAudioStream(music);

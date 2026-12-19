@@ -1,0 +1,13 @@
+EPC_MOD_1 "Nachtschalter 13" "E-POST CHAOS"
+FIGUR 10 "Patchmeister" 8 11
+ARENA 12 1 1
+300 227 409
+753 227 409
+531 218 292
+CHAOS 34 14 "Sicherheitskopie außer Kontrolle"
+PAKET 4 "Frisch kompilierter Karton"
+MUSIK 127 12 15 0 19 24 22 17 10
+RUNDE 0 4 1 2 "Ingo, wo ist das Backup?"
+RUNDE 3 19 0 2 "Fred hat die Festplatte versendet!"
+RUNDE 2 32 2 3 "Wir brauchen alle vier Hände!"
+ENDE

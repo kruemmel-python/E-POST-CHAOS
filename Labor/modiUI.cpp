@@ -51,7 +51,12 @@ int main(){
             if(id==Sandbox){
                 command(SDLK_RIGHT);
                 for(int j=0;j<5;j++)command(SDLK_DOWN);
-                command(SDLK_LEFT);command(SDLK_DOWN);command(SDLK_RIGHT);
+                command(SDLK_LEFT);
+                expect(modi::draft.event==int(std::size(events))+1,"Sandbox bis zum letzten Ereignis");
+                for(int pick=int(std::size(events))-1;pick>29;pick--){
+                    expect(modi::draft.event==pick+2,"Ereignis "+events[pick]);command(SDLK_LEFT);
+                }
+                command(SDLK_DOWN);command(SDLK_RIGHT);
             }
             snap("Start"+to_string(id));command(SDLK_RETURN);
         }

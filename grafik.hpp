@@ -114,9 +114,36 @@ Glyph makeText(const string& s,int size,int face){
     DeleteObject(bmp); DeleteObject(font); DeleteDC(dc);
     return {tex,w,h};
 }
+#include "lexikon.hpp"
+#include <sstream>
+namespace language {
+bool english=false;
+string translate(const string& s){
+    if(!english||s.empty())return s;
+    static const auto dict=[]{
+        std::unordered_map<string,string> table;
+        std::istringstream input(glossary);string line;
+        while(std::getline(input,line)){
+            auto at=line.find('\t');
+            if(at!=string::npos)table.emplace(line.substr(0,at),line.substr(at+1));
+        }
+        return table;
+    }();
+    if(auto it=dict.find(s);it!=dict.end())return it->second;
+    string result;
+    for(size_t a=0;a<s.size();){
+        auto b=s.find(' ',a);string part=s.substr(a,b-a);
+        if(auto it=dict.find(part);it!=dict.end())result+=it->second;else result+=part;
+        if(b==string::npos)break;
+        result+=' ';a=b+1;
+    }
+    return result;
+}
+}
 int typeScale=0;
 void label(string s,float x,float y,int size,C color=milk,int face=0,float angle=0,float maxWidth=1280){
     if(s.empty()) return;
+    if(language::english)s=language::translate(s);
     if(size<25)size+=typeScale;
     flush();
     auto key=to_string(size)+":"+to_string(face)+s;

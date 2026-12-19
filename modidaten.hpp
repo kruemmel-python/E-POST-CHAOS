@@ -1,6 +1,25 @@
 #pragma once
 // Persistent schedules are independent of match snapshots and replay playback.
+namespace shiftFX { extern int damage; void reset(); }
+int assignedSquad[4]{-1,-1,-1,-1};
 namespace modi {
+bool onWheels(){return rule==Forklift||rule==Royale;}
+bool drive(int i,Keys& key);
+bool invisible(int i);
+struct StrikeRecord{
+    int chapter=0,votes=0,tasks=0,secrets=0,precision=0;
+};
+struct Unit{
+    float x=0,y=0,vx=0,vy=0;
+    int hp=0,id=0,lock=0;
+};
+struct Field{
+    Unit npc[16]{};
+    int rival=-1,value=0,cycle=0,token=0,remaining=0,boost=0,deadline=0;
+    int marker[4]{},power[4]{},timer[4]{},lap[4]{};
+    int signs=0,jobs=0,secrets=0,inside=0;
+    bool task=false,found=false;
+};
 struct Bracket {
     int size=0,played=0,stageId=0;
     int role[32]{},desk[32]{},field[63]{};
@@ -16,13 +35,14 @@ struct Bracket {
     }
 };
 struct Season {
+    StrikeRecord second;
     Bracket cup;
-    int mission=0,signatures=0,wave=1,medals[5]{};
+    int mission=0,signatures=0,wave=1,medals[5]{},lastStory=0;
     bool dirty=false;
 };
 Season career,demo;
 bool preview=false;
-Season& file(){return preview?demo:career;}
+Season& file(){return preview||customSession?demo:career;}
 struct SandboxOptions {
     int scale=1,tempo=1,damage=1,frequency=1,gravity=1,event=0;
     bool infinite=false,finals=false;
@@ -34,16 +54,21 @@ struct State {
     int activeSeats=0,last=-1,choice=0,signatures=0,ability[5]{},effect=0;
     float x=640,y=473,vx=0,vy=0;
     SandboxOptions custom;
+    Field field;
+    int invoice=0;
+    bool nextGen=false;
 };
 constexpr int rooms[]={1,0,4,2,3,11,8,5,17,18,16};
 const string chapters[]={"Die letzte Tasse","Aufstand der Maschinen","Der Toner schlägt zurück","Systemfehler 404",
     "Die verlorene Palette","Das Urlaubsgesuch","Currywurst-Katastrophe","Die Sitzung des Grauens","Der Angriff","Der letzte Stempel","Nachspiel im TATARUS-Labor"};
-const string bosses[]={"Sortierdrohne","Drucker des Grauens","Personalchef","Kaffee-Koloss","Geschäftsführung","P.O.S.T.","Ralf Krümmel"};
+const string bosses[]={"Sortierdrohne","Drucker des Grauens","Personalchef","Kaffee-Koloss","Geschäftsführung","P.O.S.T.","Ralf Krümmel","Toner-Titan","Paketdrohne XL","Frau Fehlzeit","Lohnvernichter","Kernschmelze","K.R. 404","PLUS 300","Produktionsleiter"};
 const string perks[]={"Schnelle Hände","Dritter Sprung","Sprengpost","Pausenkaffee","Schutzschild"};
 const string modifiers[]={"Doppelte Wucht","Federgewicht","Voller Balken","Eilzustellung","Doppeltes Porto"};
 int decision=0,secret=-1,leader=-1;
-bool prepared=false;
-bool coop(int value){return value==Night||value==Story;}
+constexpr int gauntlet[]={14,1,2,3,4,5,6,7,8,9,10,11,12,13};
+const string dieFaces[]={"Riesen","Schwerelos","Teleport-Treffer","Schlag und Spezial vertauscht","Unsichtbar","Finale ohne Ende"};
+bool prepared=false,secondStory=false;
+bool coop(int value){return value==Night||value==Story||value==Zombie||value==Defense||value==Rush;}
 bool sides(int value){return value==Football||value==Heist||value==Combo;}
 int side(int i);
 void setup();

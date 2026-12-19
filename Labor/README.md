@@ -1,14 +1,16 @@
-# Windows-Abnahme für 1.0.0
+# Windows-Abnahme für 1.1.0
 
 PowerShell 7, Python ab 3.11 und die in der [Entwicklungsanleitung](../docs/Entwicklung.md) genannten Werkzeuge verwenden.
 
 ```powershell
-./Labor/Abnahme100.ps1 -Balance -Vermittlung
+./Labor/Abnahme110.ps1 -ServerBin ./Online -Balance -Vermittlung
 ```
 
-Der Lauf legt ein neues Verzeichnis in `Ergebnis` an. Die Standardprüfung baut das Spiel mit KR, spielt Modus-, Arena- und Figurenprüfungen durch, übernimmt eine 0.9.0-Testdatei, exportiert einen Film, wiederholt 7.980 Duelle und vergleicht die beiden CSV-Dateien byteweise. Die 210 Figurenpaare spielen in beiden Platzfolgen auf 19 Bühnen. Die KI-Stufe rotiert pro Paar und Bühne. Danach folgen Paketentpackung, separate Installation ohne Verknüpfung, Fensterstart, Netzwerk und Messungen mit VSync. Der Echo-Test mit der Bezeichnung RTT81 verwendet 80 ms mit schwankender Verzögerung. Die übrigen Bezeichnungen nennen die nominelle Gesamtlaufzeit ohne Jitter.
+Vor der Paketprüfung beide [Serverbibliotheken](../docs/Mehrspieler.md) mit Serverbau.py nativ unter Windows und Linux erstellen und EPostServer.dll sowie libepostserver.so im angegebenen Serverordner bereitstellen. Für den normalen Spielbuild ist dieser Schritt optional. Labor/Alt100 enthält die alten Testausweise für die Migrationsprüfung.
 
-`-Balance` ergänzt die [Figurenprüfung](../docs/Figuren100.md), `-Vermittlung` den [Relay-Test](../docs/Mehrspieler.md) mit OpenSSL im Suchpfad. Diese Abnahme hat keinen Vierstundenlauf. Für die PDF-Erstellung vor der Abnahme [Handbuch/Erstellen.ps1](../Handbuch/Erstellen.ps1) nach einem ersten Build aufrufen.
+Der Lauf legt ein neues Verzeichnis in `Ergebnis` an. Die Standardprüfung baut das Spiel mit KR, spielt Modus-, Arena- und Figurenprüfungen durch, übernimmt eine 0.9.0-Testdatei, exportiert einen Film, wiederholt 30.624 Duelle und vergleicht die beiden CSV-Dateien byteweise. Die 528 Figurenpaare spielen in beiden Platzfolgen auf 29 Bühnen. Die KI-Stufe rotiert pro Paar und Bühne. Danach folgen Paketentpackung, separate Installation ohne Verknüpfung, Fensterstart, Netzwerk und Messungen mit VSync. Der Echo-Test mit der Bezeichnung RTT81 verwendet 80 ms mit schwankender Verzögerung. Die übrigen Bezeichnungen nennen die nominelle Gesamtlaufzeit ohne Jitter.
+
+`-Balance` ergänzt die [Figurenprüfung](../docs/Figuren110.md), `-Vermittlung` den [Relay-Test](../docs/Mehrspieler.md) mit OpenSSL im Suchpfad. Diese Abnahme hat keinen Vierstundenlauf. Für die PDF-Erstellung vor der Abnahme [Handbuch/Erstellen.ps1](../Handbuch/Erstellen.ps1) nach einem ersten Build aufrufen.
 
 Die Abschnitte ab hier dokumentieren die historischen Prüfungen der Vorgängerversion.
 

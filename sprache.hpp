@@ -25,14 +25,15 @@ struct Channel {
     void mute(){silenced=!silenced;close();}
     void reset(){close();silenced=false;gain=100;}
 };
-Channel players[4];
+Channel players[6];
 }
 #include "sprachaktivierung.hpp"
+#include "sprachstudio.hpp"
 namespace voice {
 bool sending(){return microphone&&(!automatic||gate.talking());}
 void stop(){
     if(microphone)SDL_DestroyAudioStream(microphone);
-    microphone=nullptr;armed=false;lastInput=0;gate={};
+    microphone=nullptr;armed=false;lastInput=0;gate={};processor={};reference={};
 }
 void changeMode(){
     stop();automatic=!automatic;errorUntil=0;
@@ -72,7 +73,8 @@ string encode(const Frame& pcm){
     for(int i=0;i<samples;++i)msg[1+i]=char(compressSample(pcm[i]));
     return msg;
 }
-void play(int id,const char* data){
+void play(int id,const char* data,float pan=0,float attenuation=1){
+    if(id<0||id>=6)return;
     auto& ch=players[id];
     auto now=SDL_GetTicks();
     if(settings::visible||!enabled||ch.silenced||now<ch.retry)return;
@@ -83,7 +85,7 @@ void play(int id,const char* data){
     if(!ch.output){
         auto device=settings::output.resolve(settings::headset);
         if(!device){fail();return;}
-        ch.output=SDL_OpenAudioDeviceStream(device,&format,nullptr,nullptr);
+        ch.output=SDL_OpenAudioDeviceStream(device,&stereo,nullptr,nullptr);
         if(!ch.output||!SDL_SetAudioStreamGain(ch.output,ch.level())||!SDL_ResumeAudioStreamDevice(ch.output)){
             fail();return;
         }
@@ -91,11 +93,13 @@ void play(int id,const char* data){
     // A small cushion at the start of speech absorbs normal packet jitter.
     int queued=SDL_GetAudioStreamQueued(ch.output);
     if(queued<0){fail();return;}
-    if(queued>6*bytes)SDL_ClearAudioStream(ch.output);
+    if(queued>12*bytes)SDL_ClearAudioStream(ch.output);
     Frame pcm{};
-    if(!queued&&now>=ch.activeUntil)SDL_PutAudioStreamData(ch.output,pcm.data(),bytes);
+    if(!queued&&now>=ch.activeUntil){std::array<Sint16,samples*2> silence{};SDL_PutAudioStreamData(ch.output,silence.data(),2*bytes);}
     for(int i=0;i<samples;++i)pcm[i]=expandSample((unsigned char)data[i]);
-    if(!SDL_PutAudioStreamData(ch.output,pcm.data(),bytes)){fail();return;}
+    if(mixer.echo)reference.append(pcm);
+    auto buffer=panFrame(pcm,pan,attenuation);
+    if(!SDL_PutAudioStreamData(ch.output,buffer.data(),2*bytes)){fail();return;}
     ch.activeUntil=now+240;
 }
 template<class Send>
@@ -128,8 +132,10 @@ void capture(bool room,bool focused,bool held,Send sendFrame){
             stop();error("Mikrofon prüfen");return;
         }
         lastInput=now;
-        if(automatic)gate.process(pcm,sensitivity,[&](const Frame& f){sendFrame(encode(f));});
-        else sendFrame(encode(pcm));
+        processor.clean(pcm,mixer,true);
+        auto send=[&](const Frame& f){sendFrame(encode(processor.colour(f,mixer)));};
+        if(automatic)gate.process(pcm,sensitivity,send);
+        else send(pcm);
     }
 }
 }

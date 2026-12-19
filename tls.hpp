@@ -2,6 +2,8 @@
 namespace transport {
 int (*newRoom)(int,char*)=nullptr;
 void (*endRoom)()=nullptr;
+int (*reserveRoom)(char*)=nullptr;
+int (*changeRoom)(int)=nullptr;
 void* (*makeLink)(unsigned long long,int,const char*)=nullptr;
 void (*releaseLink)(void*)=nullptr;
 int (*handshake)(void*,char*,int)=nullptr;
@@ -14,7 +16,7 @@ template<class F>bool bindFunction(HMODULE lib,F& f,const char* name){
 }
 bool load(){
     static auto dll=LoadLibraryExW(L"EPostTLS.dll",nullptr,LOAD_LIBRARY_SEARCH_APPLICATION_DIR|LOAD_LIBRARY_SEARCH_SYSTEM32);
-    return dll&&bindFunction(dll,newRoom,"newRoom")&&bindFunction(dll,endRoom,"endRoom")&&
+    return dll&&bindFunction(dll,newRoom,"newRoom")&&bindFunction(dll,reserveRoom,"reserveRoom")&&bindFunction(dll,changeRoom,"changeRoom")&&bindFunction(dll,endRoom,"endRoom")&&
         bindFunction(dll,makeLink,"makeLink")&&bindFunction(dll,releaseLink,"releaseLink")&&
         bindFunction(dll,handshake,"handshake")&&bindFunction(dll,pull,"pull")&&
         bindFunction(dll,push,"push")&&bindFunction(dll,protection,"protection");

@@ -24,13 +24,29 @@ const string mastery[]={
  "Kostenexplosion bringt ein Ziel auf mindestens 100 %",
  "Eine Abmahnung trifft 2 Gegner · ab 3 Plätzen",
  "Eine Expressfahrt trifft 2 Gegner · ab 3 Plätzen",
- "Eine Drohne trifft den Gegner in der Luft"};
+ "Eine Drohne trifft den Gegner in der Luft",
+ "Ein Termin trifft 2 Gegner · ab 3 Plätzen",
+ "Binnen 45 Ticks nach einem Block mit der Schranke treffen",
+ "Ein Kurzschluss trifft 2 Gegner · ab 3 Plätzen",
+ "Nach einem Block binnen 45 Ticks reklamieren und treffen",
+ "Eine Pulverladung trifft 2 Gegner · ab 3 Plätzen",
+ "Ein Reifen trifft 2 Gegner · ab 3 Plätzen",
+ "Eine Besuchergruppe trifft 2 Gegner · ab 3 Plätzen",
+ "Ein Kegel trifft einen Gegner in der Luft",
+ "Innerhalb von 45 Ticks nach dem Block die Schicht tauschen",
+ "Paketverlust trifft ein Ziel in der Luft",
+ "Mit Spezial ein Ziel auf mindestens 100 % Stress bringen",
+ "Eine Halluzination trifft 2 Gegner · ab 3 Plätzen"};
 const string sayings[]={"Kaffee zählt als Arbeitszeit.","Mit Kabelbinder hält das.","Rückporto zahlt die Firma.",
  "Das war die kurze Besprechung.","Einmal aus und wieder an.","Hier kann man vom Boden essen.",
  "Passt auch quer.","Antwort an alle? Immer.","Endlich wieder Farbe.","War das schon die Prüfung?","Läuft auf meinem Rechner.",
  "Das tropft schon länger.", "Den Treffer bitte schwärzen.", "Jetzt ist aber Pause!",
  "Die Soße zählt als Gemüse.", "Das war die Kopie der Kopie.", "Ohne Ausweis kein Feierabend.",
- "Ein Minus auf ganzer Linie.", "Der Rest steht im Anhang.", "Achtung, Rückwärtsgang!", "Das macht jetzt der Bot."};
+ "Ein Minus auf ganzer Linie.", "Der Rest steht im Anhang.", "Achtung, Rückwärtsgang!", "Das macht jetzt der Bot.",
+ "Den Sieg trage ich gleich ein.", "Feierabend nur mit Ausweis.", "Spannung war da.",
+ "Das Siegel klebt schon.", "Die Flamme ist aus.", "Das geht noch durch den TÜV.",
+ "Die nächste Nummer bitte.", "Bitte hinter der Linie jubeln!", "Nächste Woche bist du dran.",
+ "Paket erfolgreich verloren.", "Sogar die Zukunft war früher besser.", "Bitte wenden Sie Ihre Schreibtischkante."};
 static_assert(std::size(sayings)==castSize&&std::size(mastery)==castSize);
 void key(SDL_Keycode k){
     if(k==SDLK_ESCAPE)opened=false;
@@ -63,6 +79,18 @@ void pose(int k,float x,float y,float zoom,int equipment){
         case 18:hand=1.5f*b;leg=-a;dx=11*a;break;
         case 19:leg=b;dx=12*a;hand=-b;break;
         case 20:dy=-19-8*a;hand=b;break;
+        case 21:hand=1.6f*b;leg=-b;dx=6*a;break;
+        case 22:hand=2.3f*b;dy=-5*b;break;
+        case 23:hand=1.8f*std::round(a);dx=9*a;break;
+        case 24:hand=1.6f*a;dy=-19*b;break;
+        case 25:hand=-b;dx=-13*b;leg=a;break;
+        case 26:hand=2*b;leg=-a;dy=2*b;break;
+        case 27:leg=a;dx=18*a;dy=-13*b;break;
+        case 28:hand=-a;dy=11*b;leg=-b;break;
+        case 29:hand=2*a;dx=15*b;break;
+        case 30:hand=b;dy=-15*b;dx=-6*a;break;
+        case 31:hand=1-b;dy=3*b;dx=4*a;break;
+        case 32:dy=-5*b;dx=21*a;leg=-a;break;
     }
     switch(wardrobe::looks[k].victory){
         case 1:dy=-22*b;hand=1.6f*b;leg=a;break;

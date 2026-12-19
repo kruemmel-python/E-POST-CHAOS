@@ -26,14 +26,14 @@ int roomProof(const string& job,std::ostream& out){
         mode[0]=1;mode[1]=0;mode[2]=2;mode[3]=3;
         if(!startHost(true))return 41;
         Link intruder;
-        if(hostMessage(intruder,"EPOST8-*")||intruder.id!=-1)return 42;
+        if(hostMessage(intruder,"EPOST9-*")||intruder.id!=-1)return 42;
         blocked.push_back(intruder.ip);
-        if(hostMessage(intruder,"EPOST8-"+code)||intruder.id!=-1)return 78;
+        if(hostMessage(intruder,"EPOST9-"+code)||intruder.id!=-1)return 78;
         blocked.clear();
         intruder.id=4;
         if(hostMessage(intruder,"K1")||hostMessage(intruder,"M1")||hostMessage(intruder,"A1"))return 43;
-        if(receiveRoster(roster()+"x"))return 44;
-        requireReady=true;listed=true;advertised=UINT64_MAX; // loopback only, no broadcasts
+        if(receiveRoster(online::roster()+"x"))return 44;
+        audienceEnabled=true;requireReady=true;listed=true;advertised=UINT64_MAX; // loopback only, no broadcasts
         std::ofstream("Raum8.tmp")<<invitation();
     }else{
         string s;std::ifstream("Raum8.tmp")>>s;
@@ -64,7 +64,8 @@ int roomProof(const string& job,std::ostream& out){
             if(!join())return 51;
         }
     }
-    bool checked=false,detached=false,resumed=false,sent=false;
+    bool checked=false,detached=false,resumed=false,sent=false,audienceOK=false;
+    Uint64 lastTalk=0;
     int running=-1;
     auto start=SDL_GetTicks();
     while(SDL_GetTicks()-start<30000){
@@ -85,7 +86,7 @@ int roomProof(const string& job,std::ostream& out){
                     if(startAllowed()||!panel||pane!=Pane::Roster)return 52;
                     closeExtras();panel=false;checked=true;mark("Bereit");
                 }
-                if(checked&&members.prepared[1]&&members.votes[1]==arenaCount-1&&members.rtt[1]){
+                if(checked&&signal("TribuneA-Ton")&&signal("TribuneB-Ton")&&members.prepared[1]&&members.votes[1]==arenaCount-1&&members.rtt[1]){
                     if(slot[1]!=castSize-1||!startAllowed()||!listed)return 53;
                     online::show();online::mouse(450,638);
                     if(pane!=Pane::Roster)return 75;
@@ -96,6 +97,12 @@ int roomProof(const string& job,std::ostream& out){
                     opt.chaos=false;opt.hazards=false;opt.expanded=true;opt.frequency=0;opt.rule=Classic;
                     startMatch();
                     if(scene!=Round||p[1].mode!=remote||p[2].mode!=2)return 55;
+                    Uint64 lastAction=10;
+                    inactivity(1,{},lastAction,true,10+idleTime-1);if(p[1].mode!=remote)return 103;
+                    inactivity(1,{},lastAction,true,10+idleTime);if(p[1].mode!=3||!badge[1].afk)return 104;
+                    Keys resumedKeys{};resumedKeys.move=1;
+                    inactivity(1,resumedKeys,lastAction,true,11+idleTime);if(p[1].mode!=remote||badge[1].afk)return 105;
+                    out<<"AFK-Grenze 45 Sekunden, Rueckkehr und Tribuenenchat OK"<<std::endl;
                     running=0;
                 }
             }else{
@@ -125,6 +132,16 @@ int roomProof(const string& job,std::ostream& out){
             }
         }else if(state==Guest){
             if(viewer==guest)return 57;
+            if(viewer&&audienceEnabled&&scene==Lobby){
+                if(!audienceOn())officeKey(SDLK_C);
+                if(SDL_GetTicks()-lastTalk>24){
+                    lastTalk=SDL_GetTicks();
+                    sendAudio(voice::encode(voice::Frame{}));
+                }
+                if(!audienceOK&&voice::players[server.id==4?5:4].output){
+                    mark(job+"-Ton");audienceOK=true;
+                }
+            }
             if(guest&&!sent&&signal("Bereit")){
                 if(seat!=1)return 58;
                 selectRole(castSize-1);extras();extrasKey(SDLK_Q);extrasKey(SDLK_R);
@@ -147,6 +164,10 @@ int roomProof(const string& job,std::ostream& out){
                     continue;
                 }
                 if(viewer&&(!watching()||seat!=0))return 63;
+                if(viewer&&opt.rule==Classic){
+                    if(!cameraKey(SDLK_TAB)||!cameraKey(SDLK_RIGHT)||!cameraActive()||camera().w>=1280)return 106;
+                    viewMode=0;
+                }
                 if(guest&&(seat!=1||slot[seat]!=castSize-1))return 64;
                 if(opt.rule==Classic&&(opt.stage!=arenaCount-1||opt.hazards||!opt.expanded))return 65;
                 if(opt.rule==Cup&&(!watching()||!onlyBots()))return 66;

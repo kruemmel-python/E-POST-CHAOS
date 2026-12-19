@@ -9,15 +9,16 @@ string draft;
 std::array<Look,castSize> working{};
 constexpr int Look::* fields[]={&Look::costume,&Look::head,&Look::hair,&Look::beard,&Look::glasses,&Look::body,
                                 &Look::skin,&Look::weapon,&Look::voice,&Look::victory,&Look::emote};
-constexpr int choices[]={8,5,7,4,4,4,7,castSize+1,4,5,int(std::size(reactions))};
+constexpr int choices[]={13,5,7,4,4,4,7,castSize+1,4,5,int(std::size(reactions))};
 static_assert(std::size(choices)==std::size(fields));
 const string captions[]={"Kampfstil","Rufname","Kostüm","Frisur","Haarfarbe","Bart","Brille","Statur",
                          "Hautton","Werkzeug","Stimme","Jubel","Emote","Spruch","Übernehmen"};
 constexpr int count=int(std::size(captions));
-const string costumes[]={"Original","Nachtschicht","Wikinger","TATARUS","Gold","Homeoffice","KR Master","Freitag 15:59"};
+const string costumes[]={"Original","Nachtschicht","Wikinger","TATARUS","Gold","Homeoffice","KR Master","Freitag 15:59","Neon","Postheld","Winterdienst","AURELIS","Hacker"};
 const string tools[]={"Kaffeebecher","Schraubenschlüssel","Briefe","Klemmbrett","Tastatur","Wischmopp","Paket","Telefon",
                       "Toner","Notizblock","Zwei PC-Mäuse","Rohrzange","Schredder","Gesetzbuch","Pfanne","Kopierer",
-                      "Absperrung","Taschenrechner","Personalakte","Sackkarre","Tablet"};
+                      "Absperrung","Taschenrechner","Personalakte","Sackkarre","Tablet","Kalender","Schranke",
+                      "Zange","Lupe","Feuerlöscher","Reifen","Glocke","Leitkegel","Schichtbuch","Router","Stock","Chatfenster"};
 static_assert(std::size(costumes)==choices[0]&&std::size(tools)==castSize);
 int voiceChoice(){return scene==Result&&winner>=0&&winner<4?looks[p[winner].k].voice:0;}
 bool available(int n){
@@ -28,11 +29,19 @@ bool available(int n){
         case 4:return records.kos>=20;
         case 6:return records.rounds>=15;
         case 7:return records.rounds>=1;
+        case 8:return records.kos>=8;
+        case 9:return records.rounds>=10;
+        case 10:return records.rounds>=3;
+        case 11:return records.kos>=30;
+        case 12:return wardrobe::hacker;
         default:return false;
     }
 }
 string requirement(int n){
     if(available(n))return "Freigeschaltet";
+    if(n==12)return "Geheimcode im Hauptmenü";
+    if(n==8||n==11)return to_string(records.kos)+" / "+(n==8?"8":"30")+" K. o.";
+    if(n==9||n==10)return to_string(records.rounds)+" / "+(n==9?"10":"3")+" Runden";
     if(n==2||n==4)return to_string(records.kos)+" / "+(n==2?"3":"20")+" K. o.";
     return to_string(records.rounds)+" / "+(n==3?"5 Runden":n==6?"15 Runden":"1 Runde");
 }
@@ -43,7 +52,7 @@ std::filesystem::path file(){
     auto name=saveFile;name+=".Figuren";return name;
 }
 void load(){
-    looks={};failed=damaged=false;
+    looks={};failed=damaged=false;academy::load();
     if(saveFile.empty())return;
     std::error_code ec;
     auto path=file();
@@ -52,13 +61,15 @@ void load(){
     if(std::filesystem::file_size(path,ec)>16384||ec)return;
     auto loaded=looks;
     std::ifstream in(path);string tag;
-    if(!(in>>tag)||tag!="EPOST_ATELIER_1")return;
-    for(int k=0;k<castSize;k++){
+    if(!(in>>tag)||(tag!="EPOST_ATELIER_1"&&tag!="EPOST_ATELIER_2"))return;
+    bool previous=tag=="EPOST_ATELIER_1";
+    for(int k=0;k<(previous?21:castSize);k++){
         Look& l=loaded[k];
         if(!(in>>tag)||tag!=roles[k].name)return;
         for(size_t j=0;j<std::size(fields);j++){
             int& v=l.*fields[j];
-            if(!(in>>v)||v<0||v>=choices[j])return;
+            int end=previous&&j==0?8:previous&&j==7?22:choices[j];
+            if(!(in>>v)||v<0||v>=end)return;
         }
         if(!(in>>std::quoted(l.name)>>std::quoted(l.line))||!validText(l.name,20)||!validText(l.line,40))return;
         if(!available(l.costume))l.costume=0;
@@ -74,7 +85,7 @@ void save(){
     auto path=file(),tmp=path;tmp+=".tmp";
     std::ofstream out(tmp,std::ios::trunc);
     if(!out)return;
-    out<<"EPOST_ATELIER_1\n";
+    out<<"EPOST_ATELIER_2\n";
     for(int k=0;k<castSize;k++){
         auto& l=looks[k];out<<roles[k].name;
         for(auto field:fields)out<<" "<<l.*field;
@@ -83,7 +94,9 @@ void save(){
     out<<"END\n";out.close();
     if(out&&MoveFileExW(tmp.c_str(),path.c_str(),MOVEFILE_REPLACE_EXISTING|MOVEFILE_WRITE_THROUGH))failed=false;
 }
+#include "trainingsliga.hpp"
 void enter(){
+    tab=0;league::confirm=-1;league::message.clear();
     visible=true;editing=guide=failed=false;focus=0;hero=slot[cursor];working=looks;
 }
 void text(const char* txt){
@@ -128,9 +141,10 @@ void key(SDL_Keycode k){
         }
         return;
     }
-    if(guide){if(k==SDLK_ESCAPE||k==SDLK_TAB||k==SDLK_RETURN)guide=false;return;}
+    if(guide){guideKey(k);return;}
     if(k==SDLK_ESCAPE){close(false);return;}
-    if(k==SDLK_TAB||k==SDLK_F1){guide=true;return;}
+    if(k==SDLK_TAB||k==SDLK_F1){selectPage(1);return;}
+    if(k==SDLK_F2){selectPage(4);return;}
     if(k==SDLK_DELETE){working[hero]={};return;}
     if(k==SDLK_UP||k==SDLK_DOWN)focus=(focus+count+(k==SDLK_UP?-1:1))%count;
     if(k==SDLK_LEFT||k==SDLK_RIGHT||k==SDLK_SPACE)change(k==SDLK_LEFT?-1:1);
@@ -142,9 +156,9 @@ void key(SDL_Keycode k){
     }
 }
 void click(float x,float y,int button){
-    if(guide){guide=false;return;}
+    if(guide){guideClick(x,y);return;}
     if(editing){finishText(button==SDL_BUTTON_LEFT);return;}
-    if(x>=49&&x<=472&&y>=588&&y<=639){guide=true;return;}
+    if(x>=49&&x<=472&&y>=588&&y<=639){selectPage(x<273?1:4);return;}
     if(y>=651){key(x<310?SDLK_ESCAPE:x>990?SDLK_DELETE:SDLK_TAB);return;}
     if(x<511||x>1231||y<54||y>=54+count*39)return;
     focus=int(y-54)/39;
@@ -195,10 +209,10 @@ void controls(){
         label(j==0?"DOPPELKLICK":j==7?"TATARUS":technique::names[j-1],563,y,20,0x52ead5,1,0,289);
         label(effects[j],951,y,20,milk,0,0,508);
     }
-    label("Rettung am Rand und geladenes Finale haben Vorrang.   /   Esc oder Klick zurück",640,655,20,gold,1);
+    label("Tab   /   Weitere Techniken und KI-Training",640,610,19,gold,1);
 }
 void draw(){
-    if(guide){controls();return;}
+    if(guide){if(tab==1)controls();else if(tab==4)drawLeague();else helpPage(tab);guideTabs();return;}
     auto& l=working[hero];
     bool earned=available(l.costume);
     C accent=roles[hero].color;
@@ -221,7 +235,8 @@ void draw(){
         "Gesperrt    /    "+requirement(l.costume);
     label(status,259,547,18,earned?0x6eedb3:gold,1,0,398);
     box(45,588,431,51,0x2d3653);
-    label("Tab   /   Ralfs Tastenkombinationen",260,614,20,gold,1);
+    label("Tab   Kampfhilfe",154,614,20,gold,1);
+    box(272,588,204,51,0x17524e);label("F2   KI-Training",374,614,20,milk,1);
     for(int j=0;j<count;j++){
         int y=54+j*39;
         bool on=j==focus;

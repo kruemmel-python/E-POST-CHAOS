@@ -8,15 +8,15 @@ int broadcaster=0;
 namespace radio {
 const char* sport[]={"Da fliegt die erste Karte!","Zweihundert Prozent, was für ein Comeback!","Drei Treffer, die Halle bebt!","Der Abgrund gewinnt das Duell!","Das Finale, nur noch zwei!","Ralf holt sich den Pokal!","Ralf kontert im letzten Moment!","Torsten kommt zurück!"};
 enum Topic {Out,Stress,Crowd,Accident,Pair,Win,Bug,Restart,TopicCount};
-const char* lines[][3]={
- {"Ein Mitarbeiter hat vorzeitig ausgestempelt.","Die erste Stelle ist frei.","Der erste Platz macht Feierabend."},
- {"Die Personalabteilung empfiehlt eine kurze Pause.","Zweihundert Prozent. Bitte den Kaffee absetzen.","Stresskonto überzogen!"},
- {"Die Teambesprechung eskaliert.","Alle in Kopie. Wieder mal.","Drei Beschwerden in zwei Sekunden!"},
- {"Arbeitsunfall wurde dokumentiert.","Vorsicht an der Bahnsteigkante.","Der Boden fehlt im Inventar."},
- {"Die Schicht ist derzeit unterbesetzt.","Nur noch zwei im Dienst.","Zwei Stempelkarten sind noch offen."},
- {"Das war selbstverständlich so programmiert.","Ralf hat den Feierabend kompiliert.","Zwei Mäuse, ein Sieger."},
- {"Dieser Fehler konnte nicht reproduziert werden.","Ralf startet den Debugger.","Das war ein Testlauf, sagt Ralf."},
- {"Ein Neustart wird empfohlen.","Torsten bestellt ein Ersatzteil.","Die Wartung dauert länger."}};
+const char* lines[][5]={
+ {"Ein Mitarbeiter hat vorzeitig ausgestempelt.","Die erste Stelle ist frei.","Der erste Platz macht Feierabend.","Bitte den Ausgang auch benutzen, wenn er oben ist.","Stempelkarte im freien Fall."},
+ {"Die Personalabteilung empfiehlt eine kurze Pause.","Zweihundert Prozent. Bitte den Kaffee absetzen.","Stresskonto überzogen!","Puls höher als das Porto.","Atmen zählt heute als Pause."},
+ {"Die Teambesprechung eskaliert.","Alle in Kopie. Wieder mal.","Drei Beschwerden in zwei Sekunden!","Alle reden gleichzeitig. Ein ganz normales Meeting.","Der Betriebsrat schreibt mit."},
+ {"Arbeitsunfall wurde dokumentiert.","Vorsicht an der Bahnsteigkante.","Der Boden fehlt im Inventar.","Das Geländer kommt im nächsten Quartal.","Sicherheitsbeauftragter im Urlaub."},
+ {"Die Schicht ist derzeit unterbesetzt.","Nur noch zwei im Dienst.","Zwei Stempelkarten sind noch offen.","Zwei Kollegen. Ein Parkplatz.","Jetzt geht es um den letzten Keks."},
+ {"Das war selbstverständlich so programmiert.","Ralf hat den Feierabend kompiliert.","Zwei Mäuse, ein Sieger.","Dieser Sieg geht direkt in die Versionsgeschichte.","Build erfolgreich."},
+ {"Dieser Fehler konnte nicht reproduziert werden.","Ralf startet den Debugger.","Das war ein Testlauf, sagt Ralf.","Auf meinem Rechner lief es.","Ein Bug weniger, drei Features mehr."},
+ {"Ein Neustart wird empfohlen.","Torsten bestellt ein Ersatzteil.","Die Wartung dauert länger.","Torsten hat das Kabel wiedergefunden.","Die Reparatur ist jetzt selbst defekt."}};
 struct Message {string text;int priority=0,end=0,id=-1;};
 std::array<Message,6> queue;
 std::array<int,5> recent{-1,-1,-1,-1,-1};
@@ -37,10 +37,10 @@ void add(string text,int priority,int life,int id=-1){
 }
 void joke(Topic topic,bool result=false){
     if(!viewOptions.value[1]||solo(opt.rule)||opt.rule==Chief||opt.rule==Teams)return;
-    for(int j=0;j<3;j++){
-        int n=(serial+j)%3,id=3*topic+n;
+    for(int j=0;j<5;j++){
+        int n=(serial+j)%5,id=5*topic+n;
         if(std::find(recent.begin(),recent.end(),id)==recent.end()){
-            add(broadcaster?sport[topic]:lines[topic][n],result?4:1,180,id);serial=(serial+1)%3;return;
+            add(broadcaster?sport[topic]:lines[topic][n],result?4:1,180,id);serial=(serial+1)%5;return;
         }
     }
 }

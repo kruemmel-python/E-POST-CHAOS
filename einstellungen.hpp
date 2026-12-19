@@ -5,6 +5,7 @@ struct Config {
     int sensitivity=1,volume=75;
     bool automatic=false,chat=true,game=true,music=true,speechOn=true,fullscreen=false;
     Presentation extra{};
+    voice::Mixer studio;
 };
 Config draft;
 std::filesystem::path file;
@@ -13,24 +14,26 @@ bool inSession=false;
 string message;
 Config live(){
     return {headset,mic,voice::sensitivity,voice::volume,voice::automatic,voice::enabled,
-            !muted,opt.music,speech,full,viewOptions};
+            !muted,opt.music,speech,full,viewOptions,voice::mixer};
 }
 bool writeProfile(const Config& x){
     if(file.empty())return true;
     auto tmp=file;tmp+=".tmp";
     std::ofstream out(tmp);
     // Auto activation is an explicit choice per room, never a startup default.
-    out<<"EPOST_AUDIO_2\n"<<std::quoted(x.out.name)<<" "<<x.out.ordinal<<"\n"
+    out<<"EPOST_AUDIO_3\n"<<std::quoted(x.out.name)<<" "<<x.out.ordinal<<"\n"
        <<std::quoted(x.in.name)<<" "<<x.in.ordinal<<"\n"<<x.sensitivity<<" "<<x.volume
        <<" "<<x.chat<<" "<<x.game<<" "<<x.music<<" "<<x.speechOn<<" "<<x.fullscreen<<"\n";
     for(int v:x.extra.value)out<<v<<" ";
+    const auto& f=x.studio;
+    out<<f.denoise<<" "<<f.echo<<" "<<f.level<<" "<<f.spatial<<" "<<f.bubbles<<" "<<f.effect<<" "<<f.noise<<"\n";
     out.close();
     return out&&MoveFileExW(tmp.c_str(),file.c_str(),MOVEFILE_REPLACE_EXISTING);
 }
 void saveProfile(){if(!writeProfile(live()))info("Einstellungen konnten nicht gespeichert werden.");}
 void setValues(const Config& x){
     headset=x.out;mic=x.in;voice::sensitivity=x.sensitivity;voice::volume=x.volume;
-    voice::automatic=x.automatic;voice::enabled=x.chat;
+    voice::mixer=x.studio;voice::automatic=x.automatic;voice::enabled=x.chat;
     viewOptions=x.extra;muted=!x.game;opt.music=x.music;speech=x.speechOn;full=x.fullscreen;
 }
 void loadProfile(){
@@ -39,11 +42,15 @@ void loadProfile(){
     std::ifstream in(file);string stamp;Config x;
     if(!(in>>stamp>>std::quoted(x.out.name)>>x.out.ordinal>>std::quoted(x.in.name)>>x.in.ordinal
          >>x.sensitivity>>x.volume>>x.chat>>x.game>>x.music>>x.speechOn>>x.fullscreen))return;
-    if(stamp=="EPOST_AUDIO_2"){
+    if(stamp=="EPOST_AUDIO_2"||stamp=="EPOST_AUDIO_3"){
         for(int i=0;i<10;i++){
             int& v=x.extra.value[i];if(!(in>>v)||v<0||v>limitsView[i])return;
         }
     }else if(stamp!="EPOST_AUDIO_1")return;
+    if(stamp=="EPOST_AUDIO_3"){
+        auto& f=x.studio;
+        if(!(in>>f.denoise>>f.echo>>f.level>>f.spatial>>f.bubbles>>f.effect>>f.noise)||f.effect<0||f.effect>2||f.noise<0||f.noise>2000)return;
+    }
     if(x.volume<25||x.volume>100||x.volume%25||
        x.sensitivity<0||x.sensitivity>2||x.in.ordinal<0||x.out.ordinal<0)return;
     setValues(x);
@@ -51,6 +58,9 @@ void loadProfile(){
 namespace preview {
 SDL_AudioStream *recording=nullptr,*playing=nullptr;
 voice::SpeechGate detector;
+voice::Calibration ambient;
+voice::Processor processor;
+bool calibrating=false;
 constexpr int limit=300; // 6 seconds at 50 frames per second.
 vector<voice::Frame> clip;
 int elapsed=0;
@@ -59,7 +69,7 @@ bool active(){return recording||playing;}
 void stop(bool clear=false){
     if(recording)SDL_DestroyAudioStream(recording);
     if(playing)SDL_DestroyAudioStream(playing);
-    recording=playing=nullptr;detector={};
+    recording=playing=nullptr;detector={};processor={};calibrating=false;
     if(clear){clip.clear();elapsed=0;}
 }
 void finish(){
@@ -76,9 +86,21 @@ void record(){
     }
     start=last=SDL_GetTicks();message="Sprich jetzt. Nur erkannte Abschnitte kommen in die Hörprobe.";
 }
-void consume(const voice::Frame& pcm){
+void calibrate(){
+    stop(true);record();
+    if(recording){calibrating=true;ambient={};message="Zwei Sekunden ruhig bleiben. Gemessen wird nur der Hintergrundpegel.";}
+}
+void consume(voice::Frame pcm){
+    if(calibrating){
+        ++elapsed;
+        if(ambient.push(pcm,draft.studio,draft.sensitivity)){
+            stop(true);message="Pegel gemessen. Empfindlichkeit angepasst. F2 speichert.";
+        }
+        return;
+    }
+    processor.clean(pcm,draft.studio,false);
     detector.process(pcm,draft.sensitivity,[](const voice::Frame& f){
-        if(clip.size()<limit)clip.push_back(f);
+        if(clip.size()<limit)clip.push_back(processor.colour(f,draft.studio));
     });
     ++elapsed;
 }
@@ -117,13 +139,13 @@ void update(bool focused){
     int available=SDL_GetAudioStreamAvailable(recording);
     if(available<0||now-last>1800){stop(true);message="Kein Signal. Prüfe das Mikrofon.";return;}
     voice::Frame pcm{};
-    while(elapsed<limit&&available>=voice::bytes){
+    while(recording&&elapsed<limit&&available>=voice::bytes){
         if(SDL_GetAudioStreamData(recording,pcm.data(),voice::bytes)!=voice::bytes){
             stop(true);message="Mikrofon getrennt oder nicht verfügbar.";return;
         }
         consume(pcm);last=now;available-=voice::bytes;
     }
-    if(now-start>=6000||elapsed>=limit)finish();
+    if(recording&&(now-start>=6000||elapsed>=limit))finish();
 }
 }
 void refresh(){
@@ -173,10 +195,21 @@ Endpoint& selection(){return row==0?draft.out:draft.in;}
 void choose(int i){
     if(i<0||i>=int(devices().entries.size()))return;
     preview::stop(row==1);
+    if(row==1&&selection()!=devices().entries[i].key)draft.studio.noise=0;
     selection()=devices().entries[i].key;choice=-1;message.clear();
 }
 void change(int dir){
     message.clear();
+    if(tab==3){
+        auto& f=draft.studio;
+        bool* switches[]={&f.denoise,&f.echo,&f.level,&f.spatial,&f.bubbles};
+        if(row<5)*switches[row]=!*switches[row];
+        else if(row==5)f.effect=(f.effect+(dir<0?2:1))%3;
+        else if(row==6)preview::calibrate();
+        else if(row==7)preview::record();
+        else if(row==8)preview::listen(false);
+        return;
+    }
     if(tab==2){
         int n=limitsView[row]+1;auto& v=draft.extra.value[row];v=(v+n+(dir?dir:1))%n;return;
     }
@@ -217,16 +250,17 @@ void key(SDL_Keycode k){
         if(k==SDLK_RETURN||k==SDLK_KP_ENTER)choose(choice);
         return;
     }
-    int n=tab==2?10:tab?5:8;
+    int n=tab==3?9:tab==2?10:tab?5:8;
     if(k==SDLK_ESCAPE)close();
-    else if(k==SDLK_TAB)switchTab((tab+1)%3);
+    else if(k==SDLK_TAB)switchTab((tab+1)%4);
     else if(k==SDLK_UP||k==SDLK_DOWN)row=(row+n+(k==SDLK_UP?-1:1))%n;
-    else if((row<5||tab==2)&&(k==SDLK_LEFT||k==SDLK_RIGHT))change(k==SDLK_LEFT?-1:1);
+    else if((row<5||tab>=2)&&(k==SDLK_LEFT||k==SDLK_RIGHT))change(k==SDLK_LEFT?-1:1);
     else if(k==SDLK_RETURN||k==SDLK_KP_ENTER)change(0);
     else if(k==SDLK_F2)apply();
     else if(k==SDLK_F5){refresh();message="Geräteliste aktualisiert.";}
-    else if(!tab&&k==SDLK_T)preview::record();
-    else if(!tab&&k==SDLK_P)preview::listen(false);
+    else if(k==SDLK_A&&(tab==3||tab==0))preview::calibrate();
+    else if((!tab||tab==3)&&k==SDLK_T)preview::record();
+    else if((!tab||tab==3)&&k==SDLK_P)preview::listen(false);
     else if(!tab&&k==SDLK_K)preview::listen(true);
 }
 int firstItem(){return clamp(choice-3,0,max(0,int(devices().entries.size())-7));}
@@ -236,9 +270,10 @@ void click(float x,float y){
         else choice=-1;
         return;
     }
-    if(y>=36&&y<96&&x>=594&&x<1224){switchTab(int((x-594)/210));return;}
+    if(y>=36&&y<96&&x>=586&&x<1226){switchTab(int((x-586)/160));return;}
+    if(tab==3&&y>=125&&y<548&&x>=80&&x<1190){row=int((y-125)/47);change(x<640?-1:1);return;}
     if(tab==2&&y>=125&&y<555&&x>=80&&x<1190){row=int((y-125)/43);change(x<640?-1:1);return;}
-    if(x>=54&&x<680&&y>=144&&y<554){
+    if(tab<2&&x>=54&&x<680&&y>=144&&y<554){
         row=int((y-144)/82);change(x<117?-1:x>=616?1:0);return;
     }
     if(tab==0&&x>=728&&x<=1203){
@@ -261,7 +296,7 @@ void drawPreview(){
     C accent=talking?mint:recording?gold:pale;
     label("SPRACHTEST",839,184,32,milk);
     button(1039,164,159,38,"NUR LOKAL",mint,ink);
-    label(recording?"Sprich ganz normal ins Mikrofon.":"Teste die Automatik auch ohne Online-Raum.",964,235,19,milk,1,0,454);
+    label(calibrating?"Bitte ruhig bleiben":recording?"Sprich ganz normal ins Mikrofon.":"A   Kalibrieren     •     Tab   Zum Studio",964,235,19,milk,1,0,454);
     for(int i=0;i<24;i++){
         int h=12+i;
         box(741+i*18.7f,307-h,14,h,i<detector.level?accent:0x505675);
@@ -278,8 +313,21 @@ void draw(){
     for(int j=0;j<20;j++)stripe(-280+103*j,0,47,720,0x1c2039,260);
     stripe(-24,30,566,74,gold,18);
     label("EINSTELLUNGEN",266,66,50,ink);
-    for(int i=0;i<3;++i)button(594+210*i,42,201,53,i==2?"EFFEKTE":i?"SPIEL":"HEADSET",tab==i?gold:slate,tab==i?ink:milk);
-    if(tab==2){
+    for(int i=0;i<4;++i)button(586+160*i,42,153,53,i==3?"STUDIO":i==2?"EFFEKTE":i?"SPIEL":"HEADSET",tab==i?gold:slate,tab==i?ink:milk);
+    if(tab==3){
+        const auto& m=draft.studio;
+        bool switches[]={m.denoise,m.echo,m.level,m.spatial,m.bubbles};
+        const string names[]={"Hintergrundgeräusche reduzieren","Echo der Stimmen reduzieren","Automatische Mikrofonlautstärke","Räumliche Stimmen im Spiel","Sprechblasen über den Figuren","Stimme","A    Automatisch kalibrieren","T    Lokale Sprachprobe","P    Probe anhören"};
+        const string filters[]={"Normal","Roboter","Helium"};
+        for(int j=0;j<9;j++){
+            int y=125+j*47;
+            string desc=j<5?(switches[j]?"An":"Aus"):j==5?filters[m.effect]:j==6?(preview::calibrating?to_string(preview::elapsed)+" %":"Ruhepegel "+to_string(m.noise)):
+                j==7?(preview::recording?"Aufnahme läuft":"Starten"):preview::playing?"Stopp":"Abspielen";
+            box(80,y,1110,43,row==j?gold:slate);
+            label(names[j],411,y+21,20,row==j?ink:milk,1);
+            label(desc,920,y+21,20,row==j?ink:milk,1);
+        }
+    }else if(tab==2){
         const string names[]={"Untertitel","Bürowitze","Bewegung reduzieren","Erschütterung","Volle Partikel","Blitze","Effektlautstärke","Musiklautstärke","Durchsagenlautstärke","Betriebsrat"};
         for(int j=0;j<10;j++){
             int v=draft.extra.value[j],y=125+j*43;

@@ -16,6 +16,10 @@ void preferences(){
     std::ofstream out(home/"Anzeige.txt");
     out<<resolution<<" "<<motion<<" "<<contrast<<" "<<dynamic<<" "<<blend<<" "<<typeScale<<" "<<broadcaster<<" "<<profile;
 }
+#include "sicherung.hpp"
+#include "technik.hpp"
+#include "firma.hpp"
+#include "dramaturgie.hpp"
 void switchTo(int n){
     if(n<0||n>3||home.empty())return;
     fs::path path=n?home/("Profil-"+to_string(n+1)):home;
@@ -24,12 +28,12 @@ void switchTo(int n){
     flushBook();modi::flushSeason();
     saveFile=path/"Stempelpass.txt";profile=n;
     book={};records={};progress={};selectedPlan=0;plans={};workshop=presets[0];workshopTools={};
-    readBook();read();atelier::load();modi::readSeason();
+    readBook();read();firm::load();atelier::load();modi::readSeason();archive::automatic();
     studio::tape={};studio::loaded=false;announcements.clear();untilToast=0;
-    note=immutable||corrupt?"Profil beschädigt   /   Sicherung prüfen":"Profil "+to_string(n+1)+" aktiv";
+    note=!archive::sound()?"Profil beschädigt   /   Sicherung prüfen":"Profil "+to_string(n+1)+" aktiv";
 }
 void init(){
-    home=saveFile.parent_path();
+    desk::audit=firm::audit;home=saveFile.parent_path();
     if(home.empty())return;
     std::ifstream in(home/"Anzeige.txt");
     int n=0;
@@ -37,15 +41,16 @@ void init(){
        typeScale<0||typeScale>3||broadcaster<0||broadcaster>1||n<0||n>3){
         resolution=typeScale=broadcaster=n=0;motion=contrast=false;dynamic=blend=true;
     }
-    palette();switchTo(n);
+    palette();switchTo(n);tech::init();
     if(resolution&&!full)SDL_SetWindowSize(win,widths[resolution],heights[resolution]);
 }
 void open(int n){
     panel=n;selection=0;note.clear();
+    if(panel>=22)firm::enter(panel);
     if(n==13){studio::index=0;studio::playing=false;studio::message.clear();studio::key(SDLK_R);}
     if(n==16)track=0;
 }
-int playable(){return min(10,2+card.a[Games]/2);}
+int playable(){return min(25,2+card.a[Games]/2);}
 void text(string s){if(editing&&validName(draft+s))draft+=s;}
 void key(SDL_Keycode k){
     if(editing){
@@ -62,6 +67,7 @@ void key(SDL_Keycode k){
     }
     if(panel==13&&studio::remaining){studio::key(k);return;}
     if(k==SDLK_ESCAPE||k==SDLK_BACKSPACE){panel=0;portal::enter();return;}
+    if(panel>=22){firm::key(k);return;}
     if(panel==13){studio::key(k);return;}
     if(panel==8&&card.won[devId]>=100&&k==SDLK_R){panel=21;return;}
     int d=k==SDLK_LEFT?-1:k==SDLK_RIGHT||k==SDLK_RETURN||k==SDLK_SPACE?1:0;
@@ -72,7 +78,7 @@ void key(SDL_Keycode k){
         selection=(selection+d+dy+pages)%pages;return;
     }
     if(panel==9){selection=(selection+d+dy+3)%3;return;}
-    int rows=panel==17?8:panel==16?10:4;
+    int rows=panel==17?8:panel==16?25:4;
     selection=(selection+dy+rows)%rows;
     if(!d)return;
     if(panel==21){if(k==SDLK_RETURN){panel=0;opt.stage=16;slot[0]=devId;startMatch();}return;}
@@ -93,7 +99,7 @@ void key(SDL_Keycode k){
             if(full)note="Fenstergröße gilt nach F11";
             else{SDL_SetWindowSize(win,widths[resolution],heights[resolution]);SDL_SetWindowPosition(win,SDL_WINDOWPOS_CENTERED,SDL_WINDOWPOS_CENTERED);}
         }
-        if(selection==1){contrast=!contrast;palette();}
+        if(selection==1){contrast=!contrast;tech::color=0;palette();tech::write();}
         if(selection==2)typeScale=(typeScale+d+4)%4;
         if(selection==3)dynamic=!dynamic;
         if(selection==4)motion=!motion;
@@ -105,6 +111,7 @@ void key(SDL_Keycode k){
 }
 void click(float x,float y,int button){
     if(y<80&&x>1040){key(SDLK_ESCAPE);return;}
+    if(panel>=22){firm::click(x,y,button);return;}
     if(panel==8&&y>=575&&y<650){key(SDLK_R);return;}
     if(panel==21){key(SDLK_RETURN);return;}
     if(panel==13){
@@ -115,7 +122,7 @@ void click(float x,float y,int button){
     if(panel==9||panel==10){key(x<640?SDLK_LEFT:SDLK_RIGHT);return;}
     int top=panel==8?234:140,h=panel==8?64:panel==17?57:46;
     if(y<top||y>=top+h*(panel==8?4:panel==17?8:10))return;
-    selection=int(y-top)/h;key(button==SDL_BUTTON_RIGHT?SDLK_LEFT:SDLK_RETURN);
+    selection=int(y-top)/h+(panel==16?selection/10*10:0);if(panel==16&&selection>=25){selection=24;return;}key(button==SDL_BUTTON_RIGHT?SDLK_LEFT:SDLK_RETURN);
 }
 void rowItem(int i,string title,string value,int top=140,int h=57){
     float y=top+i*h;
@@ -157,12 +164,13 @@ void draw(){
     if(panel==13){studio::draw();return;}
     box(0,0,1280,720,ink);
     for(int i=0;i<23;i++)stripe(i*90-510,0,36,720,0x191f39,340);
+    if(panel>=22){firm::draw();return;}
     if(panel==21){
         workplace(16);actor(devId,640,572,2.7f,1,0,1,0,false,true);
         stripe(125,52,1030,104,ink);poster("RALFS ENTWICKLERZIMMER",640,98,57,gold);
         box(120,186,264,237,ink);box(130,196,244,217,0x0b2433);
         label("KR   /   TATARUS",252,232,21,0x6dfbac);
-        label("Build 1.0.0",252,292,20,milk);
+        label("Build 1.1.0",252,292,20,milk);
         label("Keine Fehler*",252,363,20,0x6dfbac);
         label("*bis zum nächsten Update",640,559,18,pale,1);
         label("Enter   Als Ralf ins Labor      /      Esc   Zurück",640,655,24,milk,1);
@@ -177,8 +185,8 @@ void draw(){
         rowItem(1,"Name",editing?draft+"_":card.name,234,64);
         rowItem(2,"Foto",roles[card.pic].name,234,64);
         rowItem(3,"Titel",ranks[card.title],234,64);
-        stripe(830,146,342,409,roles[card.pic].color);actor(card.pic,990,503,2.85f,1,0,0,0,false,true);
-        stripe(818,482,351,78,milk);label(card.name,999,506,26,ink,1,0,316);label(ranks[card.title],999,539,17,ink,1);
+        stripe(822,138,358,425,firm::accents[firm::data.trim]);stripe(830,146,342,409,roles[card.pic].color);actor(card.pic,990,503,2.85f,1,0,0,0,false,true);
+        stripe(818,482,351,78,ink);label(card.name,999,506,26,firm::accents[firm::data.paint],1,0,316);label(ranks[card.title],999,539,17,milk,1,0,320);
         label(to_string(card.a[Wins])+" Siege      "+to_string(card.a[KO])+" K. o.      "+to_string(card.a[Coffee])+" Kaffee",433,546,23,pale,1);
         if(card.won[devId]>=100)label("R   Entwicklerzimmer   /   Ralfs privater TATARUS-Build",643,610,22,gold);
     }
@@ -198,7 +206,8 @@ void draw(){
         }
     }
     if(panel==16){
-        for(int i=0;i<10;i++)rowItem(i,to_string(i+1)+(i==track?"   PLAY":""),i<playable()?songs[i]:"Ab "+to_string(2*(i-1))+" Schichten",140,46);
+        for(int i=selection/10*10;i<min(25,selection/10*10+10);i++)rowItem(i,to_string(i+1)+(i==track?"   PLAY":""),i<playable()?songs[i]:"Ab "+to_string(2*(i-1))+" Schichten",140-selection/10*460,46);
+        label("↑ ↓     "+to_string(selection+1)+" / 25",1009,613,18,pale,1);
         disc(1009,340,175,175,0x384670);
         for(int j=0;j<16;j++)oval(1009,340,160-8*j,160-8*j,j%2?ink:0x252e4d);
         disc(1009,340,62,62,red);disc(1009,340,9,9,ink);

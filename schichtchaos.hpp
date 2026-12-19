@@ -14,18 +14,19 @@ void zone(float x,float y,float width,int power=9){
 void fly(float x,float y,float vx,float vy){
     if(shots.size()<48)shots.push_back({x,y,vx,vy,-1,125,2});
 }
+#include "schadensfall.hpp"
 void world(){
-    if(frame==1)reset();
+    if(frame==1){reset();damage=0;}
     if(live()){
-        int cycle=frame%360;
+        int cycle=frame%360;extras(cycle);
         if(stage>=7){
             for(int j=0;j<3;j++){
                 if(run.props[j]){--run.props[j];continue;}
-                bool smashed=false;
+                bool smashed=false;int striker=-1;
                 for(int i=0;i<4;i++)if(active(i)&&p[i].attack&&abs(p[i].x-crateX(j))<76&&p[i].y>474){
-                    smashed=true;p[i].super=min(100,p[i].super+9);
+                    smashed=true;striker=i;p[i].super=min(100,p[i].super+9);
                 }
-                if(smashed){run.props[j]=720;crates++;burst(crateX(j),501,gold,"BRUCH!",12);}
+                if(smashed){run.props[j]=720;crates++;broken(j,striker);burst(crateX(j),501,gold,"BRUCH!",12);}
             }
         }
         if((stage==7||stage==9||stage==15||(stage==6&&run.custom[2]==1))&&cycle%30==0)zone(hazardX(),535,81);
@@ -38,6 +39,7 @@ void world(){
         }
     }
     if(evTime<=0||evTime>330||ev<4)return;
+    if(ev>=30){surprise();return;}
     const bool start=evTime==330;
     if(ev==7)for(int j=1;j<=3;j++){
         float y=layout(stage)[j].y-58*sin((330-evTime)*tau/329);

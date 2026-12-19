@@ -1,0 +1,122 @@
+#pragma once
+namespace tech {
+int monitor=0,cap=0,color=0,tab=0,confirm=-1;
+bool rumble=true,updates=false;
+constexpr int limits[]={0,30,60,90,120,144,165,240};
+SDL_Thread* thread=nullptr;
+SDL_AtomicInt status{};
+void log(const string& error){
+    if(!home.empty())std::ofstream(home/"Fehler.log",std::ios::app)<<SDL_GetTicks()<<" ms  "<<error<<"\n";
+}
+int SDLCALL check(void*){
+    int result=-1;
+    auto module=GetModuleHandleW(L"EPostTLS.dll");
+    int (*latest)()=nullptr;
+    if(module&&transport::bindFunction(module,latest,"epcVersionCheck"))result=latest();
+    SDL_SetAtomicInt(&status,result);return result;
+}
+void stop(){if(thread){SDL_WaitThread(thread,nullptr);thread=nullptr;}}
+void poll(){
+    if(!updates||SDL_GetAtomicInt(&status)==1)return;
+    stop();SDL_SetAtomicInt(&status,1);
+    if(transport::load())thread=SDL_CreateThread(check,"EPC-Release",nullptr);
+    if(!thread)SDL_SetAtomicInt(&status,-1);
+}
+int outputs(){int n=0;auto ids=SDL_GetDisplays(&n);SDL_free(ids);return max(1,n);}
+void displayAt(int idx){
+    int n=0;auto ids=SDL_GetDisplays(&n);
+    if(ids&&win&&n>0){
+        monitor=clamp(idx,0,n-1);
+        auto pos=SDL_WINDOWPOS_CENTERED_DISPLAY(ids[monitor]);
+        if(full)SDL_SetWindowFullscreen(win,false);
+        SDL_SetWindowPosition(win,pos,pos);
+        if(full)SDL_SetWindowFullscreen(win,true);
+    }
+    SDL_free(ids);
+}
+void write(){
+    if(home.empty())return;
+    std::ofstream out(home/"Technik.txt");
+    out<<"TECH_1 "<<monitor<<' '<<cap<<' '<<color<<' '<<rumble<<' '<<updates<<' '<<language::english;
+    for(bool v:display::on)out<<' '<<v;
+}
+void apply(){
+    palette();
+    if(color){
+        constexpr C sets[][4]={{0xe58a33,0x68ceff,0xd78be1,0xffe569},{0x5599ff,0xffcb53,0x5dd8c8,0xeb83c0},{0x6bb2cd,0xff6680,0xf6e66c,0x89e2aa}};
+        std::copy_n(sets[color-1],4,tags);
+    }
+}
+void init(){
+    if(home.empty())return;
+    auto marker=home/"Lauf.txt";std::ifstream previous(marker);string token;
+    if(previous>>token&&token=="EPC110")std::ofstream(home/"Absturz.log",std::ios::app)<<"1.1.0   Letzter Lauf ohne regulären Abschluss\n";
+    previous.close();std::ofstream(marker)<<"EPC110";
+    std::ifstream in(home/"Technik.txt");string key;bool flags[display::Total]{};
+    bool ok=bool(in>>key>>monitor>>cap>>color>>rumble>>updates>>language::english)&&key=="TECH_1";
+    for(bool& value:flags)if(!(in>>value))ok=false;
+    if(!ok||cap<0||cap>=int(std::size(limits))||color<0||color>3||monitor<0){
+        monitor=cap=color=0;rumble=true;updates=language::english=false;
+    }else std::copy_n(flags,display::Total,display::on);
+    if(monitor)displayAt(monitor);
+    apply();poll();
+}
+const string effects[]={"Schatten","Lichtschein","Spiegelungen","Wetter","Hintergrundbewegung","Publikum","Kamerazoom","Kampfeinzug","Siegerehrung","Splitter","Treffer & Zeitlupe"};
+const string fields[]={"Monitor","FPS-Limit mit VSync","Farbprofil","Vibration","Sprache","GitHub beim Start prüfen","Release-Seite öffnen"};
+const string backup[]={"Profil exportieren","Export importieren","Sicherung 1 laden","Sicherung 2 laden","Sicherung 3 laden","Profilordner öffnen","Jetzt sichern"};
+void change(int d,bool accept){
+    int i=selection;
+    if(tab==2){
+        if(!accept)return;
+        auto dir=saveFile.parent_path();
+        if(i==5){auto path=dir.generic_u8string();SDL_OpenURL(("file:///"+string(path.begin(),path.end())).c_str());return;}
+        if(confirm!=i){confirm=i;note="Noch einmal Enter bestätigt das Überschreiben";return;}
+        confirm=-1;flushBook();modi::flushSeason();
+        if(i==0){if(!immutable)save();if(!corrupt)saveBook();firm::store();}
+        bool ok=i==0?archive::snapshot(dir/"Export"):i==6?archive::snapshot(dir/"Sicherung"/"1"):
+            archive::restore(i==1?dir/"Export":dir/"Sicherung"/to_string(i-1));
+        note=ok?"Profilaktion erfolgreich":"Abbruch   /   Dateien, Version oder Schreibrechte prüfen";
+        if(!ok)log("Profilaktion "+to_string(i)+" fehlgeschlagen");
+        return;
+    }
+    if(tab==1)display::on[i]=!display::on[i];
+    else{
+        if(i==0)displayAt((monitor+d+outputs())%outputs());
+        if(i==1)cap=(cap+d+8)%8;
+        if(i==2){color=(color+d+4)%4;contrast=false;apply();preferences();}
+        if(i==3)rumble=!rumble;
+        if(i==4)language::english=!language::english;
+        if(i==5){updates=!updates;if(updates)poll();}
+        if(i==6&&accept)SDL_OpenURL("https://github.com/kruemmel-python/E-POST-CHAOS/releases/latest");
+    }
+    write();
+}
+void draw(){
+    const string tabs[]={"Ausgabe","Grafikeffekte","Sicherungen"};
+    const string colors[]={"Standard","Protanopie","Deuteranopie","Tritanopie"};
+    for(int j=0;j<3;j++){
+        stripe(85+j*371,109,365,45,tab==j?gold:0x36466a);
+        label(tabs[j],268+j*371,131,21,tab==j?ink:milk,1);
+    }
+    auto yes=[](bool b){return b?"An":"Aus";};
+    string values[]={to_string(monitor+1)+" / "+to_string(outputs()),cap?to_string(limits[cap]):"Monitor",colors[color],yes(rumble),language::english?"English":"Deutsch",yes(updates),"GitHub"};
+    for(int j=0;j<(tab==1?11:7);j++){
+        float y=171+39*j;bool on=j==selection;
+        stripe(87,y,707,35,on?gold:0x2d395b);
+        label(tab==2?backup[j]:tab?effects[j]:fields[j],302,y+17,18,on?ink:milk,1,0,397);
+        label(tab==2?"›":tab?yes(display::on[j]):values[j],649,y+17,18,on?ink:gold,1,0,232);
+    }
+    int result=SDL_GetAtomicInt(&status);
+    if(tab==0){
+        for(int j=0;j<4;j++){disc(875+j*86,244,28,28,tags[j]);label(to_string(j+1),875+j*86,244,19,ink);}
+        label("Simulation   60 Hz",1010,341,26,milk,1);
+        label(!updates?"Updateprüfung aus":result==1?"GitHub wird geprüft":result==3?"Update verfügbar":result==2?"Keine neuere Version":"Keine Verbindung",1010,411,21,gold,1,0,362);
+        label("Nur Versionsabfrage",1010,455,18,pale,1);
+    }else{
+        envelope(1015,302,129,gold);
+        label(tab==1?"Bewegungsreduktion hat Vorrang":"Export im Profilordner",1012,420,21,milk,1,0,373);
+        label(tab==1?"Optionen gelten sofort":"Vor Import wird gesichert",1012,466,18,pale,1);
+    }
+    label("Tab   Bereich     /     ↑ ↓   Auswahl     /     ← →   Wert     /     Enter   Ausführen",640,627,20,pale,1);
+}
+}

@@ -52,7 +52,7 @@ int main(){
         reverseOrder=reverse;
         auto aim=[&]{prepare(k);p[0].face=side;p[1].x=p[0].x+side*72;};
         aim();play(1,special);
-        check(p[0].move==k+5,roles[k].name+" Bewegungs-ID");
+        check(p[0].move==k+(k>=21?11:5),roles[k].name+" Bewegungs-ID");
         play(65);check(run.stats[0].hits==1&&desk::sheet.line[0].tech&&shots.empty(),roles[k].name+" Angriff");
         aim();play(1,special,block);play(64,{},block);
         check(!p[1].stress&&desk::sheet.line[1].blocks==1,roles[k].name+" Block");
@@ -71,7 +71,7 @@ int main(){
     guarded=false;
     for(int j=0;j<20;j++){frame=p[0].nextThink;guarded|=bot(0).guard;}
     check(!guarded,"Keine Abwehr eigener Projektile");
-    for(int d:{3,0,4,1,5,2,6}){
+    for(int d:{3,0,4,1,5,2,6,7,8,9}){
         int complete=0,steps=0,hits=0;
         for(int k=0;k<castSize;k++){
             prepare(k,d);mode[0]=mode[1]=3;slot[1]=(k+8)%castSize;

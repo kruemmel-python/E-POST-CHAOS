@@ -21,16 +21,16 @@ function Start-PortableTest([string]$exe,[string]$where,[string]$key,[string]$fl
 try{
     $env:APPDATA=$cache
     foreach($key in 'EPOST_TEST','EPOST_NET_TEST','EPOST_WINDOW_TEST'){Remove-Item -LiteralPath "Env:$key" -ErrorAction SilentlyContinue}
-    $package="$run/EPostChaos-1.0.0-Windows-x64.zip"
+    $package="$run/EPostChaos-1.1.0-Windows-x64.zip"
     $deliver=@('EPostChaos.exe','libiconv-2.dll','libiconv-Lizenz.txt','EPostTLS.dll','OpenSSL-Lizenz.txt','SDL3-Lizenz.txt','SDL3.dll','Spielanleitung.pdf','Spielanleitung.txt')
-    $deliver+=@('Installieren.ps1','Online/Relay.py','Online/Relaytest.py','docs/Mehrspieler.md','docs/Modi100.md','docs/Figuren100.md','docs/images/schichtplan.png','docs/images/headset.png')
-    $components=$deliver | ForEach-Object {Join-Path "$root/EPostChaos-1.0.0" $_}
+    $deliver+=@('Installieren.ps1','Online/Relay.py','Online/Relaytest.py','docs/Mehrspieler.md','docs/Modi100.md','docs/Figuren100.md','docs/images/schichtplan.png','docs/images/headset.png','Mods/Nachtschalter.epmod','docs/Mods.md','docs/Modi110.md','docs/Figuren110.md','Online/Verzeichnis.py','Online/Server.py','Online/Servertest.py','Online/Serverbau.py','Online/Serverkern.cpp','Online/EPostServer.dll','Online/libepostserver.so')
+    $components=$deliver | ForEach-Object {Join-Path "$root/EPostChaos-1.1.0" $_}
     foreach($part in $components){if(!(Test-Path -LiteralPath $part -PathType Leaf)){throw "Fehlende Datei $part"}}
-    $components=$deliver | ForEach-Object {($_ -split '/')[0]} | Sort-Object -Unique | ForEach-Object {Join-Path "$root/EPostChaos-1.0.0" $_}
+    $components=$deliver | ForEach-Object {($_ -split '/')[0]} | Sort-Object -Unique | ForEach-Object {Join-Path "$root/EPostChaos-1.1.0" $_}
     Compress-Archive -LiteralPath $components -DestinationPath $package
     Expand-Archive $package -DestinationPath "$cache/Portable"
     foreach($file in $deliver){
-        if((Get-FileHash "$root/EPostChaos-1.0.0/$file").Hash -ne (Get-FileHash "$cache/Portable/$file").Hash){throw "Paketinhalt $file abweichend"}
+        if((Get-FileHash "$root/EPostChaos-1.1.0/$file").Hash -ne (Get-FileHash "$cache/Portable/$file").Hash){throw "Paketinhalt $file abweichend"}
     }
     & "$cache/Portable/Installieren.ps1" -Ziel "$cache/Testinstallation" -OhneVerknuepfung
     if((Get-FileHash "$cache/Testinstallation/EPostChaos.exe").Hash -ne (Get-FileHash "$cache/Portable/EPostChaos.exe").Hash){throw 'Installation'}

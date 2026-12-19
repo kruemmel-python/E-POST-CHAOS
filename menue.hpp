@@ -43,7 +43,7 @@ void startMatch(bool again=false,bool automatic=false,bool resume=false){
     }
     if(opt.rule<Cup){
     if(solo(opt.rule)&&!lineup(0)){info("P1 aktivieren oder F6 für KI drücken.");return;}
-    if(opt.rule==Teams&&(!(lineup(0)||lineup(2))||!(lineup(1)||lineup(3)))){info("Bitte beide Teams besetzen.");return;}
+    if(opt.rule==Teams&&!online::bothSides()){info("Bitte beide Teams besetzen.");return;}
     if(n<(solo(opt.rule)||opt.rule==Chief?1:2)){info("Bitte weitere Plätze aktivieren!");return;}
     }
     if(!again&&opt.rule==Tour&&!automatic&&mode[0]!=3&&progress.next&&!resume){
@@ -63,6 +63,8 @@ void choice(int d){
     slot[cursor]=(slot[cursor]+castSize+d)%castSize;tone(530,720,.055f);
 }
 void command(SDL_Keycode k){
+    if(hub::mods::key(k))return;
+    if(atelier::leagueKey(k))return;
     if(testBench){
         if(k==SDLK_ESCAPE||scene==Result){scene=Lobby;page=2;opt=priorRules;std::copy_n(priorModes,4,mode);testBench=false;}
         return;
@@ -118,11 +120,12 @@ void command(SDL_Keycode k){
             openPage(0);course::enter(m);return;
         }
     }
-    if(online::inRoom()&&!online::viewer){
+    if(online::inRoom()&&(!online::viewer||online::audienceOn())){
         if(k==SDLK_F9){voice::toggle();return;}
         if(k==SDLK_F10){voice::cycleVolume();info("Sprachlautstärke   "+to_string(voice::volume)+" %");return;}
     }
     if(online::panel){online::key(k);return;}
+    if(online::cameraKey(k))return;
     if(k==SDLK_V){speech=!speech;info(speech?"Durchsagen an":"Durchsagen aus");return;}
     if(k==SDLK_M){muted=!muted;info(muted?"Ton aus":"Ton an");return;}
     if(k==SDLK_F11){full=!full;SDL_SetWindowFullscreen(win,full);return;}
@@ -160,6 +163,7 @@ void command(SDL_Keycode k){
             case SDLK_DOWN:case SDLK_S:choice(-1);break;
             case SDLK_SPACE:changeMode(cursor,1);break;
             case SDLK_RETURN:startMatch();break;
+            case SDLK_B:if(opt.rule==Story)modi::switchBook();break;
             case SDLK_ESCAPE:if(online::host())online::show();else if(portal::enabled)portal::enter();else quit=true;break;
         }
     }else if(scene==Round){
@@ -179,6 +183,7 @@ void command(SDL_Keycode k){
         if(k==SDLK_ESCAPE||k==SDLK_BACKSPACE)scene=Lobby;
     }
 }
+void portal::reward(){wardrobe::hacker=true;hub::firm::data.hacker=1;hub::firm::store();}
 void portal::dispatch(int n){
     visible=false;openPage(0);
     switch(n){
@@ -195,7 +200,7 @@ void portal::dispatch(int n){
         case 18:command(SDLK_F8);enter();break;
         case 19:command(SDLK_F7);break;
         case 20:quit=true;break;
-        default:hub::open(n);break;
+        default:hub::open(n>=21?n+1:n);if(n==26&&keys.ends_with("KR"))hub::firm::side=1;break;
     }
 }
 void click(float x,float y,int button){
@@ -250,7 +255,8 @@ void click(float x,float y,int button){
         if(x>1030&&!online::client()){command(SDLK_F6);return;}
     }
     if(online::client()){
-        if(scene==Lobby&&y>=553&&y<=615&&x>=288&&x<992)online::selectRole(int((x-288)*castSize/704));
+        if(scene==Lobby&&y>=553&&y<=615&&x>=288&&x<992&&online::seat>0&&online::seat<4&&!online::watching())
+            online::selectRole(heroGallery::selectAt(slot[online::seat],x));
         else if(y>615||y<75)online::show();
         return;
     }
@@ -258,13 +264,14 @@ void click(float x,float y,int button){
         if(page){extraClick(x,y,button);return;}
         if(y<85&&x<247){openPage(1);return;}
         if(y>=553&&y<=615&&x>=288&&x<992){
-            slot[cursor]=clamp(int((x-288)*castSize/704),0,castSize-1);tone(530,720,.055f);
+            if(mode[cursor]!=online::remote){slot[cursor]=heroGallery::selectAt(slot[cursor],x);tone(530,720,.055f);}
         }else if(y>182&&y<553&&x>=40&&x<1240){
             cursor=int(x-40)/300;
             int dir=button==SDL_BUTTON_RIGHT||x-48-cursor*300<70?-1:1;
             if(y>=481)changeMode(cursor,dir);else choice(dir);
         }else if(y>615&&x>=795)startMatch();
         else if(y>=553&&y<=615&&x>974)command(y>584?SDLK_V:SDLK_SPACE);
+        else if(opt.rule==Story&&y>=626&&y<664&&x>=636&&x<771)modi::switchBook();
         else if(y>663&&x<260)command(SDLK_F10);
         else if(y>661&&x>260)openPage(x<520?2:3);
         else if(y>615&&x>260)openPage(1);
@@ -325,11 +332,12 @@ void lobby(){
     stripe(428,126,415,39,ink,11);
     if(online::inRoom())online::voiceBar(640,145,396);
     else label(book.station==8?"F9 / BACK   ERSTER ARBEITSTAG":"F9 / BACK   LERNEN   •   STATION "+to_string(book.station+1),640,145,17,milk,2);
+    int activeSeat=online::client()&&!online::watching()&&online::seat>0&&online::seat<4?online::seat:cursor;
     for(int i=0;i<4;i++){
-        float x=48+300*i,y=198+(cursor==i?-7:0);
+        float x=48+300*i,y=198+(activeSeat==i?-7:0);
         auto role=roles[slot[i]];
         C c=role.color;
-        if(i==cursor)box(x-5,y-5,294,358,milk);
+        if(i==activeSeat)box(x-5,y-5,294,358,milk);
         box(x+6,y+7,283,348,ink);box(x,y,284,348,ink);
         box(x+6,y+6,272,216,c);
         poly(role.shade,{{x+6,y+200},{x+278,y+60},{x+278,y+222},{x+6,y+222}});
@@ -340,7 +348,7 @@ void lobby(){
         stripe(x,y,69,41,ink,9);label("P"+to_string(i+1),x+35,y+19,26,tags[i],2);
         if(!mode[i]||(solo(opt.rule)&&i>0))box(x+6,y+6,272,216,ink,178);
         poly(ink,{{x,y+215},{x+284,y+195},{x+284,y+300},{x,y+300}});
-        poster(role.name,x+142,y+217,46,milk,-4,3);
+        label(wardrobe::nameFor(slot[i]),x+142,y+217,43,milk,0,-3,241);
         label(role.job+"   /   "+role.special,x+142,y+263,15,c,1,0,251);
         box(x+7,y+287,270,54,mode[i]?milk:0x343451);
         label(solo(opt.rule)&&i>0?"Solo":modes[mode[i]],x+142,y+313,23,mode[i]?ink:pale,1);
@@ -349,16 +357,11 @@ void lobby(){
             float cx=x+142+s*108;
             line(cx-s*4,y+304,cx+s*4,y+313,4,a);line(cx+s*4,y+313,cx-s*4,y+322,4,a);
         }
-        if(cursor==i)poly(ink,{{x+131,y-20},{x+153,y-20},{x+142,y-9}});
+        if(activeSeat==i)poly(ink,{{x+131,y-20},{x+153,y-20},{x+142,y-9}});
     }
     label(online::viewer?"Tribüne":online::client()?"Du bist P"+to_string(online::seat+1):"← →   Platz wählen",153,570,19,ink,1);
     label("↑ ↓   Figur wählen",153,595,19,ink,1);
-    for(int i=0;i<castSize;i++){
-        float cell=704.f/castSize,cx=288+(i+.5f)*cell;bool chosen=slot[cursor]==i;
-        stripe(cx-cell*.48f,555,cell-2,56,ink,3);
-        stripe(cx-cell*.41f,559,cell*.8f,48,chosen?milk:roles[i].color,2);
-        actor(i,cx-1,603,chosen?.36f:.3f,1,0,0,0);
-    }
+    heroGallery::gallery(activeSeat);
     label(online::viewer?"Passiv":online::client()?"Tastatur 1 / Pad 1":"Leertaste   Steuerung",1118,570,18,ink,1);
     stripe(1017,583,202,29,ink,7);label("F12   Tasten",1121,596,17,gold,1);
     box(0,615,1280,105,ink);
@@ -368,7 +371,14 @@ void lobby(){
     }
     label("F1   Spielhilfe",132,649,23,milk,1);label("F10   Hauptmenü",129,684,18,pale,1);
     stripe(264,626,502,78,0x303451);
-    label("F2   "+rules[opt.rule]+"   /   "+(opt.rule==Tour?"6 Einsätze":stages[opt.stage]),520,647,22,gold,1);
+    string match=opt.rule==Story?(modi::secondStory?"Operation Betriebsstillstand":"Operation Feierabend"):rules[opt.rule];
+    if(opt.rule==Story){
+        label("F2   "+match,454,647,21,gold,1,0,335);
+        stripe(637,631,119,30,gold,6);label("B   Wechsel",700,646,16,ink,1);
+    }else{
+        string place=opt.rule==Tour?"6 Einsätze":stages[opt.stage];
+        label("F2   "+match+"   /   "+place,520,647,22,gold,1,0,461);
+    }
     label("F3   Werkstatt      F4   Stempelpass",520,683,17,milk,1);
     stripe(813,639,404,65,0xac2e36,15);stripe(806,630,404,65,red,15);
     label("ENTER   SCHICHT STARTEN",1016,661,29,milk,2);
@@ -416,6 +426,7 @@ void render(){
     if(settings::visible){settings::draw();flush();return;}
     if(personnel::opened){personnel::draw();flush();return;}
     if(scene==Lobby)lobby();else drawRound();
+    hub::cinema::show();hub::mods::draw();online::speechHUD();
     if(scene==Round&&course::step>=0)trainingHint();
     if(help||scene==Pause||scene==Result)overlay();
     hub::toast();
@@ -430,7 +441,7 @@ void render(){
     else if(t<until&&page==0){
         stripe(379,539,510,62,ink);label(notice,640,569,21,gold,1);
     }
-    if(online::inRoom()&&!online::viewer&&!online::panel&&(scene!=Lobby||help||page||biography)){
+    if(online::inRoom()&&(!online::viewer||online::audienceOn())&&!online::panel&&(scene!=Lobby||help||page||biography)){
         if(scene!=Lobby&&!help&&scene!=Result)online::voiceBar(165,61,305);
         else if(online::voiceActive())online::voiceBar(640,18,390);
     }

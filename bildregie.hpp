@@ -7,10 +7,11 @@ void discard(){
     history=false;
 }
 void shutdown(){
-    if(portal::enabled){preferences();modi::flushSeason();}
+    tech::stop();mods::stop();
+    if(portal::enabled){preferences();modi::flushSeason();if(!home.empty())std::ofstream(home/"Lauf.txt")<<"OK";}
     studio::clip.close(true);discard();
 }
-void update(float delta){if(panel==13)studio::update(delta);}
+void update(float delta){firm::approach(delta);if(panel==13)studio::update(delta);}
 Point before[4]={{0,0},{0,0},{0,0},{0,0}};
 int prevId=-1,prevFrame=0;
 void previous(){
@@ -47,7 +48,7 @@ void extras(){
             }
         }else{
             envelope(mid,281,73,j?gold:milk);
-            label(j?"1.0.0":"E-POST",mid,366,24,gold);
+            label(j?"1.1.0":"E-POST",mid,366,24,gold);
             label(j?ranks[rank()]:"CHAOS",mid,399,19,milk,1,0,wings-28);
         }
     }
@@ -56,9 +57,10 @@ void extras(){
 void renderFrame(float alpha){
     if(!portal::enabled){render();return;}
     bool live=scene==Round&&!viewOptions.calm()&&!online::panel&&!modi::visible;
-    bool zoom=live&&dynamic&&shake>0&&desk::sheet.peak;
+    bool zoom=live&&dynamic&&display::activeFX(display::Zoom)&&shake>0&&desk::sheet.peak;
     bool trail=live&&motion;
-    bool fx=(trail||zoom||portal::retro)&&panel!=13;
+    bool spectator=online::cameraActive();
+    bool fx=(trail||zoom||portal::retro||spectator)&&panel!=13;
     bool tween=blend&&scene==Round&&prevId==desk::sheet.id&&prevFrame==frame-1&&!online::client();
     Point after[4]={{0,0},{0,0},{0,0},{0,0}};
     for(int i=0;i<4;i++){
@@ -76,7 +78,8 @@ void renderFrame(float alpha){
         SDL_SetRenderDrawColor(r,13,16,32,255);SDL_RenderClear(r);
         SDL_FRect dst{0,0,1280,720};
         SDL_RenderTexture(r,focus,nullptr,&dst);
-        if(zoom){
+        if(spectator){auto src=online::camera();SDL_RenderTexture(r,focus,&src,&dst);}
+        else if(zoom){
             float left=1280,right=0;
             for(int i=0;i<4;i++)if(active(i)){left=min(left,p[i].x);right=max(right,p[i].x);}
             float z=min(1.f,shake*.12f)*clamp((1140-right+left)/250.f,0.f,1.f);
