@@ -1,0 +1,16 @@
+Praktikant 64 Duelle, 203777 Simulationsaufrufe, 1760 Treffer
+Azubi 64 Duelle, 151488 Simulationsaufrufe, 1737 Treffer
+Fachkraft 64 Duelle, 133183 Simulationsaufrufe, 1676 Treffer
+Profi 64 Duelle, 117292 Simulationsaufrufe, 1558 Treffer
+Schichtleiter 64 Duelle, 118272 Simulationsaufrufe, 1582 Treffer
+Geschäftsführer 64 Duelle, 112872 Simulationsaufrufe, 1532 Treffer
+Unkündbar 64 Duelle, 109192 Simulationsaufrufe, 1493 Treffer
+Teamleitung 64 Duelle, 110822 Simulationsaufrufe, 1515 Treffer
+Vorstand 64 Duelle, 113029 Simulationsaufrufe, 1569 Treffer
+Haus-KI 64 Duelle, 110000 Simulationsaufrufe, 1476 Treffer
+Regionalleitung 64 Duelle, 113411 Simulationsaufrufe, 1549 Treffer
+Konzernspitze 64 Duelle, 108187 Simulationsaufrufe, 1507 Treffer
+Automatik 64 Duelle, 107608 Simulationsaufrufe, 1477 Treffer
+Zentralrechner 64 Duelle, 109130 Simulationsaufrufe, 1497 Treffer
+Legende 64 Duelle, 103021 Simulationsaufrufe, 1404 Treffer
+1832 Pruefungen, 0 Fehler

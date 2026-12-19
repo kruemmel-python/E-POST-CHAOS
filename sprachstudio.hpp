@@ -40,13 +40,22 @@ struct Reference {
     }
 } reference;
 struct Processor {
-    float bias=0,gain=1,gateGain=1,phase=0;
+    float bias=0,gain=1,gateGain=1,phase=0,bed=0,radio=0;
+    int observations=0;
+    void ambient(const Frame& pcm,const Mixer& fx){
+        float power=rms(pcm);
+        if(power>max(240,fx.noise*2))return;
+        if(!observations)bed=power;
+        bed+=(power-bed)*(power<bed?.15f:.026f);
+        observations=min(1000,observations+1);
+    }
     std::array<float,640> grain{};
     int pos=0;
     void clean(Frame& pcm,const Mixer& fx,bool live){
         if(fx.echo&&live)reference.remove(pcm);
         if(fx.denoise){
-            float target=clamp((rms(pcm)-max(25,fx.noise)*.95f)/max(38.f,fx.noise*1.2f),.05f,1.f);
+            float baseline=observations>=40?max(bed,float(fx.noise)):float(fx.noise);
+            float target=clamp((rms(pcm)-max(25.f,baseline)*.95f)/max(38.f,baseline*1.2f),.05f,1.f);
             for(auto& q:pcm){
                 bias+=.022f*(q-bias);
                 gateGain+=(target-gateGain)*(target>gateGain?.09f:.012f);
@@ -64,7 +73,7 @@ struct Processor {
             if(fx.effect==1){
                 sample*=.24f+.88f*std::sin(phase*tau);
                 phase+=63.f/rate;if(phase>=1)phase-=1;
-            }else if(fx.effect==2){
+            }else if(fx.effect==2||fx.effect==3){
                 // Two cross-faded moving read heads preserve the frame duration.
                 grain[pos]=sample;
                 auto tap=[&](float f){
@@ -74,14 +83,43 @@ struct Processor {
                 };
                 float blend=.5f-.5f*std::cos(phase*tau);
                 sample=blend*tap(phase)+(1-blend)*tap(phase<.5f?phase+.5f:phase-.5f);
-                phase-=.48f/320;if(phase<0)phase+=1;
+                phase+=(fx.effect==2?-.48f:.28f)/320;
+                if(phase<0)phase+=1;
+                if(phase>=1)phase-=1;
                 pos=(pos+1)%640;
+            }else if(fx.effect==4){
+                radio+=.64f*(sample-radio);
+                sample=3200.f*std::tanh((sample-radio)*.005f);
+                sample=std::round(sample/160)*160;
             }
             q=sample16(sample);
         }
         return pcm;
     }
 } processor;
+// Stereo pair with interaural time difference, head shadow and a height cue.
+// Keep the delay line across consecutive packets from the same participant.
+struct Ears {
+    std::array<float,16> ring{};
+    float shadow[2]{},previous=0;
+    int cursor=0;
+    std::array<Sint16,samples*2> render(const Frame& pcm,float pan,float gain,float height,float back){
+        std::array<Sint16,samples*2> output{};
+        int lag=int(std::round(std::abs(pan)*10));
+        for(int i=0;i<samples;i++){
+            ring[cursor]=pcm[i]+.22f*height*(pcm[i]-previous);previous=pcm[i];
+            for(int ear=0;ear<2;ear++){
+                float shadowing=max(0.f,ear?-pan:pan);
+                float source=ring[(cursor+16-(shadowing>0?lag:0))%16];
+                float pass=clamp(1-.48f*shadowing-.34f*back,.15f,1.f);
+                shadow[ear]+=pass*(source-shadow[ear]);
+                output[2*i+ear]=sample16(gain*std::sqrt(1-shadowing)*shadow[ear]);
+            }
+            cursor=(cursor+1)%16;
+        }
+        return output;
+    }
+};
 struct Calibration {
     std::array<float,100> noise{};
     int frames=0;

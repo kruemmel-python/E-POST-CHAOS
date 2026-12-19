@@ -22,10 +22,10 @@ Pane pane=Pane::Connection;
 struct Members {
     bool prepared[4]{};
     int votes[4]{-1,-1,-1,-1};
-    int rtt[10]{};
+    int rtt[endpointCount]{};
 } members;
 struct Claim {string key; Uint64 until=0; int round=0,mode=0,role=0,group=0,path=0;};
-Claim claims[10];
+Claim claims[endpointCount];
 string resumeKey;
 int reconnects=0;
 uint64_t retryAt=0;
@@ -35,12 +35,12 @@ vector<string> addresses;
 std::deque<Uint64> denied;
 string invitation(bool relay=false){
     if((!relay&&addresses.empty())||roomPin.empty())return {};
-    return "EPOST10|"+(relay?string("127.0.0.1"):addresses[chosenIP])+"|47931|"+code+"|"+roomPin;
+    return "EPOST11|"+(relay?string("127.0.0.1"):addresses[chosenIP])+"|47931|"+code+"|"+roomPin;
 }
 bool parseInvite(string value){
     std::replace(value.begin(),value.end(),'|',' ');
     std::istringstream input(value);string v,ip,target,number,pin,tail;in_addr test{};
-    if(!(input>>v>>ip>>target>>number>>pin)||input>>tail||v!="EPOST10"||target!="47931"||
+    if(!(input>>v>>ip>>target>>number>>pin)||input>>tail||v!="EPOST11"||target!="47931"||
        inet_pton(AF_INET,ip.c_str(),&test)!=1||number.size()!=8||number.find_first_not_of("0123456789")!=string::npos||
        pin.size()!=64||pin.find_first_not_of("0123456789ABCDEF")!=string::npos)return false;
     publicJoin=false;address=ip;code=number;expectedPin=pin;focus=3;message="Ziel prüfen und mit Enter verbinden";return true;
@@ -136,10 +136,13 @@ struct Link {
         return SDL_GetTicks()-heard<(id<0?6500u:10000u)&&sendPending();
     }
 };
-Link peers[10],server;
+Link peers[endpointCount],server;
 int people(){int n=0;for(auto& x:peers)if(x.id>0)n++;return n;}
 bool inRoom(){return host()||state==Guest;}
-bool audience(int i){return i==4||i==5;}
+bool audience(int i){return i==4||i==5||(i>=10&&i<endpointCount);}
+bool extended(int i){return i>=6&&i<=9;}
+int gallery(int pos){return pos<2?pos+4:pos+8;}
+int galleryIndex(int id){return id<6?id-4:id-8;}
 int wireId(int index){return index>=4?index+2:index;}
 int indexOf(int id){return id>=6?id-2:id;}
 int myVoiceId(){return host()?0:viewer||server.id>=6?server.id:seat;}
@@ -163,7 +166,7 @@ void dropPeer(Link& x){
     if(x.id>0){
         int i=x.id;
         if(!x.session.empty()&&(scene!=Lobby||i>=4||large))
-            claims[i]={x.session,SDL_GetTicks()+20000,desk::sheet.id,x.oldMode,i<4?slot[i]:i>=6?fleetRole[indexOf(i)]:0,badge[i].group,x.channel};
+            claims[i]={x.session,SDL_GetTicks()+20000,desk::sheet.id,x.oldMode,i<4?slot[i]:extended(i)?fleetRole[indexOf(i)]:0,badge[i].group,x.channel};
         if(x.player()&&badge[i].afk&&mode[i]==remote&&p[i].mode==3)p[i].mode=remote;
         if(nextHost==i)successorCode.clear();
         if(!audience(i))positions[indexOf(i)]={};
@@ -240,7 +243,7 @@ bool startHost(bool loopback=false,string promotedPin=""){
     listener=socket(AF_INET,SOCK_STREAM,IPPROTO_TCP);
     int yes=1;
     if(!configureSocket(listener)||setsockopt(listener,SOL_SOCKET,SO_EXCLUSIVEADDRUSE,(char*)&yes,sizeof(yes))||
-       bind(listener,(sockaddr*)&a,sizeof(a))||listen(listener,10)){
+       bind(listener,(sockaddr*)&a,sizeof(a))||listen(listener,32)){
         closeFd(listener);message="TCP 47931 nicht verfügbar. Läuft schon ein Host?";return false;
     }
     ULONG r=0;
@@ -341,7 +344,7 @@ bool hostMessage(Link& x,const string& body){
 }
 bool clientMessage(const string& body){
     if(state==Joining){
-        if(body.size()!=18||body[0]!='P'||body[1]<'1'||body[1]>'9')return false;
+        if(body.size()!=18||body[0]!='P'||body[1]<'0'||body[1]>='0'+endpointCount)return false;
         server.id=body[1]-'0';viewer=audience(server.id);seat=server.player()?server.id:0;
         resumeKey=body.substr(2);reconnects=0;retryAt=0;cursor=seat;state=Guest;panel=false;page=0;
         transfer={};migrating=Standby{};if(transport::changeRoom)transport::changeRoom(0);
@@ -369,7 +372,7 @@ bool clientMessage(const string& body){
     if(!body.empty()&&body[0]=='L')return receiveRoster(body);
     if(body.size()==2+voice::samples&&body[0]=='V'){
         int id=(unsigned char)body.back();
-        if(id>=10||id==myVoiceId()||(viewer!=audience(id)))return false;
+        if(id>=endpointCount||id==myVoiceId()||(viewer!=audience(id)))return false;
         if(!viewer||audienceOn())listenTo(id,body.data()+1);
         return true;
     }
@@ -401,6 +404,7 @@ void lostLink(){
     }
 }
 void poll(){
+    voice::subtitles::track.pump();
     if(!radioClip.empty()){
         if(!host()||!voice::enabled||settings::visible||channel!=RadioVoice)radioClip.clear();
         else if(SDL_GetTicks()>=radioNext){
@@ -419,7 +423,7 @@ void poll(){
         sendListing();syncWorld();
         if(scene==Lobby&&!large){for(int i=1;i<4;i++)claims[i]={};}
         else for(int i=1;i<4;i++)members.prepared[i]=false;
-        for(int i=0;i<4;i++){
+        for(int i=0;i<12;i++){
             sockaddr_in source{};int length=sizeof(source);
             SOCKET s=accept(listener,(sockaddr*)&source,&length);if(s==INVALID_SOCKET)break;
             auto x=std::find_if(std::begin(peers),std::end(peers),[](auto& a){return !a.valid();});
@@ -452,7 +456,7 @@ void poll(){
             }
             if(!n)return;
             if(verified&&!comparePin.empty())expectedPin=comparePin;
-            const string credentials=reconnects?"R"+resumeKey:string(watchOnly?"WATCH10-":"EPOST10-")+(publicJoin?"*":code)+(phrase.empty()?"":"|"+phrase);
+            const string credentials=reconnects?"R"+resumeKey:string(watchOnly?"WATCH11-":"EPOST11-")+(publicJoin?"*":code)+(phrase.empty()?"":"|"+phrase);
             if(!server.write(credentials)){lostLink();return;}
             comparePin.clear();state=Joining;
         }
@@ -478,7 +482,7 @@ void advance(Keys* keys,Keys guestInput){
         if(specialCup){modi::preview=false;specialCup=false;}
     }
     if(gross::active()&&host()){runLarge(guestInput);return;}
-    if(state==Guest&&(gross::active()||server.id>=6)){
+    if(state==Guest&&(gross::active()||extended(server.id))){
         if(panel||!gross::active())guestInput={};
         if(!server.write(viewer?"W":string("K")+char(pack(guestInput))))lostLink();
         return;
@@ -517,10 +521,10 @@ void advance(Keys* keys,Keys guestInput){
         inactivity(i,keys[i],localActivity[i],activePlayer);
     }
     if(host())for(auto& x:peers)if(x.player()){
-        if(SDL_GetTicks()-x.lastControls>350||scene!=Round)x.keys={};
+        if(SDL_GetTicks()-x.lastControls>250+inputGrace(x.id)||scene!=Round)x.keys={};
         inactivity(x.id,x.keys,x.lastActivity,p[x.id].mode==remote||badge[x.id].afk);
         auto& f=p[x.id];
-        keys[x.id]=bridgeHold(x.keys,SDL_GetTicks()-x.lastControls<100?x.latest:1,f.held,f.grip);
+        keys[x.id]=bridgeHold(x.keys,SDL_GetTicks()-x.lastControls<inputGrace(x.id)?x.latest:1,f.held,f.grip);
         x.keys.hit=x.keys.jump=x.keys.special=false;
     }
     tick(keys);

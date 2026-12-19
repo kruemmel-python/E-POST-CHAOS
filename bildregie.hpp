@@ -7,11 +7,11 @@ void discard(){
     history=false;
 }
 void shutdown(){
-    tech::stop();mods::stop();
+    campus::save();tech::stop();mods::stop();
     if(portal::enabled){preferences();modi::flushSeason();if(!home.empty())std::ofstream(home/"Lauf.txt")<<"OK";}
     studio::clip.close(true);discard();
 }
-void update(float delta){if(editor::preview&&!firm::modded){panel=32;selection=0;editor::preview=false;}firm::approach(delta);if(panel==13)studio::update(delta);}
+void update(float delta){campus::update(delta);if(editor::preview&&!firm::modded){panel=32;selection=0;editor::preview=false;}firm::approach(delta);if(panel==13)studio::update(delta);}
 Point before[4]={{0,0},{0,0},{0,0},{0,0}};
 int prevId=-1,prevFrame=0;
 void previous(){
@@ -48,7 +48,7 @@ void extras(){
             }
         }else{
             envelope(mid,281,73,j?gold:milk);
-            label(j?"1.2.0":"E-POST",mid,366,24,gold);
+            label(j?"1.3.0":"E-POST",mid,366,24,gold);
             label(j?ranks[rank()]:"CHAOS",mid,399,19,milk,1,0,wings-28);
         }
     }
@@ -58,8 +58,8 @@ void renderFrame(float alpha){
     if(!portal::enabled){render();return;}
     bool live=scene==Round&&!viewOptions.calm()&&!online::panel&&!modi::visible;
     bool tv=live&&broadcast::live()&&frame>0;
-    bool zoom=live&&dynamic&&display::activeFX(display::Zoom)&&((shake>0&&desk::sheet.peak)||tv);
-    bool trail=live&&motion;
+    bool zoom=live&&dynamic&&display::activeFX(display::Zoom)&&((shake>0&&desk::sheet.peak)||cinema::peak()||tv);
+    bool trail=live&&(motion||cinema::peak());
     bool spectator=online::cameraActive();
     bool raster=portal::retro||(live&&evTime>0&&ev==84);
     bool fx=(trail||zoom||raster||spectator)&&panel!=13;
@@ -84,7 +84,7 @@ void renderFrame(float alpha){
         else if(zoom){
             float left=1280,right=0;
             for(int i=0;i<4;i++)if(active(i)){left=min(left,p[i].x);right=max(right,p[i].x);}
-            float z=(tv?.6f+.35f*sin(frame*.017f):min(1.f,shake*.12f))*clamp((1140-right+left)/250.f,0.f,1.f);
+            float z=(tv?.6f+.35f*sin(frame*.017f):cinema::peak()?1.f:min(1.f,shake*.12f))*clamp((1140-right+left)/250.f,0.f,1.f);
             SDL_FRect src{clamp((left+right)*.05f,0.f,128.f)*z,85+27*z,1280-128*z,512-45*z},space{0,85,1280,512};
             SDL_RenderTexture(r,focus,&src,&space);
         }
@@ -100,6 +100,6 @@ void renderFrame(float alpha){
             SDL_SetRenderTarget(r,nullptr);SDL_RenderTexture(r,pixel,nullptr,&dst);
         }
     }else{render();history=false;}
-    extras();
+    extras();tech::monitorFrame();
     for(int i=0;i<4;i++){p[i].x=after[i].x;p[i].y=after[i].y;}
 }

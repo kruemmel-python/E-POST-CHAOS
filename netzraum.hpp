@@ -3,7 +3,7 @@
 // Endpoints and optional local nicknames are the only fields persisted in the address book.
 SOCKET beacon=INVALID_SOCKET,directory=INVALID_SOCKET;
 constexpr int listingPort=47932;
-struct Place {string address,label;int arena=0,rule=0,free=0;Uint64 until=0;string tag{};bool locked=false;};
+struct Place {string address,label;int arena=0,rule=0,free=0;Uint64 until=0;string tag{};bool locked=false,big=false,live=false;};
 constexpr int publicPort=47934;
 Uint64 nextQuery=0;
 int queryOffset=0;
@@ -79,7 +79,7 @@ string announcement(){
     int available=0;
     for(int i=1;i<4;i++)available+=(!mode[i]||mode[i]==3)&&claims[i].until<=SDL_GetTicks();
     if(large)for(int i=4;i<8;i++)available+=!fleetLive[i]&&claims[wireId(i)].until<=SDL_GetTicks();
-    string data="EP10";data+=char(opt.rule);data+=char(opt.stage);data+=char(available);data+=shortCode;data+=char(!phrase.empty());data+=char(region);data+=char((large?1:0)|((scene!=Lobby||gross::active())?2:0));
+    string data="EP11";data+=char(opt.rule);data+=char(opt.stage);data+=char(available);data+=shortCode;data+=char(!phrase.empty());data+=char(region);data+=char((large?1:0)|((scene!=Lobby||gross::active())?2:0));
     return data;
 }
 bool announceTo(SOCKET source,ULONG ip,unsigned short targetPort){
@@ -100,13 +100,13 @@ void sendListing(){
         message="LAN-Anzeige nicht möglich. Netzwerk prüfen.";
 }
 void directoryEntry(const string& ip,const char* packet,int count,Uint64 now,bool outside=false){
-    if(count!=15||std::memcmp(packet,"EP10",4)||!validAddress(ip))return;
+    if(count!=15||std::memcmp(packet,"EP11",4)||!validAddress(ip))return;
     string tag(packet+7,5);
     if(tag.find_first_not_of("0123456789")!=string::npos||(unsigned char)packet[12]>1)return;
     int kind=(unsigned char)packet[4],map=(unsigned char)packet[5],open=(unsigned char)packet[6];
     int zone=(unsigned char)packet[13],flags=(unsigned char)packet[14];
-    if(kind>=RuleCount||map>=int(std::size(stages))||open>7||zone>6||flags>3||(region&&zone!=region))return;
-    Place place{ip,string(outside?"":"LAN ")+tag+(zone?" "+zones[zone]:"")+(flags&1?" 8P":"")+(flags&2?" LIVE":"")+(packet[12]?" • PW":""),map,kind,open,now+(outside?8500:4200),tag,packet[12]!=0};
+    if(kind>=RuleCount||map>=int(std::size(stages))||open>8||zone>6||flags>3||(region&&zone!=region))return;
+    Place place{ip,string(outside?"":"LAN ")+tag+(zone?" "+zones[zone]:"")+(flags&1?" 8P":"")+(flags&2?" LIVE":"")+(packet[12]?" • PW":""),map,kind,open,now+(outside?8500:4200),tag,packet[12]!=0,bool(flags&1),bool(flags&2)};
     for(auto& q:found)if(q.address==ip){q=place;return;}
     if(found.size()<32)found.push_back(place);
 }
@@ -165,7 +165,7 @@ string roster(){
     return w.data;
 }
 bool receiveRoster(const string& packet){
-    Reader in{packet};in.byte();int visible=in.byte(1),lock=in.byte(1),n=in.byte(2);Members temp;
+    Reader in{packet};in.byte();int visible=in.byte(1),lock=in.byte(1),n=in.byte(16);Members temp;
     for(int i=0;i<4;i++){
         temp.prepared[i]=in.byte(1);temp.votes[i]=in.byte(arenaCount)-1;temp.rtt[i]=in.word();
     }
@@ -177,14 +177,14 @@ bool sessionAck(Link& x){
     x.session.resize(16);x.future.resize(16);
     if(BCryptGenRandom(nullptr,(PUCHAR)x.future.data(),16,BCRYPT_USE_SYSTEM_PREFERRED_RNG)!=0)return false;
     if(BCryptGenRandom(nullptr,(PUCHAR)x.session.data(),16,BCRYPT_USE_SYSTEM_PREFERRED_RNG)!=0)return false;
-    return x.write("P"+to_string(x.id)+x.session);
+    return x.write(string("P")+char(48+x.id)+x.session);
 }
 bool admit(Link& x,const string& body){
     auto now=SDL_GetTicks();
     while(!denied.empty()&&now-denied.front()>30000)denied.pop_front();
     if(std::find(blocked.begin(),blocked.end(),x.ip)!=blocked.end())return false;
     if(body.size()==17&&body[0]=='R'){
-        for(int i=1;i<10;i++){
+        for(int i=1;i<endpointCount;i++){
             auto& c=claims[i];
             if(c.until<=now||c.key!=body.substr(1))continue;
             for(auto& peer:peers)if(peer.id==i)return false;
@@ -202,22 +202,23 @@ bool admit(Link& x,const string& body){
         return false;
     }
     if(denied.size()>=5)return false;
-    bool watch=body.starts_with("WATCH10-");
+    bool watch=body.starts_with("WATCH11-");
     bool ongoing=scene!=Lobby||gross::active();
     if(!watch&&ongoing&&(!lateEntry||(!gross::active()&&(scene!=Round||solo(opt.rule)||opt.rule==Cup))))return false;
     string suffix=phrase.empty()?"":"|"+phrase;
-    if((!watch&&!body.starts_with("EPOST10-"))||(body.substr(8)!=code+suffix&&(!listed||body.substr(8)!="*"+suffix))){
+    if((!watch&&!body.starts_with("EPOST11-"))||(body.substr(8)!=code+suffix&&(!listed||body.substr(8)!="*"+suffix))){
         denied.push_back(now);return false;
     }
     if(watch){
-        for(int i:{4,5}){
+        for(int pos=0;pos<16;pos++){
+            int i=gallery(pos);
             bool taken=false;
             for(auto& peer:peers)taken|=peer.id==i;
             if(!taken&&claims[i].until<=now){claims[i]={};x.id=i;return sessionAck(x);}
         }
     }else for(int j=1;j<(large?8:4);j++){
         int i=wireId(j);
-        if(claims[i].until>now||j==hostIndex)continue;
+        if(claims[i].until>now||j==hostIndex||(gross::active()&&(!gross::state.seats[j].hp||gross::winnerMask())))continue;
         bool occupied=false;for(auto& peer:peers)occupied|=peer.id==i;
         if(occupied)continue;
         if(i<4){

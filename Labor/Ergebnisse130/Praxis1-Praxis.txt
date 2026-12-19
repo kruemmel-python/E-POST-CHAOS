@@ -1,0 +1,29 @@
+SDL direct3d11 scale 1.25 frequency 10000000
+OK Eingabefenster bei 60 Hz
+OK Takt nach verspaeteter Ausgabe
+OK Kein Warten bei teurem Bild
+OK Kein Zusatzlimit bei 120 Hz
+OK Kein Zusatztakt ohne VSync
+OK Gegenimpuls und geteilte Urheberschaft
+OK Keine doppelte Gutschrift
+OK Eindeutiger staerkster Kontakt
+OK Vier gleichzeitige Bosstreffer
+OK Pause und Fortsetzen
+OK Rueckblick
+OK Revanche mit zwei Tastaturen
+OK Schichtplan nach Abbruch
+players 1 patterns 25 attacks 459 minWarning 54
+OK Boss Vorlauf und Wiederholung
+players 2 patterns 25 attacks 325 minWarning 54
+OK Boss Vorlauf und Wiederholung
+players 3 patterns 25 attacks 301 minWarning 54
+OK Boss Vorlauf und Wiederholung
+players 4 patterns 25 attacks 282 minWarning 54
+OK Boss Vorlauf und Wiederholung
+OK Alle Finalzustaende im Netz
+OK Virtuelles Pad an, ab und Pause
+OK Virtuelles Pad an, ab und Pause
+VSync 1 period_ns 16666666 initial_screen_ns 53765000
+OK VSync 1 bis zum letzten Bild
+OK Lastprobe Vierer mit Replay
+OK Sampler geladen

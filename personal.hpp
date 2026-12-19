@@ -1,5 +1,6 @@
 #pragma once
 #include "figurenlicht.hpp"
+#include "figurentrainer.hpp"
 namespace personnel {
 bool opened=false;
 int hero=0,task=0,detail=-1;
@@ -51,7 +52,23 @@ const string mastery[]={
  "Feuerwehrschlauch trifft 2 Gegner · ab 3 Plätzen",
  "Motivationskarten trifft 2 Gegner · ab 3 Plätzen",
  "Präsentationskoffer trifft 2 Gegner · ab 3 Plätzen",
- "Fehlerfenster trifft 2 Gegner · ab 3 Plätzen"};
+ "Fehlerfenster trifft 2 Gegner · ab 3 Plätzen",
+ "Vektorexplosion trifft 2 Gegner · ab 3 Plätzen",
+ "Digitale Schutzwand trifft 2 Gegner · ab 3 Plätzen",
+ "Turbolader trifft 2 Gegner · ab 3 Plätzen",
+ "Datengewitter trifft 2 Gegner · ab 3 Plätzen",
+ "Wiederherstellung trifft 2 Gegner · ab 3 Plätzen",
+ "Normierungsstrahl trifft 2 Gegner · ab 3 Plätzen",
+ "Ticketlawine trifft 2 Gegner · ab 3 Plätzen",
+ "Budgetkürzung trifft 2 Gegner · ab 3 Plätzen",
+ "Virtuelle Doppelgänger trifft 2 Gegner · ab 3 Plätzen",
+ "Laserfeuer trifft 2 Gegner · ab 3 Plätzen",
+ "Verbindung unterbrochen trifft 2 Gegner · ab 3 Plätzen",
+ "Zwangserholung trifft 2 Gegner · ab 3 Plätzen",
+ "Papierwirbel trifft 2 Gegner · ab 3 Plätzen",
+ "Stromüberladung trifft 2 Gegner · ab 3 Plätzen",
+ "Endlosschleife trifft 2 Gegner · ab 3 Plätzen",
+ "Generalstreik trifft 2 Gegner · ab 3 Plätzen"};
 const string sayings[]={"Kaffee zählt als Arbeitszeit.","Mit Kabelbinder hält das.","Rückporto zahlt die Firma.",
  "Das war die kurze Besprechung.","Einmal aus und wieder an.","Hier kann man vom Boden essen.",
  "Passt auch quer.","Antwort an alle? Immer.","Endlich wieder Farbe.","War das schon die Prüfung?","Läuft auf meinem Rechner.",
@@ -66,7 +83,8 @@ const string sayings[]={"Kaffee zählt als Arbeitszeit.","Mit Kabelbinder hält 
  "Das gibt Reichweite!","Ab in die Waschstraße.","Danke für Ihre Geduld.",
  "Sitzt, wackelt, hat Kontakt.","Nachtwache meldet Feierabend.","Einspruch abgelehnt!",
  "Das drucke ich mir aus.","Die Zahlen sprechen für mich.","Brand gelöscht!",
- "Wir sind aneinander gewachsen.","Meine Rechnung kommt später.","Erfolg nicht vorgesehen."};
+ "Wir sind aneinander gewachsen.","Meine Rechnung kommt später.","Erfolg nicht vorgesehen.",
+ "Gerade eben noch Kunst.","Du bist jetzt abgemeldet.","Alles im grünen Drehzahlbereich.","Die Sonne ist wieder online.","Feierabend gesichert!","So sieht eine Linie aus.","Ich schließe das Ticket.","Und der Rest ist Rücklage.","Ich war auch da.","Das war gestochen scharf.","Jetzt habe ich Empfang.","Du kannst dich wieder hinlegen.","Das wird jetzt Streudeko.","Licht aus, Feierabend!","Die Schleife hat jetzt frei.","Einstimmig für Feierabend!"};
 static_assert(std::size(sayings)==castSize&&std::size(mastery)==castSize);
 void key(SDL_Keycode k){
     if(k==SDLK_ESCAPE)opened=false;
@@ -75,7 +93,7 @@ void key(SDL_Keycode k){
     if(k==SDLK_RETURN&&(book.earned[hero]&(1<<task))){book.wear[hero]^=1<<task;saveBook();}
 }
 void pose(int k,float x,float y,float zoom,int equipment){
-    float a=viewOptions.calm()?0:sin(t*(3+k*.32f)),b=abs(a);
+    float a=viewOptions.calm()?0:sin(t*(3+(k%12)*.37f)),b=abs(a);
     float dx=0,dy=0,hand=0,leg=0;
     switch(k){
         case 0:leg=a;dx=14*a;break;
@@ -126,6 +144,22 @@ void pose(int k,float x,float y,float zoom,int equipment){
         case 45:dy=-22*b;leg=a;hand=b;break;
         case 46:hand=a;dy=-7*b;break;
         case 47:dx=18*std::round(a);hand=b;leg=-b;break;
+        case 48:hand=1.2f*a;leg=b;star(x+39,y-89+18*a,8,gold,4,a);break;
+        case 49:hand=-.45f;leg=-b;dy=-6*b;break;
+        case 50:dx=28*a;leg=1.2f*a;hand=-b;break;
+        case 51:dy=-22-11*a;leg=-.5f*a;hand=b;break;
+        case 52:dx=11*std::round(a);dy=-11*b;leg=b;hand=.35f;break;
+        case 53:hand=1.2f*std::round(a);dx=6;break;
+        case 54:dx=12*a;hand=b;leg=1.5f*a;dy=-15*b;break;
+        case 55:leg=-a;hand=1.5f*b;dy=-7;break;
+        case 56:dx=19*std::round(a);leg=a;hand=-a;break;
+        case 57:hand=1.9f*a;leg=.6f;star(x+65,y-129,8,red,4,a);break;
+        case 58:hand=1.75f*b;dx=-8*a;dy=-3*b;break;
+        case 59:leg=.7f*b;dy=-3+6*b;hand=-1.1f;break;
+        case 60:leg=-1.2f*a;hand=a;dx=6*b;dy=-12*b;break;
+        case 61:leg=b;hand=2*std::round(b);dy=-8*b;break;
+        case 62:leg=.85f;hand=-b;dx=8*a;dy=-26*b;break;
+        case 63:leg=-.44f;hand=2.1f*b;dy=-11*b;break;
     }
     switch(wardrobe::looks[k].victory){
         case 1:dy=-22*b;hand=1.6f*b;leg=a;break;

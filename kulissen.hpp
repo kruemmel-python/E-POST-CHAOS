@@ -1,11 +1,12 @@
 #pragma once
 #include "betriebshof.hpp"
 #include "schauplatz.hpp"
+#include "nachtbild.hpp"
 void workplace(int id){
     C c=accents[id];
     box(-25,-24,1330,590,skies[id]);
     for(int j=0;j<12;j++)box(-22,j*46,1330,46,c,j*5);
-    if(id>=29)terminal(id);else if(id>=19)industrial(id);
+    if(id>=41)nightScene(id);else if(id>=29)terminal(id);else if(id>=19)industrial(id);
     if(id==10||id==9||id==18)skyline(id==10);
     if(id==16){
         for(int j=0;j<12;j++){
@@ -77,6 +78,8 @@ void floorWarnings(){
     using namespace shiftFX;
     if(frame<0)return;
     const int cycle=frame%360;machines();
+    if(stage>=41&&live())nightSignal(cycle);
+    if(ev>=150&&evTime>0&&evTime<=450){int q=(ev-150)/5;if(q!=1&&q!=9&&q!=11&&q!=16&&q!=19&&q!=4&&q!=10&&q!=14)box(232+204*(ev%5)-89,166,178,368,evTime>330?gold:red,43);}
     auto warn=[](float x,float range){
         box(x-range,531,range*2,9,red);
         for(int j=-1;j<2;j++)label("!",x+j*range*.72f,506,28,int(t*5)%2?gold:milk);

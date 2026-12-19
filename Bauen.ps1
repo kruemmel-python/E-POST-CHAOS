@@ -15,6 +15,8 @@ if ($LASTEXITCODE) {throw 'Strikte C++-Prüfung fehlgeschlagen'}
 & "$PSScriptRoot/TLS.ps1" -OpenSSL $OpenSSL -Output $build
 Copy-Item "$KR/toolchain/bin/libiconv-2.dll" "$build/libiconv-2.dll"
 Copy-Item "$PSScriptRoot/libiconv-Lizenz.txt" "$build/libiconv-Lizenz.txt"
+New-Item -ItemType Directory -Force "$build/assets" | Out-Null
+Copy-Item -Path "$PSScriptRoot/assets/Orchester.*" -Destination "$build/assets"
 if ($Test) {
     $folder = New-Item -Path $TestsDir -ItemType Directory -Force
     $env:EPOST_TEST = '1'
@@ -24,7 +26,7 @@ if ($Test) {
         if ($process.ExitCode -ne 0) { throw "Test fehlgeschlagen ($($process.ExitCode))" }
     } finally { Remove-Item Env:EPOST_TEST }
 }
-$release = New-Item -ItemType Directory -Force -Path (Join-Path $PSScriptRoot 'EPostChaos-1.2.0')
+$release = New-Item -ItemType Directory -Force -Path (Join-Path $PSScriptRoot 'EPostChaos-1.3.0')
 $manual = Join-Path $PSScriptRoot 'output\pdf\Spielanleitung.pdf'
 if (!(Test-Path -LiteralPath $manual)) { $manual = Join-Path $PSScriptRoot 'Spielanleitung.pdf' }
 if (Test-Path -LiteralPath $manual) {
@@ -46,7 +48,7 @@ foreach ($file in @('libiconv-2.dll','EPostTLS.dll','OpenSSL-Lizenz.txt','SDL3.d
     }
 }
 
-foreach($relative in 'Installieren.ps1','Online/Relay.py','Online/Relaytest.py','docs/Mehrspieler.md','docs/Modi100.md','docs/Figuren100.md','docs/images/schichtplan.png','docs/images/headset.png','Mods/Nachtschalter.epmod','docs/Mods.md','docs/Modi110.md','docs/Figuren110.md','Online/Verzeichnis.py','Online/Server.py','Online/Saison.py','docs/Modi120.md','docs/Figuren120.md','docs/Studio120.md','Setup.ps1','Online/Servertest.py','Online/Serverbau.py','Online/Serverkern.cpp'){
+foreach($relative in 'Installieren.ps1','Online/Relay.py','Online/Relaytest.py','docs/Mehrspieler.md','docs/Modi100.md','docs/Figuren100.md','docs/images/schichtplan.png','docs/images/headset.png','Mods/Nachtschalter.epmod','docs/Mods.md','docs/Modi110.md','docs/Figuren110.md','Online/Verzeichnis.py','Online/Server.py','Online/Saison.py','docs/Modi120.md','docs/Figuren120.md','docs/Studio120.md','docs/Modi130.md','docs/Figuren130.md','docs/Studio130.md','docs/images/modi130-arbeitstag.png','docs/images/modi130-kuendigungsroyale.png','docs/images/modi130-pokal64.png','docs/images/modi130-projekt-nachtschicht.png','assets/Orchester.epc','assets/Orchester.json','Setup.ps1','Online/Servertest.py','Online/Serverbau.py','Online/Serverkern.cpp'){
     $target=Join-Path $release.FullName $relative
     New-Item -ItemType Directory -Force -Path (Split-Path -Parent $target) | Out-Null
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $relative) -Destination $target

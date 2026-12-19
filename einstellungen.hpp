@@ -28,7 +28,8 @@ bool writeProfile(const Config& x){
     const auto& f=x.studio;
     out<<f.denoise<<" "<<f.echo<<" "<<f.level<<" "<<f.spatial<<" "<<f.bubbles<<" "<<f.effect<<" "<<f.noise<<"\n";
     out.close();
-    return out&&MoveFileExW(tmp.c_str(),file.c_str(),MOVEFILE_REPLACE_EXISTING);
+    if(!out||!MoveFileExW(tmp.c_str(),file.c_str(),MOVEFILE_REPLACE_EXISTING))return false;
+    preferencesBackup::remember(file);return true;
 }
 void saveProfile(){if(!writeProfile(live()))info("Einstellungen konnten nicht gespeichert werden.");}
 void setValues(const Config& x){
@@ -36,25 +37,27 @@ void setValues(const Config& x){
     voice::mixer=x.studio;voice::automatic=x.automatic;voice::enabled=x.chat;
     viewOptions=x.extra;muted=!x.game;opt.music=x.music;speech=x.speechOn;full=x.fullscreen;
 }
-void loadProfile(){
+bool decodeProfile(){
     std::error_code ec;
-    if(file.empty()||std::filesystem::file_size(file,ec)>8192||ec)return;
+    if(file.empty()||std::filesystem::file_size(file,ec)>8192||ec)return false;
     std::ifstream in(file);string stamp;Config x;
     if(!(in>>stamp>>std::quoted(x.out.name)>>x.out.ordinal>>std::quoted(x.in.name)>>x.in.ordinal
-         >>x.sensitivity>>x.volume>>x.chat>>x.game>>x.music>>x.speechOn>>x.fullscreen))return;
+         >>x.sensitivity>>x.volume>>x.chat>>x.game>>x.music>>x.speechOn>>x.fullscreen))return false;
     if(stamp=="EPOST_AUDIO_2"||stamp=="EPOST_AUDIO_3"){
         for(int i=0;i<10;i++){
-            int& v=x.extra.value[i];if(!(in>>v)||v<0||v>limitsView[i])return;
+            int& v=x.extra.value[i];if(!(in>>v)||v<0||v>limitsView[i])return false;
         }
-    }else if(stamp!="EPOST_AUDIO_1")return;
+    }else if(stamp!="EPOST_AUDIO_1")return false;
     if(stamp=="EPOST_AUDIO_3"){
         auto& f=x.studio;
-        if(!(in>>f.denoise>>f.echo>>f.level>>f.spatial>>f.bubbles>>f.effect>>f.noise)||f.effect<0||f.effect>2||f.noise<0||f.noise>2000)return;
+        if(!(in>>f.denoise>>f.echo>>f.level>>f.spatial>>f.bubbles>>f.effect>>f.noise)||f.effect<0||f.effect>4||f.noise<0||f.noise>2000)return false;
     }
     if(x.volume<25||x.volume>100||x.volume%25||
-       x.sensitivity<0||x.sensitivity>2||x.in.ordinal<0||x.out.ordinal<0)return;
-    setValues(x);
+       x.sensitivity<0||x.sensitivity>2||x.in.ordinal<0||x.out.ordinal<0)return false;
+    if(in>>stamp)return false;
+    setValues(x);return true;
 }
+void loadProfile(){if(!decodeProfile()&&!file.empty()&&preferencesBackup::recover(file))decodeProfile();}
 namespace preview {
 SDL_AudioStream *recording=nullptr,*playing=nullptr;
 voice::SpeechGate detector;
@@ -204,7 +207,7 @@ void change(int dir){
         auto& f=draft.studio;
         bool* switches[]={&f.denoise,&f.echo,&f.level,&f.spatial,&f.bubbles};
         if(row<5)*switches[row]=!*switches[row];
-        else if(row==5)f.effect=(f.effect+(dir<0?2:1))%3;
+        else if(row==5)f.effect=(f.effect+(dir<0?4:1))%5;
         else if(row==6)preview::calibrate();
         else if(row==7)preview::record();
         else if(row==8)preview::listen(false);
@@ -346,8 +349,8 @@ void draw(){
     if(tab==3){
         const auto& m=draft.studio;
         bool switches[]={m.denoise,m.echo,m.level,m.spatial,m.bubbles};
-        const string names[]={"Hintergrundgeräusche reduzieren","Echo der Stimmen reduzieren","Automatische Mikrofonlautstärke","Räumliche Stimmen im Spiel","Sprechblasen über den Figuren","Stimme","A    Automatisch kalibrieren","T    Lokale Sprachprobe","P    Probe anhören"};
-        const string filters[]={"Normal","Roboter","Helium"};
+        const string names[]={"Hintergrundgeräusche reduzieren","Echo der Stimmen reduzieren","Automatische Mikrofonlautstärke","3D-Stimmen über Kopfhörer","Sprechblasen über den Figuren","Stimme","A    Automatisch kalibrieren","T    Lokale Sprachprobe","P    Probe anhören"};
+        const string filters[]={"Normal","Roboter","Helium","Riese","Bürofon"};
         for(int j=0;j<9;j++){
             int y=125+j*47;
             string desc=j<5?(switches[j]?"An":"Aus"):j==5?filters[m.effect]:j==6?(preview::calibrating?to_string(preview::elapsed)+" %":"Ruhepegel "+to_string(m.noise)):

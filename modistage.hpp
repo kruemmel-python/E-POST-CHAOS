@@ -41,7 +41,7 @@ void chairWorld(){
     oval(640,354,2.1f*radius,radius,0x264f68);
     oval(640,354,2.1f*radius*.73f,radius*.73f,0x315e74);
     star(640,354,radius*.54f,0x457785,8,t*.1f);
-    if(radius>95)label(rule==Weekend?"SAMSTAG":"E-POST",640,354,37,0x92b7b2);
+    if(radius>95)label(rule==Contract?"1 VERTRAG":rule==Weekend?"SAMSTAG":"E-POST",640,354,37,0x92b7b2);
     if(rule==Weekend&&!run.shift.field.task&&frame>0){
         float x=seatX(run.shift.x),y=seatY(run.shift.y);
         star(x,y,30,gold,10,t);label("SA",x,y,18,ink);
@@ -79,8 +79,11 @@ void forkliftWorld(){
         if(w.timer[i])for(int j=0;j<3;j++)line(x-32,y+j*8,x-65-6*j,y+j*8,4,gold);
         actor(p[i].k,x-5,y+7,.63f,1,0,0,0);
         box(x-41,y-8,72,30,ink);box(x-38,y-4,64,22,tags[i]);
-        box(x+25,y-48,9,74,ink);box(x+27,y-48,4,74,gold);
-        box(x+33,y+18,33,5,milk);box(x-36,y-58,6,49,ink);box(x-36,y-64,71,7,gold);
+        if(rule==OfficeKart&&ride(i)!=2){
+            if(ride(i)==0){box(x-42,y-45,12,57,tags[i]);caster(x,y+21,11,gold);}
+            else{line(x-32,y+9,x-47,y-38,8,tags[i]);box(x+17,y+14,63,8,gold);}
+        }else{box(x+25,y-48,9,74,ink);box(x+27,y-48,4,74,gold);}
+        if(rule!=OfficeKart||ride(i)==2){box(x+33,y+18,33,5,milk);box(x-36,y-58,6,49,ink);box(x-36,y-64,71,7,gold);}
         for(int dir:{-1,1})caster(x+dir*22,y+21,10,0x8c9faf);
         label("P"+to_string(i+1),x-7,y+6,16,ink);
     }

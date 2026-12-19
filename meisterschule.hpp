@@ -42,7 +42,7 @@ void lifeKey(SDL_Keycode k,int h,int v,bool ok,bool tab){
         selection=(selection+6+v)%6;
         int& n=data.furniture[selection];int limit=min(6,2+card.a[Games]/4+data.errands/2);
         if(h||ok){n=(n+h+ok+limit)%limit;store();}
-        if(tab||bots)broadcast::duel(33,card.pic,target(card.pic),bots,(card.a[Games]+3)%41);
+        if(tab||bots)broadcast::duel(33,card.pic,target(card.pic),bots,(card.a[Games]+3)%arenaCount);
     }
     if(panel==34){
         selection=(selection+4+v+h)%4;

@@ -55,9 +55,10 @@ static_assert(std::size(seasonTwo)==15);
 bool rebellion(){return rule==Story&&run.shift.third;}
 bool blackout(){return rule==Story&&run.shift.nextGen;}
 #include "modiretouren.hpp"
-bool stories(){return blackout()||rebellion();}
+#include "modinacht.hpp"
+bool stories(){return blackout()||rebellion()||nightProject();}
 bool secretRoom(){return stories()&&run.shift.field.inside>0;}
-int storyTargets(){return rebellion()?returns[run.shift.mission].targets:blackout()?seasonTwo[run.shift.mission].targets:goalCount[run.shift.mission];}
+int storyTargets(){return nightProject()?nightBook[run.shift.mission].count:rebellion()?returns[run.shift.mission].targets:blackout()?seasonTwo[run.shift.mission].targets:goalCount[run.shift.mission];}
 int endings(const Field& w){
     if(std::popcount(unsigned(w.secrets))>=3&&std::popcount(unsigned(w.jobs))>=6)return 3;
     int signatures=std::popcount(unsigned(w.signs));
@@ -86,6 +87,7 @@ void saveStory(){
 }
 bool hasRoom(){
     int n=run.shift.mission;
+    if(nightProject())return n%3==1;
     if(rebellion())return n==1||n==4||n==7||n==10||n==13||n==16||n==19||n==21||n==22;
     return n==1||n==4||n==7||n==10||n==12||n==13;
 }

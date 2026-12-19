@@ -1,0 +1,3 @@
+225792 Duelle, identische Wiederholung, 0 Fehler, Median 1807.0 Frames
+Siege P1 112945, P2 112667, Remis 180. Verschiedene erste Ereignisse 250
+Duelle pro Stufe [(0, 15048), (1, 15048), (2, 15050), (3, 15052), (4, 15054), (5, 15056), (6, 15056), (7, 15056), (8, 15056), (9, 15056), (10, 15056), (11, 15054), (12, 15052), (13, 15050), (14, 15048)]

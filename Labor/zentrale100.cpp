@@ -86,12 +86,12 @@ int main(){
     require(hub::wings==213,"Ultrabreit");picture("Ultrabreit");
     SDL_SetHintWithPriority(SDL_HINT_AUDIO_DRIVER,"dummy",SDL_HINT_OVERRIDE);
     if(!SDL_InitSubSystem(SDL_INIT_AUDIO))return 4;
-    SDL_AudioSpec spec{SDL_AUDIO_F32,1,44100};
+    SDL_AudioSpec spec{SDL_AUDIO_F32,2,44100};
     music=SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK,&spec,nullptr,nullptr);
     if(!music)return 5;
-    hub::open(16);opt.music=true;
+    Speaker singer;hub::open(16);opt.music=true;
     for(int i=0;i<int(std::size(hub::songs));i++){
-        hub::track=i;playMusic();
+        hub::track=i;playMusic(singer);
         require(SDL_GetAudioStreamQueued(music)>0,"Jukebox "+to_string(i+1));
         SDL_ClearAudioStream(music);
     }

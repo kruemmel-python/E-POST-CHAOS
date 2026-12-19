@@ -1,0 +1,1 @@
+240 vollständige TLS-Antworten, nominal 40.0 ms je Richtung, Jitter True lokaler Test

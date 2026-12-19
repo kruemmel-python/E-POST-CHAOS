@@ -29,6 +29,28 @@ int studioProof(std::ostream& out){
     auto stereoOut=panFrame(sample,.8f,1);
     if(std::abs(stereoOut[40])*2>=std::abs(stereoOut[41]))return 88;
     out<<"Kalibrierung, Pegel, Echo, Rauschen, Roboter, Helium und Stereo OK"<<std::endl;
+    Ears ears;
+    Frame click{};click[0]=16000;
+    auto right=ears.render(click,.8f,1,0,0);
+    if(right[1]!=16000||right[0]!=0||right[16]<=0)return 156;
+    ears={};auto left=ears.render(click,-.8f,1,.4f,.8f);
+    if(left[0]<=0||left[1]!=0||left[17]<=0||left[0]==right[1])return 157;
+    for(int effect:{3,4}){
+        rec={};fx.effect=effect;
+        for(int j=0;j<5;j++)rec.colour(sample,fx);
+        auto sound=rec.colour(sample,fx);
+        if(sound==sample||rms(sound)<100)return 158;
+    }
+    subtitles::track.enabled=true;subtitles::track.push(23,sample);
+    players[23].mute();
+    if(!subtitles::track.pending.empty()||subtitles::track.collecting!=-1)return 159;
+    players[23].reset();subtitles::track.enabled=false;
+    for(int i=0;i<4;i++){
+        auto tune=online::jingle(i);
+        if(tune.size()!=36||rms(tune.front())<250||!online::localSound(tune))return 160;
+        online::clearClip();
+    }
+    out<<"Ohrlaufzeit, Richtung, Riese, Buerofon, Untertitel-Stummschaltung, vier lokale Sounds OK"<<std::endl;
     Keys k{};k.guard=k.heavy=true;
     auto keep=online::bridgeHold(k,25,true,true);
     auto released=online::bridgeHold(k,1,true,true);
@@ -53,7 +75,7 @@ int studioProof(std::ostream& out){
     out<<"Vier eigene WAV-Durchsagen, lokales Abspielen, Ausschalten und fehlerhafte WAV-Datei OK"<<std::endl;
     return 0;
 }
-int serverProof(std::ostream& out){
+int serverProof(std::ostream& out,bool big=false){
     using namespace online;
     string inv;std::ifstream("Server.tmp")>>inv;
     if(!parseInvite(inv)||address!="127.0.0.1"||!join())return 89;
@@ -62,7 +84,14 @@ int serverProof(std::ostream& out){
         online::poll();
         if(state==Guest){
             if(!sent){sent=true;selectRole(castSize-1);if(!server.write(string("A")+char(1)))return 90;}
-            if(scene==Round&&p[seat].k==castSize-1&&opt.stage==arenaCount-1){
+            if(big){
+                if(large&&dedicated&&gross::active()&&playerIndex()==0&&gross::state.clock>120){
+                    if(!server.secure||gross::state.kind!=CaptureCoffee||gross::state.stage!=arenaCount-1||
+                       !gross::state.seats[0].human||gross::state.seats[0].k!=castSize-1)return 161;
+                    out<<"Dedizierter Grosskampf auf P1, Team-Kaffee, letzte Arena und Rolle OK"<<std::endl;
+                    return 0;
+                }
+            }else if(scene==Round&&p[seat].k==castSize-1&&opt.stage==arenaCount-1){
                 if(++count>=140&&frame>0){
                     out<<"Dedizierter Server, native Spielbilder, letzte Arena, letzte Rolle und TLS 1.3 OK"<<std::endl;
                     return 0;
@@ -85,7 +114,7 @@ int switchProof(const string& job,std::ostream& out){
         assignedSquad[0]=0;assignedSquad[1]=0;assignedSquad[2]=1;
         opt.rule=Teams;opt.stage=9;
         Link invalid;
-        if(admit(invalid,"EPOST10-"+code)||invalid.id!=-1)return 94;
+        if(admit(invalid,"EPOST11-"+code)||invalid.id!=-1)return 94;
         std::ofstream("Tausch.tmp")<<invitation();
     }else{
         string s;std::ifstream("Tausch.tmp")>>s;phrase=pw;

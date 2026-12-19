@@ -65,7 +65,7 @@ void cards(){
     int k=subject(selection),grade=selection%4;C c=accents[grade+1];
     label(to_string(std::count_if(std::begin(data.count),std::end(data.count),[](int v){return v>0;}))+" / "+to_string(size)+"   •   "+to_string(duplicate())+" doppelt",850,63,21,milk,1,0,350);
     for(int j=0;j<12;j++){
-        int id=selection/12*12+j;
+        int id=selection/12*12+j;if(id>=size)break;
         float u=71+163*(j%4),v=132+157*(j/4);
         bool has=data.count[id]>0;
         stripe(u,v,149,144,selection==id?gold:has?accents[j%4+1]:0x384363,4);
@@ -76,13 +76,13 @@ void cards(){
     }
     stripe(780,125,390,472,c,8);box(791,135,369,451,ink);
     label(subjectTitle(selection),976,176,35,c,0,0,344);
-    label(selection>=288?"Schauplatz":selection>=192?(selection%2?"Signatur":"Talent"):edition[grade],976,217,21,milk,1);
+    label(venueCard(selection)>=0?"Schauplatz":selection>=411?"Geheimdokument":selection>=192&&(selection<300||selection>=364)?(selection%2?"Signatur":"Talent"):edition[grade],976,217,21,milk,1);
     if(data.count[selection])actor(k,977,441,1.63f,1,0,grade==1,grade==2,false,grade==3);
     else label("?",976,346,110,c);
     int stars=grade+2;
     for(int j=0;j<stars;j++)star(977+28*(j-.5f*(stars-1)),467,13,c);
     string texts[]={roles[k].quote,roles[k].special,"Nach 18 Uhr nur mit Zuschlag.",k==devId?"5 Sterne. Eine DLL fehlt.":finals[k]};
-    label(selection>=288?"Sonderdruck der Retouren-Rebellion":selection>=192?(selection%2?talent::ultimate(k,1):talent::passive(k)):texts[grade],976,510,18,milk,1,0,348);
+    label(venueCard(selection)>=0?taglines[venueCard(selection)]:selection>=475?finals[k]:selection>=411?talent::story(k):selection>=192&&(selection<300||selection>=364)?(selection%2?talent::ultimate(k,1):talent::passive(k)):texts[grade],976,510,18,milk,1,0,348);
     label(data.count[selection]?"Im Album":"Preis   "+to_string(3+grade)+" doppelte Karten",976,556,19,c,1);
     label("Pfeile   Karte      /      Tab   Nächste Seite      /      Enter   Doppelte eintauschen",640,632,20,pale,1);
 }

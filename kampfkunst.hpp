@@ -1,4 +1,5 @@
 #pragma once
+#include "fortbildung.hpp"
 namespace technique {
 // The selection indexes a role's own three named techniques. A profile
 // describes the path, reach, height and impulse for the chosen attack.
@@ -72,19 +73,21 @@ void variantStep(int i){
     }
 }
 const string tasks[]={"DEBUG","REBOOT","CTRL + Z","COPY & PASTE","GARBAGE COLLECTOR","MULTITHREADING",
-    "HOTFIX","MEMORY LEAK","SEGMENTATION FAULT","GIT REVERT","KR COMPILER GODMODE"};
-constexpr int cost[]={12,18,25,20,20,35,18,30,30,45,100};
+    "HOTFIX","MEMORY LEAK","SEGMENTATION FAULT","GIT REVERT","KR COMPILER GODMODE",
+    "DOPPELKLICK DELUXE","GIT BRANCH","DRAG & DROP","TASKMANAGER","REALITY REBUILD"};
+constexpr int cost[]={12,18,25,20,20,35,18,30,30,45,100,24,12,25,30,100};
+static_assert(std::size(tasks)==std::size(cost));
 void compiler(int i){
     auto& f=p[i];int n=f.cmd;
     auto note=[&](string text){burst(f.x,f.y-84,gold,text,5);};
     if(f.compiler<cost[n]){note("BENÖTIGT "+to_string(cost[n])+" %");return;}
     if(n==2&&(!f.lastLoss||frame-f.lastLossTick>210)){note("KEIN TREFFER IM SPEICHER");return;}
     if(n==3&&f.copy<0&&f.borrowed<0){note("KEIN ORIGINAL");return;}
-    if(n==6&&std::none_of(run.props.begin(),run.props.end(),[](int j){return j>0;})){note("ALLES INTAKT");return;}
+    if(n==6&&!modi::needsRepair()&&std::none_of(run.props.begin(),run.props.end(),[](int j){return j>0;})){note("ALLES INTAKT");return;}
     f.compiler-=cost[n];
     f.cd=32;f.attack=13;f.move=Tool+n;f.mask=f.strength=f.charge=f.held=0;
     note(tasks[n]);
-    desk::start(i,n==10?desk::Ultimate:desk::Skill);++skillsUsed[i];
+    desk::start(i,(n==10||n==15)?desk::Ultimate:desk::Skill);++skillsUsed[i];
     switch(n){
         case 0:f.debugBoxes=180;break;
         case 1:f.glitch=f.stun=f.drain=f.pixelTime=f.block=0;f.inv=max(f.inv,10);break;
@@ -96,11 +99,11 @@ void compiler(int i){
                 burst(shot.x,shot.y,0x71ffc5,"",4);return true;
             });break;
         case 5:f.copyTime=180;break;
-        case 6:run.props.fill(0);lastBreaker=-1;break;
+        case 6:run.props.fill(0);modi::repair();lastBreaker=-1;break;
         case 7:case 8:
             for(int j=0;j<4;j++)if(active(j)&&enemy(i,j)&&abs(p[j].x-f.x)<360&&abs(p[j].y-f.y)<220){
                 auto& v=p[j];
-                if(n==7)v.drain=150;
+                if(n==7){v.drain=150;v.drainedBy=i;}
                 else{v.pixelTime=129;v.glitch=std::max(v.glitch,79);}
             }
             if(n==8)f.pixelTime=129;
@@ -115,6 +118,7 @@ void compiler(int i){
             run.props.fill(0);ev=-1;evTime=0;lastBreaker=-1;
             break;
         }
+        case 11:case 12:case 13:case 14:case 15:transfer(i,n);break;
         case 10:
             f.move=God;f.godTime=240;f.cd=82;f.attack=42;f.inv=max(f.inv,18);
             tone(120,965,.4f);break;
@@ -124,7 +128,10 @@ void maintenance(int i){
     auto& f=p[i];
     for(int* timer:{&f.godTime,&f.copyTime,&f.debugBoxes,&f.pixelTime,&f.breakTime,&f.assistTime,&f.revengeTime,
                     &f.climb,&f.airClock})if(*timer)--*timer;
-    if(f.drain&&--f.drain%6==0)f.super=max(0,f.super-1);
+    if(f.drain&&--f.drain%6==0&&f.super){
+        --f.super;int owner=f.drainedBy;
+        if(owner>=0&&active(owner)&&p[owner].k==devId)p[owner].super=min(100,p[owner].super+1);
+    }
     if(!f.airClock||f.ground>=0)f.airChain=0;
     if(int r=gift(f,1);r&&f.block&&!f.guarding&&frame%(8-r)==0)--f.block;
     if(int r=gift(f,11);r&&f.stress>=110-r*5&&f.cd>1&&!f.attack&&frame%5==0)--f.cd;
@@ -157,6 +164,7 @@ bool rim(int i,Keys& key){
     auto& f=p[i];
     if(f.ground>=0||f.stun||f.attack||f.roll||rule==SpaceShift){f.wallRun=f.ledge=0;return false;}
     if(f.ledge){
+        if(f.latch<0||!modi::floorReady(f.latch,f.x)){f.ledge=0;return false;}
         auto& deck=decks[f.latch];
         if(key.jump||key.hit||key.special||!key.guard||!--f.ledge){
             f.ledge=0;f.climb=33;f.jumps=max(f.jumps,1);
@@ -177,6 +185,7 @@ bool rim(int i,Keys& key){
     }
     if(f.climb||!key.guard||key.jump||key.special||key.hit||key.heavy)return false;
     for(int j=0;j<4;j++){
+        if(!modi::floorReady(j,f.x))continue;
         const auto& d=decks[j];
         int dir=abs(f.x-d.x)<23?1:abs(f.x-d.x-d.w)<23?-1:0;
         if(!dir||f.y<d.y+2||f.y>d.y+73)continue;
@@ -194,7 +203,7 @@ bool rim(int i,Keys& key){
 }
 bool controls(int i,Keys& key){
     auto& f=p[i];
-    maintenance(i);
+    maintenance(i);ballistics(i,key);
     if(rim(i,key))return true;
     bool chord=key.heavy&&key.guard;
     // Allow holding the two modifiers before pressing the third button.
@@ -220,7 +229,7 @@ bool controls(int i,Keys& key){
             key={};return false;
         }
         if(key.hit&&!key.special&&f.k==devId){
-            f.cmd=(f.cmd+(key.move<0?10:1))%11;
+            f.cmd=(f.cmd+(key.move<0?15:1))%16;
             burst(f.x,f.y-78,gold,tasks[f.cmd]+"   "+to_string(cost[f.cmd])+" %",3);key={};return false;
         }
         if(key.special){
@@ -250,7 +259,7 @@ bool controls(int i,Keys& key){
 }
 void modernStep(int i){
     auto& f=p[i];
-    variantStep(i);
+    advancedStep(i);variantStep(i);
     if(f.move==Free&&f.attack==12)wave(i,104,9,83,true);
     if(f.move==AirCombo&&f.attack==10)wave(i,124,9+f.airChain,91+f.airChain*4,true);
     if(f.move==Ground&&f.attack==11)wave(i,119,13,103);
@@ -282,6 +291,17 @@ void projectileClash(){
     std::erase_if(shots,[](auto& s){return s.life<=0;});
 }
 void clashes(){
+    for(int i=0;i<4;i++)if(active(i)&&p[i].move==Held)for(int j=i+1;j<4;j++)
+        if(enemy(i,j)&&active(j)&&p[j].move==Held&&abs(p[i].strength-p[j].strength)<6){
+            auto connected=[](int a,int b){return std::any_of(contacts.begin(),contacts.end(),
+                [&](const Contact& c){return c.owner==a&&c.victim==b&&c.event.projectile<0;});};
+            if(!connected(i,j)||!connected(j,i))continue;
+            std::erase_if(contacts,[&](const Contact& c){return c.event.projectile<0&&
+                ((c.owner==i&&c.victim==j)||(c.owner==j&&c.victim==i));});
+            auto& a=p[i];auto& b=p[j];a.vx=sign(a.x-b.x)*385;b.vx=-a.vx;
+            a.stun=b.stun=12;a.move=b.move=Clash;a.attack=b.attack=11;
+            burst((a.x+b.x)*.5f,(a.y+b.y)*.5f-72,gold,"DOPPELSTOPP!",12);
+        }
     for(int i=0;i<4;i++)if(active(i)&&p[i].move==14)for(int j=i+1;j<4;j++)
         if(enemy(i,j)&&active(j)&&p[j].move==14&&inReach(i,j,160)){
             auto strike=[](int a,int b){return std::any_of(contacts.begin(),contacts.end(),

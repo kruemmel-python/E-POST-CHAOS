@@ -11,9 +11,9 @@ const string sportsRules[]={
     "Grüne Zone ohne Konkurrenz besetzen","Mit Turbo zwischen den Toren laufen"};
 bool boxing(){return rule==Bowling||(rule==Olympics&&sport()==5);}
 bool molten(){return rule==Lava||(rule==Olympics&&sport()==4);}
-bool enemiesAI(){return rule==Endurance||rule==Uprising||rule==Timeline;}
+bool enemiesAI(){return rule==Endurance||rule==Uprising||rule==Timeline||rule==DebugTeam;}
 int unitCount(){return rule==Timeline?4:16;}
-int roundCap(){return rule==Timeline?3:rule==Uprising?4:6;}
+int roundCap(){return rule==Timeline?3:rule==Uprising?4:rule==DebugTeam?5:6;}
 bool thirdShift(){return rule>=Weekend;}
 void beginShift(int ids[],int n){
     auto& d=run.shift;auto& w=d.field;
@@ -173,7 +173,7 @@ void launchWave(){
         n=min(16,2+d.wave+living());
         for(int j=0;j<n;j++){
             auto& u=w.npc[j];u={};u.x=j%2?1083.f-j*9:200.f+j*9;u.y=535;
-            u.hp=(rule==Uprising?37:16)+d.wave*4;u.id=rule==Uprising?(j+d.wave)%3:rnd(castSize);
+            u.hp=(rule==Uprising?37:16)+d.wave*4;u.id=rule==Uprising||rule==DebugTeam?(j+d.wave)%3:rnd(castSize);
             u.lock=53+j*6;
         }
     }
@@ -212,12 +212,12 @@ void battalion(){
             }
         }
         if(u.lock){--u.lock;continue;}
-        bool ranged=rule==Uprising?u.id==1:rule==Timeline&&d.wave>=2;
+        bool ranged=rule==Uprising||rule==DebugTeam?u.id==1:rule==Timeline&&d.wave>=2;
         if(ranged&&nearestDistance>85){
             shots.push_back({u.x,u.y-51,dir*399.f,0,-1,133,6});u.lock=120;
         }else if(nearestDistance<64&&abs(f.y-u.y)<80){
             int power=rule==Timeline&&d.wave==3?129:83;
-            if(rule==Uprising&&u.id==2&&!f.guarding)f.glitch=65;
+            if((rule==Uprising||rule==DebugTeam)&&u.id==2&&!f.guarding)f.glitch=65;
             hit(target,dir,6+d.wave,power,true);u.lock=107;
             burst(u.x,u.y-47,red,"",4);
         }

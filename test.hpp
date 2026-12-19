@@ -86,7 +86,7 @@ int testGame(){
     for(int k=4;k<castSize;k++){
         slot[0]=k;begin();
         movePlayer(0,{0,false,false,true});
-        check(p[0].move==k+(k>=33?31:k>=21?11:k>=11?5:3),"Spezial "+roles[k].name);
+        check(p[0].move==k+(k>=48?54:k>=33?31:k>=21?11:k>=11?5:3),"Spezial "+roles[k].name);
     }
     begin();p[1].x=p[0].x+66;
     for(int i=0;i<32;i++)movePlayer(0,{0,false,false,false,false,true});

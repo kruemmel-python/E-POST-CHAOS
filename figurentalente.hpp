@@ -1,5 +1,82 @@
 #pragma once
 namespace talent {
+constexpr const char* profiles[]={"Draufgänger","Vorsichtiger Taktiker","Konterspezialist","Fallensteller","Gegenstandssammler",
+    "Teamspieler","Opportunistischer Abstauber","Rettungsspezialist","Chaotischer Unberechenbarer","Strategischer Analyst"};
+int temper(int k);
+int rival(int k){
+    constexpr int rivals[]={5,4,6,59,54,0,2,3,57,18,47,44,32,3,0,52,22,34,9,37,62,29,16,61,53,44,37,21,50,3,58,32,10,5,17,6,42,50,54,23,11,13,48,55,25,18,63,49,
+        42,47,37,53,60,51,4,43,10,8,30,3,52,23,32,46};
+    return rivals[k];
+}
+string story(int k){
+    static const char* stories[]={
+        "Klaus erkennt die frisch gewischte Halle zu spät. Jetzt verteidigt er den letzten trockenen Kaffeefilter.",
+        "Ingo hat den Neustartknopf beschriftet. Torsten sucht den Stecker, der dazu passt.",
+        "Kerstin will alle Briefe vor der Pause versenden. Lutz hat die Briefmarken auf eine Palette gestellt.",
+        "Stefan plant eine Konferenz um zwölf. Paula bringt für alle ein Kopfkissen mit.",
+        "Tim hat ein Ticket für jeden Neustart eröffnet. Ingo braucht erst mal einen zweiten Monitor.",
+        "Rita folgt der Kaffeespur quer durch die Halle. Heute wischt Klaus selbst.",
+        "Für die neue Paketwaage fehlt ein Brief zum Eichen. Kerstin rückt keinen heraus.",
+        "Birgit setzt die ganze Firma in Kopie. Nur Stefans Einladung bleibt im Entwurfsordner.",
+        "Lisa will mit Licht drucken. Dieter hat gerade erst zwanzig schwarze Patronen bestellt.",
+        "Petra erwartet die Ausbildungsmappe. Alex muss noch herausfinden, wer ihn ausbildet.",
+        "Jeden Abend um sechs taucht derselbe Bug auf. Ralf stellt ihm beide Mäuse als Falle auf.",
+        "Detlef meldet einen Wasserschaden. Horst nennt das eine gründliche Bodenreinigung.",
+        "Chat-Bert hat das private Adressbuch vertont. Dagmar schwärzt jetzt auch die Noten.",
+        "Stefan legt einen neuen Schichtplan vor. Bernd holt den Tarifvertrag und seine Lesebrille.",
+        "Klaus verlangt Kaffee als Tagesgericht. Karin findet, dass wenigstens eine Kartoffel dazugehört.",
+        "Benny verlangt ein Original für jede Sicherung. Pascal legt die Kopie noch einmal auf den Scanner.",
+        "Uwe hat Siggis Dienstausweis eingezogen. Jetzt muss jemand für den Werkschutz bürgen.",
+        "Gabi hat einen Cent zu viel gefunden. Bodo trägt ihn persönlich zur Bank.",
+        "Die Azubimappe ist leer. Petra schickt Alex ein Erinnerungsformular mit vier Durchschlägen.",
+        "Jürgen will für jeden Transport zwei Belege. Fred fährt mit der leeren Palette zurück.",
+        "Jenny hat den digitalen Stempel programmiert. Kevin will ihn jetzt auf Papier testen.",
+        "Monika findet ein freies Zeitfenster. Renate hat es schon für die Nachtschicht reserviert.",
+        "Siggi möchte mit einem Paket durchs Drehkreuz. Uwe besteht auf einem zweiten Ausweis.",
+        "Erwin meldet eine freie Steckdose. Heinz steht seit drei Tagen darin unter Spannung.",
+        "Olga prüft sogar die Prüfetiketten. Sabine entdeckt einen Tippfehler im Wort einwandfrei.",
+        "Detlef probt den Löschangriff. Günther hat zur Sicherheit das Wasser abgestellt.",
+        "Jürgen sucht einen Satz Winterreifen. Olaf veranstaltet damit gerade ein Hallenrennen.",
+        "Monika hat zwanzig Besucher gleichzeitig eingeladen. Mandy braucht eine zweite Eingangstür.",
+        "Mehmet baut den Turbo ins Büro. Wolfgang fährt zum ersten Mal mit Helm zur Schicht.",
+        "Stefan bestellt den Schichtplan für nächste Woche. Renate kennt den vom letzten Monat noch auswendig.",
+        "Ronny liefert jedes Paket zweimal. Jens sucht den Rückweg für die Empfangsbestätigung.",
+        "Chat-Bert erklärt die Hausordnung. Herbert hat das handgeschriebene Original dabei.",
+        "Ralf verlangt eine kurze Antwort. Chat-Bert stellt erst einmal die Geschichte der Büroklammer vor.",
+        "Rita hat den Wartebereich gewischt. Holger schreibt die nassen Schuhe vorsorglich krank.",
+        "Bodo will den verschwundenen Cent zurück. Gabi findet ihn auf der Rückseite der Abrechnung.",
+        "Lutz liefert eine Palette mit der Aufschrift leer. Norbert muss den Inhalt trotzdem zählen.",
+        "Marcel möchte mehr Weißraum. Sandra hat ihn bereits an drei Werbekunden vermietet.",
+        "Mehmet schlägt eine Probefahrt im Flur vor. Jürgen sucht das passende Kennzeichen.",
+        "Tim verspricht eine kurze Wartezeit. Nicole sucht den Anfang der Warteschleife.",
+        "Heinz braucht eine neue Sicherung. Manfred findet nur einen sehr überzeugenden Lötpunkt.",
+        "Horst schaltet das Licht aus. Walter beginnt seine Runde mit einer verdächtig warmen Taschenlampe.",
+        "Bernd legt den Tarifvertrag vor. Anke findet die Pausenregelung in den Fußnoten.",
+        "Günter vergrößert das Logo. Marcel räumt die zweite Seite für den Punkt über dem i frei.",
+        "Franzi hat die Formeln gesperrt. Silke legt eine zweite Tabelle neben die erste.",
+        "Günther übt ohne Wasser. Detlef hat den Schlauch schon bis zur Chefetage ausgerollt.",
+        "Petra bittet um ein kurzes Gespräch. Yvonne packt sicherheitshalber das Teambuilding-Seil ein.",
+        "Günni fragt nach dem Stundenhonorar. Frank schlägt eine Präsentation zu dem Thema vor.",
+        "Sandra hat alle Zugänge gesperrt. BUG-404 kommt über die Fehlermeldung wieder herein.",
+        "Marcel will sein Logo größer. Günter hebt die ganze Bühne auf 800 Prozent.",
+        "Ein Bug im Zutrittssystem kommt jeden Morgen vor ihr. Heute kontrolliert sie am Eingang.",
+        "Jürgen wollte mehr Leistung im Dienstwagen. Mehmet baut den Turbo kurzerhand ins Büro.",
+        "Olga möchte die Wolken normieren. Claudia verteilt den Regen lieber nach Quadratmetern.",
+        "Sven hat den Ordner mit den Urlaubsanträgen erwischt. Benny trägt die Kopie persönlich zum Chef.",
+        "Claudias Wolken halten keine Abstände ein. Olga beginnt mit einer Vermessung der Regentropfen.",
+        "Ingo löst alles durch Neustarts. Tim will endlich wissen, wer die Ticketflut vorher speichert.",
+        "Silke plant einen neuen Etat. Franzi verteidigt den einzigen ungekürzten Posten, die Kaffeekasse.",
+        "Ralf braucht zwei Tester. Viktor stellt die Kopien und überlässt ihnen die Frühschicht.",
+        "Dieter verbraucht alle Tonerkartuschen. Lisa druckt die nächste Abrechnung mit Licht.",
+        "Jens meldet Paketverlust. Ronny folgt den Antennen bis ins Sortierzentrum.",
+        "Stefan hat schon wieder die Pause gestrichen. Paula stellt seine Uhr dauerhaft auf zwölf.",
+        "Benny bringt jede geschredderte Akte zurück. Sven macht aus der nächsten Kopie Luftschlangen.",
+        "Heinz sucht den Kurzschluss. Erwin lädt derweil die gesamte Halle für die Nachtschicht auf.",
+        "Chat-Bert hat einen Pausengenerator geschrieben. Jenny sucht den Ausgang der Endlosschleife.",
+        "Frank rechnet die Pause als Beratung ab. Günni sammelt Unterschriften für einen pünktlichen Feierabend."};
+    static_assert(std::size(stories)==castSize);
+    return stories[k];
+}
 struct Kit {
     const char* arts[3];
     const char *finale,*gift;
@@ -53,7 +130,23 @@ constexpr Kit kits[]={
     {{"Verteiler","Schlauchrolle","Wasserwand"},"Große Löschübung","Feuerfest",6,4},
     {{"Workshop","Leitbild","Impulskarte"},"Gruppendynamik","Bonuspunkt",8,4},
     {{"Flipchart","Stundensatz","Strategiepapier"},"Honorarabrechnung","Beratervertrag",11,4},
-    {{"Nullzeiger","Abbruch","Ausnahme"},"Endlosschleife","Fehlertoleranz",10,4}
+    {{"Nullzeiger","Abbruch","Ausnahme"},"Endlosschleife","Fehlertoleranz",10,4},
+    {{"Knotenpunkt","Freisteller","Bézierbogen"},"Endloskurve","Rasterfang",7,5},
+    {{"Passwortregen","Abschirmung","Schlüsseltausch"},"Null Vertrauen","Zwei Faktoren",1,5},
+    {{"Ölspur","Drift","Pannenhilfe"},"Sechster Gang","Hubraum",6,5},
+    {{"Regenschirm","Dunstkreis","Nimbus"},"Hochverfügbarkeit","Aufwind",5,5},
+    {{"Archivkiste","Bandwechsel","Rollback"},"Doppelte Sicherung","Letzter Stand",9,5},
+    {{"Prüfsiegel","Messlatte","Abweichung"},"Audit vor Ort","Prüfroutine",3,5},
+    {{"Eskalation","Warteschritt","Rückrufbitte"},"Rückstau","Erste Antwort",4,5},
+    {{"Bruttoschlag","Spesen","Etataufhebung"},"Rote Zahlen","Rückerstattung",8,5},
+    {{"Snapshot","Scheinwelt","Spiegelbild"},"Virtuelles Büro","Reservekern",2,5},
+    {{"Fokus","Druckbogen","Bündelung"},"Lichtgeschwindigkeit","Restwärme",10,5},
+    {{"Pingschlag","Portwechsel","WLAN-Stoß"},"Totalausfall","Frequenzwechsel",11,5},
+    {{"Ruhekissen","Sofawurf","Pausengong"},"Soforturlaub","Erholung",0,5},
+    {{"Randbeschnitt","Streifenschnitt","Rundablage"},"Partikelschnitt","Aktenstaub",6,6},
+    {{"Drehstrom","Sicherung raus","Spannungsbogen"},"Umspannwerk","Blitzableiter",1,6},
+    {{"Heapwurf","Stacktrace","Lambda"},"Ausnahmezustand","Objektpool",10,6},
+    {{"Transparent","Sprechchor","Trillerpfeife"},"Urabstimmung jetzt","Solidarität",7,6}
 };
 static_assert(std::size(kits)==castSize);
 string skill(int k,int n){return n>0&&n<=3?string(kits[k].arts[n-1]):roles[k].special;}

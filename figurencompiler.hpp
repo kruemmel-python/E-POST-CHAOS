@@ -2,6 +2,18 @@
 void futureShot(const Missile& s){
     float x=s.x,y=s.y;
     float phase=viewOptions.calm()?0:t;
+    if(s.kind>=66&&s.kind<=81){
+        int k=s.kind-18;auto c=roles[k].color;
+        line(x,y,x-s.vx*.052f,y-s.vy*.052f,7,c);
+        if(k==48||k==53||k==57||k==61){
+            line(x,y,x-s.vx*.037f,y-s.vy*.037f,3,milk);
+            star(x,y,11,c,k==48?4:6,phase*8);
+        }else if(k==51){
+            for(int j:{-1,0,1})disc(x+j*8,y-7-abs(j)*3,8,7,c,1);
+            line(x-4,y,x+2,y+7,4,gold);line(x+2,y+7,x-2,y+15,3,gold);
+        }else tool(k,x,y,phase*6);
+        return;
+    }
     if(s.kind<=54){
         int k=s.kind-7;
         C c=roles[k].color;
@@ -33,8 +45,84 @@ void showLimits(float x,float y,float w,float h,C c){
     box(x-w,y-h,w*2,h*2,c,39);
     for(int d:{-1,1}){line(x-w,y+d*h,x+w,y+d*h,2,c);line(x+d*w,y-h,x+d*w,y+h,2,c);}
 }
+void rebuildLight(const Fighter& f,float phase){
+    int step=240-f.rebuild;
+    float x=f.x,y=f.y-48,left=x<640?733.f:19.f;
+    float radius=clamp(step/69.f,0.f,1.f);
+    if(f.move==technique::Rebuild){
+        if(step<69){
+            oval(x,y,372,126,0x38f8db,27);
+            for(int d:{-1,1})line(x+d*372,y-116,x+d*372,y+90,4,gold);
+            float xx=clamp(x,153.f,1127.f);
+            box(xx-116,y-162,232,29,ink);
+            label("ROLLEN ODER BLOCKEN",xx,y-149,16,gold,1);
+            box(xx-116,y-134,232*radius,5,0x43fdb9);
+        }
+    }
+    if(!viewOptions.calm()&&step>=55&&step<=161){
+        float spread=clamp((step-55)/26.f,0.f,1.f)*clamp((161-step)/68.f,0.f,1.f);
+        for(int platform=0;platform<4;platform++){
+            auto d=decks[platform];
+            for(int j=0;j<20;j++){
+                float sx=d.x+(j+.5f)*d.w/20.f;
+                float a=j*2.39f+platform;
+                float px=sx+spread*113*cos(a),py=d.y+spread*(132*sin(a)-74);
+                box(px-7,py-11,14,22,0x092b3c,190);
+                line(px-5,py-5,px+5,py-5,3,0x6eedff);
+                if(j%2)box(px-1,py-7,3,12,gold);
+                else{box(px-4,py-6,9,13,0x75eecc);box(px-2,py-3,5,7,ink);}
+            }
+        }
+        for(int n=0;n<21;n++){
+            float a=phase+n*tau/21;
+            float px=x+spread*364*cos(a),py=y+spread*123*sin(a);
+            star(px,py,4+n%7,n%3?0x88ffe1:gold,4,a);
+        }
+    }
+    box(left,61,528,287,0x081a27,224);box(left,61,528,32,0x225d6f);
+    label("KR COMPILER IDE    /    REALITY REBUILD",left+264,77,21,milk,1);
+    const char* log[]={"Analysiere Spielwelt ...","48 Mitarbeiter erkannt.","Überstunden gefunden.","Entferne Überstunden ...",
+        "Warnung!","Geschäftsführung reagiert nicht.","Starte vollständige Neukompilierung ...","BUILD SUCCESSFUL!","FEIERABEND.EXE gestartet."};
+    for(int j=0;j<9;j++)if(step>=(j<7?j*9:69+(j-7)*9))
+        label(log[j],left+264,111+j*27,18,j==4||j==5?gold:j<7?pale:0x78ffd4,1,0,499);
+}
 void compilerLight(int i,float phase){
     auto& f=p[i];float x=f.x,y=f.y-48;auto c=roles[f.k].color;
+    if(f.bluescreen){
+        box(x-47,y-26,94,50,0x1862df,211);
+        label(":(",x-24,y-9,24,milk,1);
+        for(int j=0;j<3;j++)box(x-13,y-12+j*8,43-7*j,3,milk);
+        box(x-41,y+14,82*(103-min(103,f.bluescreen))/103.f,4,pale);
+    }
+    if(f.captured||f.catchTime){
+        disc(x+43*f.face,y-12,13,13,f.captured?gold:0x63efd2);
+        label(f.captured?"↗":"?",x+43*f.face,y-12,18,ink,1);
+    }
+    if(f.branchTime){
+        float at=f.branchX,h=f.branchY;
+        oval(at,h,34,6,0x60ffe1,140);line(at,h,at,h-41,3,0x60ffe1);
+        line(at,h-15,at+23,h-30,4,0x60ffe1);
+        for(int d:{-1,1})disc(at+(d>0?23:0),h-(d>0?30:41),6,6,gold,1);
+    }
+    if(f.precharge){box(x-38,y-69,76,6,ink);box(x-37,y-68,74*f.precharge/50.f,4,gold);}
+    if(f.move==technique::Pair&&f.tandem>0&&f.attack){
+        const auto& team=duo::list[f.tandem-1];
+        auto other=roles[f.k==team.left?team.right:team.left].color;
+        for(int n=0;n<7;n++){
+            float a=phase*6+tau*n/7.f,r=53+abs(24-f.attack)*1.3f;
+            star(x+r*cos(a),y+r*.83f*sin(a),7,n%2?c:other,4,a);
+        }
+        if(f.k==team.left)label(team.title,clamp(x,205.f,1075.f),y-109,18,gold,1,0,365);
+    }
+    if(f.attack&&f.move==technique::Riposte){
+        for(int j=0;j<6;j++){
+            float a=(j-2.5f)*.49f+(f.k%7-3)*.06f;
+            float l=58+(13-f.attack)*4+(j%3)*6;
+            line(x+f.face*l*cos(a),y+l*sin(a),x+f.face*(l+21)*cos(a),y+(l+21)*sin(a),4,j%2?gold:c);
+        }
+        tool(f.k,x+f.face*84,y-21,phase*(4+f.k%5));
+    }
+    if(f.move==technique::RollCut)star(x+f.face*44,y+12,26,c,6,phase*13);
     if(f.wallRun)for(int j=0;j<5;j++)line(x+11*f.face+j*3,y+17,x+11*f.face+j*3,y+54+j*7,3,c);
     if(f.ledge){
         line(x+13*f.face,y+8,x+13*f.face,y-3,11,ink);
@@ -68,6 +156,7 @@ void compilerLight(int i,float phase){
         }else oval(x,y,f.move==technique::God?394:198,109,c,62);
     }
     if(f.k!=devId)return;
+    if(f.rebuild){rebuildLight(f,phase);if(f.move==technique::Rebuild)return;}
     if(f.debugBoxes){
         // Use the simulation's actual attack zones. A replay has no live zone vector.
         if(scene==Round&&f.mode!=8){

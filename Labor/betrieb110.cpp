@@ -48,7 +48,13 @@ int main(){
     firm::data.tasks[3]=firm::data.tasks[5]=1;now.wDay=6;firm::calendar(now);
     check(!firm::data.tasks[3]&&!firm::data.tasks[5],"Montag");
     now.wMonth=12;firm::calendar(now);check(!firm::season.empty(),"Winter");
-    for(int i=0;i<castSize*4;i++)firm::data.count[i]=1;
+    // IDs 192 to 299 are reserved by the 1.2 album. The new base series starts at 300.
+    for(int i=0;i<192;i++)firm::data.count[i]=1;
+    for(int i=300;i<364;i++)firm::data.count[i]=1;
+    for(int i=0;i<64;i++){
+        check(firm::subject(411+i)==i,"Nachtakte");
+        check(firm::subject(i<48?4*i:300+4*(i-48))==i,"Albumzuordnung");
+    }
     for(int i=0;i<castSize;i++)check(firm::copies(i)==4,"Karten");
     firm::data.count[0]=7;firm::data.count[131]=0;check(firm::trade(131)&&!firm::duplicate()&&!firm::trade(131),"Tausch");
     hub::open(24);selection=131;shot("Album");check(firm::store(),"Firma speichern");
@@ -90,6 +96,14 @@ int main(){
     check(firm::data.success<=firm::data.attempt,"Trefferquote");firm::csv();check(fs::file_size("Statistik.csv")>500,"CSV");
     scene=Lobby;hub::open(23);
     for(int j=0;j<4;j++){shot("Statistik"+to_string(j));command(SDLK_RIGHT);}
-    hub::shutdown();clearText();SDL_DestroyRenderer(r);SDL_DestroySurface(canvas);SDL_Quit();
+    hub::shutdown();
+    saveFile=root/"Alt120"/"Stempelpass.txt";
+    hub::read();firm::load();
+    check(!immutable&&card.pic==47&&card.name=="Schicht Süd"&&card.jobs[43]&&card.visits[40]&&card.played[47],"EPC_CARD_3");
+    check(!firm::bad&&firm::data.count[299]&&firm::data.experience[47]==9800,"EPC_FIRMA_2");
+    check(hub::save()&&firm::store(),"Profil 1.2 migrieren");
+    hub::read();firm::load();
+    check(!immutable&&!firm::bad&&card.pic==47&&firm::data.count[299]&&firm::data.experience[47]==9800,"Migration 1.2 erneut laden");
+    clearText();SDL_DestroyRenderer(r);SDL_DestroySurface(canvas);SDL_Quit();
     std::cout<<count<<" Pruefungen, "<<errors<<" Fehler\n";return errors?1:0;
 }

@@ -1,5 +1,23 @@
 #pragma once
 namespace tech {
+bool telemetry=false;
+void monitorFrame(){
+    if(!telemetry)return;
+    static Uint64 since=0;static int frames=0,fps=0,ram=0;
+    Uint64 now=SDL_GetTicks();frames++;
+    if(now>=since+750){
+        fps=int(1000*frames/max<Uint64>(1,now-since));since=now;frames=0;
+        struct Counters {DWORD cb,faults;SIZE_T peakWorking,working,peakPaged,paged,peakNonPaged,nonPaged,pageFile,peakPageFile;};
+        using Query=BOOL(WINAPI*)(HANDLE,Counters*,DWORD);
+        Query query=nullptr;auto addr=GetProcAddress(GetModuleHandleW(L"kernel32.dll"),"K32GetProcessMemoryInfo");
+        static_assert(sizeof(query)==sizeof(addr));std::memcpy(&query,&addr,sizeof(addr));
+        Counters result{};result.cb=sizeof(result);
+        if(query&&query(GetCurrentProcess(),&result,sizeof(result)))ram=int(result.working/1048576);
+    }
+    int ms=0;for(int n:online::members.rtt)ms=max(ms,n);
+    box(405,5,470,29,ink,214);
+    label(to_string(fps)+" FPS    /    "+to_string(ram)+" MiB    /    "+(online::inRoom()?to_string(ms)+" ms RTT max.":"Offline"),640,20,16,milk,1,0,452);flush();
+}
 int monitor=0,cap=0,color=0,tab=0,confirm=-1;
 bool rumble=true,updates=false;
 constexpr int limits[]={0,30,60,90,120,144,165,240};
@@ -39,6 +57,7 @@ void write(){
     std::ofstream out(home/"Technik.txt");
     out<<"TECH_1 "<<monitor<<' '<<cap<<' '<<color<<' '<<rumble<<' '<<updates<<' '<<language::english;
     for(bool v:display::on)out<<' '<<v;
+    out.close();if(out)preferencesBackup::remember(home/"Technik.txt");
 }
 void apply(){
     palette();
@@ -47,15 +66,16 @@ void apply(){
         std::copy_n(sets[color-1],4,tags);
     }
 }
-void init(){
+void init(bool retry=true){
     if(home.empty())return;
     auto marker=home/"Lauf.txt";std::ifstream previous(marker);string token;
-    if(previous>>token&&token=="EPC110")std::ofstream(home/"Absturz.log",std::ios::app)<<"1.2.0   Letzter Lauf ohne regulären Abschluss\n";
+    if(retry&&previous>>token&&token=="EPC110")std::ofstream(home/"Absturz.log",std::ios::app)<<"1.3.0   Letzter Lauf ohne regulären Abschluss\n";
     previous.close();std::ofstream(marker)<<"EPC110";
     std::ifstream in(home/"Technik.txt");string key;bool flags[display::Total]{};
     bool ok=bool(in>>key>>monitor>>cap>>color>>rumble>>updates>>language::english)&&key=="TECH_1";
     for(bool& value:flags)if(!(in>>value))ok=false;
     if(!ok||cap<0||cap>=int(std::size(limits))||color<0||color>3||monitor<0){
+        in.close();if(retry&&preferencesBackup::recover(home/"Technik.txt")){init(false);return;}
         monitor=cap=color=0;rumble=true;updates=language::english=false;
     }else std::copy_n(flags,display::Total,display::on);
     if(monitor)displayAt(monitor);
@@ -112,6 +132,7 @@ void draw(){
         label("Simulation   60 Hz",1010,341,26,milk,1);
         label(!updates?"Updateprüfung aus":result==1?"GitHub wird geprüft":result==3?"Update verfügbar":result==2?"Keine neuere Version":"Keine Verbindung",1010,411,21,gold,1,0,362);
         label("Nur Versionsabfrage",1010,455,18,pale,1);
+        label("Strg + F9    FPS, RAM und Netz",1010,524,19,gold,1);
     }else{
         envelope(1015,302,129,gold);
         label(tab==1?"Bewegungsreduktion hat Vorrang":"Export im Profilordner",1012,420,21,milk,1,0,373);

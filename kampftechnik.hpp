@@ -7,7 +7,7 @@ void special(int i,int k){
     auto& f=p[i];
     auto s=pathSpec[k];
     auto fire=[&](float height,float vy,float speed=1){
-        shots.push_back({f.x,f.y-height,f.face*s.speed*speed,vy,i,s.life,k>=33?k+7:k-1});
+        shots.push_back({f.x,f.y-height,f.face*s.speed*speed,vy,i,s.life,k>=48?k+18:k>=33?k+7:k-1});
     };
     switch(k){
         case 11:fire(39,-38);break;
@@ -35,6 +35,22 @@ void special(int i,int k){
         case 44:fire(31,-31);break;
         case 45:for(int j:{-1,0,1})fire(42+13*j,68*j);break;
         case 47:fire(58,0);break;
+        case 48:for(int d:{-1,1})fire(44,d*91);break;
+        case 49:f.fieldX=int(f.x+f.face*64);f.fieldY=int(f.y-45);f.shieldTime=max(f.shieldTime,25);break;
+        case 50:f.vx=f.face*670;break;
+        case 51:for(int j:{0,1,2})shots.push_back({f.x+f.face*(67.f+64*j),f.y-152.f-j*18,0,490.f,i,34,69});break;
+        case 52:fire(45,-108);f.block=max(0,f.block-11);break;
+        case 53:fire(47,0);break;
+        case 54:for(int j:{-1,0,1})fire(48+9*j,56*j,.91f-.07f*j);break;
+        case 55:fire(64,-36);break;
+        case 56:for(int d:{-1,1})shots.push_back({f.x+d*121.f,f.y-43,-d*525.f,0,i,36,74});break;
+        case 57:fire(39,0,1.12f);break;
+        case 58:fire(41,0);break;
+        case 59:f.vx=-109*f.face;break;
+        case 60:f.vy=-296;f.ground=-1;break;
+        case 61:fire(49,-53);fire(55,56,.91f);break;
+        case 62:fire(49,-8);break;
+        case 63:f.vx=0;break;
     }
 }
 void animate(int i){
@@ -59,6 +75,11 @@ void animate(int i){
         case 70:if(age>=3&&age<12)wave(i,110,13,101);break;
         case 72:if(age>=6&&age<11)wave(i,157,15,102,true);break;
         case 77:if(age>=5&&age<13)wave(i,140,16,106);break;
+        case 103:if(age>=4&&age<9)wave(i,121,13,98);break;
+        case 104:if(age<11){f.vx=f.face*627;wave(i,91,13,101);}break;
+        case 113:if(age>=5&&age<11)wave(i,169,13,106);break;
+        case 114:if(age<13)wave(i,112,14,100,true);break;
+        case 117:if(age>=6&&age<12)wave(i,108+age*4,14,104,true);break;
         case Drag:if(age>=3&&age<9)wave(i,195,11,65);break;
         case Right:
             if(f.strength){wave(i,147,19,119,true);f.strength=0;f.attack=7;}
@@ -90,6 +111,12 @@ void advance(Missile& s){
         case 55:s.vy+=634*dt;break;
         case 56:s.vy=134*sin(s.life*.29f);break;
         case 57:if(s.life==22)s.vx=-s.vx;break;
+        case 66:if(s.life%11==0)s.vy=-s.vy;break;
+        case 70:s.vy+=467*dt;break;
+        case 73:if(s.life==23)s.vy=125;break;
+        case 76:if(s.life==25||s.life==14)s.x+=sign(s.vx)*24;break;
+        case 79:s.vy=137*sin(s.life*.55f);break;
+        case 80:if(s.life==19)s.vx=-s.vx;break;
         case 19:{
             // Adjust pitch only. Once the target passes, the drone cannot turn around.
             float dy=0,dist=600;

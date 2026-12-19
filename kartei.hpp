@@ -43,8 +43,48 @@ const string songs[]={"Feierabend oder Eskalation","Kaffee vor der Arbeit","Papi
     "Sondersendung",
     "Pokalnacht",
     "Großversammlung",
-    "Weihnachtsfrieden"};
-static_assert(std::size(songs)==60);
+    "Weihnachtsfrieden",
+    "Compiler of Destiny",
+    "No Coffee No Peace",
+    "The Last Mop",
+    "Overtime Apocalypse",
+    "Return to Sender",
+    "Nightshift Protocol",
+    "Error 404 – Reality Not Found",
+    "TATARUS Awakening",
+    "Friday 15:59",
+    "The Developer Never Sleeps",
+    "Postal Thunder",
+    "Feierabend für immer",
+    "Boarding Group Z",
+    "Werkstor 7",
+    "Underground Express",
+    "Kassensturz",
+    "Doppelter Mausklick",
+    "Lunar Mail",
+    "Hot Swap",
+    "Zimmer 502",
+    "Klingelpost",
+    "Auf hoher See",
+    "Gleiswechsel",
+    "Deep Shift",
+    "Looping mit Porto",
+    "Das letzte Exponat",
+    "Kernspaltung",
+    "Einspruch!",
+    "Brief ohne Absender",
+    "Neon über der Kantine",
+    "Toner Noir",
+    "Lichter der Nachtschicht",
+    "Rückruf in C",
+    "Rasender Hausmeister",
+    "Kein Netz",
+    "Der letzte Bus",
+    "Widerspruch in Moll",
+    "Funkstille",
+    "Mitternachtskurier",
+    "Nachtzulage"};
+static_assert(std::size(songs)==100);
 enum Metric {XP,Wins,Losses,KO,Coffee,Crates,Hits,Goods,Games,Clean,Short,Long,Perfect,Crash,Support,Debug,Coding,Party,Oops,Printer,Falls,Meeting,Recover,Overtime,Champ,Final,Online,Team,Shift,Raise,Count};
 struct Card {
     string name="Neue Fachkraft";
@@ -66,7 +106,7 @@ bool save(){
     if(saveFile.empty()||immutable)return false;
     auto path=file(),tmp=path;tmp+=".tmp";
     std::ofstream out(tmp);
-    out<<"EPC_CARD_3 "<<std::quoted(card.name)<<' '<<card.pic<<' '<<card.title<<' '<<card.last<<' '<<card.place<<' '<<card.hero<<' '<<card.top<<' '<<card.score<<' '<<card.month<<"\n";
+    out<<"EPC_CARD_4 "<<std::quoted(card.name)<<' '<<card.pic<<' '<<card.title<<' '<<card.last<<' '<<card.place<<' '<<card.hero<<' '<<card.top<<' '<<card.score<<' '<<card.month<<"\n";
     card.fields([&](int& n){out<<n<<" ";});out<<"END\n";out.close();
     if(!out)return false;
     std::error_code ec;
@@ -81,7 +121,7 @@ void read(){
     if(fs::file_size(file(),ec)>16384||ec)return;
     std::ifstream in(file());
     Card c;string h;
-    if(!(in>>h>>std::quoted(c.name)>>c.pic>>c.title>>c.last>>c.place>>c.hero>>c.top>>c.score>>c.month)||(h!="EPC_CARD_1"&&h!="EPC_CARD_2"&&h!="EPC_CARD_3")||!validName(c.name)||c.name.empty())return;
+    if(!(in>>h>>std::quoted(c.name)>>c.pic>>c.title>>c.last>>c.place>>c.hero>>c.top>>c.score>>c.month)||(h!="EPC_CARD_1"&&h!="EPC_CARD_2"&&h!="EPC_CARD_3"&&h!="EPC_CARD_4")||!validName(c.name)||c.name.empty())return;
     if(c.pic<0||c.pic>=castSize||c.title<0||c.title>16||c.last<0||c.last>=RuleCount||c.place<0||c.place>=arenaCount||c.hero<0||c.hero>=castSize||c.top< -1||c.top>=castSize||c.score<0||c.score>100000||c.month<0||c.month>100000)return;
     bool ok=true;
     auto number=[&](int& n){if(!(in>>n)||n<0||n>50000000)ok=false;};
@@ -98,6 +138,11 @@ void read(){
         for(auto row:{c.played,c.won,c.outs,c.rivals,c.chart,c.leader})for(int j=0;j<33;j++)number(row[j]);
         for(int j=0;j<29;j++){number(c.visits[j]);}
         for(int j=0;j<29;j++){number(c.jobs[j]);}
+    }else if(h=="EPC_CARD_3"){
+        for(auto& n:c.a)number(n);
+        for(auto row:{c.played,c.won,c.outs,c.rivals,c.chart,c.leader})for(int j=0;j<48;j++)number(row[j]);
+        for(int j=0;j<41;j++)number(c.visits[j]);
+        for(int j=0;j<44;j++)number(c.jobs[j]);
     }else c.fields(number);
     if(!ok||!(in>>h)||h!="END"||in>>h)return;
     card=c;immutable=false;
@@ -140,7 +185,7 @@ vector<Prize> prizes(){
         auto n=roles[k].name;
         v.push_back({n+" im Dauereinsatz","50 Schichten mit "+n,card.played[k],50});
         v.push_back({n+" unaufhaltsam","25 Siege mit "+n,card.won[k],25});
-        v.push_back({n+" auf dem Cover","Beide Sonderdrucke sammeln",int(firm::data.count[192+2*k]>0)+int(firm::data.count[193+2*k]>0),2});
+        v.push_back({n+" auf dem Cover","Beide Sonderdrucke sammeln",int(firm::data.count[firm::specialCard(k)]>0)+int(firm::data.count[firm::specialCard(k)+1]>0),2});
     }
     int total=0;for(int z:firm::data.count)total+=z>0;
     for(int z:{50,150,300})v.push_back({"Sammlung "+to_string(z),"Verschiedene Karten",total,z});
@@ -151,6 +196,15 @@ vector<Prize> prizes(){
     v.push_back({"Vorbild","25 Siege ohne Spezial",a[Clean],25});
     v.push_back({"Volltreffer","Fünferkombo",firm::data.combo,5});
     v.push_back({"Firmenlegende","12.000 XP",a[XP],12000});
+    for(int k=0;k<castSize;k++){
+        auto n=roles[k].name;
+        v.push_back({n+" im Nachtdienst","Stufe 50 erreichen",firm::data.experience[k],4900});
+        v.push_back({n+" im Ruhestand","Stufe 150 erreichen",firm::data.experience[k],14900});
+        v.push_back({n+" unter Beobachtung","20 Siege gegen "+n,firm::data.wins[k],20});
+    }
+    for(int z:{350,400,450,475,500})v.push_back({"Sammlung "+to_string(z),"Verschiedene Karten",total,z});
+    for(int z:{10,25,50,100})v.push_back({"Prognose "+to_string(z),"Gewinner im Fernsehen vorhersagen",firm::data.tips,z});
+    for(int z:{5,10,20,40})v.push_back({"Dienstjahre "+to_string(z),"Stunden im Ring",firm::data.seconds/3600,z});
     return v;
 }
 std::deque<string> announcements;
@@ -190,7 +244,7 @@ void finish(){
     a[Support]+=won&&(stage==2||stage==17);a[Debug]+=run.shift.boss==6&&run.passed;
     a[Coding]+=k==devId&&s.hits>=10;a[Party]+=participants==4;a[Oops]+=won&&!s.kos;
     a[Online]+=online::host();a[Team]+=rule==Teams&&won;a[Meeting]+=shiftFX::meetings;
-    a[Champ]+=rule==Cup&&won&&run.shift.charge==1;a[Final]+=rule==Story&&run.passed&&run.shift.mission==9&&!run.shift.nextGen&&!run.shift.third;
+    a[Champ]+=rule==Cup&&won&&run.shift.charge==1;a[Final]+=rule==Story&&run.passed&&run.shift.mission==9&&!run.shift.nextGen&&!run.shift.third&&!run.shift.fourth;
     if(rule==Night&&run.passed)a[Shift]=max(a[Shift],run.shift.wave);
     if(stage==4&&scramble(roundKey)%13==0)a[Printer]++;
     if(scramble(roundKey+42)%47==0){a[Raise]++;announcements.push_back("Gehalt +50 % … Buchung storniert!");}

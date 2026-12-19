@@ -52,7 +52,7 @@ int main(){
         reverseOrder=reverse;
         auto aim=[&]{prepare(k);p[0].face=side;p[1].x=p[0].x+side*72;};
         aim();play(1,special);
-        check(p[0].move==k+(k>=33?31:k>=21?11:5),roles[k].name+" Bewegungs-ID");
+        check(p[0].move==k+(k>=48?54:k>=33?31:k>=21?11:5),roles[k].name+" Bewegungs-ID");
         play(65);check(run.stats[0].hits==1&&desk::sheet.line[0].tech&&shots.empty(),roles[k].name+" Angriff");
         aim();play(1,special,block);play(64,{},block);
         check(!p[1].stress&&desk::sheet.line[1].blocks==1,roles[k].name+" Block");

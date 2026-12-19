@@ -4,18 +4,18 @@
 
 <p align="center">
   <strong>Plattformkampf für vier Personen · Großkampf für bis zu acht PCs</strong><br>
-  Windows x64 · 1.2.0 · Deutsch &amp; Englisch · Lokal &amp; online
+  Windows x64 · 1.3.0 · Deutsch &amp; Englisch · Lokal &amp; online
 </p>
 
 <p align="center">
-  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.2.0/EPostChaos-1.2.0-Windows-x64.zip"><strong>Windows x64 herunterladen</strong></a> ·
-  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/tag/v1.2.0">Release 1.2.0</a> ·
+  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.3.0/EPostChaos-1.3.0-Windows-x64.zip"><strong>Windows x64 herunterladen</strong></a> ·
+  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/tag/v1.3.0">Release 1.3.0</a> ·
   <a href="./Spielanleitung.pdf">Spielanleitung (PDF)</a> ·
   <a href="./docs/Mehrspieler.md">Mehrspieler &amp; Headset</a> ·
   <a href="./Labor/README.md">Prüfstand</a>
 </p>
 
-[48 Figuren](docs/Figuren120.md) · [44 Spielmodi](docs/Modi120.md) · [Online-Räume](docs/Mehrspieler.md) · [Abnahme 1.2.0](docs/Abnahme120.md)
+[64 Figuren](docs/Figuren130.md) · [64 Spielmodi](docs/Modi130.md) · [Online-Räume](docs/Mehrspieler.md) · [Abnahme 1.3.0](docs/Abnahme130.md)
 
 Kaffee-Klaus setzt zum Koffein-Sprint an. Kerstins Brief trifft dich ein zweites Mal auf dem Rückweg. Und während du noch überlegst, wer den Papierstau behebt, wechselt das Förderband die Richtung.
 
@@ -25,20 +25,19 @@ In **E-POST CHAOS** treibst du mit jedem Treffer den Stress deiner Gegner hoch. 
 | :---: | :---: |
 | [![Vier Figuren kämpfen über dem Förderband. Unten stehen Stress und übrige Leben.](docs/images/kuvertierhalle.png)](docs/images/kuvertierhalle.png) | [![Zwei Spieler weichen dem Stempel des mechanischen Bürostuhls aus.](docs/images/chefvisite.png)](docs/images/chefvisite.png) |
 
-## Neu in 1.2.0
+## Neu in 1.3.0 · Die Nachtschicht schlägt zurück!
 
-**Freitag, 15:58 Uhr.** Ein Paket ist zum vierten Mal zurückgekommen. Auf dem Klebeband steht „Nicht öffnen“. Der Praktikant öffnet es. Jetzt hält das Sortiersystem die ganze Belegschaft für unzustellbare Ware.
+**Freitag, 21:59 Uhr.** Ralf installiert ein Update. Die Türen verriegeln sich. Der Kaffeeautomat verlangt Administratorrechte. Du hast 30 Kapitel, um den Feierabend wieder einzuschalten.
 
-| Operation Retouren-Rebellion | Acht Plätze im Großkampf |
+| Projekt Nachtschicht | Ein ganz normaler Arbeitstag |
 | :---: | :---: |
-| [![Kapitelkarte der dritten Kampagne](docs/images/retouren.png)](docs/images/retouren.png) | [![Acht Figuren mit eigenen Stress- und Energieleisten](docs/images/grosskampf.png)](docs/images/grosskampf.png) |
+| ![Die vierte Kampagne](docs/images/modi130-projekt-nachtschicht.png) | ![Stefan bittet um fünf Minuten](docs/images/modi130-arbeitstag.png) |
 
-- **[Kampagne III](docs/Modi120.md)** umfasst 25 Kapitel, acht Bosse, neun Geheimarchive und acht Enden. Auf der Kapitelkarte wechselt ihr mit **Tab** zwischen den Geschichten.
-- **[15 neue Rollen](docs/Figuren120.md)** erweitern das Team auf 48. Wählt Kostüme, Spezialvarianten und ein zweites Finale. 15 KI-Stufen stehen bereit.
-- **[Die Firma](docs/Studio120.md)** erkundet ihr mit **F10**. Fahrt mit dem Aufzug, liefert Pakete aus und findet das verborgene Labor. Es gibt 300 Sammelkarten, 600 Erfolge und 60 Musikstücke.
-- **[Studio](docs/Studio120.md)** bringt eine Meisterschule, euer eigenes Büro und E-POST CHAOS TV. Begleitet 48 Kollegen durch acht Ligen, tippt auf das Ergebnis und schaut euch die entscheidenden Sekunden noch einmal an.
-- **[Chaos Studio](docs/Mods.md)** verbindet Plattformen zum Verschieben mit einem Editor für Figuren, Dialoge, Verzweigungen und Musik. Mit **T** spielt ihr eure Kampagne selbst. **F6** überlässt sie der KI.
-- **[Spielnetz](docs/Mehrspieler.md)** bietet Nachrücken, Hostwechsel, vier eigene Ansagen und den separaten Großkampf. Für reguläre Partien und Turniere gibt es Serverbibliotheken für Windows und Linux.
+- **[Kampagne IV](docs/Modi130.md)** bringt zehn Bosse und zwölf Enden. Im Menü Operation Feierabend wechselt Tab zwischen vier Geschichten mit insgesamt 80 Kapiteln.
+- **[64 Figuren](docs/Figuren130.md)** haben jeweils 25 Outfits. Entdeckt 50 gemeinsame Angriffe, rettet eure Partner von der Kante und ruft nach dem Kampf mit F4 den KI-Trainer auf.
+- **[Nacht](docs/Studio130.md)** führt in 20 Räume. Liefert Pakete, forscht in Ralfs Büro und baut eigene Kampagnen mit Bühnenobjekten und verzweigten Kapitelplänen.
+- **[Spielnetz](docs/Mehrspieler.md)** unterstützt sieben Varianten für acht aktive Plätze und 16 Zuschauer. Sprachchat, lokale Untertitel und ein dedizierter Server sind optional.
+- **[Soundtrack](assets/Orchester.json)** spielt 100 Arrangements aus 55 frei verfügbaren Aufnahmen. Die Musikbank läuft offline. In der Jukebox schaltet G beim Titelstück den Sprechgesang ein.
 
 ## Kampf und Bildtakt
 
@@ -49,12 +48,12 @@ Sobald jemand bei Feierabend zu viert endgültig ausscheidet, kommen die übrige
 ## Die erste Runde
 
 1. Entpacke das Windows-x64-Paket vollständig in einen eigenen Ordner. Alternativ öffnet `Setup.ps1` einen Installationsdialog. Das Skript `Installieren.ps1` kopiert die Dateien ins Benutzerverzeichnis und erstellt eine Startmenü-Verknüpfung.
-2. Starte `EPostChaos.exe`. Lass `SDL3.dll`, `libiconv-2.dll`, `EPostTLS.dll` und `Spielanleitung.pdf` im selben Ordner wie die EXE.
+2. Starte `EPostChaos.exe`. Lass den Ordner `assets`, `SDL3.dll`, `libiconv-2.dll`, `EPostTLS.dll` und `Spielanleitung.pdf` im selben Ordner wie die EXE.
 3. Wähle **Schnellspiel** und drücke im Schichtplan <kbd>Enter</kbd>. Du spielst Kaffee-Klaus gegen Techniker Torsten. Beide starten mit drei Leben.
 
 **Zu zweit an einem PC** wechselt ihr mit **→** zu P2 und wählt mit der Leertaste **Tastatur 2**. Für drei oder vier Personen aktiviert ihr weitere Plätze und weist Gamepads zu. [So sieht der Schichtplan aus.](docs/images/schichtplan110.png)
 
-**Nur zuschauen?** Wähle mit <kbd>F2</kbd> einen der 44 Modi und starte mit <kbd>F6</kbd>. Der Computer übernimmt alle Plätze für diese Runde. Eure Gerätebelegung bleibt erhalten.
+**Nur zuschauen?** Wähle mit <kbd>F2</kbd> einen der 64 Modi und starte mit <kbd>F6</kbd>. Der Computer übernimmt alle Plätze für diese Runde. Eure Gerätebelegung bleibt erhalten.
 
 ## Steuerung
 
@@ -72,9 +71,9 @@ T1 und T2 sind die beiden Tastaturbelegungen. Die Gamepad-Tasten folgen der Xbox
 > **Rettung am Rand**  
 > Drücke in der Luft ein zweites Mal die Sprungtaste. Reicht das nicht, drücke neben der Bühne die Spezialtaste. Die Rettung hat Vorrang vor deinem Finale und steht nach der Landung wieder bereit.
 
-## 44 Spielmodi
+## 64 Spielmodi
 
-Wähle aus **48 Figuren** und **40 festen Arenen** oder baue in der **Werkstatt** mit <kbd>F3</kbd> deine eigene Bühne. In der Karriere sind die Schauplätze festgelegt.
+Wähle aus **64 Figuren** und **55 festen Arenen** oder baue in der **Werkstatt** mit <kbd>F3</kbd> deine eigene Bühne. In der Karriere sind die Schauplätze festgelegt.
 
 | Gemeinsam oder gegeneinander | Ziel |
 | --- | --- |
@@ -95,7 +94,7 @@ Wähle aus **48 Figuren** und **40 festen Arenen** oder baue in der **Werkstatt*
 | **Büro-Fußball** | Befördert den Papierball ins gegnerische Tor. |
 | **Schichtroulette** | Passt euch alle 30 Sekunden an neue Figuren und Regeln an. |
 | **Kollegen-Kombo** | Ladet die Teamleiste und schlagt gemeinsam zu. |
-| **Chaos-Sandbox** | Experimentiert mit 150 Ereignissen, Schwerkraft, Größe, Tempo und Schaden. |
+| **Chaos-Sandbox** | Experimentiert mit 250 Ereignissen, Schwerkraft, Größe, Tempo und Schaden. |
 | **Zombie-Nachtschicht** | Haltet gemeinsam sechs Wellen vom Ausgang fern. |
 | **Wer hat den Kaffee geklaut?** | Sammelt Indizien und stellt den Dieb. |
 | **König der Kantine** | Kontrolliert allein die wandernde Zone. |
@@ -122,7 +121,30 @@ Wähle aus **48 Figuren** und **40 festen Arenen** oder baue in der **Werkstatt*
 | **Weltraumschicht** | Kämpfe in Schwerelosigkeit. |
 | **Der letzte Azubi** | Überlebe als Azubi gegen alle! |
 
-[Regeln und Kampagne III](docs/Modi120.md) · [Grundregeln und Kampagne I](docs/Modi100.md) · [Neue Modi und Kampagne II](docs/Modi110.md)
+[Regeln und Kampagne III](docs/Modi130.md) · [Grundregeln und Kampagne I](docs/Modi100.md) · [Neue Modi und Kampagne II](docs/Modi110.md)
+
+| Neue Modi | Spielziel und Eingaben |
+| --- | --- |
+| Der große Betriebsausflug | Im Team fünf Schalter am Bus treffen, sechs markierte Kollegen einsammeln und drei Gepäckstücke an die Tore liefern. |
+| Kündigungs-Royale | 64 Bewerber gleichzeitig, ein Vertrag. Links und Rechts lenken, Sprung gibt Schub nach oben, Block nach unten. Ein Schlag mit Richtung rammt andere Stühle. Bis zu vier Plätze sind direkt steuerbar. |
+| Capture the Coffee | Kaffee am gegnerischen Automaten abholen und zur eigenen Farbe zurückbringen. Treffer unterbrechen den Transport. Vier Rückgaben gewinnen. |
+| Der verrückte Paketdienst | Das Paket in der Mitte aufnehmen und am leuchtenden Tor abgeben. Ein Treffer auf den Träger übernimmt die Lieferung. Fünf Zustellungen gewinnen. |
+| Büroimperium | **Block + Schlag** investiert in Versand und steigert den Umsatz. **Block + Ladeschlag** baut die Forschung für härtere Treffer aus. **Block + Spezial** investiert in Personal und senkt den Stress. Jede Investition kostet drei Euro. Eine wechselnde Boombranche verdoppelt ihren Wertbeitrag. Treffer können Geld übertragen. |
+| Die letzte Kaffeebohne | Die Bohne aufnehmen und insgesamt 60 Sekunden behalten. Ein Treffer kann sie auf den Angreifer übertragen. |
+| Geisterschicht | Wer ausscheidet, steuert einen Geist mit Links und Rechts. An der goldenen Maschine löst ein Schlag eine Paketattacke aus. Gewinnen kann nur der letzte Überlebende. |
+| Die große Inventur | Die Kisten über der eigenen Statuskarte zählen. **Block + Schlag** am passenden Regal sortiert sie ein. Ein Irrtum kostet einen Punkt. Am roten Regal verteilt dieselbe Aktion die Bestände der Gegner neu. Zehn richtige Lieferungen gewinnen. |
+| Büro-Kart-Rennen | Hoch und Runter wählen einen Platz. Links und Rechts ändern das Fahrzeug. Der Bürostuhl wechselt rasch die Spur, der Hubwagen fährt schneller und der Gabelstapler kommt besser durch Sperren. Drei Runden mit Gas nach rechts, Sprung und Block für die Spur, Schlag für die Abkürzung und Spezial für Fundstücke. |
+| Der Boden verschwindet | Betretene Bodenplatten und obere Plattformen werden rot und brechen nach kurzer Zeit weg. Bis zum Nachwachsen auf eine andere Fläche wechseln. |
+| Chef gegen Betriebsrat | Auf der Startkarte die Leitung bestimmen oder auslosen. Bei 100 Prozent mit **Block + Spezial** als Chef die Spezialangriffe der anderen sperren. Der Betriebsrat kann stattdessen einen heilenden Streik ausrufen und den Chef kurz stoppen. |
+| Entwickler gegen Bugs | Ralf führt das Team durch fünf Fehlerwellen. Die kleinen Programme greifen an, feuern und stören eure Spezialaktionen. |
+| Infektion – Montagvirus | Der erste Infizierte ist grün markiert. Berührung verbreitet den Virus. Neu Infizierte bekommen eine kurze Verzögerung, bevor sie selbst ansteckend sind. Mindestens ein gesunder Platz muss bis zum Ablauf durchhalten. |
+| Büro-Golf | Mit Links und Rechts die Richtung wählen. Schlag halten und loslassen. Die goldene Anzeige zeigt die Kraft. Spezial spielt einen kurzen Putt. Drei Löcher mit möglichst wenigen Schlägen gewinnen. Bei Gleichstand zählt die frühere Ankunft. |
+| Das perfekte Team | Zwei Zweierteams spielen mit elastischen Netzwerkkabeln. Bei großer Entfernung ziehen sich die Partner gegenseitig zurück. In der Nähe lädt die Finalleiste. Freie Plätze besetzt die KI. |
+| Unsichtbare Kollegen | Schritte hinterlassen kurze Abdrücke und Geräusche. Angriffe und Treffer verraten die Position. K. o. zählen positiv, Stürze negativ. |
+| Zeitlupe-Chaos | Jeder durchgekommene Treffer bremst die Zeit kurz. Es zählen K. o. minus Stürze. |
+| Maschinenführer | Links und Rechts lenken, Sprung und Block bewegen die Maschine nach oben und unten. Schlag feuert auf den nächsten Gegner. Spezial saugt beim Reinigungsroboter Gegner an, repariert den Panzer oder rammt mit dem Laderoboter. |
+| Die längste Nachtschicht | Eine fortlaufende Koop-Serie mit Lieferungen, Schaltern und Kontrollzonen. Jede vierte Tür führt in eine Bosskammer. Nach einem Sieg erhöht ihr Tempo, Erholung, Schutz oder das Lebenskonto. Bei einer Niederlage endet die Serie. Die Bestleistung bleibt gespeichert. |
+| Der große Firmenkrieg | Auf der Karte ein freies Gebiet auswählen. Im Kampf zählt die Zeit mit eigener Mehrheit in der markierten Zone. Jede gewonnene Partie sichert die Abteilung. Wer zuerst fünf der neun Gebiete kontrolliert, übernimmt die Firma. |
 
 | Allein auf P1 | Ziel |
 | --- | --- |
@@ -140,7 +162,7 @@ Wähle aus **48 Figuren** und **40 festen Arenen** oder baue in der **Werkstatt*
 > [!IMPORTANT]
 > Spiel und Sprachchat verwenden TLS 1.3. Teile Einladungen nur über einen vertrauten Kanal. Spielt mit vertrauten Personen im lokalen Netz oder über ein gemeinsames privates VPN.
 
-Ein Host und bis zu drei Gäste spielen ohne Konto. Für den Großkampf öffnet der Host nach dem Raumstart mit **D → 8** acht Plätze und startet nach dem Beitritt mit **8**. Die Acht-Personen-Runde läuft auf einem Spieler-PC. Für private Gruppen ist ein [eigenes Relay](docs/Mehrspieler.md#optionales-relay-für-private-gruppen) optional. Verwendet dieselbe Spielversion. Der Host muss über IPv4 und TCP-Port `47931` erreichbar sein.
+Ein Host und bis zu drei Gäste spielen ohne Konto. Für den Großkampf öffnet der Host nach dem Raumstart mit **D → 8** acht Plätze und startet nach dem Beitritt mit **8**. Die Acht-Personen-Runde kann auf einem Spieler-PC oder dedizierten Server laufen. Für private Gruppen ist ein [eigenes Relay](docs/Mehrspieler.md#optionales-relay-für-private-gruppen) optional. Verwendet dieselbe Spielversion. Der Host muss über IPv4 und TCP-Port `47931` erreichbar sein.
 
 - **Raum eröffnen** – Freie Gastplätze auf **Aus** oder **Computer** stellen. Im Schichtplan <kbd>F5</kbd>, dann <kbd>H</kbd> drücken. Mit → die IPv4-Adresse wählen und mit **C** die Einladung kopieren.
 - **Beitreten** – <kbd>F5</kbd>, dann <kbd>Strg + V</kbd>. Ziel prüfen und mit Enter bestätigen. Manuell mit B, Adresse und Code den Fingerabdruck separat vergleichen.
@@ -150,7 +172,7 @@ Bei Solo-Einsätzen, Firmenpokal und reinen Computerpartien schauen die Gäste z
 
 ## Handbuch und Entwicklung
 
-- **[Bebildertes Handbuch](Spielanleitung.pdf)** · 115 Seiten mit Figurenprofilen, Arenen, Kampftechniken und Übungen. Im Spiel öffnest du es mit <kbd>F8</kbd>. Eine [Textfassung](Spielanleitung.txt) liegt ebenfalls bei.
+- **[Bebildertes Handbuch](Spielanleitung.pdf)** · 156 Seiten mit Figurenprofilen, Arenen, Kampftechniken und Übungen. Im Spiel öffnest du es mit <kbd>F8</kbd>. Eine [Textfassung](Spielanleitung.txt) liegt ebenfalls bei.
 - **[Projekt bauen und testen](docs/Entwicklung.md)** · KR Compiler IDE, C++20, Rust und SDL3. Der Leitfaden beschreibt den Windows-Build, die Tests und die Erzeugung des Handbuchs.
 
 ## Entwickler
@@ -162,3 +184,5 @@ Unter <kbd>F7</kbd> → **Forschung** stellt Ralf [TATARUS](https://github.com/k
 ## Lizenzhinweise
 
 Für den Spielcode ist in diesem Projekt keine eigene Lizenz angegeben. Für den TLS-Baustein gilt die [OpenSSL-Lizenz](OpenSSL-Lizenz.txt). SDL3 lädt [GNU libiconv](libiconv-Lizenz.txt) aus dem Spielordner. Die [Lizenz von SDL3](SDL3-Lizenz.txt) liegt dem Windows-Paket bei.
+
+Die [Musikaufnahmen](assets/Orchester.json) sind in [Keyboardia](https://github.com/adewale/keyboardia/blob/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/LICENSE.md) als CC0 ausgewiesen. Für jede Aufnahme sind das ursprüngliche Projekt, die Quelle und die SHA-256-Prüfsummen aufgeführt.

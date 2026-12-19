@@ -43,14 +43,32 @@ vector<voice::Frame> loadClip(int id){
     for(auto& frame:pcm)if(!in.read((char*)frame.data(),voice::bytes))return {};
     return pcm;
 }
-bool playAnnouncement(int id){
-    if(id<0||id>=4||settings::visible||clipExists(id,true)||!viewOptions.value[8])return false;
-    auto pcm=loadClip(id);if(pcm.empty())return false;
+bool localSound(const vector<voice::Frame>& pcm){
+    if(pcm.empty()||settings::visible||!viewOptions.value[8])return false;
     auto device=settings::output.resolve(settings::headset);if(!device)return false;
     if(customSpeaker)SDL_DestroyAudioStream(customSpeaker);
     customSpeaker=SDL_OpenAudioDeviceStream(device,&voice::format,nullptr,nullptr);
     if(!customSpeaker||!SDL_SetAudioStreamGain(customSpeaker,viewOptions.value[8]*.1f))return false;
     for(auto& sample:pcm)if(!SDL_PutAudioStreamData(customSpeaker,sample.data(),voice::bytes))return false;
     return SDL_FlushAudioStream(customSpeaker)&&SDL_ResumeAudioStreamDevice(customSpeaker);
+}
+
+bool playAnnouncement(int id){
+    if(id<0||id>=4||clipExists(id,true))return false;
+    return localSound(loadClip(id));
+}
+const string deskSounds[]={"Pausengong","Druckerstau","Rückruf","Feierabend"};
+vector<voice::Frame> jingle(int id){
+    static constexpr int tones[4][6]={{659,0,494,0,0,0},{162,248,168,250,104,75},{900,1120,0,900,1120,0},{392,494,587,784,988,1175}};
+    if(id<0||id>3)return {};
+    vector<voice::Frame> result(36);
+    int note=6*voice::samples;
+    for(int j=0;j<6;j++)for(int t=0;t<note;t++){
+        float f=tones[id][j],a=tau*t*f/voice::rate;
+        float envelope=min(1.f,t/100.f)*(1.f-float(t)/note);
+        float wave=id==1?std::sin(a+2*std::sin(3*a)):std::sin(a)+.21f*std::sin(a*2.013f);
+        result[6*j+t/voice::samples][t%voice::samples]=voice::sample16(4800*envelope*wave);
+    }
+    return result;
 }
 }

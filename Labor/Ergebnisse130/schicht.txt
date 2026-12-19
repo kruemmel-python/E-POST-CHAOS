@@ -1,0 +1,471 @@
+OK Ein Block, kein Schaden
+OK Konter
+OK Schutz
+OK 60 freie Ticks
+OK 59 zu kurz
+OK 60 gehalten
+OK Ende ohne Fremdzurechnung
+OK Wischsalto trifft im neuen Bogen mit vollem Impuls
+OK Wischsalto trifft pro Ziel nur einmal
+OK Wischsalto außerhalb des Bogens
+OK Wischsalto bleibt blockbar
+OK Wischsalto trifft im neuen Bogen mit vollem Impuls
+OK Wischsalto trifft pro Ziel nur einmal
+OK Wischsalto außerhalb des Bogens
+OK Wischsalto bleibt blockbar
+OK Schlüsselwirbel reicht nicht über 105 Pixel
+OK Schlüsselwirbel behält seinen Schaden am Rand
+OK Wirbel mit passender KI-Reichweite
+OK Wischsalto mit passender KI-Reichweite und Höhenprüfung
+OK Fehlversuch 1
+OK Neustart
+OK Abbruch
+OK Lernziel 1
+OK Fehlversuch 2
+OK Neustart
+OK Abbruch
+OK Lernziel 2
+OK Fehlversuch 3
+OK Neustart
+OK Abbruch
+OK Lernziel 3
+OK Fehlversuch 4
+OK Neustart
+OK Abbruch
+OK Lernziel 4
+OK Fehlversuch 5
+OK Neustart
+OK Abbruch
+OK Lernziel 5
+OK Fehlversuch 6
+OK Neustart
+OK Abbruch
+OK Lernziel 6
+OK Fehlversuch 7
+OK Neustart
+OK Abbruch
+OK Lernziel 7
+OK Fehlversuch 8
+OK Neustart
+OK Abbruch
+OK Lernziel 8
+OK Schlag zu früh 0
+OK Schlag 0
+OK Verfehlt 0
+OK Technik 0
+OK Meister 0
+OK Schlag zu früh 1
+OK Schlag 1
+OK Verfehlt 1
+OK Technik 1
+OK Vier Blocks
+OK Meister 1
+OK Schlag zu früh 2
+OK Schlag 2
+OK Verfehlt 2
+OK Technik 2
+OK Meister 2
+OK Schlag zu früh 3
+OK Schlag 3
+OK Verfehlt 3
+OK Technik 3
+OK Meister 3
+OK Schlag zu früh 4
+OK Schlag 4
+OK Verfehlt 4
+OK Technik 4
+OK 150 exakt
+OK Schlag zu früh 5
+OK Schlag 5
+OK Verfehlt 5
+OK Technik 5
+OK Meister 5
+OK Schlag zu früh 6
+OK Schlag 6
+OK Verfehlt 6
+OK Technik 6
+OK Meister 6
+OK Schlag zu früh 7
+OK Schlag 7
+OK Verfehlt 7
+OK Technik 7
+OK Meister 7
+OK Schlag zu früh 8
+OK Schlag 8
+OK Verfehlt 8
+OK Technik 8
+OK Meister 8
+OK Schlag zu früh 9
+OK Schlag 9
+OK Verfehlt 9
+OK Technik 9
+OK Meister 9
+OK Schlag zu früh 10
+OK Schlag 10
+OK Verfehlt 10
+OK Technik 10
+OK Meister 10
+OK Schlag zu früh 11
+OK Schlag 11
+OK Verfehlt 11
+OK Technik 11
+OK Meister 11
+OK Schlag zu früh 12
+OK Schlag 12
+OK Verfehlt 12
+OK Technik 12
+OK Meister 12
+OK Schlag zu früh 13
+OK Schlag 13
+OK Verfehlt 13
+OK Technik 13
+OK Meister 13
+OK Schlag zu früh 14
+OK Schlag 14
+OK Verfehlt 14
+OK Technik 14
+OK Meister 14
+OK Schlag zu früh 15
+OK Schlag 15
+OK Verfehlt 15
+OK Technik 15
+OK Meister 15
+OK Schlag zu früh 16
+OK Schlag 16
+OK Verfehlt 16
+OK Technik 16
+OK Meister 16
+OK Schlag zu früh 17
+OK Schlag 17
+OK Verfehlt 17
+OK Technik 17
+OK Meister 17
+OK Schlag zu früh 18
+OK Schlag 18
+OK Verfehlt 18
+OK Technik 18
+OK Meister 18
+OK Schlag zu früh 19
+OK Schlag 19
+OK Verfehlt 19
+OK Technik 19
+OK Meister 19
+OK Schlag zu früh 20
+OK Schlag 20
+OK Verfehlt 20
+OK Technik 20
+OK Meister 20
+OK Schlag zu früh 21
+OK Schlag 21
+OK Verfehlt 21
+OK Technik 21
+OK Meister 21
+OK Schlag zu früh 22
+OK Schlag 22
+OK Verfehlt 22
+OK Technik 22
+OK Meister 22
+OK Schlag zu früh 23
+OK Schlag 23
+OK Verfehlt 23
+OK Technik 23
+OK Meister 23
+OK Schlag zu früh 24
+OK Schlag 24
+OK Verfehlt 24
+OK Technik 24
+OK Meister 24
+OK Schlag zu früh 25
+OK Schlag 25
+OK Verfehlt 25
+OK Technik 25
+OK Meister 25
+OK Schlag zu früh 26
+OK Schlag 26
+OK Verfehlt 26
+OK Technik 26
+OK Meister 26
+OK Schlag zu früh 27
+OK Schlag 27
+OK Verfehlt 27
+OK Technik 27
+OK Meister 27
+OK Schlag zu früh 28
+OK Schlag 28
+OK Verfehlt 28
+OK Technik 28
+OK Meister 28
+OK Schlag zu früh 29
+OK Schlag 29
+OK Verfehlt 29
+OK Technik 29
+OK Meister 29
+OK Schlag zu früh 30
+OK Schlag 30
+OK Verfehlt 30
+OK Technik 30
+OK Meister 30
+OK Schlag zu früh 31
+OK Schlag 31
+OK Verfehlt 31
+OK Technik 31
+OK Meister 31
+OK Schlag zu früh 32
+OK Schlag 32
+OK Verfehlt 32
+OK Technik 32
+OK Meister 32
+OK Schlag zu früh 33
+OK Schlag 33
+OK Verfehlt 33
+OK Technik 33
+OK Meister 33
+OK Schlag zu früh 34
+OK Schlag 34
+OK Verfehlt 34
+OK Technik 34
+OK Meister 34
+OK Schlag zu früh 35
+OK Schlag 35
+OK Verfehlt 35
+OK Technik 35
+OK Meister 35
+OK Schlag zu früh 36
+OK Schlag 36
+OK Verfehlt 36
+OK Technik 36
+OK Meister 36
+OK Schlag zu früh 37
+OK Schlag 37
+OK Verfehlt 37
+OK Technik 37
+OK Meister 37
+OK Schlag zu früh 38
+OK Schlag 38
+OK Verfehlt 38
+OK Technik 38
+OK Meister 38
+OK Schlag zu früh 39
+OK Schlag 39
+OK Verfehlt 39
+OK Technik 39
+OK Meister 39
+OK Schlag zu früh 40
+OK Schlag 40
+OK Verfehlt 40
+OK Technik 40
+OK Meister 40
+OK Schlag zu früh 41
+OK Schlag 41
+OK Verfehlt 41
+OK Technik 41
+OK Meister 41
+OK Schlag zu früh 42
+OK Schlag 42
+OK Verfehlt 42
+OK Technik 42
+OK Meister 42
+OK Schlag zu früh 43
+OK Schlag 43
+OK Verfehlt 43
+OK Technik 43
+OK Meister 43
+OK Schlag zu früh 44
+OK Schlag 44
+OK Verfehlt 44
+OK Technik 44
+OK Meister 44
+OK Schlag zu früh 45
+OK Schlag 45
+OK Verfehlt 45
+OK Technik 45
+OK Meister 45
+OK Schlag zu früh 46
+OK Schlag 46
+OK Verfehlt 46
+OK Technik 46
+OK Meister 46
+OK Schlag zu früh 47
+OK Schlag 47
+OK Verfehlt 47
+OK Technik 47
+OK Meister 47
+OK Schlag zu früh 48
+OK Schlag 48
+OK Verfehlt 48
+OK Technik 48
+OK Meister 48
+OK Schlag zu früh 49
+OK Schlag 49
+OK Verfehlt 49
+OK Technik 49
+OK Meister 49
+OK Schlag zu früh 50
+OK Schlag 50
+OK Verfehlt 50
+OK Technik 50
+OK Meister 50
+OK Schlag zu früh 51
+OK Schlag 51
+OK Verfehlt 51
+OK Technik 51
+OK Meister 51
+OK Schlag zu früh 52
+OK Schlag 52
+OK Verfehlt 52
+OK Technik 52
+OK Meister 52
+OK Schlag zu früh 53
+OK Schlag 53
+OK Verfehlt 53
+OK Technik 53
+OK Meister 53
+OK Schlag zu früh 54
+OK Schlag 54
+OK Verfehlt 54
+OK Technik 54
+OK Meister 54
+OK Schlag zu früh 55
+OK Schlag 55
+OK Verfehlt 55
+OK Technik 55
+OK Meister 55
+OK Schlag zu früh 56
+OK Schlag 56
+OK Verfehlt 56
+OK Technik 56
+OK Meister 56
+OK Schlag zu früh 57
+OK Schlag 57
+OK Verfehlt 57
+OK Technik 57
+OK Meister 57
+OK Schlag zu früh 58
+OK Schlag 58
+OK Verfehlt 58
+OK Technik 58
+OK Meister 58
+OK Schlag zu früh 59
+OK Schlag 59
+OK Verfehlt 59
+OK Technik 59
+OK Meister 59
+OK Schlag zu früh 60
+OK Schlag 60
+OK Verfehlt 60
+OK Technik 60
+OK Meister 60
+OK Schlag zu früh 61
+OK Schlag 61
+OK Verfehlt 61
+OK Technik 61
+OK Meister 61
+OK Schlag zu früh 62
+OK Schlag 62
+OK Verfehlt 62
+OK Technik 62
+OK Meister 62
+OK Schlag zu früh 63
+OK Schlag 63
+OK Verfehlt 63
+OK Technik 63
+OK Meister 63
+OK Aktiver Platz gesperrt
+OK Gruppenlimit
+OK Duplikat und alte Runde
+OK Gleichstand
+OK Revanche
+OK Alle Kommentarvarianten, Thema 0
+OK Alle Kommentarvarianten, Thema 1
+OK Alle Kommentarvarianten, Thema 2
+OK Alle Kommentarvarianten, Thema 3
+OK Alle Kommentarvarianten, Thema 4
+OK Alle Kommentarvarianten, Thema 5
+OK Alle Kommentarvarianten, Thema 6
+OK Alle Kommentarvarianten, Thema 7
+OK Warnung zuerst
+OK Witz vorhanden
+OK Witzflut bleibt begrenzt
+OK 479 Ticks gesperrt
+OK 480 Ticks frei
+OK 199 Prozent
+OK 200 Prozent
+OK Kein Wiederholen am Grenzwert
+OK Team ohne Einzelwitz
+OK Kontergrenze 45
+OK Kontergrenze 46
+OK Monat Schichtduell
+OK Monat Chefvisite
+OK Monat Portojagd
+OK Monat Zeitvertrag
+OK Gleichstand
+OK Replay ohne Buchung
+OK Wirksame Technik unter Meistergrenze KLAUS
+OK Wirksame Technik unter Meistergrenze KERSTIN
+OK Wirksame Technik unter Meistergrenze STEFAN
+OK Wirksame Technik unter Meistergrenze RITA
+OK Wirksame Technik unter Meistergrenze LUTZ
+OK Wirksame Technik unter Meistergrenze BIRGIT
+OK Wirksame Technik unter Meistergrenze DIETER
+OK Wirksame Technik unter Meistergrenze ALEX
+OK Wirksame Technik unter Meistergrenze RALF
+OK Wirksame Technik unter Meistergrenze HORST
+OK Wirksame Technik unter Meistergrenze DAGMAR
+OK Wirksame Technik unter Meistergrenze BERND
+OK Wirksame Technik unter Meistergrenze KARIN
+OK Wirksame Technik unter Meistergrenze PASCAL
+OK Wirksame Technik unter Meistergrenze SIGGI
+OK Wirksame Technik unter Meistergrenze BODO
+OK Wirksame Technik unter Meistergrenze PETRA
+OK Wirksame Technik unter Meistergrenze FRED
+OK Wirksame Technik unter Meistergrenze KEVIN
+OK Wirksame Technik unter Meistergrenze MONIKA
+OK Wirksame Technik unter Meistergrenze UWE
+OK Wirksame Technik unter Meistergrenze HEINZ
+OK Wirksame Technik unter Meistergrenze SABINE
+OK Wirksame Technik unter Meistergrenze GÜNTHER
+OK Wirksame Technik unter Meistergrenze OLAF
+OK Wirksame Technik unter Meistergrenze MANDY
+OK Wirksame Technik unter Meistergrenze WOLFGANG
+OK Wirksame Technik unter Meistergrenze RENATE
+OK Wirksame Technik unter Meistergrenze JENS
+OK Wirksame Technik unter Meistergrenze HERBERT
+OK Wirksame Technik unter Meistergrenze CHAT-BERT
+OK Wirksame Technik unter Meistergrenze HOLGER
+OK Wirksame Technik unter Meistergrenze GABI
+OK Wirksame Technik unter Meistergrenze NORBERT
+OK Wirksame Technik unter Meistergrenze SANDRA
+OK Wirksame Technik unter Meistergrenze JÜRGEN
+OK Wirksame Technik unter Meistergrenze NICOLE
+OK Wirksame Technik unter Meistergrenze MANFRED
+OK Wirksame Technik unter Meistergrenze WALTER
+OK Wirksame Technik unter Meistergrenze ANKE
+OK Wirksame Technik unter Meistergrenze MARCEL
+OK Wirksame Technik unter Meistergrenze SILKE
+OK Wirksame Technik unter Meistergrenze DETLEF
+OK Wirksame Technik unter Meistergrenze YVONNE
+OK Wirksame Technik unter Meistergrenze FRANK
+OK Wirksame Technik unter Meistergrenze BUG-404
+OK Wirksame Technik unter Meistergrenze GÜNTER GRAFIK
+OK Wirksame Technik unter Meistergrenze SANDRA SICHERHEIT
+OK Wirksame Technik unter Meistergrenze MEHMET MOTOR
+OK Wirksame Technik unter Meistergrenze CLAUDIA CLOUD
+OK Wirksame Technik unter Meistergrenze BENNY BACKUP
+OK Wirksame Technik unter Meistergrenze OLGA ORDNUNG
+OK Wirksame Technik unter Meistergrenze TIM TICKET
+OK Wirksame Technik unter Meistergrenze FRANZI FINANCE
+OK Wirksame Technik unter Meistergrenze VIKTOR VIRTUAL
+OK Wirksame Technik unter Meistergrenze LISA LASER
+OK Wirksame Technik unter Meistergrenze RONNY ROUTER
+OK Wirksame Technik unter Meistergrenze PAULA PAUSE
+OK Wirksame Technik unter Meistergrenze SVEN SCHREDDER
+OK Wirksame Technik unter Meistergrenze ERWIN ENERGIE
+OK Wirksame Technik unter Meistergrenze JENNY JAVA
+OK Wirksame Technik unter Meistergrenze GÜNNI GEWERKSCHAFT
+OK Schaden bricht Blockserie
+OK Gleiche Figuren getrennt
+OK Kein lokaler Fortschritt 0
+OK Kein lokaler Fortschritt 3
+OK Kein lokaler Fortschritt 8
+OK Abgelaufene Durchsage
+OK Ergebnis überholt Kommentar

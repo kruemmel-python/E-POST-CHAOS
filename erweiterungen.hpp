@@ -2,7 +2,9 @@
 // Declarative, bounded offline packages. No commands, file references or plugin code.
 namespace mods {
 struct Chapter {int rule,enemy,gravity,lives;string dialogue;int yes=0,no=0,goal=0,cut=0;};
+struct Part {int type=0,x=550,y=333,w=142,group=0;};
 struct Pack {
+    vector<Part> parts;int version=3,dependency=130;
     string name,author,heroName,event,item;
     int hero=0,skin=0,weapon=0,decor=0,motion=0,hazard=0,pick=0,period=0,delivery=0,bpm=0;
     int lead[8]{},weather=0,lights=0,breakable=1,vehicle=0,persona=0;
@@ -14,17 +16,17 @@ vector<Pack> packs;
 int rejected=0,chapter=0,id=0;
 bool parse(const fs::path& path,Pack& p){
     std::error_code ec;
-    if(!fs::is_regular_file(path,ec)||fs::file_size(path,ec)>8192||ec||
+    if(!fs::is_regular_file(path,ec)||fs::file_size(path,ec)>16384||ec||
        GetFileAttributesW(path.c_str())&FILE_ATTRIBUTE_REPARSE_POINT)return false;
     std::ifstream in(path);string tag;
     auto word=[&](string key){return (in>>tag)&&tag==key;};
     auto number=[&](int& n,int a,int b){return (in>>n)&&n>=a&&n<=b;};
     auto title=[&](string& s,int length=40){return (in>>std::quoted(s))&&!s.empty()&&atelier::validText(s,length);};
-    if(!(in>>tag)||(tag!="EPC_MOD_1"&&tag!="EPC_MOD_2"))return false;
-    bool modern=tag=="EPC_MOD_2";
+    if(!(in>>tag)||(tag!="EPC_MOD_1"&&tag!="EPC_MOD_2"&&tag!="EPC_MOD_3"))return false;
+    bool advanced=tag=="EPC_MOD_3",modern=advanced||tag=="EPC_MOD_2";p.version=advanced?3:modern?2:1;
     if(!title(p.name)||!title(p.author)||!word("FIGUR")||
-       !number(p.hero,0,castSize-1)||!title(p.heroName,20)||!number(p.skin,0,modern?19:12)||!number(p.weapon,0,castSize))return false;
-    if(!word("ARENA")||!number(p.decor,0,modern?34:22)||!number(p.motion,0,3)||!number(p.hazard,0,3))return false;
+       !number(p.hero,0,castSize-1)||!title(p.heroName,20)||!number(p.skin,0,advanced?24:modern?19:12)||!number(p.weapon,0,castSize))return false;
+    if(!word("ARENA")||!number(p.decor,0,advanced?49:modern?34:22)||!number(p.motion,0,3)||!number(p.hazard,0,3))return false;
     for(int j=1;j<=3;j++){
         auto& pl=p.layout[j];int x,w,y;
         if(!number(x,135,1050)||!number(w,110,440)||!number(y,175,465))return false;
@@ -38,6 +40,16 @@ bool parse(const fs::path& path,Pack& p){
         auto& l=p.style;
         if(!number(l.head,0,4)||!number(l.hair,0,6)||!number(l.beard,0,3)||!number(l.body,0,3)||!number(l.skin,0,6)||!number(l.glasses,0,3)||
            !number(l.skillMode,0,3)||!number(l.finishMode,0,1)||!number(l.passiveId,-1,castSize-1)||!number(l.victory,0,4)||!number(l.voice,0,3))return false;
+    }
+    if(advanced){
+        int count;
+        if(!word("REGIE")||!number(p.dependency,130,130)||!number(p.style.personality,-1,9)||!number(count,0,29))return false;
+        for(int j=0;j<count;j++){
+            Part z;
+            if(!word("TEIL")||!number(z.type,0,11)||!number(z.x,115,1100)||!number(z.y,161,533)||!number(z.w,42,326)||!number(z.group,0,3)||z.x+z.w>1165)return false;
+            for(auto& q:p.parts)if((q.x==z.x&&q.y==z.y)||(z.type>=10&&q.type==z.type))return false;
+            p.parts.push_back(z);
+        }
     }
     while(in>>tag){
         if(tag=="ENDE"){
@@ -66,7 +78,7 @@ void scan(){
             if(it->path().extension()!=".epmod")continue;
             Pack p;
             if(!parse(it->path(),p)){rejected++;continue;}
-            if(std::none_of(packs.begin(),packs.end(),[&](const Pack& present){return p.name==present.name&&p.author==present.author;}))packs.push_back(p);
+            if(std::none_of(packs.begin(),packs.end(),[&](const Pack& present){return p.name==present.name&&p.author==present.author;}))packs.push_back(p);else ++rejected;
         }
     }
     std::sort(packs.begin(),packs.end(),[](auto& a,auto& b){return a.name<b.name;});
@@ -78,6 +90,7 @@ int choices[4],modes[4];
 bool watch=false,showPrior=false;
 wardrobe::Look look;
 Pack& activePack(){return packs[id];}
+#include "buehnenobjekte.hpp"
 void play(){
     auto& a=activePack();auto& c=a.chapters[chapter];
     opt={};opt.stage=6;opt.rule=c.rule==4?Chief:c.rule;opt.difficulty=1+a.persona*3;opt.lives=c.lives;opt.seconds=60;opt.gravity=c.gravity;
@@ -86,7 +99,7 @@ void play(){
     slot[0]=a.hero;slot[1]=c.enemy;slot[2]=(a.hero+1)%castSize;slot[3]=(c.enemy+1)%castSize;
     mode[0]=modes[0]==2?2:modes[0]>=4&&modes[0]<=7&&pads[modes[0]-4]?modes[0]:1;
     mode[1]=opt.rule==Chief?0:3;mode[2]=mode[3]=opt.rule==Teams?3:0;
-    cpuShow=watch;begin();
+    cpuShow=watch;begin();place();
     p[0].skillMode=a.style.skillMode;p[0].finishMode=a.style.finishMode;
     if(a.style.passiveId>=0)p[0].passiveId=a.style.passiveId;
     if(c.cut){storySpeech=c.dialogue;++storySerial;}
@@ -106,7 +119,7 @@ void stop(){
     wardrobe::looks[activePack().hero]=look;
     opt=saved;workshop=prior;workshopTools=tools;
     std::copy_n(modes,4,mode);std::copy_n(choices,4,slot);
-    cpuShow=showPrior;firm::modded=false;scene=Lobby;panel=27;selection=id;
+    studioFloor=nullptr;cpuShow=showPrior;firm::modded=false;scene=Lobby;panel=27;selection=id;
 }
 bool key(SDL_Keycode k){
     if(!firm::modded)return false;
@@ -128,6 +141,7 @@ bool key(SDL_Keycode k){
 void advance(){
     if(!firm::modded||scene!=Round)return;
     auto& a=activePack();
+    affect();
     if(a.vehicle&&frame>0&&frame%20==0)shiftFX::zone(a.vehicle==1?shiftFX::hazardX():1280-shiftFX::hazardX(),535,70);
     if(a.breakable&&frame>0)for(int j=0;j<3;j++){
         if(run.props[j]){--run.props[j];continue;}
@@ -143,6 +157,7 @@ void advance(){
 void draw(){
     if(!firm::modded||scene!=Round)return;
     auto& a=activePack();
+    renderParts();
     if(a.breakable)for(int j=0;j<3;j++)if(!run.props[j])parcel(shiftFX::crateX(j),506,26);
     if(a.vehicle){
         float x=a.vehicle==1?shiftFX::hazardX():1280-shiftFX::hazardX();

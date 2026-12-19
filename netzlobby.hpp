@@ -24,6 +24,19 @@ void directoryKey(SDL_Keycode k){
         inBook=!inBook;selected=0;message.clear();return;
     }
     if(k==SDLK_Z){watchOnly=!watchOnly;return;}
+    if(k==SDLK_M&&!inBook){
+        int pick=-1,high=-1;
+        for(int i=0;i<int(found.size());i++){
+            auto& candidate=found[i];
+            if(candidate.locked||(!watchOnly&&!candidate.free)||candidate.until<=SDL_GetTicks())continue;
+            int value=(candidate.rule==opt.rule?100:0)+(candidate.arena==opt.stage?10:0)+
+                      (candidate.big?8:4)-candidate.free+(candidate.live==watchOnly?20:0);
+            if(value>high){pick=i;high=value;}
+        }
+        if(pick<0){message="Noch kein passender offener Raum in dieser Region.";return;}
+        selected=pick;
+        message="Vorschlag   /   "+rules[found[pick].rule]+"   •   Adresse prüfen und mit Enter bestätigen";return;
+    }
     if(k==SDLK_K&&!inBook){
         string tag=clipboard();int pick=-1;
         for(int i=0;i<int(found.size());i++)if(found[i].tag==tag){
@@ -57,7 +70,7 @@ void localReport(){
     auto file=saveFile.parent_path()/"Meldungen.txt";
     std::ofstream out(file,std::ios::app);
     out<<stamp.wYear<<'-'<<stamp.wMonth<<'-'<<stamp.wDay<<" UTC "<<stamp.wHour<<':'<<stamp.wMinute
-       <<"  EPC10  "<<channelName(member)<<"  "<<roles[slot[member]].name<<"  "
+       <<"  EPC11  "<<channelName(member)<<"  "<<roles[slot[member]].name<<"  "
        <<rules[opt.rule]<<"  "<<stages[opt.stage]<<"  Szene "<<scene<<"  Frame "<<frame<<'\n';
     out.close();
     message=out?"Meldung lokal in Meldungen.txt gespeichert. Zum Teilen selbst ergänzen.":"Meldung konnte nicht gespeichert werden.";
@@ -142,7 +155,7 @@ void drawDirectory(){
         label(room.address,542,y+23,20,fg,1);
         label(inBook?"Mit aktuellem Code beitreten":rules[room.rule]+"   /   "+stages[room.arena]+"   /   frei "+to_string(room.free),912,y+23,19,fg,1,0,510);
     }
-    label(message.empty()?"K   Kurzcode aus Zwischenablage     •     N   Name einfügen     •     D   Passwort und Vermittlung":message,640,568,19,gold,1,0,1100);
+    label(message.empty()?"M   Spiel finden    •    K   Kurzcode einsetzen    •    N   Name    •    D   Passwort und Vermittlung":message,640,568,19,gold,1,0,1100);
     optionTile(0,3,606,"F    Adresse speichern");
     optionTile(1,3,606,inBook?"Entf    Entfernen":"N    Mit Namen speichern");
     optionTile(2,3,606,inBook?"Enter    Adresse übernehmen":"Enter    Verbinden",true);
@@ -150,7 +163,7 @@ void drawDirectory(){
 }
 void drawRoster(){
     label(viewer?"TRIBÜNE":"RAUM & TEAM",640,106,46,milk);
-    label(rules[opt.rule]+"   /   "+stages[opt.stage]+"       •       "+(listed?"OFFEN":"PRIVAT")+"       •       Tribüne   "+to_string(observerCount())+" / 2",640,156,20,gold,1,0,1100);
+    label(rules[opt.rule]+"   /   "+stages[opt.stage]+"       •       "+(listed?"OFFEN":"PRIVAT")+"       •       Tribüne   "+to_string(observerCount())+" / 16",640,156,20,gold,1,0,1100);
     for(int i=0;i<4;i++){
         bool here=connected(i),me=i==myVoiceId()&&!viewer;
         auto& voiceIn=voice::players[i];auto& r=roles[slot[i]];

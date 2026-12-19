@@ -10,7 +10,7 @@ import ssl
 GAME = ("127.0.0.1", 47931)
 LOCAL = GAME
 PORT = 47933
-SLOTS = 9
+SLOTS = 23
 ERRORS = (OSError, EOFError, TimeoutError)
 
 
@@ -72,7 +72,8 @@ class Room:
     async def accept(self, reader, writer):
         self.count += 1
         try:
-            if self.count > 24:
+            # Each bridged pair has one offer and one guest TCP stream.
+            if self.count > SLOTS*2+4:
                 return
             request = await asyncio.wait_for(reader.readexactly(33), 5)
             kind = request[:1]
@@ -179,14 +180,14 @@ async def main():
         room = Room(args.ordner)
         tls = context(args.zertifikat, args.schluessel)
         server = await asyncio.start_server(room.accept, args.bind, args.port, ssl=tls,
-                                            ssl_handshake_timeout=6, backlog=24)
+                                            ssl_handshake_timeout=6, backlog=SLOTS*2+4)
     else:
         options = ((args.server, args.port), context(args.ca), ticket(args.datei))
         if args.mode == "host":
             print("Host-Brücke läuft. Privaten Raum öffnen und mit K die Relay-Einladung kopieren.")
             await asyncio.gather(*(host_slot(*options, offset=i) for i in range(SLOTS)))
             return
-        server = await asyncio.start_server(lambda r, w: guest(r, w, *options), *LOCAL, backlog=12)
+        server = await asyncio.start_server(lambda r, w: guest(r, w, *options), *LOCAL, backlog=30)
     async with server:
         print("Bereit auf", server.sockets[0].getsockname(), " •  Strg+C beendet die Vermittlung")
         await server.serve_forever()

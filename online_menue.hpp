@@ -1,6 +1,6 @@
 #pragma once
 namespace online {
-string channelName(int i){return i>=6?"P"+to_string(indexOf(i)+1):i>=4?"T"+to_string(i-3):i?"P"+to_string(i+1):"HOST";}
+string channelName(int i){return extended(i)?"P"+to_string(indexOf(i)+1):audience(i)?"T"+to_string(galleryIndex(i)+1):i?"P"+to_string(i+1):"HOST";}
 #include "netzliga.hpp"
 #include "netzoffice.hpp"
 bool voiceActive(){
@@ -14,7 +14,7 @@ void voiceBar(float x,float y,float width){
     auto now=SDL_GetTicks();
     bool sending=voice::sending();
     string names;
-    for(int i=0;i<10;i++)if(voice::players[i].activeUntil>now)names+="   "+channelName(i);
+    for(int i=0;i<endpointCount;i++)if(voice::players[i].activeUntil>now)names+="   "+channelName(i);
     string text=!canTalk()?routes[channel]+"   /   pausiert":!voice::enabled?"F9   SPRACHCHAT AUS":sending?routes[channel]+"   /   DU SENDEST"+names:
         now<voice::errorUntil?voice::failure:!names.empty()?"SPRACHE"+names:
         host()&&!people()?"Warte auf Gäste":voice::automatic?(voice::microphone?"AUTO   /   Mikrofon bereit":"AUTO   /   pausiert"):

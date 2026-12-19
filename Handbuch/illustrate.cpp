@@ -133,7 +133,7 @@ int main(){
         for(int j=0;j<305&&scene==Round;j++)tick(idle);
         screen("neu"+to_string(id));scene=Lobby;
     }
-    cpuShow=false;opt.rule=Story;modi::secondStory=modi::thirdStory=false;startMatch();command(SDLK_TAB);screen("story110");command(SDLK_TAB);if(!modi::thirdStory)return 15;screen("story120");command(SDLK_ESCAPE);
+    cpuShow=false;opt.rule=Story;modi::secondStory=modi::thirdStory=false;startMatch();command(SDLK_TAB);screen("story110");command(SDLK_TAB);if(!modi::thirdStory)return 15;screen("story120");command(SDLK_TAB);if(!modi::fourthStory)return 16;screen("story130");command(SDLK_ESCAPE);
     scene=Lobby;modi::visible=false;atelier::enter();atelier::key(SDLK_F2);screen("ki110");atelier::visible=false;
     settings::open();settings::switchTab(3);screen("voice110");settings::close();
     page=0;scene=Lobby;portal::visible=false;modi::visible=false;
@@ -150,5 +150,17 @@ int main(){
     online::show();command(SDLK_D);screen("netz120");online::panel=false;
     hub::open(29);command(SDLK_F6);for(int j=0;j<455;j++)tick(field);
     screen("live120");hub::broadcast::leave();hub::panel=0;
+    portal::enter();portal::tab=5;portal::pick=0;screen("start130");portal::visible=false;
+    hub::open(36);hub::campus::room(2);hub::campus::tick(.05f);screen("campus130");
+    hub::campus::map=true;screen("karte130");hub::campus::map=false;
+    for(int id:{38,39,40,41,42,16}){hub::open(id);screen("nacht"+to_string(id));}
+    hub::open(41);
+    for(int i:{1,3,4,5,7,9}){hub::director::kind=i;command(SDLK_N);}screen("regie130");
+    command(SDLK_TAB);for(int j=0;j<3;j++)command(SDLK_N);
+    hub::director::node=0;hub::director::connect(1,false);hub::director::connect(2,true);
+    hub::director::node=1;hub::director::connect(3,false);screen("pfad130");
+    hub::panel=0;modi::workdayStart(true);
+    for(int j=0;j<550&&scene==Round;j++)tick(field);
+    screen("tag130");
     clearText();SDL_DestroyRenderer(r);SDL_DestroySurface(paper);SDL_Quit();
 }

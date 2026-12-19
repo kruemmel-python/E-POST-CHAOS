@@ -1,0 +1,8 @@
+UDP-Verzeichnis, Quell-IP, Modus, Arena und Passwortflag OK
+64 Modi und 56 Arenen, 746 Netzbilder aus dem nativen Kern OK
+KI-Ersatz, Inaktivität und Rückkehr in Einzelkampf und Firmenpokal OK
+Fünf Turniergrößen und Nachrücken in einen freien KI-Platz OK
+Saisonwertung, getrennter Saisonstart und Ablehnung veränderter Stände OK
+TLS 1.3, Passwort, Start, echte Trennung und Wiederaufnahme mit neuem Ticket OK
+Alle sieben Varianten im Großkampf mit acht Plätzen simuliert
+TLS mit 8 Spielern + 16 Zuschauern, Kapazitätsgrenze, Sprachkanal und Live-Moderation OK

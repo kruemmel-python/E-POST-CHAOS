@@ -5,12 +5,12 @@ const Role roles[]={
     {"TORSTEN","TECHNIKER","Schlüsselwirbel","Läuft doch wieder!",0x47caff,0x2362ba,106,275},
     {"KERSTIN","KUVERTIERUNG","Brief-Bumerang","Geht heute noch raus!",0x59e4a6,0x087b73,98,375},
     {"STEFAN","SCHICHTLEITUNG","Überstunden-Welle","Ich trag das mal ein.",0xc29aff,0x6935b7,103,310},
-    {"INGO","IT-SUPPORT","Neustart","Das war vor dem Update schon so.",0x5be5fb,0x17658b,99,356},
-    {"RITA","REINIGUNG","Wischsalto","Vorsicht, frisch gewischt!",0xff89bc,0xad245d,96,368},
+    {"INGO","IT-SUPPORT","Neustart","Das war vor dem Update schon so.",0x5be5fb,0x17658b,102,356},
+    {"RITA","REINIGUNG","Wischsalto","Vorsicht, frisch gewischt!",0xff89bc,0xad245d,98,368},
     {"LUTZ","LOGISTIK","Paketbogen","Passt noch auf die Palette.",0xffad39,0xbe4b26,116,268},
-    {"BIRGIT","BÜRO","Rundmail","Ich hab euch alle in CC gesetzt.",0x89dc63,0x128064,101,334},
+    {"BIRGIT","BÜRO","Rundmail","Ich hab euch alle in CC gesetzt.",0x89dc63,0x128064,106,336},
     {"DIETER","DRUCKSAAL","Tonerkanone","Wer hat A3 in Fach zwei gelegt?",0xf9cb72,0x9e5936,104,295},
-    {"ALEX","AZUBI","Abtauchen","Ich hol kurz den WLAN-Schlüssel.",0x99a2ff,0x5449b8,91,397},
+    {"ALEX","AZUBI","Abtauchen","Ich hol kurz den WLAN-Schlüssel.",0x99a2ff,0x5449b8,97,366},
     {"RALF","DEVELOPER","Doppelklick","Zwei Mäuse. Kein einziger Bug.",0x36efda,0x106275,101,322},
     {"HORST","HAUSMEISTER","Rohrbruch","Wasser marsch!",0x30b9ff,0x145679,108,291},
     {"DAGMAR","DATENSCHUTZ","DSGVO-Tornado","Diese Akte war nie hier.",0xc6f764,0x455b42,96,369},
@@ -18,14 +18,14 @@ const Role roles[]={
     {"KARIN","KANTINE","Currywurst-Regen","Heute mit extra Schärfe.",0xff7471,0x943038,101,328},
     {"PASCAL","PRAKTIKUM","Fehlerhafte Kopie","Soll ich noch mal kopieren?",0x76ebdd,0x1e737a,94,384},
     {"SIGGI","WERKSCHUTZ","Zutritt verweigert","Einmal den Ausweis bitte.",0x578aff,0x223765,107,290},
-    {"BODO","BUCHHALTUNG","Kostenexplosion","Das buche ich als Verlust.",0xe8a0fd,0x683778,99,350},
+    {"BODO","BUCHHALTUNG","Kostenexplosion","Das buche ich als Verlust.",0xe8a0fd,0x683778,102,351},
     {"PETRA","PERSONAL","Abmahnungswelle","Das kommt in die Akte!",0xff809d,0x87386d,97,352},
     {"FRED","TRANSPORT","Expresszustellung","Vorsicht an der Ladekante!",0xff973d,0x78523d,106,294},
     {"KEVIN","DIGITALISIERUNG","Automatisierung","Manuell war gestern.",0x69f2fb,0x3c4685,94,363},
     {"MONIKA","SEKRETARIAT","Terminkollision","Eine Minute hätte ich noch frei.",0xf89abb,0x94295f,97,348},
     {"UWE","PFÖRTNER","Schrankenhieb","Hier kommt auch der Chef nicht rein!",0x8abee4,0x234970,108,287},
     {"HEINZ","ELEKTRIKER","Kurzschluss","Da war doch gar kein Strom drauf!",0xffd535,0xad5712,102,316},
-    {"SABINE","QUALITÄTSKONTROLLE","Reklamation","Einwandfrei beanstandet.",0x5de9b5,0x126e68,97,354},
+    {"SABINE","QUALITÄTSKONTROLLE","Reklamation","Einwandfrei beanstandet.",0x5de9b5,0x126e68,101,354},
     {"GÜNTHER","BRANDSCHUTZ","Pulverkanone","Heute löschen wir alles.",0xff6147,0x9b2b15,105,302},
     {"OLAF","FUHRPARK","Reifenwurf","Der lief schon vorher unrund.",0xfd9740,0x813420,105,291},
     {"MANDY","EMPFANG","Besucheransturm","Haben Sie einen Termin?",0xccaaff,0x7032a6,96,371},
@@ -33,22 +33,38 @@ const Role roles[]={
     {"RENATE","PERSONALPLANUNG","Schichttausch","Du kannst doch am Sonntag?",0x68cde4,0x106482,100,344},
     {"JENS","NETZWERKADMINISTRATOR","Paketverlust","Ich kann dich pingen!",0x6ab6fc,0x3c4a99,96,356},
     {"HERBERT","RENTNER AUF AUSHILFE","Früher war alles besser","Das haben wir damals von Hand gemacht.",0xe4c89e,0x7d4923,108,284},
-    {"CHAT-BERT","FIRMEN-KI","Halluzination","Bitte laminieren Sie Ihr Passwort.",0x69f6df,0x305672,101,328},
+    {"CHAT-BERT","FIRMEN-KI","Halluzination","Bitte laminieren Sie Ihr Passwort.",0x69f6df,0x305672,99,328},
     {"HOLGER","BETRIEBSARZT","Riesenspritze","Einmal tief ausstempeln.",0x54d9c5,0x1b7c88,100,320},
-    {"GABI","LOHNBUCHHALTUNG","Taschenrechner","Der Rest ist netto.",0xff7e98,0xb34357,97,355},
+    {"GABI","LOHNBUCHHALTUNG","Taschenrechner","Der Rest ist netto.",0xff7e98,0xb34357,95,355},
     {"NORBERT","LAGERVERWALTUNG","Inventurscanner","Sie fehlen im Bestand.",0xfec554,0xb1641b,106,294},
     {"SANDRA","MARKETING","Werbebanner","Das geht steil!",0xf070dc,0x83276c,95,371},
     {"JÜRGEN","FUHRPARKLEITUNG","Radkreuz","Winterreifen sind extra.",0x609bea,0x3c458c,108,297},
     {"NICOLE","KUNDENSERVICE","Headset","Ihre Position ist 404.",0x81d6fd,0x3256ab,99,357},
     {"MANFRED","ELEKTRONIK","Lötkolben","Da ist noch Saft drauf!",0xffd246,0x946114,100,315},
-    {"WALTER","NACHTWACHE","Taschenlampe","Hab da was gehört.",0xa496ef,0x483c93,105,301},
+    {"WALTER","NACHTWACHE","Taschenlampe","Hab da was gehört.",0xa496ef,0x483c93,102,302},
     {"ANKE","RECHTSABTEILUNG","Gesetzbuch","Hiermit widerspreche ich.",0x54b1ae,0x257778,99,343},
-    {"MARCEL","MEDIENGESTALTUNG","Grafiktablett","Mehr Weißraum bitte.",0xff915c,0xac4e25,97,357},
+    {"MARCEL","MEDIENGESTALTUNG","Grafiktablett","Mehr Weißraum bitte.",0xff915c,0xac4e25,94,356},
     {"SILKE","CONTROLLING","Excel-Tabelle","Das war nicht eingeplant.",0x6adb8e,0x338351,97,348},
     {"DETLEF","BETRIEBSFEUERWEHR","Feuerwehrschlauch","Wasser marsch, Post zurück!",0xfc6445,0x9d2725,108,287},
     {"YVONNE","PERSONALENTWICKLUNG","Motivationskarten","Fallen ist Wachstum.",0xf290bd,0xa43e6a,98,364},
     {"FRANK","EXTERNER BERATER","Präsentationskoffer","Dazu habe ich eine Folie.",0x88abfc,0x3557a4,103,309},
-    {"BUG-404","ENTLAUFENER PROGRAMMFEHLER","Fehlerfenster","Hier war nie ein Fehler.",0x8df962,0x267553,99,347}
+    {"BUG-404","ENTLAUFENER PROGRAMMFEHLER","Fehlerfenster","Hier war nie ein Fehler.",0x8df962,0x267553,99,347},
+    {"GÜNTER GRAFIK","MEDIENGESTALTUNG","Vektorexplosion","Sieht auch in klein gut aus!",0x4acbcc,0x194689,99,352},
+    {"SANDRA SICHERHEIT","IT-SICHERHEIT","Digitale Schutzwand","Ihr Antrag auf Zugriff ist eingegangen.",0x87cbf4,0x5741a2,104,305},
+    {"MEHMET MOTOR","FAHRZEUGTECHNIK","Turbolader","Der Motor war schon warm.",0xff8659,0xa62634,101,308},
+    {"CLAUDIA CLOUD","CLOUD-ADMINISTRATION","Datengewitter","Heute regnet es Anhänge.",0x99adff,0x493099,96,358},
+    {"BENNY BACKUP","DATENSICHERUNG","Wiederherstellung","Ich hab da noch eine Kopie.",0x62cfc0,0x266c5c,105,334},
+    {"OLGA ORDNUNG","QUALITÄTSMANAGEMENT","Normierungsstrahl","Das ist drei Millimeter zu lustig.",0xffe27a,0xb35a30,102,328},
+    {"TIM TICKET","HELPDESK","Ticketlawine","Schon aus und wieder eingestempelt?",0xfb8caf,0x962248,98,358},
+    {"FRANZI FINANCE","CONTROLLING","Budgetkürzung","Für diesen Sprung fehlt der Beleg.",0x78dd89,0x236e63,97,361},
+    {"VIKTOR VIRTUAL","VIRTUALISIERUNG","Virtuelle Doppelgänger","Einer von uns ist echt.",0xc287f6,0x4f2586,103,344},
+    {"LISA LASER","DRUCKTECHNIK","Laserfeuer","Toner ist meine zweite Wahl.",0xfc607d,0x862761,96,365},
+    {"RONNY ROUTER","NETZWERKTECHNIK","Verbindung unterbrochen","Nur noch ein Balken!",0x51deee,0x126996,106,326},
+    {"PAULA PAUSE","PAUSENAUFSICHT","Zwangserholung","Zwei Minuten hast du noch.",0xf5af67,0x8f4435,103,313},
+    {"SVEN SCHREDDER","AKTENVERNICHTUNG","Papierwirbel","Bitte vorher entklammern.",0x88c5d6,0x344672,102,296},
+    {"ERWIN ENERGIE","GEBÄUDETECHNIK","Stromüberladung","Da ist noch eine Steckdose frei.",0xffcb3e,0xb2581f,101,301},
+    {"JENNY JAVA","SOFTWAREENTWICKLUNG","Endlosschleife","Nur noch eine Iteration.",0xf59569,0x9f3048,102,355},
+    {"GÜNNI GEWERKSCHAFT","ARBEITNEHMERVERTRETUNG","Generalstreik","Wir machen das gemeinsam!",0xff554a,0x8d2635,103,298}
 };
 constexpr int castSize=sizeof(roles)/sizeof(roles[0]);
 const string finals[]={"KAFFEETSUNAMI!","GENERALÜBERHOLUNG!","EXPRESSVERSAND!","SAMSTAGSARBEIT!",
@@ -58,17 +74,19 @@ const string finals[]={"KAFFEETSUNAMI!","GENERALÜBERHOLUNG!","EXPRESSVERSAND!",
     "KALENDER DES GRAUENS!","ZUTRITT ENDGÜLTIG VERWEIGERT!","STROMAUSFALL!","KOMPLETTRETOURE!",
     "EVAKUIERUNG!","MASSENKARAMBOLAGE!","TAG DER OFFENEN TÜR!","GEFÄHRDUNGSBEURTEILUNG!",
     "ZWANGSWOCHENENDE!","NETZWERKZUSAMMENBRUCH!","DIE GUTE ALTE ZEIT!","DIGITALE TRANSFORMATION!",
-    "KOLLEKTIVE KRANKSCHREIBUNG!","GEHALTSKÜRZUNG!","VOLLSTÄNDIGE INVENTUR!","VIRALER WAHNSINN!","DIENSTWAGENLAWINE!","ENDLOSE WARTESCHLEIFE!","ÜBERSPANNUNG!","TOTALE VERDUNKELUNG!","EINSTWEILIGE VERFÜGUNG!","PIXELKATASTROPHE!","BUDGETVERNICHTUNG!","JAHRHUNDERTFLUT!","ZWANGSTEAMBUILDING!","800-FOLIEN-PRÄSENTATION!","SYSTEMABSTURZ!"};
+    "KOLLEKTIVE KRANKSCHREIBUNG!","GEHALTSKÜRZUNG!","VOLLSTÄNDIGE INVENTUR!","VIRALER WAHNSINN!","DIENSTWAGENLAWINE!","ENDLOSE WARTESCHLEIFE!","ÜBERSPANNUNG!","TOTALE VERDUNKELUNG!","EINSTWEILIGE VERFÜGUNG!","PIXELKATASTROPHE!","BUDGETVERNICHTUNG!","JAHRHUNDERTFLUT!","ZWANGSTEAMBUILDING!","800-FOLIEN-PRÄSENTATION!","SYSTEMABSTURZ!",
+    "KONTURENKOLLAPS!","QUARANTÄNEZONE!","VOLLGAS IM PARKHAUS!","WOLKENBRUCH!","LETZTER SICHERUNGSPUNKT!","ISO-KONTROLLE!","PRIORITÄT ROT!","HAUSHALTSSPERRE!","PARALLELBETRIEB!","VIERFARBBLITZ!","FUNKLOCH!","SCHICHT IM SCHACHT!","KONFETTIKANONE XXL!","ENERGIEWENDE!","GARBAGE COLLECTION!","TARIFRUNDE!"};
 constexpr int devId=10;
 // Distinct basic reach and recovery, same three-frame windup for all.
 struct Style{int reach,recovery,power;};
 constexpr Style style[]={{89,22,100},{82,26,99},{99,21,106},{98,23,100},{102,20,107},
-    {96,22,99},{85,25,103},{101,21,106},{91,23,103},{95,19,104},{91,23,103},
+    {96,22,99},{85,25,103},{101,21,106},{91,23,103},{100,22,103},{91,23,103},
     {92,25,103},{96,21,103},{95,24,101},{97,22,101},{95,21,106},
     {87,24,102},{95,22,102},{98,22,104},{89,25,102},{97,21,105},
     {95,22,101},{88,25,103},{94,23,102},{96,21,104},{91,24,102},{90,24,102},
     {97,21,103},{93,23,101},{94,22,102},{96,21,104},{92,24,104},{94,23,102},
-    {93,24,102},{100,22,105},{95,25,103},{94,21,104},{94,24,104},{101,20,106},{88,25,101},{92,23,104},{94,22,103},{99,22,105},{94,22,103},{89,25,104},{99,21,105},{93,23,102},{96,22,104}};
+    {93,24,102},{100,22,105},{95,25,103},{94,21,104},{94,24,104},{101,20,106},{88,25,101},{92,23,104},{94,22,103},{99,22,105},{94,22,103},{89,25,104},{99,21,105},{93,23,102},{96,22,104},
+    {96,22,103},{92,24,103},{91,24,103},{97,21,104},{94,23,102},{94,23,103},{98,21,104},{96,22,103},{96,22,103},{98,21,105},{95,23,102},{94,24,102},{91,24,103},{91,24,103},{96,22,104},{92,24,103}};
 constexpr const char* warning[]={"SPRINT · SPRINGEN","WIRBEL · ABSTAND","RÜCKFLUG · BLOCK","DRUCKWELLE · ROLLE",
     "STÖRUNG · SPRINGEN","SALTO · SEITWÄRTS","PAKETE · LÜCKE","RUNDMAIL · SPRUNG","FÄCHER · BLOCK",
     "SPRUNG · UMDREHEN","TATARUS · BLOCK",
@@ -77,14 +95,15 @@ constexpr const char* warning[]={"SPRINT · SPRINGEN","WIRBEL · ABSTAND","RÜCK
     "KALENDER · BLOCK","SCHRANKE · ABSTAND","STROM · SPRUNG","RETOURE · BLOCK",
     "PULVER · BLOCK","REIFEN · SPRUNG","TÜREN · SPRUNG","KEGEL · LÜCKE",
     "TAUSCH · BLOCK","NETZ · BLOCK","FRÜHER · ABSTAND","BITS · BLOCK",
-    "SPRITZE · ABSTAND","ZAHLEN · BLOCK","SCAN · DUCKEN","BANNER · ABSTAND","KREUZ · BLOCK","ECHO · SPRUNG","FUNKEN · ABSTAND","LICHT · BLOCK","URTEIL · ABSTAND","PIXEL · BLOCK","ZEILEN · SPRUNG","WASSER · SPRUNG","KARTEN · BLOCK","FOLIEN · ABSTAND","FEHLER · BLOCK"};
+    "SPRITZE · ABSTAND","ZAHLEN · BLOCK","SCAN · DUCKEN","BANNER · ABSTAND","KREUZ · BLOCK","ECHO · SPRUNG","FUNKEN · ABSTAND","LICHT · BLOCK","URTEIL · ABSTAND","PIXEL · BLOCK","ZEILEN · SPRUNG","WASSER · SPRUNG","KARTEN · BLOCK","FOLIEN · ABSTAND","FEHLER · BLOCK",
+    "VEKTOR · SPRUNG","SCHILD · ABSTAND","TURBO · SPRUNG","REGEN · ROLLE","KOPIE · BLOCK","NORM · SPRUNG","TICKETS · BLOCK","KÜRZUNG · ABSTAND","DOPPEL · SPRUNG","LASER · DUCKEN","PING · BLOCK","PAUSE · ABSTAND","PAPIER · ROLLE","STROM · SPRUNG","LOOP · BLOCK","STREIK · ABSTAND"};
 static_assert(castSize==std::size(style)&&castSize==std::size(warning)&&castSize==std::size(finals));
 #include "figurentalente.hpp"
 #ifndef EPC_DEDICATED
 void pcMouse(float x,float y,C light,bool cable){
     if(cable){
         float s=x<0?-1:1;
-        float u=x+15*s,v=y-16+sin(t*5)*2;
+        float u=x+(15+sin(t*6+s)*4)*s,v=y-16+sin(t*5+s)*4;
         float px=x,py=y-10;
         for(Point p: {Point(x,y-19),Point(x+7*s,y-23),Point(u,v),Point(u,y+4),Point(x,y+13)}){
             line(px,py,p.x,p.y,3,ink);oval(p.x,p.y,1.5,1.5,ink);px=p.x;py=p.y;
@@ -240,7 +259,7 @@ void chatBert(const Role& role,const wardrobe::Look& look,float walk,float punch
     wardrobe::extras(32,look,c);
     if(look.costume>0){box(-29,-90,57,3,c);box(-27,-51,54,3,role.shade);}
 }
-void actor(int k,float x,float y,float size,int dir,float walk,float punch,float lift,bool hurt=false,bool pose=false,bool away=false,int outfit=0){
+void actor(int k,float x,float y,float size,int dir,float walk,float punch,float lift,bool hurt=false,bool pose=false,bool away=false,int outfit=0,float raise=0){
     auto f=roles[k];
     const auto& look=wardrobe::looks[k];
     wardrobe::color(f,look);
@@ -250,7 +269,8 @@ void actor(int k,float x,float y,float size,int dir,float walk,float punch,float
     C skin[]={0xffb676,0xb97047,0xe68c58,0xffc493,0xd18c60,0xeb9561,0x99512e,0xffbd96,0xf5b576,0xc17a51,0xf7a47d,
         0xd89056,0x824227,0xffb36e,0xd38759,0xffca8f,0x914929,0xf3a063,0xffcc9d,0xd99361,0xb68762,
           0xffc28e,0xa96436,0xcb7941,0x8e532e,0xef9763,0xe3a669,0xd58354,0x784520,0xffbb79,0xb07142,0xfdac7d,0x32ddbd,
-          0xeda66d,0xbd7540,0x865232,0xffbd9c,0xad6d43,0xe29d6a,0xffcd9c,0xae6842,0xd78e55,0x784520,0xffbf89,0xe7996f,0x914929,0xf2bc82,0x85ec8a};
+          0xeda66d,0xbd7540,0x865232,0xffbd9c,0xad6d43,0xe29d6a,0xffcd9c,0xae6842,0xd78e55,0x784520,0xffbf89,0xe7996f,0x914929,0xf2bc82,0x85ec8a,
+        0xe6a16b,0xa45934,0xcb834b,0xe6a376,0x9d6242,0xf6b289,0xc7733b,0xffcea2,0xc98555,0x8a4c30,0xdd905a,0xe58d58,0x98503b,0xf4b585,0xaf6342,0xf7ae76};
     static_assert(std::size(skin)==castSize);
     C sc=skin[k],hair=k==0?0x713421:k==2?0x632441:k==5?0xa33032:k==7?0x844425:k==8?0x9898ae:0x372535;
     if(look.skin)sc=wardrobe::tones[look.skin-1];
@@ -283,7 +303,8 @@ void actor(int k,float x,float y,float size,int dir,float walk,float punch,float
     }
     if(k>=33){
         constexpr C palette[]={0x9898ae,0x6f2524,0x733e26,0xeeb941,0x422935,0xb45820,0xd78f55,0xd9d3c4,
-            0x42343e,0x233555,0x552138,0xa05d38,0xc17b24,0x88868b,0x3c214f};
+            0x42343e,0x233555,0x552138,0xa05d38,0xc17b24,0x88868b,0x3c214f,
+            0x874223,0x391d23,0x252030,0x7a47b3,0xb69d82,0x913124,0x431d24,0x632842,0x292e53,0x7c1d58,0x582331,0xc48520,0x484960,0xb3b5bb,0x412137,0xa79a86};
         hair=palette[k-33];
     }
     if(!pose&&!hurt){
@@ -292,7 +313,7 @@ void actor(int k,float x,float y,float size,int dir,float walk,float punch,float
         punch+=.06f*gait+air*(k%5-2)*.07f;
         lift+=.085f*gait;
         if(k>=33){
-            constexpr float stance[]={.09f,-.21f,-.14f,.38f,-.28f,.22f,.33f,-.16f,.19f,.32f,.11f,-.35f,.31f,-.22f,.41f};
+            constexpr float stance[]={.09f,-.21f,-.14f,.38f,-.28f,.22f,.33f,-.16f,.19f,.32f,.11f,-.35f,.31f,-.22f,.41f,.12f,-.21f,-.38f,.37f,.09f,-.14f,.39f,.21f,.31f,-.12f,.26f,.13f,-.33f,-.23f,.25f,.42f};
             lift+=stance[k-33];bob+=gait*(1+(k%4)*.5f);
             if(k==47)bob+=3*std::round(sin(t*8));
         }
@@ -304,17 +325,40 @@ void actor(int k,float x,float y,float size,int dir,float walk,float punch,float
     if(k==29)hair=0xe6a04b;
     if(k==31)hair=0xd4cfc5;
     if(look.hair)hair=wardrobe::hues[look.hair-1];
+    struct Build {float waist,head,step,lean,arm,fall;};
+    constexpr Build shape[]={
+        {17,21, 7, 2, 1, 3}, {18,20, 6,-2, 4, 5}, {22,23, 8, 5, 6, 2}, {16,21, 9,-4, 3, 7},
+        {21,24, 6, 2, 4, 4}, {17,20, 7,-1, 0, 6}, {16,22,10, 4,-2, 8}, {17,21, 8,-3, 2, 2},
+        {18,23, 9, 1, 3, 5}, {16,20,10, 6, 5, 4}, {20,22, 6,-2, 4, 3}, {19,21, 6,-4,-1, 7},
+        {20,23, 8, 3, 5, 2}, {21,22, 7, 1, 1, 6}, {16,21, 9, 3,-2, 8}, {23,24, 5,-3, 7, 5}
+    };
+    static_assert(std::size(shape)==castSize-48);
+    auto build=k>=48?shape[k-48]:Build{18,22,7,0,0,float(2+k%5)};
+    if(k>=48){
+        float pulse=sin(t*(3.3f+(k%4)*.7f)+k);
+        if(hurt){
+            walk=-.2f*build.step*pulse;lift=-.32f-.035f*build.fall;
+            punch-=build.arm*.08f;bob+=build.fall+2*pulse;
+        }else if(!pose){
+            punch+=walk*build.lean*.027f;bob-=abs(walk)*build.step*.25f;
+            lift+=.12f*pulse+abs(lift)*build.lean*.065f;
+        }
+    }
     for(int s:{-1,1}){
-        float foot=s*(10+walk*7),fy=-6-abs(lift)*4-max(0.f,s*walk)*7;
+        float foot=s*(10+walk*build.step),fy=-6-abs(lift)*4-max(0.f,s*walk)*build.step;
         line(s*7,-26,foot,fy,14,ink);
         line(s*7,-26,foot,fy,8,0x42466a);
         disc(foot+2,fy,10,5,ink,1);box(foot-6,fy+2,17,2,milk);
     }
     tr.y+=bob*size;
+    tr.x+=size*dir*(build.lean*(.4f+abs(walk)*.5f)+(hurt?-build.fall:0));
     float bx=-23-punch*5,by=-31+walk*5-lift*10;
-    if(k==devId){bx=-35-punch*4;by=pose?-50:-34-lift*5;}
+    if(k==devId){
+        bx=-35-punch*4;by=pose?-50:-34-lift*5;
+        if(raise>0){bx=-36-7*raise;by-=61*raise;}
+    }
     line(-12,-44,bx,by,14,ink);line(-12,-44,bx,by,9,f.shade);disc(bx,by,6,7,sc);
-    disc(0,-36,18,19,f.shade,3);oval(2,-39,16,15,f.color);
+    disc(0,-36,build.waist,19,f.shade,3);oval(2,-39,build.waist-2,15,f.color);
     box(-16,-28,32,5,ink);box(0,-28,7,4,gold);
     if(k==1||k==2||k==6||k==8){
         box(-10,-50,5,22,milk);box(9,-50,5,22,milk);box(-16,-35,32,4,gold);
@@ -332,7 +376,8 @@ void actor(int k,float x,float y,float size,int dir,float walk,float punch,float
         for(int j=0;j<4;j++)box(-8+4*j,-39,2,5,ink);
     }
     float reach=pose?8:punch*30;
-    float hx=24+reach,hy=(pose?-56:-36)-punch*6-lift*9-walk*3;
+    float hx=24+reach+build.arm,hy=(pose?-56:-36)-punch*6-lift*9-walk*3;
+    if(raise>0&&k==devId){hx=35+6*raise;hy=by;}
     line(12,-44,hx,hy,16,ink);line(12,-44,hx,hy,11,f.color);
     line(17,-44,hx,hy,5,f.shade);
     tr.y+=size*(hurt?-4:0);
@@ -344,7 +389,7 @@ void actor(int k,float x,float y,float size,int dir,float walk,float punch,float
     else{
     if(!look.head)disc(-2,-71,24,23,hair,2.5);
     disc(-22,-64,6,7,sc);
-    disc(2,-68,22,21,sc,2.6f);
+    disc(2,-68,build.head,21,sc,2.6f);
     oval(8,-66,17,15,k>=4||look.skin?sc:k==1?0xd38856:k==2?0xffab68:0xffcb92);
     }
     if(!look.head){
@@ -393,7 +438,7 @@ void actor(int k,float x,float y,float size,int dir,float walk,float punch,float
     wardrobe::hat(k,look,hair,sc,f.color);
     if(k!=devId||look.head){
     for(int j:{0,1}){
-        float ex=-4+j*19,ey=-69;
+        float ex=-4+j*19,ey=-69-(pose?2.f:0);
         if(hurt){
             line(ex-4,ey-4,ex+4,ey+4,3,ink);line(ex+4,ey-4,ex-4,ey+4,3,ink);
         } else {
@@ -402,7 +447,8 @@ void actor(int k,float x,float y,float size,int dir,float walk,float punch,float
             else oval(ex,ey,7,6,milk);
             if(std::fmod(t+k*.51f,3.4f)<.085f)line(ex-6,ey,ex+6,ey,3,ink);
             else{oval(ex+2,ey,3,5,ink);oval(ex+3,ey-2,1.3,1.3,milk);}
-            line(ex-7,ey-9+j*4,ex+6,ey-5-j*4,3,ink);
+            float tilt=pose?-1.f:abs(punch)>.6f?3.4f:1.9f;
+            line(ex-7,ey-7+(j?tilt:-tilt),ex+6,ey-7+(j?-tilt:tilt),3,ink);
         }
     }
     if(k==3){line(-23,-72,-10,-70,3,ink);box(4,-71,4,3,ink);}
@@ -413,6 +459,14 @@ void actor(int k,float x,float y,float size,int dir,float walk,float punch,float
     if(!look.beard&&!look.head&&(k==0||k==1)) {oval(2,-60,7,3,hair);oval(13,-60,7,3,hair);}
     }
     wardrobe::extras(k,look,f.color);
+    if(hurt){
+        float drift=sin(t*5+k);
+        oval(-26,-67+5*drift,3.8,5.6,0x6eedff);
+        line(-28,-83,-34,-88+4*drift,3,gold);line(-30,-76,-39,-78,3,gold);
+    }else if(k>=48&&abs(walk)>.6f){
+        float u=std::fmod(t*3.f+.1f*k,1.f);
+        oval(-24-11*u,-70+13*u,3,4,0x81dffa,int(220*(1-u)));
+    }
     int gear=look.weapon?look.weapon-1:k;
     if(gear==devId){
         if(!away){

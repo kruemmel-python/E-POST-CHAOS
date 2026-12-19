@@ -1,0 +1,263 @@
+OK 0.9.0 Profil
+OK Profil 4 mit Backup
+OK Start
+OK Menü Ausweis
+OK Ausweis
+OK Ausweis sichern
+OK Getrenntes Profil
+OK Profil zurück
+OK Retro
+OK Retro
+OK Panel10
+OK Panel16
+OK Panel17
+OK Trophäen
+OK Firmenseite 21
+OK Firma21
+OK Firmenseite 22
+OK Firma22
+OK Firmenseite 23
+OK Firma23
+OK Firmenseite 24
+OK Firma24
+OK Firmenseite 25
+OK Firma25
+OK Firmenseite 26
+OK Firma26
+OK Firmenseite 27
+OK Firma27
+OK Grafik
+OK Sicherung
+OK Arenaaustausch
+OK Defekter Import
+OK Testschicht
+OK Zurück in Werkstatt
+OK Bühnenoptionen
+OK Buehne0
+OK Netzbild 0
+OK Buehne1
+OK Netzbild 1
+OK Buehne2
+OK Netzbild 2
+OK Buehne3
+OK Netzbild 3
+OK Buehne4
+OK Netzbild 4
+OK Buehne5
+OK Netzbild 5
+OK Buehne6
+OK Netzbild 6
+OK Buehne7
+OK Netzbild 7
+OK Buehne8
+OK Netzbild 8
+OK Buehne9
+OK Netzbild 9
+OK Buehne10
+OK Netzbild 10
+OK Buehne11
+OK Netzbild 11
+OK Buehne12
+OK Netzbild 12
+OK Buehne13
+OK Netzbild 13
+OK Buehne14
+OK Netzbild 14
+OK Buehne15
+OK Netzbild 15
+OK Buehne16
+OK Netzbild 16
+OK Buehne17
+OK Netzbild 17
+OK Buehne18
+OK Netzbild 18
+OK Buehne19
+OK Netzbild 19
+OK Buehne20
+OK Netzbild 20
+OK Buehne21
+OK Netzbild 21
+OK Buehne22
+OK Netzbild 22
+OK Buehne23
+OK Netzbild 23
+OK Buehne24
+OK Netzbild 24
+OK Buehne25
+OK Netzbild 25
+OK Buehne26
+OK Netzbild 26
+OK Buehne27
+OK Netzbild 27
+OK Buehne28
+OK Netzbild 28
+OK Buehne29
+OK Netzbild 29
+OK Buehne30
+OK Netzbild 30
+OK Buehne31
+OK Netzbild 31
+OK Buehne32
+OK Netzbild 32
+OK Buehne33
+OK Netzbild 33
+OK Buehne34
+OK Netzbild 34
+OK Buehne35
+OK Netzbild 35
+OK Buehne36
+OK Netzbild 36
+OK Buehne37
+OK Netzbild 37
+OK Buehne38
+OK Netzbild 38
+OK Buehne39
+OK Netzbild 39
+OK Buehne40
+OK Netzbild 40
+OK Buehne41
+OK Netzbild 41
+OK Buehne42
+OK Netzbild 42
+OK Buehne43
+OK Netzbild 43
+OK Buehne44
+OK Netzbild 44
+OK Buehne45
+OK Netzbild 45
+OK Buehne46
+OK Netzbild 46
+OK Buehne47
+OK Netzbild 47
+OK Buehne48
+OK Netzbild 48
+OK Buehne49
+OK Netzbild 49
+OK Buehne50
+OK Netzbild 50
+OK Buehne51
+OK Netzbild 51
+OK Buehne52
+OK Netzbild 52
+OK Buehne53
+OK Netzbild 53
+OK Buehne54
+OK Netzbild 54
+OK Buehne55
+OK Netzbild 55
+OK Keine KI-Punkte
+OK Kamera
+OK Gewertete Schicht
+OK Keine doppelte Gutschrift
+OK Zeitung
+OK Komplettes Replay schreiben
+OK Replay lesen
+OK Abgeschnittenes Replay
+OK Einzelbild
+OK Studio
+OK Highlights
+OK AVI
+OK Studio isoliert
+OK Ultrabreit
+OK Ultrabreit
+OK Jukebox 1
+OK Jukebox 2
+OK Jukebox 3
+OK Jukebox 4
+OK Jukebox 5
+OK Jukebox 6
+OK Jukebox 7
+OK Jukebox 8
+OK Jukebox 9
+OK Jukebox 10
+OK Jukebox 11
+OK Jukebox 12
+OK Jukebox 13
+OK Jukebox 14
+OK Jukebox 15
+OK Jukebox 16
+OK Jukebox 17
+OK Jukebox 18
+OK Jukebox 19
+OK Jukebox 20
+OK Jukebox 21
+OK Jukebox 22
+OK Jukebox 23
+OK Jukebox 24
+OK Jukebox 25
+OK Jukebox 26
+OK Jukebox 27
+OK Jukebox 28
+OK Jukebox 29
+OK Jukebox 30
+OK Jukebox 31
+OK Jukebox 32
+OK Jukebox 33
+OK Jukebox 34
+OK Jukebox 35
+OK Jukebox 36
+OK Jukebox 37
+OK Jukebox 38
+OK Jukebox 39
+OK Jukebox 40
+OK Jukebox 41
+OK Jukebox 42
+OK Jukebox 43
+OK Jukebox 44
+OK Jukebox 45
+OK Jukebox 46
+OK Jukebox 47
+OK Jukebox 48
+OK Jukebox 49
+OK Jukebox 50
+OK Jukebox 51
+OK Jukebox 52
+OK Jukebox 53
+OK Jukebox 54
+OK Jukebox 55
+OK Jukebox 56
+OK Jukebox 57
+OK Jukebox 58
+OK Jukebox 59
+OK Jukebox 60
+OK Jukebox 61
+OK Jukebox 62
+OK Jukebox 63
+OK Jukebox 64
+OK Jukebox 65
+OK Jukebox 66
+OK Jukebox 67
+OK Jukebox 68
+OK Jukebox 69
+OK Jukebox 70
+OK Jukebox 71
+OK Jukebox 72
+OK Jukebox 73
+OK Jukebox 74
+OK Jukebox 75
+OK Jukebox 76
+OK Jukebox 77
+OK Jukebox 78
+OK Jukebox 79
+OK Jukebox 80
+OK Jukebox 81
+OK Jukebox 82
+OK Jukebox 83
+OK Jukebox 84
+OK Jukebox 85
+OK Jukebox 86
+OK Jukebox 87
+OK Jukebox 88
+OK Jukebox 89
+OK Jukebox 90
+OK Jukebox 91
+OK Jukebox 92
+OK Jukebox 93
+OK Jukebox 94
+OK Jukebox 95
+OK Jukebox 96
+OK Jukebox 97
+OK Jukebox 98
+OK Jukebox 99
+OK Jukebox 100
+0 Fehler

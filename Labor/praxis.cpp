@@ -83,6 +83,7 @@ int main(){
         scene=Round;padChange(id,false);SDL_DetachVirtualJoystick(id);
         expect(present&&!pads[0]&&scene==Pause,"Virtuelles Pad an, ab und Pause");
     }
+    Speaker singer;
     // Start from the actual lobby. No fight, sound or replay frame is pre-rendered.
     scene=Lobby;
     portal::enabled=true;hub::resize();portal::enter();
@@ -107,7 +108,7 @@ int main(){
         if(k==1560)startFilm();
         bool talk=k>=780;
         if(talk&&k%6!=0)for(int j=1;j<=3;j++)voice::play(j,audio.data()+1);
-        auto a=SDL_GetTicksNS();hub::previous();tick(idle);studio::record();auto b=SDL_GetTicksNS();t+=dt;playMusic();hub::renderFrame(.5f);
+        auto a=SDL_GetTicksNS();hub::previous();tick(idle);studio::record();auto b=SDL_GetTicksNS();t+=dt;playMusic(singer);hub::renderFrame(.5f);
         auto c=SDL_GetTicksNS();if(!SDL_RenderPresent(r))return 7;auto d=SDL_GetTicksNS();
         clock.presented(input,c,d);
         intervals<<k<<','<<d-previousPresent<<','<<input-start<<','<<a-input<<','<<d-a<<','<<d-c<<'\n';
@@ -117,6 +118,7 @@ int main(){
     }
     int interval=0;expect(SDL_GetRenderVSync(r,&interval)&&interval==1,"VSync 1 bis zum letzten Bild");
     expect(scene==Replay,"Lastprobe Vierer mit Replay");
+    expect(band::loaded,"Sampler geladen");
     voice::reset();if(sound)SDL_DestroyAudioStream(sound);if(music)SDL_DestroyAudioStream(music);
     clearText();SDL_DestroyRenderer(r);SDL_DestroyWindow(win);SDL_Quit();return failures?4:0;
 }

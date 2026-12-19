@@ -1,10 +1,10 @@
 #pragma once
 int leagueSelection=0;
-bool tableOpen=false;
+bool tableOpen=false,stands=false;int watchSelection=0;
 string clipboard();
 void manage(int target);
 void openLeague(){
-    pane=Pane::League;message.clear();tableOpen=false;
+    pane=Pane::League;message.clear();tableOpen=stands=false;
     leagueSelection=max(0,playerIndex());
 }
 void fieldJoin(){
@@ -19,7 +19,7 @@ bool directLeague(SDL_Keycode k){
             if(gross::active())stopLarge();
             else {pane=Pane::League;tableOpen=false;startLarge();}
         }else{
-            for(auto& peer:peers)if(peer.id>=6){message="Erst die Plätze P5 bis P8 freigeben.";return true;}
+            for(auto& peer:peers)if(extended(peer.id)){message="Erst die Plätze P5 bis P8 freigeben.";return true;}
             if(gross::active())stopLarge();
             large=false;hostIndex=0;sendFleet();message="Vier Plätze aktiv";
         }
@@ -32,6 +32,29 @@ bool directLeague(SDL_Keycode k){
 }
 void leagueKey(SDL_Keycode k){
     if(directLeague(k))return;
+    if(k==SDLK_X){
+        auto& sub=voice::subtitles::track;
+        sub.forget();sub.enabled=!sub.enabled;
+        message=sub.enabled?"Lokale Live-Untertitel an   •   Windows-Diktat kann Wörter verwechseln":"Live-Untertitel aus";
+        return;
+    }
+    if(k>=SDLK_1&&k<=SDLK_4){
+        int n=int(k-SDLK_1);
+        message=localSound(jingle(n))?"Nur lokal   •   "+deskSounds[n]:"Bitte Ausgabegerät und Durchsagenlautstärke prüfen";return;
+    }
+    if(k==SDLK_U){tableOpen=false;stands=!stands;message.clear();return;}
+    if(stands){
+        if(k==SDLK_UP||k==SDLK_DOWN||k==SDLK_LEFT||k==SDLK_RIGHT){
+            watchSelection=(watchSelection+(k==SDLK_UP?15:k==SDLK_DOWN?1:8))%16;return;
+        }
+        int id=gallery(watchSelection);
+        if(k==SDLK_B&&host()){manage(id);return;}
+        if(id==myVoiceId()||badge[id].name.empty())return;
+        auto& ch=voice::players[id];
+        if(k==SDLK_S)ch.mute();
+        if(k==SDLK_PLUS||k==SDLK_EQUALS||k==SDLK_MINUS)ch.adjust(k==SDLK_MINUS?-10:10);
+        return;
+    }
     if(k==SDLK_TAB){tableOpen=!tableOpen;message.clear();return;}
     if(k==SDLK_H&&!inRoom()){region=(region+1)%7;message="Region   /   "+zones[region];return;}
     if(k==SDLK_H&&host()){region=(region+1)%7;message="Angezeigte Serverregion   /   "+zones[region];return;}
@@ -56,6 +79,15 @@ void leagueKey(SDL_Keycode k){
         leagueSelection=(leagueSelection+(k==SDLK_LEFT||k==SDLK_UP?7:1))%8;message.clear();return;
     }
     int id=networkId(leagueSelection);
+    if(k==SDLK_R&&host()&&large&&!gross::active()){
+        opt.rule=gross::nextKind(opt.rule);message=rules[opt.rule];return;
+    }
+    if(k==SDLK_T&&host()&&large&&!gross::active()){
+        auto& n=fleetTeam[leagueSelection];n=(n+2)%3-1;message=n<0?"Automatische Teamwahl":n?"Team B":"Team A";return;
+    }
+    if(k==SDLK_A&&large&&state==Guest&&!viewer&&!gross::active()){
+        if(!server.write(string("A")+char(1)))lostLink();else message="Bereit für die nächste Partie";return;
+    }
     if(k==SDLK_G&&host()){badge[id].group=(badge[id].group+1)%4;message="Gruppe geändert";return;}
     if(k==SDLK_B&&host()){manage(id);return;}
     if(k==SDLK_S||k==SDLK_PLUS||k==SDLK_EQUALS||k==SDLK_MINUS){
@@ -82,11 +114,22 @@ void leagueButton(int j,string name){
     stripe(x,136,224,43,0x353b5d,10);label(name,x+112,157,17,milk,1,0,210);
 }
 void drawLeague(){
-    label(tableOpen?"SAISON    /    "+(season.empty()?"LOKAL":season):"SPIELNETZ    /    "+string(large?"ACHT PLÄTZE":"VIER PLÄTZE"),640,103,34,milk,1);
+    label(stands?"TRIBÜNE    /    "+to_string(observerCount())+" VON 16":tableOpen?"SAISON    /    "+(season.empty()?"LOKAL":season):"SPIELNETZ    /    "+string(large?"ACHT PLÄTZE":"VIER PLÄTZE"),640,103,34,milk,1);
     leagueButton(0,gross::active()?"8   Ende":large?"8   Starten":"8   Großkampf");
     leagueButton(1,"W   Firmenwelt");leagueButton(2,lateEntry?"J   Nachrücken an":"J   Nachrücken aus");
     leagueButton(3,"H   "+zones[region]);leagueButton(4,tableOpen?"Tab   Spieler":"Tab   Rangliste");
-    if(tableOpen){
+    if(stands){
+        for(int j=0;j<16;j++){
+            int y=198+45*(j%8),x=70+576*(j/8),id=gallery(j);
+            bool selected=watchSelection==j;C fg=selected?ink:milk;
+            box(x,y,564,41,selected?gold:0x2d3354);
+            label("Z"+to_string(j+1),x+45,y+20,17,fg,1);
+            auto& v=voice::players[id];
+            label(badge[id].name.empty()?"Frei":badge[id].name,x+230,y+20,18,fg,1,0,290);
+            if(!badge[id].name.empty())label(id==myVoiceId()?"Du":v.silenced?"Stumm":to_string(v.gain)+" %",x+472,y+20,18,fg,1);
+        }
+        label("Pfeile   Platz    •    S   Stumm    •    + −   Pegel    •    B   IP sperren    •    U   Zurück",640,591,17,pale,1);
+    }else if(tableOpen){
         if(leaders.empty()){
             label(rankedServer?"Noch keine gewerteten Partien":"Rangliste nicht aktiv",640,301,31,gold,1);
             label("Die Saisonwertung gehört zum jeweiligen dedizierten Server.",640,355,20,pale,1);
@@ -105,7 +148,7 @@ void drawLeague(){
             auto& b=badge[id];auto& v=voice::players[id];
             C fg=selected?ink:milk;
             box(70,y,1140,41,selected?gold:0x2d3354);
-            label("P"+to_string(j+1),119,y+20,19,fg,1);
+            label("P"+to_string(j+1)+(large&&fleetTeam[j]>=0?(fleetTeam[j]?" B":" A"):""),119,y+20,19,fg,1);
             label(available?(b.name.empty()?"Verbunden":b.name):j>=4&&!large?"—":"Frei / KI",293,y+20,18,fg,1,0,224);
             label(j<4||large?roles[j<4?slot[j]:fleetRole[j]].name:"",548,y+20,18,fg,1,0,260);
             if(!available)continue;
@@ -115,13 +158,13 @@ void drawLeague(){
         }
         label("↑ ↓   Platz     /     Q E   Figur     /     G   Gruppe     /     S   Stumm     /     + −   Pegel     /     B   IP sperren     /     0   Vier Plätze",640,591,17,pale,1,0,1160);
     }
-    label(message.empty()?(tableOpen?"Sieg 3 Punkte    •    Remis 1 Punkt    •    Nur aktive Saisonprofile zählen":"F   Gespeicherte Aufnahme als Firmenfunk senden   /   "+clipLabels[clipIndex]):message,640,637,19,gold,1,0,1140);
-    label("D   Leitstelle     •     Esc   Zurück",640,686,17,milk,1);
+    label(message.empty()?(tableOpen?"Sieg 3 Punkte    •    Remis 1 Punkt    •    Nur aktive Saisonprofile zählen":"1–4   Soundboard lokal   •   X   Live-Untertitel   •   F   Firmenfunk   /   "+clipLabels[clipIndex]):message,640,637,19,gold,1,0,1140);
+    label(large&&!stands&&!tableOpen?"R   "+string(rules[opt.rule])+"    •    T   Team    •    A   Bereit    •    U   Tribüne    •    D   Leitstelle":"U   Tribüne    •    D   Leitstelle    •    Esc   Zurück",640,686,17,milk,1,0,1150);
 }
 void leagueClick(float x,float y){
     if(x>=54&&x<1229&&y>=136&&y<180){
         const SDL_Keycode choices[]={SDLK_8,SDLK_W,SDLK_J,SDLK_H,SDLK_TAB};
         leagueKey(choices[int(x-54)/235]);return;
     }
-    if(x>=70&&x<1210&&y>=198&&y<558)leagueSelection=int(y-198)/45;
+    if(x>=70&&x<1210&&y>=198&&y<558){if(stands)watchSelection=int(y-198)/45+(x>=646?8:0);else leagueSelection=int(y-198)/45;}
 }

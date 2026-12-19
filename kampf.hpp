@@ -166,7 +166,107 @@ const string events[]={"PAPIERSTAU!","SCHICHTWECHSEL!","ÜBERSTUNDEN!","FEIERABE
 "Kistenstapel",
 "Stromspitze",
 "Vertrauenszeit",
-"Wochenende"};
+"Wochenende",
+"Streifenpost",
+"Drohnenstreik",
+"Abwurfzone",
+"Luftbrücke",
+"Päckchenorkan",
+"Schrankenalarm",
+"Gabelstaplerstau",
+"Wareneingang",
+"Rückwärtsgang",
+"Staplerparade",
+"Wasserschaden",
+"Nasse Socken",
+"Rohrbruch",
+"Beckenrand",
+"Land unter",
+"Tiefdruck",
+"Staubsauger",
+"Wirbelsturm",
+"Lüftungsprobe",
+"Zugluft",
+"Klimmzug",
+"Trampolin",
+"Tanzkurs",
+"Sprungfeder",
+"Kängurupost",
+"Teeküche",
+"Ersatzteillager",
+"Blitzversand",
+"Erste Hilfe",
+"Vorratskammer",
+"Nebenkosten",
+"Stromfresser",
+"Akkuleck",
+"Starkstrom",
+"Kurzschluss",
+"Pausengong",
+"Heimweg",
+"Erholung",
+"Tarifpause",
+"Freiwoche",
+"Tintenfleck",
+"Blinde Kopie",
+"Tonernebel",
+"Bildstörung",
+"Schwarzweiß",
+"Nachtzug",
+"Rückfahrt",
+"Fernverkehr",
+"Güterzug",
+"Geisterbahn",
+"Scherenlift",
+"Doppelstock",
+"Bühnenprobe",
+"Höhenangst",
+"Wellenreiter",
+"Mietrückstand",
+"Rückenwind",
+"Schiebung",
+"Seitenkanal",
+"Föhntest",
+"Vertretung",
+"Sekundenkleber",
+"Dienstreise",
+"Umzug",
+"Sitzordnung",
+"Frachtaufzug",
+"Bodenwelle",
+"Rückstoß",
+"Geysir",
+"Hydraulik",
+"Bonuskarte",
+"Risikoaufschlag",
+"Provision",
+"Headsetpflicht",
+"Nachtprämie",
+"Serverfeuer",
+"Brandprobe",
+"Hitzestau",
+"Lavapumpe",
+"Hitzeschild",
+"Entmagnetisierung",
+"Luftloch",
+"Mondflug",
+"Orbit",
+"Schwebepost",
+"Kaffeekasse",
+"Goldreserve",
+"Restbestand",
+"Expresskasse",
+"Bonusrunde",
+"Löschanlage",
+"Kühlaggregat",
+"Schnellfrost",
+"Eiszeit",
+"Tiefkühlpost",
+"Kettenbrief",
+"Flipperpost",
+"Panikwurf",
+"Abpraller",
+"Kreuzfeuer"};
 const string eventInfo[]={"Achtung, Papier von oben!","Alle tauschen die Plätze","Alle bekommen 25 % Stress","55 % mehr Tempo",
     "Kurz keine neuen Angriffe",
     "Das Tempo sinkt",
@@ -313,8 +413,108 @@ const string eventInfo[]={"Achtung, Papier von oben!","Alle tauschen die Plätze
 "Springt über die Hindernisse",
 "Pulsierender Schaden an den Seiten",
 "Alle verlieren Stress",
-"Freie Fahrt fürs Finale"};
-static_assert(std::size(events)==150&&std::size(eventInfo)==150);
+"Freie Fahrt fürs Finale",
+"Paketregen • links außen",
+"Paketregen • links",
+"Paketregen • Mitte",
+"Paketregen • rechts",
+"Paketregen • rechts außen",
+"Fracht rollt über den Boden • 20 %",
+"Fracht rollt über den Boden • 40 %",
+"Fracht rollt über den Boden • 60 %",
+"Fracht rollt über den Boden • 80 %",
+"Fracht rollt über den Boden • 100 %",
+"Wasser bremst am Boden • links außen",
+"Wasser bremst am Boden • links",
+"Wasser bremst am Boden • Mitte",
+"Wasser bremst am Boden • rechts",
+"Wasser bremst am Boden • rechts außen",
+"Sog zum Schacht • links außen",
+"Sog zum Schacht • links",
+"Sog zum Schacht • Mitte",
+"Sog zum Schacht • rechts",
+"Sog zum Schacht • rechts außen",
+"Stege katapultieren • Steg 1",
+"Stege katapultieren • Steg 3",
+"Stege katapultieren • Steg 2",
+"Stege katapultieren • Steg 1",
+"Stege katapultieren • Steg 2",
+"Extra-Lieferung • links außen",
+"Extra-Lieferung • links",
+"Extra-Lieferung • Mitte",
+"Extra-Lieferung • rechts",
+"Extra-Lieferung • rechts außen",
+"Finale entlädt sich • links außen",
+"Finale entlädt sich • links",
+"Finale entlädt sich • Mitte",
+"Finale entlädt sich • rechts",
+"Finale entlädt sich • rechts außen",
+"Stressabbau am Automaten • links außen",
+"Stressabbau am Automaten • links",
+"Stressabbau am Automaten • Mitte",
+"Stressabbau am Automaten • rechts",
+"Stressabbau am Automaten • rechts außen",
+"Pixelwolke • links außen",
+"Pixelwolke • links",
+"Pixelwolke • Mitte",
+"Pixelwolke • rechts",
+"Pixelwolke • rechts außen",
+"Schnellzug trifft am Boden • 20 %",
+"Schnellzug trifft am Boden • 40 %",
+"Schnellzug trifft am Boden • 60 %",
+"Schnellzug trifft am Boden • 80 %",
+"Schnellzug trifft am Boden • 100 %",
+"Fahrstuhl • Steg 1",
+"Fahrstuhl • Steg 3",
+"Fahrstuhl • Steg 2",
+"Fahrstuhl • Steg 1",
+"Fahrstuhl • Steg 2",
+"Böen nach rechts • 20 %",
+"Böen nach rechts • 40 %",
+"Böen nach rechts • 60 %",
+"Böen nach rechts • 80 %",
+"Böen nach rechts • 100 %",
+"Versetzung zum Schalter • links außen",
+"Versetzung zum Schalter • links",
+"Versetzung zum Schalter • Mitte",
+"Versetzung zum Schalter • rechts",
+"Versetzung zum Schalter • rechts außen",
+"Druck von unten • links außen",
+"Druck von unten • links",
+"Druck von unten • Mitte",
+"Druck von unten • rechts",
+"Druck von unten • rechts außen",
+"Finalbonus auf dem Steg • Steg 1",
+"Finalbonus auf dem Steg • Steg 3",
+"Finalbonus auf dem Steg • Steg 2",
+"Finalbonus auf dem Steg • Steg 1",
+"Finalbonus auf dem Steg • Steg 2",
+"Heißer Boden • links außen",
+"Heißer Boden • links",
+"Heißer Boden • Mitte",
+"Heißer Boden • rechts",
+"Heißer Boden • rechts außen",
+"Weniger Schwerkraft • 20 %",
+"Weniger Schwerkraft • 40 %",
+"Weniger Schwerkraft • 60 %",
+"Weniger Schwerkraft • 80 %",
+"Weniger Schwerkraft • 100 %",
+"Schild am Schalter • links außen",
+"Schild am Schalter • links",
+"Schild am Schalter • Mitte",
+"Schild am Schalter • rechts",
+"Schild am Schalter • rechts außen",
+"Füße frieren fest • links außen",
+"Füße frieren fest • links",
+"Füße frieren fest • Mitte",
+"Füße frieren fest • rechts",
+"Füße frieren fest • rechts außen",
+"Querschläger von beiden Seiten • 20 %",
+"Querschläger von beiden Seiten • 40 %",
+"Querschläger von beiden Seiten • 60 %",
+"Querschläger von beiden Seiten • 80 %",
+"Querschläger von beiden Seiten • 100 %"};
+static_assert(std::size(events)==250&&std::size(eventInfo)==250);
 
 const string pops[]={"ZACK!","WUMMS!","KLATSCH!","PORTO!"};
 struct Fighter {
@@ -332,6 +532,8 @@ struct Fighter {
     int wallRun=0,ledge=0,copyTime=0,pixelTime=0,debugBoxes=0,godTime=0;
     int latch=-1,climb=0,breakTime=0,assistTime=0,lastLoss=0,lastLossTick=-500;
     int drain=0,airChain=0,airClock=0,lastThreat=-1,revengeTime=0,dropDir=0;
+    int tandem=0,rebuild=0,captured=0,precharge=0,bluescreen=0,branchTime=0,branchX=0,branchY=0;
+    int flinch=0,fatigue=0,phasing=0,wriggle=0,drainedBy=-1,catchTime=0,burstCharge=0;
     Keys ai;
 };
 struct Missile {float x,y,vx,vy;int owner,life,kind,mask=0;unsigned serial=0;int origin=0;};
@@ -458,7 +660,7 @@ namespace technique {
 constexpr int Drag=26,Right=27,Undo=28,Manager=29,Blue=30,Compile=31;
 enum SkillId {Copy=44,Close,Git,Firewall,Stack,Leak,Debug,Merge,Build,IDE,
               Upper,Dive,Side,AirFront,AirUp,AirDown,Riposte,Held,Grip,Pair,
-              ArtA=79,ArtB,ArtC,Encore,Tool=83,God=93,Ground,WallRun,Ledge,Free,Save,Smash,Clash,AirCombo};
+              ArtA=79,ArtB,ArtC,Encore,Tool=83,God=93,Ground,WallRun,Ledge,Free,Save,Smash,Clash,AirCombo, NewRole=102, RollCut=118, Rebuild, DoubleMouse, Relocate, Clone, Rewind, Interrupt, FreezeScreen, Branch};
 }
 #include "kontakte.hpp"
 void wave(int i,float radius,int damage,int power,bool up=false,bool grab=false){
@@ -520,7 +722,8 @@ struct PathSpec{float speed;int life;};
 constexpr PathSpec pathSpec[]={{680,15},{0,21},{630,72},{0,21},{742,55},{410,21},{460,114},{571,57},{566,39},{0,21},{735,46},
     {645,39},{0,21},{0,21},{480,54},{565,38},{0,21},{525,42},{480,36},{640,21},{615,37},
     {615,40},{0,21},{0,21},{638,47},{585,32},{630,40},{575,37},{456,45},{0,21},{643,41},{0,21},{620,43},
-    {0,21},{634,38},{708,35},{0,21},{611,44},{713,44},{0,21},{659,37},{0,21},{648,40},{634,36},{670,36},{540,39},{0,21},{597,41}};
+    {0,21},{634,38},{708,35},{0,21},{611,44},{713,44},{0,21},{659,37},{0,21},{648,40},{634,36},{670,36},{540,39},{0,21},{597,41},
+    {617,34},{524,35},{680,36},{572,37},{645,38},{690,39},{592,34},{663,35},{578,36},{778,37},{628,38},{542,39},{601,34},{682,35},{599,36},{535,37}};
 static_assert(std::size(pathSpec)==castSize);
 bool canSpecial(const Fighter& f,float dx,float dy,float vx){
     float gap=abs(dx);auto q=pathSpec[f.k];
@@ -529,7 +732,7 @@ bool canSpecial(const Fighter& f,float dx,float dy,float vx){
         case 1:return gap<keySpin.radius;
         case 3:return gap<14*13;
         case 5:return gap<mopFlip.radius&&dy<35;
-        case 9:return abs(gap-164)<116;
+        case 9:return abs(gap-135)<106;
         case 12:return gap<115;
         case 13:return gap<135;
         case 14:return gap<275;
@@ -543,6 +746,13 @@ bool canSpecial(const Fighter& f,float dx,float dy,float vx){
         case 39:return gap<119;
         case 41:return gap<157;
         case 46:return gap<140;
+        case 49:return gap<121;
+        case 50:return gap<186&&f.x+sign(dx)*149>185&&f.x+sign(dx)*149<1095;
+        case 51:return gap>38&&gap<221;
+        case 56:return gap<126;
+        case 59:return gap<169;
+        case 60:return gap<118;
+        case 63:return gap<161;
         case 19:return gap<200&&f.x+sign(dx)*170>180&&f.x+sign(dx)*170<1100;
     }
     bool returns=f.k==2||f.k==devId;
@@ -584,8 +794,12 @@ Keys bot(int i){
         float d=abs(c.x-f.x)+abs(c.y+45-f.y);
         if(d<best*1.5f){dx=c.x-f.x;dy=c.y+45-f.y;best=d*.6f;}
     }
-    bool chase=drop.id>=0&&rule!=Targets&&(abs(drop.x-f.x)<best*.73f||
+    // Slow defensive play prioritises holding ground over a long
+    // detour to an item. Every item remains available to every role.
+    float detour=f.k==1?.25f:.73f;
+    bool chase=drop.id>=0&&rule!=Targets&&(abs(drop.x-f.x)<best*detour||
         (f.k==0&&drop.id==0&&abs(drop.x-f.x)<600)||
+        (opt.modern&&opt.difficulty>=7&&talent::temper(f.k)==4&&abs(drop.x-f.x)<336)||
         (academy::favorite(drop.id)&&abs(drop.x-f.x)<398));
     if(chase){dx=drop.x-f.x;dy=drop.y+38-f.y;}
     if(rule==Targets){
@@ -626,6 +840,8 @@ Keys bot(int i){
         }else if(!f.stun&&!f.attack&&!f.cd&&abs(dy)<(boss?125:78)){
             float travel=gap/max(speed,1.f);
             bool line=canSpecial(f,dx,dy,other.vx);
+            // A blink without a punish exposes the trainee to a long recovery.
+            if(opt.modern&&f.k==9)line=line&&gap<178&&!ledge;
             if(f.super==100&&gap<210)f.ai.special=true;
             else if(!boss&&other.guarding&&gap<62&&level!=0&&level!=3&&dx*f.face>=0){
                 f.ai.hit=f.ai.guard=true;f.ai.move=0;
@@ -639,7 +855,8 @@ Keys bot(int i){
         // Tactical requests obey the same cooldown, inputs and throw windows.
         // Never consult other controllers, future trajectories or queued attacks.
         if(level>=4&&!boss&&!f.charge&&!f.attack&&!f.stun&&!f.cd&&!f.roll&&abs(dy)<73&&!f.ai.jump){
-            constexpr int instinct[]={0,1,2,1,3,2,0,3,3,2,1,0,2,1,3,2,1,3,1,0,3,3,1,0,1,2,0,3,1,2,3,1,3,1,3,0,2,0,3,0,1,1,2,3,0,2,1,2};
+            constexpr int instinct[]={0,1,2,1,3,2,0,3,3,2,1,0,2,1,3,2,1,3,1,0,3,3,1,0,1,2,0,3,1,2,3,1,3,1,3,0,2,0,3,0,1,1,2,3,0,2,1,2,2,1,0,3,2,3,3,2,2,3,3,1,0,3,2,0};
+            static_assert(std::size(instinct)==castSize);
             bool predicts=pattern.repeats>=2&&frame-pattern.seen<=110&&gap<106;
             if((predicts||threatened)&&f.ground>=0&&!other.guarding&&f.block<53&&
                 choose(14,level==6?3:6)<unsigned(instinct[f.k]==1?2:1)){
@@ -705,6 +922,21 @@ Keys bot(int i){
             }
             if(level>=7)academy::predict(i,target,dx,dy,ledge,choose(76,99));
             if(level>=10)academy::character(i,target,dx,dy,ledge,choose(92,10000));
+            if(level>=7)academy::archetype(i,target,dx,dy,ledge,choose(99,10000));
+        }
+        // Alex lands behind a target. Let novice controllers estimate a
+        // landing from distance alone. Faster controllers wait for a read
+        // and avoid a blind blink if the target is already moving away.
+        if(opt.modern&&f.k==9&&!boss&&!chase&&!ledge&&f.face*dx>0&&gap>91&&gap<177&&
+           abs(dy)<56&&f.ground>=0&&!f.cd&&!f.attack&&!f.roll&&!f.charge&&!f.stun&&f.super<100){
+            if(period>=7||level==2){f.ai={};f.ai.special=true;}
+            else if(period<=5&&!other.attack&&other.vx*dx>=0){
+                f.ai={};f.ai.move=sign(dx);
+            }
+        }
+        if(opt.modern&&f.k==9&&!boss&&!chase&&!ledge&&f.face*dx>0&&gap>43&&gap<=91&&abs(dy)<58&&
+           f.ground>=0&&!f.cd&&!f.attack&&!f.roll&&!f.charge&&!f.stun&&f.super<100&&(period>=7||level==2)){
+            f.ai={};f.ai.hit=true;
         }
         // At close range, do not waste a projectile into an active guard.
         if(opt.modern&&level>=4&&!boss&&!chase&&f.ai.special&&!f.ai.guard&&f.super<100&&

@@ -2,6 +2,10 @@ param([string]$KR='H:\KR-Compiler\release-stage-v4.3.2\KR-Compiler-Windows-x64-v
 $ErrorActionPreference='Stop'
 $Root=(Resolve-Path $Root).Path
 $Out=(New-Item -ItemType Directory -Force $Out).FullName
+if(Test-Path -LiteralPath "$Root/assets/Orchester.epc"){
+    New-Item -ItemType Directory -Force "$Out/assets" | Out-Null
+    Copy-Item -LiteralPath "$Root/assets/Orchester.epc" -Destination "$Out/assets/Orchester.epc" -Force
+}
 $env:PATH="$KR\toolchain\bin;$env:PATH"
 $src=(Get-Content "$Root/KR_BUILD/kr_cpp.cpp" -Raw).Split('#include "spiel.hpp"',[StringSplitOptions]::None)[0]
 if ($Basis) {

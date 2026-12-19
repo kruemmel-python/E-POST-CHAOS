@@ -21,7 +21,7 @@ bool publish(){
     auto file=dir/"MeinStudio.epmod",tmp=dir/"MeinStudio.tmp";
     if(fs::exists(tmp,ec))return false;
     std::ofstream out(tmp);
-    out<<"EPC_MOD_2 "<<std::quoted(a.name)<<" "<<std::quoted(a.author)<<"\nFIGUR "<<a.hero<<" "<<std::quoted(a.heroName)<<" "<<a.skin<<" "<<a.weapon
+    out<<"EPC_MOD_3 "<<std::quoted(a.name)<<" "<<std::quoted(a.author)<<"\nFIGUR "<<a.hero<<" "<<std::quoted(a.heroName)<<" "<<a.skin<<" "<<a.weapon
        <<"\nARENA "<<a.decor<<" "<<a.motion<<" "<<a.hazard<<"\n";
     for(int j=1;j<=3;j++){auto d=a.layout[j];out<<int(d.x)<<" "<<int(d.w)<<" "<<int(d.y)<<"\n";}
     out<<"CHAOS "<<a.pick<<" "<<a.period<<" "<<std::quoted(a.event)<<"\nPAKET "<<a.delivery<<" "<<std::quoted(a.item)<<"\nMUSIK "<<a.bpm;
@@ -29,9 +29,16 @@ bool publish(){
     out<<"\nSTUDIO";
     auto& l=a.style;
     for(int n:{a.weather,a.lights,a.breakable,a.vehicle,a.persona,l.head,l.hair,l.beard,l.body,l.skin,l.glasses,l.skillMode,l.finishMode,l.passiveId,l.victory,l.voice})out<<" "<<n;
+    out<<"\nREGIE 130 "<<l.personality<<" "<<a.parts.size();
+    for(auto z:a.parts)out<<"\nTEIL "<<z.type<<" "<<z.x<<" "<<z.y<<" "<<z.w<<" "<<z.group;
     for(auto& c:a.chapters)out<<"\nRUNDE "<<c.rule<<" "<<c.enemy<<" "<<c.gravity<<" "<<c.lives<<" "<<std::quoted(c.dialogue)<<" "<<c.yes<<" "<<c.no<<" "<<c.goal<<" "<<c.cut;
     out<<"\nENDE\n";out.close();mods::Pack checked;
-    if(!out||!mods::parse(tmp,checked)||!MoveFileExW(tmp.c_str(),file.c_str(),MOVEFILE_REPLACE_EXISTING|MOVEFILE_WRITE_THROUGH)){DeleteFileW(tmp.c_str());return false;}
+    auto backup=dir/"MeinStudio.epmod.bak";
+    bool existed=fs::exists(file,ec);
+    if(!out||!mods::parse(tmp,checked)||(existed&&(!fs::is_regular_file(file,ec)||
+        (GetFileAttributesW(file.c_str())&FILE_ATTRIBUTE_REPARSE_POINT)||
+        (fs::exists(backup,ec)&&(GetFileAttributesW(backup.c_str())&FILE_ATTRIBUTE_REPARSE_POINT))||
+        !CopyFileW(file.c_str(),backup.c_str(),FALSE)))||!MoveFileExW(tmp.c_str(),file.c_str(),MOVEFILE_REPLACE_EXISTING|MOVEFILE_WRITE_THROUGH)){DeleteFileW(tmp.c_str());return false;}
     return true;
 }
 void writeText(string text){if(writing&&atelier::validText(buffer+text,writing==&project.heroName?20:40))buffer+=text;}
@@ -43,30 +50,31 @@ vector<Field> rows(){
     auto text=[&](string name,string& s){list.push_back({name,s,nullptr,0,0,&s});};
     if(tab==0){
         text("Titel",a.name);text("Autor",a.author);
-        add("Kulisse",a.decor,0,34,a.decor?stages[a.decor+6]:"Neutral");
+        add("Kulisse",a.decor,0,49,a.decor?stages[a.decor+6]:"Neutral");
         add("Plattform",deck,1,3);add("Bewegung",a.motion,0,3);add("Gefahr",a.hazard,0,3);
         add("Wetter",a.weather,0,3,std::array<string,4>{"Klar","Regen","Schnee","Funken"}[a.weather]);
         add("Licht",a.lights,0,2);add("Kisten",a.breakable,0,1);add("Fahrzeug",a.vehicle,0,2);
     }else if(tab==1){
         add("Vorlage",a.hero,0,castSize-1,roles[a.hero].name);text("Rufname",a.heroName);
-        add("Kostüm",a.skin,0,19,atelier::costumes[a.skin]);add("Statur",l.body,0,3);add("Frisur",l.head,0,4);add("Haarfarbe",l.hair,0,6);
+        add("Kostüm",a.skin,0,24,atelier::costumes[a.skin]);add("Statur",l.body,0,3);add("Frisur",l.head,0,4);add("Haarfarbe",l.hair,0,6);
         add("Bart",l.beard,0,3);add("Haut",l.skin,0,6);add("Brille",l.glasses,0,3);add("Waffe",a.weapon,0,castSize,a.weapon?atelier::tools[a.weapon-1]:"Original");
     }else if(tab==2){
         add("Spezial",l.skillMode,0,3,talent::skill(a.hero,l.skillMode));add("Finale",l.finishMode,0,1,talent::ultimate(a.hero,l.finishMode));
-        add("Passiv",l.passiveId,-1,47,talent::passive(l.passiveId<0?a.hero:l.passiveId));
+        add("Passiv",l.passiveId,-1,castSize-1,talent::passive(l.passiveId<0?a.hero:l.passiveId));
         add("Jubel",l.victory,0,4);add("Stimme",l.voice,0,3);
         add("Gegner-KI",a.persona,0,3,std::array<string,4>{"Vorsichtig","Wach","Erfahren","Profi"}[a.persona]);
         add("Tempo",a.bpm,72,172);
+        add("Persönlichkeit",l.personality,-1,9,l.personality<0?"Automatisch":talent::profiles[l.personality]);
     }else if(tab==3){
         add("Kapitel",sceneId,0,int(a.chapters.size())-1,to_string(sceneId+1)+" / "+to_string(a.chapters.size()));
-        text("Dialog",c.dialogue);add("Gegner",c.enemy,0,47,roles[c.enemy].name);
+        text("Dialog",c.dialogue);add("Gegner",c.enemy,0,castSize-1,roles[c.enemy].name);
         add("Regel",c.rule,0,4,rules[c.rule==4?Chief:c.rule]);add("Leben",c.lives,1,5);
         add("Schwerkraft",c.gravity,0,2);add("Film",c.cut,0,3);
         add("Ziel",c.goal,0,3,std::array<string,4>{"Sieg","Ohne Fall","Fünf Treffer","In 60 Sekunden"}[c.goal]);
         add("Bei Sieg",c.yes,0,int(a.chapters.size()),c.yes?to_string(c.yes):"Weiter");
         add("Bei Verlust",c.no,0,int(a.chapters.size()),c.no?to_string(c.no):"Wiederholen");
     }else if(tab==4){
-        add("Ereignis",a.pick,0,149,events[a.pick]);text("Titel",a.event);add("Sekunden",a.period,6,60);add("Lieferung",a.delivery,0,9);text("Paket",a.item);
+        add("Ereignis",a.pick,0,249,events[a.pick]);text("Titel",a.event);add("Sekunden",a.period,6,60);add("Lieferung",a.delivery,0,9);text("Paket",a.item);
     }else for(int j=0;j<8;j++)add("Note "+to_string(j+1),a.lead[j],0,36);
     return list;
 }
@@ -79,7 +87,7 @@ void key(SDL_Keycode k){
         return;
     }
     if(k==SDLK_TAB){tab=(tab+1)%6;selection=0;return;}
-    if(k==SDLK_N&&a.chapters.size()<24){a.chapters.push_back({0,(a.hero+int(a.chapters.size()))%48,1,2,"Die nächste Lieferung."});sceneId=int(a.chapters.size())-1;tab=3;selection=1;return;}
+    if(k==SDLK_N&&a.chapters.size()<24){a.chapters.push_back({0,(a.hero+int(a.chapters.size()))%castSize,1,2,"Die nächste Lieferung."});sceneId=int(a.chapters.size())-1;tab=3;selection=1;return;}
     if(k==SDLK_DELETE&&a.chapters.size()>1){
         a.chapters.pop_back();sceneId=min(sceneId,int(a.chapters.size())-1);
         for(auto& c:a.chapters){if(c.no>int(a.chapters.size()))c.no=0;if(c.yes>int(a.chapters.size()))c.yes=0;}return;

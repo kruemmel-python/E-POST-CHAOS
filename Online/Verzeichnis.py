@@ -20,8 +20,8 @@ class Directory(asyncio.DatagramProtocol):
         now = time.monotonic()
         ip = source[0]
         self.rooms = {k: v for k, v in self.rooms.items() if v[1] > now}
-        if len(data) == 15 and data[:4] == b"EP10":
-            if data[4] >= 44 or data[5] >= 41 or data[6] > 7 or data[13]>6 or data[14]>3 or not data[7:12].isdigit() or data[12] > 1:
+        if len(data) == 15 and data[:4] == b"EP11":
+            if data[4] >= 64 or data[5] >= 56 or data[6] > 8 or data[13]>6 or data[14]>3 or not data[7:12].isdigit() or data[12] > 1:
                 return
             if len(self.rooms) < 32 or ip in self.rooms:
                 self.rooms[ip] = data, now+6

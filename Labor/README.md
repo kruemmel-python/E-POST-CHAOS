@@ -1,4 +1,16 @@
-# Windows-Abnahme für 1.2.0
+# Windows-Abnahme für 1.3.0
+
+Der Windows-Build erfordert die [KR-Toolchain](../docs/Entwicklung.md), PowerShell 7 und Python. Die [Serverkerne](../docs/Mehrspieler.md) für Windows und Linux müssen zum gleichen Stand gehören. Für Grafik und VSync wird die lokale Windows-Sitzung benötigt.
+
+```powershell
+./Labor/Abnahme130.ps1 -ServerBin ./Online -Balance -Vermittlung
+```
+
+Der Ablauf erstellt einen neuen Ordner, prüft das Spiel, ältere Profile, die Modi, den Campus, das Studio, alle 100 Titel und das portable Paket. Die Chaosmatrix startet 2.016 Paarungen pro Bühne auf beiden Seiten, wiederholt die 225.792 Duelle und vergleicht die Ausgaben bytegenau. Die gesonderte Balanceprüfung wertet die Schwierigkeitsstufen und das direkte Duell Rita gegen Torsten aus. Ein Vierstundenlauf gehört nicht dazu.
+
+## Archiv der Prüfungen
+
+### Windows-Abnahme für 1.2.0
 
 PowerShell 7, Python ab 3.11 und die in der [Entwicklungsanleitung](../docs/Entwicklung.md) genannten Werkzeuge verwenden.
 

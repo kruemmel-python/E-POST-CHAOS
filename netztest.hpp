@@ -6,19 +6,19 @@
 // Runs only on loopback. Each participant uses the production socket pump.
 int networkTest(string job){
     using namespace online;
-    if(job.size()==5&&(job.starts_with("Acht")||job.starts_with("Vier"))&&job.back()>='0'&&job.back()<='7'){
+    if(job.starts_with("Rang")||(job.size()==5&&(job.starts_with("Acht")||job.starts_with("Vier"))&&job.back()>='0'&&job.back()<='7')){
         SDL_SetHintWithPriority(SDL_HINT_AUDIO_DRIVER,"dummy",SDL_HINT_OVERRIDE);
         if(!SDL_Init(SDL_INIT_AUDIO))return 12;
         std::ofstream report("Netz-"+job+".txt");
-        int status=groupProof(job,report);
+        int status=job.starts_with("Rang")?galleryProof(report):groupProof(job,report);
         report<<(status?"FEHLER ":"OK ")<<status<<std::endl;
         online::shutdownNet();SDL_Quit();return status;
     }
-    for(string name:{"TauschHost","TauschA","TauschB","Studio","Dediziert"})if(name==job){
+    for(string name:{"TauschHost","TauschA","TauschB","Studio","Dediziert","Dediziert8"})if(name==job){
         SDL_SetHintWithPriority(SDL_HINT_AUDIO_DRIVER,"dummy",SDL_HINT_OVERRIDE);
         if(!SDL_Init(SDL_INIT_AUDIO))return 12;
         std::ofstream report("Netz-"+job+".txt");
-        int status=job=="Dediziert"?serverProof(report):job=="Studio"?studioProof(report):switchProof(job,report);
+        int status=job.starts_with("Dediziert")?serverProof(report,job=="Dediziert8"):job=="Studio"?studioProof(report):switchProof(job,report);
         report<<(status?"FEHLER ":"OK ")<<status<<std::endl;
         online::shutdownNet();SDL_Quit();return status;
     }

@@ -36,7 +36,17 @@ const string aside[][8]={
  {"Bitte gleich speichern.","Das kommt ins Handbuch.","Ausrollen am Freitag?","Das gibt einen grünen Haken.","Heute keine Nachtschicht.","Die Konsole klatscht.","Sogar der Compiler grinst.","Eigene Liga."},
  {"Bitte ein Ticket öffnen.","Neustart erst nach Feierabend.","Im Test war alles grün.","Das war Absicht.","Die Logdatei ist im Urlaub.","Einmal rückgängig bitte.","Morgen kommt der Patch.","Wer hat das freigegeben?"},
  {"Das hält bis Montag.","Klebeband ist aus.","Hoffentlich bleibt keine Schraube übrig.","Bitte die Rechnung aufheben.","Garantie bis eben.","Das Geräusch ist normal.","Die Kiste schnurrt.","Sieht fast neu aus."}};
+const string dispatches[][2]={
+    {"Die Nachtschicht sucht Ersatz.","Wer bekommt jetzt den Spind?"},
+    {"Die Smartwatch fordert eine Gehaltserhöhung.","Das war schon der achte Espresso."},
+    {"Das Sitzungsprotokoll brennt.","Die Wand hat mit abgestimmt."},
+    {"Ein Fall fürs Schadensformular.","Die Kamera hat alles gesehen."},
+    {"Eine Unterschrift fehlt noch.","Die Pause gibt es nur einmal."},
+    {"Der Entwickler bekommt Schreibrechte.","Er hat den Sieg selbst programmiert."},
+    {"Die Anwendung antwortet mit Schweigen.","Das ist eine spontane Systempause."},
+    {"Hat jemand Klebeband?","Das Geräusch war vorher auch schon da."}};
 string commentary(int group,int n){
+    if(n>=64){int j=n%64%8;return dispatches[group][n/64-1]+" "+(j<5?string(lines[group][j]):extra[group][j-5])+" "+aside[group][n/8%8];}
     int i=n%8;return (i<5?string(lines[group][i]):extra[group][i-5])+" "+aside[group][n/8%8];
 }
 struct Message {string text;int priority=0,end=0,id=-1;};
@@ -60,9 +70,9 @@ void add(string text,int priority,int life,int id=-1){
 void joke(Topic topic,bool result=false){
     if(!viewOptions.value[1]||solo(opt.rule)||opt.rule==Chief||opt.rule==Teams)return;
     for(int j=0;j<5;j++){
-        int n=(serial+j)%64,id=64*topic+n;
+        int n=(serial+j)%192,id=192*topic+n;
         if(std::find(recent.begin(),recent.end(),id)==recent.end()){
-            add(broadcaster?sport[topic]:commentary(topic,n),result?4:1,180,id);serial=(serial+11)%64;return;
+            add(broadcaster?sport[topic]:commentary(topic,n),result?4:1,180,id);serial=(serial+11)%192;return;
         }
     }
 }

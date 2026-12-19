@@ -2,6 +2,10 @@ param([string]$KR,[string]$Root,[string]$Dest,[switch]$Basis)
 $ErrorActionPreference='Stop'
 $Root=(Resolve-Path $Root).Path
 $dir=(New-Item -ItemType Directory -Force $Dest).FullName
+if(Test-Path -LiteralPath "$Root/assets/Orchester.epc"){
+    New-Item -ItemType Directory -Force "$dir/assets" | Out-Null
+    Copy-Item -LiteralPath "$Root/assets/Orchester.epc" -Destination "$dir/assets/Orchester.epc" -Force
+}
 $env:PATH="$KR\toolchain\bin;$env:PATH"
 [string[]]$flags=if ($Basis) { @('-DBASIS') } else {@('-Wall','-Wextra','-Werror')}
 $exe=Join-Path $dir 'Praxis.exe'

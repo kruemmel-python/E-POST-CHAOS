@@ -5,7 +5,7 @@ bool hacker=false;
 struct Look {
     int costume=0,head=0,hair=0,beard=0,glasses=0,body=0,skin=0,weapon=0,voice=0,victory=0,emote=0;
     string name,line;
-    int skillMode=0,finishMode=0,passiveId=-1;
+    int skillMode=0,finishMode=0,passiveId=-1,personality=-1;
 };
 std::array<Look,castSize> looks{};
 const string& nameFor(int k){return looks[k].name.empty()?roles[k].name:looks[k].name;}
@@ -13,7 +13,7 @@ const string& lineFor(int k){return looks[k].line.empty()?roles[k].quote:looks[k
 #ifndef EPC_DEDICATED
 constexpr C tones[]={0xffc694,0xf5a473,0xb86f46,0x793f2c,0x4e2c29,0x73c0bf};
 constexpr C hues[]={0x281e28,0x6a391e,0xec992f,0xdb5634,0xcacdd1,0x7d37aa};
-constexpr C wardrobeColors[]={ink,0x33344b,0x754133,0x27e4d4,0xffd24b,0xb481f5,0xeaf0ff,0xff7965,0xf5aa24,0xce2558,0x6cb6ff,0x65e39b,0x27fb62,0x39beac,0xe3874d,0xce64f9,0x6a91de,0xd95176,0x858691,0xecd097};
+constexpr C wardrobeColors[]={ink,0x33344b,0x754133,0x27e4d4,0xffd24b,0xb481f5,0xeaf0ff,0xff7965,0xf5aa24,0xce2558,0x6cb6ff,0x65e39b,0x27fb62,0x39beac,0xe3874d,0xce64f9,0x6a91de,0xd95176,0x858691,0xecd097,0x68d2c8,0xf88822,0xab9add,0xc52750,0x76ce54};
 void color(Role& role,const Look& l){
     if(!l.costume)return;
     role.color=wardrobeColors[l.costume];
@@ -157,6 +157,22 @@ void suit(int k,const Look& l,C c){
     if(l.body==2){disc(4,-31,20,12,c);box(-11,-26,29,4,ink);}
     if(l.body==3){for(int j:{-1,1})disc(15*j,-45,10,7,0x7f9dbe);}
     switch(l.costume){
+    case 20:
+        for(int d:{-1,1}){disc(14*d,-33,6,13,0x296574,2);line(7*d,-45,10*d,-25,4,gold);}
+        disc(0,-38,7,7,pale);line(0,-37,4*sin(t*3),-41,2,ink);break;
+    case 21:
+        for(int j=0;j<12;j++)box(-12+j%6*4,-42+j/6*5,4,5,(j+j/6)%2?ink:milk);
+        line(-12,-27,12,-27,3,red);break;
+    case 22:
+        for(int j:{-1,1}){disc(14*j,-42,7,7,milk);line(8*j,-32,7*j,-45,3,ink);}
+        box(-8,-44,17,14,ink);box(-5,-41,10,5,0x5bddff);box(-4,-34,3,2,red);break;
+    case 23:
+        poly(ink,{{-13,-45},{0,-26},{14,-46}});poly(milk,{{-7,-44},{0,-31},{7,-44}});
+        for(int j:{-1,1})disc(5*j,-43,5,4,red,1);
+        star(10,-36,5,gold,5,t);break;
+    case 24:
+        for(int d:{-1,1}){line(8*d,-44,9*d,-27,4,0x4c3f28);box(d*8-4,-35,8,7,gold);}
+        line(-12,-27,13,-27,3,ink);break;
     case 13:
         box(-13,-45,27,17,milk);line(-5,-44,1,-29,3,ink);
         for(int j:{0,1,2})disc(5,-40+j*4,1,1,0x337b8d);
@@ -314,6 +330,24 @@ void hat(int k,const Look& l,C hair,C skin,C c){
     if(l.costume==16)for(int j=-2;j<3;j++)poly(0xadeaff,{{-6.f+j*9,-83},{j*10.f,-108.f+abs(j)*9},{5.f+j*9,-83}});
     if(l.costume==17)for(int n=-1;n<=1;n++)poly(0xfa3d85,{{-8.f+n*8,-82},{n*11.f,-110.f+abs(n)*6},{5.f+n*8,-83}});
     if(l.costume==18)for(int d:{-1,1})disc(d*22,-67,6,9,0xabbccc,2);
+    if(l.costume==20){
+        line(-23,-62,-27,-102,6,ink);line(-26,-98,-26,-108,4,gold);
+        for(int j=0;j<3;j++)oval(-29+j*4+sin(t*4+j)*3,-110-std::fmod(t*11+j*5,17.f),3,3,0x9fe5fa);
+    }
+    if(l.costume==21){
+        disc(1,-88,24,14,c);box(-23,-88,48,7,ink);line(-7,-100,-2,-88,4,milk);line(2,-100,7,-88,4,milk);
+    }
+    if(l.costume==22){
+        for(int d:{-1,1})disc(23*d,-70,6,13,milk);
+        line(-24,-79,-16,-98,7,milk);line(-16,-98,16,-98,7,milk);line(16,-98,24,-79,7,milk);
+    }
+    if(l.costume==23){
+        box(-22,-88,45,6,ink);box(-15,-109,30,22,ink);box(-15,-96,30,5,red);star(4,-94,6,gold,6,t);
+    }
+    if(l.costume==24){
+        disc(-1,-89,20,11,0x4b7535);line(-27,-84,26,-88,7,0x294e26);
+        line(-14,-91,-15,-106,3,gold);oval(-11,-103,5,7,c);
+    }
     if(l.costume==19)poly(milk,{{-21,-82},{-2,-105},{22,-82}});
     if(l.head){
         disc(1,-70,24,22,skin);oval(3,-83,9,3,0xffddb4,180);
@@ -359,4 +393,13 @@ void extras(int k,const Look& l,C c){
     }
 }
 #endif
+}
+
+namespace talent {
+int temper(int k){
+    constexpr int base[]={4,1,7,5,3,0,4,5,6,8,9,7,1,5,4,8,2,9,2,0,9,3,2,0,1,7,0,5,1,3,3,6,8,7,9,4,6,0,5,4,2,1,8,9,7,5,6,8,
+        9,2,0,3,7,1,5,6,8,0,3,7,0,4,9,5};
+    auto n=wardrobe::looks[k].personality;
+    return n>=0&&n<10?n:base[k];
+}
 }

@@ -1,0 +1,557 @@
+{
+  "format": "EPCPCM13 mono 32000 Hz signed 16-bit. Trim, DC removal, gain and fades.",
+  "sha256": "9044fb1d39fe283adcbc21e0eb41ec687b67dba0d73555285da3587e056e8c3e",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "samples": [
+    {
+      "instrument": "acoustic-kick",
+      "note": 36,
+      "credit": "Virtuosity Drums by Versilian Studios & Karoryfer Samples (mid mic)",
+      "project": "https://github.com/sfzinstruments/virtuosity_drums",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/acoustic-kick/source-0013.m4a",
+      "sha256": "0a3f3ef4c5b28029582a524d0f9732a98e6240a506e6115cff16f267f3c0c80b",
+      "pcm": "bc5329a2c7db3a9a3da0b8ab7d579b87750d71044fec6a9171cd2afed49d8e8d"
+    },
+    {
+      "instrument": "acoustic-snare",
+      "note": 38,
+      "credit": "Virtuosity Drums by Versilian Studios & Karoryfer Samples (mid mic)",
+      "project": "https://github.com/sfzinstruments/virtuosity_drums",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/acoustic-snare/source-0028.m4a",
+      "sha256": "bb7d458d43fde6b60202c97fc5a84c0b628eee9275b3d1e707c09f843eec1930",
+      "pcm": "6c3f89a9343d0da93a1c6deafccd5ded29952e038d29962aaa27ddea57bcc14b"
+    },
+    {
+      "instrument": "acoustic-hihat-closed",
+      "note": 42,
+      "credit": "Virtuosity Drums by Versilian Studios & Karoryfer Samples (mid mic)",
+      "project": "https://github.com/sfzinstruments/virtuosity_drums",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/acoustic-hihat-closed/source-0013.m4a",
+      "sha256": "806e4a9f48070270aee05fb2f1ed1e2689d6ac4dc1bda899dde803156615c057",
+      "pcm": "9d7694b4643cb07e8b485b2781c511e3536476de652c8104712f92a445a5b5ec"
+    },
+    {
+      "instrument": "acoustic-hihat-open",
+      "note": 46,
+      "credit": "Virtuosity Drums by Versilian Studios & Karoryfer Samples (mid mic)",
+      "project": "https://github.com/sfzinstruments/virtuosity_drums",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/acoustic-hihat-open/source-0010.m4a",
+      "sha256": "5d9155f0dffffdcbe00a128de1428ba2cfb9aff3244987baf9f120ff5371c4c2",
+      "pcm": "55f6fb85e71220cbd8bab4921df3de80dd8af9952efecb42438cf948097a15b7"
+    },
+    {
+      "instrument": "acoustic-crash",
+      "note": 49,
+      "credit": "Virtuosity Drums by Versilian Studios & Karoryfer Samples (mid mic)",
+      "project": "https://github.com/sfzinstruments/virtuosity_drums",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/acoustic-crash/source-0009.m4a",
+      "sha256": "97ab72cdabd195de0a01a7f1966e6780d63428337d069e7932b46fa8fa0ee29a",
+      "pcm": "cdeb8701f810061f90356aa8c8336548835ca875c7c467c4f334788fd5d31463"
+    },
+    {
+      "instrument": "acoustic-ride",
+      "note": 51,
+      "credit": "Virtuosity Drums by Versilian Studios & Karoryfer Samples (mid mic)",
+      "project": "https://github.com/sfzinstruments/virtuosity_drums",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/acoustic-ride/source-0009.m4a",
+      "sha256": "2b681a965f6252b4e5334cab62724f7052c3e5bd3a95cac2f4e4971e3c47aa45",
+      "pcm": "499c374a5e1f0347856c95b5c6476cf41ad7c24c6d6a8ca008181925212891e4"
+    },
+    {
+      "instrument": "brushes-snare",
+      "note": 38,
+      "credit": "Swirly Drums by Karoryfer Samples",
+      "project": "https://github.com/sfzinstruments/karoryfer.swirly-drums",
+      "license": "CC0 1.0",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/brushes-snare/brush-tap.mp3",
+      "sha256": "24b9543a78754fa1e1f7bd84bbfc141cfb106be290cfa85197164b258aac0f7c",
+      "pcm": "b2fb637d500e7bfc5709e257c4e67f7f5691ec325a4c73744add661177976c1b"
+    },
+    {
+      "instrument": "808-clap",
+      "note": 39,
+      "credit": "TR-808 by Michael Fischer (1994), CC0 repackage (cp8/CP.WAV)",
+      "project": "https://github.com/tidalcycles/sounds-tr808-fischer",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/808-clap/clap.mp3",
+      "sha256": "13bbd297e8b6e40c3bf56ab5887938755306895a0fdc2bd3af69b0ee7ba05027",
+      "pcm": "fbd342f1f22fb9420794e2a62b972ab8159e56cc2739a3b1ec92891f9e8b79d9"
+    },
+    {
+      "instrument": "808-kick",
+      "note": 36,
+      "credit": "TR-808 by Michael Fischer (1994), CC0 repackage (bd8/BD5050.WAV)",
+      "project": "https://github.com/tidalcycles/sounds-tr808-fischer",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/808-kick/kick.mp3",
+      "sha256": "ed7263973e45949b836cff39f42d8f02f6f500d8eb3eb884910703c6d09bfbf6",
+      "pcm": "fcc06f8349f32040b021c9ecf115dee303f5863de981d0e7ba63a712129f8b7e"
+    },
+    {
+      "instrument": "808-snare",
+      "note": 38,
+      "credit": "TR-808 by Michael Fischer (1994), CC0 repackage (sd8/SD5050.WAV)",
+      "project": "https://github.com/tidalcycles/sounds-tr808-fischer",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/808-snare/snare.mp3",
+      "sha256": "9f6f6b2bded2c89a27116f924f5608e00e2915a7c93d3aa529f61aa7b6d18c53",
+      "pcm": "1c5f0f21b3b46302613d98f3a66b53e27766fd0f4c6f1fb19e5f7921f42bdd13"
+    },
+    {
+      "instrument": "finger-bass",
+      "note": 33,
+      "credit": "Karoryfer Meatbass",
+      "project": "https://github.com/sfzinstruments/karoryfer.meatbass",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/finger-bass/source-0031.m4a",
+      "sha256": "bbc4a4a3e7c7acb2c324a074bf2034563b3a4a6052a5db8ae3a71ee2a0ff8832",
+      "pcm": "abb5da63940ddc55c62c8b6fc1bdb4028bae2b36a41e137c079b512d8c593c7a"
+    },
+    {
+      "instrument": "finger-bass",
+      "note": 39,
+      "credit": "Karoryfer Meatbass",
+      "project": "https://github.com/sfzinstruments/karoryfer.meatbass",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/finger-bass/source-0160.m4a",
+      "sha256": "9437c8d0b385e2962499237c7caa595da212deb6eddd5a011985f9aa1af57551",
+      "pcm": "56bd32ec52da3e28c82f468f7a624ae18a4497d5518d704ad7ba749c77bc14c3"
+    },
+    {
+      "instrument": "finger-bass",
+      "note": 48,
+      "credit": "Karoryfer Meatbass",
+      "project": "https://github.com/sfzinstruments/karoryfer.meatbass",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/finger-bass/source-0111.m4a",
+      "sha256": "2666610ad8ce90b1c49f6b07af19ec121ba58552b731c186e5d6c694c99fb081",
+      "pcm": "00ae65fdb4d25c9afc8038c5c7ecb03248140f8807d34b2bc5368f5ba4e9825f"
+    },
+    {
+      "instrument": "slap-bass",
+      "note": 40,
+      "credit": "Karoryfer Growlybass",
+      "project": "https://github.com/sfzinstruments/karoryfer.growlybass",
+      "license": "CC0 1.0",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/slap-bass/slap-e2.mp3",
+      "sha256": "f1bcbfca5717a2f8925bf985860e14dd214993792ce549bf53e9138ed584ee08",
+      "pcm": "2ed4a239937e57781b64dbe749bc9883513ed9447559ecabd893a8269c127349"
+    },
+    {
+      "instrument": "slap-bass",
+      "note": 48,
+      "credit": "Karoryfer Growlybass",
+      "project": "https://github.com/sfzinstruments/karoryfer.growlybass",
+      "license": "CC0 1.0",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/slap-bass/slap-c3.mp3",
+      "sha256": "26d5a09378b6e7506c3886c5d9df38cc02db5b7c83209c7f946ee348ef0fc7a1",
+      "pcm": "f8f77fc79f5ce1ce0bb5aaa3c0832875e80af31166a463f7c9db6bee66ab82d0"
+    },
+    {
+      "instrument": "clean-guitar",
+      "note": 52,
+      "credit": "Karoryfer - Black and Green Guitars (Green Gretsch Anniversary)",
+      "project": "https://github.com/sfzinstruments/karoryfer.black-and-green-guitars",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/clean-guitar/E3.mp3",
+      "sha256": "41edf4dac5a0c8116a34b15bf46028dbf53ee75f073027d64938a833db451966",
+      "pcm": "5a5d703313961f818dedc0635395d698a921cac8166b0f5b577e44aa8412878e"
+    },
+    {
+      "instrument": "clean-guitar",
+      "note": 64,
+      "credit": "Karoryfer - Black and Green Guitars (Green Gretsch Anniversary)",
+      "project": "https://github.com/sfzinstruments/karoryfer.black-and-green-guitars",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/clean-guitar/E4.mp3",
+      "sha256": "c3de64908f53c00f8ca86393c9b2efe028101fbf8cb79d90ea07145624d36806",
+      "pcm": "5a7ef7579e10e19f615459f9ba0f364bd7a7edc8bed1f64f85b9d7ce6347a06c"
+    },
+    {
+      "instrument": "clean-guitar",
+      "note": 76,
+      "credit": "Karoryfer - Black and Green Guitars (Green Gretsch Anniversary)",
+      "project": "https://github.com/sfzinstruments/karoryfer.black-and-green-guitars",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/clean-guitar/E5.mp3",
+      "sha256": "9f7cf9e46836ed06c9be607b84eb261cb118adf63758cdf1a8eab4bb4d7a9362",
+      "pcm": "c84a35e9e0fa30cc1904795c4c948f3cbb40592b04d351960ea1c7896243c8f4"
+    },
+    {
+      "instrument": "acoustic-guitar",
+      "note": 52,
+      "credit": "Discord GM Bank - Martin HD28 Steel String (Jeff Learman)",
+      "project": "https://github.com/sfzinstruments/Discord-SFZ-GM-Bank",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/acoustic-guitar/E3.wav",
+      "sha256": "58617790112ebc407f3b1be40e4d1876fe16422f769607722061285844f4651c",
+      "pcm": "aac646057f9158f0e74eca788d1daf9e4bdb63b12cbaa031f36531eb442c2ede"
+    },
+    {
+      "instrument": "acoustic-guitar",
+      "note": 58,
+      "credit": "Discord GM Bank - Martin HD28 Steel String (Jeff Learman)",
+      "project": "https://github.com/sfzinstruments/Discord-SFZ-GM-Bank",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/acoustic-guitar/Bb3.wav",
+      "sha256": "f544f11d1126c08719bc984c92e52ab521c34d8069493029850a4b9b26eedcf2",
+      "pcm": "7b6f519eede59d38bb947dc6f3438eb751cb212169bc31db2489b2455681333d"
+    },
+    {
+      "instrument": "acoustic-guitar",
+      "note": 64,
+      "credit": "Discord GM Bank - Martin HD28 Steel String (Jeff Learman)",
+      "project": "https://github.com/sfzinstruments/Discord-SFZ-GM-Bank",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/acoustic-guitar/E4.wav",
+      "sha256": "2da1c7d01a73dae60780ff39cdb780a99cb4d579f67555c5863979d2e9e22cae",
+      "pcm": "fa96331ccbbaf9cb713ea35987209ed88dd03233aff44976f7bc0bb0213d695c"
+    },
+    {
+      "instrument": "acoustic-guitar",
+      "note": 71,
+      "credit": "Discord GM Bank - Martin HD28 Steel String (Jeff Learman)",
+      "project": "https://github.com/sfzinstruments/Discord-SFZ-GM-Bank",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/acoustic-guitar/B4.wav",
+      "sha256": "be1a4f91e1c9450ca225bc0d56d3156fadd9939296289ccf081a1d9458a7444b",
+      "pcm": "3b14e6f07508e7c330da3cd0c41fbfc6a82d9e522d9758c3ec87b87721201633"
+    },
+    {
+      "instrument": "acoustic-guitar",
+      "note": 77,
+      "credit": "Discord GM Bank - Martin HD28 Steel String (Jeff Learman)",
+      "project": "https://github.com/sfzinstruments/Discord-SFZ-GM-Bank",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/acoustic-guitar/F5.wav",
+      "sha256": "e8894b6dc43df4f4d0422bd23b7a0c052c60a9f5affd5f63126531fbb01889a1",
+      "pcm": "6c934f385520c304831944cad183c9ac07365be69ed86b8e01f3b305d014cb34"
+    },
+    {
+      "instrument": "string-section",
+      "note": 52,
+      "credit": "VSCO 2 Community Edition (Cello & Viola Sections)",
+      "project": "https://github.com/sgossner/VSCO-2-CE",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/string-section/E3.mp3",
+      "sha256": "ed2fb3531bf2a21ae99622dcd4a73d1af3f524d983f372957c2def7d70181f79",
+      "pcm": "22052e3697db7442d3ab0754f84d951a34fa69d123ce88c45c716e36b6d77e41"
+    },
+    {
+      "instrument": "string-section",
+      "note": 60,
+      "credit": "VSCO 2 Community Edition (Cello & Viola Sections)",
+      "project": "https://github.com/sgossner/VSCO-2-CE",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/string-section/C4.mp3",
+      "sha256": "bb9811813423b04f3a8b32131396553467d50585091e0becdd89165af2491ac2",
+      "pcm": "8db106da0e960076854f07873780b216ea389a7ae9e986c1cb7b0386a3823e62"
+    },
+    {
+      "instrument": "string-section",
+      "note": 65,
+      "credit": "VSCO 2 Community Edition (Cello & Viola Sections)",
+      "project": "https://github.com/sgossner/VSCO-2-CE",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/string-section/F4.mp3",
+      "sha256": "cd624f9d82b680574ef3dd098945ebaf2ecfd6fa7f7643a7e7799b7511138c20",
+      "pcm": "81fc8c6fd7823fe274868b5b0bdd07404c0641acb75603bc1011fdbbf3bec4b5"
+    },
+    {
+      "instrument": "string-section",
+      "note": 69,
+      "credit": "VSCO 2 Community Edition (Cello & Viola Sections)",
+      "project": "https://github.com/sgossner/VSCO-2-CE",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/string-section/A4.mp3",
+      "sha256": "bd3756cab16a201dd19ab50c10814b2c1c4ad8406a32b422a1acd928e5877433",
+      "pcm": "5c27e25d6967ba2f32f78fb48957686f267c6c127c0d1c36f0db006aa7f2bb12"
+    },
+    {
+      "instrument": "string-section",
+      "note": 76,
+      "credit": "VSCO 2 Community Edition (Cello & Viola Sections)",
+      "project": "https://github.com/sgossner/VSCO-2-CE",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/string-section/E5.mp3",
+      "sha256": "74799a9316ef243d3b8738967678b08291214f09ef21c7a05123aaa46756bcdb",
+      "pcm": "e1de4407134230393896870405e81fd14470d4e4dfc33d34a7da537d596ed091"
+    },
+    {
+      "instrument": "french-horn",
+      "note": 53,
+      "credit": "VSCO 2 Community Edition (F Horn Sustain)",
+      "project": "https://github.com/sgossner/VSCO-2-CE",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/french-horn/F3-loud.m4a",
+      "sha256": "58b884b7c4bf07ceea8b29cb1bece016c7ec52e224d00980cad7ee39eca74e3e",
+      "pcm": "91d023db3ffa35c5c00140a14fbd033bc8d97e16ec47aae06ac769c923c72bad"
+    },
+    {
+      "instrument": "french-horn",
+      "note": 60,
+      "credit": "VSCO 2 Community Edition (F Horn Sustain)",
+      "project": "https://github.com/sgossner/VSCO-2-CE",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/french-horn/C4-loud.m4a",
+      "sha256": "034d436648b5757cdb99a26dc8d4146890d31c5c068c47bb6b91ab804f4b8cc6",
+      "pcm": "e5844390bd0dac3a6150e4e493acd4f9310b679c7d17c116a457cc9089c3eaac"
+    },
+    {
+      "instrument": "french-horn",
+      "note": 74,
+      "credit": "VSCO 2 Community Edition (F Horn Sustain)",
+      "project": "https://github.com/sgossner/VSCO-2-CE",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/french-horn/D5-soft.m4a",
+      "sha256": "08a44741ba3b45eeab4d0c72161d9a0d1ee2c1eb522148be0395b77b688cdec2",
+      "pcm": "ccd4920491d1357aee001f977fb8136549f3f0f045c1be2d14550eeeb176d25d"
+    },
+    {
+      "instrument": "french-horn",
+      "note": 77,
+      "credit": "VSCO 2 Community Edition (F Horn Sustain)",
+      "project": "https://github.com/sgossner/VSCO-2-CE",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/french-horn/F5-soft.m4a",
+      "sha256": "81c2ec71d91b1299e9af4ead4355109c0379c0f9bab62b3cfd6d126a32a7c6a2",
+      "pcm": "3bb06790e455b439b166043aa8590b4dcadbf06071cb6ea849f61c058364ee7a"
+    },
+    {
+      "instrument": "marimba",
+      "note": 55,
+      "credit": "Versilian Community Sample Library (VCSL)",
+      "project": "https://github.com/sgossner/VCSL",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/marimba/G3-ff.mp3",
+      "sha256": "88c20ccddda58456b038adef5743871862af9d047e14caf1a778772dcc4806d7",
+      "pcm": "01044a0076c2de288c9abfd47b1c1d17c6ae2cc0715f645d977e2c50da7bae4a"
+    },
+    {
+      "instrument": "marimba",
+      "note": 59,
+      "credit": "Versilian Community Sample Library (VCSL)",
+      "project": "https://github.com/sgossner/VCSL",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/marimba/B3-ff.mp3",
+      "sha256": "f336661ef38947e8d6756365b1ad48e799219d6c9795c7fd594a2705f065380a",
+      "pcm": "49e0556010280c0c758427dc1426be3dbf5cc5cda1d39fcd4668cd0f8b3cec7f"
+    },
+    {
+      "instrument": "marimba",
+      "note": 65,
+      "credit": "Versilian Community Sample Library (VCSL)",
+      "project": "https://github.com/sgossner/VCSL",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/marimba/F4-ff.mp3",
+      "sha256": "e84e2844e73322d3a1d1daf718152eb0f5d68cb928a6e0cfc2ccc05f45245538",
+      "pcm": "c81f5f5fd4f854ff40ad1e0314b934ebd262a6b2eafeea036dd90b24efdb6763"
+    },
+    {
+      "instrument": "marimba",
+      "note": 72,
+      "credit": "Versilian Community Sample Library (VCSL)",
+      "project": "https://github.com/sgossner/VCSL",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/marimba/C5-ff.mp3",
+      "sha256": "c058df1a1f2cb275e4dd85ff882d2b04a8bc8fb7f43a4f424b985197d3af41c4",
+      "pcm": "f2e35a2ab9a274708709f8051af682ac460b2472229c44f3773c93fff54d517e"
+    },
+    {
+      "instrument": "marimba",
+      "note": 79,
+      "credit": "Versilian Community Sample Library (VCSL)",
+      "project": "https://github.com/sgossner/VCSL",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/marimba/G5-ff.mp3",
+      "sha256": "36a02699b1d6954dd0b18a632a5ac6647a08778c7893d68f9e02fccfc51e77f3",
+      "pcm": "72576ba05740960fc89dcad56517b335a8843a51b0bfc729c6b51ed5cdb7efca"
+    },
+    {
+      "instrument": "vibraphone",
+      "note": 53,
+      "credit": "Versilian Community Sample Library (VCSL)",
+      "project": "https://github.com/sgossner/VCSL",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/vibraphone/F3-ff.mp3",
+      "sha256": "52148696a5acf51790a8bdd825e8df0d6c6255febb687a2fb1996fae869ee9dd",
+      "pcm": "86ae4cd4439f3520c99d4811fef620804eea5fe186cd1df768d618e80ead2570"
+    },
+    {
+      "instrument": "vibraphone",
+      "note": 57,
+      "credit": "Versilian Community Sample Library (VCSL)",
+      "project": "https://github.com/sgossner/VCSL",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/vibraphone/A3-ff.mp3",
+      "sha256": "7223c2aa6fca8221914ae6bb23535c330f029c571659bbe411f5a2682e78d0b2",
+      "pcm": "206cf5079a0355a4afb1bb45b869430a676870543b5b9b55a2976dc83a54e786"
+    },
+    {
+      "instrument": "vibraphone",
+      "note": 64,
+      "credit": "Versilian Community Sample Library (VCSL)",
+      "project": "https://github.com/sgossner/VCSL",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/vibraphone/E4-ff.mp3",
+      "sha256": "930cc9f6919238b7f6af44bcf0672a630c69eb1fb39f86386961a80a03631a9c",
+      "pcm": "d942a557b4034c5354588c24aae2322aa761a1ae2863868ce78306db25cfdc4b"
+    },
+    {
+      "instrument": "vibraphone",
+      "note": 71,
+      "credit": "Versilian Community Sample Library (VCSL)",
+      "project": "https://github.com/sgossner/VCSL",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/vibraphone/B4-ff.mp3",
+      "sha256": "b9e9b69bb6904db8f069a354d6334642204824d20b6001d01f9734c992d42367",
+      "pcm": "55830b434a6cfb5c15cd73a62d75c4e4b36a2cd64f8090071343815e51d0200c"
+    },
+    {
+      "instrument": "vibraphone",
+      "note": 77,
+      "credit": "Versilian Community Sample Library (VCSL)",
+      "project": "https://github.com/sgossner/VCSL",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/vibraphone/F5-ff.mp3",
+      "sha256": "6eaf01b2eb62977b84946b238baab8ed6d34f76b7b8b86e7afe3de8fd0b2b926",
+      "pcm": "e2b51ef385ade7b758f2367a247e49a328246671a81aeec5c13b41c41ff4bca5"
+    },
+    {
+      "instrument": "kalimba",
+      "note": 59,
+      "credit": "VCSL (Kalimba, Kenya) — keys retuned to equal temperament (<=45 cents)",
+      "project": "https://github.com/sgossner/VCSL",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/kalimba/B3.mp3",
+      "sha256": "f62355fac85875db7dc38604c5ed578596f3fd38e7dc2ff34071442c5b2239cf",
+      "pcm": "e49e08e554a1f60965a3430d38439ec5d9d3c834fd6caa2504955b0be8c8528c"
+    },
+    {
+      "instrument": "kalimba",
+      "note": 63,
+      "credit": "VCSL (Kalimba, Kenya) — keys retuned to equal temperament (<=45 cents)",
+      "project": "https://github.com/sgossner/VCSL",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/kalimba/Ds4.mp3",
+      "sha256": "91add050306d6d5bb4fd4f2eb9afeaf39965ca35ff93831440e3d01763462b24",
+      "pcm": "b096dfb6891ded8de4ab47e8b76e04cbd04e9ebc9ae56a4360f4cdd2aa7c7523"
+    },
+    {
+      "instrument": "kalimba",
+      "note": 71,
+      "credit": "VCSL (Kalimba, Kenya) — keys retuned to equal temperament (<=45 cents)",
+      "project": "https://github.com/sgossner/VCSL",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/kalimba/B4.mp3",
+      "sha256": "9f55635b833b1f5c17e3b3371a8ca4e22ba3ad61fe089cc5dceeee58d28ba3d5",
+      "pcm": "894c1390ecf7797a9e2ab20017d6bb99879f1de4a4a3473502432a14a785fdfe"
+    },
+    {
+      "instrument": "kalimba",
+      "note": 75,
+      "credit": "VCSL (Kalimba, Kenya) — keys retuned to equal temperament (<=45 cents)",
+      "project": "https://github.com/sgossner/VCSL",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/kalimba/Ds5.mp3",
+      "sha256": "bdbd16feba436673d932f2f75736672dc345bfb1328f7a7df18fbaae63d27abe",
+      "pcm": "29be12566b066d9250942cba8e310b81b7af2f189a375b332608d35e3752a2b1"
+    },
+    {
+      "instrument": "alto-sax",
+      "note": 50,
+      "credit": "Karoryfer Weresax (Alto Saxophone)",
+      "project": "https://github.com/sfzinstruments/karoryfer.weresax",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/alto-sax/D3-loud.m4a",
+      "sha256": "9eaf51307c7a0220b2e3f84f087f946b6d0e311ea7879bb4390b5d023d040ead",
+      "pcm": "6325984695a66d39bcdcab533b524b68eb5f06264205b63c0db6c38085a087eb"
+    },
+    {
+      "instrument": "alto-sax",
+      "note": 60,
+      "credit": "Karoryfer Weresax (Alto Saxophone)",
+      "project": "https://github.com/sfzinstruments/karoryfer.weresax",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/alto-sax/C4-loud.m4a",
+      "sha256": "3b278e64cd9f5a91a0466f64c1a87692a1535488498d2f3c7379de5c94de7e99",
+      "pcm": "6e27925654403915bd29aaffceac8065e0924d207ba0b5a6809b14e81081d196"
+    },
+    {
+      "instrument": "alto-sax",
+      "note": 66,
+      "credit": "Karoryfer Weresax (Alto Saxophone)",
+      "project": "https://github.com/sfzinstruments/karoryfer.weresax",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/alto-sax/Gb4-loud.m4a",
+      "sha256": "d60a417b001f8fdcc4118d896e20a370ea79fe8e4e6a3f622ebb2f39277bc86d",
+      "pcm": "6594e6f9c1ce274d0b85c408e285e5fad7e6dc61704ba24198f8541db1d91d14"
+    },
+    {
+      "instrument": "alto-sax",
+      "note": 72,
+      "credit": "Karoryfer Weresax (Alto Saxophone)",
+      "project": "https://github.com/sfzinstruments/karoryfer.weresax",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/alto-sax/C5-loud.m4a",
+      "sha256": "b2bacb6087ea36a8934f85bc42f78a6e408f0fe329ddde47b1dee81cae5a5528",
+      "pcm": "f62217b49495d903d2cdd47cfef3bf3621552854828a6c39bbf290bbe766fe41"
+    },
+    {
+      "instrument": "hammond-organ",
+      "note": 52,
+      "credit": "FreePats Project - Drawbar Organ Emulation (setBfree)",
+      "project": "https://freepats.zenvoid.org/Organ/electric-organ.html",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/hammond-organ/E3.wav",
+      "sha256": "a22d1990a4175132cb478aa6e91179e4705d47db2df7f766d94022f5f08df4b7",
+      "pcm": "7209bda02ab23ba032428b15c404666d0d0bfc9fcc08890499dd02da26923c46"
+    },
+    {
+      "instrument": "hammond-organ",
+      "note": 56,
+      "credit": "FreePats Project - Drawbar Organ Emulation (setBfree)",
+      "project": "https://freepats.zenvoid.org/Organ/electric-organ.html",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/hammond-organ/Gs3.wav",
+      "sha256": "f0dd7a9040fe50e349d333f8039ff615ddbdde330ef1eddfa4fd6f594fb61189",
+      "pcm": "e20a6936ceec0fc85b7c84e68fee7909cb146f382f42d99a8de6ac3ffad0fc7a"
+    },
+    {
+      "instrument": "hammond-organ",
+      "note": 64,
+      "credit": "FreePats Project - Drawbar Organ Emulation (setBfree)",
+      "project": "https://freepats.zenvoid.org/Organ/electric-organ.html",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/hammond-organ/E4.wav",
+      "sha256": "d5f7636fc1bac58d4adc008ae943f5f8b2a2801893d0e901dd930b661dfddbde",
+      "pcm": "8675b9f418756366a08af2937d9ec108353bba197d5dcf1649b2cb3357195da0"
+    },
+    {
+      "instrument": "hammond-organ",
+      "note": 68,
+      "credit": "FreePats Project - Drawbar Organ Emulation (setBfree)",
+      "project": "https://freepats.zenvoid.org/Organ/electric-organ.html",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/hammond-organ/Gs4.wav",
+      "sha256": "ea827c88f1e89fcd68f181662304c3d3e72f3244c01996e3c64df2a47f9b3d0a",
+      "pcm": "31a8dfd38da0013e0b539eb109114f31e8bfc7e1496779b5bc7469d5aa94b244"
+    },
+    {
+      "instrument": "hammond-organ",
+      "note": 76,
+      "credit": "FreePats Project - Drawbar Organ Emulation (setBfree)",
+      "project": "https://freepats.zenvoid.org/Organ/electric-organ.html",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/hammond-organ/E5.wav",
+      "sha256": "4a2582b7826bc980f13344a1787ee09d2ebdbc641a19c8b3848fa67927188e5e",
+      "pcm": "852b8e73907b1983cf33d40a12e3f919a62674d077e07ae5b1bbceb0f1eecc6c"
+    }
+  ]
+}

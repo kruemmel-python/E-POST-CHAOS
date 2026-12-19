@@ -6,7 +6,7 @@ Das Projekt kombiniert KR Unified Language, C++20 und Rust. Die KR Compiler IDE 
 
 ## Voraussetzungen
 
-- [KR Compiler IDE](https://github.com/kruemmel-python/KR-Compiler-IDE) für Windows. Für Version 1.2.0 kam das Windows-Paket 4.3.2 zum Einsatz.
+- [KR Compiler IDE](https://github.com/kruemmel-python/KR-Compiler-IDE) für Windows. Für Version 1.3.0 kam das Windows-Paket 4.3.2 zum Einsatz.
 - Die vollständige Toolchain mit JDK, Cargo, C++20-Compiler und SDL3. Das Buildskript erwartet die Unterordner `dist`, `runtime` und `toolchain` im KR-Installationsverzeichnis.
 - Für [TLS.ps1](../TLS.ps1) den MSYS2-MinGW64-GCC mit OpenSSL 3.6 und statischen Bibliotheken bereitstellen. Standardpfad ist C:/msys64/mingw64, überschreibbar mit `-OpenSSL`. Die portable DLL enthält OpenSSL und wird nur für Online-Spiele benötigt. Vor dem IDE-Start einmal das PowerShell-Skript Bauen.ps1 ausführen.
 - Die Windows-Schriften Impact und Segoe UI. Für die Erzeugung des Handbuchs zusätzlich Consolas, Python 3 und ReportLab.
@@ -28,11 +28,12 @@ $KR = 'C:\Tools\KR-Compiler-Windows-x64-v4.3.2'
 .\Bauen.ps1 -KR $KR -Test
 ```
 
-[Bauen.ps1](../Bauen.ps1) ruft den KR-Compiler auf und führt mit `-Test` die Spielprüfungen aus. Der Parameter `-KR` überschreibt den lokalen Standardpfad des Skripts. Die spielbare Fassung entsteht im Ordner `EPostChaos-1.2.0`. Das Skript kopiert die EXE und die Laufzeitdateien außerdem in den Projektstamm.
+[Bauen.ps1](../Bauen.ps1) ruft den KR-Compiler auf und führt mit `-Test` die Spielprüfungen aus. Der Parameter `-KR` überschreibt den lokalen Standardpfad des Skripts. Die spielbare Fassung entsteht im Ordner `EPostChaos-1.3.0`. Das Skript kopiert die EXE und die Laufzeitdateien außerdem in den Projektstamm.
 
 | Datei im Windows-Paket | Zweck |
 | --- | --- |
 | `EPostChaos.exe` | Spielstart |
+| `assets/Orchester.epc` und `Orchester.json` | Lokale Musikbank und Quellenverzeichnis |
 | `SDL3.dll` | SDL-Laufzeitbibliothek |
 | `libiconv-2.dll` | Zeichensatzkonvertierung für SDL3 |
 | `libiconv-Lizenz.txt` | Lizenz von GNU libiconv |
@@ -53,7 +54,7 @@ Der Parameter `-ServerBin` von Bauen.ps1 benennt das Verzeichnis mit den zwei se
 
 ## Tests
 
-Der [Prüfbericht für Version 1.2.0](Abnahme120.md) enthält Paketprüfung, Netzwerkmessungen, Bildzeiten und Testgrenzen. Der [Prüfstand](../Labor/README.md) beschreibt den Wiederholungsablauf.
+Der [Prüfbericht für Version 1.3.0](Abnahme130.md) enthält Paketprüfung, Netzwerkmessungen, Bildzeiten und Testgrenzen. Der [Prüfstand](../Labor/README.md) beschreibt den Wiederholungsablauf.
 
 Nach einem erfolgreichen Build prüft dieser Befehl die direkte Netzwerkverbindung.
 
@@ -86,7 +87,7 @@ try {
 
 </details>
 
-Version 1.2.0 bestand 514 Einzelprüfungen im Windows-Build und erneut im entpackten Paket. Der Fenstertest und der lokale Netzwerktest bestanden ebenfalls. Die kurzen Karriereprüfungen stellen Siegbedingungen gezielt her. Die Messreihen im Labor spielen die Einsätze vollständig aus. Der Sprachtest nutzt virtuelle Geräte und synthetische Signale. Klang, Latenz über mehrere PCs, physische Controller und Spielbalance müssen zusätzlich unter realen Bedingungen beurteilt werden.
+Version 1.3.0 bestand 514 Einzelprüfungen im Windows-Build und erneut im entpackten Paket. Der Fenstertest und der lokale Netzwerktest bestanden ebenfalls. Die kurzen Karriereprüfungen stellen Siegbedingungen gezielt her. Die Messreihen im Labor spielen die Einsätze vollständig aus. Der Sprachtest nutzt virtuelle Geräte und synthetische Signale. Klang, Latenz über mehrere PCs, physische Controller und Spielbalance müssen zusätzlich unter realen Bedingungen beurteilt werden.
 
 ## Projektstruktur
 
@@ -106,13 +107,13 @@ Version 1.2.0 bestand 514 Einzelprüfungen im Windows-Build und erneut im entpac
 
 Das Spiel berechnet 60 Simulationsschritte pro Sekunde. Die Rust-Funktion `launch_speed` in [main.kr](../main.kr) berechnet den Rückstoß aus Stress, Angriffskraft und Gewicht. Für die schnelle Wiederholung bleiben bis zu acht Sekunden an Momentaufnahmen im Arbeitsspeicher. Separat speichert das Studio in lokalen und selbst gehosteten Partien bis zu 54.000 Bilddatensätze für maximal 30 Minuten bei 30 Bildern pro Sekunde. Nachladen und Videoexport laufen lokal.
 
-Der Host simuliert die Spielwelt. Die Gäste senden Eingaben und empfangen Momentaufnahmen. Version 1.2.0 verwendet Protokoll 10 über TCP-Port `47931`. Der Host leitet Stimmen über dieselbe Verbindung an die übrigen PCs weiter. Alle Kanäle laufen über TLS 1.3 mit einem neuen selbstsignierten Zertifikat pro Raum und SHA-256-Pinning. Der Host stellt die Raumidentität bereit. Die Sitzung hat keinen Klartextmodus.
+Der Host simuliert die Spielwelt. Die Gäste senden Eingaben und empfangen Momentaufnahmen. Version 1.3.0 verwendet Protokoll 10 über TCP-Port `47931`. Der Host leitet Stimmen über dieselbe Verbindung an die übrigen PCs weiter. Alle Kanäle laufen über TLS 1.3 mit einem neuen selbstsignierten Zertifikat pro Raum und SHA-256-Pinning. Der Host stellt die Raumidentität bereit. Die Sitzung hat keinen Klartextmodus.
 
 ### Sprachverarbeitung
 
 SDL3 erfasst ein Monosignal mit 16 kHz in Blöcken von 20 ms. Die µ-Law-Kodierung benötigt pro sendendem PC und Empfänger rund 128 kbit/s an Audiodaten. Die lokale Sprachaktivierung berücksichtigt Pegel, Hintergrundgeräusch und Periodizität. Der Vorlauf umfasst bis zu 120 ms einschließlich Sprachbeginn. Die Automatik überbrückt Pausen von bis zu 360 ms. Sprachdaten sind weder Teil der Wiederholungen noch der Profildateien.
 
-## Erweiterungen in 1.2.0
+## Erweiterungen in 1.3.0
 
 Die Client- und Serverstände müssen zum selben Quellstand gehören. `gross.hpp` enthält die Simulation für acht Plätze auf Spieler-PCs. `netzrunde.hpp` synchronisiert die zusätzlichen Plätze und die Koordinaten im Firmenrundgang. Der dedizierte Server bleibt bei regulären Modi und Turnieren. `fernsehen.hpp` wertet echte KI-Spiele aus, `chaosstudio.hpp` exportiert die zweite Version des lokalen Mod-Formats. Die Steuerung ist im [Studio-Leitfaden](Studio120.md) beschrieben.
 
@@ -169,10 +170,10 @@ Die Gesamtsummen enthalten auch die für die Entwicklung verwendeten Startwerte.
 
 [Die Zeitsteuerung](../bildtakt.hpp) wartet bei aktivem VSync und Anzeigeperioden von 12 bis 18 ms vor der Eingabeabfrage. Für Simulation und Ausgabe reserviert sie mindestens 9 ms. Liegt die letzte Rechenzeit plus 3 ms darüber, steigt die Reserve sofort und sinkt schrittweise. Nach einer verspäteten Ausgabe korrigiert die Steuerung die Phase. Bei 120 oder 144 Hz entfällt die zusätzliche Wartezeit. Das bisherige Schutzlimit in der Hauptschleife bleibt bestehen. [Messverfahren](../Labor/README.md)
 
-Der separate [Prüfstand](../Labor/README.md) beschreibt den Wiederholungsbefehl, die Kennzahlen und den vollständigen Abgleich mit den sechs Originaldateien. Die Desktop- und Pakettests umfassen je 283 Prüfungen. Die Prozesse für den tragbaren Test sehen im Suchpfad ausschließlich Windows-Systemordner. SDL3 benötigt die mitgelieferte libiconv-2.dll. Die Bibliothek stammt aus der KR-Toolchain und stimmt byteweise mit dem installierten [MSYS2-Paket für GNU libiconv](https://packages.msys2.org/package/mingw-w64-x86_64-libiconv) 1.19-1 überein.
+Der separate [Prüfstand](../Labor/README.md) beschreibt den Wiederholungsbefehl, die Kennzahlen und den vollständigen Abgleich mit den sechs Originaldateien. Die aktuellen Prüfzahlen stehen im [Abnahmebericht](Abnahme130.md). Die Prozesse für den tragbaren Test sehen im Suchpfad ausschließlich Windows-Systemordner. SDL3 benötigt die mitgelieferte libiconv-2.dll. Die Bibliothek stammt aus der KR-Toolchain und stimmt byteweise mit dem installierten [MSYS2-Paket für GNU libiconv](https://packages.msys2.org/package/mingw-w64-x86_64-libiconv) 1.19-1 überein.
 
 Die Kampfschritte stehen in [simulation.hpp](../simulation.hpp), die Kontaktauflösung in [kontakte.hpp](../kontakte.hpp), die Markierungen in [marken.hpp](../marken.hpp) und die Profilverwaltung in [profil.hpp](../profil.hpp). Die [TLS-Anbindung](../tls.cpp) verwendet OpenSSL 3.6.3, das über TLS.ps1 statisch in EPostTLS.dll gelinkt wird. Der Quellstand verwendet keine externen Dienste für die lokale Runde.
 
 ## Hintergrund
 
-Als Anregung für Spielmodi, Trainingsaufgaben, Arenabau und Rückblick diente die [Spielübersicht im Super Mario Wiki](https://www.mariowiki.com/Super_Smash_Bros._Brawl). Figuren, Spielszenen, Musik und Grafiken entstehen im eigenen Programmcode.
+Als Anregung für Spielmodi, Trainingsaufgaben, Arenabau und Rückblick diente die [Spielübersicht im Super Mario Wiki](https://www.mariowiki.com/Super_Smash_Bros._Brawl). Figuren und Grafiken entstehen im Programmcode. Der [Sampler](Studio130.md) spielt Aufnahmen mit dokumentierter CC0-Freigabe.

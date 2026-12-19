@@ -1,6 +1,6 @@
 # Optional im entpackten Paket. Keine Administratorrechte erforderlich.
 param(
-    [string]$Ziel = (Join-Path $env:LOCALAPPDATA 'Programs\EPostChaos\1.2.0'),
+    [string]$Ziel = (Join-Path $env:LOCALAPPDATA 'Programs\EPostChaos\1.3.0'),
     [switch]$OhneVerknuepfung,
     [switch]$Entfernen
 )
@@ -8,16 +8,16 @@ $ErrorActionPreference='Stop'
 $files=@('Installieren.ps1','EPostChaos.exe','SDL3.dll','EPostTLS.dll','libiconv-2.dll',
     'Spielanleitung.pdf','Spielanleitung.txt','OpenSSL-Lizenz.txt','SDL3-Lizenz.txt','libiconv-Lizenz.txt',
     'Online\Relay.py','Online\Relaytest.py','docs\Mehrspieler.md','docs\Modi100.md','docs\Figuren100.md',
-    'docs\images\schichtplan.png','docs\images\headset.png','Mods\Nachtschalter.epmod','docs\Mods.md','docs\Modi110.md','docs\Figuren110.md','Online\Verzeichnis.py','Online\Server.py','Online\Saison.py','docs\Modi120.md','docs\Figuren120.md','docs\Studio120.md','Setup.ps1','Online\Servertest.py','Online\Serverbau.py','Online\Serverkern.cpp')
+    'docs\images\schichtplan.png','docs\images\headset.png','Mods\Nachtschalter.epmod','docs\Mods.md','docs\Modi110.md','docs\Figuren110.md','Online\Verzeichnis.py','Online\Server.py','Online\Saison.py','docs\Modi120.md','docs\Figuren120.md','docs\Studio120.md','docs/Modi130.md','docs/Figuren130.md','docs/Studio130.md','docs/images/modi130-arbeitstag.png','docs/images/modi130-kuendigungsroyale.png','docs/images/modi130-pokal64.png','docs/images/modi130-projekt-nachtschicht.png','assets/Orchester.epc','assets/Orchester.json','Setup.ps1','Online\Servertest.py','Online\Serverbau.py','Online\Serverkern.cpp')
 foreach($lib in 'Online\EPostServer.dll','Online\libepostserver.so'){
     if(Test-Path -LiteralPath (Join-Path $PSScriptRoot $lib)){$files+=$lib}
 }
 $manifest=Join-Path $Ziel 'Installationsliste.json'
-$link=Join-Path ([Environment]::GetFolderPath('Programs')) 'E-POST CHAOS 1.2.0.lnk'
+$link=Join-Path ([Environment]::GetFolderPath('Programs')) 'E-POST CHAOS 1.3.0.lnk'
 if($Entfernen){
     if(-not (Test-Path -LiteralPath $manifest -PathType Leaf)){throw 'Keine Installationsliste vorhanden.'}
     $installed=Get-Content -Raw -LiteralPath $manifest | ConvertFrom-Json
-    if($installed.Version -ne '1.2.0'){throw 'Falsche Installationsversion.'}
+    if($installed.Version -ne '1.3.0'){throw 'Falsche Installationsversion.'}
     $root=(Resolve-Path -LiteralPath $Ziel).Path
     if(($root -ne (Resolve-Path -LiteralPath $PSScriptRoot).Path)){throw 'Bitte das Skript im Installationsordner verwenden.'}
     foreach($relative in $files){
@@ -37,10 +37,12 @@ if($Entfernen){
     Write-Output 'Installation entfernt. Benutzerprofile und eigene Dateien bleiben erhalten.'
     return
 }
+$bank=Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $PSScriptRoot 'assets/Orchester.json') | ConvertFrom-Json
+if($bank.samples.Count -ne 55 -or $bank.sha256 -ne (Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'assets/Orchester.epc')).Hash){throw 'Musikbank beschädigt. Bitte das vollständige Archiv entpacken.'}
 $created=@{}
 if(Test-Path -LiteralPath $manifest){
     $previous=Get-Content -Raw -LiteralPath $manifest | ConvertFrom-Json
-    if($previous.Version -ne '1.2.0'){throw 'Andere Installation im Zielverzeichnis.'}
+    if($previous.Version -ne '1.3.0'){throw 'Andere Installation im Zielverzeichnis.'}
     foreach($item in $previous.Files.PSObject.Properties){$created[$item.Name]=$item.Value}
 }
 foreach($relative in $files){
@@ -69,5 +71,5 @@ if(-not $OhneVerknuepfung -and -not (Test-Path -LiteralPath $link)){
     $shortcut.Save()
     $shortcutHash=(Get-FileHash -LiteralPath $link).Hash
 }
-@{Version='1.2.0';Files=$created;Link=$shortcutHash} | ConvertTo-Json | Set-Content -Encoding utf8 -LiteralPath $manifest
-Write-Output "E-POST CHAOS 1.2.0 ist installiert in $Ziel."
+@{Version='1.3.0';Files=$created;Link=$shortcutHash} | ConvertTo-Json | Set-Content -Encoding utf8 -LiteralPath $manifest
+Write-Output "E-POST CHAOS 1.3.0 ist installiert in $Ziel."

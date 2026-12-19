@@ -5,9 +5,15 @@
 #include "fernsehen.hpp"
 #include "meisterschule.hpp"
 #include "chaosstudio.hpp"
+#include "campus.hpp"
+#include "regie.hpp"
+#include "nachtdienst.hpp"
 namespace firm {
 void enter(int n){
     selection=side=tech::tab=0;autoShift=false;tech::confirm=-1;note.clear();date();
+    if(n==41)director::enter();
+    if(n==36)campus::start();
+    if(n==42){campus::autoWalk=false;campus::points=0;campus::until=t+1.44f;}
     if(n==27)mods::scan();
     if(n==32){editor::fresh();editor::drag=0;}
     if(n==30)side=data.match%8;
@@ -18,6 +24,8 @@ void key(SDL_Keycode k){
     bool ok=k==SDLK_RETURN,special=k==SDLK_SPACE,tab=k==SDLK_TAB;
     auto move=[&](int count,int delta){if(count)selection=(selection+count+delta)%count;};
     note.clear();
+    if(panel==41){director::input(k,h,v);return;}
+    if(panel>=36){campus::input(k,h,v);return;}
     if(panel==32){editor::key(k);return;}
     if(panel>=29){lifeKey(k,h,v,ok,tab);return;}
     if(panel==22){
@@ -74,6 +82,8 @@ void key(SDL_Keycode k){
 }
 void click(float u,float v,int b){
     SDL_Keycode pick=b==SDL_BUTTON_RIGHT?SDLK_LEFT:SDLK_RETURN;
+    if(panel==41){director::click(u,v,b);return;}
+    if(panel>=36){campus::click(u,v,b);return;}
     if(panel==32){editor::click(u,v,b);return;}
     if(panel>=29){
         if(panel==29&&v<560){key(u<640?SDLK_1:SDLK_2);return;}
@@ -88,7 +98,7 @@ void click(float u,float v,int b){
         key(b==SDL_BUTTON_RIGHT?SDLK_SPACE:SDLK_RETURN);
     }else if(panel==23)key(v>600?SDLK_RETURN:u<640?SDLK_LEFT:SDLK_RIGHT);
     else if(panel==24){
-        if(u>=71&&u<723&&v>=132&&v<603)selection=selection/12*12+int(u-71)/163+4*(int(v-132)/157);
+        if(u>=71&&u<723&&v>=132&&v<603)selection=min(size-1,selection/12*12+int(u-71)/163+4*(int(v-132)/157));
         else key(v>600?SDLK_TAB:SDLK_RETURN);
     }else if(panel==25&&v>=369&&v<585){selection=int(v-369)/54;key(pick);}
     else if(panel==26){
@@ -103,7 +113,7 @@ void click(float u,float v,int b){
     }
 }
 void draw(){
-    label(portal::entries[panel>=29?4:3][(panel-22)%7],335,60,44,gold,0,-2,610);
+    label(portal::entries[panel>=36?5:panel>=29?4:3][(panel-22)%7],335,60,44,gold,0,-2,610);
     stripe(1045,36,180,51,red);label("ESC   Zurück",1135,60,20,milk,1);
     if(panel==22){
 
@@ -117,7 +127,7 @@ void draw(){
         if(side){
             stripe(63,103,1145,469,0x0d2534);
             label("KR COMPILER IDE    /    MOD INSPECTOR",640,146,29,0x6affcd,1);
-            label("1.2.0    •    WINDOWS x64    •    KR + C++20 + RUST",640,192,19,pale,1);
+            label("1.3.0    •    WINDOWS x64    •    KR + C++20 + RUST",640,192,19,pale,1);
             if(!mods::packs.empty()){
                 auto& pack=mods::packs[selection];
                 label(pack.name,640,255,36,gold);
@@ -146,7 +156,7 @@ void draw(){
         label("Enter   Spielen     /     F6   KI     /     Tab   Mods einlesen",640,633,19,milk,1);
     }
     if(panel==28)tech::draw();
-    if(panel==32)editor::draw();else if(panel>=29)lifeDraw();
+    if(panel==41)director::draw();else if(panel>=36)campus::draw();else if(panel==32)editor::draw();else if(panel>=29)lifeDraw();
     label(!note.empty()?note:panel==22?"F6   KI-Partie     /     X   Alternativer Eingang":panel==23?"Daten ab 1.1.0, Archivwerte für Einsätze und Siege":"ESC   Hauptmenü",640,683,20,accents[1],1,0,1164);
 }
 }

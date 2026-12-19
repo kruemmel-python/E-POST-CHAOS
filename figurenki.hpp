@@ -26,7 +26,23 @@ constexpr Nature traits[]={
     {90,19,51,31,82,35,98,78,66,89}, {78,24,56,64,61,37,93,93,86,58},
     {74,31,68,82,63,83,38,60,84,66}, {44,71,44,57,77,21,94,67,88,61},
     {99,14,83,45,93,75,55,59,78,97}, {79,28,58,25,99,61,69,40,83,99},
-    {64,47,53,80,61,42,81,72,77,47}, {93,23,89,97,26,98,14,88,86,21}
+    {64,47,53,80,61,42,81,72,77,47}, {93,23,89,97,26,98,14,88,86,21},
+    {80,13,55,22,57,36,32,12,52,35},
+    {70,20,62,35,62,43,43,25,59,43},
+    {60,27,69,48,67,50,54,38,66,51},
+    {50,34,76,61,72,57,65,51,73,59},
+    {80,41,83,74,77,64,76,64,80,98},
+    {70,48,90,87,82,71,87,77,87,75},
+    {60,55,56,30,87,78,42,90,94,98},
+    {50,13,63,43,92,85,53,18,56,91},
+    {80,20,70,56,97,92,64,31,63,35},
+    {70,27,77,69,61,39,75,44,70,43},
+    {60,34,84,82,66,46,86,57,77,51},
+    {50,41,91,25,71,53,41,70,84,98},
+    {80,48,57,38,76,60,52,83,91,67},
+    {70,55,64,51,81,67,63,96,53,75},
+    {60,13,71,64,86,74,74,24,60,83},
+    {50,20,78,77,91,81,85,37,67,98}
 };
 static_assert(std::size(traits)==castSize);
 float preference(int i,int j){
@@ -43,7 +59,7 @@ float preference(int i,int j){
     }
     if(adaptive()&&human(j)){
         auto& m=data.memory[target.k];
-        score+=min(130,m.wins*2+m.spam+m.fear+m.help+m.teams);
+        score+=min(130,m.wins*2+m.spam+m.fear+m.help+m.teams+m.aid+m.rescue+m.counters);
         if(f.k==0&&m.coffee)score+=225;
     }
     return score;
@@ -91,5 +107,53 @@ void character(int i,int target,float dx,float dy,bool ledge,unsigned pick){
     }
     if(level>=14&&f.ground<0&&gap<88&&dy>41&&pick%2){key={};key.hit=key.guard=true;return;}
     if(!key.hit&&!key.special&&!key.guard&&gap<86&&pick%100<unsigned(a.aggression)/4)key.hit=true;
+}
+// Decisions have the same prerequisites and use the same controls as human players.
+void archetype(int i,int target,float dx,float dy,bool ledge,unsigned pick){
+    auto& f=p[i];auto& v=p[target];auto& key=f.ai;
+    if(!opt.modern||f.stun||f.attack||f.charge||f.roll||f.cd||f.super==100||f.held)return;
+    const int style=talent::temper(f.k),dir=sign(dx);
+    const float gap=abs(dx);
+    if(rule==Teams&&(style==5||style==7))for(int j=0;j<4;j++)if(j!=i&&active(j)&&!enemy(i,j)){
+        auto& mate=p[j];
+        if(!f.assistTime&&mate.ground<0&&abs(mate.x-f.x)<300&&abs(mate.y-f.y)<201&&
+           (mate.x<decks[0].x||mate.x>decks[0].x+decks[0].w||mate.y>decks[0].y+30)){
+            key={};key.hit=key.guard=key.heavy=key.special=true;return;
+        }
+        if(style==5&&!ledge&&mate.stun&&abs(mate.x-f.x)>133&&gap>160)key.move=sign(mate.x-f.x);
+    }
+    if(abs(dy)>84||key.heavy||key.guard||key.jump)return;
+    switch(style){
+        case 0:
+            if(!ledge&&gap>113&&gap<165&&pick%5==1){key={};key.special=true;key.move=dir;}
+            break;
+        case 1:
+            if(v.attack&&gap<141&&f.block<58&&f.ground>=0&&pick%3==0){key={};key.guard=true;}
+            break;
+        case 2:
+            if(f.parry&&gap<109){key={};key.hit=true;key.move=dir;}
+            else if(v.attack&&gap<124&&f.ground>=0&&f.block<48&&pick%4==0){key={};key.guard=true;}
+            break;
+        case 3:
+            if(!ledge&&gap>151&&gap<231&&v.vx*dx<0&&pick%4==0){key={};key.heavy=true;key.move=dir;}
+            break;
+        case 4:
+            if(drop.id>=0&&gap>128&&abs(drop.x-f.x)<227&&!ledge){key={};key.move=sign(drop.x-f.x);key.jump=drop.y<f.y-110;}
+            break;
+        case 5:if(v.stun&&gap<99){key={};key.hit=true;key.move=dir;}break;
+        case 6:
+            if(v.stress>=100&&gap<93&&f.ground>=0&&pick%4==1){key={};key.heavy=key.hit=true;}
+            break;
+        case 7:
+            if(ledge&&v.attack&&f.ground>=0&&gap<127&&pick%3==1){key={};key.guard=true;key.move=sign(640-f.x);}
+            break;
+        case 8:
+            if(!ledge&&gap>134&&gap<237&&pick%8==0){key={};key.jump=true;key.move=pick%16?dir:-dir;}
+            break;
+        case 9:
+            if(v.charge>12&&gap<145&&f.ground>=0&&f.block<42){key={};key.guard=true;}
+            else if(!ledge&&v.guarding&&gap<68){key={};key.hit=key.guard=true;key.move=dir;}
+            break;
+    }
 }
 }

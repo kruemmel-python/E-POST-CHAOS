@@ -56,7 +56,8 @@ class Ledger:
         return hashlib.sha256(secret).hexdigest()
 
     def finish(self, participants, winner, tied=False):
-        if len(set(participants)) < 2 or (winner not in participants and not tied):
+        winners = winner if isinstance(winner, set) else {winner}
+        if len(set(participants)) < 2 or (not winners.intersection(participants) and not tied):
             return
         rows = self.data.setdefault(self.season, {})
         for identity, nick in participants.items():
@@ -65,7 +66,7 @@ class Ledger:
             current[1] += 1
             if tied:
                 current[3] += 1
-            elif identity == winner:
+            elif identity in winners:
                 current[2] += 1
                 current[3] += 3
         self.save()

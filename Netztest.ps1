@@ -29,7 +29,7 @@ function Wait-EPostPeer($proc,[string]$name) {
     if (!$proc.WaitForExit(45000) -or $proc.ExitCode -ne 0) {throw "$name gescheitert, Code $($proc.ExitCode) in $dir"}
 }
 function Wait-EPostSignal([string]$file) {
-    foreach ($n in 1..300) {
+    foreach ($n in 1..625) {
         if(Test-Path (Join-Path $dir $file)){return}
         Start-Sleep -Milliseconds 40
     }
@@ -70,6 +70,9 @@ try {
         $leader=Start-EPostTestPeer ($prefix+'0')
         Wait-EPostSignal ($prefix+'Start.tmp')
         $crew=foreach($n in 1..($size-2)){Start-EPostTestPeer ($prefix+$n)}
+        if($size -eq 8){
+            $crew+=@(foreach($n in 1..16){Start-EPostTestPeer ("Rang"+$n)})
+        }
         Wait-EPostSignal ($prefix+'Eintritt.tmp')
         $late=Start-EPostTestPeer ($prefix+($size-1))
         Wait-EPostPeer $leader ($prefix+'Host')

@@ -12,7 +12,7 @@ void podium(){
     for(int i=0;i<4;i++)if(p[i].mode){
         if(desk::won(i))winners[wins++]=i;else losers[losses++]=i;
     }
-    bool extra=(rule==Royale||rule==Weekend)&&winner<0&&run.shift.field.rival>=0&&run.shift.field.rival<chairCount();
+    bool extra=(rule==Royale||rule==Weekend||rule==Contract)&&winner<0&&run.shift.field.rival>=0&&run.shift.field.rival<chairCount();
     float width=178+max(0,wins-1)*127;
     float base=243-41*rise;
     for(int j:{-1,1}){

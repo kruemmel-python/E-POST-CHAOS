@@ -18,8 +18,9 @@ void broken(int j,int id){
     if(kind==6)zone(x,514,86,10);
 }
 #include "retouren.hpp"
+#include "nachtbetrieb.hpp"
 void extras(int cycle){
-    if(stage>=29)shipment(cycle);
+    if(stage>=41)nightShift(cycle);else if(stage>=29)shipment(cycle);
     if(stage==19&&cycle%30==0)zone(hazardX(),531,104,10);
     if(stage==20&&!run.props[2]&&frame%75==0)fly(520+130*sin(frame*.025f),0,100,408);
     if(stage==21&&cycle<220)for(auto& f:p)if(f.hp&&f.ground<0)f.x+=1.55f;
@@ -36,6 +37,7 @@ void extras(int cycle){
     }
 }
 void surprise(){
+    if(ev>=150){nightEvent();return;}
     if(ev>=75){incident();return;}
     const bool start=evTime==330;
     switch(ev){

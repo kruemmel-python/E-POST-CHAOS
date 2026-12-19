@@ -23,7 +23,9 @@ NAME = "EPostServer.dll" if os.name == "nt" else "libepostserver.so"
 HERE = Path(__file__).resolve().parent
 PORT, LISTING = 47931, 47934
 PLAYERS = (1, 2, 3)
-WATCHERS = (4, 5)
+WATCHERS = (4, 5, *range(10,24))
+MASS = (0,1,2,3,6,7,8,9)
+VECTOR = ctypes.c_int * 8
 LIMIT = 16384
 
 
@@ -62,8 +64,9 @@ class Core:
         self.lib = ctypes.CDLL(str(path.resolve()))
         self.buf = ctypes.create_string_buffer(LIMIT)
         self.version, self.cast, self.arenas, self.rules = (self.lib.epc_count(i) for i in range(4))
-        if self.version != 10:
-            raise RuntimeError("Serverkern benötigt Protokoll 10.")
+        if self.version != 11:
+            raise RuntimeError("Serverkern benötigt Protokoll 11.")
+        self.lib.epc_mass_view.argtypes = [ctypes.c_void_p, ctypes.c_int]
         self.lib.epc_view.argtypes = [ctypes.c_int, ctypes.c_void_p, ctypes.c_int]
         self.lib.epc_cup.argtypes = [ctypes.c_void_p, ctypes.c_int]
 
@@ -103,6 +106,8 @@ class Peer:
     voice_at: float = 0
     voice_count: int = 0
     active: bool = True
+    ip: str = ""
+    muted: bool = False
     identity: str = ""
     pos: bytes = bytes(6)
     pos_at: float = 0
@@ -128,6 +133,17 @@ class Room:
         self.world_shown = False
         self.core = Core(args.kern)
         self.core.lobby(args)
+        self.players = MASS if args.acht else PLAYERS
+        if args.minimum > len(self.players):
+            raise ValueError("Für mehr als drei Spieler --acht verwenden.")
+        if args.acht and not self.core.lib.epc_mass_ok(args.modus):
+            raise ValueError("--acht unterstützt die Modi 0, 1, 2, 3, 46, 49 und 60.")
+        self.heroes = list(range(8))
+        self.teams = (args.teams if args.acht else "-"+args.teams).ljust(8,"-")
+        self.groups = (args.gruppen if args.acht else "0"+args.gruppen).ljust(8,"0")
+        self.bans, self.mutes = set(), set()
+        self.next_rules = 0
+        self.rules_stamp = None
         self.code = str(10000000 + secrets.randbelow(90000000))
         self.tag = str(10000 + secrets.randbelow(90000))
         self.suffix = b""
@@ -138,13 +154,47 @@ class Room:
             self.suffix = b"|" + pwd
         self.peers = {}
         self.claims = {}
+        self.reload_rules()
         self.attempts = []
         self.pending = 0
         self.phase = self.ready_at = self.result_at = self.last_status = 0
         self.public = bool(args.verzeichnis or args.lan)
         self.udp = None
 
+    def reload_rules(self):
+        path = self.args.moderation
+        if not path:
+            return
+        try:
+            stamp = path.stat().st_mtime_ns
+            if stamp == self.rules_stamp:
+                return
+            if path.stat().st_size>65536:
+                raise ValueError("Moderationsdatei zu groß")
+            actions = {"ban": set(), "mute": set()}
+            for line in path.read_text("utf-8-sig").splitlines():
+                line = line.partition("#")[0].strip()
+                if line:
+                    action, address = line.split()
+                    actions[action].add(str(ipaddress.IPv4Address(address)))
+            self.bans, self.mutes = actions["ban"], actions["mute"]
+            self.rules_stamp = stamp
+            for peer in list(self.peers.values()):
+                peer.muted = peer.ip in self.mutes
+                if peer.ip in self.bans:
+                    peer.active = False
+                    peer.send(b"!")
+                    peer.writer.close()
+            self.claims = {k:v for k,v in self.claims.items() if v[1].ip not in self.bans}
+        except (OSError, ValueError, KeyError) as err:
+            if self.rules_stamp is None:
+                raise ValueError("Moderationsdatei ungültig") from err
+            print("Moderation unverändert, Datei prüfen.", flush=True)
+
     def connect(self, peer, data):
+        if peer.ip in self.bans:
+            return False
+        peer.muted = peer.ip in self.mutes
         now = time.monotonic()
         if len(data) == 17 and data[:1] == b"R":
             claim = self.claims.pop(data[1:], None)
@@ -156,21 +206,27 @@ class Room:
             if peer.id in self.peers:
                 return False
         else:
-            watch = data.startswith(b"WATCH10-")
+            watch = data.startswith(b"WATCH11-")
             self.attempts = [at for at in self.attempts if now-at < 30]
             if len(self.attempts) >= 5 or (self.phase and not watch and not self.args.nachruecken):
                 return False
-            if not ((watch or data.startswith(b"EPOST10-")) and (
+            if not ((watch or data.startswith(b"EPOST11-")) and (
                     secrets.compare_digest(data[8:], self.code.encode() + self.suffix)
                     or self.public and secrets.compare_digest(data[8:], b"*"+self.suffix))):
                 self.attempts.append(now)
                 return False
             taken = set(self.peers) | {old.id for until, old in self.claims.values() if now < until}
-            peer.id = next((i for i in (WATCHERS if watch else PLAYERS) if i not in taken), -1)
+            peer.id = next((i for i in (WATCHERS[:self.args.zuschauer] if watch else self.players) if i not in taken), -1)
             if peer.id < 0:
                 return False
-            peer.hero = peer.id
-            if self.phase and not watch:
+            peer.hero = MASS.index(peer.id) if not watch else 0
+            if self.phase and not watch and self.args.acht:
+                peer.id = next((i for i in MASS if i not in taken and
+                                self.core.lib.epc_mass_seat(MASS.index(i),0) >= 0), -1)
+                if peer.id < 0 or self.phase == 3:
+                    return False
+                peer.hero = self.heroes[MASS.index(peer.id)]
+            elif self.phase and not watch:
                 for i in PLAYERS:
                     if i not in taken and self.core.lib.epc_live_seat(i, 0) >= 0:
                         peer.id = i
@@ -184,8 +240,11 @@ class Room:
         return True
 
     def place(self, peer):
-        if peer.id in PLAYERS:
-            side = self.args.teams[peer.id-1]
+        if self.args.acht:
+            if peer.id in MASS and not self.phase:
+                self.heroes[MASS.index(peer.id)] = peer.hero
+        elif peer.id in PLAYERS:
+            side = self.teams[peer.id]
             self.core.lib.epc_seat(peer.id, peer.hero, {"A": 0, "B": 1, "-": -1}[side])
 
     def voice(self, peer, data, now):
@@ -197,14 +256,14 @@ class Room:
         for other in self.peers.values():
             if other.id == peer.id:
                 continue
-            if max(peer.id, other.id) >= 4:
-                permitted = self.args.tribuene and min(peer.id, other.id) >= 4 and peer.route == other.route == 3
+            if peer.id in WATCHERS or other.id in WATCHERS:
+                permitted = self.args.tribuene and peer.id in WATCHERS and other.id in WATCHERS and peer.route == other.route == 3
             elif 2 in (peer.route, other.route):
-                groups = self.args.gruppen
+                groups = self.groups
                 permitted = (peer.route == other.route == 2 and
-                             groups[peer.id-1] == groups[other.id-1] != "0")
+                             groups[MASS.index(peer.id)] == groups[MASS.index(other.id)] != "0")
             elif 1 in (peer.route, other.route):
-                side = self.core.lib.epc_side
+                side = (lambda i: self.core.lib.epc_mass_seat(MASS.index(i),1)) if self.args.acht else self.core.lib.epc_side
                 permitted = side(peer.id) == side(other.id) != -1
             else:
                 permitted = True
@@ -222,10 +281,11 @@ class Room:
                 return False
             p.nick = msg[1:]
         elif op == b"V" and len(msg) == 321:
-            self.voice(p, msg, now)
-        elif op == b"T" and len(msg) == 2 and (n in (0, 3) if p.id >= 4 else n <= 2):
+            if not p.muted:
+                self.voice(p, msg, now)
+        elif op == b"T" and len(msg) == 2 and (n in (0, 3) if p.id in WATCHERS else n <= 2):
             p.route = n
-        elif p.id >= 4:
+        elif p.id in WATCHERS:
             return msg == b"W"
         elif op == b"I" and self.ladder and len(msg) == 33 and not self.phase:
             identity = self.ladder.enroll(msg[1:])
@@ -241,6 +301,8 @@ class Room:
             if not self.phase and now-p.pos_at >= .032:
                 p.pos, p.pos_at = msg[1:], now
         elif op == b"B" and len(msg) == 10:
+            if self.args.acht:
+                return False
             self.core.lib.epc_vote(p.id, *struct.unpack("<iiB", msg[1:]))
         elif len(msg) != 2:
             return False
@@ -268,9 +330,10 @@ class Room:
 
     async def accept(self, reader, writer):
         peer = Peer(writer)
+        peer.ip = writer.get_extra_info("peername")[0]
         self.pending += 1
         try:
-            if self.pending > 12:
+            if self.pending > 36:
                 return
             while True:
                 async with asyncio.timeout(10):
@@ -286,7 +349,7 @@ class Room:
             self.pending -= 1
             if self.peers.get(peer.id) is peer:
                 del self.peers[peer.id]
-                if peer.id in PLAYERS:
+                if not self.args.acht and peer.id in PLAYERS:
                     self.core.lib.epc_seat(peer.id, -1, -1)
                 if peer.active and (self.phase or peer.id in WATCHERS):
                     self.claims[peer.token] = time.monotonic()+20, peer
@@ -294,36 +357,54 @@ class Room:
 
     def status(self, now, afk):
         aux = b"D" + bytes([self.args.tribuene, 1, 0, bool(self.suffix)]) + sized(self.tag.encode())
-        roster = b"L"+bytes([self.public, self.args.bereit, sum(i>=4 for i in self.peers)])
-        for i in range(6):
+        roster = b"L"+bytes([self.public, self.args.bereit, sum(i in WATCHERS for i in self.peers)])
+        for i in range(24):
             p = self.peers.get(i)
             if i < 4:
                 roster += (struct.pack("<BBH", p.ready, p.vote, p.ping) if p else bytes([int(i == 0), 0, 0, 0]))
-            group = int(self.args.gruppen[i-1]) if i in PLAYERS else 0
+            group = int(self.groups[MASS.index(i)]) if i in MASS else 0
             aux += sized(p.nick if p else b"Server" if not i else b"")
             aux += struct.pack("<BBH", group, bool(afk & (1<<i)), p.jitter if p else 0)
             if i < 4:
-                aux += bytes([{"-": 0, "A": 1, "B": 2}[self.args.teams[i-1]] if i else 0])
+                aux += bytes([{"-": 0, "A": 1, "B": 2}[self.teams[i]]])
         aux += self.core.bracket()
         for p in self.peers.values():
             p.send(roster)
             p.send(aux)
             if self.ladder:
                 p.send(self.ladder.packet())
-            if p.id < 4 and now-p.sent >= 1.2:
+            if p.id in self.players and now-p.sent >= 1.2:
                 p.seq, p.sent = p.seq % 255 + 1, now
                 p.send(b"Q"+bytes([p.seq]))
         if self.udp and (not self.phase or self.args.nachruecken):
-            advert = b"EP10"+bytes([self.args.modus, self.args.arena, 3-sum(i<4 for i in self.peers)])
-            advert += self.tag.encode() + bytes([bool(self.suffix), self.args.region, 2 if self.phase else 0])
+            advert = b"EP11"+bytes([self.args.modus, self.args.arena, len(self.players)-sum(i in self.players for i in self.peers)])
+            advert += self.tag.encode() + bytes([bool(self.suffix), self.args.region, int(self.args.acht)+(2 if self.phase else 0)])
             if self.args.verzeichnis:
                 self.udp.sendto(advert, (str(self.args.verzeichnis), LISTING))
             if self.args.lan:
                 self.udp.sendto(advert, ("255.255.255.255", 47932))
 
+    def large_packet(self, afk):
+        data = bytearray(b"J"+bytes((1, bool(self.phase), 0, 1, self.args.modus, self.args.arena, self.args.nachruecken)))
+        for j, i in enumerate(MASS):
+            p = self.peers.get(i)
+            data.extend((bool(p),self.heroes[j],bool(afk & (1<<i)),"-AB".index(self.teams[j])))
+            if j >= 4:
+                data.extend(sized(p.nick if p else b""))
+                data.extend(struct.pack("<BHH", int(self.groups[j]), p.ping if p else 0, p.jitter if p else 0))
+        if self.phase:
+            size = self.core.lib.epc_mass_view(self.core.buf, LIMIT)
+            if not size:
+                raise RuntimeError("Fehlendes Netzbild im Großkampf")
+            data.extend(self.core.buf.raw[:size])
+        return bytes(data)
+
     def step(self, now):
+        if now>=self.next_rules:
+            self.reload_rules()
+            self.next_rules = now+2
         self.claims = {token: claim for token, claim in self.claims.items() if claim[0] > now}
-        active = [p for p in self.peers.values() if p.id in PLAYERS]
+        active = [p for p in self.peers.values() if p.id in self.players]
         afk = 0
         if not self.phase:
             if now-self.last_pos >= .065:
@@ -331,7 +412,7 @@ class Room:
                 world = [bytes(6)]*8
                 for peer in active:
                     if now-peer.pos_at < 1.1:
-                        world[peer.id] = peer.pos
+                        world[MASS.index(peer.id)] = peer.pos
                 visible = any(point[0] for point in world)
                 if visible or self.world_shown:
                     for peer in self.peers.values():
@@ -351,10 +432,17 @@ class Room:
                                 self.place(p)
                     for p in active:
                         p.activity = now
-                    if not self.core.lib.epc_prepare(self.args.turnier, self.args.nachruecken):
-                        raise RuntimeError("Fehler bei der Turniervorbereitung")
-                    self.core.lib.epc_begin(secrets.randbits(31))
-                    mask = self.core.lib.epc_controllers(1)
+                    if self.args.acht:
+                        mask = sum(1<<p.id for p in active)
+                        seats = sum(1<<MASS.index(p.id) for p in active)
+                        sides = VECTOR(*("-AB".index(ch)-1 for ch in self.teams))
+                        if not self.core.lib.epc_mass_begin(VECTOR(*self.heroes),sides,seats):
+                            raise RuntimeError("Ungültige Regeln für acht Plätze")
+                    else:
+                        if not self.core.lib.epc_prepare(self.args.turnier, self.args.nachruecken):
+                            raise RuntimeError("Fehler bei der Turniervorbereitung")
+                        self.core.lib.epc_begin(secrets.randbits(31))
+                        mask = self.core.lib.epc_controllers(1)
                     self.entrants = {p.id: (p.identity, p.nick) for p in active if p.identity and mask & (1<<p.id)}
                     self.phase = 1
             else:
@@ -370,21 +458,31 @@ class Room:
                     p.vote = 0
                     self.place(p)
         else:
-            keys = [1]*3
+            keys = [1]*(8 if self.args.acht else 3)
             for p in active:
-                if now-p.input_at < .35:
+                grace = min(.24, .1+(p.jitter*2+p.ping/4)/1000)
+                if now-p.input_at < .25+grace:
                     # The next seven local bits carry the last individual packet for
                     # short hold gaps. They never come directly from the wire.
-                    keys[p.id-1] = p.keys | (p.latest << 7 if now-p.input_at < .10 else 0)
+                    keys[MASS.index(p.id) if self.args.acht else p.id-1] = p.keys | (p.latest << 7 if now-p.input_at < grace else 0)
                 p.keys &= ~28
                 if now-p.activity > 45:
                     afk |= 1<<p.id
-            afk &= self.core.lib.epc_controllers(1)
-            self.phase = self.core.lib.epc_step(*keys, afk)
-            if self.phase == 3 and self.ladder:
-                winner = self.core.lib.epc_winner()
-                champion = self.entrants.get(winner, ("", b""))[0]
-                self.ladder.finish(dict(self.entrants.values()), champion, winner == -1)
+            if self.args.acht:
+                mask = sum(1<<MASS.index(p.id) for p in active if not afk&(1<<p.id))
+                winners = self.core.lib.epc_mass_step(VECTOR(*keys),mask)
+                if winners:
+                    self.phase = 3
+                    if self.ladder:
+                        champs = {entry[0] for i,entry in self.entrants.items() if winners & (1<<MASS.index(i))}
+                        self.ladder.finish(dict(self.entrants.values()), champs, winners == 255)
+            else:
+                afk &= self.core.lib.epc_controllers(1)
+                self.phase = self.core.lib.epc_step(*keys, afk)
+                if self.phase == 3 and self.ladder:
+                    winner = self.core.lib.epc_winner()
+                    champion = self.entrants.get(winner, ("", b""))[0]
+                    self.ladder.finish(dict(self.entrants.values()), champion, winner == -1)
             if not active and not self.claims:
                 self.phase = 3
                 self.result_at = now-7
@@ -393,8 +491,9 @@ class Room:
             self.last_status = now
             self.status(now, afk)
         if self.phase or status:
+            image = self.large_packet(afk) if self.args.acht else None
             for p in self.peers.values():
-                p.send(self.core.snapshot(p.id), True)
+                p.send(image or self.core.snapshot(p.id), True)
 
     async def run(self):
         if self.public:
@@ -428,7 +527,10 @@ def options():
     p.add_argument("--gruppen", default="000")
     p.add_argument("--region", type=int, choices=range(7), default=0)
     p.add_argument("--nachruecken", action="store_true")
-    p.add_argument("--turnier", type=int, choices=(4, 8, 16, 32), default=0)
+    p.add_argument("--turnier", type=int, choices=(4, 8, 16, 32, 64), default=0)
+    p.add_argument("--acht", action="store_true")
+    p.add_argument("--zuschauer", type=int, choices=range(17), default=16)
+    p.add_argument("--moderation", type=Path)
     p.add_argument("--rangliste", type=Path)
     p.add_argument("--saison", default=time.strftime("%Y-%m"))
     p.add_argument("--modus", type=int, default=0)
@@ -436,7 +538,7 @@ def options():
     p.add_argument("--leben", type=int, default=3)
     p.add_argument("--sekunden", type=int, default=90)
     p.add_argument("--ki", type=int, default=1)
-    p.add_argument("--minimum", type=int, choices=(1, 2, 3), default=1)
+    p.add_argument("--minimum", type=int, choices=range(1,9), default=1)
     p.add_argument("--wartezeit", type=int, choices=range(2, 121), default=12, metavar="2-120")
     p.add_argument("--kern", type=Path, default=HERE / NAME)
     p.add_argument("--openssl", default="openssl")
@@ -445,8 +547,9 @@ def options():
 
 async def main():
     args = options().parse_args()
-    if len(args.teams)!=3 or set(args.teams)-set("AB-") or len(args.gruppen)!=3 or set(args.gruppen)-set("0123"):
-        raise ValueError("Drei Teamzeichen aus AB- und drei Gruppennummern aus 0123 angeben.")
+    size = 8 if args.acht else 3
+    if len(args.teams)>size or set(args.teams)-set("AB-") or len(args.gruppen)>size or set(args.gruppen)-set("0123"):
+        raise ValueError("Teams aus AB- und Gruppennummern aus 0123 angeben.")
     address = args.adresse or args.bind
     if not int(address):
         raise ValueError("Bitte mit --adresse die erreichbare IPv4 angeben.")
@@ -455,7 +558,7 @@ async def main():
         ctx, pin = context(*certificate(Path(folder), args.openssl))
     server = await asyncio.start_server(room.accept, str(args.bind), PORT, ssl=ctx, ssl_handshake_timeout=6)
     async with server:
-        write_invite(args.einladung, f"EPOST10|{address}|47931|{room.code}|{pin}")
+        write_invite(args.einladung, f"EPOST11|{address}|47931|{room.code}|{pin}")
         print(f"Spielserver bereit. Einladung privat teilen. Strg+C beendet den Server.", flush=True)
         try:
             await room.run()

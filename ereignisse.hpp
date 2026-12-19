@@ -15,6 +15,7 @@ void (*listener)(const Event&)=nullptr;
 void (*audit)(const Event&)=nullptr;
 void (*learner)(const Event&)=nullptr;
 struct Line {
+    int starts=0,specials=0,breaks=0,tumbles=0,given=0,received=0,best=0,series=0,lastHit=-100;
     int life=0,rest=0,streak=0,counters=0,blocks=0,hit=0;
     int recent[4]{},reply[4]{},stress[60]{},head=0;
     int masks[4]{},returns[4]{};
@@ -45,6 +46,7 @@ Event make(int a,int v,Effect type,const Missile* m=nullptr){
 void observe(Event e){if(listener)listener(e);if(audit)audit(e);if(learner)learner(e);}
 void start(int i,Move move){
     Line& s=sheet.line[i];
+    if(move>=Punch&&move<=Ultimate){++s.starts;s.specials+=move==Skill||move==Ultimate;}
     s.move=move;int n=++s.serial%4;
     s.masks[n]=s.returns[n]=0;
     if(move!=Rescue&&move!=Object)s.rest=0;
@@ -61,8 +63,8 @@ void contact(Event e){
         }
         b.signal=2;b.when=frame;return;
     }
-    if(e.effect==Broken){b.signal=6;b.when=frame;return;}
-    b.streak=0;
+    if(e.effect==Broken){++b.breaks;b.signal=6;b.when=frame;return;}
+    b.streak=0;b.received+=e.damage;
     if(i<0)return;
     Line& a=sheet.line[i];int k=p[i].k;
     bool counter=a.reply[j]>=frame&&a.reply[j]>0;
@@ -72,7 +74,9 @@ void contact(Event e){
     if(group>=3)radio::joke(radio::Crowd);
     int cue=e.move==Ultimate?7:counter?5:e.move==Throw?4:e.move==Heavy?3:1;
     b.signal=b.when==frame?max(b.signal,cue):cue;b.when=frame;
-    ++a.hit;
+    ++a.hit;a.given+=e.damage;
+    a.series=frame-a.lastHit<75?a.series+1:1;a.lastHit=frame;
+    a.best=max(a.best,a.series);
     if(e.move==Punch)a.entry=true;
     if(e.move!=Skill||!e.serial||a.serial-e.serial>=4)return;
     int n=e.serial%4;
@@ -108,7 +112,7 @@ void lost(int i){
     if(a>=0&&p[a].k==2&&e.move==Skill&&e.projectile==0&&e.back)sheet.line[a].master=true;
     b.life=b.rest=b.streak=b.head=0;
     std::fill_n(b.reply,4,0);std::fill_n(b.recent,4,0);
-    if(a<0)radio::joke(radio::Accident);
+    if(a<0){++b.tumbles;radio::joke(radio::Accident);}
     if(e.eliminated){
         if(!radio::first){radio::first=true;radio::joke(radio::Out);}
         sheet.decisive=sheet.lastOut==frame?-1:a;

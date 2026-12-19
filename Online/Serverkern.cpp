@@ -38,6 +38,7 @@ int knockback(int stress,int power,int weight){
 #include "kampf.hpp"
 #include "simulation.hpp"
 #include "netzbild.hpp"
+#include "gross.hpp"
 // No local playback devices on a dedicated host.
 void tone(float,float,float,float){}
 #ifdef _WIN32
@@ -61,7 +62,7 @@ SERVER_API int epc_controllers(int original){
 SERVER_API int epc_lobby(int kind,int map,int difficulty,int lives,int seconds){
     if(kind<0||kind>=RuleCount||map<0||map>=arenaCount||difficulty<0||difficulty>14||
        lives<1||lives>9||seconds<30||seconds>180)return 0;
-    reserved=0;scene=Lobby;opt={};opt.rule=kind;opt.stage=map;opt.lives=lives;opt.seconds=seconds;
+    gross::stop();reserved=0;scene=Lobby;opt={};opt.rule=kind;opt.stage=map;opt.lives=lives;opt.seconds=seconds;
     opt.difficulty=difficulty;opt.expanded=true;opt.modern=true;chapter=0;cpuShow=false;modi::preview=false;
     for(int i=0;i<4;i++){slot[i]=i;mode[i]=i?0:3;assignedSquad[i]=-1;}
     return 1;
@@ -86,7 +87,7 @@ SERVER_API int epc_live_seat(int i,int replace){
 SERVER_API int epc_prepare(int size,int substitutes){
     if(scene!=Lobby)return 0;
     if(size){
-        if(opt.rule!=Cup||(size!=4&&size!=8&&size!=16&&size!=32))return 0;
+        if(opt.rule!=Cup||(size!=4&&size!=8&&size!=16&&size!=32&&size!=64))return 0;
         auto& table=modi::file().cup;
         if(table.size!=size||table.complete())modi::seedCup(table,size);
     }
@@ -113,7 +114,7 @@ SERVER_API int epc_vote(int i,int round,int key,int action){
     council::accept(i,round,key,action);return 1;
 }
 SERVER_API int epc_view(int recipient,char* buffer,int capacity){
-    if(recipient<1||recipient>5||!buffer||capacity<1)return 0;
+    if(recipient<1||recipient>23||!buffer||capacity<1)return 0;
     auto view=online::makeView(recipient);
     if(view.size()>size_t(capacity))return 0;
     std::memcpy(buffer,view.data(),view.size());return int(view.size());
@@ -121,9 +122,39 @@ SERVER_API int epc_view(int recipient,char* buffer,int capacity){
 
 SERVER_API int epc_cup(char* data,int capacity){
     auto& cup=modi::file().cup;
-    if(opt.rule!=Cup||!cup.size||cup.size>32||capacity<129||!data)return 0;
+    if(opt.rule!=Cup||!cup.size||cup.size>64||capacity<257||!data)return 0;
     online::Writer w;w.byte(cup.size);w.byte(cup.played);
     for(int i=0;i<cup.size;i++){w.byte(cup.role[i]);w.byte(cup.desk[i]+2);}
     for(int i=0;i<cup.size+cup.played;i++)w.byte(cup.field[i]);
     std::memcpy(data,w.data.data(),w.data.size());return int(w.data.size());
+}
+
+SERVER_API int epc_mass_ok(int kind){return gross::supports(kind);}
+SERVER_API int epc_mass_begin(const int* heroes,const int* teams,int mask){
+    if(!heroes||!teams||!gross::supports(opt.rule))return 0;
+    bool humans[8]{};
+    for(int i=0;i<8;i++)humans[i]=(mask&(1<<i))!=0;
+    gross::begin(heroes,humans,opt.rule,opt.stage,opt.lives,opt.seconds,teams);
+    return 1;
+}
+SERVER_API int epc_mass_step(const int* actions,int mask){
+    Keys input[8]{};
+    for(int i=0;i<8;i++){
+        gross::human(i,(mask>>i)&1);
+        input[i]=online::unpack(actions[i]&127);
+    }
+    gross::tick(input);
+    return gross::winnerMask();
+}
+SERVER_API int epc_mass_seat(int i,int query){
+    if(i<0||i>7||!gross::active())return -1;
+    auto& a=gross::state.seats[i];
+    if(query==1)return gross::sided()?gross::state.team[i]:-1;
+    return a.hp?a.k:-1;
+}
+SERVER_API int epc_mass_view(char* dst,int capacity){
+    if(!gross::active()||!dst)return 0;
+    online::Writer out;gross::write(out);
+    if(out.data.size()>size_t(capacity))return 0;
+    std::memcpy(dst,out.data.data(),out.data.size());return int(out.data.size());
 }

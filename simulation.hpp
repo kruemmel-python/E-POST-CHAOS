@@ -98,6 +98,22 @@ void finisher(int i){
         case 45:if(!age)for(int d:{-1,1})fire(x-130*d,y,644.f*d,0,54,52);break;
         case 46:if(age<13)wave(i,125+age*9,26,144,true);break;
         case 47:if(!age)for(int d:{-1,1})for(int n=-1;n<=1;n++)fire(x,y-n*41,741.f*d,n*95.f,51,54);break;
+        case 48:if(!age)for(int d:{-1,1})for(int n=-1;n<=1;n++)fire(x,y,762*d,n*169,44,66);break;
+        case 49:if(age<13){f.guarding=f.block<64;wave(i,143+age*6,24,139,true);}break;
+        case 50:if(age<15){f.vx=f.face*739;wave(i,119,27,141);}break;
+        case 51:if(!age)for(int n=-3;n<=3;n++)fire(x+n*79,y-186,0,517+n*23,47,69);break;
+        case 52:if(!age)for(int d:{-1,1})fire(x+d*172,y,-d*758,-56,57,70);break;
+        case 53:if(age==6)wave(i,258,25,148);break;
+        case 54:if(!age)for(int n=-2;n<=2;n++)fire(x,y-14*n,772*f.face,n*91,50,72);break;
+        case 55:if(age<13)wave(i,86+age*13,25,141,true);break;
+        case 56:if(!age)for(int d:{-1,1})for(int n:{0,1})fire(x+d*193,y-75*n,-d*779,92*n,49,74);break;
+        case 57:if(!age)for(int d:{-1,1})for(int j=-1;j<3;j++)fire(x,y-37*j,959*d,0,34,75);break;
+        case 58:if(!age)for(int d:{-1,1})fire(x,y-6,742*d,0,45,76);break;
+        case 59:if(age==8)wave(i,274,28,149,true);break;
+        case 60:if(age<14){f.vy=-280;f.ground=-1;wave(i,121+age*5,26,143,true);}break;
+        case 61:if(!age)for(int d:{-1,1})for(int n:{-1,0,1})fire(x,y-57*n,787*d,96*n,45,79);break;
+        case 62:if(!age)for(int d:{-1,1})for(int n:{0,1})fire(x,y-69*n,817*d,92*n,42,80);break;
+        case 63:if(age<14)wave(i,118+age*11,26,145,true);break;
         case 32:
             if(!age)for(int d:{-1,1})for(int j=-1;j<=1;j++)fire(x,y+j*64,d*705.f,-j*70.f,44,31);
             break;
@@ -113,6 +129,7 @@ void movePlayer(int i,Keys key){
         if(key.guard)labActions[9]++;
     }
 #endif
+    if(rule==Ghosts&&!f.hp&&f.mode){modi::guideGhost(i,key);return;}
     if(!f.hp)return;
     if(modi::drive(i,key))return;
     if(f.wait){if(!--f.wait)spawn(i,false);return;}
@@ -146,13 +163,14 @@ void movePlayer(int i,Keys key){
         }
     }
     if(free&&key.guard&&key.jump&&f.ground>0){
+        if(opt.modern)f.phasing=8;
         f.ground=-1;f.y+=5;f.vy=160;key.jump=key.guard=false;
     }
     f.guarding=free&&key.guard&&f.block<90&&f.ground>=0;
     if(f.guarding){
         f.block++;
         if(key.move){f.roll=15;f.dodge=3;f.vx=key.move*540;f.block+=19;f.guarding=false;}
-        if(f.block>=90){f.stun=32;f.guarding=false;burst(f.x,f.y-75,red,"PAUSE!");}
+        if(f.block>=90){if(opt.modern){f.fatigue=47;desk::contact(desk::make(-1,i,desk::Broken));}f.stun=32;f.guarding=false;burst(f.x,f.y-75,red,"PAUSE!");}
     }else if(!key.guard)f.block=max(0,f.block-2);
     if(!f.stun&&!f.roll && f.move!=2){
         float speed=roles[f.k].speed*(f.buff==0?1.5f:1.f)*(ev==3&&evTime>0&&evTime<=330?1.55f:1.f)*(f.glitch?.55f:1.f);
@@ -185,7 +203,7 @@ void movePlayer(int i,Keys key){
                     if(opt.modern&&!f.joined&&f.finishMode)technique::alternate(i,true);
                     if(f.move==technique::IDE)f.ideTime=240;
                     f.attack=42;f.cd=68;f.inv=max(f.inv,18);
-                    if(f.move!=technique::Encore)burst(f.x,f.y-75,gold,f.joined?"TEAM-FINALE!":f.move==technique::IDE?"KR-IDE":finals[f.k],34);
+                    if(f.move!=technique::Encore)burst(f.x,f.y-75,gold,f.joined?duo::name(f.tandem):f.move==technique::IDE?"KR-IDE":finals[f.k],34);
                     if(f.k==devId&&f.move==6)for(int d:{-1,1})shots.push_back({f.x+d*34,f.y-45,1120.f*d,0,i,65,d<0?8:9});
                 }
                 else if(opt.modern&&f.skillMode)technique::alternate(i,false);
@@ -224,11 +242,13 @@ void movePlayer(int i,Keys key){
     f.x+=std::round(travel*4096)/4096;
     f.y+=f.vy*dt;f.ground=-1;
     for(int j=3;j>=0;j--){
+        if((f.phasing&&j>0)||!modi::floorReady(j,f.x))continue;
         auto d=decks[j];
         if(f.x>=d.x-6 && f.x<=d.x+d.w+6 && prev<=d.y && f.y>=d.y && f.vy>=0){
             f.y=d.y;f.vy=0;f.ground=j;f.jumps=f.buff==3?3:2;f.rescue=true;break;
         }
     }
+    if(customSession&&studioFloor)studioFloor(i,prev);
     if(f.x< -48||f.x>1328||f.y>724||f.y< -130){
         burst(clamp(f.x,100.f,1180.f),clamp(f.y,120.f,570.f),tags[i],"AUSGESTEMPELT!",46);
         fall(i);shake=16;tone(530,36,.42f,.23f);
@@ -339,6 +359,7 @@ void tick(Keys* input){
         int damage=s.kind>=10?technique::damage(s):s.kind==2?7:s.kind==4?17:s.kind==6?16:s.kind==7?22:(s.kind==1||s.kind==3)&&s.origin==desk::Skill?(opt.modern?14:13):11;
         objectiveHit(s.owner,s.x,s.y,27,25,damage,s.mask);
         for(int i=0;i<4;i++)if(enemy(i,s.owner)&&active(i)&&!(s.mask&(1<<i))&&abs(p[i].x-s.x)<42+grow&&abs(p[i].y-50-s.y)<55+grow){
+            if(opt.modern&&!modi::onWheels()&&technique::intercept(i,s))break;
             // A fan of toner is a single volley per target.
             if(s.kind==5||s.kind==7||s.kind>=10){
                 bool spent=false;
@@ -347,7 +368,7 @@ void tick(Keys* input){
                 }
                 if(spent)continue;
             }
-            hit(i,s.kind==2?sign(p[i].x-640):s.vx==0?sign(p[i].x-(s.owner<0?640.f:p[s.owner].x)):sign(s.vx),damage,s.kind>=10?technique::force(s):damage>=16?121:s.kind==2?66:94,false,s.owner,false,s.kind==3||s.kind==29||s.kind==54,&s);
+            hit(i,s.kind==2?sign(p[i].x-640):s.vx==0?sign(p[i].x-(s.owner<0?640.f:p[s.owner].x)):sign(s.vx),damage,s.kind>=10?technique::force(s):damage>=16?121:s.kind==2?66:94,false,s.owner,false,s.kind==3||s.kind==29||s.kind==54||s.kind==76,&s);
             s.mask|=1<<i;if(s.kind==2)s.life=0;
         }
     }

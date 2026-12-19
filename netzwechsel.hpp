@@ -5,10 +5,10 @@ struct Standby {
     int seat=0,hidden=0,mask=0,left=0,right=1,challenge=0;
     bool running=false,big=false,enabled=false;
     string token,image;
-    Claim slots[10]{};
+    Claim slots[endpointCount]{};
     modi::Bracket cup{};
     Options options{};
-    int group[10]{},squad[4]{};
+    int group[endpointCount]{},squad[4]{};
 } backup,migrating;
 Uint64 waitForGuests=0;
 bool specialCup=false;
@@ -63,7 +63,7 @@ bool receiveSuccessor(const string& packet){
         if(o.seconds>10800)return false;
         fresh.hidden=in.byte(3);fresh.mask=in.byte(15);fresh.left=in.byte(3);fresh.right=in.byte(3);
         fresh.challenge=in.word();
-        for(int i=in.byte(9);i;i=in.byte(9)){
+        for(int i=in.byte(endpointCount-1);i;i=in.byte(endpointCount-1)){
             auto& c=fresh.slots[i];
             if(i==id||!c.key.empty())return false;
             c.key=ticketBytes(in);c.path=in.byte(AudienceVoice);
@@ -77,12 +77,12 @@ bool queueTransfer(){
     bool promote=nextHost==server.id;
     if(promote&&(!standby||successorPin!=standbyPin))return false;
     if(!promote&&successorIP.starts_with("127.")&&!address.starts_with("127."))return false;
-    transfer={true,promote,viewer,successorIP,successorPin,successorCode,opt,server.id>=6?fleetRole[playerIndex()]:slot[seat],0};
+    transfer={true,promote,viewer,successorIP,successorPin,successorCode,opt,extended(server.id)?fleetRole[playerIndex()]:slot[seat],0};
     migrating=backup;migrating.seat=nextHost;migrating.big=gross::active();migrating.enabled=large;
     migrating.running=migrating.big||scene==Round||scene==Pause;
     if(promote){
         migrating.cup=bracket;
-        for(int i=0;i<10;i++)migrating.group[i]=badge[i].group;
+        for(int i=0;i<endpointCount;i++)migrating.group[i]=badge[i].group;
         std::copy_n(assignedSquad,4,migrating.squad);
         if(migrating.running||large)migrating.image=large?largeView():makeView();
     }
@@ -114,7 +114,7 @@ bool restoreMatch(const Standby& b){
     }
     std::copy_n(b.squad,4,assignedSquad);
     badge[0].group=b.group[b.seat];auto now=SDL_GetTicks();
-    for(int i=1;i<10;i++)if(i!=b.seat&&!b.slots[i].key.empty()){
+    for(int i=1;i<endpointCount;i++)if(i!=b.seat&&!b.slots[i].key.empty()){
         auto& c=claims[i];c=b.slots[i];c.until=now+20000;c.mode=3;c.group=b.group[i];c.round=desk::sheet.id;
         c.role=audience(i)?0:i<4?slot[i]:fleetRole[indexOf(i)];
     }

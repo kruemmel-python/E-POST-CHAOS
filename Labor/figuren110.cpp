@@ -27,10 +27,10 @@ int main(){
         wall{1,true,false,true,true},stack{0,true,false,true,false,true},leak{1,true,false,true,false,true},
         debug{0,false,true,true,false,true},merge{1,false,true,true,false,true},kr{0,true,true,true},
         transform{0,true,true,false,true},hold{0,false,false,true,false,true};
-    static_assert(castSize==48);
+    static_assert(castSize==64);
     for(int role=0;role<castSize;role++){
         resetFight();p[1].k=role;advanceSteps(1,copy);
-        verify(p[0].move==role+2+(role>=4)+2*(role>=11)+6*(role>=21)+20*(role>=33)&&p[0].k==devId&&
+        verify(p[0].move==role+2+(role>=4)+2*(role>=11)+6*(role>=21)+20*(role>=33)+23*(role>=48)&&p[0].k==devId&&
             desk::sheet.line[0].move==desk::Skill,"Kopie von "+roles[role].name);
     }
     resetFight();advanceSteps(1,close);advanceSteps(5);
@@ -103,9 +103,17 @@ int main(){
         }
     }
     reverseOrder=false;
-    resetFight(2);advanceSteps(2,{},hitKey);advanceSteps(2,guard);
+    // The original counter remains available under classic rules.
+    resetFight(2);opt.modern=false;advanceSteps(2,{},hitKey);advanceSteps(2,guard);
     verify(p[0].parry>0&&!p[0].stress,"Perfekter Block");
     advanceSteps(1,hitKey);advanceSteps(3);verify(p[0].move==Riposte&&p[1].stress==14,"Konter");
+    for(int delay:{0,2,3,6}){
+        resetFight(2);advanceSteps(2,{},hitKey);advanceSteps(2,guard);
+        verify(p[0].parry==15&&!p[0].stress,"Modernes Zeitfenster");
+        advanceSteps(delay);advanceSteps(1,hitKey);advanceSteps(3);
+        verify(p[0].move==Riposte&&p[1].stress==(delay<3?17:14),
+               "Konter nach "+to_string(delay)+" Schritten");
+    }
     resetFight(2);advanceSteps(3,{},hitKey);advanceSteps(1,{1,false,false,false,true});
     verify(p[0].parry>0&&p[0].roll>0&&!p[0].stress,"Perfekte Rolle");
     resetFight(2);advanceSteps(32,hold);verify(p[0].held==32&&!p[1].stress,"Spezial laden");
@@ -184,7 +192,7 @@ int main(){
         verify(left!=right&&left>=0&&right>=0&&left<castSize&&right<castSize&&pairs.insert({min(left,right),max(left,right)}).second,
             "Einmalige Ligapaarung "+to_string(n));
     }
-    verify(pairs.size()==1128,"Vollständiger Ligaspielplan");
+    verify(pairs.size()==2016,"Vollständiger Ligaspielplan");
     {std::ofstream corrupt(original);corrupt<<"EPC_ACADEMY_1 1 55555\n";}
     auto size=fs::file_size(original);
     a::load();verify(a::damaged&&!a::save()&&fs::file_size(original)==size,"Defektes KI-Profil bleibt erhalten");

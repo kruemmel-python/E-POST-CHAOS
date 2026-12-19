@@ -74,10 +74,14 @@ bool valid(const Layout& keys){
     return true;
 }
 void load(){
-    std::ifstream in(file);Layout keys{};string header;
-    if(!(in>>header)||header!="EPOST_KEYS_1")return;
-    for(int& k:keys)if(!(in>>k))return;
-    if(valid(keys))current=keys;
+    auto decode=[](){
+        std::ifstream in(file);Layout keys{};string header;
+        if(!(in>>header)||header!="EPOST_KEYS_1")return false;
+        for(int& k:keys)if(!(in>>k))return false;
+        if(!valid(keys)||in>>header)return false;
+        current=keys;return true;
+    };
+    if(!decode()&&!file.empty()&&preferencesBackup::recover(file))decode();
 }
 bool save(){
     if(!valid(draft)){hint="Belegung ungültig. Bitte Tasten prüfen.";return false;}
@@ -90,6 +94,7 @@ bool save(){
             hint="Speichern fehlgeschlagen. Prüfe deinen Profilordner.";return false;
         }
     }
+    if(!file.empty())preferencesBackup::remember(file);
     current=draft;visible=waiting=false;
     info(file.empty()?"Tasten für diese Sitzung übernommen":"Tasten gespeichert");return true;
 }

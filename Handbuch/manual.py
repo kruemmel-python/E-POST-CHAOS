@@ -14,7 +14,7 @@ for font,name in zip('TBHIMR',['impact','segoeuib','seguibl','segoeuiz','consola
  fm.registerFont(TTFont(font,'C:/Windows/Fonts/'+name+'.ttf'))
 W,H=480,679
 c=canvas.Canvas(str(out),pagesize=(W,H),pageCompression=1)
-c.setTitle('E-POST CHAOS | Spielanleitung 1.2.0')
+c.setTitle('E-POST CHAOS | Spielanleitung 1.3.0')
 c.setAuthor('Ralf Krümmel')
 c.setSubject('Feierabend oder Eskalation! • Windows x64')
 c.setViewerPreference('DisplayDocTitle','true')
@@ -81,13 +81,13 @@ def page(ch,title,tag='',dark=False):
  box(0,0,W,H,bg)
  if n==1:return
  box(0,0,W,7,Y);sl(-12,7,215,24,Y);txt(ch.upper(),25,12,11,'H',K,171)
- txt('E-POST CHAOS   /   1.2.0',454,13,10.5,'M',ink,None,'r')
+ txt('E-POST CHAOS   /   1.3.0',454,13,10.5,'M',ink,None,'r')
  txt(title.upper(),25,43,38,'T',ink,428)
  if tag:txt(tag,27,84,11.2,'I',G if dark else D,428)
  box(24,640,432,1.3,ink)
  txt('INHALT',26,651,10,'H',ink);link(2,20,643,70,30)
  if n>2:txt('<  ZURÜCK',130,651,10,'B',ink);link(n-1,116,643,90,30)
- if n<115:txt('WEITER  >',266,651,10,'B',ink);link(n+1,254,643,90,30)
+ if n<156:txt('WEITER  >',266,651,10,'B',ink);link(n+1,254,643,90,30)
  sl(396,642,52,37,Y);txt('%02d'%n,425,648,19,'T',K,None,'c')
 def word(s,x,y,z,q):
  for off,col in ((-5,K),(0,q)):
@@ -96,7 +96,7 @@ def word(s,x,y,z,q):
   c.setFont('T',z);c.drawString(x,y+off,s)
 page('','Spielanleitung')
 box(0,0,480,679,Y);rays(244,357,'#FFB91B');dots(5,9,'#DC8512');dots(369,517,'#CD7416')
-sl(126,19,221,24,K);txt('WINDOWS   /   VERSION 1.2.0',240,25,11,'H',Y,None,'c')
+sl(126,19,221,24,K);txt('WINDOWS   /   VERSION 1.3.0',240,25,11,'H',Y,None,'c')
 c.saveState();c.translate(21,H-142);c.rotate(3)
 z=423/fm.stringWidth('E-POST CHAOS','T',1)
 word('E-POST',0,0,z,P);word('CHAOS',fm.stringWidth('E-POST ','T',z),0,z,A);c.restoreState()
@@ -112,8 +112,8 @@ page('Willkommen','Der Schichtplan','Spring direkt zu einem Thema. Mit INHALT ko
 for i,(num,name) in enumerate([(3,'Schnellstart'),(4,'Plätze & Figuren'),(5,'Kampfanzeige'),(6,'Tastatur'),(7,'Gamepad'),(8,'Nahkampf'),(9,'Rettung & Finale'),(10,'Team im Porträt'),(15,'Ralf & seine Mäuse'),(16,'Gegenstände'),(17,'Arenen'),(19,'Regeln & Ereignisse'),(20,'Mehrspielermodi'),(21,'Solo & Computer'),(22,'Karriere'),(23,'Chefvisite'),(24,'Werkstatt'),(25,'Raum eröffnen'),(26,'Online beitreten'),(27,'Sprachchat'),(28,'Stempel & Replay'),(29,'Hilfe'),(30,'Entwickler'),(31,'Forschung'),(32,'Übungsplan'),(33,'Tasten belegen'),(34,'Einstellungen'),(35,'Personalakten'),(39,'Tastenspiegel'),(40,'Die Zentrale')]):
  x=25+(i//15)*219;y=113+(i%15)*29
  jump(name,num,x,y,207)
-image('a2',325,542,106)
-jump('Firma',52,26,555,105);jump('Neu in 1.2.0',74,141,555,155)
+
+jump('Firma',52,26,555,105);jump('Studio',74,141,555,94);jump('Neu in 1.3.0',116,243,555,150)
 body('Rot markiert P1. Die Beispiele verwenden die Standardtasten von Tastatur 1.',27,590,273,10.4,'R',K,3)
 page('01   /   Schichtbeginn','Die erste Runde','In unter einer Minute vom Desktop ans Förderband.')
 shot('hud',y=115)
@@ -121,7 +121,7 @@ row(1,379,'Alles auspacken','Entpacke das gesamte Archiv in einen Ordner. Lass d
 row(2,445,'Schnellspiel und Enter','Du spielst Kaffee-Klaus gegen Torsten. Beide haben drei Leben. Mit A und D läufst du, mit W springst du.')
 row(3,511,'Torsten rausbefördern','Triff ihn mit F. Je mehr Stress er hat, desto weiter fliegt er. Setze mit G zum Sprint an, sobald er nahe am Rand steht.')
 jump('Steuerung lernen',6,25,592,208);jump('Lieber zuschauen? F6',21,245,592,208)
-page('01   /   Schichtbeginn','Wer spielt mit?','Vier Plätze, 48 Figuren. Eine gemeinsame Tastatur reicht für zwei.')
+page('01   /   Schichtbeginn','Wer spielt mit?','Vier Plätze, 64 Figuren. Eine gemeinsame Tastatur reicht für zwei.')
 shot('ralf',y=115)
 for i,x,y in [(1,294,257),(2,150,472),(3,893,599),(4,784,685)]:mark(i,27+x*.333,115+y*.333)
 row(1,378,'Platz anwählen','Wechsle mit Links und Rechts zwischen P1 bis P4. Die helle Umrandung verrät, welcher Platz gerade ausgewählt ist.')
@@ -259,7 +259,7 @@ shot('training',27,118,204);shot('target',249,118,204)
 for j,(a,b) in enumerate([('Einarbeitung','Trainiere ohne Zeitlimit. T wechselt zwischen Dummy und KI, I ruft den nächsten Gegenstand und R beginnt von vorn.'),('Express-Check','Triff zehn rote Zielbriefe vor Ablauf der Zeit. Schau nach jedem Treffer gleich zur nächsten Plattform.'),('Karriere','Sechs Einsätze führen bis zur Chefetage. Deine Figur auf P1 bleibt dabei. Die Route findest du auf Seite 22.'),('Dauerschicht','Nach jedem Rauswurf kommt ein neuer Gegner. Versuche, fünf Kollegen in einem Durchgang zu besiegen.')]):
  row(j+1,255+j*65,a,b)
 box(25,517,430,108,K);txt('F6   /   NUR COMPUTER',39,528,19,'T',Y)
-body('Starte jeden der 44 Modi mit F6 im Schichtplan oder in den Regeln. Für vier Computer aktiviere vorher P3 und P4. Die Gerätebelegung bleibt erhalten. In der Einarbeitung kämpft der Partner sofort mit. Esc und dann Q beenden die Runde.',39,555,397,11.3,'B',P,4)
+body('Starte jeden der 64 Modi mit F6 im Schichtplan oder in den Regeln. Für vier Computer aktiviere vorher P3 und P4. Die Gerätebelegung bleibt erhalten. In der Einarbeitung kämpft der Partner sofort mit. Esc und dann Q beenden die Runde.',39,555,397,11.3,'B',P,4)
 page('05   /   Spielmodi','Deine Karriere','Sechs Einsätze mit derselben Figur. Leg vor dem Start P1 fest.')
 shot('tour',27,115,426,149,(0,150,1280,448))
 for j,(a,b,f) in enumerate([('Probezeit','Besiege Alex im Pausenraum.',9),('Nachtschicht','Setz dich in der Servernacht gegen Ingo durch.',4),('Expressauftrag','Triff an der Laderampe zehn Briefe in 45 Sekunden.',2),('Doppelschicht','Lutz und Dieter haben im Drucksaal je ein Leben.',6),('Die Chefetage','Stefan in der Halle. F2 bietet die Ein-Leben-Variante.',3),('Letzte Abmahnung','Zerlege den Bürostuhl in der Direktion.',-1)]):
@@ -281,7 +281,7 @@ txt('3   /   Speichern',231,517,16,'H')
 body('1–5 wählen den Platz. L lädt, N benennt um. Enter speichert. Überschreiben und Löschen mit Entf brauchen dein OK.',231,544,216,11.6,'R',K,5)
 page('07   /   Online','Einen Raum eröffnen','F5   /   Der Host leitet die Runde. Drei Gäste und zwei Zuschauer finden Platz.')
 shot('host',y=114)
-row(1,370,'Plätze freimachen','Alle brauchen Version 1.2.0. Stelle freie Plätze ab P2 im Schichtplan auf „Aus“ oder „Computer“.')
+row(1,370,'Plätze freimachen','Alle brauchen Version 1.3.0. Stelle freie Plätze ab P2 im Schichtplan auf „Aus“ oder „Computer“.')
 row(2,432,'F5 drücken, dann H','Der Host muss im gemeinsamen Netz über IPv4 und TCP-Port 47931 erreichbar sein. Ein privates Relay ist optional.')
 row(3,494,'Zugangsdaten privat teilen','Wähle die IPv4 mit Pfeil rechts. C kopiert die Einladung. Teile sie privat über einen vertrauten Kanal. Esc führt zurück.')
 note('TLS 1.3 schützt den Raum. Nutzt LAN oder VPN. Die Einladung öffnet keine Routerports. Die Abbildung zeigt eine Beispieladresse.',560,70,'NETZWERK')
@@ -350,7 +350,7 @@ row(1,370,'Goldene Plattformen','Laufe nach links und springe. Beim zweiten Ziel
 row(2,434,'Beschwerde? Retourensendung!','Erst schlagen, dann auf das Signal hin blocken. Für den Wurf neben Torsten ohne Richtung blocken und gleichzeitig angreifen.')
 row(3,498,'Rettung, Finale und Probezeit','Am Rand sofort Spezial drücken. Triff im nächsten Schritt zweimal mit Spezial. Gewinne das letzte Leben gegen die Einsteiger-KI.',3)
 note('R wiederholt, Tab überspringt. Esc und Q beenden den Kurs. F9 führt zur zuletzt gespeicherten Station.',571,60,'KEIN PFLICHTPROGRAMM')
-page('11   /   Stempelpass','Deine Personalakte','F4 und Leertaste oder X öffnen die 48 Akten auf diesem PC.')
+page('11   /   Stempelpass','Deine Personalakte','F4 und Leertaste oder X öffnen die 64 Akten auf diesem PC.')
 shot('dossier',y=115)
 row(1,370,'Ziel aussuchen','Mit Links und Rechts blätterst du zwischen Figuren. Oben und unten zeigen die drei Aufgaben mit einer Vorschau.')
 row(2,435,'Mit echten Treffern punkten','Beende eine reguläre Partie gegen Menschen oder die KI. Technik braucht einen wirksamen Spezialtreffer. Für die Meisteraufgabe gilt der Text in der Akte.',3)
@@ -378,11 +378,11 @@ box(25,553,430,71,Y);image('f10',365,545,82)
 txt('E-POST CHAOS',37,560,26,'T')
 txt('ENTWICKLUNG   /   RALF KRÜMMEL',38,596,11,'H')
 def feature(title,tag,key,rows,tip):
- page('18   /   Technik' if n>=112 else '14   /   Retouren-Rebellion' if n>=74 else '13   /   Erweiterung' if n>=52 else '12   /   Zentrale',title,tag)
+ page('19   /   Die Nachtschicht' if n>=115 else '18   /   Technik' if n>=112 else '14   /   Retouren-Rebellion' if n>=74 else '13   /   Erweiterung' if n>=52 else '12   /   Zentrale',title,tag)
  shot(key,y=111)
  for j,(head,copy) in enumerate(rows):row(j+1,369+62*j,head,copy)
  note(tip,562,67)
-feature('Die Zentrale','Mit Pfeilen, Gamepad oder Maus durch die fünf Bereiche.','start100',[
+feature('Die Zentrale','Mit Pfeilen, Gamepad oder Maus durch die sechs Bereiche.','start100',[
  ('Spielen','Schnellspiel öffnet die Plätze. Für eine gemeinsame Geschichte wähle Operation Feierabend. F6 startet eine reine KI-Partie.'),
  ('Extras','Öffne Personalakten, Ausweis, Zeitung, Erfolge oder die Editoren. Hier findest du auch das Replay-Studio.'),
  ('Zentrale','Passe Audio, Tasten, Bild und Kommentar an. Die Jukebox spielt die Lieder der Schicht. Mit F11 wechselst du ins Vollbild.')],
@@ -393,7 +393,7 @@ feature('Operation Feierabend','15:56 Uhr. P.O.S.T. hat die Türen verriegelt un
  ('Das Ziel im Blick','Triff Umschläge und Schalter, liefere Pakete ab und achte bei Bossen auf die Warnleiste. Für jedes Kapitel hast du 90 Sekunden.')],
  'Nach dem letzten Stempel wartet eine Zugabe im TATARUS-Labor. N und dann Enter beginnen die Kampagne von vorn.')
 feature('Pokal und Nacht','F6 spielt auch diese beiden Modi als eigenständige Vorführung.','modus9',[
- ('Firmenpokal','Wähle mit Links und Rechts 4, 8, 16 oder 32 Teilnehmende. Die KI ergänzt fehlende Plätze. Tab zeigt den Turnierbaum.'),
+ ('Firmenpokal','Wähle mit Links und Rechts 4, 8, 16, 32 oder 64 Teilnehmende. Die KI ergänzt fehlende Plätze. Tab zeigt den Turnierbaum.'),
  ('Wer zieht weiter?','Nach 90 Sekunden zählen zuerst Leben, dann niedriger Stress und schließlich Treffer. Bei Gleichstand wird das Duell wiederholt.'),
  ('Nachtschicht','Schafft gemeinsam eine Welle in 75 Sekunden und wählt eine Verstärkung. Jede fünfte Welle bringt einen Boss.')],
  'Nach einer Niederlage in der Nachtschicht bleiben eure Verstärkungen erhalten. Computer-Vorführungen ändern den Spielstand nicht.')
@@ -418,7 +418,7 @@ feature('Deine Figur','Extras   /   Figureneditor. Der Kampfstil legt die spiele
  ('Weitere Werkzeuge','Spezial und Schlag feuern Code. Mit Richtung bremst der Task-Manager das Ziel. Spezial und Ladeschlag lösen den Bluescreen aus.')],
  'Tab zeigt Ralfs Kombinationen. Ein anderes Werkzeug ändert die Optik. Kostüme schaltest du mit Runden und K. o. frei.')
 for start in (11,16):
- page('12   /   Version 1.2.0','Verstärkung '+('I' if start==11 else 'II'),'Jede Rolle bringt ein eigenes Spezial und ein eigenes Finale mit.')
+ page('12   /   Version 1.3.0','Verstärkung '+('I' if start==11 else 'II'),'Jede Rolle bringt ein eigenes Spezial und ein eigenes Finale mit.')
  for j,(name,job,move,end) in enumerate([
   ('Horst','Hausmeister','Rohrbruch','Land unter'),('Dagmar','Datenschutz','DSGVO-Tornado','Löschfrist'),('Bernd','Betriebsrat','Zwangspause','Streik'),('Karin','Kantine','Currywurst-Regen','Großküche'),('Pascal','Praktikum','Fehlerhafte Kopie','Kopierschwarm'),
   ('Siggi','Werkschutz','Zutritt verweigert','Sperrzone'),('Bodo','Buchhaltung','Kostenexplosion','Kassensturz'),('Petra','Personal','Abmahnungswelle','Kündigungswelle'),('Fred','Transport','Expresszustellung','Eilfracht'),('Kevin','Digitalisierung','Automatisierung','KI-Übernahme')][start-11:start-6]):
@@ -426,14 +426,14 @@ for start in (11,16):
   box(25,y,430,97,K if j%2==0 else B);image('f'+str(start+j),37,y+1,100)
   txt(name.upper(),153,y+12,23,'T',Y);txt(job,433,y+19,12,'H',G,153,'r')
   txt('Spezial   /   '+move,153,y+46,12,'B',P);txt('Finale    /   '+end,153,y+68,12,'B',P)
-page('12   /   Version 1.2.0','Zwölf Schauplätze','F3 für eigene Bühnen. Mit T testest du deinen Entwurf und mit Esc kehrst du zurück.')
+page('12   /   Version 1.3.0','Zwölf Schauplätze','F3 für eigene Bühnen. Mit T testest du deinen Entwurf und mit Esc kehrst du zurück.')
 for i,name in enumerate(['Großraumbüro','Kantine','Parkplatz','Dachterrasse','Personalabteilung','Aufzug','Förderbandzentrum','Weihnachtsfeier','Homeoffice','TATARUS-Labor','Serverfarm','Geschäftsführung']):
  x=26+146*(i%3);y=113+i//3*106
  shot('arena'+str(i+7),x,y,134);txt(name,x+67,y+80,10.6,'B',K,137,'c')
 note('B wechselt die Kulisse, P die Bewegung, G die Falle und J den Song. X exportiert Arena.epc, I importiert sie. F öffnet den Ordner.',554,72,'WERKSTATT')
 feature('Ausweis und Erfolge','Vier getrennte Profile unter Extras. Wechsle das Profil vor der Schicht.','hub10',[
  ('Karriere aufbauen','Gewertete Schichten, Siege und K. o. bringen XP. Der erste lokale Mensch sammelt die Ausweispunkte am Host-PC.'),
- ('314 Erfolge','Mit den Pfeilen blätterst du durch den Schrank. Jede Aufgabe zeigt das Ziel und deinen aktuellen Stand. Die Jukebox öffnet weitere Titel.'),
+ ('1.000 Erfolge','Mit den Pfeilen blätterst du durch den Schrank. Jede Aufgabe zeigt das Ziel und deinen aktuellen Stand. Die Jukebox öffnet weitere Titel.'),
  ('Firmenzeitung','Sieh dir die letzte Schicht, die fiktive Gehaltsabrechnung und die Rangliste an. Wer führt diesen Monat?')],
  'Online öffnet F5 und dann L den Browser oder die Raumübersicht. Z wählt vor dem Beitritt die Tribüne. R meldet dich in der Übersicht bereit.')
 feature('Replay-Studio','Lokale Schichten und vom eigenen PC geleitete Runden, ohne Sprachaufzeichnung.','studio100',[
@@ -462,7 +462,7 @@ feature('Karriere und Ziele','Firma   /   Karriere & Aufträge. Die Uhr des PCs 
  ('Wochenaufträge','Bis Montag zählen vier längere Ziele. Erkunde zehn Arenen oder überlebe 300 % Stress. Jedes Ziel bringt 200 XP und eine Karte.'),
  ('Büro einrichten','Oben und Unten wählen die Kategorie. Links und Rechts ändern Rahmen, Namensfarbe, Bürodeko und Trefferstil. Beförderungen schalten Stile frei.')],
  'An Weihnachten, zu Halloween, Ostern und am 1. April winkt beim ersten gewerteten Sieg im Aktionszeitraum eine Goldkarte.')
-feature('Das Kartenalbum','300 Karten. Vier Editionen je Figur, zwei Sonderdrucke und zwölf Orte.','firma24',[
+feature('Das Kartenalbum','500 Karten mit Figuren, Schauplätzen und Nachtakten.','firma24',[
  ('Verdienen','Schließe eine gewertete Schicht ab. Die Karte wird automatisch eingeklebt. Reine KI-Partien, Training, Sandbox und Mods bringen keine Karten.'),
  ('Blättern','Die Pfeile bewegen die Auswahl, Tab springt zur nächsten Seite. Auf der rechten Seite findest du das Motiv und die Seltenheit.'),
  ('Tauschen','Auf einer Lücke tauscht Enter drei bis sechs doppelte Karten ein. Dein letztes Exemplar einer Karte bleibt immer im Album.')],
@@ -504,7 +504,7 @@ feature('Neue Kampftechniken','Aktionen gelten auch für eigene Belegungen. F12 
 feature('Training für die KI','Extras   /   Figureneditor   /   F2. Du entscheidest, ob die KI lernen darf.','ki110',[
  ('Lernen aktivieren','Wähle Lokales Lernen und drücke Enter. Die KI merkt sich ab der nächsten abgeschlossenen lokalen Schicht, welche Techniken du bevorzugst.'),
  ('Erfahrung einsetzen','Teamleitung, Vorstand und Haus-KI verwenden die gespeicherten Muster in späteren lokalen Partien. Probiere einen anderen Stil aus.'),
- ('Liga','Lass die Figuren gegeneinander antreten. Bei 48 Figuren gibt es 1.128 verschiedene Paarungen. Die Liga zeigt die Ergebnisse im Spiel.')],
+ ('Liga','Lass die Figuren gegeneinander antreten. Bei 64 Figuren gibt es 2.016 verschiedene Paarungen. Die Liga zeigt die Ergebnisse im Spiel.')],
  'Wechsle vor dem Training zum richtigen Ausweis. Die Lerndaten liegen im jeweiligen Profil.')
 feature('Eigene Schichten','Firma   /   Mod-Verwaltung. Die Beispielkampagne heißt Nachtschalter 13.','firma27',[
  ('Spielen','Wähle eine Kampagne. Enter startet mit einem Menschen, F6 mit Computersteuerung. Nach einer Runde führt Enter weiter.'),
@@ -542,7 +542,7 @@ guide('Acht Plätze','bereich35','Studio   /   Großkampf. Eine Runde dauert hö
  'Aufstellen|Wähle mit Oben und Unten einen Platz. Links und Rechts wechseln die Figur. Ein Klick ändert die Auswahl ebenfalls.',
  'Solo|Enter startet mit dir auf P1 und sieben Computern. Tastatur 1 und das erste Gamepad stehen dir zur Verfügung.',
  'Vorführung|F6 überlässt alle acht Figuren dem Computer. Esc bringt dich zur Auswahl zurück. Für acht aktive Menschen nutze das Spielnetz.',
- 'Die 44 regulären Spielmodi behalten ihre gewohnten vier Plätze. Den Achtkampf findest du als eigene Variante im Studio.')
+ 'Die regulären Modi bieten bis zu vier Plätze. Den Achtkampf findest du als eigene Variante im Studio.')
 guide('Eine gegen sieben','acht','Drei Leben. Mit zunehmendem Stress fliegst du immer weiter.',
  'Rettung|Springe ein zweites Mal in der Luft und lenke zum nächsten Boden. Wer die Bühne seitlich oder unten verlässt, verliert ein Leben.',
  'Angriff|Schlag ist schnell, der schwere Angriff wirft weiter. Ab 50 Energie reicht der Spezialangriff über beide Seiten. Block schützt nur kurz.',
@@ -557,7 +557,7 @@ guide('Acht Ligen, ein Pokal','bereich30','Studio   /   Firmenliga. Tab wechselt
  'Ligabetrieb|In jeder der acht Ligen spielen sechs Figuren einmal gegeneinander. Drei Punkte für einen Sieg, ein Punkt für ein Unentschieden.',
  'Pokal|Die acht Gruppensieger spielen sieben K.-o.-Partien. Bei Gleichstand entscheiden Treffer und danach die kleinere Personalnummer.',
  'Saisonwechsel|Zwischen benachbarten Ligen tauschen der letzte und der erste Platz. Das Archiv zeigt die jüngsten sechs Meister und Pokalsieger.',
- 'Mit Links und Rechts blätterst du durch die Ligen. Die nächste Begegnung folgt dem gemeinsamen Spielplan aller 48 Figuren.')
+ 'Mit Links und Rechts blätterst du durch die Ligen. Die nächste Begegnung folgt dem gemeinsamen Spielplan aller 64 Figuren.')
 guide('Meisterschule','bereich31','Spiele reguläre Runden mit Menschen, um Erfahrung für jede Figur zu sammeln.',
  'Fortschritt|100 XP bringen ein Level, 300 XP einen Talentpunkt. Pro Zweig kannst du zehn Punkte einsetzen. Wähle die Figur mit Links und Rechts.',
  'Talentwahl|Enter verstärkt einen Zweig. Im Auftrag bringen die Zweige Startenergie, Schutzzeit oder Tempo. Die Leertaste startet den Auftrag.',
@@ -683,4 +683,107 @@ guide('Spielnetz','netz120','F5 öffnet die Verbindung. D führt zur Leitstelle 
  'Rückkehr|Esc beendet den Großkampf beim Host. Mit 0 geht es zurück zu vier Plätzen, sobald die Plätze fünf bis acht frei sind.',
  'Für den Serverbetrieb, Sprachoptionen und die Grenzen beim Hostwechsel liegt dem Spiel die ausführliche Datei docs / Mehrspieler.md bei.')
 assert n==115,n
+page('19   /   Die Nachtschicht','Neu in 1.3.0','Der sechste Bereich im Hauptmenü heißt Nacht.')
+shot('start130',y=111)
+for i,(num,name) in enumerate([(117,'Campus'),(118,'Eilpost'),(119,'KR-Labor'),(120,'Geheimarchiv'),(121,'Sportredaktion'),(122,'Bühnenregie'),(123,'Storypfade'),(124,'Projekt Nachtschicht'),(125,'Arbeitstag'),(126,'20 neue Modi'),(146,'16 neue Kollegen'),(150,'15 neue Bühnen'),(155,'Pausen-Arcade'),(156,'Soundtrack')]):
+ jump(name,num,25+219*(i//7),369+(i%7)*35,208)
+guide('Nachts im Betrieb','campus130','Nacht   /   Nacht auf dem Campus. Die Tour ist lokal und gehört zum aktiven Profil.',
+ 'Bewegen|Laufe mit WASD oder dem linken Stick durch die Räume. An einer Kante mit Pfeil wechselst du in den nächsten Raum. Tab zeigt den Plan.',
+ 'Kollegen|Geh nahe heran und drücke die Leertaste für ein Gespräch. G bietet Hilfe an, X beginnt Streit. Die Kollegen merken sich den letzten Ort.',
+ 'Arbeitszeiten|Jede Sekunde vergeht eine Firmenminute. Die Belegschaft wechselt zwischen Arbeit, Essen, Pause und Heimweg.',
+ 'Die Figuren auf dem Campus folgen dem Tagesplan. Rita sucht nach schmutzigen Schuhen und Stefan möchte abends mit dir reden.')
+guide('Kurierdienst','karte130','Wähle im Plan einen Raum mit der Maus. Die Figur läuft selbstständig bis zum Ziel.',
+ 'Abholen|Am Empfang oder im Logistikzentrum holst du mit Enter eine Lieferung ab. Das Ziel steht links oben.',
+ 'Liefern|Betritt die richtige Abteilung. Du bekommst eine Sammelkarte und einen Forschungspunkt. Der Auftrag selbst gilt für diesen Besuch.',
+ 'Schneller|Nimm mit Enter in der Tiefgarage den Dienstwagen oder starte von der Dachterrasse einen Rundflug zum Empfang.',
+ 'F6 führt dich automatisch durch die Abteilungen. Drücke erneut F6, um die Steuerung zurückzunehmen.')
+guide('Ralfs Labor','nacht38','Jeder erforschte Knoten kostet einen Punkt. Ein Punkt ist von Anfang an verfügbar.',
+ 'Sammeln|Erkunde zwei neue Räume, stelle eine Eilsendung zu oder schließe vier gewertete Spiele ab.',
+ 'Entwickeln|Wechsle mit den Pfeiltasten den Zweig. Lerne die Projekte von oben nach unten. Für KR-Architekt brauchst du alle drei Zweige.',
+ 'Testen|Leertaste startet ein Duell gegen BUG-404. F6 erlaubt einen automatischen Test. Mit Developer Mode startest du mit voller Finalleiste.',
+ 'Die Vorteile gelten für den Laborkampf. Sie ändern die gemeinsamen Wettbewerbsregeln nicht. Tab öffnet das Büro.')
+guide('Geheimarchiv','nacht39','Entdeckungen werden mit deinem Profil gespeichert.',
+ 'Suchen|Bewege die Markierung mit den Pfeiltasten. Die letzten 20 Einträge verraten dir, in welchem Raum du suchen kannst.',
+ 'Räume|Drücke dort Enter. Jeder Ort hat eine eigene Aktion, von der Essensausgabe über die Dienstkleidung bis zum Labor.',
+ 'Fundstücke|Einige Entdeckungen hängen von der Uhrzeit ab, andere von deiner Karriere. Schau nach ungewöhnlichen Begegnungen wieder vorbei.',
+ 'Tipp für Nachteulen. Die Uhr im Campus läuft schneller als deine Windows-Uhr. Besuche Ralf früh am Morgen.')
+guide('Sportredaktion','nacht40','Mit Tab wechselst du zwischen Birgit und Chat-Bert.',
+ 'Ressorts|Oben und unten blättern durch acht Themen. Die Redaktion übernimmt Ergebnisse aus deiner Firmenliga.',
+ 'Transfer|Links und rechts wählen einen Platz. G wechselt den Tauschpartner. Vor der ersten Begegnung tauscht Enter die beiden Plätze.',
+ 'Übertragung|Leertaste geht ins Stadion. F6 zeigt mehrere Spiele hintereinander. H öffnet den Zusammenschnitt, wenn eine Aufzeichnung vorliegt.',
+ 'Acht Ligen mit je acht Figuren spielen 224 Ligaspiele und sieben Pokalspiele. Angefangene alte Spielzeiten laufen mit sechs Figuren je Liga zu Ende.')
+guide('Bühnenregie','regie130','Teilt sich ein Projekt mit dem Chaos Studio. B bringt dich zu den übrigen Werkzeugen.',
+ 'Platzieren|Wähle rechts ein Objekt oder nutze oben, unten und N. 29 Zusätze ergänzen die drei verschiebbaren Plattformen über dem Grundboden.',
+ 'Bearbeiten|Ziehe Teile mit der Maus oder benutze WASD. Q und E ändern die Breite, G die Gruppe. Entf entfernt ein Teil.',
+ 'Verbinden|Schlage auf einen Schalter, um Türen derselben Gruppe zu öffnen. Ein Auslöser stellt dagegen das ausgewählte Paket bereit.',
+ 'T startet einen Test, F6 übernimmt die Plätze. Beim Export mit X sichert das Spiel die vorige Projektdatei. I liest die gespeicherte Fassung ein.')
+guide('Verzweigungen','pfad130','Mit Tab wechselst du zwischen Bühne und Kapitelplan.',
+ 'Kapitel|N legt eine neue Szene an. Im Chaos Studio bestimmst du mit B die Gegner, Ziele, Texte und die Regeln für das ausgewählte Kapitel.',
+ 'Wege|Wähle das Ausgangskapitel. Rechtsklick auf ein späteres Kapitel verbindet den Sieg. Leertaste wechselt zum Weg bei einer Niederlage.',
+ 'Korrektur|Entf löst die aktive Verbindung. Die Null bezeichnet den Standardweg. Eine Niederlage wiederholt das Kapitel, ein Sieg führt weiter.',
+ 'Rücksprünge werden beim Import abgewiesen. Die Projekte enthalten ausschließlich beschreibende Daten.')
+guide('Projekt Nachtschicht','story130','Freitag, 21:59 Uhr. Ralf installiert ein Update. Die Ausgänge verriegeln sich.',
+ 'Start|Öffne Operation Feierabend und drücke Tab bis zur vierten Geschichte. Wähle mit den Pfeiltasten einen Vorschlag und bestätige mit Enter.',
+ 'Entscheidungen|Behalte die Folgen für deine Verbündeten im Blick. Die Handlung führt durch 30 Kapitel mit zehn Bossen.',
+ 'Ausgänge|F zeigt die Endengalerie. N und Enter beginnen die Kampagne erneut. Die entdeckten Enden bleiben erhalten.',
+ 'Die vier Kampagnen enthalten zusammen 80 reguläre Kapitel. Die KI-Vorführung verändert den eigenen Kampagnenfortschritt nicht.')
+guide('Ein normaler Arbeitstag','tag130','06:00 Uhr. Du möchtest heute einfach nur pünktlich nach Hause.',
+ 'Dienstbeginn|Der Kaffee fehlt, der Drucker streikt und selbst der Flur ist gefährlich. Behalte die Uhr und die aktuelle Aufgabe im Blick.',
+ 'Eskalation|Nach dem Update häufen sich die Ausfälle. Befolge die Anweisungen auf der Bühne und spare Kraft für die nächste Störung.',
+ 'Dienstschluss|Die Ausgangstür ist schon in Sicht. Wenn Stefan nach fünf Minuten fragt, lass die Finger auf den Tasten.',
+ 'Du findest den Arbeitstag direkt unter Nacht. F6 startet ihn mit Computerbesetzung.')
+assert n==125,n
+entries=[row.split('|')[1:3] for row in (root/'docs/Modi130.md').read_text('utf8').splitlines() if row.startswith('| ')]
+modes=entries[next(i for i,v in enumerate(entries) if v[0].strip()=='Der große Betriebsausflug'):][:20]
+tips=['Teilt euch auf. Wer am Bus bleibt, kann die Anzeige der nächsten Aufgabe verfolgen.',
+ 'Ein kleiner Schub genügt für eine Kurskorrektur. Hebe den Rammstoß für den Rand auf.',
+ 'Decke den Rückweg. Der nächste Treffer kostet den Träger die gesamte Ladung.',
+ 'Warte auf dem Weg zum Tor. Die letzte Übernahme ist oft die entscheidende.',
+ 'Beobachte den Branchenwechsel, bevor du dein Geld ausgibst.',
+ 'Die Zeit bleibt erhalten. Du musst die Bohne nicht eine ganze Minute am Stück tragen.',
+ 'Auch nach dem Ausscheiden kannst du am Automaten eingreifen.',
+ 'Entscheide am Regal, ob du Punkte sammeln oder die anderen durcheinanderbringen willst.',
+ 'Teste die drei Fahrzeuge mit denselben Kurven. Die Abkürzung lohnt sich bei freier Spur.',
+ 'Plane den nächsten Sprung, bevor sich der Boden rot färbt.',
+ 'Legt vor der ersten Runde fest, wer die Leitung übernimmt.',
+ 'Nehmt zuerst die Programme ins Visier, die eure Spezialaktionen stören.',
+ 'Nach einem Kontakt bleibt kurz Zeit, um Abstand zum Team zu gewinnen.',
+ 'Kurz vor dem Ziel ist ein Putt präziser als ein aufgeladener Schlag.',
+ 'Springt gemeinsam zurück auf die Bühne. Der Abstand entscheidet über den Zug am Kabel.',
+ 'Beobachte die Landestellen und achte auf Schritte. Auch ein eigener Angriff verrät dich.',
+ 'Nutze den verlangsamten Moment nach einem Treffer, um die nächste Richtung zu wählen.',
+ 'Wechsle die Höhe, bevor du die nächste Salve abfeuerst.',
+ 'Vor jeder vierten Tür lohnt sich ein Blick auf eure verbleibenden Leben.',
+ 'Eine gewonnene Prügelei reicht nicht. Bleibt in der markierten Zone in der Mehrheit.']
+for j,(name,rules) in enumerate(modes):
+ page('20   /   Neue Spielmodi',name.strip(),'F2   /   Regeln wählen. F6 startet dieselbe Aufgabe mit Computerbesetzung.')
+ shot('neu'+str(44+j),y=111)
+ txt('SO SPIELT IHR',28,371,15,'H',D)
+ body(rules.strip().replace('**',''),28,400,421,12.4,'R',K,8)
+ note(tips[j],562,67)
+for start in (48,52,56,60):
+ page('21   /   Personal','Nachtdienst '+str(1+(start-48)//4),'F4 öffnet die Personalakten. Nach einem Kampf führt F4 zum KI-Trainer.')
+ for j in range(4):
+  k=start+j;name,job,move=people[4*k:4*k+3];y=110+127*j
+  box(25,y,430,119,K if j%2==0 else B);image('f'+str(k),30,y+1,123)
+  txt(name,161,y+12,21,'T',Y,270);txt(job,161,y+41,11,'H',G,255)
+  txt('Spezial   /   '+move,161,y+61,12,'B',P,270);txt('Finale    /   '+fin[k],161,y+86,12,'B',P,270)
+details=arr('regeln.hpp','taglines')
+for group in range(5):
+ page('22   /   Nachtschicht','Schauplätze '+str(group+1),'F2   /   Arena. Mit G lassen sich die Bühnengefahren umschalten.')
+ for j in range(3):
+  k=41+3*group+j;y=121+j*166
+  shot('arena'+str(k),25,y,210);txt(venues[k],251,y+4,17,'T',K,197)
+  body(details[k]+'.',251,y+33,199,11.4,'R',K,6)
+guide('Pausen-Arcade','nacht42','Bei der Nachtschicht bleibt immer Zeit für eine schnelle Runde.',
+ 'Fangen|Steuere mit Links und Rechts die Figur auf die Spur, auf der das Paket landet.',
+ 'Ausweichen|Tab startet das Tonerspiel. Wechsle rechtzeitig auf eine freie Bahn. Je länger du durchhältst, desto schneller wird das Spiel.',
+ 'Sortieren|Noch einmal Tab. Stelle dich auf die Spur, deren Nummer auf dem Paket steht. Die erste Spur liegt links.',
+ 'Jedes Spiel hat seinen eigenen Rekord. Der Autopilot mit F6 zählt dafür nicht.')
+guide('Soundtrack','nacht16','Zentrale   /   Jukebox. Die Musik wird auf deinem PC aus Instrumentenaufnahmen gemischt.',
+ 'Hören|Blättere mit den Pfeiltasten. Beim ersten Titel schaltet G den rhythmisch gesprochenen Text der Windows-Stimme ein und aus.',
+ 'Mischen|Unter Bild und Sprache regelst du Effekte, Musik und Kommentar getrennt. Der Sprachchat bekommt im Kampf Vorrang.',
+ 'Abwechslung|Die Musik reagiert auf die Schlussphase und auf besondere Treffer. Eigene Projekte können Tempo und Noten vorgeben.',
+ 'Die Musikbank gehört zum Spielordner. Entpacke immer das vollständige Archiv zusammen mit dem Unterordner assets.')
+assert n==156,n
 c.save()

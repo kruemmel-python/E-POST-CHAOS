@@ -137,7 +137,8 @@ int main(){
     click(310,580,SDL_BUTTON_LEFT);expect(slot[0]==castSize-1,"Figurenwahl rückwärts");
     click(700,646,SDL_BUTTON_LEFT);expect(modi::secondStory,"Kampagne per Klick wechseln");
     command(SDLK_B);expect(!modi::secondStory&&modi::thirdStory,"Kampagne III");
-    command(SDLK_B);expect(!modi::secondStory&&!modi::thirdStory,"Kampagne per Taste zurück");
+    command(SDLK_B);expect(modi::fourthStory,"Kampagne IV");
+    command(SDLK_B);expect(!modi::secondStory&&!modi::thirdStory&&!modi::fourthStory,"Kampagne per Taste zurück");
     story();vehicles();classic();
     fs::remove(dir/"Schichtfolge100.txt");fs::remove(dir);
     SDL_DestroyRenderer(r);SDL_DestroySurface(surface);SDL_Quit();

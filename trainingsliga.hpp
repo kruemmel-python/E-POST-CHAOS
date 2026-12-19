@@ -84,7 +84,8 @@ void guideKey(SDL_Keycode k){
     if(k==SDLK_F2){selectPage(4);return;}
     if(k==SDLK_F3){selectPage(5);return;}
     if(tab==5){
-        if(k==SDLK_UP||k==SDLK_DOWN)powerRow=(powerRow+(k==SDLK_UP?2:1))%3;
+        if(k==SDLK_F5)biography=!biography;
+        if(k==SDLK_UP||k==SDLK_DOWN)powerRow=(powerRow+(k==SDLK_UP?3:1))%4;
         if(k==SDLK_LEFT||k==SDLK_RIGHT||k==SDLK_RETURN)choosePower(k==SDLK_LEFT?-1:1);
         return;
     }
@@ -93,7 +94,10 @@ void guideKey(SDL_Keycode k){
             league::action=(league::action+(k==SDLK_UP?4:1))%5;
             league::confirm=-1;league::message.clear();
         }
-        if(k==SDLK_LEFT||k==SDLK_RIGHT)league::page=(league::page+(k==SDLK_LEFT?3:1))%4;
+        if(k==SDLK_LEFT||k==SDLK_RIGHT){
+            int pages=(academy::data.roster+11)/12;
+            league::page=(league::page+pages+(k==SDLK_LEFT?-1:1))%pages;
+        }
         if(k==SDLK_RETURN)league::activate();
         return;
     }
@@ -102,7 +106,8 @@ void guideKey(SDL_Keycode k){
 }
 void guideClick(float x,float y){
     if(y>=650&&x>=40&&x<1240){selectPage(int((x-40)/150));return;}
-    if(tab==5&&x>=66&&x<588&&y>=268&&y<436){
+    if(tab==5&&x>=671&&x<=1202&&y>=528&&y<=567){biography=!biography;return;}
+    if(tab==5&&x>=66&&x<588&&y>=268&&y<492){
         powerRow=int(y-268)/56;choosePower(x<315?-1:1);return;
     }
     if(tab!=4)return;
@@ -141,7 +146,7 @@ void drawLeague(){
     for(int j=0;j<5;j++)label(summary[j],269,437+j*29,17,j==4?pale:milk,1,0,417);
     std::array<int,castSize> order{};
     for(int i=0;i<castSize;i++)order[i]=i;
-    std::stable_sort(order.begin(),order.end(),[&](int a,int b){
+    std::stable_sort(order.begin(),order.begin()+d.roster,[&](int a,int b){
         auto key=[&](int i){auto& row=d.board[i];return std::tuple(row.score(),row.kos-row.falls,row.wins);};
         return key(a)>key(b);
     });
@@ -149,7 +154,8 @@ void drawLeague(){
     const int x[]={565,710,852,930,1005,1087,1180};
     for(int j=0;j<7;j++)label(headings[j],x[j],145,17,pale,1);
     for(int n=0;n<12;n++){
-        int pos=league::page*12+n,k=order[pos];auto& row=d.board[k];
+        int pos=league::page*12+n;if(pos>=d.roster)break;
+        int k=order[pos];auto& row=d.board[k];
         int y=178+32*n;
         box(523,y-16,710,33,n%2?0x232840:0x282e47);
         label(to_string(pos+1),x[0],y,19,pale,1);
@@ -157,7 +163,7 @@ void drawLeague(){
         int values[]={row.played,row.wins,row.draws,row.kos,row.score()};
         for(int j=0;j<5;j++)label(to_string(values[j]),x[2+j],y,20,j==4?gold:milk,1);
     }
-    label("‹    Tabelle    "+to_string(league::page+1)+" / 4    ›",874,576,19,gold,1);
+    label("‹    Tabelle    "+to_string(league::page+1)+" / "+to_string((d.roster+11)/12)+"    ›",874,576,19,gold,1);
     string note=league::message.empty()?"↑ ↓   Aktion    Enter   Bestätigen    ← →   Tabelle    Esc   Duell oder Serie abbrechen":league::message;
     if(academy::damaged)note="KI-Datei beschädigt. Die Datei bleibt erhalten.";
     label(note,640,618,20,milk,1,0,1170);

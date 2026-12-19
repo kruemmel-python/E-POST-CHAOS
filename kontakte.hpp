@@ -1,7 +1,7 @@
 #pragma once
 // Inputs, movement, geometry, then one reduction per target. No contact cancels another.
 struct Zone {int id;float radius;int damage,power;bool up,grab;};
-struct Contact {int victim,dir,damage,power;bool up;int owner;bool grab,glitch;desk::Event event{};bool pause=false,swapShift=false,spike=false;};
+struct Contact {int victim,dir,damage,power;bool up;int owner;bool grab,glitch;desk::Event event{};bool pause=false,swapShift=false,spike=false;int source=0;};
 vector<Zone> zones;
 vector<Contact> contacts;
 bool preparing=false,gathering=false;
@@ -55,13 +55,13 @@ void resolveContacts(){
                 f.parry=15+(gift(f,7)?2+gift(f,7):0);burst(f.x,f.y-64,0x66ffbb,"PERFEKTER BLOCK!",5);
             }
             f.block+=16*blocked;f.vx=push?sign(push)*120:0;burst(f.x,f.y-50,pale,"",4);
-            if(f.block>=90){desk::contact(desk::make(-1,i,desk::Broken));f.stun=32;f.guarding=false;burst(f.x,f.y-75,red,"PAUSE!");}
+            if(f.block>=90){desk::contact(desk::make(-1,i,desk::Broken));if(opt.modern)f.fatigue=47;f.stun=32;f.guarding=false;burst(f.x,f.y-75,red,"PAUSE!");}
         }
         if(!damage)continue;
         bool guarded=blocked>0;
         f.lastLoss=damage;f.lastLossTick=frame;
         f.stress=min(999,f.stress+damage);
-        int sx=0,up=0,peak=0,best=0,owner=-1;bool spike=false;
+        int sx=0,up=0,peak=0,best=0,owner=-1,drag=-1;bool spike=false;
         for(auto c:contacts)if(c.victim==i&&(!guarded||c.grab)){
             int speed=knockback(f.stress,c.power*128/100,roles[f.k].weight);
             sx+=c.dir*speed*(c.up?65:100);up=max(up,speed*(c.up?105:59));peak=max(peak,speed);
@@ -89,7 +89,11 @@ void resolveContacts(){
                 if(a.ground<0&&c.event.move==desk::Punch){
                     a.airChain=a.airClock?min(4,a.airChain+1):1;a.airClock=34;
                 }
-                if(a.move==technique::God||c.event.projectile==62){
+                if(c.source==technique::Relocate)drag=c.owner;
+                if(c.source==technique::Blue||c.source==technique::Interrupt)f.bluescreen=103;
+                if(c.source==technique::Interrupt){f.cd=max(f.cd,51);f.stun=max(f.stun,24);}
+                if(c.source==technique::Rebuild)f.pixelTime=129;
+                if(c.source==technique::God||c.event.projectile==62){
                     f.pixelTime=106;burst(f.x,f.y-72,red,"ERROR 404: "+roles[f.k].name,5);
                 }
             }
@@ -102,7 +106,13 @@ void resolveContacts(){
             --run.stats[i].points;
             run.coins.push_back({clamp(f.x+(sx?sign(sx)*56:0),210.f,1070.f),clamp(f.y-35,215.f,490.f),320});
         }
-        f.charge=f.held=f.parry=0;f.guarding=false;f.super=min(100,f.super+damage/3);
+        if(drag>=0){
+            auto& source=p[drag];
+            f.x=clamp(source.x-source.face*97,174.f,1106.f);f.y=source.y-12;
+            sx=-source.face*27000;
+            burst(f.x,f.y-49,gold,"VERSCHOBEN!",8);
+        }
+        f.charge=f.held=f.parry=f.precharge=f.rebuild=0;f.guarding=false;f.super=min(100,f.super+damage/3);
         f.vx=clamp(sx/100.f,-1750.f,1750.f);f.vy=spike&&f.ground<0?up/100.f+270:-up/100.f-165;
         f.ground=-1;f.stun=max(f.stun,clamp(peak/35+5,12,44));f.attack=f.move=0;
         f.inv=12;shake=max(shake,peak>900?10:4);
@@ -123,7 +133,7 @@ void resolveContacts(){
         if(l.when==frame&&l.signal>best){best=l.signal;role=p[c.owner<0?c.victim:c.owner].k;}
     }
     if(best){
-        const int pitch[]={171,288,740,112,525,305,94,435,208,670,860,147,592,162,326,804,119,481,386,136,905,677,139,560,470,211,134,813,285,386,754,106,923,378,615,442,740,379,574,922,549,110,310,709,789,887,733,144};
+        const int pitch[]={171,288,740,112,525,305,94,435,208,670,860,147,592,162,326,804,119,481,386,136,905,677,139,560,470,211,134,813,285,386,754,106,923,378,615,442,740,379,574,922,549,110,310,709,789,887,733,144,714,434,145,621,334,814,713,717,444,945,757,354,257,153,789,236};
         static_assert(std::size(pitch)==castSize);
         const int weight[]={0,100,150,55,80,190,43,130};
         float base=pitch[role]*weight[best]*.01f;
@@ -138,7 +148,7 @@ void hit(int i,int dir,int damage,int power,bool rising=false,int attacker=-1,bo
     int move=attacker>=0&&!m?p[attacker].move:0;
     if(move==technique::Drag)dir=-dir;
     if(m&&m->kind==34&&attacker>=0)dir=sign(p[attacker].x-p[i].x);
-    if(move==technique::Manager||move==34||move==70)glitch=true;
-    contacts.push_back({i,dir,damage,power,rising,attacker,grab,glitch,desk::make(attacker,i,desk::Landed,m),move==18||move==42,move==40,move==technique::AirDown});
+    if(move==technique::Manager||move==technique::Interrupt||move==34||move==70)glitch=true;
+    contacts.push_back({i,dir,damage,power,rising,attacker,grab,glitch,desk::make(attacker,i,desk::Landed,m),move==18||move==42,move==40,move==technique::AirDown,move});
     if(!gathering)resolveContacts();
 }

@@ -53,10 +53,10 @@ void planKey(SDL_Keycode k){
         return;
     }
     planMessage.clear();
-    if(k==SDLK_B)workshopTools[0]=(workshopTools[0]+1)%35;
+    if(k==SDLK_B)workshopTools[0]=(workshopTools[0]+1)%50;
     if(k==SDLK_P)workshopTools[1]=(workshopTools[1]+1)%4;
     if(k==SDLK_G)workshopTools[2]=(workshopTools[2]+1)%4;
-    if(k==SDLK_J)workshopTools[3]=(workshopTools[3]+1)%60;
+    if(k==SDLK_J)workshopTools[3]=(workshopTools[3]+1)%100;
     if(k==SDLK_X||k==SDLK_I)transferPlan(k==SDLK_I);
     if(k==SDLK_F&&!saveFile.empty())ShellExecuteW(nullptr,L"open",saveFile.parent_path().c_str(),nullptr,nullptr,SW_SHOW);
     if(k==SDLK_T&&usable(workshop)&&!online::inRoom()){

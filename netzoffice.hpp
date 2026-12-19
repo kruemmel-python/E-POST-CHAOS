@@ -16,9 +16,18 @@ void changeRoute(int path){
     if(!host()&&!server.write(string("T")+char(path))){lostLink();return;}
     message=viewer&&!audienceOn()?"Tribünenchat aus":routes[channel]+"   /   "+(canTalk()?"Kanal bereit":"Kanal pausiert");
 }
+void liveText(){
+    auto& sub=voice::subtitles::track;
+    if(SDL_GetTicks()>=sub.until||sub.text.empty())return;
+    string name=sub.who>=0?badge[sub.who].name:"";
+    string line=name.empty()?sub.text:name+"    /    "+sub.text;
+    stripe(135,554,1010,38,ink,8);
+    label(line,640,572,19,milk,1,0,975);
+}
 void speechHUD(){
     if(!inRoom()||panel||settings::visible||scene!=Round)return;
     auto now=SDL_GetTicks();
+    liveText();
     if(now<radioUntil){
         stripe(320,86,640,34,ink,8);label(radioText,640,102,17,gold,1,0,586);
     }
@@ -176,6 +185,7 @@ void officeClick(float x,float y){
 void largeHUD(){
     if(!gross::active()||!inRoom()||panel||settings::visible)return;
     const auto now=SDL_GetTicks();
+    liveText();
     if(waitForGuests>now){stripe(280,76,720,40,ink,12);label("Kampf wiederhergestellt    •    Gäste verbinden sich",640,95,20,gold,1);}
     if(voice::enabled&&voice::mixer.bubbles)for(int j=0;j<8;j++){
         int id=networkId(j);

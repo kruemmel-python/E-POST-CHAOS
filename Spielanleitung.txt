@@ -1,5 +1,22 @@
 E-POST CHAOS – Feierabend oder Eskalation!
-Windows x64 · Version 1.2.0
+Windows x64 · Version 1.3.0
+
+NEU IN 1.3.0   /   DIE NACHTSCHICHT SCHLÄGT ZURÜCK
+
+Im Hauptmenü Nacht öffnest du den Campus. WASD bewegt dich, Tab zeigt
+den Plan, Enter nutzt eine Station. G hilft, X beginnt Streit und die
+Leertaste startet ein Gespräch. Am Empfang holst du ein Paket ab.
+
+Mit Tab im Kampagnenmenü erreichst du Projekt Nachtschicht. F6 startet
+jede Geschichte und jeden Modus mit Computern. Der ganz normale Arbeitstag
+ist im Menü Nacht ein eigener Eintrag. Neue Spielziele, Bossgegner und
+Tasten stehen in docs/Modi130.md. Alle Teamangriffe und die KI beschreibt
+docs/Figuren130.md. Nach dem Kampf öffnet F4 deinen KI-Trainer.
+
+Lass den Ordner assets für die Musik im Spielordner. In der Jukebox
+aktiviert G beim ersten Titel den optionalen Sprechgesang. Strg + F9
+zeigt Bildrate, Arbeitsspeicher und Netzwerk. Zur Bühnenregie, zu Ralfs
+Labor und zur Liga siehe docs/Studio130.md und im Handbuch ab Seite 116.
 
 SCHICHTBEGINN
 
@@ -51,7 +68,7 @@ direkt zurück. KI-Partien sammeln keine Stempel.
 
 F5   ONLINE MIT VIER SPIELPLÄTZEN UND ZWEI ZUSCHAUERN
 
-Alle verwenden Version 1.2.0. Der Host braucht eine erreichbare IPv4-Adresse
+Alle verwenden Version 1.3.0. Der Host braucht eine erreichbare IPv4-Adresse
 und TCP-Port 47931. Die Verbindung ist direkt mit TLS 1.3 geschützt. Verwende
 ein vertrauenswürdiges lokales Netz oder für Spiele über das Internet ein
 gemeinsames privates VPN. Es gibt keinen zentralen Server, keine Konten
@@ -168,7 +185,7 @@ SCHICHTPLAN
 Links und rechts wählen einen Platz. Oben und unten wechseln die Figur.
 Die Leertaste wechselt zwischen den verfügbaren Eingabegeräten, Computer
 und Aus. Alternativ klickst du auf die Figur oder das Feld darunter.
-Wähle per Klick in der kleinen Porträtleiste direkt eine der 48 Figuren.
+Wähle per Klick in der kleinen Porträtleiste direkt eine der 64 Figuren.
 Mit den Pfeilen im Feld kannst du vor- und zurückschalten.
 
 Für zwei Personen an einer Tastatur drücke im Startmenü einmal rechts,
@@ -313,7 +330,7 @@ F10 führt offline direkt aus dem Schichtplan ins Hauptmenü.
 
 Operation Feierabend führt durch zehn Kapitel mit Entscheidungen und
 drei Ausgängen. Nach dem Finale wartet Ralf im TATARUS-Labor.
-Der Firmenpokal bietet 4, 8, 16 oder 32 Plätze. Tab zeigt den Turnierbaum.
+Der Firmenpokal bietet 4, 8, 16, 32 oder 64 Plätze. Tab zeigt den Turnierbaum.
 In der Nachtschicht wählt ihr nach jeder Welle eine Verstärkung.
 Zum Neustart N und danach Enter drücken. F6 bleibt eine eigene Vorführung.
 
@@ -336,7 +353,7 @@ Extras enthält vier lokale Ausweise. Name, Titel und Porträt lassen sich
 anpassen. Ein gewertetes Spiel zählt für den ersten lokalen Menschen am
 Host-PC. Reine KI-Partien, Training, Werkstatttest und Sandbox zählen
 nicht für den Ausweis. Die Firmenzeitung zeigt die letzte Schicht, die
-Rangliste und eine erfundene Abrechnung. Die 600 Erfolge zeigen ihre Ziele.
+Rangliste und eine erfundene Abrechnung. Die 1000 Erfolge zeigen ihre Ziele.
 Der Figureneditor erklärt mit Tab Ralfs weitere Kombinationen. Details
 zu den Werkzeugen und Kostümen findest du in docs/Figuren110.md.
 
@@ -393,7 +410,7 @@ Entscheidung mit Links oder Rechts und bestätige mit Enter. F zeigt die
 acht Enden. Die KI-Vorführung mit F6 verwendet einen eigenen Fortschritt.
 
 In den Regeln wechselst du mit C zwischen klassischen und modernen
-Techniken. Die Auswahl bietet 44 Modi und 41 Bühnen samt Werkstatt.
+Techniken. Die Auswahl bietet 64 Modi und 56 Bühnen samt Werkstatt.
 Detaillierte Spielregeln stehen in docs/Modi120.md. Die neuen Figuren und
 die weiteren Kampftechniken findest du in docs/Figuren120.md.
 

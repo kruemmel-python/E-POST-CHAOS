@@ -64,7 +64,8 @@ void hall(){
     box(538,107,204,62,ink);box(543,112,194,52,0xffc539);
     label("E-POST",640,137,46,ink,0,-3);
     for(int j=1;j<=3;j++){
-        auto d=decks[j];
+        if(!modi::floorReady(j))continue;
+        auto d=decks[j];if(d.w<1)continue;
         box(d.x+8,d.y+13,d.w-16,23,ink);
         box(d.x+13,d.y+14,d.w-26,15,0x466278);
         for(int i=0;i<6;i++)box(d.x+19+i*31,d.y+19,20,6,0x172b3c);
@@ -172,7 +173,8 @@ void drawRound(){
         }
         float walk=f.ground<0?.45f:abs(f.vx)>80?sin(t*24):0;
         bool away=f.k==devId&&std::any_of(shots.begin(),shots.end(),[i](const Missile& m){return m.owner==i&&(m.kind==8||m.kind==9);});
-        if(f.stress!=404||hub::cinema::last404[i]<0||frame-hub::cinema::last404[i]>72)actor(f.k,x,y,(f.roll?.6f:1.f)*modi::scale(),f.face,walk,f.attack?1:0,f.ground<0,f.stun>0,false,away,outfit(i));
+        if(f.stress!=404||hub::cinema::last404[i]<0||frame-hub::cinema::last404[i]>72)actor(f.k,x,y,(f.roll?.6f:1.f)*modi::scale(),f.face,walk,f.attack?1:0,f.ground<0,f.stun>0,false,away,outfit(i),
+            f.move==technique::Rebuild?clamp((240-f.rebuild)/40.f,.2f,1.f):0.f);
         fighterPulse(i);
         auto& l=desk::sheet.line[i];
         if(scene==Round&&l.signal&&frame>=l.when&&frame-l.when<8+l.signal){
@@ -249,7 +251,7 @@ void drawRound(){
         stripe(205,580,870,31,ink);
         label("Schlag   /   Block + Schlag wirft   /   Zweimal springen   /   Spezial am Rand rettet   /   F1 Hilfe",640,595,17,gold,1,0,821);
     }
-    if(frame<0&&course::step<0)poster(opt.rule==Tour?orders[chapter]:modi::rebellion()?"Rettet die Belegschaft vor der Retouren-KI!":modi::blackout()?"Befreit die Firma aus den Fängen von PLUS 300!":goals[rule],640,553,24,milk,-2,3);
+    if(frame<0&&course::step<0)poster(opt.rule==Tour?orders[chapter]:modi::nightProject()?"Verhindert die endlose Nachtschicht!":modi::rebellion()?"Rettet die Belegschaft vor der Retouren-KI!":modi::blackout()?"Befreit die Firma aus den Fängen von PLUS 300!":goals[rule],640,553,24,milk,-2,3);
     for(int i=0;i<4;i++)if(active(i)&&!modi::onWheels()&&!modi::invisible(i)){
         float xx=marks[i].x,yy=marks[i].y;
         if(abs(xx-p[i].x)>5||abs(yy-p[i].y+126)>5)

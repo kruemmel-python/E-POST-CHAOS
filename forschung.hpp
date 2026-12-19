@@ -1,9 +1,10 @@
 #pragma once
+#include "figurenduos.hpp"
 namespace technique {
 // Save the role before activating a copied attack. Changing the fighter id
 // itself would silently change weight, team bookkeeping and unlocks.
 void launch(int i,int k){
-    auto& f=p[i];f.move=k>=33?k+31:2+k+(k>=4)+2*(k>=11)+6*(k>=21);
+    auto& f=p[i];f.move=k>=48?k+54:k>=33?k+31:2+k+(k>=4)+2*(k>=11)+6*(k>=21);
     f.attack=21;f.cd=52;f.mask=0;
     auto shot=[&](float h,float vx,float vy,int kind){shots.push_back({f.x,f.y-h,vx,vy,i,pathSpec[k].life,kind});};
     switch(k){
@@ -17,7 +18,7 @@ void launch(int i,int k){
         case 8:for(int n=-1;n<=1;n++)shot(45,pathSpec[k].speed*f.face,n*185.f,5);break;
         case 9:
             burst(f.x,f.y-46,roles[9].color,"",12);
-            f.x=clamp(f.x+f.face*164,183.f,1097.f);f.face=-f.face;f.inv=max(20,f.inv);
+            f.x=clamp(f.x+f.face*(opt.modern?135:164),183.f,1097.f);f.face=-f.face;f.inv=max(opt.modern?13:20,f.inv);
             burst(f.x,f.y-46,roles[9].color,"HOPPLA!",12);
             break;
         case devId:
@@ -72,14 +73,22 @@ void prepare(Keys* keys){
                 else if(d==minDistance)compilerOwner=-1;
             }
         }
-        f.joined=0;
+        f.joined=0;if(!f.attack||f.move!=Pair)f.tandem=0;
     }
+    if(opt.modern&&rule==Teams)for(int i=0;i<4;i++)if(active(i)&&p[i].mode==3&&p[i].super==100&&p[i].cd<=1&&!p[i].stun&&!outside(p[i]))
+        for(int j=0;j<4;j++)if(j!=i&&active(j)&&!enemy(i,j)&&p[j].super==100&&abs(p[i].x-p[j].x)<280&&
+            abs(p[i].y-p[j].y)<130&&(p[j].mode==3||keys[j].special)){
+            keys[i]={};keys[i].special=true;
+        }
     auto ready=[&](int i){
         const auto& f=p[i];return active(i)&&keys[i].special&&f.super>=100&&f.buff!=7&&!outside(f)&&
             f.cd<=1&&f.attack<=1&&f.stun<=1&&f.roll<=1&&f.glitch<=1&&!f.charge;
     };
     for(int i=0;i<4;i++)if(ready(i))for(int j=i+1;j<4;j++)if(ready(j)&&!enemy(i,j)&&
-        abs(p[i].x-p[j].x)<280&&abs(p[i].y-p[j].y)<130)p[i].joined=p[j].joined=1;
+        abs(p[i].x-p[j].x)<280&&abs(p[i].y-p[j].y)<130&&!p[i].joined&&!p[j].joined){
+        p[i].joined=p[j].joined=1;
+        p[i].tandem=p[j].tandem=opt.modern?duo::index(p[i].k,p[j].k):0;
+    }
 }
 void activateForm(int i,Keys& k){
     auto& f=p[i];f.form=(f.form%5)+1;f.formTime=900;f.cd=18;f.charge=0;k={};
@@ -88,7 +97,7 @@ void activateForm(int i,Keys& k){
 void refresh(int i){
     auto& f=p[i];
     for(int* timer:{&f.ideTime,&f.parry,&f.dodge,&f.wall,&f.debugTime,&f.shieldTime,&f.styleTime})if(*timer)--*timer;
-    if(f.k!=devId){f.form=f.formTime=f.debugTime=f.shieldTime=0;return;}
+    if(f.k!=devId){f.form=f.formTime=f.debugTime=0;return;}
     if(f.formTime&&!--f.formTime)f.form=0;
     if(f.form==3&&f.formTime%120==0&&f.ground>=0)
         shots.push_back({f.x,f.y-14,0,0,i,144,35});
@@ -142,9 +151,10 @@ bool start(int i,Keys& key){
     auto& f=p[i];
     if(f.held){
         if(key.move)f.face=key.move;
+        f.precharge=f.held;
         if(!key.special||!key.heavy||f.held>=50){
             desk::start(i,desk::Skill);++skillsUsed[i];
-            f.mask=0;f.strength=f.held;f.held=f.charge=0;f.move=Held;f.attack=21;f.cd=52;
+            f.mask=0;f.strength=f.held;f.held=f.charge=f.precharge=0;f.move=Held;f.attack=21;f.cd=52;
             tone(120,670,.18f);
         }else f.charge=++f.held;
         key={};return true;
@@ -159,6 +169,7 @@ bool start(int i,Keys& key){
     }
     if(key.hit&&!key.special&&!key.guard&&f.parry){
         desk::start(i,desk::Punch);
+        f.flinch=opt.modern&&f.parry>=12?20:0;
         f.mask=f.charge=f.parry=0;f.move=Riposte;f.attack=13;f.cd=23;
         if(key.move)f.face=key.move;
         key={};return true;
@@ -198,11 +209,9 @@ void step(int i){
         case AirFront:if(age>=10&&age<=15)wave(i,105,12,100);break;
         case AirUp:if(age>=10&&age<=15)wave(i,80,11,101,true);break;
         case AirDown:if(age>=10&&age<=16)wave(i,89,13,106);break;
-        case Riposte:if(age>=11&&age<=16)wave(i,107,14,108);break;
+        case Riposte:if(age>=11&&age<=16)wave(i,107,14+(f.flinch?3:0),108+(f.flinch?6:0));break;
         case Held:if(age>=4&&age<11)wave(i,93+f.strength*1.65f,10+f.strength/3,88+f.strength,true);break;
-        case Pair:
-            if(f.attack==24){wave(i,246,28,144,true);burst(f.x,f.y-49,gold,"DOPPELSCHICHT!",22);}
-            break;
+        case Pair:duo::perform(i);break;
         case IDE:
             if(f.attack==24){
                 wave(i,243,27,135,true);
@@ -250,6 +259,11 @@ void grabs(const Keys* keys){
         if(j<0)continue;
         if(!active(i)||!active(j)||f.move!=Grip||!enemy(i,j)||p[j].inv){f.grapple=-1;f.grip=0;continue;}
         auto& target=p[j];
+        if(opt.modern&&f.grip<15&&keys[j].jump&&keys[j].hit){
+            f.grapple=-1;f.grip=0;f.attack=0;f.stun=10;f.vx=-192*f.face;
+            target.stun=0;target.inv=max(target.inv,11);target.vx=273*f.face;target.vy=-499;target.ground=-1;
+            burst(target.x,target.y-78,roles[target.k].color,"LOSREISSEN!",8);continue;
+        }
         target.x=f.x+40*f.face;target.y=f.y;target.vx=target.vy=0;
         target.move=target.attack=target.charge=target.held=0;target.stun=2;
         if(--f.grip<=0||!keys[i].hit){
@@ -263,7 +277,7 @@ void grabs(const Keys* keys){
 }
 float timeScale(Missile& s){
     float scale=1;
-    for(int j=0;j<4;j++)if(active(j)&&enemy(j,s.owner)&&p[j].k==devId){
+    for(int j=0;j<4;j++)if(active(j)&&enemy(j,s.owner)&&(p[j].k==devId||p[j].shieldTime)){
         const auto& f=p[j];
         if(f.shieldTime&&abs(s.x-f.fieldX)<25&&abs(s.y-f.fieldY)<114){
             burst(s.x,s.y,0xfa823d,"",6);return 0;

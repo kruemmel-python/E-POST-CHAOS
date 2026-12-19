@@ -1,6 +1,7 @@
 #pragma once
 namespace modi {
-int chairCount(){return rule==Weekend?32:16;}
+#include "modisport.hpp"
+int chairCount(){return rule==Contract?64:rule==Weekend?32:16;}
 float paddleX(int i){return side(i)?1077.f:203.f;}
 float paddleY(int i){return run.shift.field.npc[i].y;}
 void paddle(int i,Keys k){
@@ -39,7 +40,7 @@ void pongStep(){
     }
 }
 bool invisible(int i){
-    return (rule==Hide&&i!=run.shift.leader&&run.shift.field.marker[i]!=0)||(rule==Dice&&run.shift.field.value==4&&active(i)&&frame%150>=45&&!p[i].attack&&!p[i].stun);
+    return (rule==Invisible&&active(i)&&frame>138&&!p[i].stun&&!p[i].attack&&frame%270>=20)||(rule==Hide&&i!=run.shift.leader&&run.shift.field.marker[i]!=0)||(rule==Dice&&run.shift.field.value==4&&active(i)&&frame%150>=45&&!p[i].attack&&!p[i].stun);
 }
 float ringRadius(){
     return max(28.f,205.f-max(0,frame-390)*.044f);
@@ -61,15 +62,21 @@ void setWheels(){
     }
     for(int i=0;i<chairCount();i++){
         auto& u=w.npc[i];u.id=i<4&&(d.activeSeats&(1<<i))?slot[i]:(roundKey%castSize+i*7)%castSize;
-        if(rule==Forklift){
+        if(rule==Forklift||rule==OfficeKart){
             if(i<4&&(d.activeSeats&(1<<i))){u.x=165;u.y=trackY(i);w.marker[i]=i;u.hp=1;}
         }else{
             float a=(i*5+int(roundKey%16))*tau/16.f+(i>=16?.2f:0.f);
             float r=rule==Weekend?(i<16?108.f:174.f):146.f;
+            if(rule==Contract){
+                int ring=i<12?12:i<32?20:32;
+                int index=i<12?i:i<32?i-12:i-32;
+                r=i<12?62.f:i<32?117.f:173.f;
+                a=(index+roundKey%ring)*tau/ring;
+            }
             u.x=r*cos(a);u.y=r*sin(a);u.hp=1;
         }
     }
-    w.remaining=rule==Forklift?0:chairCount();w.value=roundKey%12;
+    w.remaining=rule==Forklift||rule==OfficeKart?0:chairCount();w.value=roundKey%12;
 }
 void rollChair(int i,Keys k,bool botSeat){
     auto& u=run.shift.field.npc[i];
@@ -115,10 +122,11 @@ bool chairsDone(){
     for(int i=0;i<chairCount();i++)if(w.npc[i].hp)for(int j=i+1;j<chairCount();j++)if(w.npc[j].hp){
         auto& a=w.npc[i];auto& b=w.npc[j];
         float x=b.x-a.x,y=b.y-a.y,dist=std::hypot(x,y);
-        if(dist>=34)continue;
+        float diameter=rule==Contract?26.f:34.f;
+        if(dist>=diameter)continue;
         if(dist<.01f){x=1;y=0;dist=1;}
         x/=dist;y/=dist;
-        float push=(34-dist)*.5f,impulse=max(0.f,(a.vx-b.vx)*x+(a.vy-b.vy)*y)+.35f;
+        float push=(diameter-dist)*.5f,impulse=max(0.f,(a.vx-b.vx)*x+(a.vy-b.vy)*y)+.35f;
         a.x-=push*x;a.y-=push*y;b.x+=push*x;b.y+=push*y;
         a.vx-=impulse*x;a.vy-=impulse*y;b.vx+=impulse*x;b.vy+=impulse*y;
     }
@@ -160,7 +168,7 @@ void driveTruck(int i,Keys key){
         key.hit=lane==(w.value%3+1)%4&&u.x>433&&u.x<577;
     }
     if(!u.lock&&((key.jump&&lane>0)||(key.guard&&lane<3))){
-        lane+=key.jump&&lane>0?-1:1;u.lock=21;
+        lane+=key.jump&&lane>0?-1:1;u.lock=rule==OfficeKart?13+ride(i)*6:21;
     }
     u.y+=clamp(trackY(lane)-u.y,-5.f,5.f);
     if(key.special&&w.power[i]){
@@ -171,6 +179,7 @@ void driveTruck(int i,Keys key){
     }
     float previous=u.x;
     float target=key.move<0?.35f:key.move>0?1.54f:1.04f;
+    if(rule==OfficeKart)target+=ride(i)==0?.06f:ride(i)==1?.12f:0.f;
     u.vx+=clamp(target+(w.timer[i]?1.05f:0.f)-u.vx,-.027f,.025f);
     u.x+=u.vx;
     if(key.hit&&u.x>=438&&u.x<584&&abs(u.y-trackY((w.value%3+1)%4))<22){
@@ -178,7 +187,7 @@ void driveTruck(int i,Keys key){
     }
     for(int j=0;j<3;j++)if(previous<390+232*j&&u.x>=390+232*j&&u.x-previous<15){
         int bad=(j*5+w.value%4)%4;
-        if(abs(u.y-trackY(bad))<39){shiftFX::damage+=55;u.vx=-.36f;u.x+=8;burst(u.x,u.y-38,red,"BRUCH!",9);}
+        if(abs(u.y-trackY(bad))<39){shiftFX::damage+=55;u.vx=rule==OfficeKart&&ride(i)==2?.88f:-.36f;u.x+=8;burst(u.x,u.y-38,red,"BRUCH!",9);}
     }
     if(previous<745&&u.x>=745)w.power[i]=1+(i+lap)%2;
     if(u.x>=1120){u.x-=955;++w.lap[i];tone(490,820,.06f);}
@@ -187,8 +196,10 @@ void driveTruck(int i,Keys key){
 }
 bool drive(int i,Keys& key){
     if(!onWheels())return false;
-    if(rule==Pong)paddle(i,key);
-    else if(rule==Royale||rule==Weekend)rollChair(i,key,p[i].mode==3);
+    if(rule==Golf)golfing(i,key);
+    else if(rule==Pilot)pilotInput(i,key);
+    else if(rule==Pong)paddle(i,key);
+    else if(rule==Royale||rule==Weekend||rule==Contract)rollChair(i,key,p[i].mode==3);
     else driveTruck(i,key);
     return true;
 }

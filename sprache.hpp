@@ -11,7 +11,14 @@ int volume=75;
 SDL_AudioStream* microphone=nullptr;
 uint64_t lastInput=0,errorUntil=0;
 string failure;
+}
+#include "sprachtext.hpp"
+#include "sprachaktivierung.hpp"
+#include "sprachstudio.hpp"
+namespace voice {
 struct Channel {
+    Ears ears;
+
     SDL_AudioStream* output=nullptr;
     uint64_t activeUntil=0,retry=0;
     bool silenced=false;
@@ -19,17 +26,18 @@ struct Channel {
     float level()const{return volume*gain*.0001f;}
     void adjust(int d){gain=clamp(gain+d,0,100);if(output)SDL_SetAudioStreamGain(output,level());}
     void close(){
+        ears={};
         if(output)SDL_DestroyAudioStream(output);
         output=nullptr;activeUntil=retry=0;
     }
-    void mute(){silenced=!silenced;close();}
+    void mute();
     void reset(){close();silenced=false;gain=100;}
 };
-Channel players[10];
+Channel players[online::endpointCount];
+void Channel::mute(){
+    silenced=!silenced;close();
+    for(int id=0;id<online::endpointCount;id++)if(&players[id]==this)subtitles::track.forget(id);
 }
-#include "sprachaktivierung.hpp"
-#include "sprachstudio.hpp"
-namespace voice {
 bool sending(){return microphone&&(!automatic||gate.talking());}
 void stop(){
     if(microphone)SDL_DestroyAudioStream(microphone);
@@ -39,12 +47,12 @@ void changeMode(){
     stop();automatic=!automatic;errorUntil=0;
 }
 void reset(){
-    automatic=false;
+    automatic=false;subtitles::track.forget();subtitles::track.enabled=false;
     stop();for(auto& channel:players)channel.reset();
     errorUntil=0;failure.clear();
 }
 void toggle(){
-    enabled=!enabled;stop();
+    enabled=!enabled;stop();subtitles::track.forget();
     for(auto& channel:players)channel.close();
     errorUntil=0;
 }
@@ -73,8 +81,8 @@ string encode(const Frame& pcm){
     for(int i=0;i<samples;++i)msg[1+i]=char(compressSample(pcm[i]));
     return msg;
 }
-void play(int id,const char* data,float pan=0,float attenuation=1){
-    if(id<0||id>=10)return;
+void play(int id,const char* data,float pan=0,float attenuation=1,float height=0,float behind=0){
+    if(id<0||id>=online::endpointCount)return;
     auto& ch=players[id];
     auto now=SDL_GetTicks();
     if(settings::visible||!enabled||ch.silenced||now<ch.retry)return;
@@ -98,7 +106,9 @@ void play(int id,const char* data,float pan=0,float attenuation=1){
     if(!queued&&now>=ch.activeUntil){std::array<Sint16,samples*2> silence{};SDL_PutAudioStreamData(ch.output,silence.data(),2*bytes);}
     for(int i=0;i<samples;++i)pcm[i]=expandSample((unsigned char)data[i]);
     if(mixer.echo)reference.append(pcm);
-    auto buffer=panFrame(pcm,pan,attenuation);
+    if(ch.gain>0)subtitles::track.push(id,pcm);
+    if(now>=ch.activeUntil)ch.ears={};
+    auto buffer=mixer.spatial?ch.ears.render(pcm,pan,attenuation,height,behind):panFrame(pcm,0,1);
     if(!SDL_PutAudioStreamData(ch.output,buffer.data(),2*bytes)){fail();return;}
     ch.activeUntil=now+240;
 }
@@ -132,6 +142,7 @@ void capture(bool room,bool focused,bool held,Send sendFrame){
             stop();error("Mikrofon prüfen");return;
         }
         lastInput=now;
+        if(automatic&&mixer.denoise&&!gate.talking())processor.ambient(pcm,mixer);
         processor.clean(pcm,mixer,true);
         auto send=[&](const Frame& f){sendFrame(encode(processor.colour(f,mixer)));};
         if(automatic)gate.process(pcm,sensitivity,send);

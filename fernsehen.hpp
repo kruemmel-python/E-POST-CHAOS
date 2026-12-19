@@ -8,36 +8,43 @@ Options saved;
 string report;
 bool active(){return returnTo!=0;}
 bool live(){return returnTo==29||returnTo==30;}
+int regular(){return data.division==6?120:224;}
 void fixture(){
     int n=data.match;
-    if(n>=120){int j=n<124?n-120:n<126?n-124:0;a=data.cups[j*2];b=data.cups[j*2+1];return;}
-    int base=n%8*6,j=n/8,round=j/3,pair=j%3;
-    a=data.order[base+(pair?(round+pair)%5:5)];
-    b=data.order[base+(round+5-pair)%5];
+    if(n>=regular()){int j=n<regular()+4?n-regular():n<regular()+6?n-regular()-4:0;a=data.cups[j*2];b=data.cups[j*2+1];return;}
+    int q=data.division,m=q-1,base=n%8*q,j=n/8,round=j/(q/2),pair=j%(q/2);
+    a=data.order[base+(pair?(round+pair)%m:m)];
+    b=data.order[base+(round+m-pair)%m];
 }
 int prediction(){return clamp(50+(data.points[a]-data.points[b])*3+int((data.wins[a]-data.wins[b])*0.2),12,88);}
 void settle(int result,int diff){
     auto& d=data;int n=d.match;
     int win=result==0?a:result==1?b:diff>0?a:diff<0?b:min(a,b);
-    bool tie=result<0&&n<120;
+    bool tie=result<0&&n<regular();
     report=tie?"Punkteteilung":roles[win].name+(result<0?" gewinnt nach Feinwertung":" holt den Sieg");
+    for(int& left:d.injury)if(left)--left;
+    if(!tie){
+        d.scorer=win;d.flop=a==win?b:a;
+        d.headlines[d.roundsTV++%12]=win*castSize+d.flop;
+        if(abs(diff)>10)d.injury[d.flop]=3;
+    }
     if(pick>=0){++d.votes;d.tips+=!tie&&(pick==0?a:b)==win;pick=-1;}
-    if(n<120){
+    if(n<regular()){
         d.points[a]+=tie?1:win==a?3:0;d.points[b]+=tie?1:win==b?3:0;
         d.balance[a]+=max(0,diff);d.balance[b]+=max(0,-diff);
-        if(n==119)for(int j=0;j<8;j++){
-            auto first=d.order+6*j;
-            std::stable_sort(first,first+6,[&](int x,int y){return d.points[x]!=d.points[y]?d.points[x]>d.points[y]:d.balance[x]>d.balance[y];});
+        if(n==regular()-1)for(int j=0;j<8;j++){
+            auto first=d.order+d.division*j;
+            std::stable_sort(first,first+d.division,[&](int x,int y){return d.points[x]!=d.points[y]?d.points[x]>d.points[y]:d.balance[x]>d.balance[y];});
             d.cups[j]=*first;
         }
-    }else d.cups[n<124?n-120:n<126?n-124:0]=win;
-    if(++d.match==127){
+    }else d.cups[n<regular()+4?n-regular():n<regular()+6?n-regular()-4:0]=win;
+    if(++d.match==regular()+7){
         int id=(d.seasonNo-1)%12;
         d.champions[id]=d.order[0];d.trophies[id]=win;
         report="Meister  "+roles[d.order[0]].name+"     /     Pokal  "+roles[win].name;
-        for(int j=6;j<48;j+=6)std::swap(d.order[j-1],d.order[j]);
+        for(int j=d.division;j<8*d.division;j+=d.division)std::swap(d.order[j-1],d.order[j]);
         ++d.seasonNo;d.match=0;
-        std::fill_n(d.points,48,0);std::fill_n(d.balance,48,0);
+        std::fill_n(d.points,castSize,0);std::fill_n(d.balance,castSize,0);d.division=8;
     }
     if(!firm::store())report+="   /   Speicherfehler";
 }
@@ -55,6 +62,7 @@ void duel(int back,int left,int right,bool bots,int venue){
     if(back==34&&classic){opt.modern=false;opt.difficulty=1;}
     if(back==31&&selection==3)opt.difficulty=11;
     begin();
+    if(live())for(int i:{0,1})if(data.injury[p[i].k])p[i].stress=12;
     if(back==31&&!bots&&selection!=3){
         auto s=data.skills[a];p[0].super=s[0]*5;p[0].inv+=s[1]*9;
         if(s[2]){p[0].buff=1;p[0].btime=60*s[2];}
@@ -98,7 +106,7 @@ void tick(){
         if(live()){
             int diff=run.stats[0].hits-run.stats[1].hits;
             settle(winner,diff);startFilm();
-        }else if(returnTo==31&&!cpuShow&&winner==0&&selection==3&&data.experience[a]==9900){
+        }else if(returnTo==31&&!cpuShow&&winner==0&&selection==3&&data.experience[a]>=9900){
             data.exam[a]=1;report="Meisterprüfung bestanden";firm::store();
         }else report=winner==0?"Auftrag geschafft":"Noch einmal?";
     }else if(live()&&continuous&&t-at>11){leave();start(true);}
@@ -116,7 +124,7 @@ void overlay(){
 }
 void draw(){
     auto& d=data;fixture();
-    string s="Saison "+to_string(d.seasonNo)+"   /   "+(d.match>=120?"Pokal "+to_string(d.match-119)+" von 7":"Liga "+to_string(d.match%8+1)+"   •   Spiel "+to_string(d.match/8+1)+"/15");
+    string s="Saison "+to_string(d.seasonNo)+"   /   "+(d.match>=regular()?"Pokal "+to_string(d.match-regular()+1)+" von 7":"Liga "+to_string(d.match%8+1)+"   •   Spiel "+to_string(d.match/8+1)+"/"+to_string(regular()/8));
     label(s,812,60,21,pale,1,0,407);
     if(panel==29){
         if(d.seasonNo>1)label("Firmennews   /   Pokalsieg für "+roles[d.trophies[(d.seasonNo-2)%12]].name,640,108,18,gold,1);
@@ -135,11 +143,11 @@ void draw(){
         int div=firm::side;
         label("LIGA "+to_string(div+1)+"   /   PUNKTE",328,148,28,gold);
         label("ARCHIV   /   MEISTER + POKAL",921,148,25,pale);
-        int order[6];std::copy_n(d.order+6*div,6,order);
-        std::stable_sort(order,order+6,[&](int x,int y){return d.points[x]!=d.points[y]?d.points[x]>d.points[y]:d.balance[x]>d.balance[y];});
-        for(int j=0;j<6;j++){
-            int k=order[j],y=186+65*j;
-            stripe(98,y,470,55,j==0?0x175c59:j==5?0x71354d:0x2a3952);
+        int order[8];std::copy_n(d.order+d.division*div,d.division,order);
+        std::stable_sort(order,order+d.division,[&](int x,int y){return d.points[x]!=d.points[y]?d.points[x]>d.points[y]:d.balance[x]>d.balance[y];});
+        for(int j=0;j<d.division;j++){
+            int k=order[j],y=165+52*j;
+            stripe(98,y,470,48,j==0?0x175c59:j==d.division-1?0x71354d:0x2a3952);
             label(to_string(j+1)+"    "+roles[k].name,286,y+26,22,milk,1);label(to_string(d.points[k]),487,y+26,24,gold);
             int i=d.seasonNo-2-j;if(i>=0)label(to_string(i+1)+"   "+roles[d.champions[i%12]].name+"  /  "+roles[d.trophies[i%12]].name,917,y+27,21,pale,1,0,532);
         }

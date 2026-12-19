@@ -11,7 +11,7 @@ struct Badge {
     string name;
     int group=0,jitter=0;
     bool afk=false,online=false;
-} badge[10];
+} badge[endpointCount];
 int rosterGame=0;
 modi::Bracket bracket;
 Uint64 localActivity[4]{};
@@ -71,7 +71,7 @@ bool watching(){
     return viewer||(!gross::active()&&solo(opt.rule))||(scene!=Lobby&&seat>=1&&p[seat].mode!=remote&&!badge[seat].afk);
 }
 bool audienceOn(){return audienceEnabled&&channel==AudienceVoice;}
-bool inTeamGame(){return scene!=Lobby&&(rule==Teams||modi::sides(rule));}
+bool inTeamGame(){if(gross::active())return gross::sided();return scene!=Lobby&&(rule==Teams||modi::sides(rule));}
 int pathFor(int id){
     if(id==0)return teamOnly?TeamVoice:channel;
     for(auto& peer:peers)if(peer.id==id)return peer.useTeam?TeamVoice:peer.channel;
@@ -91,21 +91,26 @@ bool audible(int from,int to){
     if(from==0&&a==RadioVoice)return true;
     if(a==GroupVoice||b==GroupVoice)
         return a==GroupVoice&&b==GroupVoice&&badge[from].group&&badge[from].group==badge[to].group;
-    if(a==TeamVoice||b==TeamVoice)return from<4&&to<4&&inTeamGame()&&team(from)==team(to);
+    if(a==TeamVoice||b==TeamVoice){
+        if(gross::active())return gross::sided()&&gross::state.team[indexOf(from)]==gross::state.team[indexOf(to)];
+        return from<4&&to<4&&inTeamGame()&&team(from)==team(to);
+    }
     return true;
 }
 void listenTo(int id,const char* data){
     int me=myVoiceId();
-    float pan=0,gain=1;
+    float pan=0,gain=1,height=0,back=0;
     if(voice::mixer.spatial&&gross::active()&&me>=0&&!audience(me)&&!audience(id)){
         float dx=float(gross::x(indexOf(id))-gross::x(indexOf(me)));
         float dy=float(gross::y(indexOf(id))-gross::y(indexOf(me)));
+        height=clamp(-dy/430.f,-1.f,1.f);back=clamp(-dx*gross::state.seats[indexOf(me)].face/500.f,0.f,1.f);
         pan=clamp(dx/720,-.92f,.92f);gain=clamp(1-std::hypot(dx,dy)/1450,.35f,1.f);
     }else if(voice::mixer.spatial&&scene==Round&&id<4&&me>=0&&me<4&&p[me].mode&&p[id].mode){
         float dx=p[id].x-p[me].x,dy=p[id].y-p[me].y;
+        height=clamp(-dy/430.f,-1.f,1.f);back=clamp(-dx*p[me].face/500.f,0.f,1.f);
         pan=clamp(dx/720,-.92f,.92f);gain=clamp(1-std::hypot(dx,dy)/1450,.35f,1.f);
     }
-    voice::play(id,data,pan,gain);
+    voice::play(id,data,pan,gain,height,back);
 }
 void clearOffice(){
     for(auto& b:badge)b={};
@@ -118,12 +123,12 @@ void clearOffice(){
 string details(){
     Writer w;w.byte('D');w.byte(audienceEnabled);w.byte(afkEnabled);w.byte(successorEnabled);w.byte(!phrase.empty());
     w.text(shortCode);
-    for(int i=0;i<6;i++){
+    for(int i=0;i<endpointCount;i++){
         auto& b=badge[i];w.text(b.name);w.byte(b.group);w.byte(b.afk);w.word(b.jitter);
         if(i<4)w.byte(assignedSquad[i]+1);
     }
     auto& cup=modi::file().cup;
-    bool active=opt.rule==Cup&&cup.size>=4&&cup.size<=32;
+    bool active=opt.rule==Cup&&cup.size>=4&&cup.size<=64;
     w.byte(active?cup.size:0);
     if(active){
         w.byte(cup.played);
@@ -136,21 +141,21 @@ bool passwordProtected=false;
 bool receiveDetails(const string& data){
     Reader in{data};in.byte();int aud=in.byte(1),bot=in.byte(1),swap=in.byte(1),lock=in.byte(1);
     string tag=in.text();if(tag.size()>6)return false;
-    Badge tmp[6]{};int sides[4]{};
-    for(int i=0;i<6;i++){
+    Badge tmp[endpointCount]{};int sides[4]{};
+    for(int i=0;i<endpointCount;i++){
         auto& b=tmp[i];b.name=in.text();b.group=in.byte(3);b.afk=in.byte(1);b.jitter=in.word();
         if(!b.name.empty()&&!publicName(b.name))return false;
         if(i<4)sides[i]=in.byte(2)-1;
     }
-    modi::Bracket cup;cup.size=in.byte(32);
+    modi::Bracket cup;cup.size=in.byte(64);
     if(cup.size){
-        if(cup.size!=4&&cup.size!=8&&cup.size!=16&&cup.size!=32)return false;
+        if(cup.size!=4&&cup.size!=8&&cup.size!=16&&cup.size!=32&&cup.size!=64)return false;
         cup.played=in.byte(cup.size-1);
         for(int i=0;i<cup.size;i++){cup.role[i]=in.byte(castSize-1);cup.desk[i]=in.byte(5)-2;}
         for(int i=0;i<cup.size+cup.played;i++)cup.field[i]=in.byte(cup.size-1);
     }
     if(!in.done())return false;
-    std::copy_n(tmp,6,badge);std::copy_n(sides,4,assignedSquad);
+    std::copy_n(tmp,endpointCount,badge);std::copy_n(sides,4,assignedSquad);
     audienceEnabled=aud;afkEnabled=bot;successorEnabled=swap;passwordProtected=lock;shortCode=tag;bracket=cup;
     if(!aud&&viewer&&channel==AudienceVoice){channel=RoomVoice;voice::stop();for(auto& x:voice::players)x.close();}
     return true;

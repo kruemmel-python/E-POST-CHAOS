@@ -1,3 +1,4 @@
+int trainerRound=-1;
 #pragma once
 int cursor=0,page=0;
 bool help=false,muted=false,quit=false,full=false;
@@ -7,6 +8,7 @@ SDL_Gamepad* pads[4]{};
 string notice;
 float until=0;
 void info(string s){notice=s;until=t+2;}
+#include "konfiguration.hpp"
 #include "tasten.hpp"
 #include "netz.hpp"
 #include "personal.hpp"
@@ -116,6 +118,7 @@ void command(SDL_Keycode k){
         if(k==SDLK_TAB||k==SDLK_SPACE){
             personnel::detail=personnel::detail==desk::sheet.id?-1:desk::sheet.id;return;
         }
+        if(k==SDLK_F4){trainerRound=trainerRound==desk::sheet.id?-1:desk::sheet.id;return;}
         if(k==SDLK_F3&&!online::client()&&council::leaders()){
             int votes=council::leaders();
             for(int j=1;j<=6;j++)if(votes&(1<<((opt.stage+j)%6))){opt.stage=(opt.stage+j)%6;break;}
@@ -211,6 +214,7 @@ void portal::dispatch(int n){
         case 18:command(SDLK_F8);enter();break;
         case 19:command(SDLK_F7);break;
         case 20:quit=true;break;
+        case 36:modi::workdayStart(false);break;
         default:hub::open(n>=21?n+1:n);if(n==26&&keys.ends_with("KR"))hub::firm::side=1;break;
     }
 }
@@ -443,6 +447,7 @@ void render(){
     hub::cinema::show();hub::mods::draw();online::speechHUD();
     if(scene==Round&&course::step>=0)trainingHint();
     if(help||scene==Pause||scene==Result)overlay();
+    if(scene==Result&&!help){if(trainerRound==desk::sheet.id)trainer::draw();else label("F4  KI-Trainer",1164,653,16,gold,1);}
     hub::broadcast::overlay();hub::toast();
     if(online::panel)online::draw();
     else if(t<until&&page==0&&scene==Round){

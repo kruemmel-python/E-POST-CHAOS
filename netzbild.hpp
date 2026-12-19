@@ -1,8 +1,8 @@
 #pragma once
-// Protocol 10: length-prefixed messages, bounded integers, positions in quarter pixels.
+// Protocol 11: length-prefixed messages, bounded integers, positions in quarter pixels.
 // Only fields used for drawing are received. The host owns the entire simulation.
 namespace online {
-constexpr int remote=8, version=10;
+constexpr int remote=8, version=11, endpointCount=24;
 int seat=-1, replayPercent=0;
 struct Writer {
     string data;
@@ -68,6 +68,8 @@ string makeView(int recipient=-1){
         w.number(f.mask);w.word(f.btime);w.byte(f.last+1);w.word(f.credit);w.word(f.strength);
         w.word(f.combo);w.word(f.chain);w.byte(f.grapple+1);w.byte(f.grip);w.byte(f.held);w.byte(f.parry);w.byte(f.dodge);
         w.byte(f.copy+1);w.byte(f.respawnGuard);
+        for(int v:{f.tandem,f.rebuild,f.captured,f.precharge,f.bluescreen})w.byte(v);
+        w.word(f.branchTime);w.word(f.branchX+32768);w.word(f.branchY+32768);
         w.byte(f.roll);w.byte(f.buff+1);w.byte(f.charge);w.byte(f.super);w.byte(f.glitch);w.byte(f.guarding);w.byte(f.rescue);w.byte(f.jumps);w.byte(f.block);w.point(f.vy);
     }
     for(auto a:run.stats){w.number(a.kos);w.number(a.falls);w.number(a.hits);w.number(a.points);w.number(a.goods);}
@@ -90,9 +92,9 @@ bool decodeView(const string& data,bool archive){
     Reader in{data};
     if(in.byte()!='S')return false;
     int rev=in.byte();
-    if(rev!=version&&(!archive||(rev!=8&&rev!=9)))return false;
-    bool legacy=rev==8,old=rev<10;
-    int maxRole=legacy?20:old?32:castSize-1,maxRule=legacy?18:old?28:RuleCount-1,maxStage=legacy?18:old?28:arenaCount-1;
+    if(rev!=version&&(!archive||(rev!=8&&rev!=9&&rev!=10)))return false;
+    bool legacy=rev==8,old=rev<10,prior=rev==10;
+    int maxRole=legacy?20:old?32:prior?47:castSize-1,maxRule=legacy?18:old?28:prior?43:RuleCount-1,maxStage=legacy?18:old?28:prior?40:arenaCount-1;
     State next=State(in.byte(Replay));
     int pick=in.byte(maxRule),arena=in.byte(maxStage);
     bool hazards=in.byte(1),expanded=in.byte(1),modern=!old&&in.byte(1);
@@ -112,32 +114,40 @@ bool decodeView(const string& data,bool archive){
         sheet.frozen=next==Result;
         int kind=in.byte(maxRule),location=in.byte(maxStage),mission=in.byte(5),winId=in.byte(4)-1;
         Snapshot view{};
-        int end=in.number();view.frame=in.number();view.ev=in.byte(legacy?30:old?75:150)-1;view.evTime=in.word();view.shake=in.byte(20);
+        int end=in.number();view.frame=in.number();view.ev=in.byte(legacy?30:old?75:prior?150:250)-1;view.evTime=in.word();view.shake=in.byte(20);
         auto& progress=view.progress;
-        progress.dummy=in.byte(1);progress.passed=in.byte(1);progress.count=in.number();if(!(legacy?readEPC8Shift(in,progress):modi::read(in,progress,old)))return false;
+        progress.dummy=in.byte(1);progress.passed=in.byte(1);progress.count=in.number();if(!(legacy?readEPC8Shift(in,progress):modi::read(in,progress,old,prior)))return false;
         for(int& q:progress.props){q=in.word();if(q>1800)return false;}
-        progress.custom[0]=in.byte(22);progress.custom[1]=in.byte(3);
-        progress.custom[2]=in.byte(3);progress.custom[3]=in.byte(24);
+        progress.custom[0]=in.byte(rev<11?22:49);progress.custom[1]=in.byte(3);
+        progress.custom[2]=in.byte(3);progress.custom[3]=in.byte(rev<11?24:99);
         progress.tx=in.point();progress.ty=in.point();int delay=in.word(),percent=in.byte(100);
         for(auto& d:view.ground){
             d.x=in.point();d.w=in.point();d.y=in.point();
-            if(d.w<=0||d.w>1100||d.x<0||d.x+d.w>1280||d.y<100||d.y>600)return false;
+            // Arena 42 retracts only the upper platform. Zero width is its hidden state.
+            bool retracted=location==42&&(&d==&view.ground[3])&&d.w==0;
+            if((d.w<=0&&!retracted)||d.w>1100||d.x<0||d.x+d.w>1280||d.y<100||d.y>600)return false;
         }
         for(auto& f:view.actors){
             f.k=in.byte(maxRole);f.mode=in.byte(remote);f.hp=in.byte(9);f.stress=in.word();if(f.stress>999)return false;
             f.face=in.byte(1)?1:-1;f.ground=in.byte(4)-1;f.x=in.point();f.y=in.point();f.vx=in.point();
-            f.stun=in.byte();f.inv=in.byte();f.wait=in.byte();f.cd=in.byte();f.attack=in.byte(42);f.move=in.byte(legacy?31:old?79:109);
+            f.stun=in.byte();f.inv=in.byte();f.wait=in.byte();f.cd=in.byte();f.attack=in.byte(42);f.move=in.byte(legacy?31:old?79:prior?109:126);
             if(!legacy){
                 f.form=in.byte(5);f.formTime=in.word();if(f.formTime>1800)return false;
                 f.shieldTime=in.byte(150);f.debugTime=in.byte(150);f.fieldX=int(in.point());f.fieldY=int(in.point());f.stance=in.byte(2)-1;f.ideTime=in.byte(240);
             }
             if(!old){
-                f.compiler=in.byte(100);f.cmd=in.byte(10);f.skillMode=in.byte(3);f.finishMode=in.byte(1);f.wallRun=in.byte(18);
+                f.compiler=in.byte(100);f.cmd=in.byte(prior?10:15);f.skillMode=in.byte(3);f.finishMode=in.byte(1);f.wallRun=in.byte(18);
                 f.ledge=in.byte(48);f.copyTime=in.byte(180);f.pixelTime=in.byte(180);f.debugBoxes=in.byte(180);f.godTime=in.byte(240);
                 f.mask=in.number();f.btime=in.word();f.last=in.byte(4)-1;f.credit=in.word();f.strength=in.word();
                 f.combo=in.word();f.chain=in.word();f.grapple=in.byte(4)-1;f.grip=in.byte(15);f.held=in.byte(50);f.parry=in.byte();f.dodge=in.byte();
                 f.copy=in.byte(castSize)-1;f.respawnGuard=in.byte(1);
                 if(f.strength>500||f.combo>10000||f.chain>10000)return false;
+                if(!prior){
+                    f.tandem=in.byte(50);f.rebuild=in.byte(240);f.captured=in.byte(82);
+                    f.precharge=in.byte(60);f.bluescreen=in.byte(150);f.branchTime=in.word();
+                    f.branchX=in.word()-32768;f.branchY=in.word()-32768;
+                    if(f.branchTime>360)return false;
+                }
             }
             f.roll=in.byte();f.buff=in.byte(10)-1;f.charge=in.byte(50);f.super=in.byte(100);
             f.glitch=in.byte();f.guarding=in.byte(1);f.rescue=in.byte(1);f.jumps=in.byte(6);f.block=in.byte();f.vy=in.point();
@@ -149,7 +159,7 @@ bool decodeView(const string& data,bool archive){
         progress.coins.resize(in.byte(48));
         for(auto& c:progress.coins){c.x=in.point();c.y=in.point();if(!old)c.life=in.word();}
         view.projectiles.resize(in.byte(64));
-        for(auto& s:view.projectiles){s.x=in.point();s.y=in.point();s.vx=in.point();s.vy=in.point();s.kind=in.byte(legacy?19:old?39:65);s.owner=in.byte(4)-1;s.life=in.byte(150);if(!old)s.mask=in.number();if(s.kind>=8&&s.owner<0)return false;}
+        for(auto& s:view.projectiles){s.x=in.point();s.y=in.point();s.vx=in.point();s.vy=in.point();s.kind=in.byte(legacy?19:old?39:prior?65:81);s.owner=in.byte(4)-1;s.life=in.byte(150);if(!old)s.mask=in.number();if(s.kind>=8&&s.owner<0)return false;}
         view.effects.resize(in.byte(90));
         for(auto& e:view.effects){e.x=in.point();e.y=in.point();e.color=in.number();e.msg=in.text();}
         if(!in.done()||view.evTime>450||view.frame< -150||end<0||end>10800||(view.ev<0&&view.evTime)||
