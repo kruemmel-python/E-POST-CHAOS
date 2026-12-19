@@ -91,7 +91,82 @@ const string events[]={"PAPIERSTAU!","SCHICHTWECHSEL!","ÜBERSTUNDEN!","FEIERABE
     "LICHTSCHRANKE",
     "POSTSTREIK",
     "KANTINENSCHLUSS",
-    "ABPFIFF"};
+    "ABPFIFF",
+"Windows Update",
+"Betriebsprüfung",
+"Kaffeemangel",
+"Druckerstreik",
+"Gehaltseingang",
+"Datenschutz",
+"Teammeeting",
+"Homeoffice",
+"Kündigungswelle",
+"Falsche Auflösung",
+"Entwicklerurlaub",
+"Feierabendverkehr",
+"Falsche Zustellung",
+"Energiesparmodus",
+"Kaffeeüberschwemmung",
+"Tarifabschluss",
+"Spontane Beförderung",
+"Systemfehler",
+"Ralf veröffentlicht ein Update",
+"Montagmorgen",
+"Luftbrücke",
+"Nachtzuschlag",
+"Kopierfehler",
+"Rauchpause",
+"Wandertag",
+"Rückwärtsgang",
+"Termindruck",
+"Schwarzes Loch",
+"Papierflieger",
+"Wareneingang",
+"Warenausgang",
+"Buchungsstorno",
+"Klimaanlage",
+"Gelbe Karte",
+"Lieferdrohne",
+"Zugluft",
+"Dienst nach Vorschrift",
+"Chefetagenbonus",
+"Bodenhaftung",
+"Kartonfest",
+"Portoerhöhung",
+"Aufbruch",
+"Fundbüro",
+"Tütenrutsche",
+"Rundruf",
+"Frühstück",
+"Mittagstief",
+"Büroklammersturm",
+"Frühschicht",
+"Spätschicht",
+"Wasserschaden",
+"Alarmprobe",
+"Tanzkurs",
+"Rabattaktion",
+"Paketpanik",
+"Inventurlicht",
+"Fahrsicherheit",
+"Kaffeekränzchen",
+"Paketwaage",
+"Aktenvernichter",
+"Betriebsausweis",
+"Gerüchteküche",
+"Gleitzeit",
+"Überschallpost",
+"Konfettikanone",
+"Managementwechsel",
+"Aktenaufzug",
+"Übergepäck",
+"Portofrei",
+"Abwesenheitsnotiz",
+"Paketumleitung",
+"Kistenstapel",
+"Stromspitze",
+"Vertrauenszeit",
+"Wochenende"};
 const string eventInfo[]={"Achtung, Papier von oben!","Alle tauschen die Plätze","Alle bekommen 25 % Stress","55 % mehr Tempo",
     "Kurz keine neuen Angriffe",
     "Das Tempo sinkt",
@@ -163,8 +238,83 @@ const string eventInfo[]={"Achtung, Papier von oben!","Alle tauschen die Plätze
     "Achtung, Laser auf halber Höhe",
     "Keine neuen Schüsse von außen",
     "Nur die Außenplätze heilen",
-    "Finale für alle!"};
-static_assert(std::size(events)==75&&std::size(eventInfo)==75);
+    "Finale für alle!",
+"Systemstopp vor dem Neustart",
+"Alle Extras werden beschlagnahmt",
+"Klaus stürmt auf die Mitte zu",
+"Papierlawine von beiden Seiten",
+"Sammle Scheine gegen Stress",
+"Kennungen werden geschwärzt",
+"Ab zum Konferenztisch",
+"Angriffe über Videofenster",
+"Alle Nebenplattformen sinken",
+"Die Belegschaft im Pixelmodus",
+"Hüpfende Fehlerfenster",
+"Vorsicht auf der Fahrbahn",
+"Tauscht die Positionen",
+"Licht aus, Augen auf",
+"Nur oben bleiben die Füße trocken",
+"Treffer laden das Finale auf",
+"Eine Person wird zum Boss",
+"Die Schwerkraft dreht sich",
+"Drei Störungen gleichzeitig",
+"Das Stresskonto startet im Minus",
+"Pakete fliegen waagerecht",
+"Oben gibt es Energie",
+"Doppelte Lieferungen",
+"Kein Rennen auf dem Boden",
+"Alle laufen nach rechts",
+"Alle laufen nach links",
+"Die Mitte stößt dich weg",
+"Alles zieht zur Mitte",
+"Sinkflug über die Bühne",
+"Fracht kommt von links",
+"Fracht kommt von rechts",
+"Finalenergie wird halbiert",
+"Auftrieb über der Mitte",
+"Achtung vor den Seiten",
+"Expresspakete im Tiefflug",
+"Wechselwind in der Luft",
+"Unten wird langsamer geschlagen",
+"Die höchste Figur erhält Schutz",
+"Landung leert Stress",
+"Ein Paket für alle",
+"Jeder Sprung kostet Nerven",
+"Die unteren Plätze federn hoch",
+"Das nächste Extra fällt links",
+"Das nächste Extra fällt rechts",
+"Der Absender sitzt in der Mitte",
+"Gratis Pausenbrot",
+"Nur ein Luftsprung",
+"Geschosse im Gegenwind",
+"Mehr Schutz am linken Rand",
+"Mehr Schutz am rechten Rand",
+"Nasse Füße machen langsam",
+"Alle springen gleichzeitig",
+"Hüpfen im Takt",
+"Halbe Erholungszeit",
+"Gedränge am Rand",
+"Die Lampen zeigen fallende Ware",
+"Wer steht bekommt Energie",
+"Heiße Tassen auf der Mitte",
+"Schwere Landung",
+"Fliegende Pakete verschwinden",
+"Wer blockt kann sich erholen",
+"Stress in der Nähe anderer",
+"Langsamer sinken",
+"Schnelle Pakete auf Augenhöhe",
+"Bunter Knall in Bodennähe",
+"Die äußeren Etagen wackeln",
+"Die Mitte steigt",
+"Weniger Höhe beim Sprung",
+"Jede Landung lädt auf",
+"Pause für die Lieferungen",
+"Seitenwechsel in der Luft",
+"Springt über die Hindernisse",
+"Pulsierender Schaden an den Seiten",
+"Alle verlieren Stress",
+"Freie Fahrt fürs Finale"};
+static_assert(std::size(events)==150&&std::size(eventInfo)==150);
 
 const string pops[]={"ZACK!","WUMMS!","KLATSCH!","PORTO!"};
 struct Fighter {
@@ -178,6 +328,10 @@ struct Fighter {
     int wall=0,parry=0,held=0,shieldTime=0,debugTime=0,fieldX=0,fieldY=0;
     int stance=0,styleTime=0,joined=0,copy=-1,borrowed=-1;
     int grapple=-1,grip=0,dodge=0;
+    int compiler=0,cmd=0,skillMode=0,finishMode=0,passiveId=-1;
+    int wallRun=0,ledge=0,copyTime=0,pixelTime=0,debugBoxes=0,godTime=0;
+    int latch=-1,climb=0,breakTime=0,assistTime=0,lastLoss=0,lastLossTick=-500;
+    int drain=0,airChain=0,airClock=0,lastThreat=-1,revengeTime=0,dropDir=0;
     Keys ai;
 };
 struct Missile {float x,y,vx,vy;int owner,life,kind,mask=0;unsigned serial=0;int origin=0;};
@@ -199,6 +353,11 @@ int frame=0,winner=-1,shake=0,ev=-1,evTime=0,nextEvent=0,slow=0;
 bool chaosActive(int id){return ev==id&&evTime>0&&evTime<=330;}
 int belt(){if(!opt.hazards)return 0;if(stage==20)return run.props[2]?0:2;if(chaosActive(22))return 3;return stage==0||stage==4?((frame/360)%2?-1:1)*(stage==4?2:1):0;}
 bool active(int i){return p[i].hp>0 && !p[i].wait;}
+int gift(const Fighter& f,int trait){
+    if(!opt.modern||f.passiveId<0||f.passiveId>=castSize)return 0;
+    const auto& g=talent::kits[f.passiveId];
+    return g.trait==trait?g.rank:0;
+}
 int living(){int n=0;for(auto& f:p) n+=f.hp>0;return n;}
 #include <bit>
 #include "funk.hpp"
@@ -225,8 +384,8 @@ void chooseSpawnPoints(){
 }
 // Reaction and recognition use sampled visible movement only. The first three
 // levels keep the original schedules, important for existing practice replays.
-constexpr int decisionPeriod[]={16,8,5,24,12,7,4,6,5,4};
-constexpr unsigned shieldOdds[]={8,5,2,12,7,4,2,3,2,2};
+constexpr int decisionPeriod[]={16,8,5,24,12,7,4,6,5,4,6,5,5,4,3};
+constexpr unsigned shieldOdds[]={8,5,2,12,7,4,2,3,2,2,3,3,2,2,2};
 struct Habit {
     int last=0,repeats=0,seen=-300;
     void observe(int move,int now){
@@ -253,7 +412,20 @@ void spawn(int i,bool first){
     auto& f=p[i]; int life=first?opt.lives:f.hp,m=lineup(i),k=slot[i];
     int meter=first?0:f.super;
     int initial=life;setupPlayer(i,m,k,initial);
+    bool resume=!first&&f.k==k;
+    int art=resume?f.skillMode:0,finish=resume?f.finishMode:0;
+    int build=resume?f.compiler:0,cmd=resume?f.cmd:0;
     f={};f.k=k;f.mode=m;f.hp=m?(first?initial:life):0;f.super=meter;
+    if(opt.modern){
+        f.passiveId=k;
+        if(!cpuShow&&m>0&&m!=3&&m!=8){
+            const auto& look=wardrobe::looks[k];
+            if(!resume){art=look.skillMode;finish=look.finishMode;}
+            if(look.passiveId>=0)f.passiveId=look.passiveId;
+        }
+        f.skillMode=art;f.finishMode=finish;f.compiler=build;f.cmd=cmd;
+        if(!first)if(int rank=gift(f,9))f.super=min(100,f.super+1+rank*2);
+    }
     int point=spawnPoint[i];
     float start[]={384,896};
     f.x=first?(point<2?start[point]:decks[3].x+decks[3].w*(point==2?.25f:.75f)):600+point*26;
@@ -281,10 +453,12 @@ void begin(){
 }
 #include "lehrgang.hpp"
 #include "lernstand.hpp"
+#include "figurenki.hpp"
 namespace technique {
 constexpr int Drag=26,Right=27,Undo=28,Manager=29,Blue=30,Compile=31;
 enum SkillId {Copy=44,Close,Git,Firewall,Stack,Leak,Debug,Merge,Build,IDE,
-              Upper,Dive,Side,AirFront,AirUp,AirDown,Riposte,Held,Grip,Pair};
+              Upper,Dive,Side,AirFront,AirUp,AirDown,Riposte,Held,Grip,Pair,
+              ArtA=79,ArtB,ArtC,Encore,Tool=83,God=93,Ground,WallRun,Ledge,Free,Save,Smash,Clash,AirCombo};
 }
 #include "kontakte.hpp"
 void wave(int i,float radius,int damage,int power,bool up=false,bool grab=false){
@@ -302,9 +476,11 @@ void wave(int i,float radius,int damage,int power,bool up=false,bool grab=false)
     }
 }
 void collect(int i){
-    if(drop.id==0)coffeeCups[i]++;
+    if(drop.id==0){coffeeCups[i]++;academy::coffee(i);}
     if(academy::tracking&&academy::human(i)&&drop.id>=0&&drop.id<10)++academy::pending[academy::Pickup+drop.id];
     run.stats[i].goods++;
+    if(int rank=gift(p[i],8))p[i].super=min(100,p[i].super+1+rank);
+    if(drop.id==0)if(int rank=gift(p[i],0))p[i].stress=max(0,p[i].stress-3-rank);
     auto& f=p[i];int id=drop.id;drop.id=-1;
     burst(f.x,f.y-80,gold,items[id]);tone(480,1050,.16f);
     switch(id){
@@ -341,9 +517,10 @@ constexpr SpinAttack keySpin{105,19,113}, mopFlip{118,16,124};
 
 // Projectile travel uses the same launch speeds and lifetimes as the move itself.
 struct PathSpec{float speed;int life;};
-constexpr PathSpec pathSpec[]={{680,15},{0,21},{630,72},{0,21},{742,55},{410,21},{460,114},{520,57},{540,39},{0,21},{735,46},
+constexpr PathSpec pathSpec[]={{680,15},{0,21},{630,72},{0,21},{742,55},{410,21},{460,114},{571,57},{566,39},{0,21},{735,46},
     {645,39},{0,21},{0,21},{480,54},{565,38},{0,21},{525,42},{480,36},{640,21},{615,37},
-    {615,40},{0,21},{0,21},{638,47},{585,32},{630,40},{575,37},{456,45},{0,21},{643,41},{0,21},{620,43}};
+    {615,40},{0,21},{0,21},{638,47},{585,32},{630,40},{575,37},{456,45},{0,21},{643,41},{0,21},{620,43},
+    {0,21},{634,38},{708,35},{0,21},{611,44},{713,44},{0,21},{659,37},{0,21},{648,40},{634,36},{670,36},{540,39},{0,21},{597,41}};
 static_assert(std::size(pathSpec)==castSize);
 bool canSpecial(const Fighter& f,float dx,float dy,float vx){
     float gap=abs(dx);auto q=pathSpec[f.k];
@@ -361,6 +538,11 @@ bool canSpecial(const Fighter& f,float dx,float dy,float vx){
         case 23:return gap<128;
         case 29:return gap<164;
         case 31:return gap<154;
+        case 33:return gap<152;
+        case 36:return gap<133;
+        case 39:return gap<119;
+        case 41:return gap<157;
+        case 46:return gap<140;
         case 19:return gap<200&&f.x+sign(dx)*170>180&&f.x+sign(dx)*170<1100;
     }
     bool returns=f.k==2||f.k==devId;
@@ -374,6 +556,7 @@ Keys bot(int i){
     if(rule==Practice&&run.dummy&&i==1)return {};
     for(int j=0;j<4;j++)if(enemy(i,j)&&active(j)){
         float d=abs(p[j].x-f.x)+abs(p[j].y-f.y);
+        d-=academy::preference(i,j);
         // Stefan follows the current leader unless that would strand him offstage.
         if(f.k==3&&opt.difficulty>=7&&rule!=Collect&&rule!=Targets)
             d-=680.f*p[j].hp+112.f*run.stats[j].kos-1.6f*p[j].stress;
@@ -381,6 +564,10 @@ Keys bot(int i){
     }
     Keys keys;
     bool danger=f.x<187||f.x>1093||f.y>545;
+    if(opt.modern&&f.k==9&&(opt.difficulty==0||opt.difficulty==3)&&f.ground>=0&&
+       ((f.x<255&&f.vx< -85)||(f.x>1025&&f.vx>85))){
+        keys.move=sign(640-f.x);return keys;
+    }
     if(danger){
         keys.move=sign(640-f.x);
         if(f.vy>-160){keys.jump=f.jumps>0;keys.special=!keys.jump;}
@@ -409,7 +596,11 @@ Keys bot(int i){
         return keys;
     }
     int level=opt.difficulty;
-    int period=decisionPeriod[level];
+    // After two minutes of a stock duel, break prolonged platform loops.
+    // Reconsider a moving target sooner and stop chasing distant extras.
+    bool pursuit=opt.modern&&rule==Classic&&frame>=7200;
+    if(pursuit&&chase){dx=other.x-f.x;dy=other.y-f.y;chase=false;}
+    int period=pursuit?min(9,decisionPeriod[level]):decisionPeriod[level];
     bool think=frame>=f.nextThink;
 #ifdef EPOST_LAB
     if(labPlan)think=(frame+(labPlan==2?0:labPlan==1?(1-i)*2:i*2))%period==0;
@@ -448,7 +639,7 @@ Keys bot(int i){
         // Tactical requests obey the same cooldown, inputs and throw windows.
         // Never consult other controllers, future trajectories or queued attacks.
         if(level>=4&&!boss&&!f.charge&&!f.attack&&!f.stun&&!f.cd&&!f.roll&&abs(dy)<73&&!f.ai.jump){
-            constexpr int instinct[]={0,1,2,1,3,2,0,3,3,2,1,0,2,1,3,2,1,3,1,0,3,3,1,0,1,2,0,3,1,2,3,1,3};
+            constexpr int instinct[]={0,1,2,1,3,2,0,3,3,2,1,0,2,1,3,2,1,3,1,0,3,3,1,0,1,2,0,3,1,2,3,1,3,1,3,0,2,0,3,0,1,1,2,3,0,2,1,2};
             bool predicts=pattern.repeats>=2&&frame-pattern.seen<=110&&gap<106;
             if((predicts||threatened)&&f.ground>=0&&!other.guarding&&f.block<53&&
                 choose(14,level==6?3:6)<unsigned(instinct[f.k]==1?2:1)){
@@ -485,7 +676,8 @@ Keys bot(int i){
                 float at=closing/max(1.f,shot.vx*shot.vx+shot.vy*shot.vy);
                 return at<.19f&&abs(x-at*shot.vx)<44&&abs(y-at*shot.vy)<55;
             });
-            if(incoming&&!f.ai.jump&&f.block<58&&choose(51,level==6?6:3)){
+            bool parry=opt.modern?choose(51,5)<unsigned(level>=12?3:2):choose(51,level==6?6:3)>0;
+            if(incoming&&!f.ai.jump&&f.block<58&&parry){
                 f.ai={};f.ai.guard=true;
             }else if(level==6&&f.k==devId&&f.ai.special&&!f.ai.guard&&f.super<100&&!f.glitch){
                 if(gap<130&&choose(52,5)==0)f.ai.heavy=true;
@@ -512,6 +704,14 @@ Keys bot(int i){
                 }
             }
             if(level>=7)academy::predict(i,target,dx,dy,ledge,choose(76,99));
+            if(level>=10)academy::character(i,target,dx,dy,ledge,choose(92,10000));
+        }
+        // At close range, do not waste a projectile into an active guard.
+        if(opt.modern&&level>=4&&!boss&&!chase&&f.ai.special&&!f.ai.guard&&f.super<100&&
+           f.k!=0&&f.k!=5&&f.k!=19&&pathSpec[f.k].speed>0&&gap<style[f.k].reach&&abs(dy)<67){
+            f.ai={};f.ai.hit=true;
+            if(other.guarding&&gap<60&&f.ground>=0)f.ai.guard=true;
+            else f.ai.move=sign(dx);
         }
         if(boss&&run.chief.cycle>105&&abs(f.x-run.chief.aim)<96)f.ai.move=sign(f.x-run.chief.aim);
     }

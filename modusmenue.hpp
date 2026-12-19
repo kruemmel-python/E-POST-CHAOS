@@ -1,17 +1,23 @@
 #pragma once
 namespace modi {
 bool visible=false,againFlag=false,adjusting=false;
-bool resetting=false,revealed=false,chart=false;
+bool resetting=false,revealed=false,chart=false,endingShelf=false;
 int focus=0,localSeat=-1,treePage=0,cupSize=8;
 SandboxOptions draft;
 Bracket tree;
 Options beforeLab;
 string failure;
 float beganAt=0;
+void narrate(){
+    if(!visible||!thirdStory||opt.rule!=Story)return;
+    auto& ep=returns[resetting?0:min(file().third.chapter,24)];
+    speakStory(ep.opening+" "+ep.voice);
+}
 void switchBook(){
-    readSeason();secondStory=!secondStory;
-    resetting=false;focus=0;beganAt=t;
-    info(secondStory?"II   Operation Betriebsstillstand":"I   Operation Feierabend");
+    readSeason();int index=thirdStory?0:secondStory?2:1;
+    thirdStory=index==2;secondStory=index==1;
+    endingShelf=resetting=false;focus=0;beganAt=t;
+    info((thirdStory?"III   ":secondStory?"II   ":"I   ")+bookTitle());narrate();
     tone(340,710,.115f);
 }
 void restore(){
@@ -37,7 +43,7 @@ void refreshTree(){
 }
 bool prepare(bool again,bool automatic){
     if(prepared){prepared=false;return false;}
-    restore();visible=false;
+    restore();visible=endingShelf=false;
     if(opt.rule<Cup)return false;
     bool humans=std::any_of(mode,mode+4,[](int m){return m!=0&&m!=3;});
     if(!again){
@@ -46,6 +52,8 @@ bool prepare(bool again,bool automatic){
     }
     leader=secret=-1;decision=0;
     if(preview){
+        if(opt.rule==Story&&thirdStory&&demo.third.chapter==25&&again)demo.third={};
+        if(opt.rule==Story&&thirdStory)decision=(demo.third.chapter+demo.third.chapter/3)%2;
         if(opt.rule==Story&&secondStory&&demo.second.chapter==15&&again)demo.second={};
         if(opt.rule==Cup&&(!demo.cup.size||demo.cup.complete()))seedCup(demo.cup,cupSize);
         if(opt.rule==Night&&pendingPerk())demo.medals[(demo.wave-2)%5]++;
@@ -54,11 +62,11 @@ bool prepare(bool again,bool automatic){
         return false;
     }
     if(opt.rule==Precision)readSeason();
-    if(opt.rule!=Story&&opt.rule!=Cup&&opt.rule!=Night&&opt.rule!=Mole&&opt.rule!=Sandbox&&opt.rule!=Chair)return false;
+    if(opt.rule!=Story&&opt.rule!=Cup&&opt.rule!=Night&&!hiddenRole(opt.rule)&&opt.rule!=Sandbox&&opt.rule!=Chair&&!asymmetry(opt.rule))return false;
     readSeason();
     beganAt=t;againFlag=again;revealed=resetting=chart=false;failure.clear();
     focus=0;localSeat=nextLocal(-1);
-    if(opt.rule==Mole){
+    if(hiddenRole(opt.rule)){
         vector<int> candidates;
         for(int i=0;i<4;i++)if(mode[i])candidates.push_back(i);
         for(int i=0;i<4&&candidates.size()<3;i++)if(!mode[i])candidates.push_back(i);
@@ -70,11 +78,11 @@ bool prepare(bool again,bool automatic){
         if(file().cup.size)cupSize=file().cup.size;
         refreshTree();
     }
-    visible=true;
+    visible=true;narrate();
     return true;
 }
 void enter(){
-    if(opt.rule==Mole&&localSeat>=0){
+    if(hiddenRole(opt.rule)&&localSeat>=0){
         if(!revealed){revealed=true;return;}
         revealed=false;localSeat=nextLocal(localSeat);if(localSeat>=0)return;
     }
@@ -89,24 +97,27 @@ void enter(){
         if(pendingPerk()){s.medals[focus]++;s.dirty=true;}
     }
     if(opt.rule==Story){
-        if(secondStory){
+        if(thirdStory){
+            if(resetting){s.third={};s.dirty=true;}
+        }else if(secondStory){
             if(resetting){
                 int best=s.second.precision;
                 s.second={};s.second.precision=best;s.dirty=true;
             }
         }else if(resetting){s.mission=s.signatures=0;s.dirty=true;}
-        if(s.lastStory!=int(secondStory)){s.lastStory=int(secondStory);s.dirty=true;}
+        int book=thirdStory?2:int(secondStory);
+        if(s.lastStory!=book){s.lastStory=book;s.dirty=true;}
         decision=focus;
     }
     if(opt.rule==Sandbox){lab=draft;activateLab();}
-    if(opt.rule==Chair)leader=focus-1;
+    if((opt.rule==Chair||asymmetry(opt.rule)))leader=focus-1;
     flushSeason();
     visible=false;prepared=true;
     startMatch(againFlag);
     prepared=false;
 }
 bool resettable(){
-    return (opt.rule==Story&&(secondStory?file().second.chapter:file().mission))||(opt.rule==Cup&&file().cup.size)||(opt.rule==Night&&file().wave>1);
+    return (opt.rule==Story&&(thirdStory?file().third.chapter:secondStory?file().second.chapter:file().mission))||(opt.rule==Cup&&file().cup.size)||(opt.rule==Night&&file().wave>1);
 }
 void adjustLab(int n,int dir){
     int* entries[]={&draft.scale,&draft.tempo,&draft.damage,&draft.gravity,&draft.frequency,&draft.event};
@@ -115,6 +126,11 @@ void adjustLab(int n,int dir){
     if(n==7)draft.finals=!draft.finals;
 }
 void key(SDL_Keycode k){
+    if(opt.rule==Story&&thirdStory&&k==SDLK_F){
+        endingShelf=!endingShelf;tone(465,739,.08f);return;
+    }
+    if(endingShelf&&(k==SDLK_RETURN||k==SDLK_ESCAPE)){endingShelf=false;return;}
+    if(endingShelf&&k!=SDLK_F6&&k!=SDLK_TAB&&k!=SDLK_B)return;
     if(k==SDLK_ESCAPE){
         visible=false;resetting=prepared=false;secret=-1;
         if(scene==Result)scene=Lobby;
@@ -127,7 +143,7 @@ void key(SDL_Keycode k){
     if(k==SDLK_RETURN){enter();return;}
     if(opt.rule==Cup&&k==SDLK_TAB){chart=!chart;return;}
     if((k==SDLK_N||k==SDLK_SPACE)&&resettable()){
-        resetting=!resetting;focus=0;
+        resetting=!resetting;focus=0;narrate();
         if(opt.rule==Cup)refreshTree();
         return;
     }
@@ -136,7 +152,7 @@ void key(SDL_Keycode k){
     bool vertical=k==SDLK_UP||k==SDLK_DOWN;
     if(opt.rule==Story)focus=1-focus;
     if(opt.rule==Night&&pendingPerk()&&!resetting)focus=(focus+d+5)%5;
-    if(opt.rule==Chair){
+    if((opt.rule==Chair||asymmetry(opt.rule))){
         do{focus=(focus+d+5)%5;}while(focus&&!mode[focus-1]);
     }
     if(opt.rule==Sandbox){
@@ -153,6 +169,8 @@ void key(SDL_Keycode k){
     tone(370,490,.04f,.05f);
 }
 void click(float x,float y){
+    if(opt.rule==Story&&thirdStory&&((x>=709&&x<=935&&y>15&&y<93)||(endingShelf&&y>=616))){key(SDLK_F);return;}
+    if(endingShelf)return;
     if(y>=616){
         if(x<311)key(SDLK_ESCAPE);
         else if(x<687)key(SDLK_N);
@@ -162,7 +180,7 @@ void click(float x,float y){
     if(opt.rule==Story&&y<105){switchBook();return;}
     if(opt.rule==Story&&y>=443&&y<579)focus=x>=640;
     if(opt.rule==Night&&y>=248&&y<523&&pendingPerk()&&!resetting)focus=clamp(int(x-70)/230,0,4);
-    if(opt.rule==Chair&&y>=248&&y<523){int n=clamp(int(x-70)/230,0,4);if(!n||mode[n-1])focus=n;}
+    if((opt.rule==Chair||asymmetry(opt.rule))&&y>=248&&y<523){int n=clamp(int(x-70)/230,0,4);if(!n||mode[n-1])focus=n;}
     if(opt.rule==Sandbox&&y>=149&&y<149+8*51){
         focus=int(y-149)/51;adjustLab(focus,x<761?-1:1);
     }
@@ -182,7 +200,7 @@ void update(){
     static Uint64 untilNext=0;
     if(scene!=Result||online::client()||visible||personnel::detail==desk::sheet.id||playback>=0)return;
     if(!preview||!onlyBots()||(rule!=Story&&rule!=Cup&&rule!=Night))return;
-    if(rule==Story&&run.shift.mission==(blackout()?14:10)&&run.passed)return;
+    if(rule==Story&&run.shift.mission==(rebellion()?24:blackout()?14:10)&&run.passed)return;
     if(rule==Cup&&demo.cup.complete())return;
     if(last!=desk::sheet.id){last=desk::sheet.id;untilNext=now+4100;}
     if(now>=untilNext){untilNext=now+4100;startMatch(true);}
@@ -245,7 +263,7 @@ void storyPage(){
 void cards(){
     bool night=opt.rule==Night;
     bool pick=!night||(pendingPerk()&&!resetting);
-    string head=night?"Welle "+to_string(resetting?1:file().wave)+(pick?"    /    Verstärkung wählen":"    /    Euer Team"):"Wer sitzt auf dem Chefsessel?";
+    string head=night?"Welle "+to_string(resetting?1:file().wave)+(pick?"    /    Verstärkung wählen":"    /    Euer Team"):opt.rule==Hide?"Wer sucht die Kollegen?":opt.rule==Trainee?"Wer spielt den letzten Azubi?":"Wer sitzt auf dem Chefsessel?";
     label(head,640,186,34,milk);
     constexpr const char* effects[]={"Kürzere Abklingzeit","Extra-Sprung","+2 Schaden","−7 Stress","+0,42 s Schutz"};
     for(int j=0;j<5;j++){
@@ -265,7 +283,7 @@ void cards(){
             if(j)label(wardrobe::nameFor(slot[j-1]),x,478,18,c,1,0,168);
         }else label("Aus",x,385,22,pale);
     }
-    label(night?"Kaffee und Schild wirken alle 5,3 Sekunden. In jeder fünften Welle wartet ein Boss.":"Der Chef ist stärker und schneller. Jede volle Sekunde zählt als Punkt.",640,548,19,pale,1);
+    label(night?"Kaffee und Schild wirken alle 5,3 Sekunden. In jeder fünften Welle wartet ein Boss.":opt.rule==Hide?"Sieben Sekunden Vorsprung für die Versteckten. Schlag durchsucht einen Gegenstand.":opt.rule==Trainee?"Alle gegen einen. Der Azubi beginnt schwach und wächst mit jedem vierten Treffer.":opt.rule==Executive?"Eine starke Führungskraft gegen das gesamte Team. Wer zuletzt steht, gewinnt.":"Der Chef ist stärker und schneller. Jede volle Sekunde zählt als Punkt.",640,548,19,pale,1);
 }
 void roleCard(){
     string title="P"+to_string(localSeat+1)+"    /    "+wardrobe::nameFor(slot[localSeat]);
@@ -273,6 +291,13 @@ void roleCard(){
     stripe(202,244,869,280,0x304364,20);
     C color=!revealed?gold:localSeat==secret?red:0x73ffd3;
     actor(slot[localSeat],378,468,1.75f,1,0,0,0);
+    if(opt.rule==Undercover&&revealed){
+        label(localSeat==secret?"Du bist der Maulwurf!":"Du bist im Team!",763,308,34,color);
+        label(localSeat==secret?"Block + Spezial beschädigt eine Station.":"Block + Schlag sortiert und repariert.",763,377,20,milk,1,0,554);
+        label(localSeat==secret?"Vier Störungen vor 15 Sortierungen schaffen.":"Block + Ladeschlag meldet den nächsten Verdächtigen.",763,424,19,pale,1,0,553);
+        label("Reparaturen und Zeugen hinterlassen Spuren. Ein Fehlalarm kostet zwei Sortierungen.",640,554,19,pale,1);
+        return;
+    }
     label(!revealed?"Nur du darfst schauen!":localSeat==secret?"Du sabotierst!":"Du gehörst zum Team!",763,308,34,color);
     label(!revealed?"Alle anderen drehen sich kurz um.":localSeat==secret?"Triff vier Schalter oder lass die Zeit ablaufen.":"Aktiviert acht Schalter. Beobachtet die anderen.",763,377,20,milk,1,0,554);
     label(!revealed?"Danach Karte mit ENTER verdecken.":localSeat==secret?"Lass dich nach dem Schlag nicht erwischen!":"Block + Ladeschlag meldet die nächste Person.",763,424,19,pale,1,0,553);
@@ -368,17 +393,19 @@ void draw(){
     for(int j=0;j<20;j++)stripe(j*93-398,0,47,720,0x192442,336);
     box(0,0,1280,107,0x263855);box(0,101,1280,6,gold);
     if(opt.rule==Story){
-        label(secondStory?"II    Operation Betriebsstillstand":"I    Operation Feierabend",529,52,43,milk,0,0,852);
+        label((thirdStory?"III    ":secondStory?"II    ":"I    ")+bookTitle(),thirdStory?370:502,52,42,milk,0,0,thirdStory?628:874);
+        if(thirdStory){stripe(709,22,217,58,0x563e7d);label("F    Enden",822,50,21,milk,1);}
         stripe(965,22,263,58,gold);label("TAB    Kampagne",1102,50,21,ink,1);
     }else label(rules[opt.rule],640,52,47,milk);
+    if(endingShelf&&opt.rule==Story&&thirdStory){endGallery();return;}
     string message="Start";
     if(opt.rule==Cup){cupPage();message=tree.complete()?"Neuer Pokal":"Zum Duell";}
     if(opt.rule==Story){
-        if(secondStory)secondPage();else storyPage();
-        message=secondStory&&file().second.chapter==15&&!resetting?"Finale wiederholen":"Kapitel starten";
+        if(thirdStory)thirdPage();else if(secondStory)secondPage();else storyPage();
+        message=((thirdStory&&file().third.chapter==25)||(secondStory&&file().second.chapter==15))&&!resetting?"Finale wiederholen":"Kapitel starten";
     }
-    if(opt.rule==Chair||opt.rule==Night)cards();
-    if(opt.rule==Mole&&localSeat>=0){roleCard();message=revealed?"Verdecken":"Karte ansehen";}
+    if((opt.rule==Chair||asymmetry(opt.rule))||opt.rule==Night)cards();
+    if(hiddenRole(opt.rule)&&localSeat>=0){roleCard();message=revealed?"Verdecken":"Karte ansehen";}
     if(opt.rule==Sandbox)labPage();
     stripe(77,623,201,57,0x34496e);label("ESC    Zurück",182,651,20,milk,1);
     if(resettable()){

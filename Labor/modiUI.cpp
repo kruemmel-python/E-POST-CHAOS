@@ -60,7 +60,7 @@ int main(){
             }
             snap("Start"+to_string(id));command(SDLK_RETURN);
         }
-        if(id==Mole){expect(modi::revealed,"Rollenkarten");snap("Geheim");command(SDLK_RETURN);}
+        if(id==Mole||id==Undercover){expect(modi::revealed,"Rollenkarten");snap(id==Mole?"Geheim":"Maulwurf");command(SDLK_RETURN);}
         expect(scene==Round&&!modi::visible&&p[0].mode==1,"Lokaler Start");
         if(id==Sandbox)expect(modi::scale()>1.29f&&opt.eventPick==29&&timed(),"Sandbox an");
         for(int i=0;i<248&&scene==Round;i++)tick(k);

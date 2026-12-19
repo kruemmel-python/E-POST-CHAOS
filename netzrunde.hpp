@@ -1,0 +1,162 @@
+#pragma once
+// Wire ids 4 and 5 stay reserved for the gallery. No extended slot indexes p[].
+struct Position {int area=-1,x=0,y=0,role=0;Uint64 seen=0;};
+Position positions[8];
+Uint64 worldSent=0,worldReceived[8]{},newMatchAt=0;
+bool openWorld=false,lateEntry=false,large=false;
+int hostDriver=0,hostIndex=0;
+int fleetRole[8]{0,1,2,3,4,5,6,7};
+bool fleetLive[8]{};
+int playerIndex(){return host()?(hostDriver?hostDriver:hostIndex):state!=Guest||viewer?-1:indexOf(server.id);}
+int networkId(int i){return host()&&i==hostIndex?0:wireId(i);}
+bool atDesk(int id){return id==0?inRoom():id>0&&id<10&&!audience(id)&&
+    (id<4?connected(id):fleetLive[indexOf(id)]);}
+const string zones[]={"Alle","Europa","Nordamerika","Südamerika","Asien","Ozeanien","Afrika"};
+int region=0;
+struct Standing {string name;int games=0,wins=0,points=0;};
+vector<Standing> leaders;
+string season;
+bool rankedServer=false;
+
+bool receiveTable(const string& data){
+    Reader in{data};in.byte();string name=in.text();
+    if(name.empty()||name.size()>24||!validName(name))return false;
+    vector<Standing> incoming(in.byte(8));
+    int last=100000000;
+    for(auto& row:incoming){
+        row.name=in.text();row.games=in.number();row.wins=in.number();row.points=in.number();
+        if(!publicName(row.name)||row.games<0||row.wins<0||row.wins>row.games||row.points<0||row.points>last)return false;
+        last=row.points;
+    }
+    if(!in.done())return false;
+    leaders=std::move(incoming);season=name;rankedServer=true;return true;
+}
+void resetSession(){
+    large=openWorld=lateEntry=rankedServer=false;hostDriver=hostIndex=0;
+    newMatchAt=worldSent=0;gross::stop();leaders.clear();season.clear();
+    for(int i=0;i<8;i++){fleetRole[i]=i;fleetLive[i]=false;positions[i]={};worldReceived[i]=0;}
+}
+Position readPosition(Reader& in){
+    Position pt;pt.area=in.byte(6)-1;pt.x=in.word();pt.y=in.word();pt.role=in.byte(castSize-1);pt.seen=SDL_GetTicks();
+    if(pt.x>=1280||pt.y>=720)in.ok=false;
+    return pt;
+}
+void writePosition(Writer& out,const Position& pt){
+    out.byte(pt.area+1);out.word(pt.x);out.word(pt.y);out.byte(pt.role);
+}
+void worldPosition(int area,int x,int y,int role){
+    int i=playerIndex();if(i<0||scene!=Lobby||gross::active())return;
+    auto now=SDL_GetTicks();
+    if(area>=0&&positions[i].area==area&&now-worldSent<60)return;
+    if(area<0&&positions[i].area<0)return;
+    worldSent=now;
+    positions[i]={clamp(area,-1,5),clamp(x,0,1279),clamp(y,0,719),clamp(role,0,castSize-1),now};
+    if(state==Guest){
+        Writer w;w.byte('Z');writePosition(w,positions[i]);server.write(w.data);
+    }
+}
+bool worldPacket(Link& link,const string& msg){
+    if(audience(link.id)||link.id<1)return false;
+    Reader in{msg};in.byte();Position pt=readPosition(in);
+    if(!in.done())return false;
+    int i=indexOf(link.id);
+    if(scene==Lobby&&!gross::active()&&(pt.area<0||pt.seen-worldReceived[i]>=32)){
+        positions[i]=pt;worldReceived[i]=pt.seen;
+    }
+    return true;
+}
+bool receiveWorld(const string& msg){
+    Reader in{msg};in.byte();Position next[8];
+    for(auto& pt:next)pt=readPosition(in);
+    if(!in.done())return false;
+    for(int i=0;i<8;i++)if(i!=playerIndex())positions[i]=next[i];
+    return true;
+}
+void syncWorld(){
+    if(!host()||gross::active()||scene!=Lobby)return;
+    auto now=SDL_GetTicks();static Uint64 last=0;
+    if(now-last<65)return;
+    last=now;bool any=false;Writer out;out.byte('Z');
+    for(auto& pt:positions){
+        if(now-pt.seen>1100)pt.area=-1;
+        any|=pt.area>=0;writePosition(out,pt);
+    }
+    static bool visible=false;
+    if(any||visible)for(auto& x:peers)if(x.id>0&&x.output.empty())x.write(out.data);
+    visible=any;
+}
+void syncFleet(){
+    for(int i=0;i<4;i++)fleetRole[i]=slot[i];
+    for(bool& value:fleetLive)value=false;
+    fleetLive[hostIndex]=true;
+    for(auto& x:peers)if(x.id>0&&!audience(x.id))fleetLive[indexOf(x.id)]=true;
+}
+string largeView(){
+    Writer w;w.byte('J');w.byte(large);w.byte(gross::active());w.byte(hostIndex);
+    for(int i=0;i<8;i++){
+        int id=networkId(i);
+        w.byte(fleetLive[i]);w.byte(fleetRole[i]);w.byte(badge[id].afk);
+        if(i>=4){w.text(badge[id].name);w.byte(badge[id].group);w.word(members.rtt[id]);w.word(badge[id].jitter);}
+    }
+    if(gross::active())gross::write(w);
+    return w.data;
+}
+bool receiveLarge(const string& packet){
+    Reader in{packet};in.byte();bool enabled=in.byte(1),active=in.byte(1);int lead=in.byte(7);
+    if(active&&!enabled)return false;
+    bool live[8]{},afk[8]{};int role[8]{},pings[4]{};Badge extra[4]{};
+    for(int i=0;i<8;i++){
+        live[i]=in.byte(1);role[i]=in.byte(castSize-1);afk[i]=in.byte(1);
+        if(i>=4){
+            auto& b=extra[i-4];b.name=in.text();b.group=in.byte(3);pings[i-4]=in.word();b.jitter=in.word();
+            if(!b.name.empty()&&!publicName(b.name))return false;
+        }
+    }
+    if(!in.ok)return false;
+    if(active){
+        auto old=gross::state;
+        if(!gross::read(in)||!in.done()){gross::state=old;return false;}
+    }else if(!in.done())return false;
+    else gross::stop();
+    large=enabled;hostIndex=lead;
+    for(int i=0;i<8;i++){
+        fleetRole[i]=role[i];fleetLive[i]=live[i];int id=wireId(i);
+        if(i>=4){badge[id]=extra[i-4];members.rtt[id]=pings[i-4];}
+        badge[id].afk=afk[i];
+    }
+    return true;
+}
+void sendFleet(){
+    auto view=largeView();
+    for(auto& x:peers)if(x.id>0&&x.output.empty())x.write(view);
+}
+void stopLarge(){
+    if(host()){
+        gross::stop();syncFleet();sendFleet();
+        message="Großkampf beendet. 8 startet die nächste Runde.";
+    }
+    panel=true;pane=Pane::League;
+}
+void startLarge(){
+    if(!host()||scene!=Lobby||gross::active())return;
+    if(!large){large=true;syncFleet();message="Acht Plätze geöffnet. Gäste einladen, dann erneut 8 drücken.";return;}
+    syncFleet();gross::begin(fleetRole,fleetLive);panel=false;newMatchAt=SDL_GetTicks();
+    for(auto& x:peers)x.lastActivity=newMatchAt;
+    sendFleet();
+}
+void runLarge(Keys local){
+    const auto now=SDL_GetTicks();Keys actions[8]{};
+    actions[hostIndex]=panel?Keys{}:local;
+    syncFleet();
+    if(humanAction(actions[hostIndex]))newMatchAt=now;
+    badge[0].afk=afkEnabled&&now-newMatchAt>=idleTime;
+    for(int i=0;i<8;i++)gross::human(i,fleetLive[i]&&!badge[networkId(i)].afk);
+    for(auto& x:peers)if(x.id>0&&!audience(x.id)){
+        int i=indexOf(x.id);if(now-x.lastControls>350)x.keys={};
+        if(humanAction(x.keys)||!x.lastActivity)x.lastActivity=now;
+        badge[x.id].afk=afkEnabled&&now-x.lastActivity>=idleTime;
+        actions[i]=x.keys;x.keys.jump=x.keys.hit=x.keys.special=false;
+    }
+    if(!gross::winnerMask())gross::tick(actions);
+    sendFleet();
+}

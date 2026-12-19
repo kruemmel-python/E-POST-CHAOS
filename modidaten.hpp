@@ -1,9 +1,11 @@
 #pragma once
 // Persistent schedules are independent of match snapshots and replay playback.
 namespace shiftFX { extern int damage; void reset(); }
+string storySpeech;
+int storySerial=0;
 int assignedSquad[4]{-1,-1,-1,-1};
 namespace modi {
-bool onWheels(){return rule==Forklift||rule==Royale;}
+bool onWheels(){return rule==Forklift||rule==Royale||rule==Weekend||rule==Pong;}
 bool drive(int i,Keys& key);
 bool invisible(int i);
 struct StrikeRecord{
@@ -14,7 +16,7 @@ struct Unit{
     int hp=0,id=0,lock=0;
 };
 struct Field{
-    Unit npc[16]{};
+    Unit npc[32]{};
     int rival=-1,value=0,cycle=0,token=0,remaining=0,boost=0,deadline=0;
     int marker[4]{},power[4]{},timer[4]{},lap[4]{};
     int signs=0,jobs=0,secrets=0,inside=0;
@@ -35,7 +37,8 @@ struct Bracket {
     }
 };
 struct Season {
-    StrikeRecord second;
+    StrikeRecord second,third;
+    int seen=0;
     Bracket cup;
     int mission=0,signatures=0,wave=1,medals[5]{},lastStory=0;
     bool dirty=false;
@@ -56,20 +59,24 @@ struct State {
     SandboxOptions custom;
     Field field;
     int invoice=0;
-    bool nextGen=false;
+    bool nextGen=false,third=false;
 };
 constexpr int rooms[]={1,0,4,2,3,11,8,5,17,18,16};
 const string chapters[]={"Die letzte Tasse","Aufstand der Maschinen","Der Toner schlägt zurück","Systemfehler 404",
     "Die verlorene Palette","Das Urlaubsgesuch","Currywurst-Katastrophe","Die Sitzung des Grauens","Der Angriff","Der letzte Stempel","Nachspiel im TATARUS-Labor"};
-const string bosses[]={"Sortierdrohne","Drucker des Grauens","Personalchef","Kaffee-Koloss","Geschäftsführung","P.O.S.T.","Ralf Krümmel","Toner-Titan","Paketdrohne XL","Frau Fehlzeit","Lohnvernichter","Kernschmelze","K.R. 404","PLUS 300","Produktionsleiter"};
+const string bosses[]={"Sortierdrohne","Drucker des Grauens","Personalchef","Kaffee-Koloss","Geschäftsführung","P.O.S.T.","Ralf Krümmel","Toner-Titan","Paketdrohne XL","Frau Fehlzeit","Lohnvernichter","Kernschmelze","K.R. 404","PLUS 300","Produktionsleiter","Retourenkönig","MEGA-KUVERT 9000","Die Personalakte","Datenschutzdrache","Konzernprüfer","Überstundenhydra","Windows-Update-Golem","RALF.EXE"};
 const string perks[]={"Schnelle Hände","Dritter Sprung","Sprengpost","Pausenkaffee","Schutzschild"};
 const string modifiers[]={"Doppelte Wucht","Federgewicht","Voller Balken","Eilzustellung","Doppeltes Porto"};
 int decision=0,secret=-1,leader=-1;
 constexpr int gauntlet[]={14,1,2,3,4,5,6,7,8,9,10,11,12,13};
 const string dieFaces[]={"Riesen","Schwerelos","Teleport-Treffer","Schlag und Spezial vertauscht","Unsichtbar","Finale ohne Ende"};
-bool prepared=false,secondStory=false;
-bool coop(int value){return value==Night||value==Story||value==Zombie||value==Defense||value==Rush;}
-bool sides(int value){return value==Football||value==Heist||value==Combo;}
+bool prepared=false,secondStory=false,thirdStory=false;
+string bookTitle(){return thirdStory?"Operation Retouren-Rebellion":secondStory?"Operation Betriebsstillstand":"Operation Feierabend";}
+bool rebellion();
+bool hiddenRole(int r){return r==Mole||r==Undercover;}
+bool asymmetry(int r){return r==Executive||r==Trainee||r==Hide;}
+bool coop(int value){return value==Night||value==Story||value==Zombie||value==Defense||value==Rush||value==Horror||value==Uprising||value==Endurance||value==Timeline;}
+bool sides(int value){return value==Football||value==Heist||value==Combo||value==Pong;}
 int side(int i);
 void setup();
 void spawnSeat(int i,int& m,int& k,int& hp);

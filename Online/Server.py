@@ -17,12 +17,14 @@ import subprocess
 import tempfile
 import time
 
+from Saison import Ledger
+
 NAME = "EPostServer.dll" if os.name == "nt" else "libepostserver.so"
 HERE = Path(__file__).resolve().parent
 PORT, LISTING = 47931, 47934
 PLAYERS = (1, 2, 3)
 WATCHERS = (4, 5)
-LIMIT = 12288
+LIMIT = 16384
 
 
 def certificate(directory, openssl="openssl"):
@@ -60,8 +62,8 @@ class Core:
         self.lib = ctypes.CDLL(str(path.resolve()))
         self.buf = ctypes.create_string_buffer(LIMIT)
         self.version, self.cast, self.arenas, self.rules = (self.lib.epc_count(i) for i in range(4))
-        if self.version != 9:
-            raise RuntimeError("Serverkern benötigt Protokoll 9.")
+        if self.version != 10:
+            raise RuntimeError("Serverkern benötigt Protokoll 10.")
         self.lib.epc_view.argtypes = [ctypes.c_int, ctypes.c_void_p, ctypes.c_int]
         self.lib.epc_cup.argtypes = [ctypes.c_void_p, ctypes.c_int]
 
@@ -101,6 +103,9 @@ class Peer:
     voice_at: float = 0
     voice_count: int = 0
     active: bool = True
+    identity: str = ""
+    pos: bytes = bytes(6)
+    pos_at: float = 0
 
     def send(self, data, optional=False):
         if self.writer.is_closing():
@@ -115,6 +120,12 @@ class Peer:
 class Room:
     def __init__(self, args):
         self.args = args
+        if args.turnier:
+            args.modus = 9
+        self.ladder = Ledger(args.rangliste, args.saison) if args.rangliste else None
+        self.entrants = {}
+        self.last_pos = 0
+        self.world_shown = False
         self.core = Core(args.kern)
         self.core.lobby(args)
         self.code = str(10000000 + secrets.randbelow(90000000))
@@ -141,16 +152,17 @@ class Room:
                 return False
             old = claim[1]
             peer.id, peer.hero, peer.route = old.id, old.hero, old.route
+            peer.identity, peer.nick = old.identity, old.nick
             if peer.id in self.peers:
                 return False
         else:
-            watch = data.startswith(b"WATCH9-")
+            watch = data.startswith(b"WATCH10-")
             self.attempts = [at for at in self.attempts if now-at < 30]
-            if len(self.attempts) >= 5 or (self.phase and not watch):
+            if len(self.attempts) >= 5 or (self.phase and not watch and not self.args.nachruecken):
                 return False
-            if not ((watch or data.startswith(b"EPOST9-")) and (
-                    secrets.compare_digest(data[7:], self.code.encode() + self.suffix)
-                    or self.public and secrets.compare_digest(data[7:], b"*"+self.suffix))):
+            if not ((watch or data.startswith(b"EPOST10-")) and (
+                    secrets.compare_digest(data[8:], self.code.encode() + self.suffix)
+                    or self.public and secrets.compare_digest(data[8:], b"*"+self.suffix))):
                 self.attempts.append(now)
                 return False
             taken = set(self.peers) | {old.id for until, old in self.claims.values() if now < until}
@@ -158,6 +170,14 @@ class Room:
             if peer.id < 0:
                 return False
             peer.hero = peer.id
+            if self.phase and not watch:
+                for i in PLAYERS:
+                    if i not in taken and self.core.lib.epc_live_seat(i, 0) >= 0:
+                        peer.id = i
+                        peer.hero = self.core.lib.epc_live_seat(i, 1)
+                        break
+                else:
+                    return False
         self.peers[peer.id] = peer
         self.place(peer)
         peer.send(b"P" + bytes([48+peer.id]) + peer.token)
@@ -207,6 +227,19 @@ class Room:
             p.route = n
         elif p.id >= 4:
             return msg == b"W"
+        elif op == b"I" and self.ladder and len(msg) == 33 and not self.phase:
+            identity = self.ladder.enroll(msg[1:])
+            if not identity or any(other is not p and other.identity == identity for other in self.peers.values()):
+                p.send(b"i0")
+            else:
+                p.identity = identity
+                p.send(b"i1")
+        elif op == b"Z" and len(msg) == 7:
+            area, x, y, role = struct.unpack("<BHHB", msg[1:])
+            if area > 6 or x >= 1280 or y >= 720 or role >= self.core.cast:
+                return False
+            if not self.phase and now-p.pos_at >= .032:
+                p.pos, p.pos_at = msg[1:], now
         elif op == b"B" and len(msg) == 10:
             self.core.lib.epc_vote(p.id, *struct.unpack("<iiB", msg[1:]))
         elif len(msg) != 2:
@@ -275,12 +308,14 @@ class Room:
         for p in self.peers.values():
             p.send(roster)
             p.send(aux)
+            if self.ladder:
+                p.send(self.ladder.packet())
             if p.id < 4 and now-p.sent >= 1.2:
                 p.seq, p.sent = p.seq % 255 + 1, now
                 p.send(b"Q"+bytes([p.seq]))
-        if self.udp and not self.phase:
-            advert = b"EPC9"+bytes([self.args.modus, self.args.arena, 3-sum(i<4 for i in self.peers)])
-            advert += self.tag.encode() + bytes([bool(self.suffix)])
+        if self.udp and (not self.phase or self.args.nachruecken):
+            advert = b"EP10"+bytes([self.args.modus, self.args.arena, 3-sum(i<4 for i in self.peers)])
+            advert += self.tag.encode() + bytes([bool(self.suffix), self.args.region, 2 if self.phase else 0])
             if self.args.verzeichnis:
                 self.udp.sendto(advert, (str(self.args.verzeichnis), LISTING))
             if self.args.lan:
@@ -291,6 +326,17 @@ class Room:
         active = [p for p in self.peers.values() if p.id in PLAYERS]
         afk = 0
         if not self.phase:
+            if now-self.last_pos >= .065:
+                self.last_pos = now
+                world = [bytes(6)]*8
+                for peer in active:
+                    if now-peer.pos_at < 1.1:
+                        world[peer.id] = peer.pos
+                visible = any(point[0] for point in world)
+                if visible or self.world_shown:
+                    for peer in self.peers.values():
+                        peer.send(b"Z"+b"".join(world))
+                self.world_shown = visible
             if len(active) >= self.args.minimum and (not self.args.bereit or all(p.ready for p in active)):
                 self.ready_at = self.ready_at or now
                 if now-self.ready_at >= self.args.wartezeit:
@@ -305,7 +351,11 @@ class Room:
                                 self.place(p)
                     for p in active:
                         p.activity = now
+                    if not self.core.lib.epc_prepare(self.args.turnier, self.args.nachruecken):
+                        raise RuntimeError("Fehler bei der Turniervorbereitung")
                     self.core.lib.epc_begin(secrets.randbits(31))
+                    mask = self.core.lib.epc_controllers(1)
+                    self.entrants = {p.id: (p.identity, p.nick) for p in active if p.identity and mask & (1<<p.id)}
                     self.phase = 1
             else:
                 self.ready_at = 0
@@ -331,6 +381,10 @@ class Room:
                     afk |= 1<<p.id
             afk &= self.core.lib.epc_controllers(1)
             self.phase = self.core.lib.epc_step(*keys, afk)
+            if self.phase == 3 and self.ladder:
+                winner = self.core.lib.epc_winner()
+                champion = self.entrants.get(winner, ("", b""))[0]
+                self.ladder.finish(dict(self.entrants.values()), champion, winner == -1)
             if not active and not self.claims:
                 self.phase = 3
                 self.result_at = now-7
@@ -372,6 +426,11 @@ def options():
     p.add_argument("--tribuene", action="store_true")
     p.add_argument("--teams", default="---")
     p.add_argument("--gruppen", default="000")
+    p.add_argument("--region", type=int, choices=range(7), default=0)
+    p.add_argument("--nachruecken", action="store_true")
+    p.add_argument("--turnier", type=int, choices=(4, 8, 16, 32), default=0)
+    p.add_argument("--rangliste", type=Path)
+    p.add_argument("--saison", default=time.strftime("%Y-%m"))
     p.add_argument("--modus", type=int, default=0)
     p.add_argument("--arena", type=int, default=0)
     p.add_argument("--leben", type=int, default=3)
@@ -396,7 +455,7 @@ async def main():
         ctx, pin = context(*certificate(Path(folder), args.openssl))
     server = await asyncio.start_server(room.accept, str(args.bind), PORT, ssl=ctx, ssl_handshake_timeout=6)
     async with server:
-        write_invite(args.einladung, f"EPOST9|{address}|47931|{room.code}|{pin}")
+        write_invite(args.einladung, f"EPOST10|{address}|47931|{room.code}|{pin}")
         print(f"Spielserver bereit. Einladung privat teilen. Strg+C beendet den Server.", flush=True)
         try:
             await room.run()

@@ -2,22 +2,38 @@
 // Included in hub. Only committed human rounds feed the long-term statistics.
 namespace firm {
 int side=0;
-constexpr int size=castSize*4;
+constexpr int size=300;
+int subject(int id){return id<192?id/4:id<288?(id-192)/2:(id-288+29)%castSize;}
+string subjectTitle(int id){return id>=288?stages[29+id-288]:roles[subject(id)].name;}
 bool& modded=customSession;bool bad=false;
 struct Ledger {
     int day=0,week=0,month=0,mask=0,weekMask=0,badges=0,hacker=0;
     int seconds=0,attempt=0,success=0,damage=0,combo=0,best=0,longest=0,invoice=0;
     int history=0,deskStyle=0,trim=0,paint=0,sparks=0,simDay=1,hour=0,stock=8,faults=0,morale=65,dirt=0;
+    int high=0,seasonNo=1,match=0,cups[8]{},champions[12]{},trophies[12]{},votes=0,tips=0;
+    int order[castSize]{},points[castSize]{},balance[castSize]{},experience[castSize]{},prestige[castSize]{},exam[castSize]{},skills[castSize][3]{};
+    int furniture[6]{},errands=0,press=0,lab=0;
+    Ledger(){for(int j=0;j<castSize;j++)order[j]=j;}
     int count[size]{},tasks[8]{},clock[castSize]{},duels[castSize]{},loss[castSize]{},wins[castSize]{},
         heat[12*6]{},trend[20]{},bonds[castSize]{},paper[8]{},previous[8]{};
-    template<class F> void visit(F f){
+    template<class F> void visit(F f,bool legacy=false){
         for(int* v:{&day,&week,&month,&mask,&weekMask,&badges,&hacker,&seconds,&attempt,&success,&damage,&combo,&best,&longest,&invoice,&history,
              &deskStyle,&trim,&paint,&sparks,&simDay,&hour,&stock,&faults,&morale,&dirt})f(*v);
-        for(auto& n:count)f(n);
-        for(int j=0;j<castSize;j++)for(auto a:{clock,duels,loss,wins,bonds})f(a[j]);
+        for(int j=0;j<(legacy?132:size);j++)f(count[j]);
+        for(int j=0;j<(legacy?33:castSize);j++)for(auto a:{clock,duels,loss,wins,bonds})f(a[j]);
         for(int j=0;j<8;j++)for(auto a:{tasks,paper,previous})f(a[j]);
         for(auto& n:heat)f(n);
         for(auto& n:trend)f(n);
+        if(legacy)return;
+        for(int* v:{&high,&seasonNo,&match,&votes,&tips,&errands,&press,&lab})f(*v);
+        for(int j=0;j<castSize;j++){
+            for(auto a:{order,points,balance,experience,prestige,exam})f(a[j]);
+            for(auto& n:skills[j])f(n);
+        }
+        for(auto& n:cups)f(n);
+        for(auto& n:champions)f(n);
+        for(auto& n:trophies)f(n);
+        for(auto& n:furniture)f(n);
     }
 } data;
 int copies(int k){int n=0;for(int j=0;j<4;j++)n+=data.count[k*4+j]>0;return n;}
@@ -26,7 +42,7 @@ fs::path location(){return saveFile.parent_path()/"Firma.txt";}
 bool store(){
     if(saveFile.empty()||bad||modded)return false;
     auto path=location(),tmp=path;tmp+=".tmp";
-    std::ofstream out(tmp);out<<"EPC_FIRMA_1\n";data.visit([&](int& n){out<<n<<" ";});out<<"END\n";out.close();
+    std::ofstream out(tmp);out<<"EPC_FIRMA_2\n";data.visit([&](int& n){out<<n<<" ";});out<<"END\n";out.close();
     if(!out)return false;
     std::error_code ec;
     if(fs::is_regular_file(path,ec)&&!CopyFileW(path.c_str(),(path.wstring()+L".bak").c_str(),FALSE))return false;
@@ -35,14 +51,24 @@ bool store(){
 bool decode(fs::path path,Ledger& value){
     std::error_code ec;if(fs::file_size(path,ec)>32768||ec)return false;
     std::ifstream in(path);string tag;
-    if(!(in>>tag)||tag!="EPC_FIRMA_1")return false;
+    if(!(in>>tag)||(tag!="EPC_FIRMA_1"&&tag!="EPC_FIRMA_2"))return false;
     Ledger d;bool good=true;
-    d.visit([&](int& n){if(!(in>>n)||n<0||n>1500000000)good=false;});
+    d.visit([&](int& n){if(!(in>>n)||n<0||n>1500000000)good=false;},tag=="EPC_FIRMA_1");
     if(!good||!(in>>tag)||tag!="END"||in>>tag||d.trim>4||d.paint>4||d.deskStyle>4||d.sparks>4||
        d.hour>7||d.stock>100||d.morale>100||d.faults>100||d.dirt>100||d.hacker>1||d.success>d.attempt)return false;
     for(int j=0;j<8;j++)if(d.paper[j]>7||d.previous[j]>7)return false;
     for(int j:d.bonds)if(j>20)return false;
     for(int j:d.count)if(j>1000000)return false;
+    if(!d.seasonNo||d.match>=127||d.seasonNo>1000000||d.tips>d.votes||d.lab>1)return false;
+    bool seen[castSize]{};
+    for(int k:d.order){if(k>=castSize||seen[k])return false;seen[k]=true;}
+    for(auto a:{d.champions,d.trophies,d.cups})for(int j=0;j<(a==d.cups?8:12);j++)if(a[j]>=castSize)return false;
+    for(int n:d.furniture)if(n>5)return false;
+    for(int k=0;k<castSize;k++){
+        if(d.exam[k]>1||d.experience[k]>9900||d.points[k]>15||d.balance[k]>100000)return false;
+        int spent=0;for(int n:d.skills[k]){if(n>10)return false;spent+=n;}
+        if(spent>d.experience[k]/300)return false;
+    }
     value=d;return true;
 }
 void load(){
@@ -55,7 +81,7 @@ void calendar(SYSTEMTIME now){
     FILETIME ft{};SystemTimeToFileTime(&now,&ft);
     int week=int(((uint64_t(ft.dwHighDateTime)<<32)|ft.dwLowDateTime)/6048000000000ULL);
     if(data.day!=day){data.day=day;data.mask=0;std::fill_n(data.tasks,4,0);}
-    if(data.week!=week){data.week=week;data.weekMask=0;std::fill_n(data.tasks+4,4,0);}
+    if(data.week!=week){data.week=week;data.high=0;data.weekMask=0;std::fill_n(data.tasks+4,4,0);}
     if(data.month!=day/100){data.month=day/100;data.badges=0;}
     int y=now.wYear,a=y%19,b=y/100,c=y%100,h=(19*a+b-b/4-(b-(b+8)/25+1)/3+15)%30;
     int l=(32+2*(b%4)+2*(c/4)-h-c%4)%7,n=h+l-7*((a+11*h+22*l)/451)+114;
@@ -91,9 +117,9 @@ void audit(const desk::Event& e){
 }
 string drawCard(unsigned seed){
     unsigned v=scramble(seed+173);
-    int id=int(v%castSize)*4+(v%100<5?3:v%100<18?2:v%100<45?1:0);
+    int id=v%5==0?192+int(scramble(v)%108):int(scramble(v)%castSize)*4+(v%100<5?3:v%100<18?2:v%100<45?1:0);
     data.count[id]++;
-    return "Karte  /  "+roles[id/4].name+"   "+to_string(id%4+1)+" von 4";
+    return "Karte  /  "+subjectTitle(id)+"   #"+to_string(id+1);
 }
 bool trade(int id){
     if(id<0||id>=size||data.count[id]||duplicate()<3+id%4)return false;
@@ -104,6 +130,10 @@ bool trade(int id){
 void award(int i,bool won,std::deque<string>& queue){
     if(bad||modded)return;
     date();auto& d=data;int k=p[i].k,seconds=(max(0,frame)+59)/60;
+    int xp=35+12*run.stats[i].kos+50*won;
+    int before=d.experience[k]/100;
+    d.experience[k]=min(9900,d.experience[k]+xp);
+    if(before<d.experience[k]/100)queue.push_back(roles[k].name+"   /   Level "+to_string(1+d.experience[k]/100));
     d.clock[k]+=seconds;d.seconds+=seconds;d.longest=max(d.longest,seconds);
     if(won&&(!d.best||d.best>seconds))d.best=seconds;
     d.invoice=min(1400000000,d.invoice+shiftFX::damage);
@@ -117,14 +147,14 @@ void award(int i,bool won,std::deque<string>& queue){
     for(int j=0;j<4;j++)if(p[j].mode&&enemy(i,j)){
         int rival=p[j].k;d.duels[rival]++;d.wins[rival]+=won;
         d.loss[rival]+=winner>=0&&team(j)==team(winner);
-        bert|=rival==castSize-1&&won;
+        bert|=rival==32&&won;
     }
     d.tasks[0]+=coffeeCups[i];d.tasks[1]+=won;d.tasks[2]+=bert;d.tasks[3]+=won&&frame<3600;
     d.tasks[4]+=won&&k==devId&&!skillsUsed[i];d.tasks[5]+=won&&(!tracked||!a.basic);
-    d.tasks[6]|=1<<stage;d.tasks[7]+=maximumStress[i]>=300&&p[i].hp>0;
+    (stage<30?d.tasks[6]:d.high)|=1<<(stage%30);d.tasks[7]+=maximumStress[i]>=300&&p[i].hp>0;
     for(int j=0;j<8;j++){
         int& mask=j<4?d.mask:d.weekMask;
-        int n=j==6?std::popcount(unsigned(d.tasks[j])):d.tasks[j];
+        int n=j==6?std::popcount(unsigned(d.tasks[j]))+std::popcount(unsigned(d.high)):d.tasks[j];
         if(!(mask&(1<<j))&&n>=needs[j]){
             mask|=1<<j;card.a[XP]+=j<4?80:200;queue.push_back(jobs[j]+"   ✓");
             queue.push_back(drawCard(roundKey+j+7));

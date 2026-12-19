@@ -59,10 +59,10 @@ SERVER_API int epc_controllers(int original){
     return mask;
 }
 SERVER_API int epc_lobby(int kind,int map,int difficulty,int lives,int seconds){
-    if(kind<0||kind>=RuleCount||map<0||map>=arenaCount||difficulty<0||difficulty>9||
+    if(kind<0||kind>=RuleCount||map<0||map>=arenaCount||difficulty<0||difficulty>14||
        lives<1||lives>9||seconds<30||seconds>180)return 0;
     reserved=0;scene=Lobby;opt={};opt.rule=kind;opt.stage=map;opt.lives=lives;opt.seconds=seconds;
-    opt.difficulty=difficulty;opt.expanded=true;chapter=0;cpuShow=false;modi::preview=false;
+    opt.difficulty=difficulty;opt.expanded=true;opt.modern=true;chapter=0;cpuShow=false;modi::preview=false;
     for(int i=0;i<4;i++){slot[i]=i;mode[i]=i?0:3;assignedSquad[i]=-1;}
     return 1;
 }
@@ -75,6 +75,22 @@ SERVER_API int epc_seat(int id,int hero,int side){
         mode[id]=hero>=0?online::remote:3;
         p[id].mode=mode[id];
     }
+    return 1;
+}
+SERVER_API int epc_winner(){return scene==Result?winner:-2;}
+SERVER_API int epc_live_seat(int i,int replace){
+    if(i<1||i>3||scene!=Round||solo(opt.rule)||opt.rule==Cup||p[i].mode!=3||p[i].hp<=0)return -1;
+    if(replace){reserved|=1<<i;p[i].mode=mode[i]=online::remote;}
+    return p[i].k;
+}
+SERVER_API int epc_prepare(int size,int substitutes){
+    if(scene!=Lobby)return 0;
+    if(size){
+        if(opt.rule!=Cup||(size!=4&&size!=8&&size!=16&&size!=32))return 0;
+        auto& table=modi::file().cup;
+        if(table.size!=size||table.complete())modi::seedCup(table,size);
+    }
+    if(substitutes&&opt.rule!=Cup&&!solo(opt.rule))for(int i=1;i<4;i++)if(!mode[i])mode[i]=3;
     return 1;
 }
 SERVER_API void epc_begin(unsigned seed){

@@ -1,12 +1,14 @@
 #pragma once
 #include <deque>
 #include <filesystem>
-enum Rule {Classic,Clocked,Teams,Collect,Practice,Targets,Chief,Tour,Survival,Cup,Night,Chair,Heist,Mole,Football,Roulette,Combo,Sandbox,Story,Zombie,Detective,Canteen,HotParcel,Dice,Forklift,Defense,Rush,Precision,Royale,RuleCount};
+enum Rule {Classic,Clocked,Teams,Collect,Practice,Targets,Chief,Tour,Survival,Cup,Night,Chair,Heist,Mole,Football,Roulette,Combo,Sandbox,Story,Zombie,Detective,Canteen,HotParcel,Dice,Forklift,Defense,Rush,Precision,Royale,Weekend,Undercover,Horror,Bowling,Executive,Lava,Endurance,Timeline,Uprising,Olympics,Hide,Cartel,Pong,SpaceShift,Trainee,RuleCount};
 const string rules[]={"Feierabend","Zeitvertrag","Schichtduell","Portojagd","Einarbeitung","Express-Check","Chefvisite","Karriere","Dauerschicht",
     "Firmenpokal","Nachtschicht","Chef für einen Tag","Paket-Raubzug","Der Saboteur","Büro-Fußball",
     "Schichtroulette","Kollegen-Kombo","Chaos-Sandbox","Operation Feierabend",
     "Zombie-Nachtschicht","Wer hat den Kaffee geklaut?","König der Kantine","Das letzte Paket",
-    "Würfelwahnsinn","Gabelstapler-Rennen","Verteidigt die Kantine!","Boss-Rush","Präzisionsschicht","Bürostuhl-Battle-Royale"};
+    "Würfelwahnsinn","Gabelstapler-Rennen","Verteidigt die Kantine!","Boss-Rush","Präzisionsschicht","Bürostuhl-Battle-Royale",
+    "Feierabend-Royale","Der Maulwurf","Büro-Horror","Paket-Bowling","Chef gegen alle","Boden ist Kaffee","Schichtüberleben","Zeitreise",
+    "Maschinenaufstand","Betriebsolympiade","Verstecken","Kaffee-Kartell","Paket-Pong","Weltraumschicht","Der letzte Azubi"};
 const string goals[]={
     "Der letzte Platz mit Leben gewinnt.",
     "K. o. gibt +1, Rausfliegen −1. Die meisten Punkte gewinnen.",
@@ -36,19 +38,31 @@ const string goals[]={
     "Baut Anlagen und beschützt das Mittagsbuffet.",
     "Alle Bosse mit einem Vorrat an Leben.",
     "Trefft zehn bewegliche Ziele auf Zeit.",
-    "16 Stühle, eine schrumpfende Arena. Bleibt im Kreis!"};
+    "16 Stühle, eine schrumpfende Arena. Bleibt im Kreis!",
+    "32 Kollegen wollen das freie Wochenende. Wer bleibt übrig?",
+    "Finde den Verräter, bevor der Betrieb zusammenbricht.",
+    "Entkomme der Firma bei Nacht.","Wirf die Kollegen durch die Pakete.","Die Belegschaft gegen den Chef!",
+    "Rette dich vor dem heißen Kaffee!","Überlebe die Wellen und wähle Verstärkungen.","Besiege dein früheres Ich.",
+    "Verteidige den Betrieb gegen die Maschinen.","Zehn Disziplinen, eine Medaille.","Tarne dich als Bürogegenstand.",
+    "Kontrolliere die Kaffeeversorgung.","Schick das Paket zurück!","Kämpfe in Schwerelosigkeit.","Überlebe als Azubi gegen alle!"};
 static_assert(std::size(rules)==RuleCount&&std::size(goals)==RuleCount);
-const string stages[]={"Kuvertierhalle","Pausenraum","Servernacht","Laderampe","Drucksaal","Direktion","Werkstatt","Großraumbüro","Kantine","Parkplatz","Dachterrasse","Personalabteilung","Aufzug","Förderbandzentrum","Weihnachtsfeier","Homeoffice","TATARUS-Labor","Serverfarm","Geschäftsführung","Tiefgarage","Paketzentrum","Raucherpause","Betriebsfest","Weihnachtsmarkt","Rechenzentrum","Lohnbuchhaltung","Baustelle","Forschungsreaktor","Feierabendexpress"};
-constexpr int arenaCount=29;
-const string taglines[]={"Richtungswechsel am Band","Kaffeetische auf Rollen","Datenlift in Bewegung","Achtung, Seitenwind!","Papierwalzen im Eilgang","Konferenztisch mit Aussicht","Deine eigene Bühne","Vorsicht, freie Bürostühle!","Achtung, Fettflecken!","Querender Lieferverkehr","Wind und Blitzschlag","Akten fallen von oben","Die Etagen wechseln","Gegenläufige Bänder","Tanzflächen mit Bass","Die Katze streift durchs Bild","Die Schwerkraft pulsiert","Server überhitzen","Der Schreibtisch fährt hoch","Spring über die Schranken","Pakete aus der Rutsche","Schirme im Sturm","Konfetti und Bass","Eis auf den Dächern","Ausfall der Klimaanlage","Die Ablage stürzt ein","Achtung, Abrissbirne","Das Feld kehrt sich um","Duck dich vor dem Tunnel"};
+const string stages[]={"Kuvertierhalle","Pausenraum","Servernacht","Laderampe","Drucksaal","Direktion","Werkstatt","Großraumbüro","Kantine","Parkplatz","Dachterrasse","Personalabteilung","Aufzug","Förderbandzentrum","Weihnachtsfeier","Homeoffice","TATARUS-Labor","Serverfarm","Geschäftsführung","Tiefgarage","Paketzentrum","Raucherpause","Betriebsfest","Weihnachtsmarkt","Rechenzentrum","Lohnbuchhaltung","Baustelle","Forschungsreaktor","Feierabendexpress",
+    "Flughafenfrachtzentrum","Rechenzentrum unter Wasser","Kantinenküche","Hochregallager","Firmenfitnessstudio","Betriebsratssitzung",
+    "Weihnachtsfeier 2.0","KR Compiler IDE","TATARUS-Dimension","Digitalisierungslabor","Paketfrachter","Die letzte Haltestelle"};
+constexpr int arenaCount=41;
+const string taglines[]={"Richtungswechsel am Band","Kaffeetische auf Rollen","Datenlift in Bewegung","Achtung, Seitenwind!","Papierwalzen im Eilgang","Konferenztisch mit Aussicht","Deine eigene Bühne","Vorsicht, freie Bürostühle!","Achtung, Fettflecken!","Querender Lieferverkehr","Wind und Blitzschlag","Akten fallen von oben","Die Etagen wechseln","Gegenläufige Bänder","Tanzflächen mit Bass","Die Katze streift durchs Bild","Die Schwerkraft pulsiert","Server überhitzen","Der Schreibtisch fährt hoch","Spring über die Schranken","Pakete aus der Rutsche","Schirme im Sturm","Konfetti und Bass","Eis auf den Dächern","Ausfall der Klimaanlage","Die Ablage stürzt ein","Achtung, Abrissbirne","Das Feld kehrt sich um","Duck dich vor dem Tunnel",
+    "Turbinen ziehen dich mit","Das Wasser steigt","Vorsicht vor den Herdplatten","Die Regale stürzen ein","Vorsicht, freie Gewichte",
+    "Stimme mit deiner Position ab","Geschenke mit Zündschnur","Zeilen werden neu kompiliert","Die Physik wechselt","Digitalisierung läuft",
+    "Sichere die Container","Der Bus bremst abrupt"};
 static_assert(std::size(stages)==arenaCount&&std::size(taglines)==arenaCount);
-const string difficultyName[]={"Azubi","Profi","Geschäftsführer","Praktikant","Fachkraft","Schichtleiter","Unkündbar","Teamleitung","Vorstand","Haus-KI"};
+const string difficultyName[]={"Azubi","Profi","Geschäftsführer","Praktikant","Fachkraft","Schichtleiter","Unkündbar","Teamleitung","Vorstand","Haus-KI","Regionalleitung","Konzernspitze","Automatik","Zentralrechner","Legende"};
 const string missions[]={"Probezeit","Nachtschicht","Expressauftrag","Doppelschicht","Die Chefetage","Letzte Abmahnung"};
 const string orders[]={"Besiege Alex","Besiege Ingo im Serverraum","Triff zehn Briefe in 45 Sekunden",
     "Schlage Lutz und Dieter im Doppel","Gewinne gegen Stefan auf dem Förderband","Zerlege den Bürostuhl!"};
-struct Options {int rule=Classic,stage=0,lives=3,seconds=90,difficulty=1,frequency=1,gravity=1;bool chaos=true,music=true,hardTour=false;int eventPick=-1;bool hazards=true,expanded=false;} opt;
+struct Options {int rule=Classic,stage=0,lives=3,seconds=90,difficulty=1,frequency=1,gravity=1;bool chaos=true,music=true,hardTour=false;int eventPick=-1;bool hazards=true,expanded=false,modern=true;} opt;
+int lastBreaker=-1;
 struct Records {
-    int rounds=0,kos=0,chiefs=0,targetTime=0,wave=0,cups=0,stamps=0;uint64_t heroes=0;int arenas=0;
+    int rounds=0,kos=0,chiefs=0,targetTime=0,wave=0,cups=0,stamps=0;uint64_t heroes=0;uint64_t arenas=0;
 } records;
 using Layout=std::array<Platform,4>;
 const Layout presets[]={
@@ -78,6 +92,18 @@ constexpr Layout moreDecks[]={
     {{{172,936,535},{238,246,378},{801,245,392},{540,218,305}}},
     {{{172,936,535},{330,171,384},{777,203,426},{510,262,255}}},
     {{{172,936,535},{239,258,375},{803,260,375},{510,265,215}}},
+    {{{172,936,535},{183,260,422},{786,287,389},{466,261,274}}},
+    {{{172,936,535},{243,244,369},{813,264,369},{535,210,221}}},
+    {{{172,936,535},{277,187,438},{824,187,438},{482,316,322}}},
+    {{{172,936,535},{210,202,402},{859,214,402},{462,356,264}}},
+    {{{172,936,535},{214,268,377},{738,335,444},{497,215,288}}},
+    {{{172,936,535},{239,191,336},{845,191,336},{490,300,419}}},
+    {{{172,936,535},{239,264,417},{724,264,368},{442,231,247}}},
+    {{{172,936,535},{257,260,422},{796,298,281},{515,234,337}}},
+    {{{172,936,535},{216,207,313},{837,207,313},{521,238,431}}},
+    {{{172,936,535},{337,218,429},{742,218,429},{462,356,267}}},
+    {{{172,936,535},{214,305,402},{787,221,357},{537,219,251}}},
+    {{{172,936,535},{296,233,419},{766,233,419},{511,258,283}}},
     {{{172,936,535},{224,204,421},{833,213,314},{485,315,375}}},
     {{{172,936,535},{188,222,347},{870,222,347},{530,220,440}}},
     {{{172,936,535},{306,170,295},{818,211,409},{510,211,411}}},
@@ -111,10 +137,12 @@ struct Progress {
     float tx=0,ty=0;
     bool dummy=true,passed=false;
 } run;
-bool timed(){return rule==Canteen||rule==Detective||rule==Dice||rule==Forklift||rule==Precision||rule==Chair||rule==Football||rule==Heist||rule==Mole||rule==Roulette||(rule==Sandbox&&run.shift.custom.infinite)||rule==Clocked||rule==Collect||rule==Targets;}
+bool timed(){return rule==Undercover||rule==Bowling||rule==Lava||rule==Olympics||rule==Hide||rule==Cartel||rule==Pong||rule==SpaceShift||rule==Canteen||rule==Detective||rule==Dice||rule==Forklift||rule==Precision||rule==Chair||rule==Football||rule==Heist||rule==Mole||rule==Roulette||(rule==Sandbox&&run.shift.custom.infinite)||rule==Clocked||rule==Collect||rule==Targets;}
 namespace modi {
 int side(int i){
     if(coop(rule))return 0;
+    if(rule==Undercover)return i==run.shift.hidden;
+    if(rule==Executive||rule==Trainee||rule==Hide)return i!=run.shift.leader;
     if(sides(rule))return run.shift.team[i];
     if(rule==Mole)return i==run.shift.hidden;
     return i;
@@ -182,7 +210,7 @@ void configure(){
         int n=0;for(int i=0;i<4;i++)n+=lineup(i)!=0;
         if(opt.rule==Tour)n=1;
         auto& b=run.chief;
-        b.health=b.maximum=(225+85*std::array<int,10>{0,1,2,0,1,2,3,3,4,4}[clamp(opt.difficulty,0,9)])+(n-1)*155;
+        b.health=b.maximum=(225+85*std::array<int,15>{0,1,2,0,1,2,3,3,4,4,5,5,6,6,7}[clamp(opt.difficulty,0,14)])+(n-1)*155;
     }
     if(rule==Targets){
         run.tx=640;run.ty=475;
@@ -225,6 +253,13 @@ void shiftPlatforms(){
     if(stage==20)moveDeck(3,538+91*s,315);
     if(stage==22)for(int j:{1,2})moveDeck(j,decks[j].x,375+(j==1?1:-1)*57*s);
     if(stage==26)moveDeck(3,506+126*s,265+55*cos(frame*.023f));
+    if(stage>=29&&stage<=40&&opt.hazards){
+        auto base=layout(stage);
+        if(stage==32)for(int j:{1,2})moveDeck(j,base[j].x,base[j].y+max(0.f,float(130*sin(frame*.024+j*3)-45)));
+        if(stage==36)for(int j=1;j<4;j++)moveDeck(j,base[j].x+55*sin(frame*.022+j),base[j].y+29*cos(frame*.03+j));
+        if(stage==39)for(int j=1;j<4;j++)moveDeck(j,base[j].x+75*s,base[j].y+25*cos(frame*.031+j));
+        if(stage==40)moveDeck(3,base[3].x+113*s,base[3].y+5*cos(frame*.111));
+    }
     if(stage==28)moveDeck(3,517,345-72*s);
     if(stage==12)for(int j:{1,2})moveDeck(j,decks[j].x,355+sin(frame*.024f+j*3.14f)*98);
     if(stage==14)moveDeck(3,499,275+sin(frame*.065f)*32);

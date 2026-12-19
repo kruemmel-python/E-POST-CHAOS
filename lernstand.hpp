@@ -7,23 +7,39 @@ struct Standing {
     int played=0,wins=0,draws=0,kos=0,falls=0;
     int score()const{return 3*wins+draws;}
 };
-constexpr int perRound=castSize/2,total=castSize*perRound;
-static_assert(castSize%2==1);
+constexpr int perRound=castSize/2,total=castSize*(castSize-1)/2;
+static_assert(castSize==48);
+struct Memory {int wins=0,help=0,spam=0,coffee=0,fear=0,teams=0;};
 struct Profile {
     bool enabled=false;
     Counts learned{};
-    int played=0;
+    int played=0,roster=castSize;
+    std::array<Memory,castSize> memory{};
     std::array<Standing,castSize> board{};
 } data;
 bool local=false,tracking=false,damaged=false,failed=false,competition=false;
 void (*finishLeague)()=nullptr;
 Counts pending{};
 bool lastBlock[4]{};
-std::pair<int,int> pairing(int serial){
-    // Circle method. One bye per round with an odd number of colleagues.
-    int center=serial/perRound,d=serial%perRound+1;
-    return {(center+d)%castSize,(center-d+castSize)%castSize};
+std::array<Memory,4> session{};
+int mostRecent[4]{},repeat[4]{},worst[4]{};
+void helped(int who,int target){
+    if(tracking&&who>=0&&target>=0)++session[who].help;
 }
+void coffee(int who){
+    if(!tracking)return;
+    for(int j=0;j<4;j++)if(active(j)&&enemy(who,j)&&p[j].k==0&&abs(p[j].x-p[who].x)<220){
+        ++session[who].coffee;break;
+    }
+}
+std::pair<int,int> pairing(int serial){
+    // Keep an old season's pairings intact through the last match.
+    int n=data.roster,r=serial/(n/2),d=serial%(n/2);
+    if(n==33)return {(r+d+1)%n,(r-d-1+n)%n};
+    if(!d)return {r,n-1};
+    return {(r+d)%(n-1),(r-d+n-1)%(n-1)};
+}
+int seasonGames(){return data.roster*(data.roster-1)/2;}
 #ifndef EPC_DEDICATED
 std::filesystem::path file(){return saveFile.parent_path()/"KI-Training.txt";}
 void load(){
@@ -35,15 +51,22 @@ void load(){
     if(std::filesystem::file_size(file(),ec)>16384||ec)return;
     std::ifstream in(file());
     string token;Profile temp;
-    if(!(in>>token>>temp.enabled>>temp.played)||token!="EPC_ACADEMY_1"||temp.played<0||temp.played>total)return;
+    if(!(in>>token>>temp.enabled>>temp.played)||temp.played<0)return;
+    if(token=="EPC_ACADEMY_1")temp.roster=33;
+    else if(token!="EPC_ACADEMY_2"||!(in>>temp.roster)||(temp.roster!=33&&temp.roster!=castSize))return;
+    if(temp.played>temp.roster*(temp.roster-1)/2)return;
     for(int& v:temp.learned)if(!(in>>v)||v<0||v>100000000)return;
     int recorded=0;
-    for(auto& row:temp.board){
+    for(int id=0;id<temp.roster;id++){
+        auto& row=temp.board[id];
         if(!(in>>row.played>>row.wins>>row.draws>>row.kos>>row.falls))return;
-        for(int v:{row.played,row.wins,row.draws,row.kos,row.falls})if(v<0||v>=castSize)return;
+        for(int v:{row.played,row.wins,row.draws,row.kos,row.falls})if(v<0||v>=temp.roster)return;
         if(row.wins+row.draws>row.played||row.kos>row.played||row.falls>row.played)return;
         recorded+=row.played;
     }
+    if(token=="EPC_ACADEMY_2")for(auto& x:temp.memory)
+        for(int* v:{&x.wins,&x.help,&x.spam,&x.coffee,&x.fear,&x.teams})
+            if(!(in>>*v)||*v<0||*v>10000000)return;
     if(recorded!=2*temp.played||!(in>>token)||token!="END"||(in>>token)||!in.eof())return;
     data=temp;damaged=false;
 }
@@ -52,10 +75,14 @@ bool save(){
     if(saveFile.empty()||damaged)return false;
     auto tmp=file();tmp+=".tmp";
     std::ofstream out(tmp,std::ios::trunc);
-    out<<"EPC_ACADEMY_1 "<<int(data.enabled)<<" "<<data.played<<"\n";
+    out<<"EPC_ACADEMY_2 "<<int(data.enabled)<<" "<<data.played<<" "<<data.roster<<"\n";
     for(int v:data.learned)out<<v<<" ";
     out<<"\n";
-    for(auto& row:data.board)out<<row.played<<" "<<row.wins<<" "<<row.draws<<" "<<row.kos<<" "<<row.falls<<"\n";
+    for(int n=0;n<data.roster;n++){
+        const auto& row=data.board[n];
+        out<<row.played<<" "<<row.wins<<" "<<row.draws<<" "<<row.kos<<" "<<row.falls<<"\n";
+    }
+    for(const auto& x:data.memory)out<<x.wins<<" "<<x.help<<" "<<x.spam<<" "<<x.coffee<<" "<<x.fear<<" "<<x.teams<<"\n";
     out<<"END\n";out.close();
     if(!out||!MoveFileExW(tmp.c_str(),file().c_str(),MOVEFILE_REPLACE_EXISTING|MOVEFILE_WRITE_THROUGH))return false;
     failed=false;return true;
@@ -65,9 +92,20 @@ bool save(){return false;}
 #endif
 bool human(int i){return i>=0&&p[i].mode>0&&p[i].mode!=3&&p[i].mode!=8;}
 void observe(const desk::Event& e){
-    if(!tracking||!human(e.actor))return;
+    if(!tracking)return;
+    if(e.actor>=0&&e.target>=0&&e.effect==desk::Landed){
+        for(int j=0;j<4;j++)if(j!=e.actor&&active(j)&&!enemy(j,e.actor)&&p[j].credit&&p[j].last==e.target&&
+            p[j].stun)helped(e.actor,j);
+    }
+    if(!human(e.actor))return;
     if(e.effect==desk::Jumped)++pending[Jumps];
     if(e.effect==desk::Start){
+        int i=e.actor;
+        if(e.move==desk::Punch||e.move==desk::Heavy||e.move==desk::Skill){
+            repeat[i]=mostRecent[i]==int(e.move)?repeat[i]+1:1;
+            mostRecent[i]=e.move;
+            if(repeat[i]>=4)++session[i].spam;
+        }
         switch(e.move){
             case desk::Punch:case desk::Throw:++pending[Strikes];break;
             case desk::Heavy:++pending[Smashes];break;
@@ -78,7 +116,8 @@ void observe(const desk::Event& e){
     }
 }
 void start(){
-    pending={};std::fill_n(lastBlock,4,false);
+    pending={};session={};std::fill_n(lastBlock,4,false);
+    std::fill_n(mostRecent,4,0);std::fill_n(repeat,4,0);std::fill_n(worst,4,0);
     tracking=local&&data.enabled&&!cpuShow&&!testBench&&!competition&&course::step<0&&
         rule!=Practice&&rule!=Sandbox&&!onlyBots()&&std::none_of(p,p+4,[](auto& f){return f.mode==8;});
     desk::learner=tracking?observe:nullptr;
@@ -91,6 +130,12 @@ void sample(){
         if(!f.stun&&abs(f.vx)>80)++pending[f.vx<0?Left:Right];
         if(f.guarding&&!lastBlock[i])++pending[Guards];
         lastBlock[i]=f.guarding;
+        if(f.lastThreat>=0&&!f.stun&&f.revengeTime&&f.ground>=0&&abs(f.vx)>80&&
+           (p[f.lastThreat].x-f.x)*f.vx<0&&abs(p[f.lastThreat].x-f.x)<230){
+            if(worst[i]==0)++session[i].fear;
+            worst[i]=80;
+        }
+        if(worst[i]>0)--worst[i];
     }
 }
 void finish(){
@@ -106,6 +151,14 @@ void finish(){
         int& n=data.learned[j];
         if(decay)n=n*7/8;
         n=min(100000000,n+pending[j]);
+    }
+    for(int i=0;i<4;i++)if(human(i)){
+        auto& m=data.memory[p[i].k];auto& r=session[i];
+        r.wins=winner>=0&&!enemy(winner,i);
+        for(int j=0;j<4;j++)if(i!=j&&p[j].mode&&!enemy(i,j)){r.teams=1;break;}
+        auto accumulate=[&](int& n,int count){n=min(10000000,(decay?n*7/8:n)+count);};
+        accumulate(m.wins,r.wins);accumulate(m.help,r.help);accumulate(m.spam,r.spam);
+        accumulate(m.coffee,r.coffee);accumulate(m.fear,r.fear);accumulate(m.teams,r.teams);
     }
     pending={};save();
 }

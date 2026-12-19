@@ -17,6 +17,28 @@ const char* lines[][5]={
  {"Das war selbstverständlich so programmiert.","Ralf hat den Feierabend kompiliert.","Zwei Mäuse, ein Sieger.","Dieser Sieg geht direkt in die Versionsgeschichte.","Build erfolgreich."},
  {"Dieser Fehler konnte nicht reproduziert werden.","Ralf startet den Debugger.","Das war ein Testlauf, sagt Ralf.","Auf meinem Rechner lief es.","Ein Bug weniger, drei Features mehr."},
  {"Ein Neustart wird empfohlen.","Torsten bestellt ein Ersatzteil.","Die Wartung dauert länger.","Torsten hat das Kabel wiedergefunden.","Die Reparatur ist jetzt selbst defekt."}};
+// Jeder Anlass hat acht Meldungen und acht passende Nachsätze.
+const string extra[][3]={
+ {"Eine Stelle wird frei.","Die Post hat Flügel.","Ausgang gefunden."},
+ {"Die Pulsuhr kündigt.","Die Krawatte wird eng.","Das Stresskonto glüht."},
+ {"Ein ganzer Stapel Beschwerden.","Alle auf einmal.","Willkommen im Jour fixe."},
+ {"Die Schwerkraft mahnt.","Der Teppich war im Weg.","Die Kante war schneller."},
+ {"Nur noch ein Duell.","Zwei Stühle, ein Schreibtisch.","Fast alle sind weg."},
+ {"Ralf gewinnt.","Beide Mäuse jubeln.","Der Entwickler ist durch."},
+ {"Update in Arbeit.","Debugger gesucht.","Der Quelltext schweigt."},
+ {"Torsten greift ein.","Der Schraubenschlüssel ist zurück.","Das Ersatzteil passt."}};
+const string aside[][8]={
+ {"Der Betriebsrat winkt.","Wer leert jetzt das Fach?","Porto zahlt der Chef.","Der Schreibtisch ist noch warm.","Der Stuhl dreht sich noch.","Das ging per Luftpost.","Der Kalender ist wieder frei.","Die Maus bleibt hier."},
+ {"Bitte keinen Doppio.","Das merkt sogar die Stechuhr.","Die Ampel steht auf Espresso.","Wir zählen nur bis hundert.","Die Kantine liefert Kamille.","Die Uhr braucht Urlaub.","Jetzt hilft nur Atmen.","Wo ist der Feierabendknopf?"},
+ {"Kein Protokoll, bitte.","Das hätte eine Mail sein können.","Dafür gibt es keine Tagesordnung.","Alle wollen das letzte Wort.","Wer hat den Raum gebucht?","Die Akustik stimmt.","Sehr konstruktiv.","Der Kaffee ist längst kalt."},
+ {"Das war die praktische Prüfung.","Wer haftet für die Fliesen?","Rita holt den Mopp.","Das Formular liegt unten.","Bitte in dreifacher Ausführung.","Die Versicherung hört mit.","Die Matte kommt morgen.","War das ein Dienstweg?"},
+ {"Jetzt zählt die Pause.","Wer schließt ab?","Das wird persönlich.","Ein Stempel fehlt.","Die Leitung schaut zu.","Der Kaffee reicht für einen.","Die letzte Runde geht aufs Haus.","Kein Platz für Ausreden."},
+ {"Bitte gleich speichern.","Das kommt ins Handbuch.","Ausrollen am Freitag?","Das gibt einen grünen Haken.","Heute keine Nachtschicht.","Die Konsole klatscht.","Sogar der Compiler grinst.","Eigene Liga."},
+ {"Bitte ein Ticket öffnen.","Neustart erst nach Feierabend.","Im Test war alles grün.","Das war Absicht.","Die Logdatei ist im Urlaub.","Einmal rückgängig bitte.","Morgen kommt der Patch.","Wer hat das freigegeben?"},
+ {"Das hält bis Montag.","Klebeband ist aus.","Hoffentlich bleibt keine Schraube übrig.","Bitte die Rechnung aufheben.","Garantie bis eben.","Das Geräusch ist normal.","Die Kiste schnurrt.","Sieht fast neu aus."}};
+string commentary(int group,int n){
+    int i=n%8;return (i<5?string(lines[group][i]):extra[group][i-5])+" "+aside[group][n/8%8];
+}
 struct Message {string text;int priority=0,end=0,id=-1;};
 std::array<Message,6> queue;
 std::array<int,5> recent{-1,-1,-1,-1,-1};
@@ -38,9 +60,9 @@ void add(string text,int priority,int life,int id=-1){
 void joke(Topic topic,bool result=false){
     if(!viewOptions.value[1]||solo(opt.rule)||opt.rule==Chief||opt.rule==Teams)return;
     for(int j=0;j<5;j++){
-        int n=(serial+j)%5,id=5*topic+n;
+        int n=(serial+j)%64,id=64*topic+n;
         if(std::find(recent.begin(),recent.end(),id)==recent.end()){
-            add(broadcaster?sport[topic]:lines[topic][n],result?4:1,180,id);serial=(serial+1)%5;return;
+            add(broadcaster?sport[topic]:commentary(topic,n),result?4:1,180,id);serial=(serial+11)%64;return;
         }
     }
 }
@@ -59,6 +81,11 @@ Message take(){
 void result(string standard){
     clear();
     if(winner>=0){
+        if(viewOptions.value[1]){
+            if(p[winner].k==3)add("Sehr schön! Dann können wir ja noch zwei Stunden dranhängen.",5,246);
+            for(int j=0;j<4;j++)if(p[j].mode&&team(j)!=team(winner)&&p[j].k==devId)
+                add("Das war kein Fehler. Das war ein undokumentiertes Feature.",5,218);
+        }
         if(p[winner].k==devId)joke(Win,true);
         else for(int k:{devId,1})for(int i=0;i<4;i++)if(i!=winner&&p[i].mode&&p[i].k==k)
             joke(k==devId?Bug:Restart,true);

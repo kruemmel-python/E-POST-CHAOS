@@ -10,12 +10,19 @@ int earned(const Season& s){
 bool unpack(std::istream& in,Season& s){
     string id;
     Season next;
-    if(!(in>>id>>next.mission>>next.signatures>>next.wave)||(id!="EPOST_SCHICHT_1"&&id!="EPOST_SCHICHT_2"))return false;
-    if(id=="EPOST_SCHICHT_2"){
+    if(!(in>>id>>next.mission>>next.signatures>>next.wave)||(id!="EPOST_SCHICHT_1"&&id!="EPOST_SCHICHT_2"&&id!="EPOST_SCHICHT_3"))return false;
+    if(id!="EPOST_SCHICHT_1"){
         auto& q=next.second;
-        if(!(in>>q.chapter>>q.votes>>q.tasks>>q.secrets>>q.precision>>next.lastStory)||next.lastStory<0||next.lastStory>1)return false;
+        if(!(in>>q.chapter>>q.votes>>q.tasks>>q.secrets>>q.precision>>next.lastStory)||next.lastStory<0||next.lastStory>(id=="EPOST_SCHICHT_3"?2:1))return false;
         if(q.chapter<0||q.chapter>15||q.precision<0||q.precision>10800)return false;
         for(int bits:{q.votes,q.tasks,q.secrets})if(bits<0||bits>=(1<<q.chapter))return false;
+    }
+    if(id=="EPOST_SCHICHT_3"){
+        auto& q=next.third;
+        if(!(in>>q.chapter>>q.votes>>q.tasks>>q.secrets>>next.seen))return false;
+        if(q.chapter<0||q.chapter>25||next.seen<0||next.seen>255)return false;
+        for(int bits:{q.votes,q.tasks,q.secrets})if(bits<0||bits>=(1<<q.chapter))return false;
+        if(q.secrets&~q.tasks)return false;
     }
     if(next.mission<0||next.mission>10||next.signatures<0||next.signatures>next.mission||next.wave<1||next.wave>9999)return false;
     for(int& count:next.medals)if(!(in>>count)||count<0||count>9998)return false;
@@ -43,9 +50,11 @@ bool unpack(std::istream& in,Season& s){
     return true;
 }
 void pack(std::ostream& out,const Season& s){
-    out<<"EPOST_SCHICHT_2\n"<<s.mission<<' '<<s.signatures<<' '<<s.wave<<'\n';
+    out<<"EPOST_SCHICHT_3\n"<<s.mission<<' '<<s.signatures<<' '<<s.wave<<'\n';
     auto& q=s.second;
     out<<q.chapter<<' '<<q.votes<<' '<<q.tasks<<' '<<q.secrets<<' '<<q.precision<<' '<<s.lastStory<<'\n';
+    const auto& r=s.third;
+    out<<r.chapter<<' '<<r.votes<<' '<<r.tasks<<' '<<r.secrets<<' '<<s.seen<<'\n';
     for(int count:s.medals)out<<count<<' ';
     const auto& b=s.cup;
     out<<'\n'<<b.size<<' '<<b.played<<' '<<b.stageId<<'\n';
@@ -68,13 +77,13 @@ void flushSeason(){
 void readSeason(){
     auto path=saveFile.empty()?std::filesystem::path{}:saveFile.parent_path()/"Schichtfolge100.txt";
     if(path==loaded)return;
-    loaded=path;career=Season{};secondStory=false;writeError=loadError=false;
+    loaded=path;career=Season{};secondStory=thirdStory=false;writeError=loadError=false;
     if(path.empty())return;
     std::error_code ec;
     if(!std::filesystem::exists(path,ec)&&!ec)return;
     loadError=true;
     if(std::filesystem::file_size(path,ec)>4096||ec)return;
     std::ifstream in(path);
-    if(in&&unpack(in,career)){loadError=false;secondStory=career.lastStory!=0;}
+    if(in&&unpack(in,career)){loadError=false;secondStory=career.lastStory==1;thirdStory=career.lastStory==2;}
 }
 }

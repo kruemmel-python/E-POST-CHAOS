@@ -53,10 +53,10 @@ void planKey(SDL_Keycode k){
         return;
     }
     planMessage.clear();
-    if(k==SDLK_B)workshopTools[0]=(workshopTools[0]+1)%23;
+    if(k==SDLK_B)workshopTools[0]=(workshopTools[0]+1)%35;
     if(k==SDLK_P)workshopTools[1]=(workshopTools[1]+1)%4;
     if(k==SDLK_G)workshopTools[2]=(workshopTools[2]+1)%4;
-    if(k==SDLK_J)workshopTools[3]=(workshopTools[3]+1)%25;
+    if(k==SDLK_J)workshopTools[3]=(workshopTools[3]+1)%60;
     if(k==SDLK_X||k==SDLK_I)transferPlan(k==SDLK_I);
     if(k==SDLK_F&&!saveFile.empty())ShellExecuteW(nullptr,L"open",saveFile.parent_path().c_str(),nullptr,nullptr,SW_SHOW);
     if(k==SDLK_T&&usable(workshop)&&!online::inRoom()){
@@ -99,9 +99,9 @@ void adjust(int d){
     if(row==2)opt.lives=1+(opt.lives+4+d)%5;
     if(row==3)opt.seconds=30+(opt.seconds-30+180+d*30)%180;
     if(row==4){
-        constexpr int levels[]={3,0,4,1,5,2,6,7,8,9};
-        int pos=0;while(pos<9&&levels[pos]!=opt.difficulty)++pos;
-        opt.difficulty=levels[(pos+10+d)%10];
+        constexpr int levels[]={3,0,4,1,5,2,6,7,8,9,10,11,12,13,14};
+        int pos=0;while(pos<14&&levels[pos]!=opt.difficulty)++pos;
+        opt.difficulty=levels[(pos+15+d)%15];
     }
     if(row==5)opt.frequency=(opt.frequency+3+d)%3;
     if(row==6){
@@ -128,6 +128,7 @@ void pageKey(SDL_Keycode k){
         openPage(0);return;
     }
     if(page==1){
+        if(k==SDLK_C)opt.modern=!opt.modern;
         if(k==SDLK_G)opt.hazards=!opt.hazards;
         if(k==SDLK_UP||k==SDLK_W)row=(row+8)%9;
         if(k==SDLK_DOWN||k==SDLK_S)row=(row+1)%9;
@@ -153,7 +154,7 @@ void optionsPage(){
     const string freq[]={"Aus","Normal","Häufig"},grav[]={"Mond","Normal","Schwer"};
     const string names[]={"Modus","Arena","Leben","Zeitlimit","Computer","Gegenstände","Ereignisse","Schwerkraft","Musik"};
     const string values[]={rules[opt.rule],opt.rule==Tour?(opt.hardTour?"1 Leben":"Standard"):stages[opt.stage],to_string(opt.lives),durationText(opt.seconds*60),
-        difficultyName[opt.difficulty],freq[opt.frequency],opt.chaos?(opt.expanded?"Alle 75":"Klassisch"):"Aus",grav[opt.gravity],opt.music?"An":"Aus"};
+        difficultyName[opt.difficulty],freq[opt.frequency],opt.chaos?(opt.expanded?"Alle 150":"Klassisch"):"Aus",grav[opt.gravity],opt.music?"An":"Aus"};
     const string hints[]={"Wähle einen Modus mit den Pfeiltasten.",opt.rule==Tour?"Einsatz 5 gegen Stefan mit drei Leben oder als Ein-Leben-Challenge.":taglines[opt.stage],
         "Gilt im Einzel-, Team-, Boss- und Endloskampf.","Zeitvertrag, Portojagd und Express-Check nutzen die Uhr.",
         "Bestimmt Reaktion, Blocken und Stärke des Chefs.","Häufigkeit der zufälligen Lieferungen.",
@@ -186,6 +187,7 @@ void optionsPage(){
     label(goals[opt.rule],924,492,19,milk,1,0,582);
     string seats=solo(opt.rule)?"Solo   /   Platz 1":opt.rule==Chief?"1 bis 4 gemeinsam":opt.rule==Teams?"Team A   P1 + P3      Team B   P2 + P4":"2 bis 4 Plätze";
     stripe(695,523,447,45,ink);label(seats,925,545,18,c,1);
+    label(opt.modern?"C   Neue Techniken an":"C   Klassische Techniken",920,586,16,pale,1);
     label(hints[row],457,627,19,gold,1,0,810);label(opt.hazards?"G   Gefahren an":"G   Gefahren aus",1078,627,18,milk,1);
     label("↑ ↓   Regel        ← →   Ändern        TAB   Seiten        ENTER   Zum Schichtplan",640,678,21,milk,1);
 }
@@ -219,7 +221,7 @@ void passport(){
     label("STEMPELPASS",640,138,55,gold);
     const string names[]={"Eingestempelt","Rausschmeißer","Chefbezwinger","Expresskraft","Schichtheld","Karrieresprung","Portokönig","Multitalent","Außendienst"};
     const string hints[]={"1 Runde beendet","10 K. o.","1 Chef besiegt","Alle 10 Ziele","5 in Dauerschicht","Karriere geschafft","8 Marken in einer Runde","11 Figuren","6 Arenen gespielt"};
-    int scores[]={a.rounds,a.kos,a.chiefs,a.targetTime?1:0,a.wave,a.cups,a.stamps,std::popcount(a.heroes),std::popcount(unsigned(a.arenas))};
+    int scores[]={a.rounds,a.kos,a.chiefs,a.targetTime?1:0,a.wave,a.cups,a.stamps,std::popcount(a.heroes),std::popcount(a.arenas)};
     int needs[]={1,10,1,1,5,1,8,11,6};
     for(int i=0;i<9;i++){
         float x=55+(i%3)*397,y=202+(i/3)*130;

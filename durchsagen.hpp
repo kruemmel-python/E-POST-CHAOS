@@ -31,6 +31,16 @@ struct Speaker {
             if(initialized)CoUninitialize();
             open();
         }
+        static int story=0;
+        if(story!=storySerial){
+            story=storySerial;
+            if(voice&&speech&&!muted&&!online::voiceActive()&&!storySpeech.empty()){
+                wchar_t text[1024]{};voice->SetRate(1);voice->SetVolume(WORD(viewOptions.value[8]*10));
+                if(MultiByteToWideChar(CP_UTF8,0,language::translate(storySpeech).c_str(),-1,text,1024))
+                    voice->Speak(text,SPF_ASYNC|SPF_PURGEBEFORESPEAK|SPF_IS_NOT_XML,nullptr);
+                enabled=false;return;
+            }
+        }
         bool live=(scene==Round||scene==Result)&&!settings::visible&&!online::voiceActive();
         bool on=live&&speech&&!muted;
         if(voice&&enabled&&!on)voice->Speak(nullptr,SPF_ASYNC|SPF_PURGEBEFORESPEAK,nullptr);
@@ -46,7 +56,7 @@ struct Speaker {
         if(voice&&on&&!m.text.empty()){
             wchar_t line[300]{};
             const int speed[]={broadcaster?4:1,-2,4,7};
-            voice->SetRate(speed[atelier::voiceChoice()]);
+            voice->SetRate(speed[atelier::voiceChoice()]+(winner>=0?p[winner].k:p[0].k)%5-2);
             voice->SetVolume(WORD(viewOptions.value[8]*10));
             if(MultiByteToWideChar(CP_UTF8,0,language::translate(m.text).c_str(),-1,line,300))
                 voice->Speak(line,SPF_ASYNC|(urgent?SPF_PURGEBEFORESPEAK:0)|SPF_IS_NOT_XML,nullptr);

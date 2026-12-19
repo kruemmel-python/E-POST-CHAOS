@@ -236,7 +236,36 @@ void switchTab(int n){
     if(tab==n)return;
     preview::stop();row=0;tab=n;choice=-1;message.clear();
 }
+bool clipKey(SDL_Keycode k){
+    auto& i=online::clipIndex;
+    auto& confirm=online::confirmClip;
+    if(k!=SDLK_DELETE&&k!=SDLK_F3)confirm=-1;
+    if(k>=SDLK_1&&k<=SDLK_4){i=int(k-SDLK_1);message.clear();return true;}
+    if(k==SDLK_F3){
+        if(preview::recording)preview::finish();
+        if(preview::clip.empty()){message="Erst mit T eine Sprachprobe aufnehmen.";return true;}
+        if(online::clipExists(i)&&confirm!=i){confirm=i;message="Erneut F3 zum Überschreiben der bestehenden Durchsage.";return true;}
+        confirm=-1;
+        message=online::saveClip(i,preview::clip)?"Durchsage lokal gespeichert. Sie bleibt auch nach Esc erhalten.":"Durchsage konnte nicht gespeichert werden.";return true;
+    }
+    if(k!=SDLK_DELETE&&k!=SDLK_H&&k!=SDLK_V)return false;
+    if(!online::clipExists(i)){message="Für diesen Auslöser liegt keine Aufnahme vor.";return true;}
+    if(k==SDLK_H){preview::stop(true);preview::clip=online::loadClip(i);preview::listen(false);return true;}
+    std::error_code ec;
+    bool off=online::clipExists(i,true);
+    if(k==SDLK_DELETE){
+        if(confirm!=i+4){confirm=i+4;message="Erneut Entf drücken, um die gespeicherte Durchsage zu löschen.";return true;}
+        confirm=-1;
+        if(!std::filesystem::remove(online::clipFile(i),ec)){message="Löschen fehlgeschlagen.";return true;}
+        if(off)std::filesystem::remove(online::clipFile(i,true),ec);
+        message="Lokale Durchsage gelöscht.";return true;
+    }
+    if(off)std::filesystem::remove(online::clipFile(i,true),ec);
+    else {std::ofstream flag(online::clipFile(i,true));if(!flag){message="Umschalten fehlgeschlagen.";return true;}}
+    message.clear();return true;
+}
 void key(SDL_Keycode k){
+    if(tab==3&&clipKey(k))return;
     if(k==SDLK_F9){
         preview::stop(true);
         if(voice::enabled)voice::toggle();
@@ -375,7 +404,13 @@ void draw(){
         draft.automatic?"Automatik für diesen oder den nächsten Raum. Der Test bleibt lokal.":"Der Test prüft die Sprachaktivierung. Niemand im Raum hört mit.";
     if(!draft.chat&&!tab)tip="Sprachchat ist aus. Du kannst dein Mikrofon trotzdem lokal testen.";
     if(online::inRoom()&&scene==Round&&message.empty())tip="Online-Runde läuft. Der Sprachchat pausiert während der Einstellungen.";
-    label(message.empty()?tip:message,640,585,20,message.empty()?pale:gold,1,0,1150);
+    if(tab==3){
+        int i=online::clipIndex;
+        string status=!online::clipExists(i)?"leer":online::clipExists(i,true)?"aus":"aktiv";
+        label("Eigene Durchsagen    /    1 – 4    "+to_string(i+1)+"   "+online::clipLabels[i]+"   •   "+status,640,561,18,mint,1);
+        tip="T   Aufnehmen    /    F3   Lokal sichern    /    H   Anhören    /    V   An oder aus    /    Entf   Löschen";
+    }
+    label(message.empty()?tip:message,640,tab==3?597:585,20,message.empty()?pale:gold,1,0,1150);
     button(54,626,320,58,"ESC    Abbrechen",slate,milk);
     button(457,626,366,58,"F5    Geräte aktualisieren",slate,milk);
     button(906,626,320,58,"F2    Speichern",gold,ink);

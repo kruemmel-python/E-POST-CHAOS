@@ -29,6 +29,16 @@ bool copySet(fs::path source,fs::path target,int mask){
     }
     return true;
 }
+unsigned digest(const fs::path& dir,int mask){
+    unsigned hash=2166136261u;
+    for(int i=0;i<int(std::size(parts));i++)if(mask&(1<<i)){
+        std::ifstream in(dir/parts[i],std::ios::binary);
+        hash=(hash^unsigned(i))*16777619u;
+        char c;while(in.get(c))hash=(hash^static_cast<unsigned char>(c))*16777619u;
+        if(!in.eof())return 0;
+    }
+    return hash;
+}
 bool snapshot(fs::path target,bool force=false){
     if(saveFile.empty()||(!force&&!sound())||firm::modded)return false;
     auto root=saveFile.parent_path();int mask=files(root);
@@ -39,7 +49,7 @@ bool snapshot(fs::path target,bool force=false){
     if(fs::exists(manifest,ec)&&!DeleteFileW(manifest.c_str()))return false;
     if(!copySet(root,target,mask))return false;
     for(int i=0;i<int(std::size(parts));i++)if(!(mask&(1<<i))&&fs::exists(target/parts[i],ec)&&!DeleteFileW((target/parts[i]).c_str()))return false;
-    std::ofstream out(manifest);out<<"EPC_BACKUP_1 "<<mask;out.close();return bool(out);
+    std::ofstream out(manifest);out<<"EPC_BACKUP_2 "<<mask<<" "<<digest(target,mask);out.close();return bool(out);
 }
 bool restore(fs::path source){
     auto root=saveFile.parent_path();
@@ -47,7 +57,9 @@ bool restore(fs::path source){
     std::error_code ec;auto file=source/"Stand.txt";
     if(fs::file_size(file,ec)>64||ec)return false;
     std::ifstream in(file);int mask=0;string tag;
-    if(!(in>>tag>>mask)||tag!="EPC_BACKUP_1"||mask<=0||mask!=files(source))return false;
+    if(!(in>>tag>>mask)||(tag!="EPC_BACKUP_1"&&tag!="EPC_BACKUP_2")||mask<=0||mask!=files(source))return false;
+    if(tag=="EPC_BACKUP_2"){unsigned hash;if(!(in>>hash)||!hash||hash!=digest(source,mask))return false;}
+    if(in>>tag)return false;
     flushBook();modi::flushSeason();
     reload(source);bool valid=sound();reload(root);
     int prior=files(root);auto rollback=root/"VorImport";
@@ -62,7 +74,11 @@ bool restore(fs::path source){
 }
 void automatic(){
     auto root=saveFile.parent_path();
-    if(!sound()||files(root)<=0)return;
+    if(!sound()){
+        for(int i=1;i<=3;i++)if(restore(root/"Sicherung"/to_string(i))){note="Profil aus Sicherung wiederhergestellt";return;}
+        return;
+    }
+    if(files(root)<=0)return;
     std::error_code ec;auto path=root/"Sicherung";
     fs::create_directories(path,ec);
     if(ec||!regular(path))return;

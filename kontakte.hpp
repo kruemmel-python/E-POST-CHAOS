@@ -52,19 +52,21 @@ void resolveContacts(){
             if(autoBlock){f.styleTime=135;burst(f.x,f.y-71,0x569bff,"AURELIS",6);}
             if(f.move==technique::Right&&!damage)f.strength=1;
             if(f.guarding&&f.block<=3&&!damage&&!f.attack){
-                f.parry=15;burst(f.x,f.y-64,0x66ffbb,"PERFEKTER BLOCK!",5);
+                f.parry=15+(gift(f,7)?2+gift(f,7):0);burst(f.x,f.y-64,0x66ffbb,"PERFEKTER BLOCK!",5);
             }
             f.block+=16*blocked;f.vx=push?sign(push)*120:0;burst(f.x,f.y-50,pale,"",4);
             if(f.block>=90){desk::contact(desk::make(-1,i,desk::Broken));f.stun=32;f.guarding=false;burst(f.x,f.y-75,red,"PAUSE!");}
         }
         if(!damage)continue;
         bool guarded=blocked>0;
+        f.lastLoss=damage;f.lastLossTick=frame;
         f.stress=min(999,f.stress+damage);
         int sx=0,up=0,peak=0,best=0,owner=-1;bool spike=false;
         for(auto c:contacts)if(c.victim==i&&(!guarded||c.grab)){
             int speed=knockback(f.stress,c.power*128/100,roles[f.k].weight);
             sx+=c.dir*speed*(c.up?65:100);up=max(up,speed*(c.up?105:59));peak=max(peak,speed);
-            if(c.glitch)f.glitch=92;
+            if(int rank=gift(f,6);rank&&f.stress>=140-rank*6)speed=speed*96/100;
+            if(c.glitch)f.glitch=92-(gift(f,4)?6+gift(f,4)*4:0);
             if(c.pause)f.stun=max(f.stun,32);
             if(c.spike)spike=true;
             if(c.swapShift&&c.owner>=0){
@@ -80,6 +82,17 @@ void resolveContacts(){
 #endif
             auto& a=p[c.owner];a.super=min(100,a.super+c.damage);run.stats[c.owner].hits++;
             a.chain=a.combo>0?a.chain+1:1;a.combo=75;
+            if(opt.modern){
+                if(a.k==devId)a.compiler=min(100,a.compiler+c.damage+4);
+                if(int r=gift(a,10);r&&a.chain%3==0)a.super=min(100,a.super+r+2);
+                f.lastThreat=c.owner;f.revengeTime=240;
+                if(a.ground<0&&c.event.move==desk::Punch){
+                    a.airChain=a.airClock?min(4,a.airChain+1):1;a.airClock=34;
+                }
+                if(a.move==technique::God||c.event.projectile==62){
+                    f.pixelTime=106;burst(f.x,f.y-72,red,"ERROR 404: "+roles[f.k].name,5);
+                }
+            }
             int rank=comboAward(a.chain);
             if(rank>=0)burst(a.x,a.y-98,gold,to_string(a.chain)+"   "+comboAwards[rank],10);
             else if(a.chain>=3)burst(a.x,a.y-98,gold,to_string(a.chain)+"er SERIE!",4);
@@ -110,7 +123,7 @@ void resolveContacts(){
         if(l.when==frame&&l.signal>best){best=l.signal;role=p[c.owner<0?c.victim:c.owner].k;}
     }
     if(best){
-        const int pitch[]={171,288,740,112,525,305,94,435,208,670,860,147,592,162,326,804,119,481,386,136,905,677,139,560,470,211,134,813,285,386,754,106,923};
+        const int pitch[]={171,288,740,112,525,305,94,435,208,670,860,147,592,162,326,804,119,481,386,136,905,677,139,560,470,211,134,813,285,386,754,106,923,378,615,442,740,379,574,922,549,110,310,709,789,887,733,144};
         static_assert(std::size(pitch)==castSize);
         const int weight[]={0,100,150,55,80,190,43,130};
         float base=pitch[role]*weight[best]*.01f;
@@ -125,7 +138,7 @@ void hit(int i,int dir,int damage,int power,bool rising=false,int attacker=-1,bo
     int move=attacker>=0&&!m?p[attacker].move:0;
     if(move==technique::Drag)dir=-dir;
     if(m&&m->kind==34&&attacker>=0)dir=sign(p[attacker].x-p[i].x);
-    if(move==technique::Manager||move==34)glitch=true;
+    if(move==technique::Manager||move==34||move==70)glitch=true;
     contacts.push_back({i,dir,damage,power,rising,attacker,grab,glitch,desk::make(attacker,i,desk::Landed,m),move==18||move==42,move==40,move==technique::AirDown});
     if(!gathering)resolveContacts();
 }

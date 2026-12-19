@@ -11,7 +11,7 @@ struct Badge {
     string name;
     int group=0,jitter=0;
     bool afk=false,online=false;
-} badge[6];
+} badge[10];
 int rosterGame=0;
 modi::Bracket bracket;
 Uint64 localActivity[4]{};
@@ -33,18 +33,19 @@ void loadAlias(){
 }
 int viewMode=0;
 float lookX=640,lookY=360,zoom=1.5f;
-bool hasCamera(){return state==Guest&&scene==Round&&(viewer||solo(opt.rule)||(opt.rule==Cup&&seat>0&&p[seat].mode!=remote));}
+bool hasCamera(){return state==Guest&&(gross::active()?viewer:scene==Round&&(viewer||solo(opt.rule)||(opt.rule==Cup&&seat>0&&p[seat].mode!=remote)));}
 bool cameraActive(){return hasCamera()&&viewMode&&!panel&&!settings::visible;}
 SDL_FRect camera(){
     if(!cameraActive())return {0,0,1280,720};
     float x=lookX,y=lookY;
-    if(viewMode>1){x=p[viewMode-2].x;y=p[viewMode-2].y-58;}
+    if(viewMode>1&&gross::active()){x=float(gross::x(viewMode-2));y=float(gross::y(viewMode-2));}
+    else if(viewMode>1&&viewMode<=5){x=p[viewMode-2].x;y=p[viewMode-2].y-58;}
     float w=1280/zoom,h=720/zoom;
     return {clamp(x-w*.5f,0.f,1280-w),clamp(y-h*.5f,0.f,720-h),w,h};
 }
 bool cameraKey(SDL_Keycode k){
     if(!hasCamera())return false;
-    if(k==SDLK_TAB){viewMode=(viewMode+1)%6;info(!viewMode?"Übersicht":viewMode==1?"Freie Kamera   •   Pfeile & Bild ↑ ↓":"Kamera   P"+to_string(viewMode-1));return true;}
+    if(k==SDLK_TAB){viewMode=(viewMode+1)%(gross::active()?10:6);info(!viewMode?"Übersicht":viewMode==1?"Freie Kamera   •   Pfeile & Bild ↑ ↓":"Kamera   P"+to_string(viewMode-1));return true;}
     if(!viewMode)return false;
     if(k==SDLK_PAGEUP||k==SDLK_PAGEDOWN){zoom=clamp(zoom+(k==SDLK_PAGEUP?.2f:-.2f),1.2f,3.f);return true;}
     if(k==SDLK_LEFT||k==SDLK_RIGHT||k==SDLK_UP||k==SDLK_DOWN){
@@ -67,7 +68,7 @@ void announcementRadio(int which){
     radio::add(announcements[which],3,180);tone(720,910,.14f);
 }
 bool watching(){
-    return viewer||solo(opt.rule)||(scene!=Lobby&&seat>=1&&p[seat].mode!=remote&&!badge[seat].afk);
+    return viewer||(!gross::active()&&solo(opt.rule))||(scene!=Lobby&&seat>=1&&p[seat].mode!=remote&&!badge[seat].afk);
 }
 bool audienceOn(){return audienceEnabled&&channel==AudienceVoice;}
 bool inTeamGame(){return scene!=Lobby&&(rule==Teams||modi::sides(rule));}
@@ -86,17 +87,21 @@ bool canTalk(){
 }
 bool audible(int from,int to){
     int a=pathFor(from),b=pathFor(to);
-    if(from>=4||to>=4)return audienceEnabled&&from>=4&&to>=4&&a==AudienceVoice&&b==AudienceVoice;
+    if(audience(from)||audience(to))return audienceEnabled&&audience(from)&&audience(to)&&a==AudienceVoice&&b==AudienceVoice;
     if(from==0&&a==RadioVoice)return true;
     if(a==GroupVoice||b==GroupVoice)
         return a==GroupVoice&&b==GroupVoice&&badge[from].group&&badge[from].group==badge[to].group;
-    if(a==TeamVoice||b==TeamVoice)return inTeamGame()&&team(from)==team(to);
+    if(a==TeamVoice||b==TeamVoice)return from<4&&to<4&&inTeamGame()&&team(from)==team(to);
     return true;
 }
 void listenTo(int id,const char* data){
     int me=myVoiceId();
     float pan=0,gain=1;
-    if(voice::mixer.spatial&&scene==Round&&id<4&&me>=0&&me<4&&p[me].mode&&p[id].mode){
+    if(voice::mixer.spatial&&gross::active()&&me>=0&&!audience(me)&&!audience(id)){
+        float dx=float(gross::x(indexOf(id))-gross::x(indexOf(me)));
+        float dy=float(gross::y(indexOf(id))-gross::y(indexOf(me)));
+        pan=clamp(dx/720,-.92f,.92f);gain=clamp(1-std::hypot(dx,dy)/1450,.35f,1.f);
+    }else if(voice::mixer.spatial&&scene==Round&&id<4&&me>=0&&me<4&&p[me].mode&&p[id].mode){
         float dx=p[id].x-p[me].x,dy=p[id].y-p[me].y;
         pan=clamp(dx/720,-.92f,.92f);gain=clamp(1-std::hypot(dx,dy)/1450,.35f,1.f);
     }

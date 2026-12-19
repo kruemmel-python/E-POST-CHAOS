@@ -2,10 +2,15 @@
 #include "statistik.hpp"
 #include "rundgang.hpp"
 #include "erweiterungen.hpp"
+#include "fernsehen.hpp"
+#include "meisterschule.hpp"
+#include "chaosstudio.hpp"
 namespace firm {
 void enter(int n){
     selection=side=tech::tab=0;autoShift=false;tech::confirm=-1;note.clear();date();
     if(n==27)mods::scan();
+    if(n==32){editor::fresh();editor::drag=0;}
+    if(n==30)side=data.match%8;
     if(n==22){x=dx(door)-38;y=dy(door);}
 }
 void key(SDL_Keycode k){
@@ -13,11 +18,15 @@ void key(SDL_Keycode k){
     bool ok=k==SDLK_RETURN,special=k==SDLK_SPACE,tab=k==SDLK_TAB;
     auto move=[&](int count,int delta){if(count)selection=(selection+count+delta)%count;};
     note.clear();
+    if(panel==32){editor::key(k);return;}
+    if(panel>=29){lifeKey(k,h,v,ok,tab);return;}
     if(panel==22){
+        if(k==SDLK_Q||k==SDLK_E){elevator(k==SDLK_Q?-1:1);return;}
+        if(k==SDLK_M){delivery();return;}
         if(h||v)door=(door+12+h+6*v)%12;
         if(ok||k==SDLK_F6||k==SDLK_X)room(k==SDLK_F6,k==SDLK_X);
         else if(special)speak();
-        else if(tab){panel=26;enter(panel);}
+        else if(tab&&!online::inRoom()){panel=26;enter(panel);}
     }else if(panel==23){
         if(h||tab){side=(side+4+h+tab)%4;selection=0;}
         if(side==1||side==3)move(side==1?castSize:arenaCount,v);
@@ -53,6 +62,10 @@ void key(SDL_Keycode k){
         move(int(mods::packs.size()),v);
         if(ok||special||k==SDLK_F6)mods::start(selection,k==SDLK_F6);
     }else if(panel==28){
+        if(tech::tab==1&&k>=SDLK_1&&k<=SDLK_3){
+            for(int j=0;j<display::Total;j++)display::on[j]=k==SDLK_3||(k==SDLK_2&&j!=display::Reflections&&j!=display::Glow)||j==display::Shadows||j==display::Spotlight;
+            tech::write();return;
+        }
         if(tab){tech::tab=(tech::tab+1)%3;selection=0;}
         if(tab||v)tech::confirm=-1;
         move(tech::tab==1?11:7,v);
@@ -61,6 +74,14 @@ void key(SDL_Keycode k){
 }
 void click(float u,float v,int b){
     SDL_Keycode pick=b==SDL_BUTTON_RIGHT?SDLK_LEFT:SDLK_RETURN;
+    if(panel==32){editor::click(u,v,b);return;}
+    if(panel>=29){
+        if(panel==29&&v<560){key(u<640?SDLK_1:SDLK_2);return;}
+        if(panel==30&&v<560){key(u<640?SDLK_LEFT:SDLK_RIGHT);return;}
+        if(panel==35&&v<560){selection=clamp(int((u-64)/286),0,3)+(v>340?4:0);key(b==SDL_BUTTON_RIGHT?SDLK_LEFT:SDLK_RIGHT);return;}
+        if(v>=138&&v<548){selection=clamp(int((v-138)/67),0,panel==33?5:panel==31?4:3);if(u>591&&panel==31){key(SDLK_RIGHT);return;}}
+        key(pick);return;
+    }
     if(panel==22&&v>108&&v<574){
         door=clamp(int((u-25)/205),0,5)+(v>349?6:0);
         x=dx(door)-38;y=dy(door);
@@ -82,10 +103,10 @@ void click(float u,float v,int b){
     }
 }
 void draw(){
-    label(portal::entries[3][panel-22],335,60,44,gold,0,-2,610);
+    label(portal::entries[panel>=29?4:3][(panel-22)%7],335,60,44,gold,0,-2,610);
     stripe(1045,36,180,51,red);label("ESC   Zurück",1135,60,20,milk,1);
     if(panel==22){
-        label("TAG "+to_string(data.simDay)+"   /   "+hours(),836,61,23,milk,1);
+
         hall();
     }
     if(panel==23)stats();
@@ -96,7 +117,7 @@ void draw(){
         if(side){
             stripe(63,103,1145,469,0x0d2534);
             label("KR COMPILER IDE    /    MOD INSPECTOR",640,146,29,0x6affcd,1);
-            label("1.1.0    •    WINDOWS x64    •    KR + C++20 + RUST",640,192,19,pale,1);
+            label("1.2.0    •    WINDOWS x64    •    KR + C++20 + RUST",640,192,19,pale,1);
             if(!mods::packs.empty()){
                 auto& pack=mods::packs[selection];
                 label(pack.name,640,255,36,gold);
@@ -125,6 +146,7 @@ void draw(){
         label("Enter   Spielen     /     F6   KI     /     Tab   Mods einlesen",640,633,19,milk,1);
     }
     if(panel==28)tech::draw();
+    if(panel==32)editor::draw();else if(panel>=29)lifeDraw();
     label(!note.empty()?note:panel==22?"F6   KI-Partie     /     X   Alternativer Eingang":panel==23?"Daten ab 1.1.0, Archivwerte für Einsätze und Siege":"ESC   Hauptmenü",640,683,20,accents[1],1,0,1164);
 }
 }

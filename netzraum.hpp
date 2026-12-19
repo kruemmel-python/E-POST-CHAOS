@@ -76,8 +76,10 @@ void advertise(){
     message=listed?"Im LAN gelistet. Beitritt ohne Code.":"Privat. Nur per Einladung oder Code.";
 }
 string announcement(){
-    int available=0;for(int i=1;i<4;i++)available+=!mode[i]||mode[i]==3;
-    string data="EPC9";data+=char(opt.rule);data+=char(opt.stage);data+=char(available);data+=shortCode;data+=char(!phrase.empty());
+    int available=0;
+    for(int i=1;i<4;i++)available+=(!mode[i]||mode[i]==3)&&claims[i].until<=SDL_GetTicks();
+    if(large)for(int i=4;i<8;i++)available+=!fleetLive[i]&&claims[wireId(i)].until<=SDL_GetTicks();
+    string data="EP10";data+=char(opt.rule);data+=char(opt.stage);data+=char(available);data+=shortCode;data+=char(!phrase.empty());data+=char(region);data+=char((large?1:0)|((scene!=Lobby||gross::active())?2:0));
     return data;
 }
 bool announceTo(SOCKET source,ULONG ip,unsigned short targetPort){
@@ -88,7 +90,7 @@ bool announceTo(SOCKET source,ULONG ip,unsigned short targetPort){
 }
 void sendListing(){
     auto now=SDL_GetTicks();
-    if(!listed||scene!=Lobby||now<advertised)return;
+    if(!listed||((scene!=Lobby||gross::active())&&!lateEntry)||now<advertised)return;
     advertised=now+1200;
     if(publishOutside&&validAddress(registry)){
         in_addr ip{};inet_pton(AF_INET,registry.c_str(),&ip);
@@ -98,12 +100,13 @@ void sendListing(){
         message="LAN-Anzeige nicht möglich. Netzwerk prüfen.";
 }
 void directoryEntry(const string& ip,const char* packet,int count,Uint64 now,bool outside=false){
-    if(count!=13||std::memcmp(packet,"EPC9",4)||!validAddress(ip))return;
+    if(count!=15||std::memcmp(packet,"EP10",4)||!validAddress(ip))return;
     string tag(packet+7,5);
     if(tag.find_first_not_of("0123456789")!=string::npos||(unsigned char)packet[12]>1)return;
     int kind=(unsigned char)packet[4],map=(unsigned char)packet[5],open=(unsigned char)packet[6];
-    if(kind>=RuleCount||map>=int(std::size(stages))||open>3)return;
-    Place place{ip,string(outside?"Server   ":"LAN   ")+tag+(packet[12]?"   •   Passwort":""),map,kind,open,now+(outside?8500:4200),tag,packet[12]!=0};
+    int zone=(unsigned char)packet[13],flags=(unsigned char)packet[14];
+    if(kind>=RuleCount||map>=int(std::size(stages))||open>7||zone>6||flags>3||(region&&zone!=region))return;
+    Place place{ip,string(outside?"":"LAN ")+tag+(zone?" "+zones[zone]:"")+(flags&1?" 8P":"")+(flags&2?" LIVE":"")+(packet[12]?" • PW":""),map,kind,open,now+(outside?8500:4200),tag,packet[12]!=0};
     for(auto& q:found)if(q.address==ip){q=place;return;}
     if(found.size()<32)found.push_back(place);
 }
@@ -115,7 +118,7 @@ void receiveListings(){
         nextQuery=now+180;
         sockaddr_in dst{};dst.sin_family=AF_INET;dst.sin_port=htons(publicPort);
         inet_pton(AF_INET,registry.c_str(),&dst.sin_addr);
-        char query[32]={'Q','9',char(queryOffset)};
+        char query[32]={'Q','A',char(queryOffset)};
         queryOffset=(queryOffset+1)%32;
         sendto(directory,query,sizeof(query),0,(sockaddr*)&dst,sizeof(dst));
     }
@@ -125,7 +128,7 @@ void receiveListings(){
         int n=recvfrom(directory,packet,sizeof(packet),0,(sockaddr*)&from,&size);
         if(n==SOCKET_ERROR)break;
         if(!inet_ntop(AF_INET,&from.sin_addr,ip,sizeof(ip)))continue;
-        if(n==17&&registry==ip&&ntohs(from.sin_port)==publicPort){
+        if(n==19&&registry==ip&&ntohs(from.sin_port)==publicPort){
             in_addr target{};std::memcpy(&target,packet,4);
             if(inet_ntop(AF_INET,&target,ip,sizeof(ip)))directoryEntry(ip,packet+4,n-4,now,true);
         }else directoryEntry(ip,packet,n,now);
@@ -133,9 +136,10 @@ void receiveListings(){
 }
 int observerCount(){
     if(!host())return viewers;
-    int n=0;for(auto& x:peers)if(x.id>=4)n++;return n;
+    int n=0;for(auto& x:peers)if(audience(x.id))n++;return n;
 }
 bool startAllowed(){
+    if(large){message="Erst Großkampf über D und 0 schließen.";return false;}
     if(!requireReady||solo(opt.rule))return true;
     for(auto& x:peers)if(x.player()&&!members.prepared[x.id]){
         panel=true;pane=Pane::Roster;message="P"+to_string(x.id+1)+" ist noch nicht bereit";return false;
@@ -170,7 +174,8 @@ bool receiveRoster(const string& packet){
     return true;
 }
 bool sessionAck(Link& x){
-    x.session.resize(16);
+    x.session.resize(16);x.future.resize(16);
+    if(BCryptGenRandom(nullptr,(PUCHAR)x.future.data(),16,BCRYPT_USE_SYSTEM_PREFERRED_RNG)!=0)return false;
     if(BCryptGenRandom(nullptr,(PUCHAR)x.session.data(),16,BCRYPT_USE_SYSTEM_PREFERRED_RNG)!=0)return false;
     return x.write("P"+to_string(x.id)+x.session);
 }
@@ -179,26 +184,29 @@ bool admit(Link& x,const string& body){
     while(!denied.empty()&&now-denied.front()>30000)denied.pop_front();
     if(std::find(blocked.begin(),blocked.end(),x.ip)!=blocked.end())return false;
     if(body.size()==17&&body[0]=='R'){
-        for(int i=4;i<6;i++)if(claims[i].until>now&&claims[i].key==body.substr(1)){
-            x.id=i;claims[i]={};return sessionAck(x);
-        }
-        for(int i=1;i<4;i++){
+        for(int i=1;i<10;i++){
             auto& c=claims[i];
-            if(c.until<=now||c.key!=body.substr(1)||c.round!=desk::sheet.id||scene==Lobby||
-               mode[i]!=3||p[i].mode!=3||slot[i]!=c.role)continue;
+            if(c.until<=now||c.key!=body.substr(1))continue;
+            for(auto& peer:peers)if(peer.id==i)return false;
+            if(!audience(i)){
+                if(!large){
+                    if(i>=4||c.round!=desk::sheet.id||scene==Lobby||slot[i]!=c.role||(p[i].mode&&p[i].mode!=3)||mode[i]==remote)return false;
+                    if(playback>=0&&finalFrame.actors[i].mode)finalFrame.actors[i].mode=remote;
+                    if(p[i].mode)p[i].mode=remote;
+                }else if(indexOf(i)==hostIndex)return false;
+                if(i<4){mode[i]=remote;slot[i]=c.role;}else fleetRole[indexOf(i)]=c.role;
+            }
             x.id=i;x.oldMode=c.mode;x.channel=c.path;x.useTeam=c.path==TeamVoice;
-            badge[i].group=c.group;c={};
-            mode[i]=remote;p[i].mode=remote;
-            if(playback>=0)finalFrame.actors[i].mode=remote;
-            return sessionAck(x);
+            badge[i].group=c.group;c={};return sessionAck(x);
         }
         return false;
     }
     if(denied.size()>=5)return false;
-    bool watch=body.starts_with("WATCH9-");
-    if(!watch&&scene!=Lobby)return false;
+    bool watch=body.starts_with("WATCH10-");
+    bool ongoing=scene!=Lobby||gross::active();
+    if(!watch&&ongoing&&(!lateEntry||(!gross::active()&&(scene!=Round||solo(opt.rule)||opt.rule==Cup))))return false;
     string suffix=phrase.empty()?"":"|"+phrase;
-    if((!watch&&!body.starts_with("EPOST9-"))||(body.substr(7)!=code+suffix&&(!listed||body.substr(7)!="*"+suffix))){
+    if((!watch&&!body.starts_with("EPOST10-"))||(body.substr(8)!=code+suffix&&(!listed||body.substr(8)!="*"+suffix))){
         denied.push_back(now);return false;
     }
     if(watch){
@@ -207,16 +215,26 @@ bool admit(Link& x,const string& body){
             for(auto& peer:peers)taken|=peer.id==i;
             if(!taken&&claims[i].until<=now){claims[i]={};x.id=i;return sessionAck(x);}
         }
-    }else for(int i=1;i<4;i++)if(mode[i]==0||mode[i]==3){
-        x.oldMode=mode[i];x.id=i;mode[i]=remote;claims[i]={};
-        info("Gast auf P"+to_string(i+1)+" verbunden");
+    }else for(int j=1;j<(large?8:4);j++){
+        int i=wireId(j);
+        if(claims[i].until>now||j==hostIndex)continue;
+        bool occupied=false;for(auto& peer:peers)occupied|=peer.id==i;
+        if(occupied)continue;
+        if(i<4){
+            if(mode[i]!=0&&mode[i]!=3)continue;
+            if(ongoing&&!large&&(p[i].mode!=3||!p[i].hp))continue;
+            x.oldMode=mode[i];mode[i]=remote;
+            if(ongoing&&!large){p[i].mode=remote;slot[i]=p[i].k;}
+        }
+        x.id=i;claims[i]={};
+        info("Gast auf P"+to_string(j+1)+" verbunden");
         return sessionAck(x);
     }
     return false;
 }
 bool quality(Link& x){
     auto now=SDL_GetTicks();
-    if(!x.player()||!x.output.empty())return true;
+    if(audience(x.id)||x.id<1||!x.output.empty())return true;
     if(now-x.lastPing>=1200){
         x.lastPing=now;x.pingSeq=x.pingSeq%255+1;x.awaiting=true;
         return x.write(string("Q")+char(x.pingSeq));

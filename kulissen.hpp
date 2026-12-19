@@ -1,10 +1,11 @@
 #pragma once
 #include "betriebshof.hpp"
+#include "schauplatz.hpp"
 void workplace(int id){
     C c=accents[id];
     box(-25,-24,1330,590,skies[id]);
     for(int j=0;j<12;j++)box(-22,j*46,1330,46,c,j*5);
-    if(id>=19)industrial(id);
+    if(id>=29)terminal(id);else if(id>=19)industrial(id);
     if(id==10||id==9||id==18)skyline(id==10);
     if(id==16){
         for(int j=0;j<12;j++){

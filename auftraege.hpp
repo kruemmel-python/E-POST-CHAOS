@@ -133,7 +133,7 @@ void evaluate(){
         if(rule==Collect)records.stamps=max(records.stamps,run.stats[i].points);
     }
     if(human){
-        records.rounds++;records.arenas|=1<<stage;
+        records.rounds++;records.arenas|=uint64_t(1)<<stage;
         if(rule==Chief&&winner>=0)records.chiefs++;
         if(rule==Targets&&winner==0&&(!records.targetTime||frame<records.targetTime))records.targetTime=frame;
         if(rule==Survival)records.wave=max(records.wave,run.count);

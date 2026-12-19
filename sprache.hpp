@@ -25,7 +25,7 @@ struct Channel {
     void mute(){silenced=!silenced;close();}
     void reset(){close();silenced=false;gain=100;}
 };
-Channel players[6];
+Channel players[10];
 }
 #include "sprachaktivierung.hpp"
 #include "sprachstudio.hpp"
@@ -74,7 +74,7 @@ string encode(const Frame& pcm){
     return msg;
 }
 void play(int id,const char* data,float pan=0,float attenuation=1){
-    if(id<0||id>=6)return;
+    if(id<0||id>=10)return;
     auto& ch=players[id];
     auto now=SDL_GetTicks();
     if(settings::visible||!enabled||ch.silenced||now<ch.retry)return;

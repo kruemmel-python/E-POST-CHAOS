@@ -1,3 +1,5 @@
 *.pdf binary
 *.png binary
 Labor/Alt100/*.txt text eol=crlf
+Labor/Alt110/*.txt text eol=crlf
+Labor/Ergebnisse120/*.csv text eol=lf

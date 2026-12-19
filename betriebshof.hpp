@@ -106,10 +106,19 @@ void damagedProp(int j){
         if(id==8)box(x-4,y-48,8,24,milk);
     }
 }
+void signal(int);
 void machines(){
+    if(evTime>0){
+        if(ev==88)box(0,80,1280,502,ink,172);
+        if(ev==89)box(0,489,1280,102,0x894627,159);
+        if(ev==130)box(620,72,40,504,gold,90);
+        if(ev==146)for(int x:{450,830})parcel(x,501,43);
+        if(ev==82)for(auto& f:p)if(f.hp)box(1280-f.x-34,110,68,49,0x2698d0);
+    }
     using namespace shiftFX;
     if(!live()||frame<0)return;
     const int cycle=frame%360;
+    if(stage>=29)signal(cycle);
     if(stage==19){
         float x=hazardX();
         box(x-95,440,13,92,ink);box(x-90,451,196,16,milk);

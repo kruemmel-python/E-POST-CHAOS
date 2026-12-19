@@ -9,16 +9,17 @@ string draft;
 std::array<Look,castSize> working{};
 constexpr int Look::* fields[]={&Look::costume,&Look::head,&Look::hair,&Look::beard,&Look::glasses,&Look::body,
                                 &Look::skin,&Look::weapon,&Look::voice,&Look::victory,&Look::emote};
-constexpr int choices[]={13,5,7,4,4,4,7,castSize+1,4,5,int(std::size(reactions))};
+constexpr int choices[]={20,5,7,4,4,4,7,castSize+1,4,5,int(std::size(reactions))};
 static_assert(std::size(choices)==std::size(fields));
 const string captions[]={"Kampfstil","Rufname","Kostüm","Frisur","Haarfarbe","Bart","Brille","Statur",
                          "Hautton","Werkzeug","Stimme","Jubel","Emote","Spruch","Übernehmen"};
 constexpr int count=int(std::size(captions));
-const string costumes[]={"Original","Nachtschicht","Wikinger","TATARUS","Gold","Homeoffice","KR Master","Freitag 15:59","Neon","Postheld","Winterdienst","AURELIS","Hacker"};
+const string costumes[]={"Original","Nachtschicht","Wikinger","TATARUS","Gold","Homeoffice","KR Master","Freitag 15:59","Neon","Postheld","Winterdienst","AURELIS","Hacker","Labor","Kupfer","Galaxie","Eiszeit","Punk","Roboter","Papierflieger"};
 const string tools[]={"Kaffeebecher","Schraubenschlüssel","Briefe","Klemmbrett","Tastatur","Wischmopp","Paket","Telefon",
                       "Toner","Notizblock","Zwei PC-Mäuse","Rohrzange","Schredder","Gesetzbuch","Pfanne","Kopierer",
                       "Absperrung","Taschenrechner","Personalakte","Sackkarre","Tablet","Kalender","Schranke",
-                      "Zange","Lupe","Feuerlöscher","Reifen","Glocke","Leitkegel","Schichtbuch","Router","Stock","Chatfenster"};
+                      "Zange","Lupe","Feuerlöscher","Reifen","Glocke","Leitkegel","Schichtbuch","Router","Stock","Chatfenster",
+ "Riesenspritze","Taschenrechner","Inventurscanner","Werbebanner","Radkreuz","Headset","Lötkolben","Taschenlampe","Gesetzbuch","Grafiktablett","Excel-Tabelle","Feuerwehrschlauch","Motivationskarten","Präsentationskoffer","Fehlerfenster"};
 static_assert(std::size(costumes)==choices[0]&&std::size(tools)==castSize);
 int voiceChoice(){return scene==Result&&winner>=0&&winner<4?looks[p[winner].k].voice:0;}
 bool available(int n){
@@ -34,12 +35,23 @@ bool available(int n){
         case 10:return records.rounds>=3;
         case 11:return records.kos>=30;
         case 12:return wardrobe::hacker;
+        case 13:return true;
+        case 14:return records.kos>=4;
+        case 15:return records.rounds>=8;
+        case 16:return records.kos>=12;
+        case 17:return records.rounds>=12;
+        case 18:return records.kos>=25;
+        case 19:return records.rounds>=15;
         default:return false;
     }
 }
 string requirement(int n){
     if(available(n))return "Freigeschaltet";
     if(n==12)return "Geheimcode im Hauptmenü";
+    if(n>=14){
+        const int need[]={4,8,12,12,25,15};
+        return to_string(n%2?records.rounds:records.kos)+" / "+to_string(need[n-14])+(n%2?" Runden":" K. o.");
+    }
     if(n==8||n==11)return to_string(records.kos)+" / "+(n==8?"8":"30")+" K. o.";
     if(n==9||n==10)return to_string(records.rounds)+" / "+(n==9?"10":"3")+" Runden";
     if(n==2||n==4)return to_string(records.kos)+" / "+(n==2?"3":"20")+" K. o.";
@@ -61,17 +73,19 @@ void load(){
     if(std::filesystem::file_size(path,ec)>16384||ec)return;
     auto loaded=looks;
     std::ifstream in(path);string tag;
-    if(!(in>>tag)||(tag!="EPOST_ATELIER_1"&&tag!="EPOST_ATELIER_2"))return;
-    bool previous=tag=="EPOST_ATELIER_1";
-    for(int k=0;k<(previous?21:castSize);k++){
+    if(!(in>>tag)||(tag!="EPOST_ATELIER_1"&&tag!="EPOST_ATELIER_2"&&tag!="EPOST_ATELIER_3"))return;
+    int size=tag=="EPOST_ATELIER_1"?21:tag=="EPOST_ATELIER_2"?33:castSize;
+    for(int k=0;k<size;k++){
         Look& l=loaded[k];
         if(!(in>>tag)||tag!=roles[k].name)return;
         for(size_t j=0;j<std::size(fields);j++){
             int& v=l.*fields[j];
-            int end=previous&&j==0?8:previous&&j==7?22:choices[j];
+            int end=j==0&&size<castSize?(size==21?8:13):j==7?size+1:choices[j];
             if(!(in>>v)||v<0||v>=end)return;
         }
         if(!(in>>std::quoted(l.name)>>std::quoted(l.line))||!validText(l.name,20)||!validText(l.line,40))return;
+        if(size==castSize&&(!(in>>l.skillMode>>l.finishMode>>l.passiveId)||l.skillMode<0||l.skillMode>3||
+           l.finishMode<0||l.finishMode>1||l.passiveId< -1||l.passiveId>=castSize))return;
         if(!available(l.costume))l.costume=0;
     }
     if(!(in>>tag)||tag!="END"||(in>>tag)||!in.eof())return;
@@ -85,11 +99,11 @@ void save(){
     auto path=file(),tmp=path;tmp+=".tmp";
     std::ofstream out(tmp,std::ios::trunc);
     if(!out)return;
-    out<<"EPOST_ATELIER_2\n";
+    out<<"EPOST_ATELIER_3\n";
     for(int k=0;k<castSize;k++){
         auto& l=looks[k];out<<roles[k].name;
         for(auto field:fields)out<<" "<<l.*field;
-        out<<" "<<std::quoted(l.name)<<" "<<std::quoted(l.line)<<"\n";
+        out<<" "<<std::quoted(l.name)<<" "<<std::quoted(l.line)<<" "<<l.skillMode<<" "<<l.finishMode<<" "<<l.passiveId<<"\n";
     }
     out<<"END\n";out.close();
     if(out&&MoveFileExW(tmp.c_str(),path.c_str(),MOVEFILE_REPLACE_EXISTING|MOVEFILE_WRITE_THROUGH))failed=false;
@@ -145,6 +159,7 @@ void key(SDL_Keycode k){
     if(k==SDLK_ESCAPE){close(false);return;}
     if(k==SDLK_TAB||k==SDLK_F1){selectPage(1);return;}
     if(k==SDLK_F2){selectPage(4);return;}
+    if(k==SDLK_F3){powerRow=0;selectPage(5);return;}
     if(k==SDLK_DELETE){working[hero]={};return;}
     if(k==SDLK_UP||k==SDLK_DOWN)focus=(focus+count+(k==SDLK_UP?-1:1))%count;
     if(k==SDLK_LEFT||k==SDLK_RIGHT||k==SDLK_SPACE)change(k==SDLK_LEFT?-1:1);
@@ -158,7 +173,7 @@ void key(SDL_Keycode k){
 void click(float x,float y,int button){
     if(guide){guideClick(x,y);return;}
     if(editing){finishText(button==SDL_BUTTON_LEFT);return;}
-    if(x>=49&&x<=472&&y>=588&&y<=639){selectPage(x<273?1:4);return;}
+    if(x>=49&&x<=472&&y>=588&&y<=639){selectPage(x<189?1:x<334?4:5);return;}
     if(y>=651){key(x<310?SDLK_ESCAPE:x>990?SDLK_DELETE:SDLK_TAB);return;}
     if(x<511||x>1231||y<54||y>=54+count*39)return;
     focus=int(y-54)/39;
@@ -212,7 +227,7 @@ void controls(){
     label("Tab   /   Weitere Techniken und KI-Training",640,610,19,gold,1);
 }
 void draw(){
-    if(guide){if(tab==1)controls();else if(tab==4)drawLeague();else helpPage(tab);guideTabs();return;}
+    if(guide){if(tab==1)controls();else if(tab==4)drawLeague();else if(tab==5)powerCard();else if(tab>=6)knowledge();else helpPage(tab);guideTabs();return;}
     auto& l=working[hero];
     bool earned=available(l.costume);
     C accent=roles[hero].color;
@@ -230,13 +245,14 @@ void draw(){
     emote(hero,358,191);
     std::swap(looks[hero],l);
     label(value(1),259,472,29,milk,2,0,393);
-    label(roles[hero].special+"    /    "+finals[hero],259,512,17,pale,1,0,401);
+    label(talent::skill(hero,l.skillMode)+"    /    "+talent::ultimate(hero,l.finishMode),259,512,17,pale,1,0,401);
     string status=earned?(focus==12?"Emote bei kurzem Block":focus==10?"Sprechtempo beim Sieg":focus==9?"Der Kampfstil bestimmt den Angriff":costumes[l.costume]+"    ·    "+requirement(l.costume)):
         "Gesperrt    /    "+requirement(l.costume);
     label(status,259,547,18,earned?0x6eedb3:gold,1,0,398);
     box(45,588,431,51,0x2d3653);
-    label("Tab   Kampfhilfe",154,614,20,gold,1);
-    box(272,588,204,51,0x17524e);label("F2   KI-Training",374,614,20,milk,1);
+    label("Tab   Hilfe",117,614,18,gold,1);
+    box(189,588,144,51,0x17524e);label("F2   KI-Training",261,614,17,milk,1);
+    box(334,588,142,51,0x49365f);label("F3   Kampfstil",405,614,17,milk,1);
     for(int j=0;j<count;j++){
         int y=54+j*39;
         bool on=j==focus;

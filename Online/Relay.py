@@ -10,7 +10,7 @@ import ssl
 GAME = ("127.0.0.1", 47931)
 LOCAL = GAME
 PORT = 47933
-SLOTS = 5
+SLOTS = 9
 ERRORS = (OSError, EOFError, TimeoutError)
 
 
@@ -186,7 +186,7 @@ async def main():
             print("Host-Brücke läuft. Privaten Raum öffnen und mit K die Relay-Einladung kopieren.")
             await asyncio.gather(*(host_slot(*options, offset=i) for i in range(SLOTS)))
             return
-        server = await asyncio.start_server(lambda r, w: guest(r, w, *options), *LOCAL, backlog=6)
+        server = await asyncio.start_server(lambda r, w: guest(r, w, *options), *LOCAL, backlog=12)
     async with server:
         print("Bereit auf", server.sockets[0].getsockname(), " •  Strg+C beendet die Vermittlung")
         await server.serve_forever()

@@ -86,7 +86,7 @@ int testGame(){
     for(int k=4;k<castSize;k++){
         slot[0]=k;begin();
         movePlayer(0,{0,false,false,true});
-        check(p[0].move==k+(k>=21?11:k>=11?5:3),"Spezial "+roles[k].name);
+        check(p[0].move==k+(k>=33?31:k>=21?11:k>=11?5:3),"Spezial "+roles[k].name);
     }
     begin();p[1].x=p[0].x+66;
     for(int i=0;i<32;i++)movePlayer(0,{0,false,false,false,false,true});
@@ -201,7 +201,7 @@ int testGame(){
         check(slot[0]==k,"Figurenwahl "+roles[k].name);
     }
     click(970,580,SDL_BUTTON_LEFT);check(slot[0]/11==0,"Umlauf zur ersten Figurenseite");
-    click(310,580,SDL_BUTTON_LEFT);check(slot[0]/11==2,"Zurueck zur letzten Figurenseite");
+    click(310,580,SDL_BUTTON_LEFT);check(slot[0]/11==heroGallery::pages-1,"Zurueck zur letzten Figurenseite");
     click(970,580,SDL_BUTTON_LEFT);
     click(360+(devId%11)*56,580,SDL_BUTTON_LEFT);check(slot[0]==devId,"Ralf im Schichtplan");snap("Ralf.png");
     mode[1]=2;opt.stage=2;startMatch();frame=45;p[0].x=640;p[1].x=930;

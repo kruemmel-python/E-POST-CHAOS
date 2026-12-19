@@ -1,5 +1,5 @@
 E-POST CHAOS – Feierabend oder Eskalation!
-Windows x64 · Version 1.1.0
+Windows x64 · Version 1.2.0
 
 SCHICHTBEGINN
 
@@ -51,7 +51,7 @@ direkt zurück. KI-Partien sammeln keine Stempel.
 
 F5   ONLINE MIT VIER SPIELPLÄTZEN UND ZWEI ZUSCHAUERN
 
-Alle verwenden Version 1.1.0. Der Host braucht eine erreichbare IPv4-Adresse
+Alle verwenden Version 1.2.0. Der Host braucht eine erreichbare IPv4-Adresse
 und TCP-Port 47931. Die Verbindung ist direkt mit TLS 1.3 geschützt. Verwende
 ein vertrauenswürdiges lokales Netz oder für Spiele über das Internet ein
 gemeinsames privates VPN. Es gibt keinen zentralen Server, keine Konten
@@ -168,7 +168,7 @@ SCHICHTPLAN
 Links und rechts wählen einen Platz. Oben und unten wechseln die Figur.
 Die Leertaste wechselt zwischen den verfügbaren Eingabegeräten, Computer
 und Aus. Alternativ klickst du auf die Figur oder das Feld darunter.
-Wähle per Klick in der kleinen Porträtleiste direkt eine der 33 Figuren.
+Wähle per Klick in der kleinen Porträtleiste direkt eine der 48 Figuren.
 Mit den Pfeilen im Feld kannst du vor- und zurückschalten.
 
 Für zwei Personen an einer Tastatur drücke im Startmenü einmal rechts,
@@ -327,7 +327,7 @@ Die vollständigen Ziele stehen in docs/Modi100.md und im PDF ab Seite 41.
 
 F2 bietet zehn KI-Stufen, 28 feste Arenen sowie die eigene Werkstatt.
 G schaltet Bühnengefahren um. Das Ereignismenü bietet Aus, Klassisch und
-Alle 75. In der Werkstatt wechselt B die Kulisse, P die Bewegung, G die
+Alle 150. In der Werkstatt wechselt B die Kulisse, P die Bewegung, G die
 Falle und J den Song. T startet eine Probe. Esc kehrt zum Entwurf zurück.
 X exportiert Arena.epc ins Profil. F öffnet den Ordner. I lädt die Datei.
 Enter speichert den Entwurf auf dem gewählten Platz.
@@ -336,7 +336,7 @@ Extras enthält vier lokale Ausweise. Name, Titel und Porträt lassen sich
 anpassen. Ein gewertetes Spiel zählt für den ersten lokalen Menschen am
 Host-PC. Reine KI-Partien, Training, Werkstatttest und Sandbox zählen
 nicht für den Ausweis. Die Firmenzeitung zeigt die letzte Schicht, die
-Rangliste und eine erfundene Abrechnung. Die 314 Erfolge zeigen ihre Ziele.
+Rangliste und eine erfundene Abrechnung. Die 600 Erfolge zeigen ihre Ziele.
 Der Figureneditor erklärt mit Tab Ralfs weitere Kombinationen. Details
 zu den Werkzeugen und Kostümen findest du in docs/Figuren110.md.
 
@@ -384,4 +384,28 @@ Tab wechselt unter Technik & Sicherung zwischen Ausgabe, Effekten und
 Profilverwaltung. Bestätige Export und Import jeweils zweimal.
 Die Versionsabfrage kontaktiert GitHub nur, wenn du sie aktivierst.
 
-Alle neuen Seiten mit Abbildungen findest du im PDF ab Seite 52.
+Die Abbildungen zur zweiten Kampagne findest du im PDF ab Seite 52.
+
+VERSION 1.2.0   /   DIE RETOUREN-REBELLION
+
+Mit Tab auf der Kapitelkarte gelangst du zu Kampagne III. Wähle eine
+Entscheidung mit Links oder Rechts und bestätige mit Enter. F zeigt die
+acht Enden. Die KI-Vorführung mit F6 verwendet einen eigenen Fortschritt.
+
+In den Regeln wechselst du mit C zwischen klassischen und modernen
+Techniken. Die Auswahl bietet 44 Modi und 41 Bühnen samt Werkstatt.
+Detaillierte Spielregeln stehen in docs/Modi120.md. Die neuen Figuren und
+die weiteren Kampftechniken findest du in docs/Figuren120.md.
+
+F10 öffnet den Rundgang. Q und E bedienen den Aufzug. Mit M übernimmst du
+eine Lieferung. Im Studio gibt es die Meisterschule, das eigene Büro, das
+Labor, acht Ligen, TV und den lokalen Großkampf. Chaos Studio speichert
+eigene Kampagnen mit X und testet sie mit T oder F6. Siehe docs/Studio120.md.
+
+Für acht Personen an acht PCs startet der Host mit F5 und H einen Raum.
+D und dann 8 aktivieren den Großkampf. Nach dem Beitritt startet der Host
+mit 8. Freie Plätze spielen automatisch. D und V öffnen das Spielnetz.
+W führt zum gemeinsamen Rundgang vor der Partie. Über die Verbindung,
+eigene Sprachansagen und Server informiert docs/Mehrspieler.md.
+
+Das neue Kapitel im bebilderten Handbuch beginnt auf Seite 74.

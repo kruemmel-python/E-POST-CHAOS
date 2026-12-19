@@ -61,3 +61,58 @@ void factoryUnit(int type,float x,float y,bool hurt){
         for(int j=0;j<3;j++)box(x-15,y+22+j*6,28,2,ink);
     }else label(type==8?"XL":type==9?"−1":type==10?"0 €":"CHEF",x,y+16,16,ink);
 }
+void rebelBoss(int type,float x,float y,bool hurt){
+    auto& d=run.shift;auto& w=d.field;
+    float a=viewOptions.calm()?0:t;
+    constexpr C paints[]={0xffbe52,0xdacdb9,0xc17a52,0x9567e7,0x64bec2,0x8add66,0x68b9fb,0xff5577};
+    C c=hurt?milk:paints[type-15];
+    oval(x,y+64,53,9,ink,96);
+    if(type==22){
+        actor(devId,x,y+58,1.27f,x<640?1:-1,0,run.chief.cycle>=70,0,hurt);
+        for(int j=0;j<6;j++)box(x-51+14*sin(a*22+j),y-51+19*j,72.f+17*cos(j*2.f),4,j%2?0x4af0df:red,180);
+        for(int dir:{-1,1}){
+            float dx=x+70*dir,dy=y+24*sin(a*5+dir);
+            line(x+dir*27,y,dx,dy,4,red);disc(dx,dy,11,16,ink);line(dx,dy-12,dx,dy-4,2,c);
+        }
+        return;
+    }
+    if(type==20){
+        int count=d.boss==20&&scene==Round?clamp(w.value,1,8):3;
+        for(int j=0;j<count;j++){
+            float phase=(j-.5f*(count-1))*.42f,dx=x+98*sin(phase),dy=y-91*cos(phase)+sin(a*4+j)*7;
+            line(x,y,dx,dy,14,ink);line(x,y,dx,dy,9,c);
+            disc(dx,dy,15,16,ink);disc(dx,dy,12,13,c);line(dx-7,dy,dx+7,dy,5,ink);
+            disc(dx+4,dy,3,3,red);
+        }
+    }else if(type==18){
+        for(int dir:{-1,1}){
+            float edge=x+dir*92,h=y-66+23*sin(5*a);
+            poly(ink,{{x,y},{edge,h},{edge,y+9},{edge-dir*28,y-8},{x+dir*53,y+39}});
+            line(x,y,edge,h,7,c);
+        }
+    }else if(type==15){
+        poly(gold,{{x-33,y-29},{x-45,y-76},{x-16,y-56},{x,y-88},{x+16,y-56},{x+45,y-76},{x+33,y-29}});
+        disc(x,y-57,6,6,red);
+        if(scene==Round&&reflecting())for(int j=0;j<20;j++)disc(x+74*cos(a+j*tau/20),y+79*sin(a+j*tau/20),6,6,0x79ecfd);
+    }else if(type==17){
+        for(int j=0;j<4;j++){
+            box(x-37+4*j,y-73+j*9,70,65,ink);box(x-33+4*j,y-69+j*9,62,60,milk);
+            box(x-26+4*j,y-66+j*9,42,3,red);
+        }
+    }else if(type==19){
+        box(x-44,y-54,88,61,ink);box(x-60,y-38,120,14,c);
+        disc(x+57,y-18,20,20,gold,6);line(x+68,y-3,x+81,y+19,8,gold);
+    }
+    if(type==16){
+        box(x-66,y-46,132,91,ink);envelope(x,y,123);
+        if(d.boss==16&&run.chief.cycle>=70)line(x-52,y+34,x+52,y+34,8,red);
+    }else{
+        box(x-43,y-38,86,86,ink);box(x-39,y-34,78,78,c);
+        for(int dir:{-1,1}){line(x+dir*23,y+36,x+dir*36,y+56,13,ink);disc(x+dir*36,y+56,12,7,c);}
+    }
+    box(x-33,y-24,66,23,ink);
+    for(int dir:{-1,1})line(x+dir*7,y-8,x+dir*21,y-17,6,hurt?milk:red);
+    if(type==21)label(to_string(d.boss==21&&scene==Round?w.value:99)+" %",x,y+20,19,ink);
+    else if(type==20)star(x,y+20,16,red,8,a);
+    else label(type==15?"RET":type==16?"9000":type==17?"AKTE":type==18?"██":"€",x,y+17,18,ink);
+}

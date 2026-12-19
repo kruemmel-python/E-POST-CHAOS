@@ -43,6 +43,8 @@ void office(){
     confirmList=false;officeRow=0;member=host()?0:viewer?0:max(0,seat);
 }
 void officeKey(SDL_Keycode k){
+    if(k==SDLK_V){openLeague();return;}
+    if(directLeague(k))return;
     const SDL_Keycode choices[]={SDLK_N,SDLK_P,SDLK_R,SDLK_U,SDLK_G,SDLK_T,SDLK_C,SDLK_A,SDLK_Y,SDLK_X,SDLK_F,SDLK_B};
     if(k==SDLK_UP||k==SDLK_DOWN){officeRow=(officeRow+(k==SDLK_UP?11:1))%12;confirmList=false;return;}
     if(k==SDLK_RETURN||k==SDLK_KP_ENTER)k=choices[officeRow];
@@ -162,9 +164,23 @@ void drawOffice(){
         "N, P und R aus Zwischenablage   •   Erneutes P oder R löscht   •   Esc zurück";
     if(opt.rule==Cup&&cup.size)tip="Turnier   "+to_string(cup.size)+" Plätze   /   "+to_string(cup.played)+" von "+to_string(cup.size-1)+" Duellen gewertet";
     label(message.empty()?tip:message,640,621,18,gold,1,0,1150);
-    label("↑ ↓   Auswahl     •     ENTER   Ändern     •     Y als Ersatzhost teilt deine IP mit dem Raum     •     ESC   Zurück",640,676,17,pale,1,0,1140);
+    stripe(68,650,1144,48,0x353b5d,10);
+    label("V   SPIELNETZ & SAISON    /    8   Großkampf    /    W   Firmenwelt    /    Y   IP als Ersatzhost teilen    /    Esc   Zurück",640,673,18,milk,1,0,1110);
 }
 void officeClick(float x,float y){
+    if(y>=650&&y<698&&x>=68&&x<1212){openLeague();return;}
     if(y>=186&&y<474&&x>=65&&x<1214){officeRow=(x>=648?6:0)+int((y-186)/48);officeKey(SDLK_RETURN);}
     if(y>=491&&y<543&&x>=65&&x<1229)member=int((x-65)/291);
+}
+
+void largeHUD(){
+    if(!gross::active()||!inRoom()||panel||settings::visible)return;
+    const auto now=SDL_GetTicks();
+    if(waitForGuests>now){stripe(280,76,720,40,ink,12);label("Kampf wiederhergestellt    •    Gäste verbinden sich",640,95,20,gold,1);}
+    if(voice::enabled&&voice::mixer.bubbles)for(int j=0;j<8;j++){
+        int id=networkId(j);
+        if(!fleetLive[j]||!(id==myVoiceId()?voice::sending():voice::players[id].activeUntil>now))continue;
+        float x=clamp(float(gross::x(j)),70.f,1210.f),y=clamp(float(gross::y(j))-92,90.f,548.f);
+        box(x-58,y-12,116,24,ink);label(")))   "+badge[id].name,x,y,15,0x45efcb,1,0,105);
+    }
 }

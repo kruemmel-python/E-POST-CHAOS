@@ -20,12 +20,12 @@ class Directory(asyncio.DatagramProtocol):
         now = time.monotonic()
         ip = source[0]
         self.rooms = {k: v for k, v in self.rooms.items() if v[1] > now}
-        if len(data) == 13 and data[:4] == b"EPC9":
-            if data[4] >= 29 or data[5] >= 29 or data[6] > 3 or not data[7:12].isdigit() or data[12] > 1:
+        if len(data) == 15 and data[:4] == b"EP10":
+            if data[4] >= 44 or data[5] >= 41 or data[6] > 7 or data[13]>6 or data[14]>3 or not data[7:12].isdigit() or data[12] > 1:
                 return
             if len(self.rooms) < 32 or ip in self.rooms:
                 self.rooms[ip] = data, now+6
-        elif len(data)==32 and data[:2] == b"Q9" and data[2] < len(self.rooms):
+        elif len(data)==32 and data[:2] == b"QA" and data[2] < len(self.rooms):
             # One response per query. Never direct clients to an address from the payload.
             address, (advert, _) = list(self.rooms.items())[data[2]]
             self.transport.sendto(socket.inet_aton(address)+advert, source)

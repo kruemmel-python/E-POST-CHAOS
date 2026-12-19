@@ -1,11 +1,13 @@
 #pragma once
 #include "figureneffekte.hpp"
+#include "figurencompiler.hpp"
 bool tatarusBoot(){
     if(scene!=Round)return false;
     for(int i=0;i<4;i++)if(active(i)&&p[i].k==devId&&(p[i].move==6||p[i].move==technique::IDE)&&p[i].attack>24)return true;
     return false;
 }
 void newShot(const Missile& s){
+    if(s.kind>=40){futureShot(s);return;}
     float x=s.x,y=s.y;
     C c=s.kind>=32?gold:roles[s.kind+1].color;
     if(s.kind>=20){extraShot(s,c);return;}
@@ -65,6 +67,7 @@ void friday(float x,float y,float phase){
 void fighterPulse(int i){
     const auto& f=p[i];int move=f.move;
     actionLight(f,viewOptions.calm()?0:t);
+    if(opt.modern)compilerLight(i,viewOptions.calm()?0:t);
     if(f.guarding&&f.block<41)emote(f.k,clamp(f.x+f.face*84,90.f,1190.f),max(38.f,f.y-113));
     if(wardrobe::looks[f.k].costume==7&&(f.attack||chaosActive(6)))
         friday(f.x,f.y-55,viewOptions.calm()?0:t);

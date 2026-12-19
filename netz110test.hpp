@@ -35,6 +35,22 @@ int studioProof(std::ostream& out){
     auto idle=online::bridgeHold(k,25,false,false);
     if(!keep.hit||!keep.special||keep.jump||released.hit||released.special||idle.hit||idle.special)return 113;
     out<<"Griff und Halteaktion bei kurzer Paketluecke, Loslassen und Leerlauf OK"<<std::endl;
+    auto clipsPath=std::filesystem::path("Test-Aufnahmen");
+    if(!std::filesystem::create_directory(clipsPath))return 154;
+    saveFile=clipsPath/"Studio-Profil.txt";
+    std::vector<Frame> takes(5,sample);
+    for(int id=0;id<4;id++){
+        if(!online::saveClip(id,takes)||online::loadClip(id)!=takes||!online::playAnnouncement(id))return 151;
+        online::clearClip();
+        std::ofstream(online::clipFile(id,true))<<"";
+        if(online::playAnnouncement(id))return 152;
+        std::ofstream(online::clipFile(id),std::ios::binary)<<"RIFF";
+        if(!online::loadClip(id).empty())return 153;
+        std::filesystem::remove(online::clipFile(id));
+        std::filesystem::remove(online::clipFile(id,true));
+    }
+    saveFile.clear();std::filesystem::remove(clipsPath);
+    out<<"Vier eigene WAV-Durchsagen, lokales Abspielen, Ausschalten und fehlerhafte WAV-Datei OK"<<std::endl;
     return 0;
 }
 int serverProof(std::ostream& out){
@@ -69,7 +85,7 @@ int switchProof(const string& job,std::ostream& out){
         assignedSquad[0]=0;assignedSquad[1]=0;assignedSquad[2]=1;
         opt.rule=Teams;opt.stage=9;
         Link invalid;
-        if(admit(invalid,"EPOST9-"+code)||invalid.id!=-1)return 94;
+        if(admit(invalid,"EPOST10-"+code)||invalid.id!=-1)return 94;
         std::ofstream("Tausch.tmp")<<invitation();
     }else{
         string s;std::ifstream("Tausch.tmp")>>s;phrase=pw;

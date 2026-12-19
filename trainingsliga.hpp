@@ -39,12 +39,12 @@ void result(){
         d=previousBoard;message="Speichern fehlgeschlagen. Partie wiederholen.";restore();return;
     }
     message=winner<0?"Unentschieden":roles[p[winner].k].name+" gewinnt gegen "+roles[p[1-winner].k].name;
-    if(--remaining>0&&d.played<academy::total)fixture();
+    if(--remaining>0&&d.played<academy::seasonGames())fixture();
     else restore();
 }
 void start(int matches){
     if(online::inRoom()||saveFile.empty()||academy::damaged){message="Bitte ein lokales, intaktes Profil verwenden.";return;}
-    if(academy::data.played>=academy::total){message="Saison abgeschlossen. Für eine neue Saison die Liga zurücksetzen.";return;}
+    if(academy::data.played>=academy::seasonGames()){message="Saison abgeschlossen. Für eine neue Saison die Liga zurücksetzen.";return;}
     previous.config=opt;previous.cpu=cpuShow;previous.arena=stage;previous.modeId=rule;previous.random=rng;
     std::copy_n(slot,4,previous.slots.begin());std::copy_n(mode,4,previous.modes.begin());
     remaining=matches;visible=false;academy::competition=true;academy::finishLeague=result;
@@ -52,13 +52,13 @@ void start(int matches){
 }
 void activate(){
     auto& d=academy::data;
-    if(action==1||action==2){start(action==1?1:academy::perRound);return;}
+    if(action==1||action==2){start(action==1?1:academy::data.roster/2);return;}
     if(action>2&&confirm!=action){confirm=action;message="Zur Bestätigung erneut drücken.";return;}
     confirm=-1;
     auto old=d;
     if(action==0)d.enabled=!d.enabled;
-    if(action==3)d.learned={};
-    if(action==4){d.played=0;d.board={};page=0;}
+    if(action==3){d.learned={};d.memory={};}
+    if(action==4){d.played=0;d.roster=castSize;d.board={};page=0;}
     if(!academy::save()){d=old;message="Speichern fehlgeschlagen. Profil prüfen.";return;}
     message=action==3?"Lerndaten gelöscht":action==4?"Neue Saison gestartet":d.enabled?"Lokales Lernen aktiviert":"Lokales Lernen deaktiviert";
 }
@@ -77,23 +77,34 @@ void openLeague(){
 void selectPage(int n){
     tab=n;guide=n!=0;league::confirm=-1;league::message.clear();
 }
+#include "figurenakte.hpp"
 void guideKey(SDL_Keycode k){
     if(k==SDLK_ESCAPE){selectPage(0);return;}
-    if(k==SDLK_TAB){selectPage(tab%4+1);return;}
+    if(k==SDLK_TAB){selectPage(tab%7+1);return;}
+    if(k==SDLK_F2){selectPage(4);return;}
+    if(k==SDLK_F3){selectPage(5);return;}
+    if(tab==5){
+        if(k==SDLK_UP||k==SDLK_DOWN)powerRow=(powerRow+(k==SDLK_UP?2:1))%3;
+        if(k==SDLK_LEFT||k==SDLK_RIGHT||k==SDLK_RETURN)choosePower(k==SDLK_LEFT?-1:1);
+        return;
+    }
     if(tab==4){
         if(k==SDLK_UP||k==SDLK_DOWN){
             league::action=(league::action+(k==SDLK_UP?4:1))%5;
             league::confirm=-1;league::message.clear();
         }
-        if(k==SDLK_LEFT||k==SDLK_RIGHT)league::page=(league::page+(k==SDLK_LEFT?2:1))%3;
+        if(k==SDLK_LEFT||k==SDLK_RIGHT)league::page=(league::page+(k==SDLK_LEFT?3:1))%4;
         if(k==SDLK_RETURN)league::activate();
         return;
     }
-    if(k==SDLK_RIGHT||k==SDLK_RETURN)selectPage(tab+1);
+    if(k==SDLK_RIGHT||k==SDLK_RETURN)selectPage(tab%7+1);
     if(k==SDLK_LEFT)selectPage(tab-1);
 }
 void guideClick(float x,float y){
-    if(y>=650&&x>=40&&x<1240){selectPage(int((x-40)/240));return;}
+    if(y>=650&&x>=40&&x<1240){selectPage(int((x-40)/150));return;}
+    if(tab==5&&x>=66&&x<588&&y>=268&&y<436){
+        powerRow=int(y-268)/56;choosePower(x<315?-1:1);return;
+    }
     if(tab!=4)return;
     if(x>=49&&x<=491&&y>=133&&y<368){
         league::action=int(y-133)/47;league::activate();
@@ -105,14 +116,14 @@ void drawLeague(){
     const auto& d=data;const auto& m=d.learned;
     box(0,0,1280,720,ink);
     label("LOKALES KI-TRAINING",269,62,31,gold,1);
-    label("Saison   /   "+to_string(d.played)+" von "+to_string(total)+" Partien",881,59,28,milk,1);
-    if(d.played<total){
+    label("Saison   /   "+to_string(d.played)+" von "+to_string(seasonGames())+" Partien",881,59,28,milk,1);
+    if(d.played<seasonGames()){
         auto [a,b]=pairing(d.played);
         label("Als Nächstes     "+roles[a].name+"    gegen    "+roles[b].name,875,100,20,0x68f5d7,1);
     }else label("Saison abgeschlossen",875,101,20,gold,1);
     label("Profileinstellung   /   Ohne Netzwerk",269,102,18,pale,1);
     const string actions[]={string("Lokales Lernen     ")+(d.enabled?"AN":"AUS"),"Ein KI-Duell ansehen",
-        "16 Duelle in Folge","Lerndaten löschen","Neue Saison beginnen"};
+        to_string(d.roster/2)+" Duelle in Folge","Lerndaten löschen","Neue Saison beginnen"};
     for(int j=0;j<5;j++){
         float y=133+j*47;bool hot=league::action==j;
         box(48,y,444,42,hot?0x415879:0x282e47);
@@ -137,16 +148,16 @@ void drawLeague(){
     const string headings[]={"Platz","Rolle","Spiele","Siege","Remis","K. o.","Punkte"};
     const int x[]={565,710,852,930,1005,1087,1180};
     for(int j=0;j<7;j++)label(headings[j],x[j],145,17,pale,1);
-    for(int n=0;n<11;n++){
-        int pos=league::page*11+n,k=order[pos];auto& row=d.board[k];
-        int y=178+36*n;
+    for(int n=0;n<12;n++){
+        int pos=league::page*12+n,k=order[pos];auto& row=d.board[k];
+        int y=178+32*n;
         box(523,y-16,710,33,n%2?0x232840:0x282e47);
         label(to_string(pos+1),x[0],y,19,pale,1);
         label(roles[k].name,x[1],y,20,roles[k].color,1,0,175);
         int values[]={row.played,row.wins,row.draws,row.kos,row.score()};
         for(int j=0;j<5;j++)label(to_string(values[j]),x[2+j],y,20,j==4?gold:milk,1);
     }
-    label("‹    Tabelle    "+to_string(league::page+1)+" / 3    ›",874,576,19,gold,1);
+    label("‹    Tabelle    "+to_string(league::page+1)+" / 4    ›",874,576,19,gold,1);
     string note=league::message.empty()?"↑ ↓   Aktion    Enter   Bestätigen    ← →   Tabelle    Esc   Duell oder Serie abbrechen":league::message;
     if(academy::damaged)note="KI-Datei beschädigt. Die Datei bleibt erhalten.";
     label(note,640,618,20,milk,1,0,1170);
@@ -186,9 +197,9 @@ void helpPage(int id){
     }
 }
 void guideTabs(){
-    const string names[]={"Esc   Editor","Ralf","Forschung","Kampftechniken","KI-Training"};
-    for(int i=0;i<5;i++){
-        box(40+i*240,650,236,48,i==tab?0xffd322:0x283450);
-        label(names[i],158+i*240,674,19,i==tab?ink:milk,1);
+    const string names[]={"Esc   Editor","Ralf","Forschung","Techniken","KI-Training","Kampfstil","Compiler","Modern"};
+    for(int i=0;i<8;i++){
+        box(40+i*150,650,146,48,i==tab?0xffd322:0x283450);
+        label(names[i],113+i*150,674,18,i==tab?ink:milk,1,0,139);
     }
 }

@@ -6,7 +6,7 @@ Das Projekt kombiniert KR Unified Language, C++20 und Rust. Die KR Compiler IDE 
 
 ## Voraussetzungen
 
-- [KR Compiler IDE](https://github.com/kruemmel-python/KR-Compiler-IDE) für Windows. Für Version 1.1.0 kam das Windows-Paket 4.3.2 zum Einsatz.
+- [KR Compiler IDE](https://github.com/kruemmel-python/KR-Compiler-IDE) für Windows. Für Version 1.2.0 kam das Windows-Paket 4.3.2 zum Einsatz.
 - Die vollständige Toolchain mit JDK, Cargo, C++20-Compiler und SDL3. Das Buildskript erwartet die Unterordner `dist`, `runtime` und `toolchain` im KR-Installationsverzeichnis.
 - Für [TLS.ps1](../TLS.ps1) den MSYS2-MinGW64-GCC mit OpenSSL 3.6 und statischen Bibliotheken bereitstellen. Standardpfad ist C:/msys64/mingw64, überschreibbar mit `-OpenSSL`. Die portable DLL enthält OpenSSL und wird nur für Online-Spiele benötigt. Vor dem IDE-Start einmal das PowerShell-Skript Bauen.ps1 ausführen.
 - Die Windows-Schriften Impact und Segoe UI. Für die Erzeugung des Handbuchs zusätzlich Consolas, Python 3 und ReportLab.
@@ -28,7 +28,7 @@ $KR = 'C:\Tools\KR-Compiler-Windows-x64-v4.3.2'
 .\Bauen.ps1 -KR $KR -Test
 ```
 
-[Bauen.ps1](../Bauen.ps1) ruft den KR-Compiler auf und führt mit `-Test` die Spielprüfungen aus. Der Parameter `-KR` überschreibt den lokalen Standardpfad des Skripts. Die spielbare Fassung entsteht im Ordner `EPostChaos-1.1.0`. Das Skript kopiert die EXE und die Laufzeitdateien außerdem in den Projektstamm.
+[Bauen.ps1](../Bauen.ps1) ruft den KR-Compiler auf und führt mit `-Test` die Spielprüfungen aus. Der Parameter `-KR` überschreibt den lokalen Standardpfad des Skripts. Die spielbare Fassung entsteht im Ordner `EPostChaos-1.2.0`. Das Skript kopiert die EXE und die Laufzeitdateien außerdem in den Projektstamm.
 
 | Datei im Windows-Paket | Zweck |
 | --- | --- |
@@ -41,6 +41,7 @@ $KR = 'C:\Tools\KR-Compiler-Windows-x64-v4.3.2'
 | `SDL3-Lizenz.txt` | Lizenztext von SDL3 |
 | `Spielanleitung.pdf` | Bebildertes Handbuch für F8 |
 | `Spielanleitung.txt` | Textfassung |
+| `Setup.ps1` | Dialog für die Installation unter Windows |
 | `Installieren.ps1` | Optionale Kopie für den aktuellen Windows-Benutzer mit Startmenü-Verknüpfung |
 | `Online/` | Optionales Relay, Verzeichnis, Server und jeweilige Tests |
 | `Mods/` | Beispielkampagne Nachtschalter 13 |
@@ -52,7 +53,7 @@ Der Parameter `-ServerBin` von Bauen.ps1 benennt das Verzeichnis mit den zwei se
 
 ## Tests
 
-Der [Prüfbericht für Version 1.1.0](Abnahme110.md) enthält Paketprüfung, Netzwerkmessungen, Bildzeiten und Testgrenzen. Der [Prüfstand](../Labor/README.md) beschreibt den Wiederholungsablauf.
+Der [Prüfbericht für Version 1.2.0](Abnahme120.md) enthält Paketprüfung, Netzwerkmessungen, Bildzeiten und Testgrenzen. Der [Prüfstand](../Labor/README.md) beschreibt den Wiederholungsablauf.
 
 Nach einem erfolgreichen Build prüft dieser Befehl die direkte Netzwerkverbindung.
 
@@ -63,7 +64,7 @@ Nach einem erfolgreichen Build prüft dieser Befehl die direkte Netzwerkverbindu
 | Prüfung | Umfang |
 | --- | --- |
 | Spieltests mit `-Test` | Simulierte Kämpfe, Regeln, Menüs, Speicherung, Tasten, virtuelle Audiogeräte und Gamepad |
-| [Netztest](../Netztest.ps1) | Ein Host und drei Gäste auf `127.0.0.1`, abgewiesener Beitritt, Eingaben, Sprachübertragung, Ausstieg und KI-Ersatz |
+| [Netztest](../Netztest.ps1) | Vierer- und Achterräume auf `127.0.0.1`, Beitritt, Eingaben, Sprachübertragung, Hostwechsel und KI-Ersatz |
 | Fenstertest | Programmstart, Wechsel in die Runde, Pause, Rückkehr und Beenden |
 
 Der Ordner `Tests` enthält die Spielprüfungen in `Testbericht.txt`, die Ergebnisse des Netzwerktests in `Netztest.txt` und Screenshots. Der folgende Fenstertest ergänzt `Fenstertest.png` und `Audiotest.txt`.
@@ -85,7 +86,7 @@ try {
 
 </details>
 
-Version 1.1.0 bestand 422 Einzelprüfungen im Windows-Build und erneut im entpackten Paket. Der Fenstertest und der lokale Netzwerktest bestanden ebenfalls. Die kurzen Karriereprüfungen stellen Siegbedingungen gezielt her. Die Messreihen im Labor spielen die Einsätze vollständig aus. Der Sprachtest nutzt virtuelle Geräte und synthetische Signale. Klang, Latenz über mehrere PCs, physische Controller und Spielbalance müssen zusätzlich unter realen Bedingungen beurteilt werden.
+Version 1.2.0 bestand 514 Einzelprüfungen im Windows-Build und erneut im entpackten Paket. Der Fenstertest und der lokale Netzwerktest bestanden ebenfalls. Die kurzen Karriereprüfungen stellen Siegbedingungen gezielt her. Die Messreihen im Labor spielen die Einsätze vollständig aus. Der Sprachtest nutzt virtuelle Geräte und synthetische Signale. Klang, Latenz über mehrere PCs, physische Controller und Spielbalance müssen zusätzlich unter realen Bedingungen beurteilt werden.
 
 ## Projektstruktur
 
@@ -105,11 +106,15 @@ Version 1.1.0 bestand 422 Einzelprüfungen im Windows-Build und erneut im entpac
 
 Das Spiel berechnet 60 Simulationsschritte pro Sekunde. Die Rust-Funktion `launch_speed` in [main.kr](../main.kr) berechnet den Rückstoß aus Stress, Angriffskraft und Gewicht. Für die schnelle Wiederholung bleiben bis zu acht Sekunden an Momentaufnahmen im Arbeitsspeicher. Separat speichert das Studio in lokalen und selbst gehosteten Partien bis zu 54.000 Bilddatensätze für maximal 30 Minuten bei 30 Bildern pro Sekunde. Nachladen und Videoexport laufen lokal.
 
-Der Host simuliert die Spielwelt. Die Gäste senden Eingaben und empfangen Momentaufnahmen. Version 1.1.0 verwendet Protokoll 9 über TCP-Port `47931`. Der Host leitet Stimmen über dieselbe Verbindung an die übrigen PCs weiter. Alle Kanäle laufen über TLS 1.3 mit einem neuen selbstsignierten Zertifikat pro Raum und SHA-256-Pinning. Der Host stellt die Raumidentität bereit. Die Sitzung hat keinen Klartextmodus.
+Der Host simuliert die Spielwelt. Die Gäste senden Eingaben und empfangen Momentaufnahmen. Version 1.2.0 verwendet Protokoll 10 über TCP-Port `47931`. Der Host leitet Stimmen über dieselbe Verbindung an die übrigen PCs weiter. Alle Kanäle laufen über TLS 1.3 mit einem neuen selbstsignierten Zertifikat pro Raum und SHA-256-Pinning. Der Host stellt die Raumidentität bereit. Die Sitzung hat keinen Klartextmodus.
 
 ### Sprachverarbeitung
 
 SDL3 erfasst ein Monosignal mit 16 kHz in Blöcken von 20 ms. Die µ-Law-Kodierung benötigt pro sendendem PC und Empfänger rund 128 kbit/s an Audiodaten. Die lokale Sprachaktivierung berücksichtigt Pegel, Hintergrundgeräusch und Periodizität. Der Vorlauf umfasst bis zu 120 ms einschließlich Sprachbeginn. Die Automatik überbrückt Pausen von bis zu 360 ms. Sprachdaten sind weder Teil der Wiederholungen noch der Profildateien.
+
+## Erweiterungen in 1.2.0
+
+Die Client- und Serverstände müssen zum selben Quellstand gehören. `gross.hpp` enthält die Simulation für acht Plätze auf Spieler-PCs. `netzrunde.hpp` synchronisiert die zusätzlichen Plätze und die Koordinaten im Firmenrundgang. Der dedizierte Server bleibt bei regulären Modi und Turnieren. `fernsehen.hpp` wertet echte KI-Spiele aus, `chaosstudio.hpp` exportiert die zweite Version des lokalen Mod-Formats. Die Steuerung ist im [Studio-Leitfaden](Studio120.md) beschrieben.
 
 ## Lokale Daten
 
@@ -123,12 +128,12 @@ Das Spiel legt die folgenden Dateien unter `%APPDATA%\KR\EPostChaos` ab.
 | `Anzeige.txt` | Aktives Profil, Fenster, Kommentar und grafische Optionen |
 | `Ausweis.txt` | Karrierepunkte und Zähler für Zeitung, Rangliste und Erfolge |
 | `Stempelpass.txt.Figuren` | Lokale Figurenvarianten |
-| `Firma.txt` | Statistik, Karten, Aufträge und Büro |
+| `Firma.txt` | Statistik, Karten, Aufträge, Büro, Talente und TV-Saison |
 | `KI-Training.txt` | Optionaler Lernstand und lokale Liga |
 | `Technik.txt` | Anzeige, Effekte, Sprache und freiwillige Updateprüfung |
 | `Sicherung/1` bis `Sicherung/3` | Automatische Sicherungen beim Profilwechsel oder Start |
 | `Export`, `VorImport` | Manuelle Profilübertragung mit Sicherung vor der Wiederherstellung |
-| `Schichtfolge100.txt` | Pokal, Nachtschicht und Operation Feierabend |
+| `Schichtfolge100.txt` | Pokal, Nachtschicht und drei Geschichten |
 | `Arena.epc`, `Film-*.epcr`, `Foto-*.png`, `Clip-*.avi` | Explizit exportierte Dateien |
 
 Der erste Ausweis verwendet den bisherigen Speicherort. Die übrigen drei verwenden die Unterordner `Profil-2` bis `Profil-4`. Tastatur, Ton, Grafik und Geräteeinstellungen bleiben gemeinsam.

@@ -16,7 +16,7 @@ void fly(float x,float y,float vx,float vy){
 }
 #include "schadensfall.hpp"
 void world(){
-    if(frame==1){reset();damage=0;}
+    if(frame==1){lastBreaker=-1;reset();damage=0;}
     if(live()){
         int cycle=frame%360;extras(cycle);
         if(stage>=7){

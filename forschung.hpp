@@ -3,7 +3,7 @@ namespace technique {
 // Save the role before activating a copied attack. Changing the fighter id
 // itself would silently change weight, team bookkeeping and unlocks.
 void launch(int i,int k){
-    auto& f=p[i];f.move=2+k+(k>=4)+2*(k>=11)+6*(k>=21);
+    auto& f=p[i];f.move=k>=33?k+31:2+k+(k>=4)+2*(k>=11)+6*(k>=21);
     f.attack=21;f.cd=52;f.mask=0;
     auto shot=[&](float h,float vx,float vy,int kind){shots.push_back({f.x,f.y-h,vx,vy,i,pathSpec[k].life,kind});};
     switch(k){
@@ -254,7 +254,10 @@ void grabs(const Keys* keys){
         target.move=target.attack=target.charge=target.held=0;target.stun=2;
         if(--f.grip<=0||!keys[i].hit){
             int dir=keys[i].move?keys[i].move:f.face;
-            hit(j,dir,14,116,keys[i].jump,i,true);f.grapple=-1;f.grip=0;
+            bool down=opt.modern&&keys[i].guard&&!keys[i].move&&!keys[i].jump;
+            hit(j,dir,down?17:14,down?95:116,keys[i].jump,i,true);
+            if(down&&!contacts.empty())contacts.back().spike=true;
+            f.grapple=-1;f.grip=0;
         }
     }
 }

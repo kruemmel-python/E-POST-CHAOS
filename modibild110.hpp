@@ -24,7 +24,7 @@ void objectiveArt(){
         box(d.x-82,d.y-5,164,5,c);
         star(d.x,d.y-76,20,c,5,t);
     }
-    if(blackout()){
+    if(stories()){
         if(!w.task&&frame<1800){
             float x=centerOf(sideDeck()),y=decks[sideDeck()].y-45;
             disc(x,y,23,23,0xb985ff);star(x,y,18,milk,5,t);

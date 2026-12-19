@@ -128,13 +128,27 @@ int main(){
     }
     hub::panel=0;
     for(int id=Zombie;id<RuleCount;id++){
-        opt={};opt.rule=id;opt.stage=19+id-Zombie;mode[0]=1;mode[1]=mode[2]=mode[3]=3;
+        opt={};opt.rule=id;opt.stage=(19+id-Zombie)%arenaCount;mode[0]=1;mode[1]=mode[2]=mode[3]=3;
         slot[0]=10;slot[1]=32;slot[2]=23;slot[3]=21;cpuShow=true;begin();
         for(int j=0;j<305&&scene==Round;j++)tick(idle);
         screen("neu"+to_string(id));scene=Lobby;
     }
-    cpuShow=false;opt.rule=Story;startMatch();command(SDLK_TAB);screen("story110");command(SDLK_ESCAPE);
+    cpuShow=false;opt.rule=Story;modi::secondStory=modi::thirdStory=false;startMatch();command(SDLK_TAB);screen("story110");command(SDLK_TAB);if(!modi::thirdStory)return 15;screen("story120");command(SDLK_ESCAPE);
     scene=Lobby;modi::visible=false;atelier::enter();atelier::key(SDLK_F2);screen("ki110");atelier::visible=false;
     settings::open();settings::switchTab(3);screen("voice110");settings::close();
+    page=0;scene=Lobby;portal::visible=false;modi::visible=false;
+    for(int id=29;id<=35;id++){
+        hub::open(id);screen("bereich"+to_string(id));
+        if(id==32)for(int j=0;j<6;j++){hub::editor::tab=j;screen("studio"+to_string(j));}
+    }
+    hub::open(22);for(int j=0;j<6;j++){hub::firm::level=j;screen("tour"+to_string(j));}
+    hub::open(35);command(SDLK_F6);
+    Keys field[8]{};for(int j=0;j<230;j++)gross::tick(field);
+    screen("acht");gross::stop();hub::panel=0;
+
+    scene=Lobby;modi::visible=false;portal::visible=false;hub::panel=0;
+    online::show();command(SDLK_D);screen("netz120");online::panel=false;
+    hub::open(29);command(SDLK_F6);for(int j=0;j<455;j++)tick(field);
+    screen("live120");hub::broadcast::leave();hub::panel=0;
     clearText();SDL_DestroyRenderer(r);SDL_DestroySurface(paper);SDL_Quit();
 }

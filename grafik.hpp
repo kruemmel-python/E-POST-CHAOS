@@ -132,10 +132,15 @@ string translate(const string& s){
     if(auto it=dict.find(s);it!=dict.end())return it->second;
     string result;
     for(size_t a=0;a<s.size();){
-        auto b=s.find(' ',a);string part=s.substr(a,b-a);
-        if(auto it=dict.find(part);it!=dict.end())result+=it->second;else result+=part;
-        if(b==string::npos)break;
-        result+=' ';a=b+1;
+        if(s[a]==' '){result+=' ';++a;continue;}
+        size_t end=s.find("  ",a);if(end==string::npos)end=s.size();
+        size_t b=end;bool found=false;
+        while(b>a){
+            auto it=dict.find(s.substr(a,b-a));
+            if(it!=dict.end()){result+=it->second;a=b;found=true;break;}
+            b=s.rfind(' ',b-1);if(b==string::npos)break;
+        }
+        if(!found){auto cut=min(s.find(' ',a),end);result+=s.substr(a,cut-a);a=cut;}
     }
     return result;
 }

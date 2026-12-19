@@ -130,3 +130,93 @@ void secondPage(){
         label(j?(chapter.boss?"+3 Schaden pro Treffer":"Schnellere Schalter oder Lieferung"):"Schutz für alle und eine Teamstimme",x,534,18,tint,1,0,453);
     }
 }
+void thirdPage(){
+    auto& q=file().third;
+    int id=resetting?0:min(24,q.chapter);
+    auto& ep=returns[id];
+    for(int j=0;j<25;j++){
+        float x=100+45*j;
+        if(j)line(x-31,142,x-15,142,3,j<=id?gold:pale);
+        disc(x,142,15,15,j==id?gold:j<id?0x62dcbf:0x394765);
+        label(to_string(j+1),x,142,15,j<=id?ink:milk);
+        if(!resetting&&(q.secrets&(1<<j)))star(x+11,127,7,0xc799ff,5);
+    }
+    float age=viewOptions.calm()?2.45f:std::fmod(max(0.f,t-beganAt),7.f);
+    float open=clamp((age-1.08f)*2.1f,0.f,1.f);
+    box(75,179,446,251,0x243450);
+    static constexpr C palette[]={0x456296,0x684089,0x22556b,0x713e4a,0x805930};
+    C tint=palette[(ep.room+id)%5];
+    box(80,184,436,232,tint);
+    for(int j=0;j<8;j++){
+        float x=89+53*j;
+        box(x,221,47,146,ink,117);
+        for(int z=0;z<6;z++)box(x+6,231+21*z,32,12,(id+j+z)%4?pale:gold,85);
+    }
+    box(80,365,436,51,ink);
+    label(stages[ep.room],297,201,18,milk,1,0,395);
+    float x=139+72*clamp(age,0.f,1.f);
+    int protagonist=id?slot[max(0,nextLocal(-1))]:0;
+    actor(protagonist,x,368,1.08f,1,age<1?sin(24*age):0,age>1&&age<1.38f,0);
+    if(ep.boss)machineSprite(ep.boss,393,303+11*sin(age*4),false);
+    else{
+        float y=339-16*sin(age*5)*open;
+        box(333,y-33,107,63,ink);box(337,y-28,99,54,0xc78c51);
+        box(376,y-28,24,54,0xf5c775);
+        for(int side:{-1,1})line(386+side*49,y-31,386+side*(4+80*open),y-31-open*43,8,0xf1ba7d);
+        if(open>.06f){
+            float sy=y-28-63*open;
+            star(387,sy,45*open,gold,9,age);
+            if(id==0||id==23){disc(387,sy,25,25,ink);label(id?"15:58":"KI",387,sy,16,red);}
+            else if(ep.parcel)envelope(387,sy,55);
+            else {disc(387,sy,24,24,ink);label("×"+to_string(ep.targets),387,sy,17,milk);}
+        }
+    }
+    if(!id){
+        label("ACHTUNG! NICHT ÖFFNEN!",298,380,15,gold);
+        label("INHALT WURDE BEREITS DREIMAL REKLAMIERT!",298,400,14,milk,1,0,416);
+    }else{
+        int rooms=resetting?0:std::popcount(unsigned(q.secrets));
+        label("Geheimarchive   "+to_string(rooms)+" / 9     •     Enden   "+to_string(std::popcount(unsigned(file().seen)))+" / 8",298,391,18,0xe6c6ff,1);
+    }
+    box(80,416,436*age/7,5,gold);
+    box(539,179,675,251,0x263855);
+    label(ep.name,876,208,29,gold,0,0,623);
+    dialogLine(ep.opening,248,milk);dialogLine(ep.voice,305,pale);
+    label(returnGoal(id),876,363,20,0x79f5cf,1,0,622);
+    for(int j=0;j<3;j++){
+        int hearts=trust(q.votes,id,j);
+        label(allies[j]+"  "+to_string(hearts)+(hearts>=8?"   Partner":" / 8"),656+j*218,402,19,hearts>=8?gold:0xe1baff,1);
+    }
+    for(int j=0;j<2;j++){
+        float center=354+565*j;int who=(id+j)%3;
+        stripe(center-259,453,509,113,j==focus?gold:0x354b69,16);
+        C tint=j==focus?ink:milk;
+        label(j?ep.fast:ep.team,center,485,23,tint,0,0,465);
+        label(allies[who]+" +1     /     "+(j?"Tempo oder Boss-Schaden":"Schutz für alle"),center,533,18,tint,1,0,467);
+    }
+    label("Ab 4 Vertrauen     •     Rita heilt     •     Torsten gibt einen Sprung     •     Ralf verstärkt Treffer",640,593,18,pale,1);
+}
+void endGallery(){
+    int seen=file().seen;
+    label("Eure Freitage   "+to_string(std::popcount(unsigned(seen)))+" / 8",640,144,31,milk);
+    label("Mit acht Vertrauenspunkten kommt ein Partner ins Finale. Jede Kombination hat ein eigenes Ende.",640,184,19,pale,1);
+    for(int id=0;id<8;id++){
+        bool shown=(seen&(1<<id))!=0;
+        float x=353+id%2*575,y=246+99*(id/2);
+        stripe(x-272,y-39,541,85,shown?0x484068:0x263855,10);
+        if(shown)star(x-232,y,26,gold,7,viewOptions.calm()?0:t*.42f);
+        else{disc(x-232,y-5,10,14,pale,4);box(x-248,y-6,32,23,pale);disc(x-232,y+4,4,4,ink);}
+        string need;
+        if(!id)need="Alle drei Partner, höchstens zwei Archive";
+        else if(id==7)need="Alle drei Partner, mindestens drei Archive";
+        else for(int j=0;j<3;j++)if(id&(1<<j))need+=(need.empty()?"Nur ":" + ")+allies[j];
+        label(shown?finalNames[id]:"Ende "+to_string(id+1),x+27,y-12,22,shown?gold:pale,0,0,418);
+        if(shown){
+            auto& text=finalLines[id];
+            auto split=text.find(' ',text.size()/2-7);
+            label(text.substr(0,split),x+27,y+9,16,milk,1,0,421);
+            label(text.substr(split+1),x+27,y+27,16,milk,1,0,421);
+        }else label(need,x+27,y+17,17,milk,1,0,425);
+    }
+    stripe(405,631,460,55,gold);label("ENTER   Zur Kapitelkarte",640,656,23,ink);
+}

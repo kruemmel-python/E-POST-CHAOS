@@ -124,9 +124,23 @@ int main(){
     begin();proof(!council::leaders(),"Revanche");
     match();frame=1;
     auto matchesTopic=[](const radio::Message& m,radio::Topic topic){
-        constexpr int variants=int(std::size(radio::lines[0]));
-        return m.id>=0&&m.id/variants==topic&&m.text==radio::lines[topic][m.id%variants];
+        constexpr int primary=int(std::size(radio::lines[0]));
+        constexpr int stems=primary+int(std::size(radio::extra[0]));
+        constexpr int variants=stems*int(std::size(radio::aside[0]));
+        if(m.id<0||m.id/variants!=topic)return false;
+        int n=m.id%variants,stem=n%stems;
+        string first=stem<primary?string(radio::lines[topic][stem]):radio::extra[topic][stem-primary];
+        return m.text==first+" "+radio::aside[topic][n/stems];
     };
+    for(int id=0;id<radio::TopicCount;id++){
+        vector<string> messages;
+        for(int variant=0;variant<64;variant++){
+            auto text=radio::commentary(id,variant);
+            if(std::find(messages.begin(),messages.end(),text)==messages.end()&&
+               matchesTopic({text,1,1,id*64+variant},radio::Topic(id)))messages.push_back(text);
+        }
+        proof(messages.size()==64,"Alle Kommentarvarianten, Thema "+to_string(id));
+    }
     radio::clear();radio::joke(radio::Stress);radio::add("WARNUNG",3,10);
     proof(radio::take().text=="WARNUNG","Warnung zuerst");
     proof(radio::take().id>=0,"Witz vorhanden");
@@ -156,7 +170,7 @@ int main(){
     match();steps(18,punch);p[1].hp=0;evaluate();auto rounds=records.rounds;evaluate();startFilm();steps(99);stopFilm();
     proof(records.rounds==rounds&&sheet.frozen,"Replay ohne Buchung");
     // Controlled near misses: one fighter less, no return, no air contact or no previous block.
-    for(int k:{0,2,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32}){
+    for(int k:{0,2,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47}){
         match(k);
         if(k==0||k==5){mode[2]=4;begin();frame=0;}
         for(int i=0;i<3;i++){p[i].x=600+i*31.f;p[i].y=535;p[i].ground=0;p[i].face=i?-1:1;}

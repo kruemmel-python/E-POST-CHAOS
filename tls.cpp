@@ -140,14 +140,14 @@ int releaseStatus(std::string_view json){
             }
         }
         if(!tag.empty()&&!tag.starts_with("+"))return -1;
-        return version>std::array<unsigned,3>{1,1,0}?3:2;
+        return version>std::array<unsigned,3>{1,2,0}?3:2;
     }
     return -1;
 }
 }
 API int epcVersionCheck(){
     try{
-        Request session{WinHttpOpen(L"EPostChaos/1.1.0",WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
+        Request session{WinHttpOpen(L"EPostChaos/1.2.0",WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
             WINHTTP_NO_PROXY_NAME,WINHTTP_NO_PROXY_BYPASS,0)};
         if(!session.value||!WinHttpSetTimeouts(session.value,2500,3000,3500,3500))return -1;
         Request conn{WinHttpConnect(session.value,L"api.github.com",INTERNET_DEFAULT_HTTPS_PORT,0)};

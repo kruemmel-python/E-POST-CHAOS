@@ -36,7 +36,22 @@ const string mastery[]={
  "Innerhalb von 45 Ticks nach dem Block die Schicht tauschen",
  "Paketverlust trifft ein Ziel in der Luft",
  "Mit Spezial ein Ziel auf mindestens 100 % Stress bringen",
- "Eine Halluzination trifft 2 Gegner · ab 3 Plätzen"};
+ "Eine Halluzination trifft 2 Gegner · ab 3 Plätzen",
+ "Riesenspritze trifft 2 Gegner · ab 3 Plätzen",
+ "Taschenrechner trifft 2 Gegner · ab 3 Plätzen",
+ "Inventurscanner trifft 2 Gegner · ab 3 Plätzen",
+ "Werbebanner trifft 2 Gegner · ab 3 Plätzen",
+ "Radkreuz trifft 2 Gegner · ab 3 Plätzen",
+ "Headset trifft 2 Gegner · ab 3 Plätzen",
+ "Lötkolben trifft 2 Gegner · ab 3 Plätzen",
+ "Taschenlampe trifft 2 Gegner · ab 3 Plätzen",
+ "Gesetzbuch trifft 2 Gegner · ab 3 Plätzen",
+ "Grafiktablett trifft 2 Gegner · ab 3 Plätzen",
+ "Excel-Tabelle trifft 2 Gegner · ab 3 Plätzen",
+ "Feuerwehrschlauch trifft 2 Gegner · ab 3 Plätzen",
+ "Motivationskarten trifft 2 Gegner · ab 3 Plätzen",
+ "Präsentationskoffer trifft 2 Gegner · ab 3 Plätzen",
+ "Fehlerfenster trifft 2 Gegner · ab 3 Plätzen"};
 const string sayings[]={"Kaffee zählt als Arbeitszeit.","Mit Kabelbinder hält das.","Rückporto zahlt die Firma.",
  "Das war die kurze Besprechung.","Einmal aus und wieder an.","Hier kann man vom Boden essen.",
  "Passt auch quer.","Antwort an alle? Immer.","Endlich wieder Farbe.","War das schon die Prüfung?","Läuft auf meinem Rechner.",
@@ -46,7 +61,12 @@ const string sayings[]={"Kaffee zählt als Arbeitszeit.","Mit Kabelbinder hält 
  "Den Sieg trage ich gleich ein.", "Feierabend nur mit Ausweis.", "Spannung war da.",
  "Das Siegel klebt schon.", "Die Flamme ist aus.", "Das geht noch durch den TÜV.",
  "Die nächste Nummer bitte.", "Bitte hinter der Linie jubeln!", "Nächste Woche bist du dran.",
- "Paket erfolgreich verloren.", "Sogar die Zukunft war früher besser.", "Bitte wenden Sie Ihre Schreibtischkante."};
+ "Paket erfolgreich verloren.", "Sogar die Zukunft war früher besser.", "Bitte wenden Sie Ihre Schreibtischkante.",
+ "Die nächste Runde geht aufs Rezept.","Das steht auf deiner Abrechnung.","Alle vollzählig?",
+ "Das gibt Reichweite!","Ab in die Waschstraße.","Danke für Ihre Geduld.",
+ "Sitzt, wackelt, hat Kontakt.","Nachtwache meldet Feierabend.","Einspruch abgelehnt!",
+ "Das drucke ich mir aus.","Die Zahlen sprechen für mich.","Brand gelöscht!",
+ "Wir sind aneinander gewachsen.","Meine Rechnung kommt später.","Erfolg nicht vorgesehen."};
 static_assert(std::size(sayings)==castSize&&std::size(mastery)==castSize);
 void key(SDL_Keycode k){
     if(k==SDLK_ESCAPE)opened=false;
@@ -91,6 +111,21 @@ void pose(int k,float x,float y,float zoom,int equipment){
         case 30:hand=b;dy=-15*b;dx=-6*a;break;
         case 31:hand=1-b;dy=3*b;dx=4*a;break;
         case 32:dy=-5*b;dx=21*a;leg=-a;break;
+        case 33:hand=b;dy=-13*b;break;
+        case 34:leg=b;hand=1.5f*b;break;
+        case 35:dx=9*a;hand=-a;break;
+        case 36:dy=-25*b;hand=a;leg=-b;break;
+        case 37:hand=2*a;dx=12*b;break;
+        case 38:leg=a;dy=-8*b;break;
+        case 39:dy=-10*b;hand=1.9f*b;break;
+        case 40:hand=std::round(a);dx=17*b;break;
+        case 41:leg=-b;dy=8*b;break;
+        case 42:dx=18*a;hand=-b;break;
+        case 43:dy=3*b;hand=b;leg=-a;break;
+        case 44:hand=b;dx=-16*b;break;
+        case 45:dy=-22*b;leg=a;hand=b;break;
+        case 46:hand=a;dy=-7*b;break;
+        case 47:dx=18*std::round(a);hand=b;leg=-b;break;
     }
     switch(wardrobe::looks[k].victory){
         case 1:dy=-22*b;hand=1.6f*b;leg=a;break;

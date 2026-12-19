@@ -2,9 +2,18 @@
 #include "netzprobe.hpp"
 #include "netzraumtest.hpp"
 #include "netz110test.hpp"
+#include "netz120test.hpp"
 // Runs only on loopback. Each participant uses the production socket pump.
 int networkTest(string job){
     using namespace online;
+    if(job.size()==5&&(job.starts_with("Acht")||job.starts_with("Vier"))&&job.back()>='0'&&job.back()<='7'){
+        SDL_SetHintWithPriority(SDL_HINT_AUDIO_DRIVER,"dummy",SDL_HINT_OVERRIDE);
+        if(!SDL_Init(SDL_INIT_AUDIO))return 12;
+        std::ofstream report("Netz-"+job+".txt");
+        int status=groupProof(job,report);
+        report<<(status?"FEHLER ":"OK ")<<status<<std::endl;
+        online::shutdownNet();SDL_Quit();return status;
+    }
     for(string name:{"TauschHost","TauschA","TauschB","Studio","Dediziert"})if(name==job){
         SDL_SetHintWithPriority(SDL_HINT_AUDIO_DRIVER,"dummy",SDL_HINT_OVERRIDE);
         if(!SDL_Init(SDL_INIT_AUDIO))return 12;

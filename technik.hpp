@@ -50,7 +50,7 @@ void apply(){
 void init(){
     if(home.empty())return;
     auto marker=home/"Lauf.txt";std::ifstream previous(marker);string token;
-    if(previous>>token&&token=="EPC110")std::ofstream(home/"Absturz.log",std::ios::app)<<"1.1.0   Letzter Lauf ohne regulären Abschluss\n";
+    if(previous>>token&&token=="EPC110")std::ofstream(home/"Absturz.log",std::ios::app)<<"1.2.0   Letzter Lauf ohne regulären Abschluss\n";
     previous.close();std::ofstream(marker)<<"EPC110";
     std::ifstream in(home/"Technik.txt");string key;bool flags[display::Total]{};
     bool ok=bool(in>>key>>monitor>>cap>>color>>rumble>>updates>>language::english)&&key=="TECH_1";
@@ -115,6 +115,7 @@ void draw(){
     }else{
         envelope(1015,302,129,gold);
         label(tab==1?"Bewegungsreduktion hat Vorrang":"Export im Profilordner",1012,420,21,milk,1,0,373);
+        if(tab==1)label("1   Sparsam     2   Normal     3   Alle",1012,513,18,gold,1,0,356);
         label(tab==1?"Optionen gelten sofort":"Vor Import wird gesichert",1012,466,18,pale,1);
     }
     label("Tab   Bereich     /     ↑ ↓   Auswahl     /     ← →   Wert     /     Enter   Ausführen",640,627,20,pale,1);

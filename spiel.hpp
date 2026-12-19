@@ -24,18 +24,23 @@ void playMusic(){
     static int step=0,lastTrack=-1;
     bool listen=hub::panel==16;
     if(settings::visible||(!opt.music&&!listen)||muted||scene==Pause){SDL_ClearAudioStream(music);return;}
-    const int playlist[]={0,1,4,3,2,5,0,0,1,7,3,5,2,2,9,7,6,4,8,10,11,12,13,14,15,16,17,18,19};
+    const int playlist[]={0,1,4,3,2,5,0,0,1,7,3,5,2,2,9,7,6,4,8,10,11,12,13,14,15,16,17,18,19,
+        25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36};
     static_assert(std::size(playlist)==arenaCount);
-    int key=listen?hub::track:scene==Lobby?0:scene==Result?9:rule==Chief?8:
+    int key=listen?hub::track:gross::active()?58:hub::panel==22?37:hub::panel==29?56:hub::panel==34?38:scene==Lobby?(hub::firm::season=="Weihnachtspost"?59:0):
+        scene==Result?(winner>=0&&p[winner].mode!=3?53:54):rule==Chief?8:rule==Cup?57:
+        p[0].k==devId&&frame<0?32:
         frame<0?20+p[0].k%5:
-        stage==6?clamp(run.custom[3],0,24):playlist[stage];
+        stage==6?clamp(run.custom[3],0,59):playlist[stage];
     if(key!=lastTrack){step=0;lastTrack=key;SDL_ClearAudioStream(music);}
     if(SDL_GetAudioStreamQueued(music)>16000)return;
-    const int tempo[]={124,105,143,97,128,112,151,134,92,118,117,166,123,136,140,110,126,150,95,137,156,119,123,99,148};
+    const int tempo[]={124,105,143,97,128,112,151,134,92,118,117,166,123,136,140,110,126,150,95,137,156,119,123,99,148,
+        152, 102, 128, 121, 147, 97, 135, 156, 98, 165, 113, 139, 92, 113, 90, 145, 139, 151, 163, 122, 166, 98, 119, 107, 150, 127, 99, 110, 162, 94, 105, 155, 148, 165, 120};
     const int bass[][4]={{0,5,7,3},{0,-2,3,5},{0,0,6,5},{0,3,-2,-5},{0,7,6,2},
         {0,4,7,9},{0,-1,-5,2},{0,5,9,7},{0,-5,1,3},{0,7,5,4},
         {0,4,7,5},{0,-5,2,-1},{0,7,5,7},{0,-3,5,10},{0,-5,-3,-2},{0,2,4,5},{0,3,-2,7},{0,7,3,2},
-        {0,-2,-4,-5},{0,5,4,7},{0,1,6,5},{0,3,5,-2},{0,4,5,9},{0,2,3,-5},{0,7,10,5}};
+        {0,-2,-4,-5},{0,5,4,7},{0,1,6,5},{0,3,5,-2},{0,4,5,9},{0,2,3,-5},{0,7,10,5},
+        {0, 3, 10, 5}, {0, -2, 2, -2}, {0, -2, 2, 5}, {0, 3, 2, 3}, {0, -2, 7, 5}, {0, 3, 2, 5}, {0, -5, 10, 3}, {0, -2, 10, 5}, {0, 5, 2, 3}, {0, 5, 10, 5}, {0, 5, 10, 5}, {0, -5, 7, 7}, {0, -2, -3, -2}, {0, 5, 7, -2}, {0, -5, 2, 7}, {0, -5, 2, -2}, {0, -2, 10, -2}, {0, 3, 7, 3}, {0, 3, 7, 5}, {0, -5, -3, -2}, {0, 5, 10, 7}, {0, -5, 10, 3}, {0, -2, 2, 3}, {0, 3, -3, 5}, {0, 3, -3, -2}, {0, -5, 7, 3}, {0, -5, 2, 3}, {0, -2, 2, 7}, {0, 3, -3, -2}, {0, 5, 10, 5}, {0, -2, -3, 5}, {0, 3, 7, 7}, {0, -2, -3, 7}, {0, 5, 2, 3}, {0, -5, -3, 7}};
     const int lead[][8]={{12,19,15,0,22,19,15,10},{12,16,19,24,21,19,14,16},{0,12,15,13,0,19,13,15},
         {19,15,12,0,10,7,10,12},{24,19,0,12,18,14,12,19},{12,12,16,19,21,0,16,14},
         {12,13,19,18,13,24,18,7},{19,21,24,19,26,24,21,24},{7,12,0,13,19,15,12,7},{12,19,24,23,21,16,19,24},
@@ -43,8 +48,9 @@ void playMusic(){
         {12,10,0,12,15,19,0,17},{24,19,15,10,7,10,15,19},{16,19,24,0,19,16,14,0},
         {15,12,19,0,22,17,15,12},{12,24,0,22,19,0,14,15},{24,0,23,19,21,0,19,16},
         {19,12,19,14,19,16,17,19},{12,13,18,24,12,13,18,0},{12,0,12,15,17,0,19,22},
-        {16,19,21,24,19,21,24,28},{7,10,14,15,14,10,12,0},{24,22,19,0,19,17,12,10}};
-    static_assert(std::size(tempo)==25&&std::size(bass)==25&&std::size(lead)==25);
+        {16,19,21,24,19,21,24,28},{7,10,14,15,14,10,12,0},{24,22,19,0,19,17,12,10},
+        {19, 0, 17, 24, 24, 21, 19, 10}, {24, 16, 19, 0, 22, 0, 14, 12}, {12, 16, 17, 0, 22, 24, 19, 12}, {12, 10, 19, 24, 22, 0, 15, 10}, {12, 14, 15, 0, 19, 19, 14, 17}, {24, 0, 19, 10, 19, 0, 14, 17}, {19, 14, 19, 0, 26, 21, 14, 12}, {12, 10, 19, 10, 19, 19, 19, 17}, {24, 15, 19, 10, 19, 19, 16, 17}, {19, 16, 21, 10, 26, 24, 16, 10}, {24, 14, 17, 10, 22, 24, 16, 12}, {12, 14, 21, 0, 26, 24, 15, 7}, {24, 14, 17, 24, 24, 19, 15, 12}, {19, 10, 19, 0, 24, 0, 19, 17}, {12, 10, 21, 12, 24, 0, 19, 17}, {19, 16, 21, 10, 22, 21, 15, 10}, {19, 14, 19, 12, 24, 21, 19, 10}, {12, 16, 19, 0, 19, 19, 19, 17}, {19, 15, 17, 24, 19, 24, 19, 10}, {24, 10, 19, 10, 24, 24, 15, 10}, {24, 0, 19, 10, 19, 24, 19, 10}, {19, 15, 19, 12, 19, 0, 19, 10}, {12, 10, 17, 10, 24, 21, 15, 7}, {12, 10, 19, 0, 19, 21, 15, 17}, {24, 0, 17, 10, 24, 21, 16, 17}, {24, 14, 19, 0, 22, 0, 16, 12}, {24, 10, 19, 12, 24, 19, 15, 12}, {12, 16, 19, 12, 19, 24, 14, 12}, {19, 14, 15, 24, 26, 19, 14, 17}, {12, 15, 19, 12, 26, 19, 16, 7}, {19, 15, 15, 0, 22, 21, 16, 7}, {24, 10, 15, 10, 22, 0, 19, 7}, {24, 10, 15, 10, 19, 21, 19, 7}, {24, 14, 17, 24, 26, 0, 14, 12}, {12, 14, 15, 10, 24, 0, 14, 17}};
+    static_assert(std::size(tempo)==60&&std::size(bass)==60&&std::size(lead)==60);
     bool intense=scene==Round&&(desk::sheet.peak||(limit>frame&&limit-frame<900));
     int n=int(44100*30/((hub::firm::modded?hub::mods::activePack().bpm:tempo[key])+intense*22));
     vector<float> data(n);
@@ -59,6 +65,11 @@ void playMusic(){
         float kick=step%(intense?2:4)==0?.085f*sin(a*(94-64*u))*std::exp(-u*11):0;
         float hihat=step%2?.016f*sin(a*6301+7*sin(a*3018))*std::exp(-u*19):0;
         float leadSound=(motif?.026f:0)*(sin(a*note)+.33f*sin(a*note*(2+key%3)))*std::exp(-u*(2+key%4));
+        if(scene==Round&&!listen){
+            if(frame<180)kick*=.4f;
+            if(p[0].stress>=100||p[1].stress>=100)leadSound+=.014f*sin(a*note*.75f)*sin(tau*u*.5f);
+            if(rule==Chief||p[0].k==p[1].k)leadSound+=.013f*sin(a*base*1.5f)*std::exp(-u*2);
+        }
         if(intense)leadSound+=.012f*sin(a*note*.5f)*sin(2*tau*u);
         if(step>=32)leadSound+=.011f*sin(a*base*3)*sin(tau*u*.5f);
         float low=.042f*sin(a*base*(step%4==3?2:1));
@@ -85,6 +96,17 @@ void tone(float from,float end,float sec,float gain){
         data[i]=viewOptions.value[6]*.1f*gain*(1-f)*min(1.f,i/115.f)*wave;
     }
     SDL_PutAudioStreamData(sound,data.data(),n*sizeof(float));
+}
+void hub::crowdSound(bool cheer){
+    if(muted||!sound||!display::activeFX(display::Crowd)||settings::visible||online::voiceActive()||SDL_GetAudioStreamQueued(sound)>10000)return;
+    std::array<float,19600> samples{};float filtered=0;
+    for(int j=0;j<int(samples.size());j++){
+        float f=j/19600.f,a=tau*j/44100.f;
+        filtered=filtered*.77f+.23f*(int(scramble(j+95)%2001)-1000)*.001f;
+        float roar=0;for(int u=0;u<7;u++)roar+=sin(a*((cheer?320:158)+u*9+(cheer?48:-19)*f));
+        samples[j]=(.006f*roar+filtered*(cheer?.13f:.06f))*sin(f*3.14159f)*viewOptions.value[6]*.1f;
+    }
+    SDL_PutAudioStreamData(sound,samples.data(),sizeof(samples));
 }
 void headset(){
     if(settings::visible){
@@ -252,6 +274,9 @@ int play(){
         if(scene!=Pause)t+=elapsed;
         lag+=elapsed*modi::rate()*hub::cinema::speed();
         online::poll();
+        if(online::openWorld){online::openWorld=false;portal::visible=false;hub::open(22);}
+        if(hub::panel==22&&(scene!=Lobby||gross::active()))hub::panel=0;
+        if(hub::panel!=22&&online::inRoom())online::worldPosition(-1,0,0,0);
         if(scene!=Lobby)biography=false;
         if(scene!=Lobby&&scene!=Pause)bindings::visible=false;
         SDL_Event e;
@@ -282,7 +307,9 @@ int play(){
                     if(settings::visible&&settings::choice>=0&&e.wheel.y!=0)
                         settings::key(e.wheel.y>0?SDLK_UP:SDLK_DOWN);
                     break;
+                case SDL_EVENT_MOUSE_BUTTON_UP:hub::editor::drag=0;break;
                 case SDL_EVENT_MOUSE_MOTION:
+                    if(hub::panel==32&&hub::editor::drag){float x,y;SDL_RenderCoordinatesFromWindow(r,e.motion.x,e.motion.y,&x,&y);hub::editor::motion(x,y);}
                     if(portal::visible){float x,y;SDL_RenderCoordinatesFromWindow(r,e.motion.x,e.motion.y,&x,&y);portal::point(x,y,false);}
                     break;
                 case SDL_EVENT_MOUSE_BUTTON_DOWN:click(e.button.x,e.button.y,e.button.button);break;
@@ -335,7 +362,10 @@ int play(){
             Keys guest=griffe::read(4,local,previousGuest);
             previousGuest=local;
             if(settings::visible||endurance::duration||(!smoke&&SDL_GetKeyboardFocus()!=win)){std::fill_n(keys,4,Keys{});guest={};}
-            hub::previous();academy::local=!online::inRoom()&&!customSession;online::advance(keys,guest);hub::mods::advance();hub::cinema::tickFX();if(!customSession)studio::record();hub::finish();lag-=dt;
+            hub::previous();academy::local=!online::inRoom()&&!customSession;if(gross::active()&&!online::inRoom()){
+                Keys party[8]{};party[0]=guest;gross::tick(party);
+            }else online::advance(keys,guest);
+            hub::mods::advance();hub::cinema::tickFX();if(!customSession)studio::record();hub::finish();hub::broadcast::tick();lag-=dt;
         }
         flushBook();modi::update();hub::update(elapsed);speaker.update();playMusic();hub::renderFrame(lag/dt);
         if(smoke){

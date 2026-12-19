@@ -1,0 +1,127 @@
+#pragma once
+int leagueSelection=0;
+bool tableOpen=false;
+string clipboard();
+void manage(int target);
+void openLeague(){
+    pane=Pane::League;message.clear();tableOpen=false;
+    leagueSelection=max(0,playerIndex());
+}
+void fieldJoin(){
+    if(!inRoom()||viewer||scene!=Lobby||gross::active()){message="Die Firmenwelt braucht einen Spielerplatz im Schichtplan.";return;}
+    openWorld=true;panel=false;pane=Pane::Connection;
+}
+bool directLeague(SDL_Keycode k){
+    if(k==SDLK_W){fieldJoin();return true;}
+    if(k==SDLK_8||k==SDLK_0){
+        if(!host()||scene!=Lobby){message="Großkampf im Schichtplan beim Host öffnen.";return true;}
+        if(k==SDLK_8){
+            if(gross::active())stopLarge();
+            else {pane=Pane::League;tableOpen=false;startLarge();}
+        }else{
+            for(auto& peer:peers)if(peer.id>=6){message="Erst die Plätze P5 bis P8 freigeben.";return true;}
+            if(gross::active())stopLarge();
+            large=false;hostIndex=0;sendFleet();message="Vier Plätze aktiv";
+        }
+        return true;
+    }
+    if(k==SDLK_J&&host()){
+        lateEntry=!lateEntry;message=lateEntry?"Beitritt auf freie KI-Plätze im Kampf erlaubt":"Nachrücken aus";return true;
+    }
+    return false;
+}
+void leagueKey(SDL_Keycode k){
+    if(directLeague(k))return;
+    if(k==SDLK_TAB){tableOpen=!tableOpen;message.clear();return;}
+    if(k==SDLK_H&&!inRoom()){region=(region+1)%7;message="Region   /   "+zones[region];return;}
+    if(k==SDLK_H&&host()){region=(region+1)%7;message="Angezeigte Serverregion   /   "+zones[region];return;}
+    if(tableOpen){
+        if(!rankedServer||scene!=Lobby||viewer){message="Saisonprofil nur auf einem Ranglistenserver im Schichtplan verfügbar.";return;}
+        if(k==SDLK_I||k==SDLK_K){
+            string token;
+            if(k==SDLK_I){
+                unsigned char random[16]{};
+                if(BCryptGenRandom(nullptr,random,16,BCRYPT_USE_SYSTEM_PREFERRED_RNG)!=0){message="Profilcode fehlt.";return;}
+                const char* hex="0123456789abcdef";
+                for(auto n:random){token+=hex[n>>4];token+=hex[n&15];}
+                if(!SDL_SetClipboardText(token.c_str())){message="Zwischenablage nicht verfügbar.";return;}
+            }else token=clipboard();
+            if(token.size()!=32||token.find_first_not_of("0123456789abcdef")!=string::npos){message="Privaten Saisoncode in die Zwischenablage kopieren.";return;}
+            if(!server.write("I"+token)){lostLink();return;}
+            message="Anmeldung läuft.";return;
+        }
+        return;
+    }
+    if(k==SDLK_LEFT||k==SDLK_RIGHT||k==SDLK_UP||k==SDLK_DOWN){
+        leagueSelection=(leagueSelection+(k==SDLK_LEFT||k==SDLK_UP?7:1))%8;message.clear();return;
+    }
+    int id=networkId(leagueSelection);
+    if(k==SDLK_G&&host()){badge[id].group=(badge[id].group+1)%4;message="Gruppe geändert";return;}
+    if(k==SDLK_B&&host()){manage(id);return;}
+    if(k==SDLK_S||k==SDLK_PLUS||k==SDLK_EQUALS||k==SDLK_MINUS){
+        if(id==myVoiceId()||!atDesk(id)){message="Anderen verbundenen Platz wählen";return;}
+        auto& ch=voice::players[id];if(k==SDLK_S)ch.mute();else ch.adjust(k==SDLK_MINUS?-10:10);
+        return;
+    }
+    if((k==SDLK_Q||k==SDLK_E)&&inRoom()&&!viewer&&scene==Lobby&&!gross::active()){
+        int i=playerIndex();int hero=((i<4?slot[i]:fleetRole[i])+(k==SDLK_Q?castSize-1:1))%castSize;
+        if(host())slot[0]=hero;else selectRole(hero);
+        return;
+    }
+    if(k==SDLK_F&&host()){
+        if(!radioClip.empty()){radioClip.clear();message="Wiedergabe gestoppt";return;}
+        if(!voice::enabled||channel!=RadioVoice){message="Erst unter D und C den Firmenfunk wählen und Chat einschalten.";return;}
+        radioClip=loadClip(clipIndex);
+        if(radioClip.empty()){message="Erst im Studio mit T und F3 eine Durchsage speichern.";return;}
+        radioFrame=0;radioNext=SDL_GetTicks();
+        message="Eigene Durchsage im Raum   •   F zum Stoppen";return;
+    }
+}
+void leagueButton(int j,string name){
+    int x=54+235*j;
+    stripe(x,136,224,43,0x353b5d,10);label(name,x+112,157,17,milk,1,0,210);
+}
+void drawLeague(){
+    label(tableOpen?"SAISON    /    "+(season.empty()?"LOKAL":season):"SPIELNETZ    /    "+string(large?"ACHT PLÄTZE":"VIER PLÄTZE"),640,103,34,milk,1);
+    leagueButton(0,gross::active()?"8   Ende":large?"8   Starten":"8   Großkampf");
+    leagueButton(1,"W   Firmenwelt");leagueButton(2,lateEntry?"J   Nachrücken an":"J   Nachrücken aus");
+    leagueButton(3,"H   "+zones[region]);leagueButton(4,tableOpen?"Tab   Spieler":"Tab   Rangliste");
+    if(tableOpen){
+        if(leaders.empty()){
+            label(rankedServer?"Noch keine gewerteten Partien":"Rangliste nicht aktiv",640,301,31,gold,1);
+            label("Die Saisonwertung gehört zum jeweiligen dedizierten Server.",640,355,20,pale,1);
+        }
+        for(int j=0;j<int(leaders.size());j++){
+            auto& row=leaders[j];int y=199+45*j;box(70,y,1140,41,0x2d3354);
+            label(to_string(j+1)+"    "+row.name,290,y+20,19,milk,1,0,415);
+            label(to_string(row.games)+" Spiele      "+to_string(row.wins)+" Siege",715,y+20,18,pale,1);
+            label(to_string(row.points)+" Pkt.",1080,y+20,21,gold,1);
+        }
+        label("I   Neuer Code in Zwischenablage    /    K   Privaten Code einsetzen    /    Nur auf vertrauten Servern",640,591,17,pale,1);
+    }else{
+        for(int j=0;j<8;j++){
+            int y=198+45*j,id=networkId(j);bool selected=leagueSelection==j;
+            bool available=atDesk(id)&&(j<4||large);
+            auto& b=badge[id];auto& v=voice::players[id];
+            C fg=selected?ink:milk;
+            box(70,y,1140,41,selected?gold:0x2d3354);
+            label("P"+to_string(j+1),119,y+20,19,fg,1);
+            label(available?(b.name.empty()?"Verbunden":b.name):j>=4&&!large?"—":"Frei / KI",293,y+20,18,fg,1,0,224);
+            label(j<4||large?roles[j<4?slot[j]:fleetRole[j]].name:"",548,y+20,18,fg,1,0,260);
+            if(!available)continue;
+            label(b.group?"Gruppe "+to_string(b.group):"Offen",762,y+20,17,fg,1);
+            label(b.afk?"KI aktiv":to_string(members.rtt[id])+" ms",910,y+20,17,fg,1);
+            label(id==myVoiceId()?"Du":v.silenced?"Stumm":to_string(v.gain)+" %",1098,y+20,17,fg,1);
+        }
+        label("↑ ↓   Platz     /     Q E   Figur     /     G   Gruppe     /     S   Stumm     /     + −   Pegel     /     B   IP sperren     /     0   Vier Plätze",640,591,17,pale,1,0,1160);
+    }
+    label(message.empty()?(tableOpen?"Sieg 3 Punkte    •    Remis 1 Punkt    •    Nur aktive Saisonprofile zählen":"F   Gespeicherte Aufnahme als Firmenfunk senden   /   "+clipLabels[clipIndex]):message,640,637,19,gold,1,0,1140);
+    label("D   Leitstelle     •     Esc   Zurück",640,686,17,milk,1);
+}
+void leagueClick(float x,float y){
+    if(x>=54&&x<1229&&y>=136&&y<180){
+        const SDL_Keycode choices[]={SDLK_8,SDLK_W,SDLK_J,SDLK_H,SDLK_TAB};
+        leagueKey(choices[int(x-54)/235]);return;
+    }
+    if(x>=70&&x<1210&&y>=198&&y<558)leagueSelection=int(y-198)/45;
+}

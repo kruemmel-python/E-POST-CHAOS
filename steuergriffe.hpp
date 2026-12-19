@@ -18,7 +18,7 @@ Keys read(int channel,Keys raw,const Keys& previous){
     }
     if(!raw.heavy||!raw.special)h.charge=0;
     if(h.charge){--h.charge;out.special=true;}
-    if(out.hit&&raw.guard&&raw.move&&!raw.jump&&!raw.special)h.grab=15;
+    if(out.hit&&raw.guard&&raw.move&&!raw.jump&&!raw.special&&!raw.heavy)h.grab=15;
     if(!raw.hit||raw.special)h.grab=0;
     if(h.grab){--h.grab;out.hit=true;}
     return out;

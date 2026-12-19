@@ -100,7 +100,11 @@ void defenseInput(int i,Keys& k){
     if(f.mode==3){
         bool assigned=false;
         if(zombie)for(int a=0;a<4;a++)if(!assigned&&p[a].mode&&!p[a].hp){
-            chase(i,k,clamp(p[a].x,239.f,1041.f),535,false);
+            // Clear a path before reviving. A downed ally behind a column of
+            // zombies used to lock the surviving bot in a direction-only walk.
+            int blocking=nextGuest(int(f.x),82);
+            if(blocking>=0&&reviveAt(i)<0)chase(i,k,w.npc[blocking].x,535,true);
+            else chase(i,k,clamp(p[a].x,239.f,1041.f),535,false);
             if(reviveAt(i)>=0){k={};k.guard=k.heavy=true;}
             assigned=true;
         }

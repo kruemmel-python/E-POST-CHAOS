@@ -133,10 +133,11 @@ int main(){
         expect(slot[0]==k,"Figurenwahl "+to_string(k));
         if(k%11==10)snap("Auswahl"+to_string(k/11+1));
     }
-    click(970,580,SDL_BUTTON_LEFT);expect(slot[0]==10,"Figurenwahl umlaufend");
-    click(310,580,SDL_BUTTON_LEFT);expect(slot[0]==32,"Figurenwahl rückwärts");
+    click(970,580,SDL_BUTTON_LEFT);expect(slot[0]==(castSize-1)%11,"Figurenwahl umlaufend");
+    click(310,580,SDL_BUTTON_LEFT);expect(slot[0]==castSize-1,"Figurenwahl rückwärts");
     click(700,646,SDL_BUTTON_LEFT);expect(modi::secondStory,"Kampagne per Klick wechseln");
-    command(SDLK_B);expect(!modi::secondStory,"Kampagne per Taste zurück");
+    command(SDLK_B);expect(!modi::secondStory&&modi::thirdStory,"Kampagne III");
+    command(SDLK_B);expect(!modi::secondStory&&!modi::thirdStory,"Kampagne per Taste zurück");
     story();vehicles();classic();
     fs::remove(dir/"Schichtfolge100.txt");fs::remove(dir);
     SDL_DestroyRenderer(r);SDL_DestroySurface(surface);SDL_Quit();

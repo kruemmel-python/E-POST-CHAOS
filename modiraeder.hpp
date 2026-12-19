@@ -1,7 +1,45 @@
 #pragma once
 namespace modi {
+int chairCount(){return rule==Weekend?32:16;}
+float paddleX(int i){return side(i)?1077.f:203.f;}
+float paddleY(int i){return run.shift.field.npc[i].y;}
+void paddle(int i,Keys k){
+    auto& d=run.shift;auto& u=d.field.npc[i];
+    if(u.lock)--u.lock;
+    float dir=int(k.guard)-int(k.jump);
+    if(k.move)dir=k.move;
+    if(p[i].mode==3){
+        bool inbound=(d.vx>0)==bool(side(i));
+        float aim=inbound?d.y+33.f*sin(.034f*frame+i*1.52f):321.f+(i<2?-1:1)*59;
+        dir=abs(aim-u.y)>9?sign(aim-u.y):0;
+        k.hit=inbound&&abs(d.x-u.x)<55&&abs(d.y-u.y)<80;
+    }
+    if(!u.lock&&k.hit)u.lock=22;
+    float rate=p[i].mode==3?3.7f+clamp(opt.difficulty,0,14)*.11f:6.8f;
+    u.y=clamp(u.y+dir*rate,145.f,503.f);p[i].x=u.x;p[i].y=u.y+49;
+}
+void pongStep(){
+    auto& d=run.shift;
+    if(d.lock){--d.lock;return;}
+    d.x+=d.vx;d.y+=d.vy;
+    if(d.y<=113||d.y>=541){d.y=clamp(d.y,113.f,541.f);d.vy=-d.vy;}
+    for(int i=0;i<4;i++)if(p[i].mode&&((d.vx>0)==bool(side(i)))){
+        auto& u=d.field.npc[i];
+        if(abs(d.x-u.x)>24||abs(d.y-u.y)>59)continue;
+        bool boost=u.lock>11;
+        d.vy=clamp((d.y-u.y)*.19f+d.vy*.47f+((d.last+i+run.count)%2?1.f:-1.f)*2.4f,-13.f,13.f);
+        d.vx=-sign(d.vx)*min(21.f,abs(d.vx)+(boost?1.13f:.49f));
+        d.last=i;++run.stats[i].hits;++run.count;tone(431,boost?1100:661,.07f);
+    }
+    if(d.x<140||d.x>1140){
+        int teamScored=d.x>640?0:1;
+        d.score[teamScored]++;if(d.last>=0&&side(d.last)==teamScored)++run.stats[d.last].points;
+        burst(d.x,d.y,gold,"PUNKT!",11);
+        d.x=640;d.y=320;d.vx=teamScored?-6:6;d.vy=2.f+rnd(6);d.lock=75;d.last=-1;
+    }
+}
 bool invisible(int i){
-    return rule==Dice&&run.shift.field.value==4&&active(i)&&frame%150>=45&&!p[i].attack&&!p[i].stun;
+    return (rule==Hide&&i!=run.shift.leader&&run.shift.field.marker[i]!=0)||(rule==Dice&&run.shift.field.value==4&&active(i)&&frame%150>=45&&!p[i].attack&&!p[i].stun);
 }
 float ringRadius(){
     return max(28.f,205.f-max(0,frame-390)*.044f);
@@ -14,22 +52,35 @@ void setWheels(){
     auto& d=run.shift;
     auto& w=d.field;
     limit=5400;
-    for(int i=0;i<16;i++){
+    if(rule==Pong){
+        d.x=640;d.y=320;d.vx=roundKey%2?6:-6;d.vy=4;d.lock=42;
+        for(int i=0;i<4;i++)if(d.activeSeats&(1<<i)){
+            Unit& u=w.npc[i];u.hp=1;u.x=paddleX(i);u.y=i<2?258:390;
+        }
+        return;
+    }
+    for(int i=0;i<chairCount();i++){
         auto& u=w.npc[i];u.id=i<4&&(d.activeSeats&(1<<i))?slot[i]:(roundKey%castSize+i*7)%castSize;
         if(rule==Forklift){
             if(i<4&&(d.activeSeats&(1<<i))){u.x=165;u.y=trackY(i);w.marker[i]=i;u.hp=1;}
         }else{
-            float a=(i*5+int(roundKey%16))*tau/16.f;
-            u.x=146.f*cos(a);u.y=146.f*sin(a);u.hp=1;
+            float a=(i*5+int(roundKey%16))*tau/16.f+(i>=16?.2f:0.f);
+            float r=rule==Weekend?(i<16?108.f:174.f):146.f;
+            u.x=r*cos(a);u.y=r*sin(a);u.hp=1;
         }
     }
-    w.remaining=rule==Royale?16:0;w.value=roundKey%12;
+    w.remaining=rule==Forklift?0:chairCount();w.value=roundKey%12;
 }
 void rollChair(int i,Keys k,bool botSeat){
     auto& u=run.shift.field.npc[i];
     if(!u.hp)return;
     if(u.lock)--u.lock;
     float dx=k.move,dy=int(k.guard)-int(k.jump),radius=ringRadius();
+    if(rule==Weekend&&run.shift.field.deadline<=frame){
+        // The last free Saturday moves. Each stamp buys one rescue from the rim.
+        auto& d=run.shift;d.x=ringRadius()*.5f*cos(frame*.01f);d.y=ringRadius()*.5f*sin(frame*.01f);
+        d.field.task=false;d.field.deadline=frame+450;
+    }
     if(botSeat){
         float dist=std::hypot(u.x,u.y);
         float best=9999;
@@ -40,6 +91,7 @@ void rollChair(int i,Keys k,bool botSeat){
         bool edge=dist>radius*.68f;
         if(edge){dx=-u.x;dy=-u.y;}
         else{dx-=u.x*.26f;dy-=u.y*.26f;}
+        if(rule==Weekend&&!edge&&!run.shift.field.task&&u.hp==1){dx=run.shift.x-u.x;dy=run.shift.y-u.y;}
         k.hit=best<68&&!edge;
         k.jump=false;
     }
@@ -51,12 +103,16 @@ void rollChair(int i,Keys k,bool botSeat){
         if(thrust>1){u.lock=65;tone(175,331,.04f,.035f);}
         u.vx+=dx*thrust/n;u.vy+=dy*thrust/n;
     }
+    if(rule==Weekend&&!run.shift.field.task&&u.hp==1&&std::hypot(u.x-run.shift.x,u.y-run.shift.y)<18){
+        u.hp=2;run.shift.field.task=true;
+        burst(seatX(u.x),seatY(u.y),gold,"FREI!",6);
+    }
     u.x+=u.vx;u.y+=u.vy;u.vx*=.949f;u.vy*=.949f;
 }
 bool chairsDone(){
     auto& d=run.shift;auto& w=d.field;
-    for(int i=0;i<16;i++)if(i>=4||!p[i].mode)rollChair(i,{},true);
-    for(int i=0;i<16;i++)if(w.npc[i].hp)for(int j=i+1;j<16;j++)if(w.npc[j].hp){
+    for(int i=0;i<chairCount();i++)if(i>=4||!p[i].mode)rollChair(i,{},true);
+    for(int i=0;i<chairCount();i++)if(w.npc[i].hp)for(int j=i+1;j<chairCount();j++)if(w.npc[j].hp){
         auto& a=w.npc[i];auto& b=w.npc[j];
         float x=b.x-a.x,y=b.y-a.y,dist=std::hypot(x,y);
         if(dist>=34)continue;
@@ -67,10 +123,14 @@ bool chairsDone(){
         a.vx-=impulse*x;a.vy-=impulse*y;b.vx+=impulse*x;b.vy+=impulse*y;
     }
     float nearest=1e6f;w.rival=-1;w.remaining=0;
-    for(int i=0;i<16;i++){
+    for(int i=0;i<chairCount();i++){
         auto& u=w.npc[i];if(!u.hp)continue;
         float dist=std::hypot(u.x,u.y);
         if(i<4&&p[i].mode){p[i].x=seatX(u.x);p[i].y=seatY(u.y)+18;}
+        if(dist>ringRadius()&&u.hp>1){
+            u.hp=1;u.x*=.8f;u.y*=.8f;u.vx=-u.x*.04f;u.vy=-u.y*.04f;
+            burst(seatX(u.x),seatY(u.y),gold,"ZEITAUSGLEICH",8);dist=std::hypot(u.x,u.y);
+        }
         if(dist>ringRadius()){
             shiftFX::damage+=85;u.hp=0;burst(seatX(u.x),seatY(u.y),gold,"",8);
             if(i<4&&p[i].mode){p[i].hp=0;run.stats[i].falls++;desk::lost(i);}
@@ -127,7 +187,8 @@ void driveTruck(int i,Keys key){
 }
 bool drive(int i,Keys& key){
     if(!onWheels())return false;
-    if(rule==Royale)rollChair(i,key,p[i].mode==3);
+    if(rule==Pong)paddle(i,key);
+    else if(rule==Royale||rule==Weekend)rollChair(i,key,p[i].mode==3);
     else driveTruck(i,key);
     return true;
 }

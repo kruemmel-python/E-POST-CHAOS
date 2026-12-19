@@ -94,6 +94,7 @@ void contact(Event e){
         case 22:case 24:case 29:a.master|=counter;break;
         case 28:case 30:a.master|=p[j].ground<0;break;
         case 31:a.master|=p[j].stress>=100;break;
+        default:if(k>=33)a.master|=count>=2;break;
     }
 }
 void lost(int i){
@@ -101,6 +102,7 @@ void lost(int i){
     auto& b=sheet.line[i];auto e=sheet.cause[i];
     if(a<0||e.actor!=a)e=make(a,i,Lost);
     e.effect=Lost;e.tick=frame;e.eliminated=f.hp==0;
+    if(a>=0)if(int rank=gift(p[a],3))p[a].super=min(100,p[a].super+8+rank*2);
     observe(e);
     for(auto& line:sheet.line)line.reply[i]=0;
     if(a>=0&&p[a].k==2&&e.move==Skill&&e.projectile==0&&e.back)sheet.line[a].master=true;

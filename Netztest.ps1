@@ -65,10 +65,21 @@ try {
     Wait-EPostPeer $initial TauschHost
     Wait-EPostPeer $replacement TauschA
     Wait-EPostPeer $follower TauschB
+    foreach($size in 4,8){
+        $prefix=if($size -eq 8){'Acht'}else{'Vier'}
+        $leader=Start-EPostTestPeer ($prefix+'0')
+        Wait-EPostSignal ($prefix+'Start.tmp')
+        $crew=foreach($n in 1..($size-2)){Start-EPostTestPeer ($prefix+$n)}
+        Wait-EPostSignal ($prefix+'Eintritt.tmp')
+        $late=Start-EPostTestPeer ($prefix+($size-1))
+        Wait-EPostPeer $leader ($prefix+'Host')
+        foreach($participant in $crew){Wait-EPostPeer $participant ($prefix+'Gast')}
+        Wait-EPostPeer $late ($prefix+'Eintritt')
+    }
     Get-ChildItem "$dir/Netz-*.txt" | ForEach-Object { $_.Name; Get-Content $_ } | Set-Content "$TestsDir/Netztest.txt" -Encoding UTF8
     Get-Content "$TestsDir/Netztest.txt"
 } finally {
-    foreach ($file in 'Vorher.tmp','Aktuell.tmp','Raum8.tmp','Tausch.tmp'){
+    foreach ($file in 'Vorher.tmp','Aktuell.tmp','Raum8.tmp','Tausch.tmp','VierStart.tmp','AchtStart.tmp'){
         $path=Join-Path $dir $file
         if(Test-Path -LiteralPath $path){Remove-Item -LiteralPath $path}
     }

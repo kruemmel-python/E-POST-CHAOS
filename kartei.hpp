@@ -8,7 +8,43 @@ bool editing=false;
 const string ranks[]={"Praktikant","Azubi","Auszubildender","Aushilfe","Mitarbeiter","Sachbearbeiter","Fachkraft","Vorarbeiter","Schichtleiter","Teamleiter","Abteilungsleiter","Bereichsleiter","Geschäftsführer","Vorstandsvorsitzender","Chaos-Legende","Firmenlegende","Gott des Feierabends"};
 const string songs[]={"Feierabend oder Eskalation","Kaffee vor der Arbeit","Papierstau","Die letzte Schicht","Serverraum 404","Tarifverhandlung","TATARUS","Freitag 15:59","Der Geschäftsführer","Endlich Wochenende",
     "Kantinenfunk","Rolltor-Rave","Sommerfest","Aktenstaub","Pausenstreik","Kabelsalat","Lieferblues","Rutschpartie","Schneeschicht","Luftpost",
-    "Fehler 0815","Nachtschalter","Firmenhymne","Verlorenes Päckchen","König der Rampe"};
+    "Fehler 0815","Nachtschalter","Firmenhymne","Verlorenes Päckchen","König der Rampe",
+    "Luftfracht",
+    "Tauchgang im Rack",
+    "Haute Cuisine",
+    "Hoch hinaus",
+    "Beinpresse",
+    "Mitbestimmung",
+    "Zimt und Zunder",
+    "Compiler of Chaos – The Developer Awakens",
+    "TATARUS • Resonanz",
+    "Rasterfahndung",
+    "Sturm an Deck",
+    "Ersatzverkehr",
+    "Fahrstuhlmusik",
+    "Labor Null",
+    "Sternenhimmel",
+    "Ruhestörung",
+    "Reklamation",
+    "Sprint zum Tor",
+    "Abseits im Lager",
+    "Büroderby",
+    "Finale am Freitag",
+    "MYCELIA",
+    "AURELIS",
+    "Feiertagsdienst",
+    "Rollende Räder",
+    "Nachzahlung",
+    "Wiederaufbau",
+    "Druckreif",
+    "Siegerehrung",
+    "Knapp daneben",
+    "Morgengrauen",
+    "Sondersendung",
+    "Pokalnacht",
+    "Großversammlung",
+    "Weihnachtsfrieden"};
+static_assert(std::size(songs)==60);
 enum Metric {XP,Wins,Losses,KO,Coffee,Crates,Hits,Goods,Games,Clean,Short,Long,Perfect,Crash,Support,Debug,Coding,Party,Oops,Printer,Falls,Meeting,Recover,Overtime,Champ,Final,Online,Team,Shift,Raise,Count};
 struct Card {
     string name="Neue Fachkraft";
@@ -30,7 +66,7 @@ bool save(){
     if(saveFile.empty()||immutable)return false;
     auto path=file(),tmp=path;tmp+=".tmp";
     std::ofstream out(tmp);
-    out<<"EPC_CARD_2 "<<std::quoted(card.name)<<' '<<card.pic<<' '<<card.title<<' '<<card.last<<' '<<card.place<<' '<<card.hero<<' '<<card.top<<' '<<card.score<<' '<<card.month<<"\n";
+    out<<"EPC_CARD_3 "<<std::quoted(card.name)<<' '<<card.pic<<' '<<card.title<<' '<<card.last<<' '<<card.place<<' '<<card.hero<<' '<<card.top<<' '<<card.score<<' '<<card.month<<"\n";
     card.fields([&](int& n){out<<n<<" ";});out<<"END\n";out.close();
     if(!out)return false;
     std::error_code ec;
@@ -45,7 +81,7 @@ void read(){
     if(fs::file_size(file(),ec)>16384||ec)return;
     std::ifstream in(file());
     Card c;string h;
-    if(!(in>>h>>std::quoted(c.name)>>c.pic>>c.title>>c.last>>c.place>>c.hero>>c.top>>c.score>>c.month)||(h!="EPC_CARD_1"&&h!="EPC_CARD_2")||!validName(c.name)||c.name.empty())return;
+    if(!(in>>h>>std::quoted(c.name)>>c.pic>>c.title>>c.last>>c.place>>c.hero>>c.top>>c.score>>c.month)||(h!="EPC_CARD_1"&&h!="EPC_CARD_2"&&h!="EPC_CARD_3")||!validName(c.name)||c.name.empty())return;
     if(c.pic<0||c.pic>=castSize||c.title<0||c.title>16||c.last<0||c.last>=RuleCount||c.place<0||c.place>=arenaCount||c.hero<0||c.hero>=castSize||c.top< -1||c.top>=castSize||c.score<0||c.score>100000||c.month<0||c.month>100000)return;
     bool ok=true;
     auto number=[&](int& n){if(!(in>>n)||n<0||n>50000000)ok=false;};
@@ -57,6 +93,11 @@ void read(){
         for(auto row:{c.played,c.won,c.outs,c.rivals,c.chart,c.leader})for(int j=0;j<21;j++)number(row[j]);
         for(int j=0;j<19;j++)number(c.visits[j]);
         for(int j=0;j<19;j++)number(c.jobs[j]);
+    }else if(h=="EPC_CARD_2"){
+        for(auto& n:c.a)number(n);
+        for(auto row:{c.played,c.won,c.outs,c.rivals,c.chart,c.leader})for(int j=0;j<33;j++)number(row[j]);
+        for(int j=0;j<29;j++){number(c.visits[j]);}
+        for(int j=0;j<29;j++){number(c.jobs[j]);}
     }else c.fields(number);
     if(!ok||!(in>>h)||h!="END"||in>>h)return;
     card=c;immutable=false;
@@ -95,6 +136,21 @@ vector<Prize> prizes(){
     }
     for(int i=0;i<arenaCount;i++)v.push_back({stages[i],"Zwei Einsätze an diesem Ort",card.visits[i],2});
     for(int i=0;i<RuleCount;i++)if(i!=Practice&&i!=Sandbox)v.push_back({rules[i],"Drei Schichten in diesem Modus",card.jobs[i],3});
+    for(int k=0;k<castSize;k++){
+        auto n=roles[k].name;
+        v.push_back({n+" im Dauereinsatz","50 Schichten mit "+n,card.played[k],50});
+        v.push_back({n+" unaufhaltsam","25 Siege mit "+n,card.won[k],25});
+        v.push_back({n+" auf dem Cover","Beide Sonderdrucke sammeln",int(firm::data.count[192+2*k]>0)+int(firm::data.count[193+2*k]>0),2});
+    }
+    int total=0;for(int z:firm::data.count)total+=z>0;
+    for(int z:{50,150,300})v.push_back({"Sammlung "+to_string(z),"Verschiedene Karten",total,z});
+    v.push_back({"Koffein-Gott","1000 Kaffee trinken",a[Coffee],1000});
+    v.push_back({"An der Zeit","Eine Stunde kämpfen",firm::data.seconds,3600});
+    v.push_back({"Großschaden","Sachschaden verursachen",firm::data.invoice,50000});
+    v.push_back({"Express","10 schnelle Siege",a[Short],10});
+    v.push_back({"Vorbild","25 Siege ohne Spezial",a[Clean],25});
+    v.push_back({"Volltreffer","Fünferkombo",firm::data.combo,5});
+    v.push_back({"Firmenlegende","12.000 XP",a[XP],12000});
     return v;
 }
 std::deque<string> announcements;
@@ -134,7 +190,7 @@ void finish(){
     a[Support]+=won&&(stage==2||stage==17);a[Debug]+=run.shift.boss==6&&run.passed;
     a[Coding]+=k==devId&&s.hits>=10;a[Party]+=participants==4;a[Oops]+=won&&!s.kos;
     a[Online]+=online::host();a[Team]+=rule==Teams&&won;a[Meeting]+=shiftFX::meetings;
-    a[Champ]+=rule==Cup&&won&&run.shift.charge==1;a[Final]+=rule==Story&&run.passed&&run.shift.mission==9&&!run.shift.nextGen;
+    a[Champ]+=rule==Cup&&won&&run.shift.charge==1;a[Final]+=rule==Story&&run.passed&&run.shift.mission==9&&!run.shift.nextGen&&!run.shift.third;
     if(rule==Night&&run.passed)a[Shift]=max(a[Shift],run.shift.wave);
     if(stage==4&&scramble(roundKey)%13==0)a[Printer]++;
     if(scramble(roundKey+42)%47==0){a[Raise]++;announcements.push_back("Gehalt +50 % … Buchung storniert!");}

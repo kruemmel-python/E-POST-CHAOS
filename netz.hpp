@@ -3,9 +3,11 @@
 #include "tls.hpp"
 #include "netzbild.hpp"
 #include "sprache.hpp"
+#include "gross.hpp"
+#include "sprachclips.hpp"
 namespace online {
 constexpr unsigned short port=47931;
-constexpr size_t maxBody=12288;
+constexpr size_t maxBody=16384;
 enum Status {Off,Hosting,Connecting,Joining,Guest};
 Status state=Off;
 bool ready=false,panel=false;
@@ -15,15 +17,15 @@ string roomPin,expectedPin,comparePin;
 bool verified=false;
 bool viewer=false,watchOnly=false,publicJoin=false,listed=false,teamOnly=false,requireReady=false;
 int viewers=0;
-enum class Pane {Connection,Directory,Roster,Office};
+enum class Pane {Connection,Directory,Roster,Office,League};
 Pane pane=Pane::Connection;
 struct Members {
     bool prepared[4]{};
     int votes[4]{-1,-1,-1,-1};
-    int rtt[4]{};
+    int rtt[10]{};
 } members;
 struct Claim {string key; Uint64 until=0; int round=0,mode=0,role=0,group=0,path=0;};
-Claim claims[6];
+Claim claims[10];
 string resumeKey;
 int reconnects=0;
 uint64_t retryAt=0;
@@ -33,12 +35,12 @@ vector<string> addresses;
 std::deque<Uint64> denied;
 string invitation(bool relay=false){
     if((!relay&&addresses.empty())||roomPin.empty())return {};
-    return "EPOST9|"+(relay?string("127.0.0.1"):addresses[chosenIP])+"|47931|"+code+"|"+roomPin;
+    return "EPOST10|"+(relay?string("127.0.0.1"):addresses[chosenIP])+"|47931|"+code+"|"+roomPin;
 }
 bool parseInvite(string value){
     std::replace(value.begin(),value.end(),'|',' ');
     std::istringstream input(value);string v,ip,target,number,pin,tail;in_addr test{};
-    if(!(input>>v>>ip>>target>>number>>pin)||input>>tail||v!="EPOST9"||target!="47931"||
+    if(!(input>>v>>ip>>target>>number>>pin)||input>>tail||v!="EPOST10"||target!="47931"||
        inet_pton(AF_INET,ip.c_str(),&test)!=1||number.size()!=8||number.find_first_not_of("0123456789")!=string::npos||
        pin.size()!=64||pin.find_first_not_of("0123456789ABCDEF")!=string::npos)return false;
     publicJoin=false;address=ip;code=number;expectedPin=pin;focus=3;message="Ziel prüfen und mit Enter verbinden";return true;
@@ -63,7 +65,7 @@ struct Link {
     int id=-1,oldMode=0;
     bool player()const{return id>0&&id<4;}
     bool useTeam=false;
-    string session;
+    string session,future;
     ULONG ip=0;
     Uint64 lastPing=0,lastRoster=0;
     int pingSeq=0;
@@ -134,12 +136,16 @@ struct Link {
         return SDL_GetTicks()-heard<(id<0?6500u:10000u)&&sendPending();
     }
 };
-Link peers[6],server;
+Link peers[10],server;
 int people(){int n=0;for(auto& x:peers)if(x.id>0)n++;return n;}
 bool inRoom(){return host()||state==Guest;}
-int myVoiceId(){return host()?0:viewer?server.id:seat;}
+bool audience(int i){return i==4||i==5;}
+int wireId(int index){return index>=4?index+2:index;}
+int indexOf(int id){return id>=6?id-2:id;}
+int myVoiceId(){return host()?0:viewer||server.id>=6?server.id:seat;}
 bool connected(int i){return inRoom()&&i>=0&&i<4&&(i==0||mode[i]==remote);}
 #include "netzteam.hpp"
+#include "netzrunde.hpp"
 #include "netzraum.hpp"
 void broadcastAudio(int from,const string& body){
     // Only the host assigns a sender. No echo and no backlog behind game traffic.
@@ -149,18 +155,19 @@ void broadcastAudio(int from,const string& body){
     }
 }
 void sendAudio(const string& body){
-    if(settings::visible||!canTalk())return;
+    if(settings::visible||!radioClip.empty()||!canTalk())return;
     if(host())broadcastAudio(0,body);
     else if(state==Guest){if(server.output.empty())server.write(body);else server.audioLost++;}
 }
 void dropPeer(Link& x){
     if(x.id>0){
         int i=x.id;
-        if(!x.session.empty()&&(scene!=Lobby||i>=4))
-            claims[i]={x.session,SDL_GetTicks()+20000,desk::sheet.id,x.oldMode,i<4?slot[i]:0,badge[i].group,x.channel};
+        if(!x.session.empty()&&(scene!=Lobby||i>=4||large))
+            claims[i]={x.session,SDL_GetTicks()+20000,desk::sheet.id,x.oldMode,i<4?slot[i]:i>=6?fleetRole[indexOf(i)]:0,badge[i].group,x.channel};
         if(x.player()&&badge[i].afk&&mode[i]==remote&&p[i].mode==3)p[i].mode=remote;
         if(nextHost==i)successorCode.clear();
-        badge[i]={};voice::players[i].reset();
+        if(!audience(i))positions[indexOf(i)]={};
+        badge[i]={};members.rtt[i]=0;voice::players[i].reset();
     }
     if(x.player()){
         members.prepared[x.id]=false;members.votes[x.id]=-1;members.rtt[x.id]=0;
@@ -181,7 +188,9 @@ void dropPeer(Link& x){
     }
     x.reset();
 }
+void cleanupTransfer(bool);
 void leave(string reason="",bool preserve=false){
+    cleanupTransfer(preserve);clearClip();
     if(host())for(auto& peer:peers)if(peer.id>0)peer.write("!");
     if(!preserve){
         transfer={};restoreRole=-1;
@@ -196,7 +205,7 @@ void leave(string reason="",bool preserve=false){
     }
     closeFd(listener);server.reset();for(auto& x:peers)dropPeer(x);
     if(transport::endRoom)transport::endRoom();
-    clearOffice();
+    clearOffice();resetSession();
     roomPin.clear();expectedPin.clear();comparePin.clear();verified=false;addresses.clear();chosenIP=0;denied.clear();
     closeFd(beacon);closeFd(directory);listed=false;publicJoin=false;watchOnly=viewer=false;
     teamOnly=requireReady=false;viewers=0;members={};blocked.clear();resumeKey.clear();
@@ -231,7 +240,7 @@ bool startHost(bool loopback=false,string promotedPin=""){
     listener=socket(AF_INET,SOCK_STREAM,IPPROTO_TCP);
     int yes=1;
     if(!configureSocket(listener)||setsockopt(listener,SOL_SOCKET,SO_EXCLUSIVEADDRUSE,(char*)&yes,sizeof(yes))||
-       bind(listener,(sockaddr*)&a,sizeof(a))||listen(listener,6)){
+       bind(listener,(sockaddr*)&a,sizeof(a))||listen(listener,10)){
         closeFd(listener);message="TCP 47931 nicht verfügbar. Läuft schon ein Host?";return false;
     }
     ULONG r=0;
@@ -270,6 +279,8 @@ bool join(bool again=false){
 #include "netzwechsel.hpp"
 bool hostMessage(Link& x,const string& body){
     if(x.id<0)return admit(x,body);
+    if(body.empty())return false;
+    if(body[0]=='Z')return worldPacket(x,body);
     if(body=="X"){x.session.clear();return false;}
     if(body.size()>1&&body[0]=='U'){
         auto nick=body.substr(1);if(!publicName(nick))return false;
@@ -277,10 +288,10 @@ bool hostMessage(Link& x,const string& body){
     }
     if(body.size()==2&&body[0]=='T'){
         int route=(unsigned char)body[1];
-        if(route>AudienceVoice||(x.player()&&route==AudienceVoice)||(!x.player()&&route!=RoomVoice&&route!=AudienceVoice))return false;
+        if(route>AudienceVoice||(!audience(x.id)&&route==AudienceVoice)||(audience(x.id)&&route!=RoomVoice&&route!=AudienceVoice))return false;
         x.channel=route;x.useTeam=route==TeamVoice;return true;
     }
-    if(x.player()&&!body.empty()&&body[0]=='Y'){
+    if(!audience(x.id)&&!body.empty()&&body[0]=='Y'){
         auto pin=body.substr(1);
         if(!pin.empty()&&!fingerprintOK(pin))return false;
         x.backupPin=pin;return true;
@@ -294,17 +305,18 @@ bool hostMessage(Link& x,const string& body){
         }
         return true;
     }
-    if(x.id>=4)return body=="W";
+    if(audience(x.id))return body=="W";
     if(body.size()==2){
         int value=(unsigned char)body[1];
         if(body[0]=='Q'){
             if(value==x.pingSeq&&x.awaiting){notePing(x.id,int(clamp<Uint64>(SDL_GetTicks()-x.lastPing,1,65535)));x.awaiting=false;}
             return true;
         }
+        if(x.id>=6&&(body[0]=='A'||body[0]=='M'))return true;
         if(body[0]=='A'&&value<=1){if(scene==Lobby)members.prepared[x.id]=value;return true;}
         if(body[0]=='M'&&value<=arenaCount){if(scene==Lobby)members.votes[x.id]=value-1;return true;}
     }
-    if(body.size()==10&&body[0]=='B'){
+    if(x.player()&&body.size()==10&&body[0]=='B'){
         Reader msg{body};msg.byte();int round=msg.number(),id=msg.number(),what=msg.byte(7,1);
         if(!msg.done()||round<=0||id<=0)return false;
         if(p[x.id].mode==remote)council::accept(x.id,round,id,what);
@@ -313,33 +325,42 @@ bool hostMessage(Link& x,const string& body){
     if(body.size()!=2)return false;
     unsigned arg=(unsigned char)body[1];
     if(body[0]=='C'&&arg<castSize){
-        if(scene==Lobby){slot[x.id]=arg;members.prepared[x.id]=false;}
+        if(scene==Lobby&&!gross::active()){
+            if(x.player()){slot[x.id]=arg;members.prepared[x.id]=false;}
+            else if(large)fleetRole[indexOf(x.id)]=arg;
+        }
         return true;
     }
     if(body[0]!='K'||arg>127||(arg&3)==3)return false;
     x.lastControls=SDL_GetTicks();
     Keys k=unpack(arg);x.latest=arg;
-    if(scene==Round&&(p[x.id].mode==remote||badge[x.id].afk)){
+    if(gross::active()||(x.player()&&scene==Round&&(p[x.id].mode==remote||badge[x.id].afk))){
         k.hit|=x.keys.hit;k.jump|=x.keys.jump;k.special|=x.keys.special;x.keys=k;
     }else x.keys={};
     return true;
 }
 bool clientMessage(const string& body){
     if(state==Joining){
-        if(body.size()!=18||body[0]!='P'||body[1]<'1'||body[1]>'5')return false;
-        server.id=body[1]-'0';viewer=server.id>3;seat=viewer?0:server.id;
+        if(body.size()!=18||body[0]!='P'||body[1]<'1'||body[1]>'9')return false;
+        server.id=body[1]-'0';viewer=audience(server.id);seat=server.player()?server.id:0;
         resumeKey=body.substr(2);reconnects=0;retryAt=0;cursor=seat;state=Guest;panel=false;page=0;
-        transfer={};if(transport::changeRoom)transport::changeRoom(0);
+        transfer={};migrating=Standby{};if(transport::changeRoom)transport::changeRoom(0);
         loadAlias();if(!server.write("U"+alias))return false;
         if(restoreRole>=0&&!viewer&&!server.write(string("C")+char(restoreRole)))return false;
         restoreRole=-1;
         if(channel!=RoomVoice&&!server.write(string("T")+char(channel)))return false;
-        message="";info(viewer?"Zuschauerplatz":"Du bist P"+to_string(seat+1));return true;
+        message="";info(viewer?"Zuschauerplatz":"Du bist P"+to_string(playerIndex()+1));return true;
     }
     if(state!=Guest)return false;
     if(body=="!"){serverEnded=true;return false;}
     if(body.empty())return false;
     if(body[0]=='D')return receiveDetails(body);
+    if(body[0]=='J')return receiveLarge(body);
+    if(body[0]=='Z')return receiveWorld(body);
+    if(body[0]=='O')return receiveTable(body);
+    if(body.size()==2&&body[0]=='i'&&rankedServer&&(body[1]=='0'||body[1]=='1')){
+        message=body[1]=='1'?"Saisonprofil aktiv. Privaten Code aufbewahren.":"Saisoncode bereits belegt oder ungültig.";return true;
+    }
     if(body[0]=='H')return receiveSuccessor(body);
     if(body.size()==2&&body[0]=='F'&&(unsigned char)body[1]<4){
         announcementRadio((unsigned char)body[1]);return true;
@@ -348,12 +369,12 @@ bool clientMessage(const string& body){
     if(!body.empty()&&body[0]=='L')return receiveRoster(body);
     if(body.size()==2+voice::samples&&body[0]=='V'){
         int id=(unsigned char)body.back();
-        if(id>=6||id==myVoiceId()||(viewer!=(id>=4)))return false;
+        if(id>=10||id==myVoiceId()||(viewer!=audience(id)))return false;
         if(!viewer||audienceOn())listenTo(id,body.data()+1);
         return true;
     }
     if(!receiveView(body))return false;
-    for(int i=1;i<4;i++)if(!connected(i))voice::players[i].reset();
+    for(int i=1;i<4;i++)if(!connected(i)&&!large)voice::players[i].reset();
     return true;
 }
 // Reconnect only with a pinned host and an opaque credential issued over this room's TLS session.
@@ -366,7 +387,7 @@ void lostLink(){
     bool switchable=transfer.pending&&!serverEnded;
     int attempts=switchable?2:5;
     retry=retry&&!serverEnded&&count<attempts&&identity.size()==64&&credential.size()==16&&
-          (scene!=Lobby||count>0||switchable||wasViewer);
+          (scene!=Lobby||large||count>0||switchable||wasViewer);
     server.reset();
     leave(state==Guest?"Verbindung beendet.":"Code, Version oder freie Plätze prüfen.",retry||switchable);panel=true;
     if(retry){
@@ -380,6 +401,13 @@ void lostLink(){
     }
 }
 void poll(){
+    if(!radioClip.empty()){
+        if(!host()||!voice::enabled||settings::visible||channel!=RadioVoice)radioClip.clear();
+        else if(SDL_GetTicks()>=radioNext){
+            radioNext=SDL_GetTicks()+20;broadcastAudio(0,voice::encode(radioClip[radioFrame++]));
+            if(radioFrame==radioClip.size())radioClip.clear();
+        }
+    }
     if(transfer.due){if(SDL_GetTicks()>=transfer.due)activateTransfer();return;}
     if(retryAt){
         if(SDL_GetTicks()<retryAt)return;
@@ -388,8 +416,8 @@ void poll(){
     }
     receiveListings();
     if(host()){
-        sendListing();
-        if(scene==Lobby){for(int i=1;i<4;i++)claims[i]={};}
+        sendListing();syncWorld();
+        if(scene==Lobby&&!large){for(int i=1;i<4;i++)claims[i]={};}
         else for(int i=1;i<4;i++)members.prepared[i]=false;
         for(int i=0;i<4;i++){
             sockaddr_in source{};int length=sizeof(source);
@@ -401,7 +429,7 @@ void poll(){
         for(auto& x:peers)if(x.valid()){
             if(!x.read([&](const auto& b){return hostMessage(x,b);})||!quality(x)){dropPeer(x);continue;}
             if(x.id>0&&x.output.empty()&&SDL_GetTicks()-x.lastRoster>=350){
-                x.lastRoster=SDL_GetTicks();if(!x.write(roster())||!x.write(details())||!x.write(successorInfo()))dropPeer(x);
+                x.lastRoster=SDL_GetTicks();if(!x.write(roster())||!x.write(details())||!x.write(successorInfo(x))||(large&&!gross::active()&&!x.write(largeView())))dropPeer(x);
             }
         }
     }else if(client()){
@@ -419,11 +447,12 @@ void poll(){
             }
             int n=server.negotiate();
             if(n<0||SDL_GetTicks()-server.heard>59000){
+                if(reconnects&&transfer.pending){lostLink();return;}
                 leave("TLS oder Hostidentität ungültig. Version und Einladung prüfen.");panel=true;return;
             }
             if(!n)return;
             if(verified&&!comparePin.empty())expectedPin=comparePin;
-            const string credentials=reconnects?"R"+resumeKey:string(watchOnly?"WATCH9-":"EPOST9-")+(publicJoin?"*":code)+(phrase.empty()?"":"|"+phrase);
+            const string credentials=reconnects?"R"+resumeKey:string(watchOnly?"WATCH10-":"EPOST10-")+(publicJoin?"*":code)+(phrase.empty()?"":"|"+phrase);
             if(!server.write(credentials)){lostLink();return;}
             comparePin.clear();state=Joining;
         }
@@ -434,10 +463,28 @@ void poll(){
 }
 void selectRole(int id){
     if(state==Guest&&!viewer&&scene==Lobby&&id>=0&&id<castSize){
-        slot[seat]=id;server.write(string("C")+char(id));
+        if(server.player())slot[seat]=id;
+        server.write(string("C")+char(id));
     }
 }
 void advance(Keys* keys,Keys guestInput){
+    if(host()&&waitForGuests&&SDL_GetTicks()<waitForGuests){
+        if(gross::active())sendFleet();
+        else for(auto& peer:peers)if(peer.id>0&&peer.output.empty())peer.write(makeView(peer.id));
+        return;
+    }
+    if(host()&&scene==Lobby&&hostDriver){
+        mode[0]=1;mode[hostDriver]=3;hostDriver=0;
+        if(specialCup){modi::preview=false;specialCup=false;}
+    }
+    if(gross::active()&&host()){runLarge(guestInput);return;}
+    if(state==Guest&&(gross::active()||server.id>=6)){
+        if(panel||!gross::active())guestInput={};
+        if(!server.write(viewer?"W":string("K")+char(pack(guestInput))))lostLink();
+        return;
+    }
+    if(host()&&hostDriver&&scene!=Lobby){keys[hostDriver]=guestInput;keys[0]={};}
+    if(host()&&large)syncFleet();
     static int sequence=0;
     static int held[4]{};
     for(int i=0;i<4;i++){
@@ -481,7 +528,7 @@ void advance(Keys* keys,Keys guestInput){
         uint64_t now=SDL_GetTicks();
         if(scene!=Round&&scene!=Replay&&now-lastUpdate<75)return;
         lastUpdate=now;
-        bool hidden=scene!=Lobby&&(rule==Mole||rule==Detective);
+        bool hidden=scene!=Lobby&&modi::hiddenRole(rule);
         string packet=hidden?string{}:makeView();
         for(auto& x:peers)if(x.id>0&&x.output.empty()){
             if(hidden)packet=makeView(x.id);

@@ -25,6 +25,7 @@ void trophy(float x,float y){
 }
 #include "modimaschinen.hpp"
 void machineSprite(int type,float x,float y,bool hurt=false){
+    if(type>=15&&type<=22){rebelBoss(type,x,y,hurt);return;}
     if(type>=7&&type<=14){factoryUnit(type,x,y,hurt);return;}
     if(type==6){actor(devId,x,y+55,1.22f,x<640?1:-1,0,0,0,hurt);return;}
     C color=hurt?milk:type==5?0x57ffdf:type==2?0xd89ffe:type==3?0xff9760:gold;
@@ -82,7 +83,15 @@ string moveName(){
         {"Kernwelle","Funkenflug","Überhitzung"},
         {"Codeverschiebung","Kompilierfehler","Update-Pakete"},
         {"Leistungsdruck","Systemwechsel","Digitale Kopie"},
-        {"Antrag abgelehnt","Aktensturz","Bürowelle"}
+        {"Antrag abgelehnt","Aktensturz","Bürowelle"},
+        {"Spiegelwelle","Spiegelpost","Spiegelhagel"},
+        {"Eintüten","Großbrief","Maxibrief"},
+        {"Rückblick","Fehlerliste","Registersturz"},
+        {"Doppelschwärzung","Lesesperre","Datennebel"},
+        {"Pfändung","Kassenprüfung","Beschlagnahme"},
+        {"Frühschicht","Spätschicht","Doppelschicht"},
+        {"Installation","Neustart","Update"},
+        {"Doppelklick","Mausfeuer","Korrupte Daten"}
     };
     auto& d=run.shift;
     if(!d.boss)return d.wave%4==1?"Papierregen":d.wave%4==3?"Bodenstempel":"Stoßwelle";
@@ -91,11 +100,18 @@ string moveName(){
 string teamName(int teamId){return teamId?"TEAM B":"TEAM A";}
 #include "modistage.hpp"
 #include "modibild110.hpp"
+string returnGoal(int id){
+    auto& ep=returns[id];
+    if(ep.boss)return "Besiegt "+bosses[ep.boss]+"!";
+    return to_string(ep.targets)+(ep.parcel?" Lieferungen abwechselnd an beide Tore.":" leuchtende Schalter treffen.");
+}
+#include "modibild120.hpp"
 void backdrop(){
     if(rule<Cup)return;
     auto& d=run.shift;
     if(secretRoom()){archive();return;}
     objectiveArt();
+    if(thirdShift())shiftArt();
     if(battle()){
         auto& b=run.chief;
         if(b.cycle>=70){
@@ -122,7 +138,11 @@ void hud(){
     string left=rules[rule],right=durationText(limit-frame);
     string center=goals[rule],hint;
     if(rule==Story){
-        if(blackout()){
+        if(rebellion()){
+            left="Retouren   "+to_string(d.mission+1)+" / 25";
+            center=returns[d.mission].name;hint=returnGoal(d.mission);
+            if(!d.boss)right=to_string(run.count)+" / "+to_string(storyTargets())+"     "+right;
+        }else if(blackout()){
             left="Betriebsstillstand   "+to_string(d.mission+1)+" / 15";
             center=seasonTwo[d.mission].name;hint=eventGoal(d.mission);
             if(!d.boss)right=to_string(run.count)+" / "+to_string(storyTargets())+"     "+right;
@@ -168,7 +188,9 @@ void hud(){
         hint="Bei 100 % mit Block + Ladeschlag gemeinsam angreifen.";
     }
     if(rule==Sandbox)center=d.custom.infinite?"Unbegrenzte Leben   /   K. o. minus Stürze":"Bis zum letzten Leben";
-    if(rule>=Zombie||blackout())extendedHUD(left,center,right,hint);
+    if(thirdShift())dutyHUD(center,right,hint);
+    else if(rebellion())returnHUD(center,right,hint);
+    else if(rule>=Zombie||blackout())extendedHUD(left,center,right,hint);
     if(hideGameHUD)return;
     if(sides(rule)||rule==Chair||rule==Roulette){
         int n=0,j=0;for(auto& f:p)n+=f.mode!=0;
@@ -210,7 +232,7 @@ bool result(){
         else if(winner>=0){sub=roundName(d.roundSize)+" geschafft!";next="Zum Turnierbaum";}
         else sub="Leben, Stress und Treffer gleich. Das Duell wird wiederholt.";
     }
-    if(rule==Story&&!blackout()){
+    if(rule==Story&&!stories()){
         title=run.passed?(d.mission==9?"FEIERABEND!":"Einsatz geschafft!"):"Frist verpasst!";
         sub=chapters[d.mission]+"    /    "+to_string(d.signatures)+" Unterschriften";
         if(run.passed&&d.mission==9)sub=ending(d.signatures);
@@ -226,7 +248,7 @@ bool result(){
         title=winner==d.hidden?"Sabotage geglückt!":"Das Team gewinnt!";
         sub=d.hidden<4?"Der Saboteur war P"+to_string(d.hidden+1)+"   "+wardrobe::nameFor(p[d.hidden].k):"Die Rolle bleibt geheim.";
     }
-    modeReport(title,sub,next);
+    if(rebellion()||thirdShift())dutyReport(title,sub,next);else modeReport(title,sub,next);
     podium();costPanel();
     stripe(165,252,938,69,ink);label(title,640,286,47,milk,0,-1,873);
     stripe(92,326,1086,43,ink);label(sub,640,347,22,gold,1,0,1040);
@@ -242,7 +264,8 @@ bool result(){
             data=rule==Precision?to_string(a.points)+" / 10 Ziele":rule==Canteen?timeStamp(a.points):rule==Forklift?to_string(a.points)+" / 3 Runden":to_string(a.points)+" Punkte";
         if(rule==Detective)data=to_string(d.field.marker[i])+" / 2 Hinweise";
         if(rule==Royale)data=p[i].hp?"Im Kreis":"Ausgeschieden";
-        label(data,x,491,21,gold,1);
+        if(thirdShift())data=performance(i);
+        label(data,x,491,21,gold,1,0,246);
     }
     if(!preview&&!online::client()&&(loadError||writeError))label("Schichtfolge nicht gespeichert",640,533,18,red,1);
     stripe(385,548,500,59,red);

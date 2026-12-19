@@ -1,6 +1,7 @@
 #pragma once
 namespace online {
-string channelName(int i){return i>=4?"T"+to_string(i-3):i?"P"+to_string(i+1):"HOST";}
+string channelName(int i){return i>=6?"P"+to_string(indexOf(i)+1):i>=4?"T"+to_string(i-3):i?"P"+to_string(i+1):"HOST";}
+#include "netzliga.hpp"
 #include "netzoffice.hpp"
 bool voiceActive(){
     auto now=SDL_GetTicks();
@@ -13,7 +14,7 @@ void voiceBar(float x,float y,float width){
     auto now=SDL_GetTicks();
     bool sending=voice::sending();
     string names;
-    for(int i=0;i<6;i++)if(voice::players[i].activeUntil>now)names+="   "+channelName(i);
+    for(int i=0;i<10;i++)if(voice::players[i].activeUntil>now)names+="   "+channelName(i);
     string text=!canTalk()?routes[channel]+"   /   pausiert":!voice::enabled?"F9   SPRACHCHAT AUS":sending?routes[channel]+"   /   DU SENDEST"+names:
         now<voice::errorUntil?voice::failure:!names.empty()?"SPRACHE"+names:
         host()&&!people()?"Warte auf Gäste":voice::automatic?(voice::microphone?"AUTO   /   Mikrofon bereit":"AUTO   /   pausiert"):
@@ -166,6 +167,7 @@ void draw(){
     label("ESC   Zurück",1146,52,19,milk,1);
     stripe(550,28,226,44,pane==Pane::Office?gold:0x353b5d);
     label("D   Leitstelle",668,49,19,pane==Pane::Office?ink:milk,1);
+    if(pane==Pane::League){drawLeague();return;}
     if(pane==Pane::Office){drawOffice();return;}
     if(pane==Pane::Directory){drawDirectory();return;}
     if(pane==Pane::Roster){drawRoster();return;}
@@ -176,7 +178,7 @@ void draw(){
         stripe(152,285,387,61,focus==0?gold:0x444966);
         label("H   Auf diesem PC hosten",350,314,22,focus==0?ink:milk,1);
         label("Der Host bestimmt Modus und Arena.",350,393,19,milk,1);
-        label("Drei Gäste und zwei Zuschauerplätze.",350,431,18,pale,1);
+        label("4er-Schicht oder 8er-Großkampf.",350,431,18,pale,1);
         label("Strg + V   Einladung einfügen",350,465,18,pale,1);
         label("B   Beitreten",915,209,27,gold,1);
         for(int i=1;i<=2;i++){
@@ -192,7 +194,7 @@ void draw(){
     }else{
         box(149,171,982,368,0x303451);
         label(host()?"C   Einladung kopieren    /    K   Relay-Einladung    /    →   Adresse wechseln":address,640,197,20,pale,1);
-        label(host()?(addresses.empty()?localIPs:addresses[chosenIP]):viewer?"TRIBÜNE":state==Guest?"DEIN PLATZ   P"+to_string(seat+1):"Verbindung wird aufgebaut …",640,235,30,milk,1,0,916);
+        label(host()?(addresses.empty()?localIPs:addresses[chosenIP]):viewer?"TRIBÜNE":state==Guest?"DEIN PLATZ   P"+to_string(playerIndex()+1):"Verbindung wird aufgebaut …",640,235,30,milk,1,0,916);
         if(host()){
             stripe(388,267,493,50,ink);label("CODE    "+code,641,291,32,gold,1);
             label(roomPin,640,343,17,milk,1,0,939);

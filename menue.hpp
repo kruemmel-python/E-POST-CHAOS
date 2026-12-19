@@ -59,11 +59,21 @@ void startMatch(bool again=false,bool automatic=false,bool resume=false){
 #include "schichtstart.hpp"
 #include "atelier.hpp"
 #include "zentrale.hpp"
+#include "achtkampf.hpp"
+namespace online { void largeHUD(); bool playAnnouncement(int); }
 void choice(int d){
     slot[cursor]=(slot[cursor]+castSize+d)%castSize;tone(530,720,.055f);
 }
 void command(SDL_Keycode k){
-    if(hub::mods::key(k))return;
+    if(gross::active()&&!online::panel){
+        if(k==SDLK_ESCAPE){
+            if(online::inRoom())online::stopLarge();
+            else{gross::stop();hub::open(35);}
+        }else if(k==SDLK_F5&&online::inRoom())online::show();
+        else online::cameraKey(k);
+        return;
+    }
+    if(hub::broadcast::key(k)||hub::mods::key(k))return;
     if(atelier::leagueKey(k))return;
     if(testBench){
         if(k==SDLK_ESCAPE||scene==Result){scene=Lobby;page=2;opt=priorRules;std::copy_n(priorModes,4,mode);testBench=false;}
@@ -183,6 +193,7 @@ void command(SDL_Keycode k){
         if(k==SDLK_ESCAPE||k==SDLK_BACKSPACE)scene=Lobby;
     }
 }
+void portal::printer(){auto& n=hub::firm::data.press;if(n<100){if(++n==100)reveal("Drucker im Labor freigeschaltet!");if(n%10==0)hub::firm::store();}}
 void portal::reward(){wardrobe::hacker=true;hub::firm::data.hacker=1;hub::firm::store();}
 void portal::dispatch(int n){
     visible=false;openPage(0);
@@ -204,9 +215,11 @@ void portal::dispatch(int n){
     }
 }
 void click(float x,float y,int button){
+    SDL_RenderCoordinatesFromWindow(r,x,y,&x,&y);
+    if(gross::active()&&!online::panel){if(y<100&&x>950)command(SDLK_ESCAPE);return;}
+    if(hub::broadcast::active()){command(y<80?SDLK_ESCAPE:scene==Result?SDLK_RETURN:x<640?SDLK_1:SDLK_2);return;}
     if(testBench){if(scene==Result||scene==Pause||y<55)command(SDLK_ESCAPE);return;}
     if(personnel::opened)return;
-    SDL_RenderCoordinatesFromWindow(r,x,y,&x,&y);
     if(modi::visible){modi::click(x,y);return;}
     if(atelier::visible){atelier::click(x,y,button);return;}
     if(hub::panel){hub::click(x,y,button);return;}
@@ -371,7 +384,7 @@ void lobby(){
     }
     label("F1   Spielhilfe",132,649,23,milk,1);label("F10   Hauptmenü",129,684,18,pale,1);
     stripe(264,626,502,78,0x303451);
-    string match=opt.rule==Story?(modi::secondStory?"Operation Betriebsstillstand":"Operation Feierabend"):rules[opt.rule];
+    string match=opt.rule==Story?modi::bookTitle():rules[opt.rule];
     if(opt.rule==Story){
         label("F2   "+match,454,647,21,gold,1,0,335);
         stripe(637,631,119,30,gold,6);label("B   Wechsel",700,646,16,ink,1);
@@ -418,6 +431,7 @@ void overlay(){
 void render(){
     SDL_SetRenderDrawColor(r,20,22,43,255);SDL_RenderClear(r);
     if(cache.size()>480)clearText();
+    if(gross::active()&&!online::panel){gross::draw();if(online::inRoom())online::largeHUD();flush();return;}
     if(modi::visible){modi::draw();flush();return;}
     if(atelier::visible){atelier::draw();flush();return;}
     if(hub::panel){hub::draw();flush();return;}
@@ -429,7 +443,7 @@ void render(){
     hub::cinema::show();hub::mods::draw();online::speechHUD();
     if(scene==Round&&course::step>=0)trainingHint();
     if(help||scene==Pause||scene==Result)overlay();
-    hub::toast();
+    hub::broadcast::overlay();hub::toast();
     if(online::panel)online::draw();
     else if(t<until&&page==0&&scene==Round){
         if(evTime<=205&&rule!=Chief&&course::step<0){

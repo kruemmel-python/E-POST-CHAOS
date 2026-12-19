@@ -23,6 +23,7 @@ void chairSprite(int j){
     box(x-20,y-29,40,33,ink);box(x-17,y-26,34,25,tint);
     actor(u.id,x,y+2,player?.53f:.45f,u.vx<0?-1:1,0,0,0);
     stripe(x-23,y,42,7,tint,4);
+    if(u.hp>1)star(x-24,y-36,10,gold,5,t);
     if(player&&!hideGameHUD){
         stripe(x-18,y-72,33,20,tint,3);
         label("P"+to_string(j+1),x,y-62,15,ink);
@@ -40,8 +41,12 @@ void chairWorld(){
     oval(640,354,2.1f*radius,radius,0x264f68);
     oval(640,354,2.1f*radius*.73f,radius*.73f,0x315e74);
     star(640,354,radius*.54f,0x457785,8,t*.1f);
-    if(radius>95)label("E-POST",640,354,37,0x92b7b2);
-    for(int i=15;i>=0;i--)chairSprite(i);
+    if(radius>95)label(rule==Weekend?"SAMSTAG":"E-POST",640,354,37,0x92b7b2);
+    if(rule==Weekend&&!run.shift.field.task&&frame>0){
+        float x=seatX(run.shift.x),y=seatY(run.shift.y);
+        star(x,y,30,gold,10,t);label("SA",x,y,18,ink);
+    }
+    for(int i=chairCount()-1;i>=0;i--)chairSprite(i);
 }
 void forkliftWorld(){
     auto& w=run.shift.field;

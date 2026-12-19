@@ -27,6 +27,9 @@ void switchTo(int n){
     if(ec){note="Profilordner nicht verfügbar";return;}
     flushBook();modi::flushSeason();
     saveFile=path/"Stempelpass.txt";profile=n;
+    firm::level=firm::door=0;firm::parcelAt=-1;firm::outage=false;
+    firm::clockedIn=firm::chase=firm::worldTime=0;
+    broadcast::pick=-1;broadcast::report.clear();
     book={};records={};progress={};selectedPlan=0;plans={};workshop=presets[0];workshopTools={};
     readBook();read();firm::load();atelier::load();modi::readSeason();archive::automatic();
     studio::tape={};studio::loaded=false;announcements.clear();untilToast=0;
@@ -50,9 +53,10 @@ void open(int n){
     if(n==13){studio::index=0;studio::playing=false;studio::message.clear();studio::key(SDLK_R);}
     if(n==16)track=0;
 }
-int playable(){return min(25,2+card.a[Games]/2);}
-void text(string s){if(editing&&validName(draft+s))draft+=s;}
+int playable(){return min(60,2+card.a[Games]/2);}
+void text(string s){if(panel==32){editor::writeText(s);return;}if(editing&&validName(draft+s))draft+=s;}
 void key(SDL_Keycode k){
+    if(panel==32&&editor::writing){editor::key(k);return;}
     if(editing){
         if(k==SDLK_BACKSPACE&&!draft.empty()){
             size_t pos=draft.size()-1;
@@ -66,7 +70,7 @@ void key(SDL_Keycode k){
         return;
     }
     if(panel==13&&studio::remaining){studio::key(k);return;}
-    if(k==SDLK_ESCAPE||k==SDLK_BACKSPACE){panel=0;portal::enter();return;}
+    if(k==SDLK_ESCAPE||k==SDLK_BACKSPACE){panel=0;if(online::inRoom())online::show();else portal::enter();return;}
     if(panel>=22){firm::key(k);return;}
     if(panel==13){studio::key(k);return;}
     if(panel==8&&card.won[devId]>=100&&k==SDLK_R){panel=21;return;}
@@ -78,7 +82,7 @@ void key(SDL_Keycode k){
         selection=(selection+d+dy+pages)%pages;return;
     }
     if(panel==9){selection=(selection+d+dy+3)%3;return;}
-    int rows=panel==17?8:panel==16?25:4;
+    int rows=panel==17?8:panel==16?60:4;
     selection=(selection+dy+rows)%rows;
     if(!d)return;
     if(panel==21){if(k==SDLK_RETURN){panel=0;opt.stage=16;slot[0]=devId;startMatch();}return;}
@@ -122,7 +126,7 @@ void click(float x,float y,int button){
     if(panel==9||panel==10){key(x<640?SDLK_LEFT:SDLK_RIGHT);return;}
     int top=panel==8?234:140,h=panel==8?64:panel==17?57:46;
     if(y<top||y>=top+h*(panel==8?4:panel==17?8:10))return;
-    selection=int(y-top)/h+(panel==16?selection/10*10:0);if(panel==16&&selection>=25){selection=24;return;}key(button==SDL_BUTTON_RIGHT?SDLK_LEFT:SDLK_RETURN);
+    selection=int(y-top)/h+(panel==16?selection/10*10:0);if(panel==16&&selection>=60){selection=59;return;}key(button==SDL_BUTTON_RIGHT?SDLK_LEFT:SDLK_RETURN);
 }
 void rowItem(int i,string title,string value,int top=140,int h=57){
     float y=top+i*h;
@@ -170,7 +174,7 @@ void draw(){
         stripe(125,52,1030,104,ink);poster("RALFS ENTWICKLERZIMMER",640,98,57,gold);
         box(120,186,264,237,ink);box(130,196,244,217,0x0b2433);
         label("KR   /   TATARUS",252,232,21,0x6dfbac);
-        label("Build 1.1.0",252,292,20,milk);
+        label("Build 1.2.0",252,292,20,milk);
         label("Keine Fehler*",252,363,20,0x6dfbac);
         label("*bis zum nächsten Update",640,559,18,pale,1);
         label("Enter   Als Ralf ins Labor      /      Esc   Zurück",640,655,24,milk,1);
@@ -206,8 +210,8 @@ void draw(){
         }
     }
     if(panel==16){
-        for(int i=selection/10*10;i<min(25,selection/10*10+10);i++)rowItem(i,to_string(i+1)+(i==track?"   PLAY":""),i<playable()?songs[i]:"Ab "+to_string(2*(i-1))+" Schichten",140-selection/10*460,46);
-        label("↑ ↓     "+to_string(selection+1)+" / 25",1009,613,18,pale,1);
+        for(int i=selection/10*10;i<min(60,selection/10*10+10);i++)rowItem(i,to_string(i+1)+(i==track?"   PLAY":""),i<playable()?songs[i]:"Ab "+to_string(2*(i-1))+" Schichten",140-selection/10*460,46);
+        label("↑ ↓     "+to_string(selection+1)+" / 60",1009,613,18,pale,1);
         disc(1009,340,175,175,0x384670);
         for(int j=0;j<16;j++)oval(1009,340,160-8*j,160-8*j,j%2?ink:0x252e4d);
         disc(1009,340,62,62,red);disc(1009,340,9,9,ink);

@@ -1,4 +1,5 @@
 #pragma once
+namespace hub::cinema{extern int last404[4];}
 #include "welten.hpp"
 void hall(){
     box(-40,-40,1360,800,0x243450);
@@ -171,7 +172,7 @@ void drawRound(){
         }
         float walk=f.ground<0?.45f:abs(f.vx)>80?sin(t*24):0;
         bool away=f.k==devId&&std::any_of(shots.begin(),shots.end(),[i](const Missile& m){return m.owner==i&&(m.kind==8||m.kind==9);});
-        actor(f.k,x,y,(f.roll?.6f:1.f)*modi::scale(),f.face,walk,f.attack?1:0,f.ground<0,f.stun>0,false,away,outfit(i));
+        if(f.stress!=404||hub::cinema::last404[i]<0||frame-hub::cinema::last404[i]>72)actor(f.k,x,y,(f.roll?.6f:1.f)*modi::scale(),f.face,walk,f.attack?1:0,f.ground<0,f.stun>0,false,away,outfit(i));
         fighterPulse(i);
         auto& l=desk::sheet.line[i];
         if(scene==Round&&l.signal&&frame>=l.when&&frame-l.when<8+l.signal){
@@ -211,7 +212,7 @@ void drawRound(){
         C c=f.hp?tags[i]:0x737585;
         stripe(x,628,282,78,c,14); stripe(x+7,633,270,68,ink,12);
         actor(f.k,x+41,699,.64f,1,0,0,0,!f.hp);
-        label("P"+to_string(i+1)+"  "+wardrobe::nameFor(f.k),x+124,650,21,c,0,0,158);
+        label(ev==80&&evTime>0?"██████":"P"+to_string(i+1)+"  "+wardrobe::nameFor(f.k),x+124,650,21,c,0,0,158);
         if(rule==Clocked||rule==Collect)label(to_string(run.stats[i].points)+(rule==Clocked?" Pkt.":" Porto"),x+124,677,18,milk,1);
         else if(rule==Practice||rule==Targets)label(to_string(run.stats[i].hits)+" Treffer",x+124,677,15,pale,1);
         else if(f.hp)for(int h=0;h<f.hp;h++)envelope(x+91+min(31,83/max(1,f.hp-1))*h,678,f.hp>3?15:22,c);
@@ -248,7 +249,7 @@ void drawRound(){
         stripe(205,580,870,31,ink);
         label("Schlag   /   Block + Schlag wirft   /   Zweimal springen   /   Spezial am Rand rettet   /   F1 Hilfe",640,595,17,gold,1,0,821);
     }
-    if(frame<0&&course::step<0)poster(opt.rule==Tour?orders[chapter]:modi::blackout()?"Befreit die Firma aus den Fängen von PLUS 300!":goals[rule],640,553,24,milk,-2,3);
+    if(frame<0&&course::step<0)poster(opt.rule==Tour?orders[chapter]:modi::rebellion()?"Rettet die Belegschaft vor der Retouren-KI!":modi::blackout()?"Befreit die Firma aus den Fängen von PLUS 300!":goals[rule],640,553,24,milk,-2,3);
     for(int i=0;i<4;i++)if(active(i)&&!modi::onWheels()&&!modi::invisible(i)){
         float xx=marks[i].x,yy=marks[i].y;
         if(abs(xx-p[i].x)>5||abs(yy-p[i].y+126)>5)

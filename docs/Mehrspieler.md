@@ -2,7 +2,7 @@
 
 # Mehrspieler und Sprachchat
 
-Zwei Personen können sich eine Tastatur teilen. Für eine Runde zu viert könnt ihr zusätzliche Gamepads anschließen oder bis zu drei weitere PCs über das Netzwerk verbinden. Insgesamt stehen vier Plätze zur Verfügung.
+Zwei Personen können sich eine Tastatur teilen. Für eine Runde zu viert könnt ihr zusätzliche Gamepads anschließen oder bis zu drei weitere PCs über das Netzwerk verbinden. In den regulären Modi stehen vier Plätze zur Verfügung. Der separate Großkampf im Spielnetz verbindet bis zu acht Spieler-PCs.
 
 ## An einem PC
 
@@ -26,7 +26,7 @@ Für ein gemeinsames Spiel gegen den Chef wählt ihr **Chefvisite**. Beim **Schi
 > [!IMPORTANT]
 > TLS 1.3 schützt den Verbindungsaufbau und die Übertragung von Raumcode, Spiel und Sprache. Der Host verarbeitet alle Stimmen. Verwendet ein vertrauenswürdiges LAN oder ein gemeinsames privates VPN. Teilt Adresse und Raumcode nur mit euren Mitspielern.
 
-Alle PCs müssen Spielversion 1.1.0 mit Protokoll 9 verwenden. Lokale Filmdateien aus 1.0.0 bleiben im Replay-Studio lesbar. Der Host benötigt eine für die Gäste erreichbare IPv4-Adresse und TCP-Port `47931`. Das Spiel öffnet keine Routerfreigaben und ändert keine Firewallregeln.
+Alle PCs müssen Spielversion 1.2.0 mit Protokoll 10 verwenden. Lokale Filmdateien aus 1.0.0 und 1.1.0 bleiben im Replay-Studio lesbar. Der Host benötigt eine für die Gäste erreichbare IPv4-Adresse und TCP-Port `47931`. Das Spiel öffnet keine Routerfreigaben und ändert keine Firewallregeln.
 
 ### Als Host
 
@@ -79,6 +79,38 @@ Wähle unter **F5 → L** mit **← →** einen Platz. **S** schaltet die Stimme
 
 **M** schreibt einen lokalen Eintrag in `Meldungen.txt` neben dem Spielstand. Er enthält Uhrzeit in UTC, Platz, Figur, Modus, Arena, Szene und Frame. Ergänze vor einer Weitergabe selbst, was passiert ist. Das Spiel sendet keine Meldung an Dritte und speichert darin weder Sprachaufnahmen noch Einladungen oder IP-Adressen.
 
+## Spielnetz, Firmenwelt und Saison
+
+Drücke **F5 → D → V** oder klicke in der Leitstelle auf die untere Leiste. Die obere Reihe des Spielnetzes enthält die wichtigsten Aktionen. **Tab** öffnet die Tabelle des verbundenen Saisonservers.
+
+### Acht aktive Spieler
+
+1. Starte unter **F5 → H** einen privaten Raum. Öffne **D** und drücke **8** einmal. Die Leitstelle bietet jetzt acht Plätze für den Großkampf. Der Host spielt auf P1. Sieben weitere PCs können als Spieler und zwei weitere als Zuschauer beitreten.
+2. Teile die Einladung. Gast-PCs verwenden die erste Tastatur oder das erste Gamepad. Jeder wählt im Spielnetz mit **Q** und **E** seine Figur. Freie Plätze besetzt die KI. Im Großkampf nehmen pro PC jeweils eine Person und ein Audiokanal teil.
+3. Der Host startet mit einem zweiten Druck auf **8**. Die acht Figuren spielen einen eigenen Ausscheidungskampf. Die klassischen Modi laufen separat mit vier Plätzen. Während des Großkampfs öffnet **F5** das Online-Menü. Mit **Esc** beendet der Host den Kampf und kehrt ins Spielnetz zurück.
+4. Über **0** wechselt der Host zurück zu den vier regulären Plätzen. Zuerst verlassen Gäste auf P5 bis P8 den Raum.
+
+**J** im Spielnetz schaltet beim Host das Nachrücken ein. Nun können Gäste während laufender Kämpfe einen freien KI-Platz mit der dort kämpfenden Figur übernehmen. Reservierte Plätze bleiben für die Wiederverbindung gesperrt. Solo-Runden und Partien mit festem Turnierplan sind für diese Funktion ausgenommen. Ein öffentlich gelisteter Host zeigt auch den laufenden Raum an, wenn er Nachrücken freigibt.
+
+Wähle im Spielnetz mit **↑ ↓** den Platz. **S** schaltet die Stimme lokal stumm, **+ −** ändern ihren Pegel. Mit **G** weist der Host die Gruppe zu. **B** sperrt nach Bestätigung die IP-Adresse für diese Sitzung. Bei einem Relay kann eine Sperre mehrere Personen betreffen. Aktive Figuren können räumlich gehört werden. Die freie Kamera für Zuschauer funktioniert auch im Großkampf.
+
+### Gemeinsam durch die Firmenwelt
+
+Öffnet innerhalb desselben Raums vor dem Kampf auf jedem beteiligten Spieler-PC **F5 → D → W**. Im selben Bereich erscheinen die Positionen und Figuren der anderen Teilnehmer. Übertragen werden Bereich, Position und Figur. Gespeicherte Einzelspielerfortschritte bleiben lokal. Wer den Bereich verlässt oder die Verbindung verliert, verschwindet nach kurzer Zeit. Die Firmenwelt kann auch der Ausgangspunkt für eine private Gruppe im Sprachchat sein.
+
+### Region und Freunde
+
+Unter **F5 → D → V → H** legt der Host die zu veröffentlichende Region fest. Im Serverbrowser **F5 → L** wechselt **G** den Filter. Verfügbar sind alle Regionen, Europa, Nordamerika, Südamerika, Asien, Ozeanien und Afrika. Die Region ist eine Angabe des Betreibers. Der tatsächliche Ping wird nach dem Beitritt in der Leitstelle angezeigt. Mit **F** und **N** speicherst du einen Raum oder eine bekannte IP mit dem Namen eines Freundes. Die Liste liegt lokal. Für private Räume brauchst du weiterhin eine aktuelle Einladung oder den aktuellen Raumcode.
+
+### Saisonwertung
+
+Eine Saison gehört jeweils zum betreibenden dedizierten Server. Sie setzt einen Server mit aktivierter Rangliste voraus. Tritt mit einem überprüften Fingerabdruck bei und öffne im Schichtplan **F5 → D → V → Tab**.
+
+- **I** erstellt einen zufälligen persönlichen Zugangscode und kopiert ihn in die Zwischenablage. Sichere ihn privat und leere die Zwischenablage. Mit einem weiteren **I** beginnst du eine neue Identität.
+- **K** übernimmt bei einem späteren Besuch den eigenen Code aus der Zwischenablage. Er gilt als Zugang zu deiner persönlichen Wertung. Teile ihn nicht mit anderen Personen und nutze pro Betreiber einen eigenen Code.
+- Die Tabelle zeigt bis zu acht Profile mit Spielen, Siegen und Punkten. Für eine Wertung müssen mindestens zwei unterschiedliche angemeldete Profile bereits zu Rundenbeginn aktiv gewesen sein. Ein Sieg bringt drei Punkte, ein Unentschieden einen. Siege der KI und bloßes Zuschauen bringen keine Punkte.
+- Die Wertung entsteht im nativen Spielkern und wird vom Server gespeichert. Das Spiel überträgt keinen lokalen Punktestand. Vertrauenswürdige Serverbetreiber bleiben erforderlich. Wer die Serverdateien und den Serverprozess vollständig kontrolliert, kann auch die Rangliste ändern.
+
 ## Leitstelle und Spielerprofile
 
 Öffne **F5 → D**. Mit **↑ ↓** wählst du eine Funktion, mit **Enter** führst du sie aus. **← →** oder ein Klick auf eine Spielerkarte wechselt den Platz für Team, Gruppe und Verbindungsdaten.
@@ -114,7 +146,7 @@ Auf der Tribüne wechselst du während der Runde mit **Tab** zwischen Übersicht
 
 Diese Funktion ist für direkt erreichbare PCs in einem vertrauenswürdigen Netz ausgelegt. Der Host und mindestens ein Gast aktivieren sie jeweils mit **Y**. Bei mehreren Freiwilligen wird der erste geeignete Spielerplatz gewählt. Das Spiel übermittelt dessen IP und den Fingerabdruck des vorbereiteten TLS-Zertifikats innerhalb der bestehenden verschlüsselten Sitzung. Der private Schlüssel verbleibt auf dem Ersatz-PC.
 
-Nach einem unerwarteten Hostausfall versucht die Gruppe zunächst, den bisherigen Host wieder zu erreichen. Schlägt das fehl, öffnet der Ersatz-PC einen neuen privaten Raum. Die übrigen verbundenen PCs versuchen den Beitritt mit dem vorab bestätigten Fingerabdruck. Der Ersatzhost startet die unterbrochene Runde mit den übernommenen Regel- und Arena-Einstellungen neu. Eine laufende Kampfsituation, Turnierfortschritt und private Profile werden dabei nicht übertragen. Weitere lokale Plätze, Gruppen, Passwort und Sprachkanäle bei Bedarf erneut einrichten. Eine bewusste Raumschließung löst keinen Hostwechsel aus.
+Nach einem unerwarteten Hostausfall versucht die Gruppe zunächst, den bisherigen Host wieder zu erreichen. Schlägt das fehl, öffnet der Ersatz-PC einen neuen privaten Raum. Die übrigen verbundenen PCs versuchen den Beitritt mit dem vorab bestätigten Fingerabdruck. Bei laufenden Duellen und Großkämpfen übernimmt der Ersatzhost den zuletzt bestätigten Kampfstand. Die KI spielt den verwaisten Hostplatz. Die übrigen Gäste erhalten vorab separate, kurzlebige Platzschlüssel. Die Simulation wartet nach der Übernahme kurz auf Rückkehrer. Eine verlorene Aktualisierung kann einen kleinen Rücksprung verursachen. Die klassische Simulation rekonstruiert den übertragenen Stand und beginnt eine neue Wiederholungshistorie. Zufallsfolgen und Effektpartikel können sich ändern. Die Ersatzperson erhält dafür vertrauliche Rundendaten, einschließlich einer verdeckten Rolle. Vereinbart den Wechsel nur mit einer vertrauenswürdigen Gruppe. Persönliche Karrieren und Dateiprofile werden nicht übertragen. Lobby, Passwort und lokale Plätze bei Bedarf erneut einrichten. Eine bewusste Raumschließung löst keinen Hostwechsel aus.
 
 Der Ersatz-PC muss TCP-Port `47931` verwenden können und für die anderen Gäste erreichbar sein. NAT, eine unterbrochene Netzverbindung oder ein Relay können den Wechsel verhindern. Bei einer Netztrennung können mehrere Räume entstehen. Prüft in diesem Fall gemeinsam, in welchem Raum ihr weiterspielt.
 
@@ -154,7 +186,7 @@ Jeder Spieler-PC hat eine gemeinsame Sprechtaste. In der Pause bleibt der Raumka
 
 | Symptom | Was hilft |
 | --- | --- |
-| Raum nicht erreichbar | Spielversion, Adresse, Code und freie Plätze prüfen. Der Host muss im Schichtplan sein. `127.0.0.1` verbindet nur Instanzen auf demselben PC. |
+| Raum nicht erreichbar | Spielversion, Adresse, Code und freie Plätze prüfen. Für den Beitritt in laufende Kämpfe muss der Host Nachrücken erlauben. `127.0.0.1` verbindet nur Instanzen auf demselben PC. |
 | Gast kann nur zuschauen | Im Schichtplan als Spieler statt Zuschauer beitreten und einen gemeinsamen Modus mit **Enter** starten. |
 | Am Gast-PC reagiert die falsche Tastatur | Unabhängig von der Platznummer die Belegung für Tastatur 1 verwenden. |
 | Mikrofon fehlt | Gerät anschließen, in den Einstellungen **F5** drücken und die Auswahl prüfen. Bei Bedarf in Windows den Mikrofonzugriff für Desktop-Apps prüfen. |
@@ -163,7 +195,7 @@ Jeder Spieler-PC hat eine gemeinsame Sprechtaste. In der Pause bleibt der Raumka
 
 ## Betriebsrat
 
-Alle PCs brauchen Protokoll 9 und eine neue Einladung. Die TLS- und Fingerabdruckprüfung bleibt bestehen.
+Alle PCs brauchen Protokoll 10 und eine neue Einladung. Die TLS- und Fingerabdruckprüfung bleibt bestehen.
 Wer im Feierabend, Schichtduell oder der Chefvisite sein letztes Leben verliert, darf mit den eigenen Tasten reagieren.
 Angriff applaudiert. Spezial, Sprung, Ladeschlag und Block wählen vier feste Sprüche. Links oder rechts ändert die Stimme für die nächste Standardarena.
 Es gilt eine Reaktion pro Person in 180 Spielschritten und insgesamt eine in 65 Schritten. Der Host prüft Platz, Runde und Aktionsnummer.
@@ -184,6 +216,17 @@ Im Einstellungsmenü öffnet der vierte Reiter **Studio** die Mikrofon- und Stim
 In der Leitstelle wechselt **C** zwischen den verfügbaren Sprachkanälen. Der **Gruppenkanal** erfordert die Zuweisung durch den Host. Nur Mitglieder derselben Gruppe, die ebenfalls den Gruppenkanal gewählt haben, erhalten die Stimme. Der Host verarbeitet die Audiodaten für die Verteilung. Für Live-Durchsagen kann der Host den **Firmenfunk** wählen. Er erreicht die Spielerplätze unabhängig von ihrer Gruppe. Individuelle Stummschaltung bleibt wirksam.
 
 Auf der **Tribüne** ist Sprache zunächst ausgeschaltet. Erst nach Freigabe durch den Host mit **A** können beide Zuschauer unabhängig mit **C** in der Leitstelle zustimmen. **S** schaltet die andere Stimme stumm, **−** und **+** ändern ihre Lautstärke. Spieler und Zuschauer hören sich gegenseitig nicht.
+
+### Eigene Sprachaufnahmen
+
+Im **Studio** wählst du mit **1** bis **4** einen Auslöser. Die verfügbaren Plätze sind Matchstart, erster K. o., Verlängerung und Sieg.
+
+1. Drücke **T** und sprich ins Mikrofon. Erneutes **T** beendet die Probe. **P** spielt sie ab.
+2. Mit **F3** speicherst du die erkannte Probe lokal als WAV-Datei. Bestätige das Überschreiben mit einem zweiten Druck. Diese Aktion bleibt auch beim Verlassen mit **Esc** wirksam.
+3. **H** spielt die gespeicherte Aufnahme ab. **V** aktiviert oder deaktiviert den gewählten Auslöser. **Entf** und eine zweite Bestätigung löschen die Datei.
+4. Eine automatische Durchsage wird nur lokal abgespielt. Um die ausgewählte Aufnahme ausdrücklich an die Mitspieler zu senden, wählst du als Host in der Leitstelle mit **C** den Firmenfunk. Öffne mit **V** das Spielnetz und sende mit **F**. Erneutes **F** stoppt die Übertragung.
+
+Die Dateien `Durchsage-1.wav` bis `Durchsage-4.wav` liegen neben dem lokalen Profil. Höchstdauer sechs Sekunden, 16 kHz, Mono, 16-Bit-PCM. Die Deaktivierung eines Auslösers löscht seine Aufnahme nicht. Übertrage nur Aufnahmen, für die du eine Freigabe hast.
 
 ## Öffentliches Verzeichnis
 
@@ -220,16 +263,34 @@ python Online/Server.py --bind 192.168.10.25 --lan --passwort Raum.txt --modus 2
 | --- | --- |
 | `--bind`, `--adresse` | Lokale Bindeadresse und optional abweichende erreichbare IPv4 in der Einladung. Bei `0.0.0.0` ist die Zieladresse erforderlich. |
 | `--minimum`, `--wartezeit`, `--bereit` | Ein bis drei aktive Gäste, 2 bis 120 Sekunden Wartezeit und auf Wunsch Bereitschaft aller Spieler. |
-| `--modus`, `--arena`, `--ki` | Modus und Arena von 0 bis 28, KI-Stufe von 0 bis 9. |
+| `--modus`, `--arena`, `--ki` | Modus von 0 bis 43, Arena von 0 bis 40 und KI-Stufe von 0 bis 14. |
 | `--leben`, `--sekunden` | 1 bis 9 Leben und 30 bis 180 Sekunden, soweit der Modus diese Regeln nutzt. |
 | `--teams`, `--gruppen` | Drei Angaben für P2 bis P4. A, B oder Minus für das Team und 0 bis 3 für die Gruppe. 0 bedeutet keine Gruppe. |
 | `--lan`, `--verzeichnis` | Optionale lokale Anzeige oder Veröffentlichung bei der angegebenen IPv4. Öffentlich gelistete Räume erlauben den Beitritt ohne privaten Raumcode. Ein konfiguriertes Passwort bleibt erforderlich. |
+| `--region` | Kennzahl von 0 bis 6. 0 steht für alle, 1 für Europa, 2 für Nordamerika, 3 für Südamerika, 4 für Asien, 5 für Ozeanien und 6 für Afrika. |
+| `--turnier` | Startet einen Firmenpokal mit 4, 8, 16 oder 32 Plätzen. |
+| `--nachruecken` | Füllt freie Plätze mit KI auf und erlaubt im regulären Spiel das Nachrücken während einer Runde. |
+| `--rangliste`, `--saison` | Pfad zur Wertungsdatei und optionaler Saisonname aus bis zu 20 ASCII-Buchstaben, Ziffern, Minus oder Unterstrich. |
 | `--tribuene` | Erlaubt den separaten Sprachkanal für zwei Zuschauer. |
 | `--einladung`, `--passwort` | Eigener Zielpfad für die Einladung und optional eine Datei mit dem zusätzlichen Passwort. |
 
 Auf dem dedizierten Server übernimmt die KI P1. Die Gast-PCs verwenden P2 bis P4. Der Server startet nach Erreichen der Bedingungen, übernimmt bei eindeutiger Wahl die abgestimmte Arena und öffnet nach dem Ergebnis erneut den Schichtplan. Der Firmenpokal verwendet den automatischen Turnierplan. Der Server hat keine lokale Profilablage oder Spieleroberfläche. Ein Hostwechsel ist dort nicht vorgesehen.
 
 Mit `python Online/Servertest.py` prüfst du lokal die Modi, das Verzeichnis, TLS, den Passwortschutz und die Wiederverbindung. Unter Windows kannst du zusätzlich `--spiel .\EPostChaos.exe` angeben, um den Spielclient mit dem dedizierten Server zu verbinden.
+
+### Turnier und Saison als Betreiber
+
+Ein Beispiel für einen lokalen Test mit einem Achter-Turnierbaum, Bereitschaft und eigener Saison ist
+
+```powershell
+python Online/Server.py --turnier 8 --minimum 2 --bereit --rangliste Wertung.json --saison Winter-2026 --region 1
+```
+
+Der Turnierplan verwendet 4, 8, 16 oder 32 Teilnehmer, die Duelle finden nacheinander statt. Der dedizierte Server bedient die klassischen Modi. Ein Spieler-PC hostet den gleichzeitigen Großkampf mit bis zu acht aktiven PCs.
+
+Der Ranglistenserver benötigt Schreibrechte für das gewählte lokale Datenverzeichnis. Beim ersten Start legt er neben der Datei einen zufälligen Schlüssel mit der Endung `.key` an. Schütze Daten und Schlüssel vor fremdem Zugriff und sichere beide gemeinsam. Benutze eine Ranglistendatei nur mit einer einzelnen laufenden Instanz. Bei geänderten Daten oder falschem Schlüssel stoppt der Server. Stelle in diesem Fall beide Dateien aus derselben vertrauenswürdigen Sicherung wieder her. Eine neue Saison startet über einen anderen Namen bei `--saison`. Wenn kein Name angegeben wird, verwendet der Server Jahr und Monat beim Start.
+
+Passwörter, Zugangsdateien, Spielereinladungen, Ranglisten und Schlüssel gehören in ein eigenes privates Datenverzeichnis außerhalb des Quellcodes und der Spielpakete. Die Wertungsdatei enthält Profilnamen und abgeleitete Spielerkennungen. Ein früherer, in sich gültiger Sicherungsstand kann von einem Betreiber erneut eingespielt werden. Der Integritätsschutz verhindert keine solchen Rücksetzungen.
 
 ## Optionales Relay für private Gruppen
 
@@ -257,6 +318,6 @@ Die [Vermittlung](../Online/Relay.py) ist ein separat gestartetes Python-Program
 
 5. Nach der Runde beendest du die Brücken und den Dienst mit **Strg + C**. Bewahre die Zugangsdateien außerhalb von Quellcode, Cloud-Ordnern und Release-Paketen auf. Starte für eine neue Gruppe einen neuen Dienst mit frischen Zugangsdateien. Bei einer kompromittierten Datei beende den Dienst sofort.
 
-Die Vermittlung koppelt maximal fünf Gastverbindungen an das lokale Spiel des Hosts. Der Betreiber sieht Netzwerkadressen, Zeit und Datenvolumen. Beim Host erscheinen alle vermittelten Gäste unter derselben lokalen Adresse. Eine IP-Sperre kann deshalb alle über diese Brücke trennen. Die LAN-Suche wird nicht weitergeleitet.
+Die Vermittlung koppelt maximal neun Gastverbindungen an das lokale Spiel des Hosts. Der Betreiber sieht Netzwerkadressen, Zeit und Datenvolumen. Beim Host erscheinen alle vermittelten Gäste unter derselben lokalen Adresse. Eine IP-Sperre kann deshalb alle über diese Brücke trennen. Die LAN-Suche wird nicht weitergeleitet.
 
 Zum lokalen Prüfen auf einem Entwicklungs-PC mit OpenSSL und Python dient `python Online/Relaytest.py`. Mit `--spiel .\EPostChaos.exe` laufen zusätzlich integrierte Spielprozesse über die Brücke. Dabei werden nur Loopback-Adressen verwendet.

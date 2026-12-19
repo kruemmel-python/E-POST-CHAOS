@@ -1,0 +1,5 @@
+Sprachlast,Messung,N,P50_ms,P95_ms,P99_ms,QueueMaxBytes,AudioLostKumuliert
+0,Eingabe,120,41.7951,42.9003,44.7064,555,0
+0,Zustand,120,83.4039,85.4816,87.946,555,0
+1,Eingabe,120,41.7468,42.5681,47.5353,555,0
+1,Zustand,120,83.1232,85.5056,90.0449,555,0

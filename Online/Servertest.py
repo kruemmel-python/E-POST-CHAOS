@@ -21,9 +21,9 @@ async def directory_probe():
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
         try:
             sock.setblocking(False)
-            tag = b"EPC9" + bytes([28, 28, 3]) + b"45678\x01"
+            tag = b"EP10" + bytes([43, 40, 7]) + b"45678\x01\x02\x03"
             await loop.sock_sendto(sock, tag, endpoint)
-            await loop.sock_sendto(sock, b"Q9" + bytes(30), endpoint)
+            await loop.sock_sendto(sock, b"QA" + bytes(30), endpoint)
             data, _ = await asyncio.wait_for(loop.sock_recvfrom(sock, 32), 2)
             if data != socket.inet_aton("127.0.0.1")+tag:
                 raise RuntimeError("Verzeichnis antwortet falsch")
@@ -35,20 +35,21 @@ async def directory_probe():
 def core_probe(args):
     room = Server.Room(args)
     core = room.core
-    if (core.cast, core.arenas, core.rules) != (33, 29, 29):
+    if (core.cast, core.arenas, core.rules) != (48, 41, 44):
         raise RuntimeError("Veralteter Spielkern")
     count = 0
     for i in range(core.rules):
-        args.modus = args.arena = i
-        args.ki = i % 10
+        args.modus = i
+        args.arena = i % core.arenas
+        args.ki = i % 15
         core.lobby(args)
-        core.lib.epc_seat(1, 32, 1)
+        core.lib.epc_seat(1, 47, 1)
         core.lib.epc_begin(900+i)
         for t in range(720):
             phase = core.lib.epc_step(2 if t % 100 < 15 else 1, 1, 1, 0)
             if t % 60 == 0:
                 packet = core.snapshot(1)
-                if packet[:5] != bytes([83, 9, phase, i, i]):
+                if packet[:5] != bytes([83, 10, phase, i, args.arena]):
                     raise RuntimeError(f"Falsches Netzbild bei Modus {i}")
                 count += 1
             if phase == 3:
@@ -57,7 +58,7 @@ def core_probe(args):
     for args.modus in (0, 9):
         core.lobby(args)
         lib = core.lib
-        lib.epc_seat(1, 32, 1)
+        lib.epc_seat(1, 47, 1)
         lib.epc_begin(982)
         if lib.epc_controllers(0) != 2:
             raise RuntimeError("Aktiver Fernplatz fehlt")
@@ -70,10 +71,24 @@ def core_probe(args):
         lib.epc_seat(1, -1, -1)
         if lib.epc_controllers(0) != 0:
             raise RuntimeError("Nach Abbruch fehlt die KI")
-        lib.epc_seat(1, 32, 1)
+        lib.epc_seat(1, 47, 1)
         if lib.epc_controllers(0) != 2:
             raise RuntimeError("Wiederherstellung des Spielplatzes fehlt")
     print("KI-Ersatz, Inaktivität und Rückkehr in Einzelkampf und Firmenpokal OK")
+    args.modus = 9
+    for size in (4,8,16,32):
+        core.lobby(args)
+        lib.epc_seat(1,47,1)
+        if not lib.epc_prepare(size, 0) or core.bracket()[0] != size:
+            raise RuntimeError("Fehler im dedizierten Turnierplan")
+    args.modus = 0
+    core.lobby(args)
+    lib.epc_seat(1,47,1)
+    lib.epc_prepare(0, 1)
+    lib.epc_begin(762)
+    if lib.epc_live_seat(3, 1)<0 or not lib.epc_controllers(0)&8 or lib.epc_live_seat(3, 1)>=0:
+        raise RuntimeError("Nachrücken in laufende Partie fehlgeschlagen")
+    print("Vier Turniergrößen und Nachrücken in einen freien KI-Platz OK")
 
 
 async def connect(port, pin):
@@ -110,7 +125,7 @@ async def network_probe(tmp, args, cert, pin, test):
     try:
         if test.spiel:
             path = tmp/"Server.tmp"
-            Server.write_invite(path, f"EPOST9|127.0.0.1|47931|{room.code}|{pin}")
+            Server.write_invite(path, f"EPOST10|127.0.0.1|47931|{room.code}|{pin}")
             env = dict(os.environ, EPOST_NET_TEST="Dediziert", APPDATA=str(tmp))
             env.pop("EPOST_TEST", None)
             app = await asyncio.create_subprocess_exec(str(test.spiel.resolve()), env=env, cwd=tmp,
@@ -127,16 +142,23 @@ async def network_probe(tmp, args, cert, pin, test):
             print(log)
             return
         r, w = await connect(port, pin)
-        send(w, b"EPOST9-" + room.code.encode())
+        send(w, b"EPOST10-" + room.code.encode())
         if await asyncio.wait_for(r.read(1), 3):
             raise RuntimeError("Passwort fehlt und Zugang wurde trotzdem gewährt")
         w.close()
         r, w = await connect(port, pin)
-        send(w, b"EPOST9-" + room.code.encode() + room.suffix)
+        send(w, b"EPOST10-" + room.code.encode() + room.suffix)
         ack = await receive(r, b"P")
         if len(ack)!=18 or ack[:2]!=b"P1":
             raise RuntimeError("Kein Spielplatz")
         send(w, b"UProbe")
+        send(w, b"I"+os.urandom(16).hex().encode())
+        if await receive(r,b"i") != b"i1":
+            raise RuntimeError("Saisonprofil nicht zugewiesen")
+        send(w, b"Z"+struct.pack("<BHHB", 6, 1279, 719, 47))
+        world = await receive(r,b"Z")
+        if world[7:13] != struct.pack("<BHHB", 6, 1279, 719, 47):
+            raise RuntimeError("Weltposition falsch übermittelt")
         send(w, b"C\x20")
         send(w, b"A\x01")
         while (await receive(r, b"S"))[2] == 0:
@@ -163,14 +185,40 @@ async def network_probe(tmp, args, cert, pin, test):
                 raise value
 
 
+def score_probe(tmp):
+    ledger = tmp/"Saison.dat"
+    season = Server.Ledger(ledger, "Test-1")
+    a = season.enroll(os.urandom(16).hex().encode())
+    b = season.enroll(os.urandom(16).hex().encode())
+    if not a or not b or season.enroll(b"kurz"):
+        raise RuntimeError("Fehler bei der Identitätsprüfung")
+    season.finish({a:b"Max", b:b"Eva"}, b)
+    season.finish({a:b"Max", b:b"Eva"}, "", True)
+    again = Server.Ledger(ledger, "Test-1")
+    if again.data["Test-1"][b] != ["Eva",2,1,4] or again.data["Test-1"][a][3] != 1:
+        raise RuntimeError("Saisonpunkte fehlerhaft")
+    if Server.Ledger(ledger,"Test-2").packet()[-1] != 0:
+        raise RuntimeError("Saisons nicht getrennt")
+    altered = ledger.read_bytes().replace(b"Eva",b"Uta")
+    ledger.write_bytes(altered)
+    try:
+        Server.Ledger(ledger,"Test-1")
+    except ValueError:
+        print("Saisonwertung, getrennter Saisonstart und Ablehnung veränderter Stände OK")
+    else:
+        raise RuntimeError("Veränderter Saisonstand irrtümlich akzeptiert")
+
+
 async def run(test):
     await directory_probe()
     args = Server.options().parse_args(["--kern", str(test.kern), "--wartezeit", "2", "--bereit"])
     core_probe(args)
     args.modus = 0
-    args.arena = 28
+    args.arena = 40
     with tempfile.TemporaryDirectory() as folder:
         root = Path(folder)
+        score_probe(root)
+        args.rangliste = root/"Rangliste.dat"
         if not test.spiel:
             args.passwort = root/"Passwort"
             args.passwort.write_bytes(os.urandom(8).hex().encode())

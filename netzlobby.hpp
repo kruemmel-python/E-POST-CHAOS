@@ -10,6 +10,7 @@ void closeExtras(){
 void extras(){
     if(pane!=Pane::Connection){closeExtras();return;}
     message.clear();confirmOpen=false;confirmKick=-1;
+    if(inRoom()&&(large||myVoiceId()>=6)){openLeague();return;}
     if(inRoom()){pane=Pane::Roster;member=host()?1:0;return;}
     if(state!=Off||!init())return;
     pane=Pane::Directory;inBook=false;selected=0;
@@ -18,6 +19,7 @@ void extras(){
 }
 void directoryKey(SDL_Keycode k){
     auto& list=inBook?saved:found;
+    if(k==SDLK_G){region=(region+1)%7;found.clear();selected=queryOffset=0;message="Region   /   "+zones[region];return;}
     if(k==SDLK_TAB||k==SDLK_RIGHT||k==SDLK_LEFT){
         inBook=!inBook;selected=0;message.clear();return;
     }
@@ -55,7 +57,7 @@ void localReport(){
     auto file=saveFile.parent_path()/"Meldungen.txt";
     std::ofstream out(file,std::ios::app);
     out<<stamp.wYear<<'-'<<stamp.wMonth<<'-'<<stamp.wDay<<" UTC "<<stamp.wHour<<':'<<stamp.wMinute
-       <<"  EPC9  "<<channelName(member)<<"  "<<roles[slot[member]].name<<"  "
+       <<"  EPC10  "<<channelName(member)<<"  "<<roles[slot[member]].name<<"  "
        <<rules[opt.rule]<<"  "<<stages[opt.stage]<<"  Szene "<<scene<<"  Frame "<<frame<<'\n';
     out.close();
     message=out?"Meldung lokal in Meldungen.txt gespeichert. Zum Teilen selbst ergänzen.":"Meldung konnte nicht gespeichert werden.";
@@ -72,7 +74,7 @@ void manage(int target){
     message="Der Platz ist nicht online.";
 }
 void rosterKey(SDL_Keycode k){
-    bool voting=scene==Lobby&&!viewer;
+    bool voting=scene==Lobby&&!viewer&&!gross::active()&&myVoiceId()<4;
     int me=myVoiceId();
     if(k!=SDLK_P)confirmOpen=false;
     if(k!=SDLK_B&&k!=SDLK_7&&k!=SDLK_8)confirmKick=-1;
@@ -110,6 +112,7 @@ void rosterKey(SDL_Keycode k){
 }
 void extrasKey(SDL_Keycode k){
     if(k==SDLK_ESCAPE||k==SDLK_F5||k==SDLK_L||k==SDLK_SPACE){closeExtras();return;}
+    if(pane==Pane::League){leagueKey(k);return;}
     if(pane==Pane::Office){officeKey(k);return;}
     if(pane==Pane::Directory)directoryKey(k);
     else rosterKey(k);
@@ -120,7 +123,7 @@ void optionTile(int index,int total,int y,string text,bool on=false){
     label(text,x+width/2,y+20,18,on?ink:milk,1,0,width-32);
 }
 void drawDirectory(){
-    label("SERVERBROWSER",640,105,47,milk);
+    label("SERVERBROWSER     /     G   "+zones[region],640,105,39,milk);
     optionTile(0,3,155,"TAB    Räume   /   "+to_string(found.size()),!inBook);
     optionTile(1,3,155,"TAB    Freunde   /   "+to_string(saved.size()),inBook);
     optionTile(2,3,155,watchOnly?"Z    Zuschauen":"Z    Mitspielen",watchOnly);
@@ -176,7 +179,7 @@ void drawRoster(){
     if(!viewer){
         if(scene==Lobby){
             optionTile(0,4,524,"Q    Arena −");optionTile(1,4,524,"Tab    Arena +");
-            optionTile(2,4,524,host()?"R    Bereitpflicht":"R    Bereit",host()?requireReady:members.prepared[myVoiceId()]);
+            optionTile(2,4,524,host()?"R    Bereitpflicht":"R    Bereit",host()?requireReady:(myVoiceId()>=0&&myVoiceId()<4&&members.prepared[myVoiceId()]));
             optionTile(3,4,524,host()?"Enter    Wahl übernehmen":requireReady?"Bereitpflicht aktiv":"Freier Start",requireReady);
         }
         optionTile(0,5,577,"↓    Leiser");optionTile(1,5,577,"↑    Lauter");optionTile(2,5,577,"S    Stumm");
@@ -189,6 +192,7 @@ void drawRoster(){
     }else optionTile(0,1,577,"M    Lokal melden");
 }
 void extrasMouse(float x,float y){
+    if(pane==Pane::League){leagueClick(x,y);return;}
     if(pane==Pane::Office){officeClick(x,y);return;}
     if(x<80||x>=1200)return;
     int col3=int((x-80)*3/1120),col4=int((x-80)/280),col5=int((x-80)/224);

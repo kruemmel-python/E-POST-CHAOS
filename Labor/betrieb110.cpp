@@ -48,7 +48,7 @@ int main(){
     firm::data.tasks[3]=firm::data.tasks[5]=1;now.wDay=6;firm::calendar(now);
     check(!firm::data.tasks[3]&&!firm::data.tasks[5],"Montag");
     now.wMonth=12;firm::calendar(now);check(!firm::season.empty(),"Winter");
-    for(int i=0;i<132;i++)firm::data.count[i]=1;
+    for(int i=0;i<castSize*4;i++)firm::data.count[i]=1;
     for(int i=0;i<castSize;i++)check(firm::copies(i)==4,"Karten");
     firm::data.count[0]=7;firm::data.count[131]=0;check(firm::trade(131)&&!firm::duplicate()&&!firm::trade(131),"Tausch");
     hub::open(24);selection=131;shot("Album");check(firm::store(),"Firma speichern");
