@@ -3,6 +3,31 @@
 int row=0,deck=1;
 string titles[]={"Schichtplan","Spielregeln","Werkstatt","Stempelpass"};
 Layout backup;
+std::array<int,4> backupTools;
+Options priorRules;
+int priorModes[4]{};
+string planMessage;
+void transferPlan(bool receive){
+    if(saveFile.empty())return;
+    auto path=saveFile.parent_path()/"Arena.epc";
+    planMessage="Übertragung fehlgeschlagen";
+    if(receive){
+        std::error_code ec;
+        if(std::filesystem::file_size(path,ec)>1024||ec)return;
+        std::ifstream in(path);Layout d;std::array<int,4> a;string tag;
+        if(!(in>>tag)||tag!="EPC_ARENA_1")return;
+        for(auto& b:d)if(!(in>>b.x>>b.y>>b.w))return;
+        for(int& v:a)if(!(in>>v))return;
+        if(!usable(d)||!toolsOK(a)||in>>tag)return;
+        workshop=d;workshopTools=a;planMessage="Import geprüft   /   Enter zum Speichern";
+    }else if(usable(workshop)){
+        std::ofstream out(path);
+        out<<"EPC_ARENA_1 ";
+        for(auto b:workshop)out<<b.x<<" "<<b.y<<" "<<b.w<<" ";
+        for(auto v:workshopTools)out<<v<<" ";
+        out.close();if(out)planMessage="Arena.epc gespeichert   /   F öffnet Ordner";
+    }
+}
 void openPage(int n);
 int pending=0;
 bool naming=false;
@@ -22,10 +47,21 @@ void planKey(SDL_Keycode k){
         if(k==SDLK_ESCAPE)stopName();
         if(k==SDLK_RETURN&&!draftName.empty()&&validName(draftName)){
             auto old=q.name;q.name=draftName;stopName();
-            auto temp=workshop;workshop=backup;saveBook();workshop=temp;
+            auto temp=workshop;auto tools=workshopTools;workshop=backup;workshopTools=backupTools;saveBook();workshop=temp;workshopTools=tools;
             if(saveFailed)q.name=old;
         }
         return;
+    }
+    planMessage.clear();
+    if(k==SDLK_B)workshopTools[0]=(workshopTools[0]+1)%13;
+    if(k==SDLK_P)workshopTools[1]=(workshopTools[1]+1)%4;
+    if(k==SDLK_G)workshopTools[2]=(workshopTools[2]+1)%4;
+    if(k==SDLK_J)workshopTools[3]=(workshopTools[3]+1)%10;
+    if(k==SDLK_X||k==SDLK_I)transferPlan(k==SDLK_I);
+    if(k==SDLK_F&&!saveFile.empty())ShellExecuteW(nullptr,L"open",saveFile.parent_path().c_str(),nullptr,nullptr,SW_SHOW);
+    if(k==SDLK_T&&usable(workshop)&&!online::inRoom()){
+        priorRules=opt;std::copy_n(mode,4,priorModes);testBench=true;
+        opt.stage=6;opt.rule=Classic;opt.hazards=true;cpuShow=false;mode[0]=1;mode[1]=3;mode[2]=mode[3]=0;page=0;begin();return;
     }
     if(k==SDLK_ESCAPE){if(pending)pending=0;else openPage(0);return;}
     if(k==SDLK_DELETE&&!q.name.empty()){pending=2;return;}
@@ -33,38 +69,45 @@ void planKey(SDL_Keycode k){
         if(!pending&&!q.name.empty()){pending=1;return;}
         auto previous=q;
         if(pending==2){
-            q={};auto temp=workshop;workshop=backup;saveBook();workshop=temp;
+            q={};auto temp=workshop;auto tools=workshopTools;workshop=backup;workshopTools=backupTools;saveBook();workshop=temp;workshopTools=tools;
             if(saveFailed)q=previous;
             pending=0;return;
         }
         if(!usable(workshop)){pending=3;return;}
         if(q.name.empty())q.name="Bühne "+to_string(selectedPlan+1);
-        q.platforms=workshop;saveBook();
+        q.platforms=workshop;q.tools=workshopTools;saveBook();
         if(saveFailed){q=previous;pending=0;return;}
-        backup=workshop;opt.stage=6;openPage(0);info("Bühne gespeichert und gewählt");return;
+        backup=workshop;backupTools=workshopTools;opt.stage=6;openPage(0);info("Bühne gespeichert und gewählt");return;
     }
     pending=0;
     if(k>=SDLK_1&&k<=SDLK_5)selectedPlan=int(k-SDLK_1);
-    if(k==SDLK_L&&!q.name.empty())workshop=q.platforms;
+    if(k==SDLK_L&&!q.name.empty()){workshop=q.platforms;workshopTools=q.tools;}
     if(k==SDLK_N&&!q.name.empty()){
         draftName.clear();naming=true;if(win)SDL_StartTextInput(win);
     }
 }
 
 void openPage(int n){
-    if(page==2&&n!=2)workshop=backup;
-    if(page!=2&&n==2)backup=workshop;
+    if(page==2&&n!=2){workshop=backup;workshopTools=backupTools;}
+    if(page!=2&&n==2){backup=workshop;backupTools=workshopTools;planMessage.clear();}
     stopName();pending=0;page=n;until=0;tone(385,570,.07f);
 }
 void adjust(int d){
     if(row==0)opt.rule=(opt.rule+RuleCount+d)%RuleCount;
     if(row==1&&opt.rule==Tour)opt.hardTour=!opt.hardTour;
-    if(row==1&&opt.rule!=Tour)opt.stage=(opt.stage+7+d)%7;
+    if(row==1&&opt.rule!=Tour)opt.stage=(opt.stage+arenaCount+d)%arenaCount;
     if(row==2)opt.lives=1+(opt.lives+4+d)%5;
     if(row==3)opt.seconds=30+(opt.seconds-30+180+d*30)%180;
-    if(row==4)opt.difficulty=(opt.difficulty+3+d)%3;
+    if(row==4){
+        constexpr int levels[]={3,0,4,1,5,2,6};
+        int pos=0;while(pos<6&&levels[pos]!=opt.difficulty)++pos;
+        opt.difficulty=levels[(pos+7+d)%7];
+    }
     if(row==5)opt.frequency=(opt.frequency+3+d)%3;
-    if(row==6)opt.chaos=!opt.chaos;
+    if(row==6){
+        int n=(opt.chaos?(opt.expanded?2:1):0);n=(n+d+3)%3;
+        opt.chaos=n!=0;opt.expanded=n==2;opt.eventPick=-1;
+    }
     if(row==7)opt.gravity=(opt.gravity+3+d)%3;
     if(row==8)opt.music=!opt.music;
     tone(292,460,.07f);
@@ -85,6 +128,7 @@ void pageKey(SDL_Keycode k){
         openPage(0);return;
     }
     if(page==1){
+        if(k==SDLK_G)opt.hazards=!opt.hazards;
         if(k==SDLK_UP||k==SDLK_W)row=(row+8)%9;
         if(k==SDLK_DOWN||k==SDLK_S)row=(row+1)%9;
         if(k==SDLK_RIGHT||k==SDLK_D||k==SDLK_SPACE)adjust(1);
@@ -109,8 +153,8 @@ void optionsPage(){
     const string freq[]={"Aus","Normal","Häufig"},grav[]={"Mond","Normal","Schwer"};
     const string names[]={"Modus","Arena","Leben","Zeitlimit","Computer","Gegenstände","Ereignisse","Schwerkraft","Musik"};
     const string values[]={rules[opt.rule],opt.rule==Tour?(opt.hardTour?"1 Leben":"Standard"):stages[opt.stage],to_string(opt.lives),durationText(opt.seconds*60),
-        difficultyName[opt.difficulty],freq[opt.frequency],opt.chaos?"An":"Aus",grav[opt.gravity],opt.music?"An":"Aus"};
-    const string hints[]={"Wähle einen von neun Spielmodi.",opt.rule==Tour?"Einsatz 5 gegen Stefan mit drei Leben oder als Ein-Leben-Challenge.":taglines[opt.stage],
+        difficultyName[opt.difficulty],freq[opt.frequency],opt.chaos?(opt.expanded?"Alle 30":"Klassisch"):"Aus",grav[opt.gravity],opt.music?"An":"Aus"};
+    const string hints[]={"Wähle einen Modus mit den Pfeiltasten.",opt.rule==Tour?"Einsatz 5 gegen Stefan mit drei Leben oder als Ein-Leben-Challenge.":taglines[opt.stage],
         "Gilt im Einzel-, Team-, Boss- und Endloskampf.","Zeitvertrag, Portojagd und Express-Check nutzen die Uhr.",
         "Bestimmt Reaktion, Blocken und Stärke des Chefs.","Häufigkeit der zufälligen Lieferungen.",
         "Aktiviert Papierstau, Schichtwechsel und mehr.","Verändert Sprunghöhe und Falltempo.","Originale elektronische Schichtmusik."};
@@ -138,11 +182,11 @@ void optionsPage(){
     }
     actor(slot[0],770,361,.86f,1,0,0,0,false,true);
     if(opt.rule!=Targets)actor(opt.rule==Chief?3:slot[1],1067,361,opt.rule==Chief?1.32f:.86f,-1,0,0,0,false,true);
-    label(rules[opt.rule],924,438,47,gold);
+    label(rules[opt.rule],924,438,47,gold,0,0,590);
     label(goals[opt.rule],924,492,19,milk,1,0,582);
     string seats=solo(opt.rule)?"Solo   /   Platz 1":opt.rule==Chief?"1 bis 4 gemeinsam":opt.rule==Teams?"Team A   P1 + P3      Team B   P2 + P4":"2 bis 4 Plätze";
     stripe(695,523,447,45,ink);label(seats,925,545,18,c,1);
-    label(hints[row],640,627,21,gold,1);
+    label(hints[row],457,627,19,gold,1,0,810);label(opt.hazards?"G   Gefahren an":"G   Gefahren aus",1078,627,18,milk,1);
     label("↑ ↓   Regel        ← →   Ändern        TAB   Seiten        ENTER   Zum Schichtplan",640,678,21,milk,1);
 }
 void builder(){
@@ -161,20 +205,22 @@ void builder(){
         label(i?to_string(i):"BASIS",a.x+a.w/2,a.y+12,17,ink,1);
         if(i==deck)actor(slot[0],a.x+a.w/2,a.y,.81f,1,0,0,0);
     }
+    const string move[]={"fest","seitlich","auf und ab","Kreis"},trap[]={"keine","Wagen","Papier","Hitze"};
+    label("B   "+stages[6+workshopTools[0]]+"      P   "+move[workshopTools[1]]+"      G   "+trap[workshopTools[2]]+"      J   Song "+to_string(workshopTools[3]+1)+"       T   Proberunde       X / I   Export / Import",640,586,17,pale,1,0,1190);
     label("Leertaste   Wählen       Pfeile   Verschieben       Q / E   Breite       R   Zurücksetzen",640,620,20,milk,1);
     label("1–5  Platz     L  Laden     N  Umbenennen     Entf  Löschen     Enter  Speichern und spielen",640,657,19,gold,1);
     string status=naming?"Neuer Name   "+draftName+"_    Enter bestätigen":pending==2?"Bühne löschen? Enter bestätigt, Esc bricht ab":
         pending==1?"Platz überschreiben? Enter bestätigt, Esc bricht ab":saveFailed?"Speichern fehlgeschlagen. Profil prüfen.":
         !usable(workshop)?"Plattformen zu weit auseinander oder überlappend":"Werkstatt   /   Plattform "+to_string(deck);
-    label(status,640,693,18,milk,1);
+    label(planMessage.empty()?status:planMessage,640,693,18,milk,1);
 }
 void passport(){
     header();auto a=records;
     label("STEMPELPASS",640,138,55,gold);
     const string names[]={"Eingestempelt","Rausschmeißer","Chefbezwinger","Expresskraft","Schichtheld","Karrieresprung","Portokönig","Multitalent","Außendienst"};
-    const string hints[]={"1 Runde beendet","10 K. o.","1 Chef besiegt","Alle 10 Ziele","5 in Dauerschicht","Karriere geschafft","8 Marken in einer Runde","Alle 11 Figuren","6 Arenen gespielt"};
+    const string hints[]={"1 Runde beendet","10 K. o.","1 Chef besiegt","Alle 10 Ziele","5 in Dauerschicht","Karriere geschafft","8 Marken in einer Runde","11 Figuren","6 Arenen gespielt"};
     int scores[]={a.rounds,a.kos,a.chiefs,a.targetTime?1:0,a.wave,a.cups,a.stamps,std::popcount(unsigned(a.heroes)),std::popcount(unsigned(a.arenas))};
-    int needs[]={1,10,1,1,5,1,8,castSize,6};
+    int needs[]={1,10,1,1,5,1,8,11,6};
     for(int i=0;i<9;i++){
         float x=55+(i%3)*397,y=202+(i/3)*130;
         bool got=scores[i]>=needs[i];C c=got?gold:0x434a69;
@@ -204,7 +250,9 @@ void extraClick(float x,float y,int button){
         editDeck(int(x-workshop[deck].x-workshop[deck].w/2),int(y-workshop[deck].y),0);
     }else if(y>630||page==3)pageKey(SDLK_RETURN);
 }
+namespace modi{bool result();}
 void resultScreen(){
+    if(modi::result())return;
     string title=winner<0?"GLEICHSTAND!":"P"+to_string(winner+1)+"  "+roles[p[winner].k].name+" GEWINNT!";
     if(rule==Teams&&winner>=0)title=team(winner)?"TEAM B GEWINNT!":"TEAM A GEWINNT!";
     if(rule==Targets)title=winner<0?"FRIST VERPASST!":"EXPRESS GELIEFERT!";
@@ -221,7 +269,7 @@ void resultScreen(){
         personnel::pose(p[winner].k,640,265,1.61f+.26f*zoom,outfit(winner));
     }else {star(640,177,106,red,11,t*.15f);envelope(640,177,103);}
     poster(title,640,289,57,milk,-3);
-    string line=winner>=0?roles[p[winner].k].quote:"Morgen ist auch noch eine Schicht.";
+    string line=winner>=0?wardrobe::lineFor(p[winner].k):"Morgen ist auch noch eine Schicht.";
     if(winner>=0&&(outfit(winner)&2))line=personnel::sayings[p[winner].k];
     if(rule==Chief)line=winner>=0?"Der Chef macht jetzt Pause.":"Urlaub abgelehnt!";
     if(rule==Targets)line=to_string(run.count)+" / 10 Briefe   •   "+durationText(frame);
@@ -229,12 +277,12 @@ void resultScreen(){
     if(viewOptions.value[0]&&!radio::caption.empty()&&!solo(opt.rule)&&rule!=Teams&&
         (winner<0||!(outfit(winner)&2)))line=radio::caption;
     if(rule==Teams)line=winner<0?"Gleiche Bilanz.":"Gemeinsam ausgestempelt!";
-    label(line,640,353,22,gold,1);
+    label(line,640,353,22,gold,1,0,1080);
     int n=0,j=0;for(auto& f:p)n+=f.mode!=0;
     for(int i=0;i<4;i++)if(p[i].mode){
         float x=640+(j++-(n-1)*.5f)*298;
         auto a=run.stats[i];stripe(x-141,391,272,128,ink);box(x-127,391,264,5,tags[i]);
-        label("P"+to_string(i+1)+"  "+roles[p[i].k].name,x,420,23,tags[i],1);
+        label("P"+to_string(i+1)+"  "+wardrobe::nameFor(p[i].k),x,420,23,tags[i],1,0,245);
         label(to_string(a.kos)+" K. o.   /   "+to_string(a.falls)+" Abstürze",x,455,17,milk,1);
         label(rule==Collect||rule==Clocked?to_string(a.points)+" Punkte":to_string(a.hits)+" Treffer",x,491,21,gold,1);
     }

@@ -1,0 +1,67 @@
+EPOST_BOOK_3
+8 1 1 600 0 1 0 512 127
+6 9 1 1 1 1 0 0
+172 936 535
+315 247 409
+753 227 409
+531 218 292
+"Bühne 1"
+172 936 535
+315 247 409
+753 227 409
+531 218 292
+""
+172 936 535
+300 227 409
+753 227 409
+531 218 292
+""
+172 936 535
+300 227 409
+753 227 409
+531 218 292
+""
+172 936 535
+300 227 409
+753 227 409
+531 218 292
+""
+172 936 535
+300 227 409
+753 227 409
+531 218 292
+KURS 0
+KLAUS.stempel 0 0
+KLAUS.technik 0 0
+KLAUS.meister 0 0
+TORSTEN.stempel 0 0
+TORSTEN.technik 0 0
+TORSTEN.meister 0 0
+KERSTIN.stempel 0 0
+KERSTIN.technik 0 0
+KERSTIN.meister 0 0
+STEFAN.stempel 0 0
+STEFAN.technik 0 0
+STEFAN.meister 0 0
+INGO.stempel 0 0
+INGO.technik 0 0
+INGO.meister 0 0
+RITA.stempel 0 0
+RITA.technik 0 0
+RITA.meister 0 0
+LUTZ.stempel 0 0
+LUTZ.technik 0 0
+LUTZ.meister 0 0
+BIRGIT.stempel 0 0
+BIRGIT.technik 0 0
+BIRGIT.meister 0 0
+DIETER.stempel 0 0
+DIETER.technik 0 0
+DIETER.meister 0 0
+ALEX.stempel 0 0
+ALEX.technik 0 0
+ALEX.meister 0 0
+RALF.stempel 0 0
+RALF.technik 0 0
+RALF.meister 0 0
+END

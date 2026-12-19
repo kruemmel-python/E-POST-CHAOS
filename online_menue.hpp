@@ -8,11 +8,12 @@ bool voiceActive(){
     return false;
 }
 void voiceBar(float x,float y,float width){
+    if(viewer)return;
     auto now=SDL_GetTicks();
     bool sending=voice::sending();
     string names;
     for(int i=0;i<4;i++)if(voice::players[i].activeUntil>now)names+="   "+channelName(i);
-    string text=!voice::enabled?"F9   SPRACHCHAT AUS":sending?"DU SENDEST"+names:
+    string text=teamOnly&&!inTeamGame()?"Teamkanal pausiert":!voice::enabled?"F9   SPRACHCHAT AUS":sending?"DU SENDEST"+names:
         now<voice::errorUntil?voice::failure:!names.empty()?"SPRACHE"+names:
         host()&&!people()?"Warte auf Gäste":voice::automatic?(voice::microphone?"AUTO   /   Mikrofon bereit":"AUTO   /   pausiert"):
         bindings::ptt()+" halten   /   Sprechen";
@@ -54,8 +55,10 @@ void roomAudio(){
         label(channelName(i)+"   /   "+status,x+112,488,19,active?ink:present?milk:pale,1);
     }
 }
+#include "netzlobby.hpp"
 void show(){
-    if(!client()&&scene!=Lobby)return;
+    if(!client()&&!host()&&scene!=Lobby)return;
+    closeExtras();
     if(page)openPage(0);
     focus=0;message.clear();panel=true;
 }
@@ -70,6 +73,14 @@ void activate(){
     join();
 }
 void key(SDL_Keycode k){
+    if(retryAt){if(k==SDLK_ESCAPE||k==SDLK_F5){leave();panel=false;}return;}
+    if(pane!=Pane::Connection){extrasKey(k);return;}
+    if(k==SDLK_SPACE||k==SDLK_L){extras();return;}
+    if(k==SDLK_Z&&state==Off){watchOnly=!watchOnly;return;}
+    if(k==SDLK_F&&(state==Off||state==Guest)){bookmark(address);if(state==Guest)info(message);return;}
+    if(host()&&k==SDLK_K){
+        SDL_SetClipboardText(invitation(true).c_str());info("Relay-Einladung für lokale Gast-Brücke kopiert");return;
+    }
     if(host()&&k==SDLK_C&&!addresses.empty()){
         SDL_SetClipboardText(invitation().c_str());info("Einladung kopiert");return;
     }
@@ -82,8 +93,8 @@ void key(SDL_Keycode k){
             return;
         }
     }
-    if(inRoom()&&k==SDLK_5){voice::changeMode();return;}
-    if(inRoom()&&k==SDLK_6){voice::sensitivity=(voice::sensitivity+1)%3;return;}
+    if(inRoom()&&!viewer&&k==SDLK_5){voice::changeMode();return;}
+    if(inRoom()&&!viewer&&k==SDLK_6){voice::sensitivity=(voice::sensitivity+1)%3;return;}
     if(inRoom()&&k>=SDLK_1&&k<=SDLK_4){mutePlayer(k-SDLK_1);return;}
     if(k==SDLK_ESCAPE||k==SDLK_F5){
         if(state==Connecting||state==Joining)leave();
@@ -95,9 +106,9 @@ void key(SDL_Keycode k){
     if(k==SDLK_RETURN||k==SDLK_KP_ENTER){activate();return;}
     if(state!=Off)return;
     if(k==SDLK_H){startHost();return;}
-    if(k==SDLK_B){expectedPin.clear();focus=1;return;}
+    if(k==SDLK_B){publicJoin=false;expectedPin.clear();focus=1;return;}
     if(focus!=1&&focus!=2)return;
-    expectedPin.clear();
+    expectedPin.clear();publicJoin=false;
     string& field=focus==1?address:code;
     if(k==SDLK_BACKSPACE&&!field.empty())field.pop_back();
     if(k==SDLK_DELETE)field.clear();
@@ -115,9 +126,16 @@ void key(SDL_Keycode k){
 }
 void mouse(float x,float y){
     if(y<95&&x>1030){key(SDLK_ESCAPE);return;}
-    if(host()&&y>=171&&y<265){key(x>870?SDLK_RIGHT:SDLK_C);return;}
+    if(retryAt)return;
+    if(pane!=Pane::Connection){extrasMouse(x,y);return;}
+    if(y>=620&&y<661&&x>=80&&x<1200){
+        if(state==Off)key(x<453?SDLK_L:x<827?SDLK_Z:SDLK_F);
+        else if(inRoom())key(host()||x<640?SDLK_L:SDLK_F);
+        return;
+    }
+    if(host()&&y>=171&&y<265){key(x>791?SDLK_RIGHT:x>570?SDLK_K:SDLK_C);return;}
     if(inRoom()){
-        if(y>=380&&y<=417){
+        if(!viewer&&y>=380&&y<=417){
             if(x>=568&&x<=836)voice::toggle();
             if(x>=842&&x<=1111)voice::cycleVolume();
         }
@@ -125,7 +143,7 @@ void mouse(float x,float y){
             if(x>=172&&x<=545)key(SDLK_5);
             if(x>=548&&x<=893)key(SDLK_6);
         }
-        if(y>=468&&y<=510&&x>=173&&x<1113)mutePlayer(int((x-173)/235));
+        if(!viewer&&y>=468&&y<=510&&x>=173&&x<1113)mutePlayer(int((x-173)/235));
         if(y>=552&&y<=606&&x>=226&&x<1050){focus=x>640;activate();}
         return;
     }
@@ -143,14 +161,16 @@ void draw(){
     stripe(31,28,234,44,gold);label("E-POST   /   ONLINE",151,49,20,ink,1);
     stripe(798,28,229,44,0x353b5d);label("O   Einstellungen",918,49,19,milk,1);
     label("ESC   Zurück",1146,52,19,milk,1);
-    label(host()?"DEIN RAUM":state==Guest?"VERBUNDEN":"ONLINE-SCHICHT",640,99,59,milk);
+    if(pane==Pane::Directory){drawDirectory();return;}
+    if(pane==Pane::Roster){drawRoster();return;}
+    label(host()?(listed?"DEIN RAUM   /   OFFEN":"DEIN RAUM"):state==Guest?"VERBUNDEN":"ONLINE-SCHICHT",640,99,59,milk);
     if(state==Off){
         box(91,171,518,358,0x303451);box(643,171,544,358,0x303451);
         label("Raum eröffnen",350,222,31,gold,1);
         stripe(152,285,387,61,focus==0?gold:0x444966);
         label("H   Auf diesem PC hosten",350,314,22,focus==0?ink:milk,1);
         label("Der Host bestimmt Modus und Arena.",350,393,19,milk,1);
-        label("Bis zu drei Gäste auf P2 bis P4.",350,431,18,pale,1);
+        label("Drei Gäste und zwei Zuschauerplätze.",350,431,18,pale,1);
         label("Strg + V   Einladung einfügen",350,465,18,pale,1);
         label("B   Beitreten",915,209,27,gold,1);
         for(int i=1;i<=2;i++){
@@ -165,8 +185,8 @@ void draw(){
         stripe(705,432,412,60,focus==3?gold:red);label("VERBINDEN",916,461,24,focus==3?ink:milk,1);
     }else{
         box(149,171,982,368,0x303451);
-        label(host()?"C   Einladung kopieren    /    →   Adresse wechseln":address,640,197,20,pale,1);
-        label(host()?(addresses.empty()?localIPs:addresses[chosenIP]):state==Guest?"DEIN PLATZ   P"+to_string(seat+1):"Verbindung wird aufgebaut …",640,235,30,milk,1,0,916);
+        label(host()?"C   Einladung kopieren    /    K   Relay-Einladung    /    →   Adresse wechseln":address,640,197,20,pale,1);
+        label(host()?(addresses.empty()?localIPs:addresses[chosenIP]):viewer?"TRIBÜNE":state==Guest?"DEIN PLATZ   P"+to_string(seat+1):"Verbindung wird aufgebaut …",640,235,30,milk,1,0,916);
         if(host()){
             stripe(388,267,493,50,ink);label("CODE    "+code,641,291,32,gold,1);
             label(roomPin,640,343,17,milk,1,0,939);
@@ -176,9 +196,10 @@ void draw(){
             label("Nur bei identischer Anzeige J drücken. Esc bricht ab.",640,420,19,gold,1);
         }else if(state==Guest){
             label(watching()?"Du schaust zu":"Du spielst mit Tastatur 1 oder Pad 1",640,286,23,gold,1);
-            label("Im Schichtplan mit ↑ und ↓ deine Figur wählen. Der Host startet.",640,337,18,milk,1);
+            label(viewer?"Passiver Platz ohne Sprachchat und Eingaben":"Im Schichtplan mit ↑ und ↓ deine Figur wählen. Der Host startet.",640,337,18,milk,1);
         }
-        if(inRoom())roomAudio();
+        if(inRoom()&&!viewer)roomAudio();
+        if(viewer)label("Unter L siehst du Figuren, Abstimmung und Verbindungszeiten.",640,425,22,pale,1);
         int row=inRoom()?552:476;
         for(int i=0;i<2;i++){
             stripe(226+i*426,row,391,54,focus==i?gold:ink);
@@ -186,7 +207,15 @@ void draw(){
         }
     }
     if(!inRoom())label(message.empty()?"↑ ↓   Auswahl     ENTER   Bestätigen     ENTF   Feld leeren":message,640,580,21,gold,1,0,1100);
-    label("Direktverbindung   /   TCP 47931   /   IPv4     •     Für vertrauenswürdige Mitspieler im LAN oder VPN",640,642,19,milk,1);
-    label("TLS 1.3 für Spiel und Sprache   •   Einladung privat teilen   •   Keine automatische Routerfreigabe",640,682,17,pale,1);
+    if(state==Off&&!retryAt){
+        optionTile(0,3,620,"L    LAN & Freunde");
+        optionTile(1,3,620,watchOnly?"Z    Zuschauen":"Z    Mitspielen",watchOnly);
+        optionTile(2,3,620,"F    Adresse speichern");
+    }else if(inRoom()){
+        optionTile(0,host()?1:2,620,"L    Raum, Team & Abstimmung",true);
+        if(!host())optionTile(1,2,620,"F    Adresse speichern");
+    }
+    bool feedback=inRoom()&&t<until&&!notice.empty();
+    label(feedback?notice:"TLS 1.3   /   TCP 47931   •   Einladung privat teilen   •   LAN-Freigabe nur in vertrauten Netzen",640,687,17,feedback?gold:pale,1,0,1100);
 }
 }

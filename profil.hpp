@@ -1,7 +1,7 @@
 #pragma once
 #include <iomanip>
 #include <sstream>
-struct Plan {string name;Layout platforms=presets[0];};
+struct Plan {string name;Layout platforms=presets[0];std::array<int,4> tools{};};
 struct Checkpoint {int next=0,hero=0;Options rules;};
 std::array<Plan,5> plans;
 Checkpoint progress;
@@ -31,6 +31,9 @@ bool usable(const Layout& l){
             l[j].x-l[i].x-l[i].w<130)connected[j]=true;
     return connected[1]&&connected[2]&&connected[3];
 }
+bool toolsOK(std::array<int,4> a){
+    return std::all_of(a.begin(),a.end(),[](int v){return v>=0;})&&a[0]<=12&&a[1]<=3&&a[2]<=3&&a[3]<=9;
+}
 void saveBook(){
     if(saveFile.empty())return;
     saveFailed=true;
@@ -39,7 +42,7 @@ void saveBook(){
     std::ofstream out(tmp,std::ios::trunc);
     if(!out)return;
     auto a=records;auto& o=progress.rules;
-    out<<std::setprecision(9)<<"EPOST_BOOK_3\n";
+    out<<std::setprecision(9)<<"EPOST_BOOK_4\n";
     out<<a.rounds<<" "<<a.kos<<" "<<a.chiefs<<" "<<a.targetTime<<" "<<a.wave<<" "<<a.cups<<" "<<a.stamps<<" "<<a.heroes<<" "<<a.arenas<<"\n";
     out<<progress.next<<" "<<progress.hero<<" "<<o.difficulty<<" "<<o.frequency<<" "<<o.gravity<<" "<<o.chaos<<" "<<o.hardTour<<" "<<selectedPlan<<"\n";
     auto emit=[&](const Layout& l){for(auto d:l)out<<d.x<<" "<<d.w<<" "<<d.y<<"\n";};
@@ -48,7 +51,15 @@ void saveBook(){
     out<<"KURS "<<book.station<<"\n";
     for(int k=0;k<castSize;k++)for(int j=0;j<3;j++)
         out<<roles[k].name<<"."<<badgeId[j]<<" "<<((book.earned[k]>>j)&1)<<" "<<((book.wear[k]>>j)&1)<<"\n";
-    out<<"END\n";out.close();
+    out<<"TOOLS";
+    for(int v:workshopTools)out<<" "<<v;
+    for(auto& q:plans)for(int v:q.tools)out<<" "<<v;
+    out<<"\nEND\n";out.close();
+    std::error_code ec;
+    if(out&&std::filesystem::is_regular_file(saveFile,ec)){
+        auto bak=saveFile;bak+=".bak";
+        if(!CopyFileW(saveFile.c_str(),bak.c_str(),FALSE))return;
+    }
     if(out&&MoveFileExW(tmp.c_str(),saveFile.c_str(),MOVEFILE_REPLACE_EXISTING|MOVEFILE_WRITE_THROUGH))saveFailed=false;
 }
 void flushBook(){if(bookDirty){bookDirty=false;saveBook();}}
@@ -65,22 +76,24 @@ void readBook(){
     std::ifstream in(saveFile);
     bool legacy=in.peek()!='E';
     string header;
-    if(!legacy&&(!(in>>header)||(header!="EPOST_BOOK_2"&&header!="EPOST_BOOK_3")))return;
-    bool modern=header=="EPOST_BOOK_3";
+    if(!legacy&&(!(in>>header)||(header!="EPOST_BOOK_2"&&header!="EPOST_BOOK_3"&&header!="EPOST_BOOK_4")))return;
+    const bool v3=header=="EPOST_BOOK_3";
+    bool modern=v3||header=="EPOST_BOOK_4";
     Personnel dossier;
     Records a;Checkpoint cp;int index=0;
     std::array<Plan,5> slots;
     if(!(in>>a.rounds>>a.kos>>a.chiefs>>a.targetTime>>a.wave>>a.cups>>a.stamps>>a.heroes>>a.arenas))return;
     for(int v:{a.rounds,a.kos,a.chiefs,a.targetTime,a.wave,a.cups,a.stamps,a.heroes,a.arenas})if(v<0||v>1000000000)return;
-    if(a.heroes>=1<<castSize||a.arenas>=128)return;
+    if(a.heroes>=1<<castSize||a.arenas>=1<<arenaCount)return;
     auto& o=cp.rules;o.rule=Tour;
     if(!legacy){
         if(!(in>>cp.next>>cp.hero>>o.difficulty>>o.frequency>>o.gravity>>o.chaos>>o.hardTour>>index))return;
         if(cp.next<0||cp.next>6||cp.hero<0||cp.hero>=castSize||index<0||index>=5)return;
-        for(int v:{o.difficulty,o.frequency,o.gravity})if(v<0||v>2)return;
+        if(o.difficulty<0||o.difficulty>6)return;
+        for(int v:{o.frequency,o.gravity})if(v<0||v>2)return;
     }
     auto load=[&](Layout& l){for(auto& d:l)if(!(in>>d.x>>d.w>>d.y))return false;return true;};
-    Layout current;
+    Layout current;std::array<int,4> tools{};
     if(!load(current))return;
     if(legacy){
         current[0]=presets[0][0];slots[0]={"Meine Bühne",current};
@@ -88,19 +101,26 @@ void readBook(){
         for(auto& q:slots)if(!(in>>std::quoted(q.name))||!validName(q.name)||!load(q.platforms))return;
         if(modern){
             if(!(in>>header>>dossier.station)||header!="KURS"||dossier.station<0||dossier.station>8)return;
-            for(int k=0;k<castSize;k++)for(int j=0;j<3;j++){
+            for(int k=0;k<(v3?11:castSize);k++)for(int j=0;j<3;j++){
                 int earned,worn;
                 if(!(in>>header>>earned>>worn)||header!=roles[k].name+"."+badgeId[j]||
                    worn<0||earned<worn||earned>1)return;
                 dossier.earned[k]|=earned<<j;dossier.wear[k]|=worn<<j;
             }
         }
-        if(!(in>>header)||header!="END")return;
+        if(!(in>>header))return;
+        if(header=="TOOLS"){
+            auto readTools=[&](auto& a){for(int& v:a)if(!(in>>v))return false;return toolsOK(a);};
+            if(!readTools(tools))return;
+            for(auto& q:slots)if(!readTools(q.tools))return;
+            if(!(in>>header))return;
+        }
+        if(header!="END")return;
     }
     if(in>>header)return;
     for(auto& q:slots)for(auto d:q.platforms)
         if(!(d.x>=120&&d.x+d.w<=1160&&d.w>=120&&d.w<=936&&d.y>=205&&d.y<=535))return;
     if(!legacy&&!usable(current))return;
     workshop=usable(current)?current:presets[0];plans=slots;selectedPlan=index;
-    book=dossier;records=a;progress=cp;corrupt=saveFailed=false;
+    workshopTools=tools;book=dossier;records=a;progress=cp;corrupt=saveFailed=false;
 }

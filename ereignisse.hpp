@@ -37,7 +37,7 @@ Event make(int a,int v,Effect type,const Missile* m=nullptr){
     int k=m?m->kind:-1;
     return {sheet.id,frame,a,v,a<0?-1:team(a),v<0?-1:team(v),k,
         m?m->serial:a<0?0:sheet.line[a].serial,Move(op),type,
-        m&&((k==0&&m->life<=36)||(k>=8&&m->life<=23)),v>=0&&p[v].guarding,false};
+        m&&((k==0&&m->life<=36)||((k==8||k==9)&&m->life<=23)),v>=0&&p[v].guarding,false};
 }
 void observe(Event e){if(listener)listener(e);}
 void start(int i,Move move){
@@ -83,6 +83,10 @@ void contact(Event e){
         case 6:a.master|=p[j].ground<0;break;
         case 9:a.master|=counter;break;
         case 10:a.master|=a.returns[n]==3;break;
+        case 11:case 12:case 15:case 18:case 19:a.master|=count>=2;break;
+        case 13:case 16:a.master|=counter;break;
+        case 14:case 20:a.master|=p[j].ground<0;break;
+        case 17:a.master|=p[j].stress>=100;break;
     }
 }
 void lost(int i){

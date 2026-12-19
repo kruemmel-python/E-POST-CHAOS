@@ -39,6 +39,8 @@ struct Speaker {
         auto m=radio::take();
         if(voice&&on&&!m.text.empty()){
             wchar_t line[300]{};
+            const int speed[]={broadcaster?4:1,-2,4,7};
+            voice->SetRate(speed[atelier::voiceChoice()]);
             voice->SetVolume(WORD(viewOptions.value[8]*10));
             if(MultiByteToWideChar(CP_UTF8,0,m.text.c_str(),-1,line,300))
                 voice->Speak(line,SPF_ASYNC|(urgent?SPF_PURGEBEFORESPEAK:0)|SPF_IS_NOT_XML,nullptr);

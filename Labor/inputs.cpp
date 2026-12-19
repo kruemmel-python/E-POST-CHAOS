@@ -39,6 +39,7 @@ void directTests(){
         }
     }
     std::cout<<a+1<<b+1<<" mutual="<<trade<<" first="<<first<<" blocks="<<ba<<","<<bb<<"\n";
-    require(trade==22&&ba==22&&bb==22,"simultaneous "+to_string(a)+to_string(b));
+    constexpr int expected=2*castSize; // two sides per role for every pair of seats
+    require(trade==expected&&ba==expected&&bb==expected,"simultaneous "+to_string(a)+to_string(b));
  }
 }

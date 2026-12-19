@@ -28,6 +28,7 @@ int main(int argc,char** argv){
     if(series=="clean"||series=="script"||series=="rush")opt.frequency=opt.chaos=false;
     for(int i=0;i<4;i++){slot[i]=max(0,ids[i]);mode[i]=ids[i]<0?0:3;}
 #ifndef BASIS
+    if(series=="chaos100")opt.expanded=true;
     labPlan=series=="swap"?1:series=="sync"?2:series=="old"?3:0;
     labActions={};labEvents=0;
 #endif

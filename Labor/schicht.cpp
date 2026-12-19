@@ -80,7 +80,7 @@ int main(){
         }
         proof(course::passed&&book.station==j+1&&before==records.rounds,"Lernziel "+to_string(j+1));course::stop();
     }
-    for(int k=0;k<11;k++){
+    for(int k=0;k<castSize;k++){
         match(k);steps(3,punch);proof(!sheet.line[0].entry,"Schlag zu früh "+to_string(k));
         steps(1);proof(sheet.line[0].entry,"Schlag "+to_string(k));
         match(k);p[1].x=1101;steps(1,special);
@@ -88,17 +88,18 @@ int main(){
         match(k);mode[2]=4;mode[3]=5;begin();frame=0;
         for(int j=0;j<4;j++){p[j].ground=0;p[j].y=535;p[j].x=600+j*27.f;p[j].face=j?-1:1;}
         if(k==7)p[2].x=553;
-        if(k==9){
+        if(k==9||k==13||k==16){
             p[1].x=677;steps(4,guard,punch);
         }
         if(k==6)p[1].x=955;
+        if(k==17)p[1].stress=100;
         if(k==10){p[1].x=519;p[2].x=681;p[3].x=1050;}
         if(k==2){p[0].x=1050;p[0].face=-1;p[1].x=770;p[1].stress=235;p[2].x=253;p[3].x=340;}
         for(int n=0;n<142;n++){
             Keys keys[4]{};
             if(!n)keys[0]=special;
             if((k==2&&n==0)||(k==10&&n==0))keys[1]=keys[2]=jump;
-            if(k==6&&n==38)keys[1]=jump;
+            if((k==6&&n==38)||((k==14||k==20)&&n==0))keys[1]=jump;
             tick(keys);
         }
         proof(sheet.line[0].tech,"Technik "+to_string(k));
@@ -151,7 +152,7 @@ int main(){
     match();steps(18,punch);p[1].hp=0;evaluate();auto rounds=records.rounds;evaluate();startFilm();steps(99);stopFilm();
     proof(records.rounds==rounds&&sheet.frozen,"Replay ohne Buchung");
     // Controlled near misses: one fighter less, no return, no air contact or no previous block.
-    for(int k:{0,2,3,5,6,7,8,9,10}){
+    for(int k:{0,2,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20}){
         match(k);
         if(k==0||k==5){mode[2]=4;begin();frame=0;}
         for(int i=0;i<3;i++){p[i].x=600+i*31.f;p[i].y=535;p[i].ground=0;p[i].face=i?-1:1;}

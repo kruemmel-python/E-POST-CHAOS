@@ -73,7 +73,7 @@ int main(){
         auto packet=online::makeView();
         if(online::receiveView(packet)&&p[0].move==6&&p[0].attack==42&&p[0].k==k)distinct++;
     }
-    expect(distinct==11,"Alle Finalzustaende im Netz");
+    expect(distinct==castSize,"Alle Finalzustaende im Netz");
     SDL_VirtualJoystickDesc desc{};SDL_INIT_INTERFACE(&desc);
     desc.type=SDL_JOYSTICK_TYPE_GAMEPAD;desc.naxes=SDL_GAMEPAD_AXIS_COUNT;desc.nbuttons=SDL_GAMEPAD_BUTTON_COUNT;
     desc.name="EPOST Lab";
@@ -85,6 +85,7 @@ int main(){
     }
     // Start from the actual lobby. No fight, sound or replay frame is pre-rendered.
     scene=Lobby;
+    portal::enabled=true;hub::resize();portal::enter();
     FrameClock clock;
     const auto cold=SDL_GetTicksNS();
     if(!clock.open()||!clock.synced)return 6;
@@ -92,6 +93,7 @@ int main(){
     out<<"VSync 1 period_ns "<<clock.period<<" initial_screen_ns "<<previousPresent-cold<<std::endl;
     std::ofstream data("Bilderzeit.csv");data<<"step,scene,tick_us,render_us,present_us,working_bytes,fx,voice\n";
     for(int j=0;j<4;j++){slot[j]=j+4;mode[j]=3;}
+    portal::visible=false;
     opt={};opt.rule=Clocked;opt.seconds=180;opt.frequency=2;opt.stage=4;begin();frame=1;
     voice::Frame sample{};for(int n=0;n<voice::samples;n++)sample[n]=Sint16(3000*sin(tau*n/50));
     string audio=voice::encode(sample);settings::reopenGameAudio();
@@ -105,7 +107,7 @@ int main(){
         if(k==1560)startFilm();
         bool talk=k>=780;
         if(talk&&k%6!=0)for(int j=1;j<=3;j++)voice::play(j,audio.data()+1);
-        auto a=SDL_GetTicksNS();tick(idle);auto b=SDL_GetTicksNS();t+=dt;playMusic();render();
+        auto a=SDL_GetTicksNS();hub::previous();tick(idle);studio::record();auto b=SDL_GetTicksNS();t+=dt;playMusic();hub::renderFrame(.5f);
         auto c=SDL_GetTicksNS();if(!SDL_RenderPresent(r))return 7;auto d=SDL_GetTicksNS();
         clock.presented(input,c,d);
         intervals<<k<<','<<d-previousPresent<<','<<input-start<<','<<a-input<<','<<d-a<<','<<d-c<<'\n';

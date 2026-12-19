@@ -1,0 +1,128 @@
+#pragma once
+namespace portal {
+bool visible=false,enabled=false,retro=false;
+int tab=0,pick=0,secret=0;
+float entered=0;
+constexpr int count=7;
+const char* sections[]={"SPIELEN","EXTRAS","ZENTRALE"};
+const char* entries[][count]={
+    {"Schnellspiel","Operation Feierabend","Firmenpokal","Nachtschicht","Online spielen","Alle Spielmodi","Erster Arbeitstag"},
+    {"Personalakten","Mitarbeiterausweis","Firmenzeitung","Erfolge","Figureneditor","Arena-Werkstatt","Replay-Studio"},
+    {"Einstellungen","Tastenbelegung","Jukebox","Bild & Sprache","Handbuch","Entwickler","Beenden"}
+};
+const char* tips[][count]={
+    {"Plätze besetzen und loslegen","Zehn Kapitel bis zur Freiheit","Turnier mit bis zu 32 Teilnehmern","Welle für Welle gegen die Maschinen","Gemeinsam im Netzwerk","Regeln und Arenen wählen","Von der ersten Übung zum Sieg"},
+    {"Training und Ausrüstung","Profil wechseln und Karriere ansehen","Das war eure letzte Schicht","Alle Trophäen im Überblick","Eigene Kollegen gestalten","Plattformen, Fallen und Versand","Szenen sichten und Clips exportieren"},
+    {"Audio, Mikrofon und Effekte","Zwei Tastaturen und Gamepad","Der Soundtrack zur Spätschicht","Darstellung, Kommentar und Updates","Bebilderte Spielanleitung","Ralf Krümmel und seine Forschung","Jetzt wirklich Feierabend machen"}
+};
+void enter(){visible=true;entered=t;secret=0;}
+void dispatch(int n);
+void point(float x,float y,bool press){
+    if(y>=174&&y<226&&x>=52&&x<577){
+        if(press){tab=clamp(int(x-52)/175,0,2);pick=0;}
+    }else if(x>=49&&x<=575&&y>=234&&y<234+count*54){
+        pick=int(y-234)/54;
+        if(press)dispatch(tab*count+pick);
+    }
+}
+void key(SDL_Keycode k){
+    const SDL_Keycode code[]={SDLK_R,SDLK_E,SDLK_T,SDLK_R,SDLK_O};
+    if(k==code[secret]){
+        if(++secret==5){retro=!retro;secret=0;tone(330,940,.22f);}
+        return;
+    }
+    secret=k==code[0];
+    if(k==SDLK_UP||k==SDLK_W)pick=(pick+count-1)%count;
+    else if(k==SDLK_DOWN||k==SDLK_S)pick=(pick+1)%count;
+    else if(k==SDLK_TAB||k==SDLK_RIGHT||k==SDLK_LEFT||k==SDLK_A||k==SDLK_D){
+        tab=(tab+((k==SDLK_LEFT||k==SDLK_A)?2:1))%3;pick=0;
+    }else if(k==SDLK_RETURN||k==SDLK_SPACE)dispatch(tab*count+pick);
+    else if(k==SDLK_ESCAPE){if(tab==2&&pick==6)quit=true;else{tab=2;pick=6;}return;}
+    else if(k==SDLK_O)dispatch(14);
+    else if(k==SDLK_F5)dispatch(4);
+    else if(k==SDLK_F9)dispatch(6);
+    else if(k==SDLK_F2)dispatch(5);
+    else if(k==SDLK_F3)dispatch(12);
+    else if(k==SDLK_F4)dispatch(7);
+    else if(k==SDLK_F7)dispatch(19);
+    else if(k==SDLK_F8)dispatch(18);
+    else if(k==SDLK_F12)dispatch(15);
+    else if(k==SDLK_F6){visible=false;startMatch(false,true);return;}
+    else return;
+    tone(370,490,.04f,.05f);
+}
+void draw(){
+    const C orange=0xff7946,sky=0x203858,mint=0x56ebce;
+    const float clock=viewOptions.calm()?0:t;
+    const bool strike=t-entered>80;
+    const float phase=std::fmod(clock,14.f);
+    box(0,0,1280,720,sky);
+    for(int j=0;j<20;j++)box(568,j*22,720,22,orange,j*11);
+    oval(1010,294,174,174,0xffcb74);
+    for(int j=0;j<8;j++)box(838,309+j*20,344,3+j,orange);
+    for(int i=0;i<19;i++){
+        int x=580+i*42,y=251+(i*79)%109;
+        box(x,y,42,235,0x434060);
+        for(int j=0;j<4;j++)box(x+6,y+9+j*14,23,5,0xffce88,(j+i)%2?220:55);
+        box(x+10,y-9,13,9,0x434060);
+    }
+    for(int i=0;i<4;i++){
+        float x=625+188*i;
+        line(x,77,x+188,168,10,ink);box(x,0,14,432,ink);
+        box(x+31,55,132,11,ink);box(x+36,64,122,5,milk);
+        poly(milk,{{x+42,69},{x+155,69},{x+232,338},{x-29,338}},16);
+    }
+    box(563,0,717,44,ink);box(570,158,710,11,ink);
+    box(550,379,740,241,0x262844);box(550,382,740,6,orange);
+    for(int j=0;j<10;j++)line(930,369,349+j*128,625,3,sky);
+    for(int y:{413,450,513,588})box(560,y,720,3,sky);
+    float walker=std::fmod(clock*63,820.f);
+    actor(2,1330-walker,421,.76f,-1,sin(clock*10),0,0);
+    // Printer, service panel and flying sheets
+    box(1073,314,165,146,ink);box(1079,320,153,124,0x8db5cb);
+    box(1100,270,115,55,ink);box(1106,275,103,50,milk);
+    box(1094,344,122,34,ink);box(1096,404,120,21,sky);
+    oval(1200,361,6,6,phase>11?red:mint);
+    for(int j=0;j<7;j++){
+        float u=phase-11.f-.12f*j;
+        if(u>=0&&u<1.6f)envelope(1138+(j-3)*58*u,320-u*495+275*u*u,51);
+    }
+    if(phase>11&&phase<12)star(1140,335,81,gold,13,clock);
+    actor(1,1058,463,1.35f,1,0,phase>10,0);
+    actor(5,713+33*sin(clock*1.6f),472,1.31f,-1,sin(clock*3),1,0);
+    actor(0,828,534,1.92f,1,0,phase>5&&phase<8,0);
+    if(phase>5&&phase<8)for(int j=0;j<8;j++)oval(914+6*sin(clock*8+j),444+std::fmod(clock*89+j*17,89.f),4,7,0x9e5e37);
+    actor(devId,1130,569,1.86f,-1,0,1,0);
+    box(945,434,119,78,ink);box(952,441,105,63,0x14303e);
+    for(int i=0;i<6;i++)box(959,447+i*9,13+(i*31+int(clock*4))%81,4,mint);
+    box(986,508,22,17,ink);box(920,521,258,15,ink);
+    box(580,565,700,80,ink);box(580,568,700,8,gold);
+    for(int j=0;j<18;j++){
+        float a=clock*3,x=608+40*j;
+        disc(x,600,17,17,sky);line(x-13*cos(a),600-13*sin(a),x+13*cos(a),600+13*sin(a),3,pale);
+    }
+    for(int j=0;j<5;j++)parcel(560+std::fmod(clock*92+177*j,880.f),541,24);
+    stripe(737,80,413,58,ink,18);
+    label(strike?"STREIK! KEINE ÜBERSTUNDEN!":retro?"RETRO-SCHICHT":phase>11?"FACH 3 ÖFFNEN!":"DIE LETZTE SCHICHT",952,109,35,gold,2,0,391);
+    if(strike){box(756,411,12,110,ink);stripe(656,392,214,58,milk);label("FEIERABEND!",770,421,36,red);}
+    poly(ink,{{0,0},{659,0},{568,660},{0,660}});
+    line(656,0,565,659,8,gold);
+    for(int i=0;i<7;i++)stripe(51+i*22,29,12,7,red,4);
+    label("E-POST",172,93,85,milk,0,-3);
+    label("CHAOS",410,86,92,gold,0,-3);
+    label("FEIERABEND ODER ESKALATION!",282,144,19,pale,1);
+    for(int i=0;i<3;i++){stripe(54+i*175,176,166,43,i==tab?gold:0x303653,6);label(sections[i],139+i*175,197,18,i==tab?ink:milk,1);}
+    for(int i=0;i<count;i++){
+        float y=235+54*i;bool hot=pick==i;
+        stripe(52,y,hot?519:503,48,hot?red:0x252a47,8);
+        label("0"+to_string(i+1),90,y+24,18,hot?milk:0x96a3c7,1);
+        box(119,y+11,2,26,hot?gold:0x49506e);
+        label(entries[tab][i],330,y+23,hot?27:23,milk,1,0,375);
+        if(hot)label("›",535,y+20,40,milk);
+    }
+    label(tips[tab][pick],299,637,18,gold,1,0,506);
+    box(0,659,1280,61,0x0b1021);box(0,659,1280,2,0x3e4563);
+    label("← →   Bereich        ↑ ↓   Auswahl        ENTER   Öffnen        F6   KI-Partie",395,690,18,milk,1);
+    label("E-POST   /   1.0.0",1167,690,18,mint,1);
+}
+}

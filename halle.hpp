@@ -104,14 +104,17 @@ void drawItem(){
     }
     poster(items[drop.id],x,y-42,18,milk,-4,2);
 }
+bool hideGameHUD=false;
+#include "modusbild.hpp"
 void drawRound(){
     Transform origin{shake*sin(t*93)*.6f,shake*cos(t*72)*.44f};
     if(viewOptions.calm()||!viewOptions.value[3])origin={};
     tr=origin;
     if(stage)room();else hall();
-    stageObjects();
+    stageObjects();modi::backdrop();floorWarnings();
     if(drop.id>=0)drawItem();
     for(auto& s:shots){
+        if(s.kind>=10){newShot(s);continue;}
         if(s.kind==8||s.kind==9){
             auto& a=p[s.owner];float x=a.x+(s.kind==8?-32:32),y=a.y-40;
             C tint=s.kind==8?0xff426d:0x37ffe2;
@@ -152,8 +155,9 @@ void drawRound(){
             star(x,y-48,67,flash&&(frame/5)%2?milk:gold,12,flash?t*3:0);
         }
         float walk=f.ground<0?.45f:abs(f.vx)>80?sin(t*24):0;
-        bool away=f.k==devId&&std::any_of(shots.begin(),shots.end(),[i](const Missile& m){return m.owner==i&&m.kind>=8;});
-        actor(f.k,x,y,f.roll?.6f:1.f,f.face,walk,f.attack?1:0,f.ground<0,f.stun>0,false,away,outfit(i));
+        bool away=f.k==devId&&std::any_of(shots.begin(),shots.end(),[i](const Missile& m){return m.owner==i&&(m.kind==8||m.kind==9);});
+        actor(f.k,x,y,(f.roll?.6f:1.f)*modi::scale(),f.face,walk,f.attack?1:0,f.ground<0,f.stun>0,false,away,outfit(i));
+        fighterPulse(i);
         auto& l=desk::sheet.line[i];
         if(scene==Round&&l.signal&&frame>=l.when&&frame-l.when<8+l.signal){
             int n=l.signal;float radius=25+2*(frame-l.when);
@@ -168,6 +172,8 @@ void drawRound(){
         if(f.glitch)poster("OFFLINE",x,y-100,15,red,0,2);
     }
     tr={};
+    modi::hud();
+    if(hideGameHUD)return;
     auto marks=markers();
     int messages=0;
     Point shown[4]={{0,0},{0,0},{0,0},{0,0}};
@@ -185,12 +191,12 @@ void drawRound(){
     box(0,615,1280,105,ink);box(0,615,1280,4,0x465675);
     int n=0,j=0;for(auto& f:p)n+=f.mode!=0;
     for(int i=0;i<4;i++)if(p[i].mode){
-        auto& f=p[i];auto role=roles[f.k];
+        auto& f=p[i];
         float x=640+(j++-n*.5f)*315+10;
         C c=f.hp?tags[i]:0x737585;
         stripe(x,628,282,78,c,14); stripe(x+7,633,270,68,ink,12);
         actor(f.k,x+41,699,.64f,1,0,0,0,!f.hp);
-        label("P"+to_string(i+1)+"  "+role.name,x+124,650,21,c);
+        label("P"+to_string(i+1)+"  "+wardrobe::nameFor(f.k),x+124,650,21,c,0,0,158);
         if(rule==Clocked||rule==Collect)label(to_string(run.stats[i].points)+(rule==Clocked?" Pkt.":" Porto"),x+124,677,18,milk,1);
         else if(rule==Practice||rule==Targets)label(to_string(run.stats[i].hits)+" Treffer",x+124,677,15,pale,1);
         else if(f.hp)for(int h=0;h<f.hp;h++)envelope(x+91+min(31,83/max(1,f.hp-1))*h,678,f.hp>3?15:22,c);
@@ -210,7 +216,7 @@ void drawRound(){
         else if(f.buff>=0)poster(items[f.buff],x+150,601,18,gold,0,2);
     }
     scoreboard();
-    if(scene==Round&&course::step<0&&evTime<=205&&rule!=Chief){
+    if(scene==Round&&course::step<0&&evTime<=205&&rule!=Chief&&rule<Cup){
         auto& c=council::panel;
         string text;
         if(viewOptions.value[0]&&frame<=radio::until)text=radio::caption;

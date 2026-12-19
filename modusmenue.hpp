@@ -1,0 +1,371 @@
+#pragma once
+namespace modi {
+bool visible=false,againFlag=false,adjusting=false;
+bool resetting=false,revealed=false,chart=false;
+int focus=0,localSeat=-1,treePage=0,cupSize=8;
+SandboxOptions draft;
+Bracket tree;
+Options beforeLab;
+string failure;
+void restore(){
+    if(!adjusting)return;
+    adjusting=false;
+    opt.frequency=beforeLab.frequency;opt.gravity=beforeLab.gravity;
+    opt.chaos=beforeLab.chaos;opt.expanded=beforeLab.expanded;opt.eventPick=beforeLab.eventPick;
+}
+void activateLab(){
+    beforeLab=opt;adjusting=true;
+    opt.frequency=lab.frequency;opt.gravity=lab.gravity;opt.chaos=lab.event>0;opt.expanded=true;
+    opt.eventPick=max(-1,lab.event-2);
+}
+int nextLocal(int current){
+    for(int i=current+1;i<4;i++)if(mode[i]&&mode[i]!=3&&mode[i]!=8)return i;
+    return -1;
+}
+bool pendingPerk(){return earned(file())<file().wave-1;}
+void refreshTree(){
+    if(!resetting&&file().cup.size)tree=file().cup;
+    else seedCup(tree,cupSize);
+    treePage=min(tree.played/8,(tree.size-2)/8);
+}
+bool prepare(bool again,bool automatic){
+    if(prepared){prepared=false;return false;}
+    restore();visible=false;
+    if(opt.rule<Cup)return false;
+    bool humans=std::any_of(mode,mode+4,[](int m){return m!=0&&m!=3;});
+    if(!again){
+        preview=cpuShow||automatic||!humans;
+        if(preview)demo={};
+    }
+    leader=secret=-1;decision=0;
+    if(preview){
+        if(opt.rule==Cup&&(!demo.cup.size||demo.cup.complete()))seedCup(demo.cup,cupSize);
+        if(opt.rule==Night&&pendingPerk())demo.medals[(demo.wave-2)%5]++;
+        if(opt.rule==Story&&demo.mission==10&&again&&run.shift.mission==10&&run.passed)demo.mission=demo.signatures=0;
+        if(opt.rule==Sandbox)activateLab();
+        return false;
+    }
+    if(opt.rule!=Story&&opt.rule!=Cup&&opt.rule!=Night&&opt.rule!=Mole&&opt.rule!=Sandbox&&opt.rule!=Chair)return false;
+    readSeason();
+    againFlag=again;revealed=resetting=chart=false;failure.clear();
+    focus=0;localSeat=nextLocal(-1);
+    if(opt.rule==Mole){
+        vector<int> candidates;
+        for(int i=0;i<4;i++)if(mode[i])candidates.push_back(i);
+        for(int i=0;i<4&&candidates.size()<3;i++)if(!mode[i])candidates.push_back(i);
+        secret=candidates[scramble(unsigned(SDL_GetTicks())^roundKey)%candidates.size()];
+        if(localSeat<0)return false;
+    }
+    if(opt.rule==Sandbox)draft=lab;
+    if(opt.rule==Cup){
+        if(file().cup.size)cupSize=file().cup.size;
+        refreshTree();
+    }
+    visible=true;
+    return true;
+}
+void enter(){
+    if(opt.rule==Mole&&localSeat>=0){
+        if(!revealed){revealed=true;return;}
+        revealed=false;localSeat=nextLocal(localSeat);if(localSeat>=0)return;
+    }
+    for(int m:mode)if(m>=4&&m<=7&&!pads[m-4]){failure="Gamepad fehlt. Mit ESC zurück zur Belegung.";return;}
+    auto& s=file();
+    if(opt.rule==Cup){
+        if(tree.complete()){resetting=true;refreshTree();return;}
+        s.cup=tree;s.dirty=true;
+    }
+    if(opt.rule==Night){
+        if(resetting){s.wave=1;std::fill_n(s.medals,5,0);s.dirty=true;}
+        if(pendingPerk()){s.medals[focus]++;s.dirty=true;}
+    }
+    if(opt.rule==Story){
+        if(resetting){s.mission=s.signatures=0;s.dirty=true;}
+        decision=focus;
+    }
+    if(opt.rule==Sandbox){lab=draft;activateLab();}
+    if(opt.rule==Chair)leader=focus-1;
+    flushSeason();
+    visible=false;prepared=true;
+    startMatch(againFlag);
+    prepared=false;
+}
+bool resettable(){
+    return (opt.rule==Story&&file().mission)||(opt.rule==Cup&&file().cup.size)||(opt.rule==Night&&file().wave>1);
+}
+void adjustLab(int n,int dir){
+    int* entries[]={&draft.scale,&draft.tempo,&draft.damage,&draft.gravity,&draft.frequency,&draft.event};
+    if(n<6){int& item=*entries[n],range=n==5?32:3;item=(item+range+dir)%range;}
+    if(n==6)draft.infinite=!draft.infinite;
+    if(n==7)draft.finals=!draft.finals;
+}
+void key(SDL_Keycode k){
+    if(k==SDLK_ESCAPE){
+        visible=false;resetting=prepared=false;secret=-1;
+        if(scene==Result)scene=Lobby;
+        return;
+    }
+    if(k==SDLK_RETURN){enter();return;}
+    if(opt.rule==Cup&&k==SDLK_TAB){chart=!chart;return;}
+    if((k==SDLK_N||k==SDLK_SPACE)&&resettable()){
+        resetting=!resetting;focus=0;
+        if(opt.rule==Cup)refreshTree();
+        return;
+    }
+    int d=k==SDLK_LEFT||k==SDLK_UP?-1:k==SDLK_RIGHT||k==SDLK_DOWN?1:0;
+    if(!d)return;
+    bool vertical=k==SDLK_UP||k==SDLK_DOWN;
+    if(opt.rule==Story)focus=1-focus;
+    if(opt.rule==Night&&pendingPerk()&&!resetting)focus=(focus+d+5)%5;
+    if(opt.rule==Chair){
+        do{focus=(focus+d+5)%5;}while(focus&&!mode[focus-1]);
+    }
+    if(opt.rule==Sandbox){
+        if(vertical)focus=(focus+8+d)%8;
+        else adjustLab(focus,d);
+    }
+    if(opt.rule==Cup){
+        if(vertical){int pages=(tree.size+6)/8;treePage=(treePage+d+pages)%pages;}
+        else if(resetting||!file().cup.size){
+            cupSize=d>0?(cupSize==32?4:cupSize*2):(cupSize==4?32:cupSize/2);
+            refreshTree();
+        }
+    }
+    tone(370,490,.04f,.05f);
+}
+void click(float x,float y){
+    if(y>=616){
+        if(x<311)key(SDLK_ESCAPE);
+        else if(x<687)key(SDLK_N);
+        else key(SDLK_RETURN);
+        return;
+    }
+    if(opt.rule==Story&&y>=443&&y<579)focus=x>=640;
+    if(opt.rule==Night&&y>=248&&y<523&&pendingPerk()&&!resetting)focus=clamp(int(x-70)/230,0,4);
+    if(opt.rule==Chair&&y>=248&&y<523){int n=clamp(int(x-70)/230,0,4);if(!n||mode[n-1])focus=n;}
+    if(opt.rule==Sandbox&&y>=149&&y<149+8*51){
+        focus=int(y-149)/51;adjustLab(focus,x<761?-1:1);
+    }
+    if(opt.rule==Cup&&((y>551&&y<610)||(!chart&&x>=183&&x<=363&&y>314&&y<392))){key(SDLK_TAB);return;}
+    if(opt.rule==Cup&&!chart&&x>=97&&x<=438){
+        if(y>=202&&y<316)key(x<276?SDLK_LEFT:SDLK_RIGHT);
+        if(y>=469&&y<540)key(x<276?SDLK_UP:SDLK_DOWN);
+    }
+}
+void update(){
+    if(visible&&(online::client()||scene==Round||opt.rule<Cup)){visible=false;prepared=false;}
+    if(scene==Lobby)restore();
+    static Uint64 retry=0;
+    Uint64 now=SDL_GetTicks();
+    if(career.dirty&&(!writeError||now>=retry)){flushSeason();retry=now+3000;}
+    static int last=-1;
+    static Uint64 untilNext=0;
+    if(scene!=Result||online::client()||visible||personnel::detail==desk::sheet.id||playback>=0)return;
+    if(!preview||!onlyBots()||(rule!=Story&&rule!=Cup&&rule!=Night))return;
+    if(rule==Story&&run.shift.mission==10&&run.passed)return;
+    if(rule==Cup&&demo.cup.complete())return;
+    if(last!=desk::sheet.id){last=desk::sheet.id;untilNext=now+4100;}
+    if(now>=untilNext){untilNext=now+4100;startMatch(true);}
+}
+void storyPage(){
+    auto& s=file();
+    int id=resetting?0:s.mission;
+    constexpr const char* log[]={
+        "15:56 Uhr. Der Pausenraum verriegelt sich. Das Display flackert.",
+        "Die Kuvertierer drucken Kündigungen. Sogar für die Kaffeemaschine.",
+        "Der Drucker hat die Tür verschluckt. Und den Schlüssel gleich mit.",
+        "Der Server begrüßt uns mit 147 ungelesenen Abmahnungen.",
+        "Auf der Rampe steht die letzte Palette mit den Sicherungskopien.",
+        "Die Personalabteilung verlangt drei Durchschläge in zweifacher Ausführung.",
+        "Ein Automat hat sämtliche Bohnen beschlagnahmt. Die Kantine bebt.",
+        "Im Sitzungssaal springt ein leerer Chefsessel von selbst an.",
+        "Nur noch acht Sicherheitsschalter bis zum Hauptrechner.",
+        "P.O.S.T. bietet euch ewige Beschäftigung an. Pausen sind ausverkauft.",
+        "Auf dem Heimweg hört ihr zwei Mausklicks aus dem TATARUS-Labor."
+    };
+    constexpr const char* replies[]={
+        "P.O.S.T.   »Die letzte Tasse ist leer. Feierabend wurde deaktiviert.«",
+        "»Wer hat die Maschinen eigentlich in den Betriebsrat gewählt?«",
+        "»Wartet auf den Papiereinzug und haut dann auf das Ausgabefach!«",
+        "»Feierabend.exe wurde nicht gefunden. Bitte manuell freischalten.«",
+        "»Drei Lieferungen! Diesmal hat die Post wirklich keine Zeit.«",
+        "»Wer nicht blockt, wird vom Dienst freigestellt. Unbezahlt!«",
+        "»Raus aus dem Dampf! Der hat den Kaffee viel zu heiß aufgebrüht.«",
+        "»Wenn er den Stempel hebt, ist es höchste Zeit zu springen.«",
+        "»Ich hab die Tür. Ihr kümmert euch um die leuchtenden Umschläge!«",
+        "»Der Rechner kopiert unsere Angriffe und verschiebt sogar den Boden!«",
+        "Ralf   »Eine Runde noch. Dann ist aber wirklich Schluss.«"
+    };
+    for(int j=0;j<=10;j++){
+        float x=150+j*98;
+        if(j)line(x-80,149,x-16,149,3,j<=id?gold:pale);
+        disc(x,149,17,17,j==id?gold:j<id?0x55e6c6:0x435877);
+        if(j==10)star(x,149,11,j<=id?ink:milk,5);else label(to_string(j+1),x,149,16,j<=id?ink:milk);
+    }
+    stripe(88,194,1097,219,0x263855,18);
+    box(104,199,228,208,0x192844);
+    star(218,289,90,0x334863,13,t*.18f);
+    if(encounters[id])machineSprite(encounters[id],218,282);
+    else actor(slot[max(0,nextLocal(-1))],215,368,1.52f,1,0,0,0);
+    stripe(108,375,213,28,gold);label(stages[rooms[id]],220,389,17,ink,1,0,200);
+    label(chapters[id],752,233,35,gold,0,0,787);
+    label(log[id],752,284,21,milk,1,0,807);
+    label(replies[id],752,321,21,pale,1,0,798);
+    label(storyGoal(id),752,374,21,0x72f4d0,1,0,785);
+    for(int j=0;j<2;j++){
+        float x=358+560*j;
+        stripe(x-260,447,508,118,j==focus?gold:0x374766,16);
+        C c=j==focus?ink:milk;
+        label(j?"Allein vorpreschen":"Gemeinsam unterschreiben",x,483,25,c);
+        string hint=j?(encounters[id]?"+3 Schaden pro Treffer":"Schnellere Schalter und Lieferungen"):"Zwei Sekunden Schutz für alle";
+        label(hint,x,529,18,c,1,0,457);
+    }
+}
+void cards(){
+    bool night=opt.rule==Night;
+    bool pick=!night||(pendingPerk()&&!resetting);
+    string head=night?"Welle "+to_string(resetting?1:file().wave)+(pick?"    /    Verstärkung wählen":"    /    Euer Team"):"Wer sitzt auf dem Chefsessel?";
+    label(head,640,186,34,milk);
+    constexpr const char* effects[]={"Kürzere Abklingzeit","Extra-Sprung","+2 Schaden","−7 Stress","+0,42 s Schutz"};
+    for(int j=0;j<5;j++){
+        float x=181+230*j;
+        bool selected=focus==j&&pick;
+        stripe(x-104,254,199,259,selected?gold:0x364866);
+        C c=selected?ink:milk;
+        if(night){
+            disc(x,343,53,53,ink,3);tool(j==0?4:j==1?3:j==2?7:j==3?0:1,x,349,0);
+            label(perks[j],x,426,22,c,0,0,177);
+            label(effects[j],x,455,16,c,1,0,170);
+            label("Stufe "+to_string(resetting?0:file().medals[j]),x,488,16,c,1);
+        }else if(!j||mode[j-1]){
+            if(j)actor(slot[j-1],x,394,1.18f,1,0,0,0);
+            else label("?",x,341,87,c);
+            label(j?"P"+to_string(j):"Losentscheid",x,441,24,c);
+            if(j)label(wardrobe::nameFor(slot[j-1]),x,478,18,c,1,0,168);
+        }else label("Aus",x,385,22,pale);
+    }
+    label(night?"Kaffee und Schild wirken alle 5,3 Sekunden. In jeder fünften Welle wartet ein Boss.":"Der Chef ist stärker und schneller. Jede volle Sekunde zählt als Punkt.",640,548,19,pale,1);
+}
+void roleCard(){
+    string title="P"+to_string(localSeat+1)+"    /    "+wardrobe::nameFor(slot[localSeat]);
+    label(title,640,181,31,milk);
+    stripe(202,244,869,280,0x304364,20);
+    C color=!revealed?gold:localSeat==secret?red:0x73ffd3;
+    actor(slot[localSeat],378,468,1.75f,1,0,0,0);
+    label(!revealed?"Nur du darfst schauen!":localSeat==secret?"Du sabotierst!":"Du gehörst zum Team!",763,308,34,color);
+    label(!revealed?"Alle anderen drehen sich kurz um.":localSeat==secret?"Triff vier Schalter oder lass die Zeit ablaufen.":"Aktiviert acht Schalter. Beobachtet die anderen.",763,377,20,milk,1,0,554);
+    label(!revealed?"Danach Karte mit ENTER verdecken.":localSeat==secret?"Lass dich nach dem Schlag nicht erwischen!":"Block + Ladeschlag meldet die nächste Person.",763,424,19,pale,1,0,553);
+    label("Falsche Verdächtigung kostet einen Schalter.",640,554,19,pale,1);
+}
+string entrantName(int id){
+    string who=tree.desk[id]<0?"KI":"P"+to_string(tree.desk[id]+1);
+    return to_string(id+1)+". "+wardrobe::nameFor(tree.role[id])+"   "+who;
+}
+void cupChart(){
+    // Two mirrored halves meet in the centre. Each node uses the same index
+    // as Bracket::field, so the tree also works before any duel has been played.
+    int n=tree.size;
+    float step=481.f/(std::bit_width(unsigned(n))-2);
+    float width=min(118.f,step-18.f);
+    for(int half=0;half<2;half++){
+        int offset=0;
+        float dir=half?-1.f:1.f;
+        for(int count=n,level=0;count>=2;count/=2,level++){
+            int rows=count/2;
+            float x=640+dir*(level*step-562);
+            float dy=402.f/rows;
+            for(int j=0;j<rows;j++){
+                float y=120+(j+.5f)*dy;
+                int id=offset+half*rows+j;
+                bool known=id<n+tree.played,now=!tree.complete()&&id/2==tree.played;
+                C c=now?gold:known?0x345570:0x273350;
+                float h=min(31.f,dy-4);
+                if(rows>1){
+                    float link=x+dir*step*.5f;
+                    line(x,y,link,y,2,0x6790a8);
+                    line(link,y,link,y+(j%2?-1:1)*dy*.5f,2,0x6790a8);
+                    line(link,y+(j%2?-1:1)*dy*.5f,x+dir*step,y+(j%2?-1:1)*dy*.5f,2,0x6790a8);
+                }
+                box(x-width*.5f,y-h*.5f,width,h,c);
+                string name=known?to_string(tree.field[id]+1)+" "+wardrobe::nameFor(tree.role[tree.field[id]]):"Spiel "+to_string(id-n+1);
+                label(name,x,y,n==32?14:16,now?ink:known?milk:pale,1,0,width-10);
+            }
+            offset+=count;
+        }
+    }
+    trophy(640,245);
+    label("VS",640,321,22,gold);
+    label(tree.complete()?entrantName(tree.field[2*n-2]):roundName(tree.roundSize()),640,400,20,gold,1,0,234);
+    label("TAB    Zur Paarungsliste",640,578,21,gold,1);
+}
+void cupPage(){
+    if(chart){cupChart();return;}
+    int pages=(tree.size+6)/8;
+    stripe(88,163,345,399,0x263855,18);
+    label(stages[tree.stageId],268,196,22,pale,1,0,295);
+    string size=to_string(tree.size)+" Plätze";
+    bool choose=resetting||!file().cup.size;
+    label(choose?"<    "+size+"    >":size,268,262,34,gold);
+    trophy(267,348);
+    label(tree.complete()?"Pokalsieger":roundName(tree.roundSize()),268,421,23,milk);
+    label(tree.complete()?entrantName(tree.field[tree.size*2-2]):"Spiel "+to_string(tree.played+1)+" von "+to_string(tree.size-1),268,457,18,gold,1,0,290);
+    label(pages>1?"<    Seite "+to_string(treePage+1)+" / "+to_string(pages)+"    >":"Kompletter Spielplan",268,510,20,pale,1);
+    label("Spiel",514,146,16,pale,1);label("Paarung",764,146,18,milk,1);label("Weiter",1084,146,18,pale,1);
+    for(int j=0;j<8;j++){
+        int id=j+treePage*8;if(id>=tree.size-1)break;
+        int y=185+j*47;bool active=id==tree.played;
+        stripe(477,y-19,715,41,active?gold:0x2a3956);
+        C fg=active?ink:milk;
+        label(to_string(id+1),513,y,19,fg);
+        for(int z=0;z<2;z++){
+            int pos=id*2+z;
+            string name=pos<tree.size+tree.played?entrantName(tree.field[pos]):"Sieger Spiel "+to_string(pos-tree.size+1);
+            label(name,646+214*z,y,17,fg,1,0,189);
+        }
+        label("vs.",754,y,14,fg,1);
+        label(id<tree.played?entrantName(tree.field[tree.size+id]):active?"Jetzt":"–",1084,y,16,active?ink:gold,1,0,195);
+    }
+    label("TAB    Turnierbaum anzeigen     •     Freie Plätze übernimmt die KI. Bei Gleichstand zählen Stress und Treffer.",640,576,17,pale,1);
+}
+void labPage(){
+    const string controls[]={"Figurengröße","Spieltempo","Schaden","Schwerkraft","Gegenstände","Ereignis","Leben","Finale"};
+    string values[]={to_string(70+30*draft.scale)+" %",to_string(50+50*draft.tempo)+" %",to_string(50<<draft.damage)+" %",
+        draft.gravity==0?"Niedrig":draft.gravity==1?"Normal":"Hoch",draft.frequency==0?"Aus":draft.frequency==1?"Normal":"Häufig",
+        draft.event<2?(draft.event==0?"Aus":"Alle 30"):events[draft.event-2],draft.infinite?"Unbegrenzt":to_string(opt.lives),"Normal"};
+    if(draft.finals)values[7]="Immer bereit";
+    for(int j=0;j<8;j++){
+        float y=171+51*j;
+        stripe(156,y-21,960,43,j==focus?gold:0x2a3956);
+        C c=j==focus?ink:milk;
+        label(controls[j],345,y,22,c);label("<",565,y,24,c);label(">",1049,y,24,c);
+        label(values[j],804,y,21,c,1,0,445);
+    }
+    label(draft.event>=2?eventInfo[draft.event-2]:"Eigene Regeln gelten nur in der Sandbox. Keine Wertung im Stempelpass.",640,581,17,pale,1);
+}
+void draw(){
+    box(0,0,1280,720,ink);
+    for(int j=0;j<20;j++)stripe(j*93-398,0,47,720,0x192442,336);
+    box(0,0,1280,107,0x263855);box(0,101,1280,6,gold);
+    label(rules[opt.rule],640,52,47,milk);
+    string message="Start";
+    if(opt.rule==Cup){cupPage();message=tree.complete()?"Neuer Pokal":"Zum Duell";}
+    if(opt.rule==Story){storyPage();message="Kapitel starten";}
+    if(opt.rule==Chair||opt.rule==Night)cards();
+    if(opt.rule==Mole&&localSeat>=0){roleCard();message=revealed?"Verdecken":"Karte ansehen";}
+    if(opt.rule==Sandbox)labPage();
+    stripe(77,623,201,57,0x34496e);label("ESC    Zurück",182,651,20,milk,1);
+    if(resettable()){
+        stripe(313,623,331,57,resetting?red:0x34496e);
+        label(resetting?"N    Fortsetzen":"N    Neustart wählen",481,651,20,milk,1);
+    }
+    stripe(677,623,505,57,gold);
+    label(resetting?"ENTER    Neustart bestätigen":"ENTER    "+message,937,651,23,ink,1,0,480);
+    string status="Pfeiltasten oder Maus zum Auswählen";
+    if(resettable())status="Pfeiltasten oder Maus    /    N oder X auf dem Gamepad für einen Neustart";
+    if(opt.rule==Cup)status="Links / Rechts   Größe    •    Hoch / Runter   Seite    •    ENTER   Bestätigen";
+    if((opt.rule==Cup||opt.rule==Story||opt.rule==Night)&&(loadError||writeError||saveFile.empty()))
+        status=loadError?"Schichtfolge beschädigt. Die Datei bleibt unverändert.":"Fortschritt nur in dieser Sitzung verfügbar.";
+    if(!failure.empty())status=failure;
+    label(status,640,700,17,pale,1);
+}
+}

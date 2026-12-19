@@ -41,9 +41,43 @@ Alle PCs sollten dieselbe Spielversion verwenden. Der Host benötigt eine für d
 2. Alternativ drückst du **B**, gibst die IPv4 und den Raumcode jeweils mit Enter ein. Vergleiche alle 64 Zeichen des angezeigten Fingerabdrucks über einen unabhängigen Kanal mit dem Host. Nur bei vollständiger Übereinstimmung mit **J** bestätigen, sonst Esc. Nach fünf Fehlversuchen sperrt der Raum weitere Anmeldungen bis der älteste Versuch 30 Sekunden zurückliegt.
 3. Wähle deine Figur über die Porträtleiste oder mit **↑** und **↓**. Auch auf P2, P3 oder P4 verwendest du an deinem PC **Tastatur 1** oder **Gamepad 1**.
 
-Der Host steuert Pause, Revanche und Wiederholung. Bei **Einarbeitung**, **Express-Check**, **Karriere**, **Dauerschicht** und beim Computerstart über **F6** schauen Gäste zu. Der Stempelpass wertet nur menschliche Spieler am Host-PC aus.
+### Gemeinsam in den Raum
 
-Als Gast steigst du über **F5 → Verlassen** aus. In einer laufenden Partie übernimmt der Computer deinen Platz. Für den Wiedereinstieg wartet ihr auf den Schichtplan. Der Host beendet die Sitzung mit **F5 → Raum schließen**.
+Mit **F5** erreichst du das Online-Menü. Über **L** oder die **Leertaste** öffnest du vor dem Beitritt den Serverbrowser und danach die Raumübersicht. **Esc** führt jeweils eine Ebene zurück.
+
+| Aufgabe | So geht es |
+| --- | --- |
+| Lokale und entfernte Spieler mischen | Am Host weitere Tastaturen oder Gamepads zuerst zuweisen. Gäste besetzen nur freie oder KI-Plätze auf P2 bis P4. Auf jedem Gast-PC spielt eine Person. |
+| Privaten Raum einrichten | **H** startet den Host privat. Teile die Einladung nur mit deiner Gruppe. |
+| LAN-Raum freigeben | Als Host im Schichtplan **F5 → L → P** und die Warnung mit **P** bestätigen. Ein weiteres **P** schließt den freien Zugang. Bereits verbundene PCs bleiben im Raum. |
+| Im LAN suchen | **F5 → L**, mit **↑ ↓** auswählen, **Enter** drücken und den Fingerabdruck mit dem Host vergleichen. |
+| Freunde speichern | **F** speichert die ausgewählte IPv4-Adresse. Im Browser übernimmt **N** einen kurzen Spitznamen aus der Zwischenablage. **Tab** wechselt zwischen LAN und Freunden, **Entf** entfernt einen Favoriten. |
+| Zuschauen | Vor dem Beitritt mit **Z** auf „Zuschauen“ stellen. Zwei Plätze auf der Tribüne bleiben auch bei voller Besetzung frei. Die Tribüne sieht das Spiel und die Raumübersicht. Eingaben, Abstimmungen und Sprache sind dort abgeschaltet. |
+
+**Wichtig bei der Freigabe.** LAN-Räume senden im Schichtplan über UDP-Port `47932` eine lokale Anzeige mit Modus, Arena und freien Spielerplätzen. Die Anzeige enthält weder Code noch Fingerabdruck. Während der Freigabe kann **jeder mit Netzwerkzugang zum Host** ohne Code beitreten. Nutze das nur in einem vertrauten Netz. Der Serverbrowser selbst sendet keine Suchanfragen. In getrennten WLANs, Gastnetzen und vielen VPNs funktioniert die automatische Suche eventuell nicht. In diesem Fall hilft eine private Einladung.
+
+Bis zu 20 Adressen und lokale Spitznamen liegen in `Kontakte.txt` neben dem Stempelpass. Das ist eine Favoritenliste ohne Konten und Präsenzstatus. Für private Räume brauchst du weiterhin den aktuellen Code oder eine Einladung. Die gespeicherte Adresse bestätigt keine Identität.
+
+### Figuren, Start und Abstimmung
+
+Die Übersicht **F5 → L** zeigt die gewählten Figuren, den Status pro Platz und die letzte gemessene Hin- und Rücklaufzeit zum Host in Millisekunden. Über 150 ms erscheint die Zeit rot. Die Messung umfasst die Verarbeitung auf beiden PCs und ersetzt keine Messung der gesamten Eingabeverzögerung.
+
+- **R** schaltet beim Host die Bereitpflicht ein. Gäste melden sich im Raum mit **R** oder **Enter** bereit. Figurenwechsel und Rundenstart löschen die Bereitschaft. Solo-, Pokal- und reine KI-Runden bleiben auch mit Gästen startbar.
+- **Q** und **E** oder **Tab** wechseln die Stimme durch alle Arenen und die Enthaltung. Jeder angeschlossene Spieler-PC hat eine Stimme. Beim Host übernimmt **Enter** in der Übersicht den eindeutigen Sieger. Bei Gleichstand bleibt die bisherige Arena gewählt.
+- **Esc** zweimal bringt den Host zum Schichtplan zurück. Dort startet **Enter** die Runde. Die eigentliche Arena kann vom Modus vorgegeben sein.
+- Der Host steuert Pause, Revanche und Wiederholung. Bei **Einarbeitung**, **Express-Check**, **Karriere**, **Dauerschicht**, **Firmenpokal** und beim Computerstart über **F6** schauen Gäste zu. Der Stempelpass wertet nur menschliche Spieler am Host-PC aus.
+
+### Abbruch und Wiederverbindung
+
+Bei einem Verbindungsabbruch während einer aktiv gespielten Runde übernimmt die KI. Für zwölf Sekunden hält der Host den Platz derselben Runde für die Wiederverbindung frei. Das Spiel versucht bis zu dreimal, den zuvor bestätigten Host zu erreichen. Der Zugangsschlüssel bleibt im Arbeitsspeicher. **Esc** bricht ab. Dauert die Unterbrechung länger, wartet ihr auf den nächsten Schichtplan und tretet erneut bei.
+
+Mit **F5 → Verlassen** steigst du bewusst aus. Der Host beendet die Sitzung mit **F5 → Raum schließen**. Beim Ausstieg gibt es keine automatische Rückkehr. Ein Ausfall des Hosts beendet den Raum.
+
+### Stummschalten, sperren und melden
+
+Wähle unter **F5 → L** mit **← →** einen Platz. **S** schaltet die Stimme für dich stumm. Der Host kann mit **B** und einer zweiten Bestätigung die Netzwerkadresse des Platzes für die aktuelle Sitzung sperren. **7** und **8** wählen die beiden Tribünenplätze zum Sperren. Eine Sperre gilt für alle Verbindungen derselben IP, auch bei gemeinsamem Internetzugang oder Relay. Der Host kann den Raum schließen und mit einer neuen privaten Einladung starten.
+
+**M** schreibt einen lokalen Eintrag in `Meldungen.txt` neben dem Spielstand. Er enthält Uhrzeit in UTC, Platz, Figur, Modus, Arena, Szene und Frame. Ergänze vor einer Weitergabe selbst, was passiert ist. Das Spiel sendet keine Meldung an Dritte und speichert darin weder Sprachaufnahmen noch Einladungen oder IP-Adressen.
 
 ## Headset einrichten
 
@@ -64,7 +98,7 @@ Der Test funktioniert offline. Während der Einstellungen pausiert dein Sprachch
 
 ## Im Raum sprechen
 
-Alle verbundenen PCs teilen sich einen Sprachkanal, auch beim Zuschauen und in der Pause. Jeder PC hat eine gemeinsame Sprechtaste.
+Jeder Spieler-PC hat eine gemeinsame Sprechtaste. In der Pause bleibt der Raumkanal aktiv. Die Tribüne hat keinen Sprachchat. Der Host vermittelt die Sprachdaten. Über **F5 → L** wählst du mit **← →** einen Platz und passt mit **↑ ↓** die einzelne Stimme in Zehnerschritten an. **T** wechselt zwischen Raum- und Teamkanal. Sobald eine Seite den Teamkanal nutzt, hören sich beide nur in derselben Mannschaft im Schichtduell, Paket-Raubzug, Büro-Fußball oder Kollegen-Kombo. Außerhalb dieser Teamspiele pausiert der Teamkanal.
 
 | Bedienung | Wirkung |
 | --- | --- |
@@ -82,15 +116,15 @@ Alle verbundenen PCs teilen sich einen Sprachkanal, auch beim Zuschauen und in d
 | Symptom | Was hilft |
 | --- | --- |
 | Raum nicht erreichbar | Spielversion, Adresse, Code und freie Plätze prüfen. Der Host muss im Schichtplan sein. `127.0.0.1` verbindet nur Instanzen auf demselben PC. |
-| Gast kann nur zuschauen | Einen der fünf Mehrspielermodi wählen und mit **Enter** starten. |
+| Gast kann nur zuschauen | Im Schichtplan als Spieler statt Zuschauer beitreten und einen gemeinsamen Modus mit **Enter** starten. |
 | Am Gast-PC reagiert die falsche Tastatur | Unabhängig von der Platznummer die Belegung für Tastatur 1 verwenden. |
 | Mikrofon fehlt | Gerät anschließen, in den Einstellungen **F5** drücken und die Auswahl prüfen. Bei Bedarf in Windows den Mikrofonzugriff für Desktop-Apps prüfen. |
 | Sprache löst zu selten oder zu oft aus | Den lokalen Test starten. Bei leiser Stimme die Empfindlichkeit erhöhen, bei Störgeräuschen senken. |
 | Effekte hörbar, Stimmen stumm | **F9**, Stimmenlautstärke und individuelle Stummschaltung prüfen. **M** und **V** steuern Spielton und Durchsagen separat. |
 
-## Betriebsrat ab Version 0.9.0
+## Betriebsrat
 
-Alle PCs brauchen Protokoll 7 und eine neue Einladung. Die TLS- und Fingerabdruckprüfung bleibt bestehen.
+Alle PCs brauchen Protokoll 8 und eine neue Einladung. Die TLS- und Fingerabdruckprüfung bleibt bestehen.
 Wer im Feierabend, Schichtduell oder der Chefvisite sein letztes Leben verliert, darf mit den eigenen Tasten reagieren.
 Angriff applaudiert. Spezial, Sprung, Ladeschlag und Block wählen vier feste Sprüche. Links oder rechts ändert die Stimme für die nächste Standardarena.
 Es gilt eine Reaktion pro Person in 180 Spielschritten und insgesamt eine in 65 Schritten. Der Host prüft Platz, Runde und Aktionsnummer.
@@ -98,3 +132,33 @@ F3 oder Y übernimmt am Ende einen Vorschlag. Bei Gleichstand wechselt jede Bet�
 Enter bleibt die sofortige Revanche. Unter **O → Effekte → Betriebsrat** schaltest du Reaktionen lokal aus.
 
 Die geteilte lokale Akte gilt für die hier spielenden Menschen. Gastgeräte erhalten keine Akten, Profile oder Sprachaufnahmen für die Statistik.
+
+## Optionales Relay für private Gruppen
+
+Die [Vermittlung](../Online/Relay.py) ist ein separat gestartetes Python-Programm. Sie benötigt Python 3.11 oder neuer mit TLS 1.3 und keine zusätzlichen Pakete. Es gibt keinen zentralen Dienst. Ein Gruppenmitglied betreibt für **einen Raum** einen erreichbaren Server mit gültigem TLS-Zertifikat und privatem Schlüssel. Der Host-PC und die Gast-PCs verbinden sich ausgehend dorthin. Die Spielverbindung mit dem Fingerabdruck des Hosts bleibt im Tunnel erhalten.
+
+1. Erzeuge auf dem Server in einem geschützten Verzeichnis neue Zugänge und starte den Dienst. Die Bindeadresse muss zum Server passen. Erlaube eingehendes TCP auf Port `47933` nur für eure Gruppe. Ohne `--bind` lauscht das Programm ausschließlich lokal.
+
+   ```powershell
+   python Online/Relay.py zugang Raum
+   python Online/Relay.py dienst Raum fullchain.pem privkey.pem --bind 0.0.0.0
+   ```
+
+2. Übermittle dem Host vertraulich nur `Host.txt`, den Gästen jeweils nur `Gast.txt`. Der private Zertifikatsschlüssel bleibt auf dem Server. Verwende den zum Zertifikat passenden Servernamen anstelle von `relay.example.org`. Bei einer privaten Zertifizierungsstelle gib zusätzlich `--ca ca.pem` an.
+3. Der Host startet seine Brücke und öffnet im Spiel mit **F5 → H** einen privaten Raum. **K** kopiert eine spezielle Einladung mit Ziel `127.0.0.1` und dem Fingerabdruck des Hosts. Teile sie nur mit den Gästen.
+
+   ```powershell
+   python Online/Relay.py host relay.example.org Host.txt
+   ```
+
+4. Auf jedem Gast-PC muss TCP-Port `47931` lokal frei sein. Starte die Gast-Brücke, lasse sie laufen und tritt im Spiel mit **F5 → Strg + V → Enter** über die Relay-Einladung bei.
+
+   ```powershell
+   python Online/Relay.py gast relay.example.org Gast.txt
+   ```
+
+5. Nach der Runde beendest du die Brücken und den Dienst mit **Strg + C**. Bewahre die Zugangsdateien außerhalb von Quellcode, Cloud-Ordnern und Release-Paketen auf. Starte für eine neue Gruppe einen neuen Dienst mit frischen Zugangsdateien. Bei einer kompromittierten Datei beende den Dienst sofort.
+
+Die Vermittlung koppelt maximal fünf Gastverbindungen an das lokale Spiel des Hosts. Der Betreiber sieht Netzwerkadressen, Zeit und Datenvolumen. Beim Host erscheinen alle vermittelten Gäste unter derselben lokalen Adresse. Eine IP-Sperre kann deshalb alle über diese Brücke trennen. Die LAN-Suche wird nicht weitergeleitet.
+
+Zum lokalen Prüfen auf einem Entwicklungs-PC mit OpenSSL und Python dient `python Online/Relaytest.py`. Mit `--spiel .\EPostChaos.exe` laufen zusätzlich integrierte Spielprozesse über die Brücke. Dabei werden nur Loopback-Adressen verwendet.

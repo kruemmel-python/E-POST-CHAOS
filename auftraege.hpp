@@ -1,4 +1,5 @@
 #pragma once
+#include "modikern.hpp"
 void applyBossHit(int damage){
     auto& b=run.chief;b.health=max(0,b.health-damage);b.flash=10;
     burst(b.x,b.y-26,red,"-"+to_string(damage));tone(118,55,.09f);shake=max(shake,5);
@@ -9,6 +10,7 @@ void finishTarget(){
 }
 void objectiveHit(int i,float x,float y,float reach,float height,int damage,int& mask){
     if(i<0||(mask&16))return;
+    if(rule>=Cup)modi::strike(i,x,y,reach,height,damage,mask);
     if(rule==Targets&&abs(run.tx-x)<reach+15&&abs(run.ty-y)<height+7){
         mask|=16;
         if(gathering)targetClaimed=true;else finishTarget();
@@ -61,10 +63,12 @@ void fall(int i){
     if(rule==Collect)s.points/=2;
     if(rule==Practice||timed()){f.hp=1;f.wait=rule==Practice?24:60;}
     if(rule==Survival&&i==1){run.count++;f.hp=1;f.wait=60;}
+    if(rule>=Cup)modi::dropped(i);
     desk::lost(i);
 }
 void objectives(){
     shiftPlatforms();
+    if(rule>=Cup)modi::advance();
     if(rule==Chief)managerAction();
     if(rule==Collect){
         if(frame%75==1){
@@ -80,7 +84,7 @@ void objectives(){
         std::erase_if(run.coins,[](auto c){return c.life<=0;});
     }
 }
-int wind(){return stage==3&&frame>0&&frame%510>332?((frame/510)%2?-1:1):0;}
+int wind(){return opt.hazards&&stage==3&&frame>0&&frame%510>332?((frame/510)%2?-1:1):0;}
 int bestScore(){
     int best=-100000,idx=-1;
     for(int i=0;i<4;i++)if(p[i].mode){
@@ -92,7 +96,9 @@ int bestScore(){
 }
 void evaluate(){
     if(rule==Practice||desk::sheet.frozen)return;
-    if(rule==Targets){
+    if(rule>=Cup){
+        if(!modi::done())return;
+    }else if(rule==Targets){
         if(run.count<10&&frame<limit)return;
         if(run.count>=10)winner=0;
     }else if(rule==Chief){
@@ -111,12 +117,12 @@ void evaluate(){
         }
         winner=last;
     }
-    run.passed=winner==0&&opt.rule==Tour;
+    if(rule<Cup)run.passed=winner==0&&opt.rule==Tour;
     if(opt.rule==Tour&&onlyBots()&&!(run.passed&&chapter==5))autoNext=240;
     radio::result(rule==Chief?(winner<0?"Urlaub abgelehnt!":"Der Chef macht jetzt Pause."):
-        winner>=0?roles[p[winner].k].quote:"Morgen ist auch noch eine Schicht.");
+        winner>=0?wardrobe::lineFor(p[winner].k):"Morgen ist auch noch eine Schicht.");
     desk::finish();scene=Result;tone(350,940,.49f);
-    if(course::step>=0||cpuShow)return;
+    if(testBench||course::step>=0||cpuShow||rule==Sandbox)return;
     bool human=false;
     for(int i=0;i<4;i++)if(p[i].mode&&p[i].mode!=3&&p[i].mode!=8){
         auto& l=desk::sheet.line[i];
@@ -130,7 +136,7 @@ void evaluate(){
         if(rule==Chief&&winner>=0)records.chiefs++;
         if(rule==Targets&&winner==0&&(!records.targetTime||frame<records.targetTime))records.targetTime=frame;
         if(rule==Survival)records.wave=max(records.wave,run.count);
-        if(run.passed&&p[0].mode!=3&&p[0].mode!=8){
+        if(opt.rule==Tour&&run.passed&&p[0].mode!=3&&p[0].mode!=8){
             if(chapter==5&&progress.next!=6)records.cups++;
             if(chapter+1>=progress.next)progress={chapter+1,p[0].k,opt};
         }

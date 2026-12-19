@@ -1,0 +1,193 @@
+#pragma once
+// Local appearances only. Simulation and network data only use the original role id.
+namespace wardrobe {
+struct Look {
+    int costume=0,head=0,hair=0,beard=0,glasses=0,body=0,skin=0,weapon=0,voice=0,victory=0,emote=0;
+    string name,line;
+};
+std::array<Look,castSize> looks{};
+const string& nameFor(int k){return looks[k].name.empty()?roles[k].name:looks[k].name;}
+const string& lineFor(int k){return looks[k].line.empty()?roles[k].quote:looks[k].line;}
+constexpr C tones[]={0xffc694,0xf5a473,0xb86f46,0x793f2c,0x4e2c29,0x73c0bf};
+constexpr C hues[]={0x281e28,0x6a391e,0xec992f,0xdb5634,0xcacdd1,0x7d37aa};
+constexpr C wardrobeColors[]={ink,0x33344b,0x754133,0x27e4d4,0xffd24b,0xb481f5,0xeaf0ff,0xff7965};
+void color(Role& role,const Look& l){
+    if(!l.costume)return;
+    role.color=wardrobeColors[l.costume];
+    role.shade=(role.color&0xfefefe)>>1;
+}
+void prop(int k,float x,float y,float a){
+    auto before=tr;
+    tr.x+=tr.s*tr.d*x;tr.y+=tr.s*y;
+    float u=sin(a),v=-cos(a),X=u*27,Y=v*27;
+    switch(k){
+    case 11:
+        line(-8*u,-8*v,X,Y,12,ink);line(-6*u,-6*v,X,Y,7,red);
+        for(int i:{-1,1}){
+            line(X+i*u*7,Y+i*v*7,X+i*u*7-13*v,Y+i*v*7+13*u,11,ink);
+            line(X+i*u*7,Y+i*v*7,X+i*u*7-12*v,Y+i*v*7+12*u,7,pale);
+        }
+        disc(X,Y,6,6,gold);break;
+    case 12:
+        for(int j=-2;j<=2;j++)box(j*5,-13,3,18+sin(t*16+j)*3,milk);
+        box(-15,-24,32,19,ink);box(-13,-22,28,12,0x536178);
+        box(-8,-33,17,14,milk);box(-5,-28,12,3,ink);
+        for(int j=-2;j<=2;j++)box(j*5,-13,3,2,pale);
+        disc(11,-17,2,2,0xa9ee45,1);break;
+    case 13:
+        box(-11,-26,27,34,ink);box(-9,-24,23,29,0x992f30);
+        box(-6,-1,20,5,milk);box(-7,-22,2,20,0xdd4c46);
+        for(int d:{-1,1}){oval(4,-14+d*3,5,4,gold);oval(4,-14+d*3,2,1.5,ink);}
+        break;
+    case 14:
+        line(0,0,X,Y,9,ink);line(0,0,X,Y,4,0x9e5221);
+        disc(X,Y,15,12,0x334164,3);oval(X,Y,11,9,0x606b87);
+        oval(X+1,Y-1,8,7,milk);oval(X+2,Y-2,4,4,gold);break;
+    case 15:
+        box(-15,-21,31,26,ink);box(-13,-19,27,21,pale);box(-15,-18,31,5,ink);
+        box(-9,-14,18,8+sin(t*9)*5,milk);box(-8,-24,17,5,0x45b2ed);
+        box(8,-5,4,4,0x389954);break;
+    case 16:
+        for(int d:{0,1}){
+            disc(9*d,-4-20*d,10,10,red);disc(9*d,-4-20*d,4,4,milk,1);
+        }
+        for(int d=0;d<6;d++){
+            line(10+d*3,-23+d*3,13+d*3,-20+d*3,8,d%2?red:milk);
+        }
+        break;
+    case 17:
+        box(-13,-26,27,34,ink);box(-11,-24,23,30,0x556889);box(-8,-22,17,7,0xc7dd8f);
+        for(int j=0;j<3;j++)for(int m=0;m<4;m++)box(-9+m*5,-12+j*5,4,4,m==3?red:milk);
+        break;
+    case 18:
+        box(-15,-27,33,35,ink);box(-13,-25,19,5,gold);box(-11,-22,26,24,milk);
+        box(-13,-18,29,24,0xf67147);disc(2,-7,7,7,milk,1);
+        line(-2,-11,6,-3,3,red);line(6,-11,-2,-3,3,red);break;
+    case 19:
+        line(2,7,-10,-32,7,ink);line(2,7,-10,-32,3,pale);
+        line(2,7,25,7,6,ink);parcel(10,-6,9);disc(2,7,7,7,pale);disc(2,7,3,3,ink);break;
+    case 20:
+        box(-12,-27,29,35,ink);box(-10,-25,25,28,0x203275);
+        for(int j=0;j<4;j++)box(-7,-21+j*6,12+sin(t*6+j)*6,3,0x50e4fb);
+        disc(3,5,2,1,milk,1);break;
+    }
+    tr=before;
+}
+void suit(int k,const Look& l,C c){
+    if(k>=11){
+        if(k==16||k==20||k==19||k==11){
+            for(int j:{-1,1})line(5*j,-29,12*j,-42,5,k==20?0x24fce8:gold);
+            box(-14,-35,28,3,milk);
+        }else if(k==14||k==15){
+            poly(milk,{{-8,-46},{10,-46},{13,-28},{-11,-28}});
+            box(-4,-39,9,5,c);
+        }else{
+            poly(milk,{{-10,-50},{12,-50},{1,-33}});line(1,-46,3,-33,5,k==17?0x682763:red);
+        }
+    }
+    if(l.body==1){disc(-14,-36,8,12,c);disc(14,-36,8,12,c);}
+    if(l.body==2){disc(4,-31,20,12,c);box(-11,-26,29,4,ink);}
+    if(l.body==3){for(int j:{-1,1})disc(15*j,-45,10,7,0x7f9dbe);}
+    switch(l.costume){
+    case 1:
+        for(int j:{-1,1})line(j*7,-44,j*5,-28,4,0x58fed9);
+        for(int j=0;j<3;j++)box(-4,-41+j*4,8,2,j?gold:milk);
+        break;
+    case 2:
+        for(int i=-2;i<=2;i++)disc(i*6,-34,5,5,i%2?0xc9976b:0x9b6244,1);
+        line(-15,-27,15,-46,4,0x4f2e26);disc(1,-35,4,4,gold,1);
+        break;
+    case 3:
+        for(int j=0;j<3;j++){line(-14+j*3,-29,2+j*3,-41,2,ink);oval(2+j*3,-41,2,2,milk);}
+        break;
+    case 4:
+        star(1,-35,12,milk,5,t);disc(1,-35,4,4,gold,1);break;
+    case 5:
+        for(int d:{-1,1}){disc(13*d,-5,11,5,0xe7d5ff);disc(16*d,-11,5,4,0xffa4c6,1);}
+        break;
+    case 6:
+        poly(ink,{{-10,-44},{12,-44},{5,-24}});
+        line(-4,-40,4,-35,3,gold);line(4,-35,-4,-30,3,gold);break;
+    case 7:
+        for(int j:{-1,1}){
+            poly(milk,{{j*14.f,-48},{j*10.f,-40},{0,-46}});
+            disc(j*9,-34,5,5,0xf5eb50,1);oval(j*9,-34,1.8f,1.8f,red);
+        }
+        line(-12,-27,13,-27,4,0x33eac8);break;
+    }
+}
+void hat(int k,const Look& l,C hair,C skin,C c){
+    if(k>=11&&!l.head){
+        switch(k){
+        case 11:
+            oval(2,-56,16,6,hair);disc(-2,-84,22,12,0x356f9e);box(-23,-88,54,8,ink);
+            box(-23,-86,53,4,c);disc(9,-91,6,6,gold);break;
+        case 12:
+            for(int j=0;j<4;j++)disc(-15+j*9,-85,8,10,hair,1.5);
+            disc(-21,-97,11,11,hair);disc(-21,-97,5,5,c);
+            break;
+        case 13:
+            oval(1,-88,22,11,hair);oval(2,-87,17,9,skin);
+            for(int j:{-1,1})line(7,-59,7+j*11,-55,5,hair);
+            break;
+        case 14:
+            for(int j=-1;j<=1;j++)disc(j*14,-96+abs(j)*4,13,12,milk);
+            box(-21,-94,44,14,milk);box(-21,-84,44,5,red);
+            disc(-22,-59,3,3,gold,1);break;
+        case 15:
+            for(int j=0;j<5;j++)poly(hair,{{-25.f+j*8,-81},{-18.f+j*8,-101.f+abs(j-3)*3},{-10.f+j*8,-82}});
+            disc(-17,-76,4,5,0x74edff,1);break;
+        case 16:
+            poly(ink,{{-23,-80},{-29,-93},{3,-104},{25,-94},{19,-80}});
+            box(-20,-88,52,6,c);disc(5,-93,6,6,gold);disc(-21,-67,6,9,ink);break;
+        case 17:
+            disc(-3,-86,23,10,hair);line(-8,-81,14,-93,5,milk);
+            disc(-22,-85,4,9,c);break;
+        case 18:
+            for(int j=0;j<5;j++)disc(-16+9*j,-86+abs(j-1),9,10,hair,1.4);
+            for(int j=0;j<4;j++)disc(-21,-79+j*7,8,9,hair,1);
+            disc(-20,-60,4,6,gold,1);break;
+        case 19:
+            disc(-1,-86,23,12,red);box(-24,-88,58,8,ink);box(-22,-86,54,4,c);
+            box(-7,-95,16,8,milk);line(-8,-58,17,-58,5,hair);break;
+        case 20:
+            disc(-2,-84,24,13,0x394765);line(7,-95,7,-105,4,ink);
+            disc(7,-105,4,4,c);disc(-21,-68,7,10,c);break;
+        }
+    }
+    if(l.head){
+        disc(1,-70,24,22,skin);oval(3,-83,9,3,0xffddb4,180);
+        if(l.head==2)for(int j=0;j<5;j++)disc(-16+j*8,-89+abs(j-2)*2,9,8,hair,1);
+        if(l.head==3)for(int j=0;j<4;j++)poly(hair,{{-19.f+j*7,-81},{-24.f+j*7,-100.f+j*2},{-7.f+j*7,-85}});
+        if(l.head==4){disc(-8,-88,20,10,hair);disc(-24,-83,12,12,hair);disc(-32,-76,7,9,hair);}
+    }
+    if(l.costume==2){
+        disc(-1,-86,22,10,0x77809b);box(-23,-86,45,5,gold);
+        for(int d:{-1,1})poly(milk,{{d*14.f,-90},{d*33.f,-103},{d*24.f,-83}});
+    }
+    if(l.costume==4)for(int j=-1;j<=1;j++)poly(gold,{{j*11.f-7,-89},{j*14.f,-106},{j*11.f+7,-89}});
+    if(l.costume==5){disc(-3,-89,22,8,0xb481f5);disc(-25,-99,6,6,milk);}
+}
+void extras(int k,const Look& l,C c){
+    if(l.beard){
+        C hair=l.hair?hues[l.hair-1]:0x613a27;
+        if(l.beard>=2){
+            for(int j=-2;j<=2;j++){
+                float bottom=-36+abs(j)*3+(l.beard==3?(19+sin(t*4+j)*2):0);
+                line(j*8,-57,j*6,bottom,9,hair);
+                line(j*8,-54,j*6,bottom,2,0xb79f8c);
+            }
+        }
+        for(int j:{-1,1})line(7,-59,7+j*10,-55,5,hair);
+    }
+    int glasses=l.glasses?l.glasses-1:(k==12||k==17?1:k==16?2:k==20?3:0);
+    if(glasses){
+        for(int j:{0,1}){
+            float x=-4+j*19;
+            if(glasses==1){box(x-9,-76,18,14,ink,96);line(x-9,-76,x+9,-76,3,ink);line(x-9,-62,x+9,-62,2,ink);}
+            else{disc(x,-68,10,7,glasses==2?ink:0x305b83);line(x-5,-70,x+3,-70,2,glasses==2?milk:c);}
+        }
+        line(-18,-73,25,-73,2,ink);
+    }
+}
+}

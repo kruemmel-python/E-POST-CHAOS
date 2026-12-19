@@ -11,19 +11,36 @@ const Role roles[]={
     {"BIRGIT","BÜRO","Rundmail","Ich hab euch alle in CC gesetzt.",0x89dc63,0x128064,101,334},
     {"DIETER","DRUCKSAAL","Tonerkanone","Wer hat A3 in Fach zwei gelegt?",0xf9cb72,0x9e5936,104,295},
     {"ALEX","AZUBI","Abtauchen","Ich hol kurz den WLAN-Schlüssel.",0x99a2ff,0x5449b8,89,397},
-    {"RALF","DEVELOPER","Doppelklick","Zwei Mäuse. Kein einziger Bug.",0x36efda,0x106275,102,322}
+    {"RALF","DEVELOPER","Doppelklick","Zwei Mäuse. Kein einziger Bug.",0x36efda,0x106275,102,322},
+    {"HORST","HAUSMEISTER","Rohrbruch","Wasser marsch!",0x30b9ff,0x145679,108,291},
+    {"DAGMAR","DATENSCHUTZ","DSGVO-Tornado","Diese Akte war nie hier.",0xc6f764,0x455b42,96,369},
+    {"BERND","BETRIEBSRAT","Zwangspause","Pausen sind verbindlich!",0xf5b64a,0x824020,107,310},
+    {"KARIN","KANTINE","Currywurst-Regen","Heute mit extra Schärfe.",0xff7471,0x943038,101,328},
+    {"PASCAL","PRAKTIKUM","Fehlerhafte Kopie","Soll ich noch mal kopieren?",0x76ebdd,0x1e737a,94,384},
+    {"SIGGI","WERKSCHUTZ","Zutritt verweigert","Einmal den Ausweis bitte.",0x578aff,0x223765,107,290},
+    {"BODO","BUCHHALTUNG","Kostenexplosion","Das buche ich als Verlust.",0xe8a0fd,0x683778,99,350},
+    {"PETRA","PERSONAL","Abmahnungswelle","Das kommt in die Akte!",0xff809d,0x87386d,97,352},
+    {"FRED","TRANSPORT","Expresszustellung","Vorsicht an der Ladekante!",0xff973d,0x78523d,106,294},
+    {"KEVIN","DIGITALISIERUNG","Automatisierung","Manuell war gestern.",0x69f2fb,0x3c4685,94,363}
 };
 constexpr int castSize=sizeof(roles)/sizeof(roles[0]);
 const string finals[]={"KAFFEETSUNAMI!","GENERALÜBERHOLUNG!","EXPRESSVERSAND!","SAMSTAGSARBEIT!",
-    "SYSTEMFEHLER!","GRUNDREINIGUNG!","PALETTENLAWINE!","ALLEN ANTWORTEN!","ENDLOSDRUCK!","WAR ICH NICHT!","KERNELPANIK!"};
+    "SYSTEMFEHLER!","GRUNDREINIGUNG!","PALETTENLAWINE!","ALLEN ANTWORTEN!","ENDLOSDRUCK!","WAR ICH NICHT!","TATARUS!",
+    "LAND UNTER!","LÖSCHFRIST!","STREIK!","GROSSKÜCHE!","KOPIERSCHWARM!",
+    "SPERRZONE!","KASSENSTURZ!","KÜNDIGUNGSWELLE!","EILFRACHT!","KI-ÜBERNAHME!"};
 constexpr int devId=10;
 // Distinct basic reach and recovery, same three-frame windup for all.
 struct Style{int reach,recovery,power;};
 constexpr Style style[]={{89,22,100},{82,26,99},{97,21,106},{98,23,100},{101,20,106},
-    {96,22,99},{85,25,103},{99,21,105},{89,23,102},{92,19,104},{87,23,103}};
+    {96,22,99},{85,25,103},{99,21,105},{89,23,102},{92,19,104},{87,23,103},
+    {92,25,103},{96,21,103},{95,24,101},{97,22,101},{95,21,106},
+    {87,24,102},{95,22,102},{98,22,104},{89,25,102},{97,21,105}};
 constexpr const char* warning[]={"SPRINT · SPRINGEN","WIRBEL · ABSTAND","RÜCKFLUG · BLOCK","DRUCKWELLE · ROLLE",
     "STÖRUNG · SPRINGEN","SALTO · SEITWÄRTS","PAKETE · LÜCKE","RUNDMAIL · SPRUNG","FÄCHER · BLOCK",
-    "SPRUNG · UMDREHEN","MÄUSE · RÜCKWEG"};
+    "SPRUNG · UMDREHEN","TATARUS · BLOCK",
+    "FLUT · SPRINGEN","SCHREDDER · ABSTAND","STREIK · BLOCK","PFANNE · SPRINGEN","KOPIE · SPRINGEN",
+    "SPERRZONE · ABSTAND","BILANZ · SPRINGEN","AKTEN · BLOCK","EXPRESS · SPRINGEN","DROHNEN · BLOCK"};
+static_assert(castSize==std::size(style)&&castSize==std::size(warning)&&castSize==std::size(finals));
 void pcMouse(float x,float y,C light,bool cable){
     if(cable){
         float s=x<0?-1:1;
@@ -44,7 +61,9 @@ void parcel(float x,float y,float s){
     box(x-s*.22f,y-s,s*.44f,2*s,0xffd791);box(x+.05f*s,y-.8f*s,.77f*s,.63f*s,milk);
     for(int i=1;i<5;i++)box(x+i*.14f*s,y-.74f*s,1,s*.31f,ink);
 }
+#include "kleider.hpp"
 void tool(int k,float x,float y,float a){
+    if(k>=11){wardrobe::prop(k,x,y,a);return;}
     if(k==4){
         box(x-11,y-28,27,34,ink);box(x-9,y-26,23,29,0x475078);
         for(int i=0;i<5;i++)for(int j=0;j<4;j++)box(x-7+j*5,y-23+i*5,3,3,i==3?gold:milk);
@@ -92,7 +111,7 @@ void tool(int k,float x,float y,float a){
 }
 // Feet on the origin. Limbs, props and expression react to the simulation.
 // Ralf's portrait shares the body's transform in the lobby, HUD and match.
-void developerHead(C skin,bool hurt){
+void developerHead(C skin,bool hurt,const wardrobe::Look& look){
     auto lens=[](float x,float y,float w,float h,float r,C c){
         box(x-w+r,y-h,2*w-2*r,2*h,c);box(x-w,y-h+r,2*w,2*h-2*r,c);
         for(int i:{-1,1})for(int j:{-1,1})oval(x+i*(w-r),y+j*(h-r),r,r,c);
@@ -103,7 +122,7 @@ void developerHead(C skin,bool hurt){
     line(-5,-87,9,-88,1,0xef9d77);
     disc(-23,-65,5,7,skin,1.7);oval(-24,-65,2.4,4,0xbc7056);
     // Flowing locks, with pewter at the temples and warmer streaks at the tips.
-    poly(ink,{{-22,-69},{22,-65},{24,-52},{18,-36},{6,-22},{-6,-15},{-16,-29},{-23,-47}});
+    if(!look.beard)poly(ink,{{-22,-69},{22,-65},{24,-52},{18,-36},{6,-22},{-6,-15},{-16,-29},{-23,-47}});
     auto lock=[](float x,float top,float bottom,float end,float radius,C col,float phase){
         float px=x,py=top,pw=radius;
         for(int j=1;j<=12;j++){
@@ -114,24 +133,24 @@ void developerHead(C skin,bool hurt){
             px=a;py=y;pw=w;
         }
     };
-    for(int i=0;i<7;i++){
+    if(!look.beard)for(int i=0;i<7;i++){
         float x=-18+i*6,tip=-17-abs(i-2)*3;
         float start=-55-abs(i-4)*2.65f, end=x*.57f-5;
         oval(x,start,4.7f,3,0x806454);
-        lock(x,start,tip,end,5,i%2?0x664636:0x815b42,i);
+        lock(x,start,tip,end,5,look.hair?wardrobe::hues[look.hair-1]:i%2?0x664636:0x815b42,i);
         lock(x-1,start+1,tip-3,end-1,2.7,i==2||i==5?0x96673f:0x9b897c,i);
         lock(x-1,start+3,tip-5,end,1.2,i==2||i==5?0xffbe71:0xe8ddd0,i);
         lock(x+1.6f,start+4,tip-9,end+3,.65,0x563931,i);
     }
     oval(5,-63,16,14,skin);oval(6,-54,11,6,skin);
     oval(-9,-62,5,2.6,0xe68c69);oval(18,-63,4,2,0xe68c69);
-    line(-23,-73,-12,-72,2.2,ink);line(2,-73,10,-74,2,ink);
+    if(!look.glasses){line(-23,-73,-12,-72,2.2,ink);line(2,-73,10,-74,2,ink);}
     for(int j:{0,1}){
         float x=-5+j*20,y=-71-j*1.6f;
         line(x-7,y-8,x-1,y-9.3f,2.1,0x704433);
         oval(x-1,y-9.3f,1.05,1.05,0x704433);
         line(x-1,y-9.3f,x+6,y-8.6f,2.1,0x704433);
-        lens(x,y,9.3,6.3,3.5,ink);lens(x,y,8,5.1,2.6,0xffc39c);
+        if(!look.glasses){lens(x,y,9.3,6.3,3.5,ink);lens(x,y,8,5.1,2.6,0xffc39c);}
         if(hurt){
             line(x-4,y-3,x+4,y+3,2,ink);line(x-4,y+3,x+4,y-3,2,ink);
         }else{
@@ -151,12 +170,35 @@ void developerHead(C skin,bool hurt){
 }
 void actor(int k,float x,float y,float size,int dir,float walk,float punch,float lift,bool hurt=false,bool pose=false,bool away=false,int outfit=0){
     auto f=roles[k];
+    const auto& look=wardrobe::looks[k];
+    wardrobe::color(f,look);
     Transform old=tr;
     tr={old.x+x,old.y+y,size,float(dir)};
-    C skin[]={0xffb676,0xb97047,0xe68c58,0xffc493,0xd18c60,0xeb9561,0x99512e,0xffbd96,0xf5b576,0xc17a51,0xf7a47d};
+    C skin[]={0xffb676,0xb97047,0xe68c58,0xffc493,0xd18c60,0xeb9561,0x99512e,0xffbd96,0xf5b576,0xc17a51,0xf7a47d,
+        0xd89056,0x824227,0xffb36e,0xd38759,0xffca8f,0x914929,0xf3a063,0xffcc9d,0xd99361,0xb68762};
     static_assert(std::size(skin)==castSize);
     C sc=skin[k],hair=k==0?0x713421:k==2?0x632441:k==5?0xa33032:k==7?0x844425:k==8?0x9898ae:0x372535;
-    float bob=sin(t*5+k)*1.3f-abs(walk)*2;
+    if(look.skin)sc=wardrobe::tones[look.skin-1];
+    float bob=sin(t*(k>10?3.5f+.33f*(k-11):5.f)+k)*1.3f-abs(walk)*2;
+    if(k>=11&&!pose&&!hurt){
+        float pulse=sin(t*6+k),swing=sin(t*14);
+        switch(k){
+            case 11:walk*=.8f;lift+=punch*.26f;break;
+            case 12:punch+=.15f*pulse;bob-=3*abs(walk);break;
+            case 13:walk*=.77f;punch+=.08f*abs(pulse);break;
+            case 14:lift+=.24f*abs(pulse);punch+=.17f*swing;break;
+            case 15:bob-=2*abs(swing);walk*=1.24f;break;
+            case 16:punch+=.16f;walk*=.72f;break;
+            case 17:lift+=.21f*pulse;walk*=.88f;break;
+            case 18:punch+=.08f*pulse;bob+=.9f*swing;break;
+            case 19:walk*=.76f;lift-=.33f;break;
+            case 20:bob+=3*sin(t*4);punch+=.12f*swing;break;
+        }
+    }
+    if(k==18)hair=0x9a4332;
+    if(k==15)hair=0xb97826;
+    if(k==17||k==13)hair=0xacaba6;
+    if(look.hair)hair=wardrobe::hues[look.hair-1];
     for(int s:{-1,1}){
         float foot=s*(10+walk*7),fy=-6-abs(lift)*4-max(0.f,s*walk)*7;
         line(s*7,-26,foot,fy,14,ink);
@@ -175,6 +217,7 @@ void actor(int k,float x,float y,float size,int dir,float walk,float punch,float
         poly(milk,{{-9,-52},{14,-51},{5,-31}});poly(red,{{4,-49},{9,-35},{4,-30},{1,-36}});
     } else {box(-12,-43,12,8,milk);box(-10,-41,8,3,red);}
     if(k==devId){disc(0,-36,18,19,0x252739,3);oval(2,-39,16,15,0x343649);}
+    wardrobe::suit(k,look,f.color);
     if(outfit&1){
         disc(0,-36,17,17,0x243761,2);line(-13,-31,10,-47,5,0x42ebdb);
         box(-12,-27,25,4,0x42ebdb);
@@ -188,17 +231,18 @@ void actor(int k,float x,float y,float size,int dir,float walk,float punch,float
     line(12,-44,hx,hy,16,ink);line(12,-44,hx,hy,11,f.color);
     line(17,-44,hx,hy,5,f.shade);
     tr.y+=size*(hurt?-4:0);
-    if(k==2||k==5||k==7||k==9){
+    if(!look.head&&(k==2||k==5||k==7||k==9)){
         disc(-23,-77,14,17,hair);disc(-29,-85,8,10,hair);
         line(-24,-83,-15,-69,5,gold);
     }
-    if(k==devId)developerHead(sc,hurt);
+    if(k==devId&&!look.head)developerHead(sc,hurt,look);
     else{
-    disc(-2,-71,24,23,hair,2.5);
+    if(!look.head)disc(-2,-71,24,23,hair,2.5);
     disc(-22,-64,6,7,sc);
     disc(2,-68,22,21,sc,2.6f);
-    oval(8,-66,17,15,k>=4?sc:k==1?0xd38856:k==2?0xffab68:0xffcb92);
+    oval(8,-66,17,15,k>=4||look.skin?sc:k==1?0xd38856:k==2?0xffab68:0xffcb92);
     }
+    if(!look.head){
     if(k==4){
         for(int j=0;j<5;j++)disc(-17+j*8,-85-(j%2)*4,8,8,ink,1);
         disc(-20,-70,8,11,f.color);line(-20,-66,-12,-56,3,ink);disc(-9,-56,4,2,pale,1);
@@ -240,7 +284,9 @@ void actor(int k,float x,float y,float size,int dir,float walk,float punch,float
         poly(ink,{{-22,-70},{-25,-91},{-9,-87},{23,-99},{20,-83},{-13,-80}});
         line(-10,-85,17,-92,2,pale);
     }
-    if(k!=devId){
+    }
+    wardrobe::hat(k,look,hair,sc,f.color);
+    if(k!=devId||look.head){
     for(int j:{0,1}){
         float ex=-4+j*19,ey=-69;
         if(hurt){
@@ -256,14 +302,16 @@ void actor(int k,float x,float y,float size,int dir,float walk,float punch,float
     if(k==3){line(-23,-72,-10,-70,3,ink);box(4,-71,4,3,ink);}
     if(hurt) oval(6,-55,5,6,ink);
     else if(k==2||k==3||k>=4) {line(1,-55,13,-57,3,ink);line(12,-56,15,-59,2,ink);}
-    if(k==0||k==1) {oval(2,-60,7,3,hair);oval(13,-60,7,3,hair);}
+    if(!look.beard&&!look.head&&(k==0||k==1)) {oval(2,-60,7,3,hair);oval(13,-60,7,3,hair);}
     }
-    if(k==devId){
+    wardrobe::extras(k,look,f.color);
+    int gear=look.weapon?look.weapon-1:k;
+    if(gear==devId){
         if(!away){
             pcMouse(bx-1,by-7,0xff426d,true);pcMouse(hx+5,hy-6,0x37ffe2,true);
         }
         disc(bx+4,by+3,5,5,sc);
-    }else tool(k,hx+4,hy-2,pose?.42f:.28f+punch*1.32f);
+    }else tool(gear,hx+4,hy-2,pose?.42f:.28f+punch*1.32f);
     if(k!=devId)oval(7,-63,4,3,sc);
     disc(hx-3,hy+3,6,6,sc);
     line(hx-5,hy+2,hx-1,hy+2,1.5,ink);

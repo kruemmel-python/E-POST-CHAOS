@@ -114,8 +114,10 @@ Glyph makeText(const string& s,int size,int face){
     DeleteObject(bmp); DeleteObject(font); DeleteDC(dc);
     return {tex,w,h};
 }
+int typeScale=0;
 void label(string s,float x,float y,int size,C color=milk,int face=0,float angle=0,float maxWidth=1280){
     if(s.empty()) return;
+    if(size<25)size+=typeScale;
     flush();
     auto key=to_string(size)+":"+to_string(face)+s;
     if(!cache.count(key)) cache[key]=makeText(s,size,face);

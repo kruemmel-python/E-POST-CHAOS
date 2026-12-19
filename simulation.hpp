@@ -1,4 +1,6 @@
 #pragma once
+#include "schichtchaos.hpp"
+#include "kampftechnik.hpp"
 // All supers telegraph for 18 steps. The mask is shared for the entire melee move.
 void finisher(int i){
     auto& f=p[i];int age=24-f.attack;
@@ -23,7 +25,36 @@ void finisher(int i){
             if(!age){f.x=clamp(x+f.face*145,180.f,1100.f);f.face=-f.face;burst(x,y,gold);}
             if(age<5)wave(i,126,25,141);
             break;
-        case 10:break; // Tethered mice were armed at the start of the telegraph.
+        case 10:
+            if(!age){wave(i,152,14,97,false);burst(x,y,0x36efda,"SYSTEM ONLINE",26);tone(78,579,.47f,.23f);}
+            break;
+        case 11:
+            if(!age)for(int d:{-1,1})fire(x,y,d*831.f,-35,42,10);
+            break;
+        case 12:
+            if(age<13){f.vy=-315;f.ground=-1;wave(i,97+age*7,26,145,true);}
+            break;
+        case 13:if(age==5)wave(i,255,28,138);break;
+        case 14:
+            if(!age)for(int n=-2;n<=2;n++)fire(x+n*91,y-186,0,45,54,13);
+            break;
+        case 15:
+            if(!age)for(int n=-1;n<=1;n++)fire(x,y+n*64,915.f*f.face,0,39,14);
+            break;
+        case 16:
+            if(age<9)f.guarding=f.block<65;
+            if(age<15)wave(i,165,27,142,true);
+            break;
+        case 17:
+            if(!age)for(int d:{-1,1})for(int n:{0,1})fire(x,y-65*n,740.f*d,0,38,16);
+            break;
+        case 18:if(!age)for(int n=-2;n<=2;n++)fire(x,y,f.face*655.f,138.f*n,44,17);break;
+        case 19:
+            if(age<19){f.vx=f.face*min(860.f,abs((f.face>0?1090.f:190.f)-x)*7);wave(i,98,25,142);}
+            break;
+        case 20:
+            if(!age)for(int d:{-1,1})fire(x,y-11,727.f*d,-88,48,19);
+            break;
     }
 }
 void movePlayer(int i,Keys key){
@@ -41,9 +72,17 @@ void movePlayer(int i,Keys key){
     for(int* timer:{&f.inv,&f.stun,&f.attack,&f.cd,&f.roll,&f.credit,&f.combo,&f.glitch})if(*timer>0)--*timer;
     if(!f.inv)f.respawnGuard=false;
     if(f.glitch)key.special=false;
+    if(chaosActive(4)&&evTime>258){key.hit=key.heavy=false;if(f.ground>=0)key.special=false;}
     if(f.btime && !--f.btime)f.buff=-1;
     if(!f.attack)f.move=0;
     bool free=!f.stun&&!f.roll&&!f.attack;
+    if(free&&key.special&&f.k==devId){
+        bool rescue=f.ground<0&&f.rescue&&(f.x<185||f.x>1095||f.y>535);
+        if(rescue||(!f.cd&&(f.buff==7||f.super>=100))){
+            key.guard=key.jump=key.hit=key.heavy=false;
+            f.charge=0;
+        }else if(technique::chord(i,key))free=false;
+    }
     if(free&&!f.cd&&key.guard&&key.hit&&f.ground>=0){
         desk::start(i,desk::Throw);f.mask=f.charge=0;f.move=15;f.attack=14;f.cd=34;free=false;
         if(key.move)f.face=key.move;
@@ -71,8 +110,12 @@ void movePlayer(int i,Keys key){
     }else if(!key.guard)f.block=max(0,f.block-2);
     if(!f.stun&&!f.roll && f.move!=2){
         float speed=roles[f.k].speed*(f.buff==0?1.5f:1.f)*(ev==3&&evTime>0&&evTime<=330?1.55f:1.f)*(f.glitch?.55f:1.f);
+        speed*=modi::speed(i);
+        if(chaosActive(5))speed*=.63f;
+        if(chaosActive(6))speed*=1.62f;
         float target=key.move*speed*(f.guarding?0.f:f.attack?.46f:1.f);
-        f.vx+=clamp(target-f.vx,-51.f,51.f);
+        float traction=f.ground==0&&(chaosActive(18)||(shiftFX::live()&&stage==8&&abs(f.x-470)<140))?9.f:51.f;
+        f.vx+=clamp(target-f.vx,-traction,traction);
         if(key.move&&free)f.face=key.move;
         if(key.jump&&f.jumps&&!f.guarding){
             f.vy=-798;f.ground=-1;f.jumps--;desk::observe(desk::make(i,i,desk::Jumped));tone(330,690,.085f,.07f);
@@ -80,11 +123,12 @@ void movePlayer(int i,Keys key){
         }
         bool recover=key.special && f.ground<0 && f.rescue && (f.x<185||f.x>1095||f.y>535);
         if(free&&!f.guarding&&(!f.cd||recover)&&(key.hit||key.special)){
+            if(key.special)++skillsUsed[i];
             desk::start(i,recover?desk::Rescue:!key.special?desk::Punch:(f.super>=100||f.buff==7)?desk::Ultimate:desk::Skill);
             f.mask=0;
             f.attack=13;f.cd=style[f.k].recovery;f.move=1;
             if(key.special){
-                f.cd=52;f.attack=21;f.move=2+f.k+(f.k>=4);
+                f.cd=52;f.attack=21;f.move=2+f.k+(f.k>=4)+2*(f.k>=11);
                 if(recover){
                     f.rescue=false;f.move=2;f.vy=-920;f.vx=sign(640-f.x)*590;
                 }
@@ -92,7 +136,7 @@ void movePlayer(int i,Keys key){
                     f.move=6;if(f.buff==7)f.buff=-1;else f.super=0;
                     f.attack=42;f.cd=68;f.inv=max(f.inv,18);
                     burst(f.x,f.y-75,gold,finals[f.k],34);
-                    if(f.k==devId)for(int d:{-1,1})shots.push_back({f.x+d*34,f.y-45,1120.f*d,0,i,64,d<0?8:9});
+                    if(f.k==devId)for(int d:{-1,1})shots.push_back({f.x+d*34,f.y-45,1120.f*d,0,i,65,d<0?8:9});
                 }
                 else if(f.k==0){f.vx=f.face*680;f.attack=15;}
                 else if(f.k==1){f.vy=-380;f.ground=-1;}
@@ -109,7 +153,7 @@ void movePlayer(int i,Keys key){
                 }
                 else if(f.k==devId){
                     for(int d:{-1,1})shots.push_back({f.x+d*34,f.y-45,pathSpec[10].speed*d,0,i,pathSpec[10].life,d<0?8:9});
-                }
+                }else if(f.k>=11)technique::special(i);
             }
             tone(key.special?180:290,key.special?620:120,.075f,.09f);
         }
@@ -121,16 +165,23 @@ void movePlayer(int i,Keys key){
         if(f.move==3)wave(i,keySpin.radius,keySpin.damage,keySpin.power,true);
         if(f.move==5&&f.attack<15)wave(i,(15-f.attack)*13,15,99);
         if(f.move==6)finisher(i);
+        if(f.move>=16)technique::animate(i);
         if(f.move==8)wave(i,mopFlip.radius,mopFlip.damage,mopFlip.power,true);
         if(f.move==12&&f.attack<=16)wave(i,116,15,99);
         if(f.move==14&&f.attack<=13&&f.attack>=9)wave(i,98+f.strength*.64f,12+f.strength/3,95+f.strength);
     }
+    if(f.k==devId)locations[i].sample(f);else locations[i].count=0;
     float prev=f.y;
     float gravity=opt.gravity==0?1510.f:opt.gravity==1?2020.f:2440.f;
+    if(chaosActive(21))gravity=1120;
+    if(shiftFX::live()&&stage==16)gravity+=600*sin(frame*.022f);
     f.vy=min(1100.f,f.vy+gravity*dt);
     // Round the displacement, not the absolute position. Both sides of x=640
     // then use identical binary spacing even across a floating-point binade.
     float travel=f.vx*dt+(f.ground==0?belt()*38*dt:0)+(f.ground<0?wind()*143*dt:0);
+    if(shiftFX::live()&&stage==13&&f.ground>=0)travel+=(f.ground%2?-1:1)*118*dt;
+    if(shiftFX::live()&&stage==10&&f.ground<0)travel+=sin(frame*.013f)*137*dt;
+    if(chaosActive(27))travel-=97*dt;
     f.x+=std::round(travel*4096)/4096;
     f.y+=f.vy*dt;f.ground=-1;
     for(int j=3;j>=0;j--){
@@ -168,12 +219,19 @@ void tick(Keys* input){
     gathering=preparing=true;bossDamage=0;targetClaimed=false;zones.clear();contacts.clear();
     objectives();
     if(frame==nextEvent&&opt.chaos&&rule!=Practice&&rule!=Chief&&rule!=Targets){
-        ev=ev<0?rnd(4):(ev+1+rnd(3))%4;evTime=450;nextEvent+=1500;
+        const int count=opt.expanded?int(std::size(events)):4;
+        ev=opt.eventPick>=0?min(29,opt.eventPick):ev<0?rnd(count):(ev+1+rnd(count-1))%count;
+        evTime=450;nextEvent+=opt.expanded?840:1500;
     }
     if(evTime){
         if(--evTime==330)eventStart();
         if(ev==0 && evTime<330 && evTime%22==0)shots.push_back({200.f+rnd(880),-20,0,387,-1,120,2});
     }
+    for(int i=0;i<4;i++){
+        maximumStress[i]=max(maximumStress[i],p[i].stress);
+        if(!firstOut[i]&&run.stats[i].falls)firstOut[i]=frame;
+    }
+    shiftFX::world();
     if(drop.id>=0 && --drop.life<=0)drop.id=-1;
     if(opt.frequency>0&&rule!=Practice&&rule!=Targets&&frame%(opt.frequency==1?385:185)==142){
         auto d=decks[rnd(4)];
@@ -189,6 +247,7 @@ void tick(Keys* input){
     if(recordKeys)recordKeys(decisions);
 #endif
     course::before(decisions);
+    modi::inputs(decisions);
     for(int i:order){
         size_t first=shots.size();int ground=p[i].ground;
         movePlayer(i,decisions[i]);
@@ -209,7 +268,7 @@ void tick(Keys* input){
     preparing=false;
     for(auto z:zones)if(active(z.id))wave(z.id,z.radius,z.damage,z.power,z.up,z.grab);
     if(drop.id>=0){
-        int i=claimant(drop.x,drop.y,42,59);if(i>=0)collect(i);
+        int i=claimant(drop.x,drop.y,42,59);if(i>=0){if(drop.id==0)++shiftFX::coffee;collect(i);}
     }
     for(auto& s:shots){
         s.life--;
@@ -217,6 +276,8 @@ void tick(Keys* input){
             auto& owner=p[s.owner];
             if(!active(s.owner)||s.life<=0){s.life=0;continue;}
             if(s.life>46){s.x=owner.x+(s.kind==8?-34:34);s.y=owner.y-45;continue;}
+            // The outgoing mouse and TATARUS shockwave share one contact.
+            if(s.life==46&&s.origin==desk::Ultimate&&owner.move==6)s.mask|=owner.mask;
             if(s.life==23)s.mask=0;
             if(s.life<=23){
                 s.vx=(owner.x+(s.kind==8?-32:32)-s.x)/(s.life*dt);
@@ -225,24 +286,25 @@ void tick(Keys* input){
         }
         if(s.kind==0&&s.life==36){s.vx=-s.vx;s.mask=0;}
         if(s.kind==4)s.vy+=1040*dt;
+        if(s.kind>=10)technique::advance(s);
         s.x+=s.vx*dt;s.y+=s.vy*dt;
-        int damage=s.kind==2?7:s.kind==4?17:s.kind==6?16:s.kind==7?22:s.kind==5?10:11;
+        int damage=s.kind>=10?technique::damage(s):s.kind==2?7:s.kind==4?17:s.kind==6?16:s.kind==7?22:s.kind==5?10:11;
         objectiveHit(s.owner,s.x,s.y,27,25,damage,s.mask);
         for(int i=0;i<4;i++)if(enemy(i,s.owner)&&active(i)&&!(s.mask&(1<<i))&&abs(p[i].x-s.x)<42&&abs(p[i].y-50-s.y)<55){
             // A fan of toner is a single volley per target.
-            if(s.kind==5||s.kind==7){
+            if(s.kind==5||s.kind==7||s.kind>=10){
                 bool spent=false;
-                for(auto& q:shots)if(q.owner==s.owner&&q.kind==s.kind&&q.life-( &q>&s ? 1:0)==s.life){
+                for(auto& q:shots)if(q.owner==s.owner&&q.kind==s.kind&&q.serial==s.serial&&q.life-( &q>&s ? 1:0)==s.life){
                     spent|=(q.mask&(1<<i))!=0;q.mask|=1<<i;
                 }
                 if(spent)continue;
             }
-            hit(i,s.kind==2?sign(p[i].x-640):s.vx==0?sign(p[i].x-p[s.owner].x):sign(s.vx),damage,damage>=16?121:s.kind==2?66:94,false,s.owner,false,s.kind==3,&s);
+            hit(i,s.kind==2?sign(p[i].x-640):s.vx==0?sign(p[i].x-(s.owner<0?640.f:p[s.owner].x)):sign(s.vx),damage,s.kind>=10?technique::force(s):damage>=16?121:s.kind==2?66:94,false,s.owner,false,s.kind==3,&s);
             s.mask|=1<<i;if(s.kind==2)s.life=0;
         }
     }
     std::erase_if(shots,[](auto& s){return s.life<=0;});
-    gathering=false;resolveContacts();
+    gathering=false;modi::modifyContacts();shiftFX::contactsTick();resolveContacts();
     if(bossDamage)applyBossHit(bossDamage);
     if(targetClaimed)finishTarget();
     desk::sample();capture();evaluate();course::after();

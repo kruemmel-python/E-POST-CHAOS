@@ -1,0 +1,203 @@
+#pragma once
+// The LAN view never sends probes. A saved name identifies an address, not a trusted TLS key.
+int confirmKick=-1;
+Uint64 confirmation=0;
+bool confirmOpen=false;
+void closeExtras(){
+    closeFd(directory);pane=Pane::Connection;
+    message.clear();confirmKick=-1;confirmOpen=false;
+}
+void extras(){
+    if(pane!=Pane::Connection){closeExtras();return;}
+    message.clear();confirmOpen=false;confirmKick=-1;
+    if(inRoom()){pane=Pane::Roster;member=host()?1:0;return;}
+    if(state!=Off||!init())return;
+    pane=Pane::Directory;inBook=false;selected=0;
+    found.clear();loadBook();directory=udp(false);
+    if(directory==INVALID_SOCKET)message="UDP 47932 belegt. Favoriten und Direktbeitritt bleiben verfügbar.";
+}
+void directoryKey(SDL_Keycode k){
+    auto& list=inBook?saved:found;
+    if(k==SDLK_TAB||k==SDLK_RIGHT||k==SDLK_LEFT){
+        inBook=!inBook;selected=0;message.clear();return;
+    }
+    if(k==SDLK_Z){watchOnly=!watchOnly;return;}
+    if(list.empty())return;
+    int count=int(list.size());
+    selected=clamp(selected,0,count-1);
+    if(k==SDLK_UP)selected=(selected+count-1)%count;
+    if(k==SDLK_DOWN)selected=(selected+1)%count;
+    string ip=list[selected].address;
+    if(k==SDLK_F)bookmark(ip);
+    if(k==SDLK_N)bookmark(ip,false,true);
+    if(inBook&&k==SDLK_DELETE)bookmark(ip,true);
+    if(k!=SDLK_RETURN&&k!=SDLK_KP_ENTER)return;
+    address=ip;publicJoin=!inBook;expectedPin.clear();code.clear();
+    closeExtras();focus=2;
+    if(publicJoin){
+        if(!join())publicJoin=false;
+    }else message="Für diesen Favoriten den aktuellen Raumcode eingeben.";
+}
+void localReport(){
+    if(saveFile.empty()){message="Lokales Profil nicht verfügbar";return;}
+    if(!connected(member)||(!viewer&&member==myVoiceId())){message="Einen anderen verbundenen Platz wählen";return;}
+    SYSTEMTIME stamp{};GetSystemTime(&stamp);
+    auto file=saveFile.parent_path()/"Meldungen.txt";
+    std::ofstream out(file,std::ios::app);
+    out<<stamp.wYear<<'-'<<stamp.wMonth<<'-'<<stamp.wDay<<" UTC "<<stamp.wHour<<':'<<stamp.wMinute
+       <<"  EPC8  "<<channelName(member)<<"  "<<roles[slot[member]].name<<"  "
+       <<rules[opt.rule]<<"  "<<stages[opt.stage]<<"  Szene "<<scene<<"  Frame "<<frame<<'\n';
+    out.close();
+    message=out?"Meldung lokal in Meldungen.txt gespeichert. Zum Teilen selbst ergänzen.":"Meldung konnte nicht gespeichert werden.";
+}
+void manage(int target){
+    for(auto& peer:peers)if(peer.id==target&&target>0){
+        if(confirmKick!=target||confirmation!=peer.instance){confirmKick=target;confirmation=peer.instance;message="Noch einmal drücken, um diese IP für den Raum zu sperren.";return;}
+        if(blocked.size()>=64){message="Sperrliste voll. Raum neu eröffnen.";return;}
+        auto ip=peer.ip;
+        blocked.push_back(ip);
+        for(auto& x:peers)if(x.valid()&&x.ip==ip){x.session.clear();dropPeer(x);}
+        confirmKick=-1;message="Alle Verbindungen dieser IP bis zum Schließen gesperrt.";return;
+    }
+    message="Der Platz ist nicht online.";
+}
+void rosterKey(SDL_Keycode k){
+    bool voting=scene==Lobby&&!viewer;
+    int me=myVoiceId();
+    if(k!=SDLK_P)confirmOpen=false;
+    if(k!=SDLK_B&&k!=SDLK_7&&k!=SDLK_8)confirmKick=-1;
+    if(k==SDLK_LEFT||k==SDLK_RIGHT){member=(member+(k==SDLK_LEFT?3:1))%4;return;}
+    if(k==SDLK_M){localReport();return;}
+    if(host()&&(k==SDLK_B||k==SDLK_7||k==SDLK_8)){manage(k==SDLK_B?member:k==SDLK_7?4:5);return;}
+    if(viewer)return;
+    if(k==SDLK_UP||k==SDLK_DOWN){
+        if(!connected(member)||member==me){message="Zum Regeln einen anderen verbundenen Platz wählen";return;}
+        voice::players[member].adjust(k==SDLK_UP?10:-10);message.clear();return;
+    }
+    if(k==SDLK_S){mutePlayer(member);return;}
+    if(k==SDLK_T){
+        teamOnly=!teamOnly;voice::stop();
+        if(!host()&&!server.write(string("T")+char(teamOnly))){lostLink();return;}
+        message=teamOnly?"Nur im laufenden Teamspiel hörbar. Der Host vermittelt Sprache.":"Raumkanal aktiv";return;
+    }
+    if(!voting)return;
+    if(k==SDLK_R||(!host()&&(k==SDLK_RETURN||k==SDLK_KP_ENTER))){
+        if(host())requireReady=!requireReady;
+        else if(!server.write(string("A")+char(!members.prepared[me]))){lostLink();return;}
+        message.clear();return;
+    }
+    if(k==SDLK_TAB||k==SDLK_E||k==SDLK_Q){
+        int next=(members.votes[me]+(k==SDLK_Q?arenaCount:1)+1)%(arenaCount+1)-1;
+        if(!host()&&!server.write(string("M")+char(next+1))){lostLink();return;}
+        members.votes[me]=next;message.clear();return;
+    }
+    if(host()&&(k==SDLK_RETURN||k==SDLK_KP_ENTER)){approveVote();return;}
+    if(host()&&k==SDLK_P){
+        if(!listed&&!confirmOpen){
+            confirmOpen=true;message="Alle, die deinen Host erreichen, können ohne Code beitreten. P erneut zum Freigeben.";return;
+        }
+        confirmOpen=false;advertise();
+        if(listed&&voice::automatic)voice::changeMode();
+    }
+}
+void extrasKey(SDL_Keycode k){
+    if(k==SDLK_ESCAPE||k==SDLK_F5||k==SDLK_L||k==SDLK_SPACE){closeExtras();return;}
+    if(pane==Pane::Directory)directoryKey(k);
+    else rosterKey(k);
+}
+void optionTile(int index,int total,int y,string text,bool on=false){
+    float width=1120.f/total,x=80+index*width;
+    stripe(x,y,width-14,41,on?gold:0x393e60,10);
+    label(text,x+width/2,y+20,18,on?ink:milk,1,0,width-32);
+}
+void drawDirectory(){
+    label("SERVERBROWSER",640,105,47,milk);
+    optionTile(0,3,155,"TAB    LAN   /   "+to_string(found.size()),!inBook);
+    optionTile(1,3,155,"TAB    Freunde   /   "+to_string(saved.size()),inBook);
+    optionTile(2,3,155,watchOnly?"Z    Zuschauen":"Z    Mitspielen",watchOnly);
+    auto& list=inBook?saved:found;
+    selected=clamp(selected,0,max(0,int(list.size())-1));
+    if(list.empty()){
+        label(inBook?"Noch keine Favoriten":"Suche nach offenen Räumen …",640,320,31,milk,1);
+        label(inBook?"F speichert die aktuelle IP im Verbindungsmenü.":"Der Host schaltet seinen Raum im Online-Menü unter L und P frei.",640,374,20,pale,1);
+    }
+    for(int j=0;j<6;j++){
+        int i=6*(selected/6)+j;if(i>=int(list.size()))break;
+        auto& room=list[i];int y=217+j*54;
+        box(83,y,1110,49,selected==i?gold:0x242944);
+        C fg=selected==i?ink:milk;
+        label(room.label,256,y+23,20,fg,1,0,290);
+        label(room.address,542,y+23,20,fg,1);
+        label(inBook?"Mit aktuellem Code beitreten":rules[room.rule]+"   /   "+stages[room.arena]+"   /   frei "+to_string(room.free),912,y+23,19,fg,1,0,510);
+    }
+    label(message.empty()?"↑  ↓   Auswählen     •     N   Spitzname aus Zwischenablage     •     Esc   Zurück":message,640,568,19,gold,1,0,1100);
+    optionTile(0,3,606,"F    Adresse speichern");
+    optionTile(1,3,606,inBook?"Entf    Entfernen":"N    Mit Namen speichern");
+    optionTile(2,3,606,inBook?"Enter    Adresse übernehmen":"Enter    Verbinden",true);
+    label("UDP 47932    /    Sichtbar im lokalen Netz    •    Fingerabdruck unabhängig vergleichen",640,685,18,pale,1);
+}
+void drawRoster(){
+    label(viewer?"TRIBÜNE":"RAUM & TEAM",640,106,46,milk);
+    label(rules[opt.rule]+"   /   "+stages[opt.stage]+"       •       "+(listed?"OFFEN":"PRIVAT")+"       •       Tribüne   "+to_string(observerCount())+" / 2",640,156,20,gold,1,0,1100);
+    for(int i=0;i<4;i++){
+        bool here=connected(i),me=i==myVoiceId()&&!viewer;
+        auto& voiceIn=voice::players[i];auto& r=roles[slot[i]];
+        int x=83+280*i,y=185;
+        if(member==i)box(x-4,y-4,274,282,gold);
+        box(x,y,266,274,0x262b49);box(x+6,y+6,254,92,r.shade);
+        actor(slot[i],x+126,y+98,.92f,1,0,0,0,false,true);
+        stripe(x+6,y+6,78,32,ink,8);label(channelName(i),x+49,y+21,17,milk,1);
+        label(r.name,x+133,y+117,23,milk,1,0,241);
+        string status=!here?(!mode[i]?"Frei":mode[i]==3?"KI":"Lokal"):i==0?"Host":members.prepared[i]?"Bereit":"Wartet";
+        int ping=members.rtt[i];
+        if(here&&i)status+=ping?"   •   "+to_string(ping)+" ms":"   •   …";
+        label(status,x+133,y+153,18,ping>150?red:members.prepared[i]?0x45efcb:pale,1);
+        label(!here||members.votes[i]<0?"—":stages[members.votes[i]],x+133,y+185,18,gold,1,0,245);
+        bool talking=me?voice::sending():voiceIn.activeUntil>SDL_GetTicks();
+        string audio=viewer||!here?"—":!voice::enabled?"Chat aus":me?(talking?"Du sendest":"Du"):voiceIn.silenced?"Stumm":
+            string(talking?"Spricht   ":"Stimme   ")+to_string(voiceIn.gain)+" %";
+        label(audio,x+133,y+223,18,talking?0x45efcb:milk,1);
+        if(here&&!viewer&&!me){
+            box(x+28,y+249,210,6,ink);
+            if(!voiceIn.silenced)box(x+28,y+249,2.1f*voiceIn.gain,6,talking?0x45efcb:pale);
+        }
+    }
+    label(message.empty()?(viewer?"Passiver Platz ohne Mikrofon und Sprachwiedergabe":"← →  Platz     ↑ ↓  Lautstärke     Q / E  Arena wählen     M  Lokal melden"):message,640,490,18,gold,1,0,1120);
+    if(!viewer){
+        if(scene==Lobby){
+            optionTile(0,4,524,"Q    Arena −");optionTile(1,4,524,"Tab    Arena +");
+            optionTile(2,4,524,host()?"R    Bereitpflicht":"R    Bereit",host()?requireReady:members.prepared[myVoiceId()]);
+            optionTile(3,4,524,host()?"Enter    Wahl übernehmen":requireReady?"Bereitpflicht aktiv":"Freier Start",requireReady);
+        }
+        optionTile(0,5,577,"↓    Leiser");optionTile(1,5,577,"↑    Lauter");optionTile(2,5,577,"S    Stumm");
+        optionTile(3,5,577,teamOnly?"T    Teamkanal":"T    Raumkanal",teamOnly);optionTile(4,5,577,"M    Melden");
+        if(host()){
+            optionTile(0,4,630,scene==Lobby?(listed?"P    Privat schalten":"P    LAN freigeben"):"LAN nur in Lobby",confirmOpen);
+            optionTile(1,4,630,"B    IP sperren",confirmKick==member);
+            optionTile(2,4,630,"7    Tribüne 1 sperren",confirmKick==4);optionTile(3,4,630,"8    Tribüne 2 sperren",confirmKick==5);
+        }else label("F5   Zurück    •    Teamkanal nur im Teamspiel    •    Nach Start oder Figurenwechsel erneut bereitmelden",640,654,18,pale,1);
+    }else optionTile(0,1,577,"M    Lokal melden");
+}
+void extrasMouse(float x,float y){
+    if(x<80||x>=1200)return;
+    int col3=int((x-80)*3/1120),col4=int((x-80)/280),col5=int((x-80)/224);
+    if(pane==Pane::Directory){
+        if(y>=155&&y<196){if(col3==2)directoryKey(SDLK_Z);else if(inBook!=bool(col3))directoryKey(SDLK_TAB);}
+        if(y>=217&&y<541){
+            int i=6*(selected/6)+int((y-217)/54);
+            if(i<int((inBook?saved:found).size()))selected=i;
+        }
+        if(y>=606&&y<647)directoryKey(col3==0?SDLK_F:col3==1?(inBook?SDLK_DELETE:SDLK_N):SDLK_RETURN);
+    }else{
+        if(y>=181&&y<465){member=col4;confirmKick=-1;return;}
+        if(y>=524&&y<565&&(!viewer&&(host()||col4!=3))){
+            const SDL_Keycode pick[]={SDLK_Q,SDLK_TAB,SDLK_R,SDLK_RETURN};rosterKey(pick[col4]);
+        }
+        if(y>=577&&y<618){
+            const SDL_Keycode audio[]={SDLK_DOWN,SDLK_UP,SDLK_S,SDLK_T,SDLK_M};rosterKey(viewer?SDLK_M:audio[col5]);
+        }
+        if(y>=630&&y<671&&host()){
+            const SDL_Keycode control[]={SDLK_P,SDLK_B,SDLK_7,SDLK_8};rosterKey(control[col4]);
+        }
+    }
+}

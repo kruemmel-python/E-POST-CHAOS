@@ -1,0 +1,245 @@
+#pragma once
+#include <iomanip>
+namespace atelier {
+using wardrobe::Look;
+using wardrobe::looks;
+bool visible=false,editing=false,failed=false,damaged=false,guide=false;
+int focus=0,hero=0;
+string draft;
+std::array<Look,castSize> working{};
+constexpr int Look::* fields[]={&Look::costume,&Look::head,&Look::hair,&Look::beard,&Look::glasses,&Look::body,
+                                &Look::skin,&Look::weapon,&Look::voice,&Look::victory,&Look::emote};
+constexpr int choices[]={8,5,7,4,4,4,7,castSize+1,4,5,int(std::size(reactions))};
+static_assert(std::size(choices)==std::size(fields));
+const string captions[]={"Kampfstil","Rufname","Kostüm","Frisur","Haarfarbe","Bart","Brille","Statur",
+                         "Hautton","Werkzeug","Stimme","Jubel","Emote","Spruch","Übernehmen"};
+constexpr int count=int(std::size(captions));
+const string costumes[]={"Original","Nachtschicht","Wikinger","TATARUS","Gold","Homeoffice","KR Master","Freitag 15:59"};
+const string tools[]={"Kaffeebecher","Schraubenschlüssel","Briefe","Klemmbrett","Tastatur","Wischmopp","Paket","Telefon",
+                      "Toner","Notizblock","Zwei PC-Mäuse","Rohrzange","Schredder","Gesetzbuch","Pfanne","Kopierer",
+                      "Absperrung","Taschenrechner","Personalakte","Sackkarre","Tablet"};
+static_assert(std::size(costumes)==choices[0]&&std::size(tools)==castSize);
+int voiceChoice(){return scene==Result&&winner>=0&&winner<4?looks[p[winner].k].voice:0;}
+bool available(int n){
+    switch(n){
+        case 0:case 1:case 5:return true;
+        case 2:return records.kos>=3;
+        case 3:return records.rounds>=5;
+        case 4:return records.kos>=20;
+        case 6:return records.rounds>=15;
+        case 7:return records.rounds>=1;
+        default:return false;
+    }
+}
+string requirement(int n){
+    if(available(n))return "Freigeschaltet";
+    if(n==2||n==4)return to_string(records.kos)+" / "+(n==2?"3":"20")+" K. o.";
+    return to_string(records.rounds)+" / "+(n==3?"5 Runden":n==6?"15 Runden":"1 Runde");
+}
+bool validText(const string& s,int length){
+    return s.size()<=size_t(length)&&validName(s)&&std::none_of(s.begin(),s.end(),[](unsigned char v){return v<32||v==127;});
+}
+std::filesystem::path file(){
+    auto name=saveFile;name+=".Figuren";return name;
+}
+void load(){
+    looks={};failed=damaged=false;
+    if(saveFile.empty())return;
+    std::error_code ec;
+    auto path=file();
+    if(!std::filesystem::exists(path,ec)&&!ec)return;
+    damaged=true;
+    if(std::filesystem::file_size(path,ec)>16384||ec)return;
+    auto loaded=looks;
+    std::ifstream in(path);string tag;
+    if(!(in>>tag)||tag!="EPOST_ATELIER_1")return;
+    for(int k=0;k<castSize;k++){
+        Look& l=loaded[k];
+        if(!(in>>tag)||tag!=roles[k].name)return;
+        for(size_t j=0;j<std::size(fields);j++){
+            int& v=l.*fields[j];
+            if(!(in>>v)||v<0||v>=choices[j])return;
+        }
+        if(!(in>>std::quoted(l.name)>>std::quoted(l.line))||!validText(l.name,20)||!validText(l.line,40))return;
+        if(!available(l.costume))l.costume=0;
+    }
+    if(!(in>>tag)||tag!="END"||(in>>tag)||!in.eof())return;
+    looks=loaded;damaged=false;
+}
+void save(){
+    failed=false;
+    if(saveFile.empty()){failed=true;return;}
+    failed=true;
+    if(damaged)return;
+    auto path=file(),tmp=path;tmp+=".tmp";
+    std::ofstream out(tmp,std::ios::trunc);
+    if(!out)return;
+    out<<"EPOST_ATELIER_1\n";
+    for(int k=0;k<castSize;k++){
+        auto& l=looks[k];out<<roles[k].name;
+        for(auto field:fields)out<<" "<<l.*field;
+        out<<" "<<std::quoted(l.name)<<" "<<std::quoted(l.line)<<"\n";
+    }
+    out<<"END\n";out.close();
+    if(out&&MoveFileExW(tmp.c_str(),path.c_str(),MOVEFILE_REPLACE_EXISTING|MOVEFILE_WRITE_THROUGH))failed=false;
+}
+void enter(){
+    visible=true;editing=guide=failed=false;focus=0;hero=slot[cursor];working=looks;
+}
+void text(const char* txt){
+    if(!visible||!editing||!txt)return;
+    string s=draft+txt;
+    if(validText(s,focus==1?20:40))draft=s;
+}
+void finishText(bool accept){
+    if(accept){
+        if(draft.find_first_not_of(' ')==string::npos)draft.clear();
+        (focus==1?working[hero].name:working[hero].line)=draft;
+    }
+    if(win)SDL_StopTextInput(win);
+    editing=false;
+}
+void close(bool apply){
+    if(apply){
+        for(int k=0;k<castSize;k++)if(!available(working[k].costume)){hero=k;focus=2;return;}
+        auto previous=looks;
+        looks=working;save();
+        if(failed){looks=previous;return;}
+        slot[cursor]=hero;tone(650,920,.14f);
+    }
+    visible=false;portal::enter();
+}
+void change(int dir){
+    if(focus==0)hero=(hero+castSize+dir)%castSize;
+    else if(focus>=2&&focus<=12){
+        int& v=working[hero].*fields[focus-2];
+        int n=choices[focus-2];v=(v+n+dir)%n;
+    }else return;
+    if(focus==10)tone(230,320+155*working[hero].voice,.15f);
+    else tone(415,580,.05f);
+}
+void key(SDL_Keycode k){
+    if(editing){
+        if(k==SDLK_RETURN||k==SDLK_ESCAPE)finishText(k==SDLK_RETURN);
+        else if(k==SDLK_BACKSPACE&&!draft.empty()){
+            size_t i=draft.size()-1;
+            while(i&&(draft[i]&0xc0)==0x80)--i;
+            draft.resize(i);
+        }
+        return;
+    }
+    if(guide){if(k==SDLK_ESCAPE||k==SDLK_TAB||k==SDLK_RETURN)guide=false;return;}
+    if(k==SDLK_ESCAPE){close(false);return;}
+    if(k==SDLK_TAB||k==SDLK_F1){guide=true;return;}
+    if(k==SDLK_DELETE){working[hero]={};return;}
+    if(k==SDLK_UP||k==SDLK_DOWN)focus=(focus+count+(k==SDLK_UP?-1:1))%count;
+    if(k==SDLK_LEFT||k==SDLK_RIGHT||k==SDLK_SPACE)change(k==SDLK_LEFT?-1:1);
+    if(k==SDLK_RETURN){
+        if(focus==1||focus==13){
+            draft=focus==1?working[hero].name:working[hero].line;
+            editing=true;if(win)SDL_StartTextInput(win);
+        }else close(true);
+    }
+}
+void click(float x,float y,int button){
+    if(guide){guide=false;return;}
+    if(editing){finishText(button==SDL_BUTTON_LEFT);return;}
+    if(x>=49&&x<=472&&y>=588&&y<=639){guide=true;return;}
+    if(y>=651){key(x<310?SDLK_ESCAPE:x>990?SDLK_DELETE:SDLK_TAB);return;}
+    if(x<511||x>1231||y<54||y>=54+count*39)return;
+    focus=int(y-54)/39;
+    if(focus==1||focus==13||focus==count-1)key(SDLK_RETURN);
+    else change(button==SDL_BUTTON_RIGHT||x<850?-1:1);
+}
+string value(int row){
+    const auto& l=working[hero];
+    if(editing&&focus==row)return draft+"|";
+    const string head[]={"Original","Glatze","Locken","Stacheln","Zopf"};
+    const string hair[]={"Original","Schwarz","Kastanie","Blond","Kupfer","Silber","Violett"};
+    const string beard[]={"Original","Schnauzer","Vollbart","Langbart"};
+    const string glasses[]={"Original","Ohne","Lesebrille","Sonnenbrille"};
+    const string body[]={"Original","Sportlich","Gemütlich","Schulterpanzer"};
+    const string skin[]={"Original","Sand","Aprikose","Ocker","Kastanie","Espresso","Türkis"};
+    const string voice[]={"Original","Gemächlich","Eilig","Turbo"};
+    const string victory[]={"Original","Luftsprung","Tanz","Verbeugung","Sternstunde"};
+    switch(row){
+        case 0:return roles[hero].name+"  /  "+roles[hero].job;
+        case 1:return l.name.empty()?roles[hero].name:l.name;
+        case 2:return costumes[l.costume]+(available(l.costume)?"":"    ·    Vorschau");
+        case 3:return head[l.head];
+        case 4:return hair[l.hair];
+        case 5:return beard[l.beard];
+        case 6:return glasses[l.glasses];
+        case 7:return body[l.body];
+        case 8:return skin[l.skin];
+        case 9:return l.weapon?tools[l.weapon-1]:"Original";
+        case 10:return voice[l.voice];
+        case 11:return victory[l.victory];
+        case 12:return reactions[l.emote];
+        case 13:return l.line.empty()?roles[hero].quote:l.line;
+    }
+    return "Anlegen auf Platz "+to_string(cursor+1);
+}
+void controls(){
+    box(0,0,1280,720,ink);
+    label("RALF    /    ENTWICKLERTRICKS",640,64,33,gold,1);
+    label("Spezial und die angegebenen Tasten gleichzeitig drücken.",640,108,21,milk);
+    const string keys[]={"Spezial","Block + Richtung","Block","Sprung","Schlag + Richtung","Ladeschlag","Schlag","Spezial bei 100 %"};
+    const string effects[]={"Zwei Mäuse fliegen aus und kehren zurück.","Zieht ein Ziel vor dir heran.","Kurzes Blockfenster mit automatischem Konter.",
+        "Zurück an die Position vor drei Sekunden.","Bremst und sperrt Spezial kurzzeitig.","Schleudert Gegner im Umkreis nach oben.",
+        "Drei Codefragmente decken einen Fächer ab.","Schockwelle und zwei fliegende Mäuse."};
+    for(int j=0;j<8;j++){
+        float y=168+j*56;
+        box(58,y-25,1164,51,j%2?0x252c47:0x313556);
+        label(j==0||j==7?keys[j]:"Spezial + "+keys[j],233,y,20,pale,1,0,325);
+        label(j==0?"DOPPELKLICK":j==7?"TATARUS":technique::names[j-1],563,y,20,0x52ead5,1,0,289);
+        label(effects[j],951,y,20,milk,0,0,508);
+    }
+    label("Rettung am Rand und geladenes Finale haben Vorrang.   /   Esc oder Klick zurück",640,655,20,gold,1);
+}
+void draw(){
+    if(guide){controls();return;}
+    auto& l=working[hero];
+    bool earned=available(l.costume);
+    C accent=roles[hero].color;
+    box(0,0,1280,720,ink);
+    box(45,54,431,524,0x252941);
+    stripe(67,152,385,296,roles[hero].shade,15);
+    star(259,301,150,roles[hero].color,11,.17f);
+    label("FIGURENEDITOR",261,83,29,milk,1);
+    label(to_string(hero+1)+"  /  "+to_string(castSize)+"    ·    "+roles[hero].job,261,123,18,accent,1);
+    oval(258,423,134,15,ink,117);
+    // Preview the draft temporarily, including locked items. No persistent change on Escape.
+    std::swap(looks[hero],l);
+    personnel::pose(hero,244,425,2.14f,0);
+    if(looks[hero].costume==7)friday(241,337,viewOptions.calm()?0:t);
+    emote(hero,358,191);
+    std::swap(looks[hero],l);
+    label(value(1),259,472,29,milk,2,0,393);
+    label(roles[hero].special+"    /    "+finals[hero],259,512,17,pale,1,0,401);
+    string status=earned?(focus==12?"Emote bei kurzem Block":focus==10?"Sprechtempo beim Sieg":focus==9?"Der Kampfstil bestimmt den Angriff":costumes[l.costume]+"    ·    "+requirement(l.costume)):
+        "Gesperrt    /    "+requirement(l.costume);
+    label(status,259,547,18,earned?0x6eedb3:gold,1,0,398);
+    box(45,588,431,51,0x2d3653);
+    label("Tab   /   Ralfs Tastenkombinationen",260,614,20,gold,1);
+    for(int j=0;j<count;j++){
+        int y=54+j*39;
+        bool on=j==focus;
+        box(510,y,720,36,on?0x3c4867:j==count-1?0x125552:j%2?0x232840:0x282e47);
+        if(on)box(510,y,6,36,gold);
+        label(captions[j],620,y+18,18,on?gold:pale,1);
+        bool edit=j==1||j==13||j==count-1;
+        label(value(j),947,y+18,19,j==2&&!earned?gold:milk,1,0,406);
+        if(!edit){label("‹",727,y+16,31,accent,1);label("›",1195,y+16,31,accent,1);}
+        else label("↵",1195,y+18,21,on?gold:pale,1);
+    }
+    box(45,651,1185,48,0x242840);
+    if(damaged||failed)label(damaged?"Profildatei für Figuren beschädigt.  Esc   Zurück ohne Speichern":"Speichern fehlgeschlagen.  Esc   Zurück ohne Speichern",640,675,20,gold,1);
+    else if(editing)label("Enter   Text bestätigen     /     Esc   Abbrechen     /     "+to_string(draft.size())+(focus==1?" von 20 Bytes":" von 40 Bytes"),640,675,20,gold,1);
+    else{
+        label("Esc   Abbrechen",169,675,19,pale,1);
+        label("↑ ↓   Auswahl     ← →   Ändern     Enter   Text oder übernehmen",645,675,19,milk,1,0,667);
+        label("Entf   Figur zurücksetzen",1100,675,18,pale,1);
+    }
+}
+}

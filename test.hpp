@@ -86,7 +86,7 @@ int testGame(){
     for(int k=4;k<castSize;k++){
         slot[0]=k;begin();
         movePlayer(0,{0,false,false,true});
-        check(p[0].move==k+3,"Spezial "+roles[k].name);
+        check(p[0].move==k+(k>=11?5:3),"Spezial "+roles[k].name);
     }
     begin();p[1].x=p[0].x+66;
     for(int i=0;i<32;i++)movePlayer(0,{0,false,false,false,false,true});
@@ -186,12 +186,17 @@ int testGame(){
     frame=120;
     auto packet=online::makeView();
     check(!online::receiveView(packet.substr(0,packet.size()-1)),"Unvollstaendiges Spielbild verworfen");
-    auto wrong=packet;wrong[5]=char(240);
+    auto wrong=packet;wrong[7]=char(240);
     check(!online::receiveView(wrong),"Ungueltige Figur verworfen");
     check(online::receiveView(packet)&&slot[0]==4&&p[0].k==4,"Spielbild empfangen");
     scene=Lobby;opt={};mode[0]=1;mode[1]=3;slot[0]=0;slot[1]=1;slot[2]=2;slot[3]=3;
     snap("Schichtplan.png");
-    cursor=0;click(959,580,SDL_BUTTON_LEFT);check(slot[0]==devId,"Ralf im Schichtplan");snap("Ralf.png");
+    cursor=0;
+    for(int k=0;k<castSize;k++){
+        click(288+(k+.5f)*704/castSize,580,SDL_BUTTON_LEFT);
+        check(slot[0]==k,"Figurenwahl "+roles[k].name);
+    }
+    click(640,580,SDL_BUTTON_LEFT);check(slot[0]==devId,"Ralf im Schichtplan");snap("Ralf.png");
     mode[1]=2;opt.stage=2;startMatch();frame=45;p[0].x=640;p[1].x=930;
     p[0].inv=p[1].inv=0;keys[0]={0,false,false,true};tick(keys);keys[0]={};
     check(shots.size()==2&&shots.front().vx<0&&shots.back().vx>0,"Doppelklick in beide Richtungen");
@@ -201,7 +206,7 @@ int testGame(){
     check(p[1].stress>0&&shots.empty(),"Maustreffer und Rueckkehr");
     check(online::receiveView(mousePacket)&&p[0].k==devId&&shots.size()==2&&shots.front().owner==0&&shots.back().kind==9,"Ralf im Online-Spielbild");
     begin();frame=45;p[0].super=100;movePlayer(0,{0,false,false,true});
-    check(p[0].super==0&&p[0].move==6&&shots.size()==2&&shots.back().vx>1000,"Ralf Finale Kernelpanik");
+    check(p[0].super==0&&p[0].move==6&&shots.size()==2&&shots.back().vx>1000,"Ralf Finale TATARUS");
     scene=Lobby;page=0;until=0;
     bindings::file="Testtasten.txt";
     click(1118,596,SDL_BUTTON_LEFT);check(bindings::visible,"Tastenmenue per Klick");

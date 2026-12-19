@@ -4,7 +4,9 @@ struct Presentation {
     bool calm()const{return value[2]!=0;}
 } viewOptions;
 constexpr int limitsView[]={1,2,1,1,1,1,10,10,10,1};
+int broadcaster=0;
 namespace radio {
+const char* sport[]={"Da fliegt die erste Karte!","Zweihundert Prozent, was für ein Comeback!","Drei Treffer, die Halle bebt!","Der Abgrund gewinnt das Duell!","Das Finale, nur noch zwei!","Ralf holt sich den Pokal!","Ralf kontert im letzten Moment!","Torsten kommt zurück!"};
 enum Topic {Out,Stress,Crowd,Accident,Pair,Win,Bug,Restart,TopicCount};
 const char* lines[][3]={
  {"Ein Mitarbeiter hat vorzeitig ausgestempelt.","Die erste Stelle ist frei.","Der erste Platz macht Feierabend."},
@@ -38,7 +40,7 @@ void joke(Topic topic,bool result=false){
     for(int j=0;j<3;j++){
         int n=(serial+j)%3,id=3*topic+n;
         if(std::find(recent.begin(),recent.end(),id)==recent.end()){
-            add(lines[topic][n],result?4:1,180,id);serial=(serial+1)%3;return;
+            add(broadcaster?sport[topic]:lines[topic][n],result?4:1,180,id);serial=(serial+1)%3;return;
         }
     }
 }

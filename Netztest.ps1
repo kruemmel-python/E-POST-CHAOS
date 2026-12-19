@@ -52,10 +52,15 @@ try {
     Wait-EPostPeer (Start-EPostTestPeer Messung) Messung
     New-Item "$dir/Ende.tmp" -ItemType File | Out-Null
     Wait-EPostPeer $proof Pruefhost
+    $room=Start-EPostTestPeer Raumhost
+    Wait-EPostSignal Raum8.tmp
+    $clients=foreach ($job in 'Spieler','TribuneA','TribuneB') {Start-EPostTestPeer $job}
+    foreach($participant in $clients){Wait-EPostPeer $participant Raumgast}
+    Wait-EPostPeer $room Raumhost
     Get-ChildItem "$dir/Netz-*.txt" | ForEach-Object { $_.Name; Get-Content $_ } | Set-Content "$TestsDir/Netztest.txt" -Encoding UTF8
     Get-Content "$TestsDir/Netztest.txt"
 } finally {
-    foreach ($file in 'Vorher.tmp','Aktuell.tmp'){
+    foreach ($file in 'Vorher.tmp','Aktuell.tmp','Raum8.tmp'){
         $path=Join-Path $dir $file
         if(Test-Path -LiteralPath $path){Remove-Item -LiteralPath $path}
     }

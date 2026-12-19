@@ -1,6 +1,7 @@
 #pragma once
-const C accents[]={gold,0x68efd7,0x50e4fb,0xff963d,0xff66bd,0xffcc76,0x84f78e};
-const C skies[]={0x406281,0x357879,0x181743,0x974563,0x533556,0x653d70,0x183a50};
+const C accents[]={gold,0x68efd7,0x50e4fb,0xff963d,0xff66bd,0xffcc76,0x84f78e,0x5becdc,0xfab977,0xffcb43,0x83cfff,0xff8292,0x72eeff,0xfb9863,0xffda49,0x9ef8b9,0x64ffbc,0xff6961,0xffce68};
+const C skies[]={0x406281,0x357879,0x181743,0x974563,0x533556,0x653d70,0x183a50,0x305a77,0x77514c,0x513155,0x21214b,0x714467,0x2e4663,0x614153,0x313867,0x825c73,0x103044,0x322543,0x79424f};
+static_assert(std::size(skies)==arenaCount&&std::size(accents)==arenaCount);
 void skyline(bool night){
     C light=night?0x84ceff:0xffc475;
     for(int j=0;j<20;j++)box(-20,25*j,1320,26,light,9*j);
@@ -39,9 +40,11 @@ void backdrop(){
     SDL_FRect dst{tr.x-24,tr.y-24,1328,768};
     if(!SDL_RenderTexture(r,skylineTexture,nullptr,&dst)){discardSkyline();drawBackdrop();}
 }
+#include "kulissen.hpp"
 void room(){
     C c=accents[stage];backdrop();
-    if(stage==1){
+    if(stage>=7||(stage==6&&run.custom[0]))workplace(stage==6?clamp(run.custom[0]+6,7,18):stage);
+    else if(stage==1){
         for(int j=0;j<17;j++)for(int a=0;a<7;a++)
             box(j*78,57+a*66,75,63,(j+a)%2?0x629796:0x588c91);
         box(0,429,1280,190,0x345868);box(0,420,1280,16,0xffbd73);
@@ -178,6 +181,7 @@ void stageObjects(){
     }
 }
 void scoreboard(){
+    if(rule>=Cup)return;
     stripe(-12,0,253,41,ink);label(stages[stage],115,20,21,accents[stage],1);
     stripe(1050,0,253,41,ink);
     string status=scene==Replay?"REPLAY    /    ESC":onlyBots()?"KI  /  ESC   PAUSE":"ESC   PAUSE";

@@ -1,4 +1,18 @@
-# Windows-Abnahme für 0.9.0
+# Windows-Abnahme für 1.0.0
+
+PowerShell 7, Python ab 3.11 und die in der [Entwicklungsanleitung](../docs/Entwicklung.md) genannten Werkzeuge verwenden.
+
+```powershell
+./Labor/Abnahme100.ps1 -Balance -Vermittlung
+```
+
+Der Lauf legt ein neues Verzeichnis in `Ergebnis` an. Die Standardprüfung baut das Spiel mit KR, spielt Modus-, Arena- und Figurenprüfungen durch, übernimmt eine 0.9.0-Testdatei, exportiert einen Film, wiederholt 7.980 Duelle und vergleicht die beiden CSV-Dateien byteweise. Die 210 Figurenpaare spielen in beiden Platzfolgen auf 19 Bühnen. Die KI-Stufe rotiert pro Paar und Bühne. Danach folgen Paketentpackung, separate Installation ohne Verknüpfung, Fensterstart, Netzwerk und Messungen mit VSync. Der Echo-Test mit der Bezeichnung RTT81 verwendet 80 ms mit schwankender Verzögerung. Die übrigen Bezeichnungen nennen die nominelle Gesamtlaufzeit ohne Jitter.
+
+`-Balance` ergänzt die [Figurenprüfung](../docs/Figuren100.md), `-Vermittlung` den [Relay-Test](../docs/Mehrspieler.md) mit OpenSSL im Suchpfad. Diese Abnahme hat keinen Vierstundenlauf. Für die PDF-Erstellung vor der Abnahme [Handbuch/Erstellen.ps1](../Handbuch/Erstellen.ps1) nach einem ersten Build aufrufen.
+
+Die Abschnitte ab hier dokumentieren die historischen Prüfungen der Vorgängerversion.
+
+## Windows-Abnahme für 0.9.0
 
 PowerShell 7 und Python ab 3.10 mit NumPy verwenden. Die PDF-Erstellung benötigt zusätzlich ReportLab. Für die Schnellprobe reicht das GitHub-Repository mit installierter Toolchain. Die vollständige Vergleichsprüfung benötigt zusätzlich das lokale Prüfmaterial aus dem Entwicklungspaket. Dort den Ordner Quellcode als eigenes Projekt öffnen. Die Archive in Prüfstand bleiben außerhalb dieser Wurzel. Die vollständige Basiskopie kommt aus dem Git-Archiv 082.zip zum Commit 282d159.
 

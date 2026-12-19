@@ -1,0 +1,126 @@
+#pragma once
+namespace hub {
+namespace fs=std::filesystem;
+fs::path home;
+int profile=0,panel=0,selection=0;
+string note,draft;
+bool editing=false;
+const string ranks[]={"Praktikant","Azubi","Aushilfe","Sachbearbeiter","Fachkraft","Vorarbeiter","Schichtleiter","Abteilungsleiter","Bereichsleiter","Geschäftsführer","Chaos-Legende"};
+const string songs[]={"Feierabend oder Eskalation","Kaffee vor der Arbeit","Papierstau","Die letzte Schicht","Serverraum 404","Tarifverhandlung","TATARUS","Freitag 15:59","Der Geschäftsführer","Endlich Wochenende"};
+enum Metric {XP,Wins,Losses,KO,Coffee,Crates,Hits,Goods,Games,Clean,Short,Long,Perfect,Crash,Support,Debug,Coding,Party,Oops,Printer,Falls,Meeting,Recover,Overtime,Champ,Final,Online,Team,Shift,Raise,Count};
+struct Card {
+    string name="Neue Fachkraft";
+    int pic=0,title=0;
+    int a[Count]{},played[castSize]{},won[castSize]{},outs[castSize]{},rivals[castSize]{},visits[arenaCount]{},jobs[RuleCount]{},chart[castSize]{};
+    int last=0,place=0,hero=0,top=-1,score=0,month=0,leader[castSize]{};
+    template<class F> void fields(F fn){
+        for(int& v:a)fn(v);
+        for(auto row:{played,won,outs,rivals,chart,leader})for(int j=0;j<castSize;j++)fn(row[j]);
+        for(int& v:visits)fn(v);
+        for(int& v:jobs)fn(v);
+    }
+} card;
+int rank(){return min(10,card.a[XP]/750);}
+bool immutable=false;
+fs::path file(){return saveFile.parent_path()/"Ausweis.txt";}
+bool save(){
+    if(saveFile.empty()||immutable)return false;
+    auto path=file(),tmp=path;tmp+=".tmp";
+    std::ofstream out(tmp);
+    out<<"EPC_CARD_1 "<<std::quoted(card.name)<<' '<<card.pic<<' '<<card.title<<' '<<card.last<<' '<<card.place<<' '<<card.hero<<' '<<card.top<<' '<<card.score<<' '<<card.month<<"\n";
+    card.fields([&](int& n){out<<n<<" ";});out<<"END\n";out.close();
+    if(!out)return false;
+    std::error_code ec;
+    auto bak=path;bak+=".bak";
+    if(fs::exists(path,ec)&&!CopyFileW(path.c_str(),bak.c_str(),FALSE))return false;
+    return MoveFileExW(tmp.c_str(),path.c_str(),MOVEFILE_REPLACE_EXISTING|MOVEFILE_WRITE_THROUGH);
+}
+void read(){
+    card={};immutable=false;
+    std::error_code ec;if(!fs::exists(file(),ec))return;
+    immutable=true;
+    if(fs::file_size(file(),ec)>16384||ec)return;
+    std::ifstream in(file());
+    Card c;string h;
+    if(!(in>>h>>std::quoted(c.name)>>c.pic>>c.title>>c.last>>c.place>>c.hero>>c.top>>c.score>>c.month)||h!="EPC_CARD_1"||!validName(c.name)||c.name.empty())return;
+    if(c.pic<0||c.pic>=castSize||c.title<0||c.title>10||c.last<0||c.last>=RuleCount||c.place<0||c.place>=arenaCount||c.hero<0||c.hero>=castSize||c.top< -1||c.top>=castSize||c.score<0||c.score>100000||c.month<0||c.month>100000)return;
+    bool ok=true;
+    c.fields([&](int& n){if(!(in>>n)||n<0||n>50000000)ok=false;});
+    if(!ok||!(in>>h)||h!="END"||in>>h)return;
+    card=c;immutable=false;
+}
+struct Prize {string title,task;int have,need;bool done()const{return have>=need;}};
+vector<Prize> prizes(){
+    auto& a=card.a;
+    vector<Prize> v{
+        {"Feierabend!","Erste Schicht abschließen",a[Games],1},{"Dienst nach Vorschrift","Ohne Spezial gewinnen",a[Clean],1},
+        {"Ich war das nicht!","Ohne K. o. gewinnen",a[Oops],1},{"Kaffeekönig","25 Kaffee einsammeln",a[Coffee],25},
+        {"Gelber Schein","10 Niederlagen überstehen",a[Losses],10},{"Unkündbar","Über 250 % Stress überleben",a[Long],1},
+        {"Überstundenverweigerer","Unter 30 Sekunden gewinnen",a[Short],1},{"IT-Support","Im Serverraum gewinnen",a[Support],1},
+        {"Debug-Modus","Boss Ralf besiegen",a[Debug],1},{"Spaghetticode","Mit Ralf 10 Treffer in einer Runde",a[Coding],1},
+        {"Betriebsausflug","Vier aktive Plätze",a[Party],1},{"Tarifvertrag","Ohne Stress und Sturz gewinnen",a[Perfect],1},
+        {"Montagsmodell","In zehn Sekunden rausfliegen",a[Crash],1},{"Es druckt!","Den seltenen fehlerfreien Druck erleben",a[Printer],1},
+        {"Inventur","30 Kisten zerlegen",a[Crates],30},{"Schichtzulage","50 K. o.",a[KO],50},
+        {"Betriebsrat","Ein Teamspiel gewinnen",a[Team],1},{"Pünktlich","100 Lieferungen einsammeln",a[Goods],100},
+        {"WLAN steht","Eine Online-Schicht als Host spielen",a[Online],1},{"Pokalpolitur","Turnier gewinnen",a[Champ],1},
+        {"Nachtwache","10 Wellen überleben",a[Shift],10},{"Endlich frei","Operation Feierabend beenden",a[Final],1},
+        {"Wir reden drüber","Drei Meetings miterleben",a[Meeting],3},{"Lohnbuchhaltung","Eine Gehaltspanne erleben",a[Raise],1},
+        {"Bürosport","100 Treffer landen",a[Hits],100},{"Unbefristet","100 Schichten beenden",a[Games],100},
+        {"Hintertür","100 Siege mit Ralf",card.won[devId],100}};
+    for(int k=0;k<castSize;k++){
+        auto n=roles[k].name;
+        v.push_back({n+" im Dienst","Erste Schicht mit "+n,card.played[k],1});
+        v.push_back({n+" dreht auf","Drei Siege mit "+n,card.won[k],3});
+        v.push_back({n+" räumt ab","Zehn K. o. mit "+n,card.outs[k],10});
+    }
+    for(int i=0;i<arenaCount;i++)v.push_back({stages[i],"Zwei Einsätze an diesem Ort",card.visits[i],2});
+    for(int i=0;i<RuleCount;i++)if(i!=Practice&&i!=Sandbox)v.push_back({rules[i],"Drei Schichten in diesem Modus",card.jobs[i],3});
+    return v;
+}
+std::deque<string> announcements;
+float untilToast=0;
+void toast(){
+    if(announcements.empty())return;
+    if(!untilToast){untilToast=t+2.7f;tone(580,940,.11f);}
+    float y=81-75*clamp((untilToast-t-2.42f)*4,0.f,1.f);
+    stripe(382,y,516,56,ink);star(426,y+28,21,gold);label(announcements.front(),653,y+27,20,gold,1,0,443);
+    if(t>=untilToast){announcements.pop_front();untilToast=0;}
+}
+int counted=-1;
+void finish(){
+    if(scene!=Result||counted==desk::sheet.id||online::client()||!portal::enabled)return;
+    counted=desk::sheet.id;
+    if(testBench||course::step>=0||cpuShow||rule==Sandbox||rule==Practice||immutable)return;
+    int i=0;
+    while(i<4&&(!p[i].mode||p[i].mode==3||p[i].mode==8))i++;
+    if(i==4)return;
+    auto old=prizes();
+    int level=rank();
+    auto& a=card.a;auto s=run.stats[i];int k=p[i].k;
+    bool won=winner>=0&&team(i)==team(winner);
+    SYSTEMTIME now;GetLocalTime(&now);
+    int month=12*now.wYear+now.wMonth;
+    if(month!=card.month){card.month=month;std::fill_n(card.leader,castSize,0);}
+    card.top=winner<0?-1:p[winner].k;
+    if(card.top>=0){card.chart[card.top]++;card.leader[card.top]++;}
+    card.last=opt.rule;card.place=stage;card.hero=k;card.score=s.kos;
+    card.played[k]++;card.won[k]+=won;card.outs[k]+=s.kos;card.visits[stage]++;card.jobs[opt.rule]++;
+    int participants=0;
+    for(int j=0;j<4;j++)if(p[j].mode){participants++;if(enemy(i,j))card.rivals[p[j].k]++;}
+    a[Games]++;a[Wins]+=won;a[Losses]+=winner>=0&&!won;a[XP]+=35+s.kos*12+won*50;
+    a[Coffee]+=coffeeCups[i];a[Crates]+=shiftFX::crates;a[KO]+=s.kos;a[Falls]+=s.falls;a[Goods]+=s.goods;a[Hits]+=s.hits;
+    a[Clean]+=won&&!skillsUsed[i];a[Short]+=won&&frame<1800;a[Long]+=maximumStress[i]>250&&p[i].hp>0;
+    a[Perfect]+=won&&!s.falls&&!maximumStress[i]&&!p[i].stress;a[Crash]+=(firstOut[i]&&firstOut[i]<600)||(frame<600&&s.falls);
+    a[Support]+=won&&(stage==2||stage==17);a[Debug]+=run.shift.boss==6&&run.passed;
+    a[Coding]+=k==devId&&s.hits>=10;a[Party]+=participants==4;a[Oops]+=won&&!s.kos;
+    a[Online]+=online::host();a[Team]+=rule==Teams&&won;a[Meeting]+=shiftFX::meetings;
+    a[Champ]+=rule==Cup&&won&&run.shift.charge==1;a[Final]+=rule==Story&&run.passed&&run.shift.mission==9;
+    if(rule==Night&&run.passed)a[Shift]=max(a[Shift],run.shift.wave);
+    if(stage==4&&scramble(roundKey)%13==0)a[Printer]++;
+    if(scramble(roundKey+42)%47==0){a[Raise]++;announcements.push_back("Gehalt +50 % … Buchung storniert!");}
+    if(!save()){announcements.push_back("Ausweis konnte nicht gespeichert werden");return;}
+    if(level<rank())announcements.push_back("Befördert  /  "+ranks[rank()]);
+    auto list=prizes();
+    for(size_t j=0;j<list.size();j++)if(!old[j].done()&&list[j].done())announcements.push_back(list[j].title);
+}
+}

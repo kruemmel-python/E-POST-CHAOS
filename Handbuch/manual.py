@@ -14,7 +14,7 @@ for font,name in zip('TBHIMR',['impact','segoeuib','seguibl','segoeuiz','consola
  fm.registerFont(TTFont(font,'C:/Windows/Fonts/'+name+'.ttf'))
 W,H=480,679
 c=canvas.Canvas(str(out),pagesize=(W,H),pageCompression=1)
-c.setTitle('E-POST CHAOS | Spielanleitung 0.9.0')
+c.setTitle('E-POST CHAOS | Spielanleitung 1.0.0')
 c.setAuthor('Ralf Krümmel')
 c.setSubject('Feierabend oder Eskalation! • Windows x64')
 c.setViewerPreference('DisplayDocTitle','true')
@@ -81,13 +81,13 @@ def page(ch,title,tag='',dark=False):
  box(0,0,W,H,bg)
  if n==1:return
  box(0,0,W,7,Y);sl(-12,7,215,24,Y);txt(ch.upper(),25,12,11,'H',K,171)
- txt('E-POST CHAOS   /   0.9.0',454,13,10.5,'M',ink,None,'r')
+ txt('E-POST CHAOS   /   1.0.0',454,13,10.5,'M',ink,None,'r')
  txt(title.upper(),25,43,38,'T',ink,428)
  if tag:txt(tag,27,84,11.2,'I',G if dark else D,428)
  box(24,640,432,1.3,ink)
  txt('INHALT',26,651,10,'H',ink);link(2,20,643,70,30)
  if n>2:txt('<  ZURÜCK',130,651,10,'B',ink);link(n-1,116,643,90,30)
- if n<39:txt('WEITER  >',266,651,10,'B',ink);link(n+1,254,643,90,30)
+ if n<51:txt('WEITER  >',266,651,10,'B',ink);link(n+1,254,643,90,30)
  sl(396,642,52,37,Y);txt('%02d'%n,425,648,19,'T',K,None,'c')
 def word(s,x,y,z,q):
  for off,col in ((-5,K),(0,q)):
@@ -96,7 +96,7 @@ def word(s,x,y,z,q):
   c.setFont('T',z);c.drawString(x,y+off,s)
 page('','Spielanleitung')
 box(0,0,480,679,Y);rays(244,357,'#FFB91B');dots(5,9,'#DC8512');dots(369,517,'#CD7416')
-sl(126,19,221,24,K);txt('WINDOWS   /   VERSION 0.9.0',240,25,11,'H',Y,None,'c')
+sl(126,19,221,24,K);txt('WINDOWS   /   VERSION 1.0.0',240,25,11,'H',Y,None,'c')
 c.saveState();c.translate(21,H-142);c.rotate(3)
 z=423/fm.stringWidth('E-POST CHAOS','T',1)
 word('E-POST',0,0,z,P);word('CHAOS',fm.stringWidth('E-POST ','T',z),0,z,A);c.restoreState()
@@ -109,7 +109,7 @@ c.saveState();c.translate(28,H-632);c.rotate(5);txt('SPIELANLEITUNG',0,H-52,60,'
 txt('11 FIGUREN    /    9 MODI    /    1 FEIERABEND',240,644,13,'H',Y,None,'c')
 link(2,0,0,W,H)
 page('Willkommen','Der Schichtplan','Spring direkt zu einem Thema. Mit INHALT kommst du hierher zurück.')
-for i,(num,name) in enumerate([(3,'Schnellstart'),(4,'Plätze & Figuren'),(5,'Kampfanzeige'),(6,'Tastatur'),(7,'Gamepad'),(8,'Nahkampf'),(9,'Rettung & Finale'),(10,'Team im Porträt'),(15,'Ralf & seine Mäuse'),(16,'Gegenstände'),(17,'Arenen'),(19,'Regeln & Ereignisse'),(20,'Mehrspielermodi'),(21,'Solo & Computer'),(22,'Karriere'),(23,'Chefvisite'),(24,'Werkstatt'),(25,'Raum eröffnen'),(26,'Online beitreten'),(27,'Sprachchat'),(28,'Stempel & Replay'),(29,'Hilfe'),(30,'Entwickler'),(31,'Forschung'),(32,'Übungsplan'),(33,'Tasten belegen'),(34,'Einstellungen'),(35,'Neu ab 0.9.0'),(39,'Tastenspiegel')]):
+for i,(num,name) in enumerate([(3,'Schnellstart'),(4,'Plätze & Figuren'),(5,'Kampfanzeige'),(6,'Tastatur'),(7,'Gamepad'),(8,'Nahkampf'),(9,'Rettung & Finale'),(10,'Team im Porträt'),(15,'Ralf & seine Mäuse'),(16,'Gegenstände'),(17,'Arenen'),(19,'Regeln & Ereignisse'),(20,'Mehrspielermodi'),(21,'Solo & Computer'),(22,'Karriere'),(23,'Chefvisite'),(24,'Werkstatt'),(25,'Raum eröffnen'),(26,'Online beitreten'),(27,'Sprachchat'),(28,'Stempel & Replay'),(29,'Hilfe'),(30,'Entwickler'),(31,'Forschung'),(32,'Übungsplan'),(33,'Tasten belegen'),(34,'Einstellungen'),(35,'Personalakten'),(39,'Tastenspiegel'),(40,'Neu in 1.0.0')]):
  x=25+(i//15)*219;y=113+(i%15)*29
  jump(name,num,x,y,207)
 image('a2',325,542,106)
@@ -117,16 +117,16 @@ txt('PAUSENLEKTÜRE',27,565,18,'T',D)
 body('Rot markiert P1. Die Beispiele verwenden die Standardtasten von Tastatur 1.',27,590,273,10.4,'R',K,3)
 page('01   /   Schichtbeginn','Die erste Runde','In unter einer Minute vom Desktop ans Förderband.')
 shot('hud',y=115)
-row(1,379,'Alles auspacken','Entpacke alle neun Dateien in einen Ordner. Lass die drei DLLs dort liegen und starte EPostChaos.exe.')
-row(2,445,'Enter drücken','Du spielst Kaffee-Klaus gegen Torsten. Beide haben drei Leben. Mit A und D läufst du, mit W springst du.')
+row(1,379,'Alles auspacken','Entpacke das gesamte Archiv in einen Ordner. Lass die drei DLLs dort liegen und starte EPostChaos.exe.')
+row(2,445,'Schnellspiel und Enter','Du spielst Kaffee-Klaus gegen Torsten. Beide haben drei Leben. Mit A und D läufst du, mit W springst du.')
 row(3,511,'Torsten rausbefördern','Triff ihn mit F. Je mehr Stress er hat, desto weiter fliegt er. Setze mit G zum Sprint an, sobald er nahe am Rand steht.')
 jump('Steuerung lernen',6,25,592,208);jump('Lieber zuschauen? F6',21,245,592,208)
-page('01   /   Schichtbeginn','Wer spielt mit?','Vier Plätze, elf Figuren. Eine gemeinsame Tastatur reicht für zwei.')
+page('01   /   Schichtbeginn','Wer spielt mit?','Vier Plätze, 21 Figuren. Eine gemeinsame Tastatur reicht für zwei.')
 shot('ralf',y=115)
 for i,x,y in [(1,294,257),(2,150,472),(3,893,599),(4,784,685)]:mark(i,27+x*.333,115+y*.333)
 row(1,378,'Platz anwählen','Wechsle mit Links und Rechts zwischen P1 bis P4. Die helle Umrandung verrät, welcher Platz gerade ausgewählt ist.')
 row(2,442,'Steuerung zuweisen','Drücke die Leertaste oder klicke auf die Pfeile im Gerätefeld. Für zwei wählt ihr bei P2 „Tastatur 2“. „Aus“ lässt den Platz frei.')
-row(3,506,'Figur aussuchen','Nutze Oben und Unten oder klicke auf ein kleines Porträt. Ralf steht ganz rechts. Für vier Personen auch P3 und P4 besetzen.')
+row(3,506,'Figur aussuchen','Nutze Oben und Unten oder klicke auf ein kleines Porträt. Ralf steht in der Mitte. Für vier Personen auch P3 und P4 besetzen.')
 row(4,570,'Einsteigen','F2 öffnet die Regeln. Bestätige mit Enter. Im Schichtplan startet Enter die Runde, F6 lässt den Computer spielen.')
 page('01   /   Schichtbeginn','Lies den Kampf','100 % Stress? Noch lange kein Grund zum Ausstempeln.')
 shot('hud',y=114)
@@ -220,8 +220,8 @@ box(243,181,199,107,'#86F6DD')
 body('Einmal G drücken genügt. Die beiden Mäuse fliegen gleichzeitig nach links und rechts. Auf dem Rückweg können sie erneut treffen.',252,188,183,12,'B',K,7)
 txt('TEMPO 322   /   GEWICHT 108',252,300,11.6,'M',P,190)
 shot('mice',26,350,428,132,(263,337,752,232))
-txt('KERNELPANIK!',27,505,25,'T',G)
-body('Mit voller Leiste kündigt G die Kernelpanik an. Nach 18 Schritten schießen beide Mäuse los. Bleib beim Rückflug in Bewegung. Gegner können beide Wege blocken.',27,542,424,12,'R',P,4)
+txt('TATARUS!',27,505,25,'T',G)
+body('Mit voller Leiste kündigt G TATARUS an. Nach 18 Schritten schießen beide Mäuse los. Bleib beim Rückflug in Bewegung. Gegner können beide Wege blocken.',27,542,424,12,'R',P,4)
 jump('Zum Entwicklerprofil',30,28,599,230)
 page('04   /   Ausstattung','Zehn kleine Helfer','Berühre das Symbol. In der Einarbeitung ruft I den nächsten Gegenstand.')
 items=['Kaffee','Pausenbrot','Warnweste','Energy-Drink','Krankenschein','Megafon','Hubwagen','Stempelkarte','Papierstapel','Feuerlöscher']
@@ -259,7 +259,7 @@ shot('training',27,118,204);shot('target',249,118,204)
 for j,(a,b) in enumerate([('Einarbeitung','Trainiere ohne Zeitlimit. T wechselt zwischen Dummy und KI, I ruft den nächsten Gegenstand und R beginnt von vorn.'),('Express-Check','Triff zehn rote Zielbriefe vor Ablauf der Zeit. Schau nach jedem Treffer gleich zur nächsten Plattform.'),('Karriere','Sechs Einsätze führen bis zur Chefetage. Deine Figur auf P1 bleibt dabei. Die Route findest du auf Seite 22.'),('Dauerschicht','Nach jedem Rauswurf kommt ein neuer Gegner. Versuche, fünf Kollegen in einem Durchgang zu besiegen.')]):
  row(j+1,255+j*65,a,b)
 box(25,517,430,108,K);txt('F6   /   NUR COMPUTER',39,528,19,'T',Y)
-body('Starte jeden der neun Modi mit F6 im Schichtplan oder in den Regeln. Für vier Computer aktiviere vorher P3 und P4. Die Gerätebelegung bleibt erhalten. In der Einarbeitung kämpft der Partner sofort mit. Esc und dann Q beenden die Runde.',39,555,397,11.3,'B',P,4)
+body('Starte jeden der 19 Modi mit F6 im Schichtplan oder in den Regeln. Für vier Computer aktiviere vorher P3 und P4. Die Gerätebelegung bleibt erhalten. In der Einarbeitung kämpft der Partner sofort mit. Esc und dann Q beenden die Runde.',39,555,397,11.3,'B',P,4)
 page('05   /   Spielmodi','Deine Karriere','Sechs Einsätze mit derselben Figur. Leg vor dem Start P1 fest.')
 shot('tour',27,115,426,149,(0,150,1280,448))
 for j,(a,b,f) in enumerate([('Probezeit','Besiege Alex im Pausenraum.',9),('Nachtschicht','Setz dich in der Servernacht gegen Ingo durch.',4),('Expressauftrag','Triff an der Laderampe zehn Briefe in 45 Sekunden.',2),('Doppelschicht','Lutz und Dieter haben im Drucksaal je ein Leben.',6),('Die Chefetage','Stefan in der Halle. F2 bietet die Ein-Leben-Variante.',3),('Letzte Abmahnung','Zerlege den Bürostuhl in der Direktion.',-1)]):
@@ -279,10 +279,10 @@ row(2,439,'Grundriss verändern','Verschiebe die Plattform mit den Pfeiltasten. 
 shot('own',27,516,185,104)
 txt('3   /   Speichern',231,517,16,'H')
 body('1–5 wählen den Platz. L lädt, N benennt um. Enter speichert. Überschreiben und Löschen mit Entf brauchen dein OK.',231,544,216,11.6,'R',K,5)
-page('07   /   Online','Einen Raum eröffnen','F5   /   Der Host leitet die Runde. Bis zu drei weitere PCs können beitreten.')
+page('07   /   Online','Einen Raum eröffnen','F5   /   Der Host leitet die Runde. Drei Gäste und zwei Zuschauer finden Platz.')
 shot('host',y=114)
-row(1,370,'Plätze freimachen','Alle brauchen Version 0.9.0. Stelle freie Plätze ab P2 im Schichtplan auf „Aus“ oder „Computer“.')
-row(2,432,'F5 drücken, dann H','Der Host muss im gemeinsamen Netz über IPv4 und TCP-Port 47931 erreichbar sein. Es gibt keinen Vermittlungsserver.')
+row(1,370,'Plätze freimachen','Alle brauchen Version 1.0.0. Stelle freie Plätze ab P2 im Schichtplan auf „Aus“ oder „Computer“.')
+row(2,432,'F5 drücken, dann H','Der Host muss im gemeinsamen Netz über IPv4 und TCP-Port 47931 erreichbar sein. Ein privates Relay ist optional.')
 row(3,494,'Zugangsdaten privat teilen','Wähle die IPv4 mit Pfeil rechts. C kopiert die Einladung. Teile sie privat über einen vertrauten Kanal. Esc führt zurück.')
 note('TLS 1.3 schützt den Raum. Nutzt LAN oder VPN. Die Einladung öffnet keine Routerports. Die Abbildung zeigt eine Beispieladresse.',560,70,'NETZWERK')
 page('07   /   Online','Der Schicht beitreten','Zum Beitreten muss der Host im Schichtplan sein.')
@@ -291,7 +291,7 @@ row(1,372,'F5 und Strg + V','Ziel vor Enter prüfen. Bei B mit IP und Code den F
 row(2,434,'Figur wählen','Nutze Oben und Unten oder das Porträt. Als Gast spielst du immer mit Tastatur 1 oder dem ersten Gamepad, auch auf P2, P3 oder P4.')
 row(3,496,'Auf den Host warten','Der Host wählt mit F2 die Regeln und startet mit Enter. Er steuert Pause und Revanche. Bei Solo und F6 schaust du als Gast zu.')
 note('Mit F5 und „Verlassen“ steigst du aus. Im Kampf übernimmt die KI. Für die Rückkehr warte auf den Schichtplan. Der Host kann dort den Raum schließen.',561,70,'AUSSTEMPELN')
-page('07   /   Online','Reden per Headset','F5   /   Ein gemeinsamer Sprachkanal für Host und Gäste, auch beim Zuschauen.')
+page('07   /   Online','Reden per Headset','F5   /   Raum- oder Teamkanal für die Spieler. Die Tribüne hat keinen Sprachchat.')
 shot('chat',y=115)
 row(1,370,'Headset einrichten','Wähle mit O dein Headset und Mikrofon aus (Seite 34). Halte zum Sprechen C oder LT. Mit F12 änderst du die Tasten.')
 row(2,433,'Ohne Taste sprechen','Drücke im F5-Raum die 5 für Automatik. Der PC prüft den Ton lokal. „DU SENDEST“ zeigt die Übertragung an. Taste 6 ändert die Empfindlichkeit. Auch Geräusche können auslösen.',3)
@@ -300,7 +300,7 @@ note('Die Automatik gilt für diesen Raum. Stimmen und Spiel laufen über diesel
 page('08   /   Nach der Runde','Stempel sammeln','F4   /   Der Stempelpass merkt sich deine besten Schichten auf diesem PC.')
 shot('pass',y=115)
 txt('NEUN ABZEICHEN',27,374,21,'T')
-body('Hol dir den ersten Stempel für eine beendete Runde. Für „Multitalent“ spielst du mit allen elf Figuren. Reine Computerpartien zählen nicht. Der Stempelpass und die Werkstatt teilen sich eine Datei.',27,407,422,11.9,'R',K,4)
+body('Hol dir den ersten Stempel für eine beendete Runde. Für „Multitalent“ spielst du mit elf verschiedenen Figuren. Reine Computerpartien zählen nicht. Der Stempelpass und die Werkstatt teilen sich eine Datei.',27,407,422,11.9,'R',K,4)
 txt(r'%APPDATA%\KR\EPostChaos\Stempelpass.txt',27,479,12,'M',D)
 shot('result',27,510,190)
 txt('NOCH MAL!',236,509,20,'T')
@@ -350,7 +350,7 @@ row(1,370,'Goldene Plattformen','Laufe nach links und springe. Beim zweiten Ziel
 row(2,434,'Beschwerde? Retourensendung!','Erst schlagen, dann auf das Signal hin blocken. Für den Wurf neben Torsten ohne Richtung blocken und gleichzeitig angreifen.')
 row(3,498,'Rettung, Finale und Probezeit','Am Rand sofort Spezial drücken. Triff im nächsten Schritt zweimal mit Spezial. Gewinne das letzte Leben gegen die Einsteiger-KI.',3)
 note('R wiederholt, Tab überspringt. Esc und Q beenden den Kurs. F9 führt zur zuletzt gespeicherten Station.',571,60,'KEIN PFLICHTPROGRAMM')
-page('11   /   Stempelpass','Deine Personalakte','F4 und Leertaste oder X öffnen die elf Akten auf diesem PC.')
+page('11   /   Stempelpass','Deine Personalakte','F4 und Leertaste oder X öffnen die 21 Akten auf diesem PC.')
 shot('dossier',y=115)
 row(1,370,'Ziel aussuchen','Mit Links und Rechts blätterst du zwischen Figuren. Oben und unten zeigen die drei Aufgaben mit einer Vorschau.')
 row(2,435,'Mit echten Treffern punkten','Beende eine reguläre Partie gegen Menschen oder die KI. Technik braucht einen wirksamen Spezialtreffer. Für die Meisteraufgabe gilt der Text in der Akte.',3)
@@ -377,5 +377,69 @@ for j,(k,s) in enumerate([('F1','Spielhilfe'),('F2','Regeln'),('F3','Werkstatt')
 box(25,553,430,71,Y);image('f10',365,545,82)
 txt('E-POST CHAOS',37,560,26,'T')
 txt('ENTWICKLUNG   /   RALF KRÜMMEL',38,596,11,'H')
-assert n==39
+def feature(title,tag,key,rows,tip):
+ page('12   /   Version 1.0.0',title,tag)
+ shot(key,y=111)
+ for j,(head,copy) in enumerate(rows):row(j+1,369+62*j,head,copy)
+ note(tip,562,67)
+feature('Die Zentrale','Mit Pfeilen, Gamepad oder Maus durch die drei Bereiche.','start100',[
+ ('Spielen','Schnellspiel öffnet die Plätze. Für eine gemeinsame Geschichte wähle Operation Feierabend. F6 startet eine reine KI-Partie.'),
+ ('Extras','Öffne Personalakten, Ausweis, Zeitung, Erfolge oder die Editoren. Hier findest du auch das Replay-Studio.'),
+ ('Zentrale','Passe Audio, Tasten, Bild und Kommentar an. Die Jukebox spielt die Lieder der Schicht. Mit F11 wechselst du ins Vollbild.')],
+ 'Im lokalen Schichtplan führen Esc und F10 zurück ins Hauptmenü. Online ist F10 für die Sprachlautstärke reserviert.')
+feature('Operation Feierabend','15:56 Uhr. P.O.S.T. hat die Türen verriegelt und alle Pausen gestrichen.','modus18',[
+ ('Mit wem gehst du?','Besetze im Schichtplan bis zu vier Plätze. Ein einzelner aktiver Platz kann die zehn Kapitel auch allein spielen.'),
+ ('Unterschreiben oder vorpreschen?','Die Unterschrift schützt am Anfang. Vorpreschen beschleunigt die Arbeit oder verstärkt Treffer. Die Zahl der Unterschriften bestimmt das Ende.'),
+ ('Das Ziel im Blick','Triff Umschläge und Schalter, liefere Pakete ab und achte bei Bossen auf die Warnleiste. Für jedes Kapitel hast du 90 Sekunden.')],
+ 'Nach dem letzten Stempel wartet eine Zugabe im TATARUS-Labor. N und dann Enter beginnen die Kampagne von vorn.')
+feature('Pokal und Nacht','F6 spielt auch diese beiden Modi als eigenständige Vorführung.','modus9',[
+ ('Firmenpokal','Wähle mit Links und Rechts 4, 8, 16 oder 32 Teilnehmende. Die KI ergänzt fehlende Plätze. Tab zeigt den Turnierbaum.'),
+ ('Wer zieht weiter?','Nach 90 Sekunden zählen zuerst Leben, dann niedriger Stress und schließlich Treffer. Bei Gleichstand wird das Duell wiederholt.'),
+ ('Nachtschicht','Schafft gemeinsam eine Welle in 75 Sekunden und wählt eine Verstärkung. Jede fünfte Welle bringt einen Boss.')],
+ 'Nach einer Niederlage in der Nachtschicht bleiben eure Verstärkungen erhalten. Computer-Vorführungen ändern den Spielstand nicht.')
+feature('Teamgeist','F2 öffnet die Modusauswahl. Enter bringt dich zur Besetzung.','arena13',[
+ ('Paket-Raubzug','Bringe das Paket ins eigene Tor. Treffer können es dem Träger entreißen. Fünf Lieferungen oder die Führung bei Zeitablauf entscheiden.'),
+ ('Büro-Fußball','Schlage den Papierball ins gegnerische Tor. Blocken bremst den Ball. Es zählen fünf Tore oder die Führung beim Abpfiff.'),
+ ('Kollegen-Kombo','Treffer laden die Teamleiste. Bei 100 Prozent lösen Block und Ladeschlag gemeinsam einen geschützten Teamangriff aus.')],
+ 'In diesen Teamspielen und im Schichtduell steht online der Teamkanal zur Verfügung. Öffne F5, dann L und drücke T.')
+feature('Verdächtige Kollegen','Eine Amtszeit, ein geheimer Auftrag und ständig neue Gesichter.','arena11',[
+ ('Der Saboteur','Lest die Karten einzeln. Sabotiere vier Schalter oder bleib unentdeckt. Das Team braucht acht Schalter oder meldet den Saboteur aus der Nähe.'),
+ ('Chef für einen Tag','Die Krone gibt zusätzliche Kraft und Tempo. Wer den Chef hinauswirft, übernimmt. Die längste gesammelte Amtszeit gewinnt.'),
+ ('Schichtroulette','Alle 30 Sekunden wechseln Figuren und Regeln. Sammle K.-o.-Punkte und nutze die Phase mit doppeltem Porto.')],
+ 'Den Saboteur meldest du mit Block und Ladeschlag. Eine falsche Beschuldigung kostet euch einen Schalter.')
+feature('Chaos-Sandbox','Alles im Griff? Dann versuch es mit einem Büro in Schwerelosigkeit.','modus17',[
+ ('Regeln mischen','Wähle Größe, Tempo, Schaden, Schwerkraft und Lieferungen. Lege eines der 30 Ereignisse fest oder lass den Zufall entscheiden.'),
+ ('Finale ausprobieren','Starte bei Bedarf mit voller Spezialleiste. Bei unbegrenzten Leben zählen K. o. abzüglich eigener Stürze.'),
+ ('Außerhalb der Sandbox','Unter F2 wählst du klassische Ereignisse, alle 30 oder keine. G schaltet die Bühnengefahren um.')],
+ 'Die Sandbox hat einen eigenen Regelsatz. Proberunden, Sandbox und reine KI-Runden bringen keine Punkte auf dem Ausweis.')
+feature('Deine Figur','Extras   /   Figureneditor. Der Kampfstil legt die spielerischen Werte fest.','editor100',[
+ ('Aussehen und Stimme','Passe Kopf, Bart, Brille und Kostüm an. Rufname und Spruch lassen sich mit Enter bearbeiten. Enter außerhalb der Textfelder speichert.'),
+ ('Ralfs Kombinationen','Spezial und Block kontern, mit Richtung ziehst du Gegner heran. Spezial und Sprung setzen dich drei Sekunden zurück.'),
+ ('Weitere Werkzeuge','Spezial und Schlag feuern Code. Mit Richtung bremst der Task-Manager das Ziel. Spezial und Ladeschlag lösen den Bluescreen aus.')],
+ 'Tab zeigt Ralfs Kombinationen. Ein anderes Werkzeug ändert die Optik. Kostüme schaltest du mit Runden und K. o. frei.')
+for start in (11,16):
+ page('12   /   Version 1.0.0','Verstärkung '+('I' if start==11 else 'II'),'Jede Rolle bringt ein eigenes Spezial und ein eigenes Finale mit.')
+ for j,(name,job,move,end) in enumerate([
+  ('Horst','Hausmeister','Rohrbruch','Land unter'),('Dagmar','Datenschutz','DSGVO-Tornado','Löschfrist'),('Bernd','Betriebsrat','Zwangspause','Streik'),('Karin','Kantine','Currywurst-Regen','Großküche'),('Pascal','Praktikum','Fehlerhafte Kopie','Kopierschwarm'),
+  ('Siggi','Werkschutz','Zutritt verweigert','Sperrzone'),('Bodo','Buchhaltung','Kostenexplosion','Kassensturz'),('Petra','Personal','Abmahnungswelle','Kündigungswelle'),('Fred','Transport','Expresszustellung','Eilfracht'),('Kevin','Digitalisierung','Automatisierung','KI-Übernahme')][start-11:start-6]):
+  y=110+104*j
+  box(25,y,430,97,K if j%2==0 else B);image('f'+str(start+j),37,y+1,100)
+  txt(name.upper(),153,y+12,23,'T',Y);txt(job,433,y+19,12,'H',G,153,'r')
+  txt('Spezial   /   '+move,153,y+46,12,'B',P);txt('Finale    /   '+end,153,y+68,12,'B',P)
+page('12   /   Version 1.0.0','Zwölf Schauplätze','F3 für eigene Bühnen. Mit T testest du deinen Entwurf und mit Esc kehrst du zurück.')
+for i,name in enumerate(['Großraumbüro','Kantine','Parkplatz','Dachterrasse','Personalabteilung','Aufzug','Förderbandzentrum','Weihnachtsfeier','Homeoffice','TATARUS-Labor','Serverfarm','Geschäftsführung']):
+ x=26+146*(i%3);y=113+i//3*106
+ shot('arena'+str(i+7),x,y,134);txt(name,x+67,y+80,10.6,'B',K,137,'c')
+note('B wechselt die Kulisse, P die Bewegung, G die Falle und J den Song. X exportiert Arena.epc, I importiert sie. F öffnet den Ordner.',554,72,'WERKSTATT')
+feature('Ausweis und Erfolge','Vier getrennte Profile unter Extras. Wechsle das Profil vor der Schicht.','hub10',[
+ ('Karriere aufbauen','Gewertete Schichten, Siege und K. o. bringen XP. Der erste lokale Mensch sammelt die Ausweispunkte am Host-PC.'),
+ ('126 Erfolge','Mit den Pfeilen blätterst du durch den Schrank. Jede Aufgabe zeigt das Ziel und deinen aktuellen Stand. Die Jukebox öffnet weitere Titel.'),
+ ('Firmenzeitung','Sieh dir die letzte Schicht, die fiktive Gehaltsabrechnung und die Rangliste an. Wer führt diesen Monat?')],
+ 'Online öffnet F5 und dann L den Browser oder die Raumübersicht. Z wählt vor dem Beitritt die Tribüne. R meldet dich in der Übersicht bereit.')
+feature('Replay-Studio','Lokale Schichten und vom eigenen PC geleitete Runden, ohne Sprachaufzeichnung.','studio100',[
+ ('Sichern oder laden','Nach einer Schicht unter Extras das Studio öffnen. Tab wählt einen der fünf Plätze. S speichert, L lädt. F öffnet den Profilordner.'),
+ ('Den Moment finden','Leertaste startet und pausiert. Links und Rechts gehen bildweise weiter, Oben und Unten ändern das Tempo. N springt, A zeigt Höhepunkte.'),
+ ('Kamera und Export','Q / E zoomen. J, I, U und K steuern die Kamera. R zentriert, H verbirgt Anzeigen. P speichert ein PNG, V bis zu acht Sekunden AVI.')],
+ 'Das Studio merkt sich bis zu 30 Minuten der letzten Runde. Sichere sie vor dem nächsten Start. Acht Sekunden Video brauchen rund 166 MB.')
+assert n==51
 c.save()

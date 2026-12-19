@@ -1,8 +1,16 @@
 #pragma once
 #include "netzprobe.hpp"
+#include "netzraumtest.hpp"
 // Runs only on loopback. Each participant uses the production socket pump.
 int networkTest(string job){
     using namespace online;
+    for(string name:{"Raumhost","Spieler","TribuneA","TribuneB"})if(name==job){
+        SDL_SetHintWithPriority(SDL_HINT_AUDIO_DRIVER,"dummy",SDL_HINT_OVERRIDE);
+        if(!SDL_Init(SDL_INIT_AUDIO))return 12;
+        std::ofstream report("Netz-"+job+".txt");int code=roomProof(job,report);
+        report<<(code?"FEHLER ":"OK ")<<code<<std::endl;
+        online::shutdownNet();SDL_Quit();return code;
+    }
     for(string name:{"Pruefhost","Alt","Identitaet","Manuell","Platz","Voll","Messung"})if(name==job){
         SDL_SetHintWithPriority(SDL_HINT_AUDIO_DRIVER,"dummy",SDL_HINT_OVERRIDE);
         if(!SDL_Init(SDL_INIT_AUDIO))return 12;

@@ -15,12 +15,15 @@ struct Channel {
     SDL_AudioStream* output=nullptr;
     uint64_t activeUntil=0,retry=0;
     bool silenced=false;
+    int gain=100;
+    float level()const{return volume*gain*.0001f;}
+    void adjust(int d){gain=clamp(gain+d,0,100);if(output)SDL_SetAudioStreamGain(output,level());}
     void close(){
         if(output)SDL_DestroyAudioStream(output);
         output=nullptr;activeUntil=retry=0;
     }
     void mute(){silenced=!silenced;close();}
-    void reset(){close();silenced=false;}
+    void reset(){close();silenced=false;gain=100;}
 };
 Channel players[4];
 }
@@ -46,7 +49,7 @@ void toggle(){
 }
 void cycleVolume(){
     volume=volume%100+25;
-    for(auto& ch:players)if(ch.output)SDL_SetAudioStreamGain(ch.output,volume*.01f);
+    for(auto& ch:players)if(ch.output)SDL_SetAudioStreamGain(ch.output,ch.level());
 }
 void error(string reason){
     failure=reason;errorUntil=SDL_GetTicks()+3500;
@@ -81,7 +84,7 @@ void play(int id,const char* data){
         auto device=settings::output.resolve(settings::headset);
         if(!device){fail();return;}
         ch.output=SDL_OpenAudioDeviceStream(device,&format,nullptr,nullptr);
-        if(!ch.output||!SDL_SetAudioStreamGain(ch.output,volume*.01f)||!SDL_ResumeAudioStreamDevice(ch.output)){
+        if(!ch.output||!SDL_SetAudioStreamGain(ch.output,ch.level())||!SDL_ResumeAudioStreamDevice(ch.output)){
             fail();return;
         }
     }

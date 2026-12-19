@@ -1,4 +1,5 @@
 #pragma once
+#include "figurenlicht.hpp"
 namespace personnel {
 bool opened=false;
 int hero=0,task=0,detail=-1;
@@ -13,10 +14,24 @@ const string mastery[]={
  "Eine Rundmail trifft 2 Gegner · ab 3 Plätzen",
  "Eine Tonersalve trifft 2 Gegner · ab 3 Plätzen",
  "Block und Abtauchen treffen denselben Gegner in 45 Ticks",
- "Ein Doppelklick trifft auf dem Rückweg mit beiden Mäusen"};
+ "Ein Doppelklick trifft auf dem Rückweg mit beiden Mäusen",
+ "Ein Rohrbruch trifft 2 Gegner · ab 3 Plätzen",
+ "Ein DSGVO-Tornado trifft 2 Gegner · ab 3 Plätzen",
+ "Blocken und binnen 45 Ticks mit Zwangspause kontern",
+ "Eine Currywurst trifft einen Gegner in der Luft",
+ "Deine Kopien treffen 2 Gegner · ab 3 Plätzen",
+ "Nach einem Block binnen 45 Ticks mit Spezial kontern",
+ "Kostenexplosion bringt ein Ziel auf mindestens 100 %",
+ "Eine Abmahnung trifft 2 Gegner · ab 3 Plätzen",
+ "Eine Expressfahrt trifft 2 Gegner · ab 3 Plätzen",
+ "Eine Drohne trifft den Gegner in der Luft"};
 const string sayings[]={"Kaffee zählt als Arbeitszeit.","Mit Kabelbinder hält das.","Rückporto zahlt die Firma.",
  "Das war die kurze Besprechung.","Einmal aus und wieder an.","Hier kann man vom Boden essen.",
- "Passt auch quer.","Antwort an alle? Immer.","Endlich wieder Farbe.","War das schon die Prüfung?","Läuft auf meinem Rechner."};
+ "Passt auch quer.","Antwort an alle? Immer.","Endlich wieder Farbe.","War das schon die Prüfung?","Läuft auf meinem Rechner.",
+ "Das tropft schon länger.", "Den Treffer bitte schwärzen.", "Jetzt ist aber Pause!",
+ "Die Soße zählt als Gemüse.", "Das war die Kopie der Kopie.", "Ohne Ausweis kein Feierabend.",
+ "Ein Minus auf ganzer Linie.", "Der Rest steht im Anhang.", "Achtung, Rückwärtsgang!", "Das macht jetzt der Bot."};
+static_assert(std::size(sayings)==castSize&&std::size(mastery)==castSize);
 void key(SDL_Keycode k){
     if(k==SDLK_ESCAPE)opened=false;
     if(k==SDLK_LEFT||k==SDLK_RIGHT)hero=(hero+castSize+(k==SDLK_LEFT?-1:1))%castSize;
@@ -38,13 +53,29 @@ void pose(int k,float x,float y,float zoom,int equipment){
         case 8:dx=-14*b;leg=a;hand=2*b;break;
         case 9:dy=-20*b;dx=21*a;leg=b;break;
         case 10:hand=2*a;leg=a;dy=-9*b;break;
+        case 11:hand=2*b;dy=6*b;dx=-8*a;break;
+        case 12:hand=a;leg=b;dy=-18*b;break;
+        case 13:hand=2*a;dy=7*b;break;
+        case 14:hand=1.7f*b;dx=7*a;break;
+        case 15:leg=a;dx=9*a;dy=-18*b;break;
+        case 16:hand=1+b;dx=-6*b;break;
+        case 17:hand=a;leg=-a;dy=5*b;break;
+        case 18:hand=1.5f*b;leg=-a;dx=11*a;break;
+        case 19:leg=b;dx=12*a;hand=-b;break;
+        case 20:dy=-19-8*a;hand=b;break;
+    }
+    switch(wardrobe::looks[k].victory){
+        case 1:dy=-22*b;hand=1.6f*b;leg=a;break;
+        case 2:dx=20*a;hand=-b;leg=-a;break;
+        case 3:dy=9*b;dx=0;hand=2*b;leg=0;break;
+        case 4:dy=-9;hand=2*a;star(x+68,y-127,19,gold,6,a);break;
     }
     if(equipment&4){dy-=12*b;hand+=b;star(x-73,y-149,21,gold,5,a);}
     actor(k,x+dx,y+dy,zoom,1,leg,hand,0,false,true,false,equipment);
 }
 void draw(){
     box(0,0,1280,720,ink);
-    label("PERSONALAKTE    /    "+to_string(hero+1)+" VON 11",640,58,27,pale,1);
+    label("PERSONALAKTE    /    "+to_string(hero+1)+" VON "+to_string(castSize),640,58,27,pale,1);
     auto& role=roles[hero];int bits=book.earned[hero];
     stripe(67,119,331,453,role.shade,24);
     star(246,333,151,role.color,12);
@@ -75,7 +106,7 @@ void awards(){
         if(!best||((j==2||j==5)&&best<60))continue;
         for(int i=0;i<4;i++)if(p[i].mode&&desk::sheet.line[i].awards[j]==best){
             if(names.size())names+="  +  ";
-            names+="P"+to_string(i+1)+" "+roles[p[i].k].name;
+            names+="P"+to_string(i+1)+" "+wardrobe::nameFor(p[i].k);
         }
         string val=j==0?(rule==Clocked||rule==Collect?to_string(run.stats[winner].points)+" Pkt.":rule==Chief?"Teamsieg":rule==Targets?"10 Briefe":rule==Teams?"Teamsieg":"Sieg"):
             j==1?to_string(best)+" %":j==2||j==5?to_string(best/60)+" s":to_string(best)+(j==3?" K. o.":" Konter");

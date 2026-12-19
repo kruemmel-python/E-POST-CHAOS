@@ -1,7 +1,7 @@
 #pragma once
 // Inputs, movement, geometry, then one reduction per target. No contact cancels another.
 struct Zone {int id;float radius;int damage,power;bool up,grab;};
-struct Contact {int victim,dir,damage,power;bool up;int owner;bool grab,glitch;desk::Event event{};};
+struct Contact {int victim,dir,damage,power;bool up;int owner;bool grab,glitch;desk::Event event{};bool pause=false;};
 vector<Zone> zones;
 vector<Contact> contacts;
 bool preparing=false,gathering=false;
@@ -30,6 +30,7 @@ void resolveContacts(){
             else damage+=c.damage;
         }
         if(blocked){
+            if(f.move==technique::Right&&!damage)f.strength=1;
             f.block+=16*blocked;f.vx=push?sign(push)*120:0;burst(f.x,f.y-50,pale,"",4);
             if(f.block>=90){desk::contact(desk::make(-1,i,desk::Broken));f.stun=32;f.guarding=false;burst(f.x,f.y-75,red,"PAUSE!");}
         }
@@ -41,6 +42,7 @@ void resolveContacts(){
             int speed=knockback(f.stress,c.power*128/100,roles[f.k].weight);
             sx+=c.dir*speed*(c.up?65:100);up=max(up,speed*(c.up?105:59));peak=max(peak,speed);
             if(c.glitch)f.glitch=92;
+            if(c.pause)f.stun=max(f.stun,32);
             desk::contact(c.event);
             if(c.owner<0){desk::sheet.cause[i]={};continue;}
             if(speed>best){best=speed;owner=c.owner;desk::sheet.cause[i]=c.event;}
@@ -70,7 +72,8 @@ void resolveContacts(){
         if(l.when==frame&&l.signal>best){best=l.signal;role=p[c.owner<0?c.victim:c.owner].k;}
     }
     if(best){
-        const int pitch[]={171,288,740,112,525,305,94,435,208,670,860};
+        const int pitch[]={171,288,740,112,525,305,94,435,208,670,860,147,592,162,326,804,119,481,386,136,905};
+        static_assert(std::size(pitch)==castSize);
         const int weight[]={0,100,150,55,80,190,43,130};
         float base=pitch[role]*weight[best]*.01f;
         tone(base,best==5||best==7?base*2:base*.29f,.055f+best*.012f,.18f);
@@ -79,6 +82,11 @@ void resolveContacts(){
 }
 void hit(int i,int dir,int damage,int power,bool rising=false,int attacker=-1,bool grab=false,bool glitch=false,const Missile* m=nullptr){
     if(!enemy(i,attacker))return;
-    contacts.push_back({i,dir,damage,power,rising,attacker,grab,glitch,desk::make(attacker,i,desk::Landed,m)});
+    // Freeze special properties now. Simultaneous hits may clear a fighter's
+    // animation before this contact is resolved.
+    int move=attacker>=0&&!m?p[attacker].move:0;
+    if(move==technique::Drag)dir=-dir;
+    if(move==technique::Manager)glitch=true;
+    contacts.push_back({i,dir,damage,power,rising,attacker,grab,glitch,desk::make(attacker,i,desk::Landed,m),move==18});
     if(!gathering)resolveContacts();
 }

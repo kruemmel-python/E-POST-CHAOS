@@ -34,6 +34,18 @@ int main(){
     canvas(1600,1120,5);wipe();run.chief.x=160;run.chief.y=121;t=2;drawChief();save("boss");
     canvas(2560,1440,2);
     t=.4;screen("lobby");
+    t=3.6f;portal::enter();screen("start100");portal::visible=false;
+    for(int id:{8,10,16,17}){hub::open(id);screen("hub"+to_string(id));hub::panel=0;}
+    atelier::enter();screen("editor100");atelier::visible=false;
+    for(int id:{Story,Cup,Sandbox}){
+        opt.rule=id;startMatch();screen("modus"+to_string(id));command(SDLK_ESCAPE);
+    }
+    opt={};scene=Lobby;page=0;portal::visible=false;
+    for(int id=7;id<arenaCount;id++){setRound(id,Classic,id,20);screen("arena"+to_string(id));}
+    setRound(15,Classic,10,17);studio::tape.frames.push_back(online::makeView());
+    scene=Lobby;hub::open(13);screen("studio100");hub::panel=0;studio::reset();
+    opt={};for(int i=0;i<4;i++){slot[i]=i;mode[i]=i==0?1:i==1?3:0;}
+    t=.4;
     SDL_SetHintWithPriority(SDL_HINT_AUDIO_DRIVER,"dummy",SDL_HINT_OVERRIDE);
     if(!SDL_InitSubSystem(SDL_INIT_AUDIO)||!SDL_GetCurrentAudioDriver()||string(SDL_GetCurrentAudioDriver())!="dummy")return 11;
     settings::open();settings::draft.automatic=true;settings::row=3;

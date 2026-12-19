@@ -1,0 +1,72 @@
+#pragma once
+namespace modi {
+std::filesystem::path loaded;
+bool loadError=false,writeError=false;
+int earned(const Season& s){
+    int sum=0;
+    for(int count:s.medals)sum+=count;
+    return sum;
+}
+bool unpack(std::istream& in,Season& s){
+    string id;
+    Season next;
+    if(!(in>>id>>next.mission>>next.signatures>>next.wave)||id!="EPOST_SCHICHT_1")return false;
+    if(next.mission<0||next.mission>10||next.signatures<0||next.signatures>next.mission||next.wave<1||next.wave>9999)return false;
+    for(int& count:next.medals)if(!(in>>count)||count<0||count>9998)return false;
+    if(earned(next)>next.wave-1||earned(next)<next.wave-2)return false;
+    auto& b=next.cup;
+    if(!(in>>b.size>>b.played>>b.stageId))return false;
+    if(b.size!=0&&b.size!=4&&b.size!=8&&b.size!=16&&b.size!=32)return false;
+    if(b.played<0||b.played>=max(1,b.size)||b.stageId<0||b.stageId>=arenaCount)return false;
+    bool used[4]{};
+    for(int i=0;i<b.size;i++){
+        b.field[i]=i;
+        if(!(in>>b.role[i]>>b.desk[i])||b.role[i]<0||b.role[i]>=castSize||b.desk[i]<-2||b.desk[i]>=4)return false;
+        if(b.desk[i]>=0){
+            if(used[b.desk[i]])return false;
+            used[b.desk[i]]=true;
+        }
+    }
+    for(int i=0;i<b.played;i++){
+        int& winnerId=b.field[b.size+i];
+        if(!(in>>winnerId)||(winnerId!=b.field[i*2]&&winnerId!=b.field[i*2+1]))return false;
+    }
+    in>>std::ws;
+    if(!in.eof())return false;
+    s=next;
+    return true;
+}
+void pack(std::ostream& out,const Season& s){
+    out<<"EPOST_SCHICHT_1\n"<<s.mission<<' '<<s.signatures<<' '<<s.wave<<'\n';
+    for(int count:s.medals)out<<count<<' ';
+    const auto& b=s.cup;
+    out<<'\n'<<b.size<<' '<<b.played<<' '<<b.stageId<<'\n';
+    for(int i=0;i<b.size;i++)out<<b.role[i]<<' '<<b.desk[i]<<'\n';
+    for(int i=0;i<b.played;i++)out<<b.field[b.size+i]<<' ';
+    out<<'\n';
+}
+void flushSeason(){
+    if(!career.dirty||loadError||loaded.empty())return;
+    if(saveFile.empty()||saveFile.parent_path()/"Schichtfolge100.txt"!=loaded)return;
+    auto tmp=loaded;tmp+=".tmp";
+    writeError=true;
+    std::ofstream out(tmp);
+    if(!out)return;
+    pack(out,career);out.close();
+    if(out&&MoveFileExW(tmp.c_str(),loaded.c_str(),MOVEFILE_REPLACE_EXISTING|MOVEFILE_WRITE_THROUGH)){
+        writeError=false;career.dirty=false;
+    }
+}
+void readSeason(){
+    auto path=saveFile.empty()?std::filesystem::path{}:saveFile.parent_path()/"Schichtfolge100.txt";
+    if(path==loaded)return;
+    loaded=path;career={};writeError=loadError=false;
+    if(path.empty())return;
+    std::error_code ec;
+    if(!std::filesystem::exists(path,ec)&&!ec)return;
+    loadError=true;
+    if(std::filesystem::file_size(path,ec)>4096||ec)return;
+    std::ifstream in(path);
+    if(in&&unpack(in,career))loadError=false;
+}
+}
