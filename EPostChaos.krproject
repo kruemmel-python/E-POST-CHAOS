@@ -1,0 +1,11 @@
+[project]
+name = "EPostChaos"
+version = "0.7.0"
+entry = "main.kr"
+target_type = "gui"
+
+[dependencies]
+packages = ["sdl3"]
+
+[build]
+cpp_standard = "c++20"

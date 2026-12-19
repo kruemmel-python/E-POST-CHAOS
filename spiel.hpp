@@ -1,0 +1,256 @@
+#pragma once
+
+#include "menue.hpp"
+#include "durchsagen.hpp"
+
+SDL_AudioStream* sound=nullptr;
+SDL_AudioStream* music=nullptr;
+void settings::reopenGameAudio(){
+    if(sound)SDL_DestroyAudioStream(sound);
+    if(music)SDL_DestroyAudioStream(music);
+    sound=music=nullptr;
+    auto device=output.resolve(headset);
+    if(!device||!SDL_WasInit(SDL_INIT_AUDIO))return;
+    SDL_AudioSpec spec{SDL_AUDIO_F32,1,44100};
+    sound=SDL_OpenAudioDeviceStream(device,&spec,nullptr,nullptr);
+    if(sound)SDL_ResumeAudioStreamDevice(sound);
+    music=SDL_OpenAudioDeviceStream(device,&spec,nullptr,nullptr);
+    if(music)SDL_ResumeAudioStreamDevice(music);
+}
+// Eighth-note sequencer, separate stream so effects don't interrupt the music.
+void playMusic(){
+    if(!music)return;
+    static int step=0;
+    if(settings::visible||!opt.music||muted||scene==Pause){SDL_ClearAudioStream(music);return;}
+    if(SDL_GetAudioStreamQueued(music)>16000)return;
+    const int bass[]={0,0,5,7,0,3,-2,-5};
+    const int lead[]={12,19,15,0,22,19,15,10,12,0,24,19,22,15,12,7};
+    int key=scene==Lobby?0:stage;
+    bool intense=scene==Round&&rule==Chief;
+    int n=int(44100*30/(intense?148:116+key*3));
+    vector<float> data(n);
+    auto pitch=[](int semis){return 110.f*std::pow(2.f,semis/12.f);};
+    float base=pitch(bass[step/8]+key-3);
+    float note=pitch(lead[(step+key*2)%16]+key+9);
+    for(int j=0;j<n;j++){
+        float u=float(j)/n,a=j*tau/44100.f;
+        float kick=step%4==0?.085f*sin(a*(94-64*u))*std::exp(-u*11):0;
+        float hihat=step%2?.016f*sin(a*6301+7*sin(a*3018))*std::exp(-u*19):0;
+        float leadSound=(step%8==3?0:.026f)*(sin(a*note)+.33f*sin(a*note*2))*std::exp(-u*3);
+        float low=.042f*sin(a*base*(step%4==3?2:1));
+        data[j]=(kick+hihat+leadSound+low)*min(1.f,j/93.f)*min(1.f,(n-j)/465.f);
+    }
+    SDL_PutAudioStreamData(music,data.data(),n*sizeof(float));step=(step+1)%64;
+}
+void tone(float from,float end,float sec,float gain){
+    if(settings::visible||!sound||muted||SDL_GetAudioStreamQueued(sound)>26000)return;
+    int n=int(sec*44100);
+    vector<float> data(n);
+    float phase=0;
+    for(int i=0;i<n;i++){
+        float f=float(i)/n;
+        phase+=tau*(from+(end-from)*f)/44100;
+        data[i]=gain*(1-f)*min(1.f,i/115.f)*(sin(phase)+.3f*sin(phase*2));
+    }
+    SDL_PutAudioStreamData(sound,data.data(),n*sizeof(float));
+}
+void headset(){
+    if(settings::visible){
+        settings::preview::update(SDL_GetKeyboardFocus()==win&&!quit);
+        return;
+    }
+    const bool* keyboard=SDL_GetKeyboardState(nullptr);
+    bool pressed=keyboard[bindings::current[bindings::talk]],padHeld=false;
+    for(auto pad:pads)if(pad&&bindings::padKey(pad,bindings::current[20]))padHeld=true;
+    bool shortcut=!voice::automatic&&pressed&&(SDL_GetModState()&(SDL_KMOD_CTRL|SDL_KMOD_ALT|SDL_KMOD_GUI));
+    bool focus=SDL_GetKeyboardFocus()==win&&!shortcut&&!quit&&!bindings::visible;
+    bool room=online::state==online::Guest||(online::host()&&online::people()>0);
+    voice::capture(room,focus,pressed||padHeld,online::sendAudio);
+}
+void padChange(SDL_JoystickID id,bool add){
+    for(auto& pad:pads)if(pad && SDL_GetGamepadID(pad)==id){
+        if(!add){
+            SDL_CloseGamepad(pad);pad=nullptr;
+            if(scene==Round&&!online::client()&&!onlyBots())scene=Pause;
+            info("Gamepad getrennt");
+        }
+        return;
+    }
+    if(add)for(auto& pad:pads)if(!pad){pad=SDL_OpenGamepad(id);return;}
+}
+SDL_Keycode mapped(int id){
+    switch(id){
+        case SDL_GAMEPAD_BUTTON_DPAD_LEFT:return SDLK_LEFT;
+        case SDL_GAMEPAD_BUTTON_DPAD_RIGHT:return SDLK_RIGHT;
+        case SDL_GAMEPAD_BUTTON_DPAD_UP:return SDLK_UP;
+        case SDL_GAMEPAD_BUTTON_DPAD_DOWN:return SDLK_DOWN;
+        case SDL_GAMEPAD_BUTTON_SOUTH:return SDLK_RETURN;
+        case SDL_GAMEPAD_BUTTON_EAST:return scene==Pause?SDLK_Q:SDLK_ESCAPE;
+        case SDL_GAMEPAD_BUTTON_WEST:return SDLK_SPACE;
+        case SDL_GAMEPAD_BUTTON_NORTH:return SDLK_F1;
+        case SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER:return scene==Result?SDLK_R:page==2?SDLK_E:SDLK_TAB;
+        case SDL_GAMEPAD_BUTTON_LEFT_SHOULDER:return page==2?SDLK_Q:SDLK_TAB;
+        case SDL_GAMEPAD_BUTTON_START:return scene==Lobby||scene==Result?SDLK_RETURN:SDLK_ESCAPE;
+        default:return 0;
+    }
+}
+Keys readControls(int m){
+    const bool* b=SDL_GetKeyboardState(nullptr);
+    if(m==1||m==2)return bindings::keyboard(m-1,b);
+    if(m<4||m>7||!pads[m-4])return {};
+    auto pad=pads[m-4];
+    auto held=[pad](SDL_GamepadButton k){return SDL_GetGamepadButton(pad,k);};
+    auto action=[&](int i){return bindings::padKey(pad,bindings::current[bindings::padStart+i]);};
+    int a=SDL_GetGamepadAxis(pad,SDL_GAMEPAD_AXIS_LEFTX);
+    return {(a>10000||held(SDL_GAMEPAD_BUTTON_DPAD_RIGHT))-(a< -10000||held(SDL_GAMEPAD_BUTTON_DPAD_LEFT)),
+        action(0),action(1),action(2),action(4),action(3)};
+}
+#include "test.hpp"
+#include "netztest.hpp"
+
+int play(){
+    SDL_SetAppMetadata("E-POST CHAOS",gameVersion,"de.kr.epostchaos");
+    if(SDL_getenv("EPOST_TEST"))return testGame();
+    if(auto job=SDL_getenv("EPOST_NET_TEST"))return networkTest(job);
+    const bool smoke=SDL_getenv("EPOST_WINDOW_TEST")!=nullptr;
+    if(!smoke)FreeConsole();
+    rng.seed((unsigned)SDL_GetPerformanceCounter());
+    if(!SDL_Init(SDL_INIT_VIDEO|SDL_INIT_GAMEPAD))return 1;
+    if(!smoke){
+        if(char* dir=SDL_GetPrefPath("KR","EPostChaos")){
+            saveFile=std::filesystem::u8path(dir)/"Stempelpass.txt";SDL_free(dir);readBook();
+            bindings::file=saveFile.parent_path()/"Tasten.txt";bindings::load();
+            settings::file=saveFile.parent_path()/"Optionen.txt";settings::loadProfile();
+        }else saveFailed=true;
+    }
+    SDL_Rect bounds{0,0,1440,900};
+    SDL_GetDisplayUsableBounds(SDL_GetPrimaryDisplay(),&bounds);
+    int w=min(1280,min(bounds.w-60,(bounds.h-88)*16/9));
+    if(!SDL_CreateWindowAndRenderer("E-POST CHAOS - Feierabend oder Eskalation!",w,w*9/16,
+          SDL_WINDOW_RESIZABLE|(smoke?SDL_WINDOW_HIDDEN:0),&win,&r)){
+        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR,"E-POST CHAOS",SDL_GetError(),nullptr);
+        SDL_Quit();return 2;
+    }
+    SDL_SetWindowMinimumSize(win,640,360);
+    SDL_SetRenderLogicalPresentation(r,1280,720,SDL_LOGICAL_PRESENTATION_LETTERBOX);
+    SDL_SetRenderDrawBlendMode(r,SDL_BLENDMODE_BLEND);
+    SDL_SetRenderVSync(r,1);
+    if(full&&!SDL_SetWindowFullscreen(win,true))full=false;
+    if(SDL_InitSubSystem(SDL_INIT_AUDIO)){
+        settings::input.refresh();settings::output.refresh();
+        settings::reopenGameAudio();
+        if(!sound||!music)info("Audioausgabe prüfen   /   O   Einstellungen");
+    }
+    Keys previous[4]{},previousGuest{};
+    Speaker speaker;
+    speaker.open();
+    if(smoke){
+        speech=false;
+        std::ofstream("Audiotest.txt")<<"SAPI "<<(speaker.voice?"OK":"fehlt")<<"  SDL "<<(music&&sound?"OK":"fehlt");
+    }
+    Uint64 last=SDL_GetTicksNS();
+    double lag=0;
+    int step=0;
+    while(!quit){
+        if(smoke&&step==0){
+            for(auto key:{SDLK_F12,SDLK_RETURN,SDLK_X,SDLK_F2}){
+                SDL_Event e{};e.type=SDL_EVENT_KEY_DOWN;e.key.key=key;
+                e.key.scancode=key==SDLK_X?SDL_SCANCODE_X:SDL_SCANCODE_UNKNOWN;SDL_PushEvent(&e);
+            }
+        }
+        if(smoke&&step==1){
+            for(auto key:{SDLK_O,SDLK_TAB,SDLK_TAB,SDLK_ESCAPE}){
+                SDL_Event e{};e.type=SDL_EVENT_KEY_DOWN;e.key.key=key;SDL_PushEvent(&e);
+            }
+        }
+        if(smoke && (step==2||step==15||step==18||step==20)){
+            SDL_Event e{};
+            e.type=step==20?SDL_EVENT_QUIT:SDL_EVENT_KEY_DOWN;
+            e.key.key=step==2?SDLK_RETURN:SDLK_ESCAPE;
+            SDL_PushEvent(&e);
+        }
+        Uint64 now=SDL_GetTicksNS();
+        double elapsed=min(.1,double(now-last)*1e-9);last=now;
+        if(scene!=Pause)t+=elapsed;
+        lag+=elapsed;
+        online::poll();
+        if(scene!=Lobby)biography=false;
+        if(scene!=Lobby&&scene!=Pause)bindings::visible=false;
+        SDL_Event e;
+        while(SDL_PollEvent(&e)){
+            switch(e.type){
+                case SDL_EVENT_QUIT:quit=true;break;
+                case SDL_EVENT_AUDIO_DEVICE_ADDED:case SDL_EVENT_AUDIO_DEVICE_REMOVED:settings::refresh();break;
+                case SDL_EVENT_WINDOW_FOCUS_LOST:settings::preview::stop(true);voice::stop();if(scene==Round&&online::state==online::Off&&!onlyBots())scene=Pause;break;
+                case SDL_EVENT_KEY_DOWN:
+                    if(!e.key.repeat){
+                        if(bindings::visible)bindings::key(e.key.key,e.key.scancode);
+                        else command(e.key.key);
+                    }
+                    break;
+                case SDL_EVENT_MOUSE_WHEEL:
+                    if(settings::visible&&settings::choice>=0&&e.wheel.y!=0)
+                        settings::key(e.wheel.y>0?SDLK_UP:SDLK_DOWN);
+                    break;
+                case SDL_EVENT_MOUSE_BUTTON_DOWN:click(e.button.x,e.button.y,e.button.button);break;
+                case SDL_EVENT_GAMEPAD_ADDED:padChange(e.gdevice.which,true);break;
+                case SDL_EVENT_GAMEPAD_REMOVED:padChange(e.gdevice.which,false);break;
+                case SDL_EVENT_GAMEPAD_AXIS_MOTION:
+                    if(bindings::visible&&bindings::waiting&&e.gaxis.value>20000){
+                        if(e.gaxis.axis==SDL_GAMEPAD_AXIS_LEFT_TRIGGER)bindings::assign(bindings::lt,true);
+                        if(e.gaxis.axis==SDL_GAMEPAD_AXIS_RIGHT_TRIGGER)bindings::assign(bindings::rt,true);
+                    }
+                    break;
+                case SDL_EVENT_GAMEPAD_BUTTON_DOWN:
+                    if(bindings::visible&&bindings::waiting){bindings::assign(e.gbutton.button,true);break;}
+                    if(scene!=Round||e.gbutton.button==SDL_GAMEPAD_BUTTON_START)command(mapped(e.gbutton.button));
+                    break;
+            }
+        }
+        headset();
+        while(lag>=dt){
+            Keys keys[4]{};
+            for(int i=0;i<4;i++){
+                Keys k=readControls(mode[i]);
+                keys[i]=k;
+                keys[i].jump=k.jump&&!previous[i].jump;
+                keys[i].hit=k.hit&&!previous[i].hit;
+                keys[i].special=k.special&&!previous[i].special;
+                previous[i]=k;
+            }
+            Keys local=readControls(1);
+            if(pads[0]){
+                auto g=readControls(4);if(g.move)local.move=g.move;
+                local.jump|=g.jump;local.hit|=g.hit;local.special|=g.special;
+                local.guard|=g.guard;local.heavy|=g.heavy;
+            }
+            Keys guest=local;
+            guest.jump&=!previousGuest.jump;guest.hit&=!previousGuest.hit;guest.special&=!previousGuest.special;
+            previousGuest=local;
+            if(settings::visible){std::fill_n(keys,4,Keys{});guest={};}
+            online::advance(keys,guest);lag-=dt;
+        }
+        speaker.update();playMusic();render();
+        if(smoke){
+            if(step==0&&(bindings::visible||bindings::current[0]!=SDL_SCANCODE_X))return 7;
+            if(step==4)frame=10;
+            if(step==12){
+                auto shot=SDL_RenderReadPixels(r,nullptr);
+                if(!shot||!SDL_SavePNG(shot,"Fenstertest.png"))return 5;
+                SDL_DestroySurface(shot);
+            }
+            if((step==16&&scene!=Pause)||(step==19&&scene!=Round)||step>21)return 6;
+            ++step;
+        }
+        SDL_RenderPresent(r);
+        auto used=SDL_GetTicksNS()-now;
+        if(used<8000000)SDL_DelayNS(8000000-used);
+    }
+    settings::close();online::shutdownNet();
+    if(!smoke&&!settings::file.empty())settings::saveProfile();
+    if(music)SDL_DestroyAudioStream(music);
+    if(sound)SDL_DestroyAudioStream(sound);
+    for(auto pad:pads)if(pad)SDL_CloseGamepad(pad);
+    clearText();SDL_DestroyRenderer(r);SDL_DestroyWindow(win);SDL_Quit();return 0;
+}
+

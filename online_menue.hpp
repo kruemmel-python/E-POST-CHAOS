@@ -1,0 +1,174 @@
+#pragma once
+namespace online {
+string channelName(int i){return i?"P"+to_string(i+1):"HOST";}
+bool voiceActive(){
+    auto now=SDL_GetTicks();
+    if(voice::microphone||now<voice::errorUntil)return true;
+    for(auto& channel:voice::players)if(now<channel.activeUntil)return true;
+    return false;
+}
+void voiceBar(float x,float y,float width){
+    auto now=SDL_GetTicks();
+    bool sending=voice::sending();
+    string names;
+    for(int i=0;i<4;i++)if(voice::players[i].activeUntil>now)names+="   "+channelName(i);
+    string text=!voice::enabled?"F9   SPRACHCHAT AUS":sending?"DU SENDEST"+names:
+        now<voice::errorUntil?voice::failure:!names.empty()?"SPRACHE"+names:
+        host()&&!people()?"Warte auf Gäste":voice::automatic?(voice::microphone?"AUTO   /   Mikrofon bereit":"AUTO   /   pausiert"):
+        bindings::ptt()+" halten   /   Sprechen";
+    C color=sending?0x45ffcf:!names.empty()?gold:pale;
+    stripe(x-width/2-5,y-17,width,34,ink,10);
+    for(int j=0;j<5;++j){
+        float h=4+(j==2?13:j%2?7:0);
+        box(x-width/2+12+j*4,y-h/2,2,h,color);
+    }
+    label(text,x+13,y,17,color,1,0,width-55);
+}
+void mutePlayer(int i){
+    if(inRoom()&&i!=myVoiceId()&&connected(i))voice::players[i].mute();
+}
+void roomAudio(){
+    box(149,369,982,165,0x242944);
+    voiceBar(359,399,376);
+    stripe(568,380,258,37,voice::enabled?0x45efcb:red);
+    label(voice::enabled?"F9   Sprachchat AN":"F9   Sprachchat AUS",702,398,19,ink,1);
+    stripe(842,380,259,37,ink);
+    label("F10   Stimmen   "+to_string(voice::volume)+" %",976,398,19,gold,1);
+    stripe(172,426,363,34,voice::automatic?gold:ink);
+    label(voice::automatic?"5   Mikrofon   /   AUTOMATIK":"5   Mikrofon   /   SPRECHTASTE",358,442,17,voice::automatic?ink:gold,1);
+    const string levels[]={"niedrig","mittel","hoch"};
+    stripe(548,426,335,34,ink);
+    label("6   Empfindlichkeit   /   "+levels[voice::sensitivity],720,442,17,voice::automatic?gold:pale,1);
+    if(voice::automatic&&voice::enabled){
+        for(int i=0;i<24;i++)box(904+i*8,434,6,16,i<voice::gate.level?(voice::sending()?0x45efcb:gold):0x434966);
+    }else label("Platz anklicken = stumm",1007,443,15,pale,1);
+    label(voice::automatic?"Auto prüft lokal auf Sprache. Grün = Senden.   •   Platz anklicken zum Stummschalten.":"Mit 5 freihändig sprechen.   •   Klicke auf einen Platz, um die Stimme stummzuschalten.",640,523,16,pale,1);
+    for(int i=0;i<4;i++){
+        bool local=i==myVoiceId(),present=connected(i);
+        auto& ch=voice::players[i];
+        bool active=local?voice::sending():SDL_GetTicks()<ch.activeUntil;
+        string status=!present?"frei":!voice::enabled?"aus":local?(active?"sendet":"du"):ch.silenced?"stumm":active?"spricht":"an";
+        C color=!present?0x45496a:active?0x45efcb:ink;
+        float x=173+i*235;
+        stripe(x,468,216,42,color,8);
+        label(channelName(i)+"   /   "+status,x+112,488,19,active?ink:present?milk:pale,1);
+    }
+}
+void show(){
+    if(!client()&&scene!=Lobby)return;
+    if(page)openPage(0);
+    focus=0;message.clear();panel=true;
+}
+void activate(){
+    if(state!=Off){
+        if(focus==0&&state!=Connecting&&state!=Joining)panel=false;
+        else {leave("Verbindung beendet.");panel=false;info("Offline");}
+        return;
+    }
+    if(focus==0){startHost();return;}
+    if(focus==1){focus=2;return;}
+    join();
+}
+void key(SDL_Keycode k){
+    if(inRoom()&&k==SDLK_5){voice::changeMode();return;}
+    if(inRoom()&&k==SDLK_6){voice::sensitivity=(voice::sensitivity+1)%3;return;}
+    if(inRoom()&&k>=SDLK_1&&k<=SDLK_4){mutePlayer(k-SDLK_1);return;}
+    if(k==SDLK_ESCAPE||k==SDLK_F5){
+        if(state==Connecting||state==Joining)leave();
+        panel=false;return;
+    }
+    int rows=state==Off?4:2;
+    if(k==SDLK_TAB||k==SDLK_DOWN)focus=(focus+1)%rows;
+    if(k==SDLK_UP)focus=(focus+rows-1)%rows;
+    if(k==SDLK_RETURN||k==SDLK_KP_ENTER){activate();return;}
+    if(state!=Off)return;
+    if(k==SDLK_H){startHost();return;}
+    if(k==SDLK_B){focus=1;return;}
+    if(focus!=1&&focus!=2)return;
+    string& field=focus==1?address:code;
+    if(k==SDLK_BACKSPACE&&!field.empty())field.pop_back();
+    if(k==SDLK_DELETE)field.clear();
+    auto add=[&](char c){
+        if(field.size()<(focus==1?15:8)&&((c>='0'&&c<='9')||(focus==1&&c=='.')))field+=c;
+    };
+    if(k==SDLK_V&&(SDL_GetModState()&SDL_KMOD_CTRL)){
+        char* s=SDL_GetClipboardText();
+        if(s){field.clear();for(int i=0;s[i]&&i<32;i++)add(s[i]);SDL_free(s);}
+    }
+    if(k>=SDLK_0&&k<=SDLK_9)add(char(k));
+    if(k>=SDLK_KP_1&&k<=SDLK_KP_9)add(char('1'+k-SDLK_KP_1));
+    if(k==SDLK_KP_0)add('0');
+    if(k==SDLK_PERIOD||k==SDLK_KP_PERIOD||k==SDLK_COMMA)add('.');
+}
+void mouse(float x,float y){
+    if(y<95&&x>1030){key(SDLK_ESCAPE);return;}
+    if(inRoom()){
+        if(y>=380&&y<=417){
+            if(x>=568&&x<=836)voice::toggle();
+            if(x>=842&&x<=1111)voice::cycleVolume();
+        }
+        if(y>=426&&y<=460){
+            if(x>=172&&x<=545)key(SDLK_5);
+            if(x>=548&&x<=893)key(SDLK_6);
+        }
+        if(y>=468&&y<=510&&x>=173&&x<1113)mutePlayer(int((x-173)/235));
+        if(y>=552&&y<=606&&x>=226&&x<1050){focus=x>640;activate();}
+        return;
+    }
+    if(state!=Off){if(y>471&&y<553){focus=x>640;activate();}return;}
+    if(x<619&&x>124&&y>=270&&y<364){focus=0;activate();}
+    if(x>639&&x<1147){
+        if(y>=233&&y<318)focus=1;
+        if(y>=330&&y<411)focus=2;
+        if(y>=427&&y<502){focus=3;activate();}
+    }
+}
+void draw(){
+    box(0,0,1280,720,ink);
+    for(int j=0;j<20;j++)stripe(-280+103*j,0,47,720,0x1c2039,260);
+    stripe(31,28,234,44,gold);label("E-POST   /   ONLINE",151,49,20,ink,1);
+    stripe(798,28,229,44,0x353b5d);label("O   Einstellungen",918,49,19,milk,1);
+    label("ESC   Zurück",1146,52,19,milk,1);
+    label(host()?"DEIN RAUM":state==Guest?"VERBUNDEN":"ONLINE-SCHICHT",640,99,59,milk);
+    if(state==Off){
+        box(91,171,518,358,0x303451);box(643,171,544,358,0x303451);
+        label("Raum eröffnen",350,222,31,gold,1);
+        stripe(152,285,387,61,focus==0?gold:0x444966);
+        label("H   Auf diesem PC hosten",350,314,22,focus==0?ink:milk,1);
+        label("Der Host bestimmt Modus und Arena.",350,393,19,milk,1);
+        label("Bis zu drei Gäste auf P2 bis P4.",350,431,18,pale,1);
+        label("Nur im Schichtplan beitreten.",350,465,18,pale,1);
+        label("B   Beitreten",915,209,27,gold,1);
+        for(int i=1;i<=2;i++){
+            int y=248+(i-1)*90;
+            box(682,y,466,60,focus==i?gold:0x505675);
+            box(685,y+3,460,54,ink);
+            label(i==1?"IPv4":"Code",746,y+29,20,pale,1);
+            string s=i==1?address:code;
+            if(focus==i&&int(t*2)%2)s+="_";
+            label(s.empty()?(i==1?"Adresse des Hosts":"8 Ziffern"):s,959,y+29,23,s.empty()?pale:milk,1);
+        }
+        stripe(705,432,412,60,focus==3?gold:red);label("VERBINDEN",916,461,24,focus==3?ink:milk,1);
+    }else{
+        box(149,171,982,368,0x303451);
+        label(host()?"Host-IPv4":address,640,197,20,pale,1);
+        label(host()?localIPs:state==Guest?"DEIN PLATZ   P"+to_string(seat+1):"Verbindung wird aufgebaut …",640,235,30,milk,1,0,916);
+        if(host()){
+            stripe(388,267,493,50,ink);label("CODE    "+code,641,291,32,gold,1);
+            label(to_string(people())+" / 3 Gäste verbunden    •    Freie Plätze auf Aus oder Computer stellen",640,343,18,milk,1);
+        }else if(state==Guest){
+            label(watching()?"Du schaust zu":"Du spielst mit Tastatur 1 oder Pad 1",640,286,23,gold,1);
+            label("Im Schichtplan mit ↑ und ↓ deine Figur wählen. Der Host startet.",640,337,18,milk,1);
+        }
+        if(inRoom())roomAudio();
+        int row=inRoom()?552:476;
+        for(int i=0;i<2;i++){
+            stripe(226+i*426,row,391,54,focus==i?gold:ink);
+            label(state==Connecting||state==Joining?"Abbrechen":i?(host()?"Raum schließen":"Verlassen"):"Zurück zum Spiel",428+i*426,row+26,21,focus==i?ink:milk,1);
+        }
+    }
+    if(!inRoom())label(message.empty()?"↑ ↓   Auswahl     ENTER   Bestätigen     ENTF   Feld leeren":message,640,580,21,gold,1,0,1100);
+    label("Direktverbindung   /   TCP 47931   /   IPv4     •     Für vertrauenswürdige Mitspieler im LAN oder VPN",640,642,19,milk,1);
+    label("Spiel und Sprachchat sind unverschlüsselt.   •   F9 schaltet den Sprachchat ein oder aus.",640,682,17,pale,1);
+}
+}

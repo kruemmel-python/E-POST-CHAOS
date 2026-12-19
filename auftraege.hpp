@@ -1,0 +1,128 @@
+#pragma once
+void objectiveHit(int i,float x,float y,float reach,float height,int damage,int& mask){
+    if(i<0||(mask&16))return;
+    if(rule==Targets&&abs(run.tx-x)<reach+15&&abs(run.ty-y)<height+7){
+        mask|=16;
+        burst(run.tx,run.ty,gold,"ERLEDIGT!",22);tone(660,1140,.11f);
+        if(++run.count<10)positionTarget();
+    }
+    auto& b=run.chief;
+    if(rule==Chief&&!b.flash&&abs(x-b.x)<reach+70&&abs(y-b.y)<height+59){
+        mask|=16;b.health=max(0,b.health-damage);b.flash=7;
+        p[i].super=min(100,p[i].super+damage);run.stats[i].hits++;
+        burst(b.x,b.y-26,red,"-"+to_string(damage));tone(118,55,.09f);shake=5;
+    }
+}
+void managerAction(){
+    auto& b=run.chief;
+    if(b.flash)--b.flash;
+    b.phase=b.health*2<b.maximum;
+    int speed=b.phase?2:1;
+    b.cycle+=speed;
+    b.x=640+sin(frame*.016f)*282;
+    b.y=427+sin(frame*.041f)*47;
+    if(b.cycle>=90&&b.cycle<90+speed){
+        b.aim=b.x;
+        float nearest=10000;
+        for(int i=0;i<4;i++)if(active(i)&&abs(p[i].x-b.x)<nearest){
+            nearest=abs(p[i].x-b.x);b.aim=p[i].x;
+        }
+        tone(215,675,.16f);
+    }
+    if(b.cycle<162)return;
+    if(b.action==0){
+        burst(b.aim,488,red,"ABGELEHNT!",32);shake=13;
+        for(int i=0;i<4;i++)if(abs(p[i].x-b.aim)<91)hit(i,sign(p[i].x-b.aim),18,117,true);
+    }else if(b.action==1){
+        for(int j=0;j<7;j++)shots.push_back({215.f+j*142,-36.f-(j%2)*118,0,480,-1,135,2});
+    }else{
+        for(int d:{-1,1})shots.push_back({b.x,496,490.f*d,0,-1,150,6});
+    }
+    tone(121,33,.19f);b.cycle=0;b.action=(b.action+1)%3;
+}
+void fall(int i){
+    const string lines[]={"Erfolgreich ausgestempelt.","Zurück an den Absender!","Empfänger nicht angetroffen.","Die Sendung wurde umgeleitet."};
+    announcement=lines[(max(0,frame)+i)%4];
+    auto& f=p[i];f.hp--;f.wait=88;
+    auto& s=run.stats[i];s.falls++;
+    if(f.credit&&f.last>=0){
+        auto& a=run.stats[f.last];a.kos++;
+        if(rule==Clocked)a.points++;
+    }
+    if(rule==Clocked)--s.points;
+    if(rule==Collect)s.points/=2;
+    if(rule==Practice||timed()){f.hp=1;f.wait=rule==Practice?24:60;}
+    if(rule==Survival&&i==1){run.count++;f.hp=1;f.wait=60;}
+}
+void objectives(){
+    shiftPlatforms();
+    if(rule==Chief)managerAction();
+    if(rule==Collect){
+        if(frame%75==1){
+            auto d=decks[rnd(4)];
+            run.coins.push_back({d.x+25+rnd(int(d.w)-50),d.y-44,510});
+        }
+        for(auto& c:run.coins){
+            c.life--;
+            for(int i=0;i<4;i++)if(active(i)&&abs(p[i].x-c.x)<42&&abs(p[i].y-44-c.y)<55){
+                run.stats[i].points++;c.life=0;tone(700,1070,.07f);burst(c.x,c.y,gold,"+1",4);break;
+            }
+        }
+        std::erase_if(run.coins,[](auto c){return c.life<=0;});
+    }
+}
+int wind(){return stage==3&&frame>0&&frame%510>332?((frame/510)%2?-1:1):0;}
+int bestScore(){
+    int best=-100000,idx=-1;
+    for(int i=0;i<4;i++)if(p[i].mode){
+        int n=run.stats[i].points;
+        if(n>best){idx=i;best=n;}
+        else if(n==best)idx=-1;
+    }
+    return idx;
+}
+void evaluate(){
+    if(rule==Practice)return;
+    if(rule==Targets){
+        if(run.count<10&&frame<limit)return;
+        if(run.count>=10)winner=0;
+    }else if(rule==Chief){
+        if(run.chief.health>0&&living())return;
+        if(!run.chief.health)for(int i=0;i<4;i++)if(p[i].hp){winner=i;break;}
+    }else if(rule==Survival){
+        if(p[0].hp)return;
+    }else if(timed()){
+        if(frame<limit)return;
+        winner=bestScore();
+    }else{
+        int last=-1;
+        for(int i=0;i<4;i++)if(p[i].hp){
+            if(last>=0&&enemy(i,last))return;
+            last=i;
+        }
+        winner=last;
+    }
+    run.passed=winner==0&&opt.rule==Tour;
+    if(opt.rule==Tour&&onlyBots()&&!(run.passed&&chapter==5))autoNext=240;
+    announcement=rule==Chief?(winner<0?"Urlaub abgelehnt!":"Der Chef macht jetzt Pause."):
+        winner>=0?roles[p[winner].k].quote:"Morgen ist auch noch eine Schicht.";
+    scene=Result;tone(350,940,.49f);
+    bool human=false;
+    for(int i=0;i<4;i++)if(p[i].mode&&p[i].mode!=3&&p[i].mode!=8){
+        human=true;records.kos+=run.stats[i].kos;
+        records.heroes|=1<<p[i].k;
+        if(rule==Collect)records.stamps=max(records.stamps,run.stats[i].points);
+    }
+    if(human){
+        records.rounds++;records.arenas|=1<<stage;
+        if(rule==Chief&&winner>=0)records.chiefs++;
+        if(rule==Targets&&winner==0&&(!records.targetTime||frame<records.targetTime))records.targetTime=frame;
+        if(rule==Survival)records.wave=max(records.wave,run.count);
+        if(run.passed&&chapter==5)records.cups++;
+        saveBook();
+    }
+}
+string durationText(int ticks){
+    int sec=(max(0,ticks)+59)/60;
+    return to_string(sec/60)+":"+(sec%60<10?"0":"")+to_string(sec%60);
+}

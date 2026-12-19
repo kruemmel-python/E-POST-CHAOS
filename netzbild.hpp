@@ -1,0 +1,123 @@
+#pragma once
+// Protocol 5: length-prefixed messages, bounded integers, positions in quarter pixels.
+// Only fields used for drawing are received. The host owns the entire simulation.
+namespace online {
+constexpr int remote=8, version=5;
+int seat=-1, replayPercent=0;
+struct Writer {
+    string data;
+    void byte(int x){data.push_back(char(x));}
+    void word(int x){byte(x&255);byte((x>>8)&255);}
+    void number(int x){word(x);word(x>>16);}
+    void point(float v){word(32768+clamp(int(std::round(v*4)),-32768,32767));}
+    void text(const string& s){if(s.size()>95)byte(0);else {byte(int(s.size()));data+=s;}}
+};
+struct Reader {
+    const string& data;
+    size_t off=0;
+    bool ok=true;
+    int byte(int high=255,int low=0){
+        if(off>=data.size()){ok=false;return low;}
+        int n=(unsigned char)data[off++];
+        if(n<low||n>high){ok=false;return low;}
+        return n;
+    }
+    int word(){int a=byte();return a+256*byte();}
+    int number(){
+        unsigned n=word();n|=unsigned(word())<<16;
+        int v=int(n);if(v < -100000000||v>100000000){ok=false;return 0;}return v;
+    }
+    float point(){return (word()-32768)*.25f;}
+    string text(){
+        int n=byte(95);
+        if(n==0)return {};
+        if(off+n>data.size()||!MultiByteToWideChar(CP_UTF8,MB_ERR_INVALID_CHARS,data.data()+off,n,nullptr,0)){ok=false;return {};}
+        auto s=data.substr(off,n);off+=n;return s;
+    }
+    bool done()const{return ok&&off==data.size();}
+};
+string makeView(){
+    Writer w;w.byte('S');w.byte(version);w.byte(scene);w.byte(opt.rule);w.byte(opt.stage);
+    for(int i=0;i<4;i++){w.byte(slot[i]);w.byte(mode[i]);}
+    if(scene==Lobby)return w.data;
+    w.byte(rule);w.byte(stage);w.byte(chapter);w.byte(winner+1);
+    w.number(limit);w.number(frame);w.byte(ev+1);w.word(evTime);w.byte(shake);
+    w.byte(run.dummy);w.byte(run.passed);w.number(run.count);
+    w.point(run.tx);w.point(run.ty);w.word(autoNext);
+    w.byte(scene==Replay&&!film.empty()?int(playback*100/(film.size()*3)):0);
+    for(auto d:decks){w.point(d.x);w.point(d.w);w.point(d.y);}
+    for(auto& f:p){
+        w.byte(f.k);w.byte(f.mode);w.byte(f.hp);w.word(f.stress);w.byte(f.face>0);w.byte(f.ground+1);
+        w.point(f.x);w.point(f.y);w.point(f.vx);
+        w.byte(f.stun);w.byte(f.inv);w.byte(f.wait);w.byte(f.cd);w.byte(f.attack);w.byte(f.move);
+        w.byte(f.roll);w.byte(f.buff+1);w.byte(f.charge);w.byte(f.super);w.byte(f.glitch);w.byte(f.guarding);
+    }
+    for(auto a:run.stats){w.number(a.kos);w.number(a.falls);w.number(a.hits);w.number(a.points);}
+    auto b=run.chief;w.point(b.x);w.point(b.y);w.point(b.aim);
+    w.word(b.health);w.word(b.maximum);w.byte(b.flash);w.byte(b.cycle);w.byte(b.action);w.byte(b.phase);
+    w.point(drop.x);w.point(drop.y);w.byte(drop.id+1);
+    int n=min(48,int(run.coins.size()));w.byte(n);
+    for(int i=0;i<n;i++){w.point(run.coins[i].x);w.point(run.coins[i].y);}
+    n=min(64,int(shots.size()));w.byte(n);
+    for(int i=0;i<n;i++){auto s=shots[i];w.point(s.x);w.point(s.y);w.point(s.vx);w.point(s.vy);w.byte(s.kind);w.byte(s.owner+1);}
+    n=min(90,int(fx.size()));w.byte(n);
+    for(int i=int(fx.size())-n;i<int(fx.size());i++){
+        auto& e=fx[i];w.point(e.x);w.point(e.y);w.number(e.color);w.text(e.msg);
+    }
+    return w.data;
+}
+bool receiveView(const string& data){
+    Reader in{data};
+    if(in.byte()!='S'||in.byte()!=version)return false;
+    State next=State(in.byte(Replay));
+    int pick=in.byte(RuleCount-1),arena=in.byte(6);
+    int selected[4],devices[4];
+    for(int i=0;i<4;i++){selected[i]=in.byte(castSize-1);devices[i]=in.byte(remote);}
+    if(next!=Lobby){
+        int kind=in.byte(RuleCount-1),location=in.byte(6),mission=in.byte(5),winId=in.byte(4)-1;
+        Snapshot view{};
+        int end=in.number();view.frame=in.number();view.ev=in.byte(4)-1;view.evTime=in.word();view.shake=in.byte(20);
+        auto& progress=view.progress;
+        progress.dummy=in.byte(1);progress.passed=in.byte(1);progress.count=in.number();
+        progress.tx=in.point();progress.ty=in.point();int delay=in.word(),percent=in.byte(100);
+        for(auto& d:view.ground){
+            d.x=in.point();d.w=in.point();d.y=in.point();
+            if(d.w<=0||d.w>1100)return false;
+        }
+        for(auto& f:view.actors){
+            f.k=in.byte(castSize-1);f.mode=in.byte(remote);f.hp=in.byte(5);f.stress=in.word();
+            f.face=in.byte(1)?1:-1;f.ground=in.byte(4)-1;f.x=in.point();f.y=in.point();f.vx=in.point();
+            f.stun=in.byte();f.inv=in.byte();f.wait=in.byte();f.cd=in.byte();f.attack=in.byte();f.move=in.byte(15);
+            f.roll=in.byte();f.buff=in.byte(10)-1;f.charge=in.byte(50);f.super=in.byte(100);
+            f.glitch=in.byte();f.guarding=in.byte(1);
+        }
+        for(auto& a:progress.stats){a.kos=in.number();a.falls=in.number();a.hits=in.number();a.points=in.number();}
+        auto& b=progress.chief;b.x=in.point();b.y=in.point();b.aim=in.point();b.health=in.word();b.maximum=in.word();
+        b.flash=in.byte();b.cycle=in.byte();b.action=in.byte(2);b.phase=in.byte(1);
+        view.item.x=in.point();view.item.y=in.point();view.item.id=in.byte(10)-1;
+        progress.coins.resize(in.byte(48));
+        for(auto& c:progress.coins){c.x=in.point();c.y=in.point();}
+        view.projectiles.resize(in.byte(64));
+        for(auto& s:view.projectiles){s.x=in.point();s.y=in.point();s.vx=in.point();s.vy=in.point();s.kind=in.byte(9);s.owner=in.byte(4)-1;if(s.kind>=8&&s.owner<0)return false;}
+        view.effects.resize(in.byte(90));
+        for(auto& e:view.effects){e.x=in.point();e.y=in.point();e.color=in.number();e.msg=in.text();}
+        if(!in.done()||view.frame< -150||end<0||end>10800||(view.ev<0&&view.evTime)||
+           (kind==Chief&&(!b.maximum||b.health>b.maximum)))return false;
+        if(next==Round&&view.shake>shake)tone(165,38,.10f);
+        if(next==Round&&view.frame>=0&&frame<0)tone(780,950,.14f);
+        if(next==Result&&scene!=Result)tone(350,940,.49f);
+        rule=kind;stage=location;chapter=mission;winner=winId;limit=end;autoNext=delay;
+        replayPercent=percent;project(view);
+    }
+    if(!in.done())return false;
+    opt.rule=pick;opt.stage=arena;
+    std::copy_n(selected,4,slot);std::copy_n(devices,4,mode);scene=next;
+    return true;
+}
+unsigned pack(Keys k){
+    return unsigned(k.move+1)|(k.jump<<2)|(k.hit<<3)|(k.special<<4)|(k.guard<<5)|(k.heavy<<6);
+}
+Keys unpack(unsigned b){
+    return {int(b&3)-1,bool(b&4),bool(b&8),bool(b&16),bool(b&32),bool(b&64)};
+}
+}

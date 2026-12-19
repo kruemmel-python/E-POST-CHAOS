@@ -1,0 +1,309 @@
+#pragma once
+int cursor=0,page=0;
+bool help=false,muted=false,quit=false,full=false;
+bool speech=true;
+SDL_Window* win;
+SDL_Gamepad* pads[4]{};
+string notice;
+float until=0;
+void info(string s){notice=s;until=t+2;}
+#include "tasten.hpp"
+#include "netz.hpp"
+#include "halle.hpp"
+#include "schichtbuch.hpp"
+#include "online_menue.hpp"
+#include "einstellungen.hpp"
+void sun();
+#include "ueber.hpp"
+void changeMode(int i,int dir){
+    if(mode[i]==online::remote)return;
+    do{
+        mode[i]=(mode[i]+8+dir)%8;
+        if(mode[i]==0||mode[i]==3)break;
+        if(mode[i]>=4&&!pads[mode[i]-4])continue;
+        int n=0;for(int m:mode)n+=m==mode[i];
+        if(n==1)break;
+    }while(true);
+    tone(360,510,.06f);
+}
+void startMatch(bool again=false,bool automatic=false){
+    if(online::client())return;
+    if(!again)cpuShow=automatic;
+    int n=0;
+    for(int i=0;i<4;i++){
+        if(solo(opt.rule)&&i>0)continue;
+        int m=lineup(i);
+        n+=m!=0;
+        if(m>=4&&m<=7&&!pads[m-4]){info("Gamepad fehlt. Bitte Steuerung ändern.");return;}
+    }
+    if(solo(opt.rule)&&!lineup(0)){info("P1 aktivieren oder F6 für KI drücken.");return;}
+    if(opt.rule==Teams&&(!(lineup(0)||lineup(2))||!(lineup(1)||lineup(3)))){info("Bitte beide Teams besetzen.");return;}
+    if(n<(solo(opt.rule)||opt.rule==Chief?1:2)){info("Bitte weitere Plätze aktivieren!");return;}
+    if(!again)chapter=0;
+    else if(run.passed)chapter=(chapter+1)%6;
+    until=0;begin();
+}
+void choice(int d){
+    slot[cursor]=(slot[cursor]+castSize+d)%castSize;tone(530,720,.055f);
+}
+void command(SDL_Keycode k){
+    if(bindings::visible){bindings::key(k);return;}
+    if(settings::visible){settings::key(k);return;}
+    if(k==SDLK_O&&!(online::inRoom()&&bindings::current[bindings::talk]==SDL_SCANCODE_O)&&!help&&!biography&&(online::panel||scene==Pause||(scene==Lobby&&!page))){
+        settings::open();return;
+    }
+    if(k==SDLK_F12&&!online::panel&&!help&&!biography&&((scene==Lobby&&page==0)||scene==Pause)){
+        voice::stop();bindings::open();return;
+    }
+    if(online::inRoom()){
+        if(k==SDLK_F9){voice::toggle();return;}
+        if(k==SDLK_F10){voice::cycleVolume();info("Sprachlautstärke   "+to_string(voice::volume)+" %");return;}
+    }
+    if(online::panel){online::key(k);return;}
+    if(k==SDLK_V){speech=!speech;info(speech?"Durchsagen an":"Durchsagen aus");return;}
+    if(k==SDLK_M){muted=!muted;info(muted?"Ton aus":"Ton an");return;}
+    if(k==SDLK_F11){full=!full;SDL_SetWindowFullscreen(win,full);return;}
+    if(help){help=false;return;}
+    if(scene==Lobby&&page==0){
+        if(k==SDLK_F8){openManual();return;}
+        if(k==SDLK_F7){biography=!biography;research=false;until=0;return;}
+        if(biography){
+            if(k==SDLK_LEFT||k==SDLK_RIGHT)research=!research;
+            if(k==SDLK_RETURN||k==SDLK_ESCAPE||k==SDLK_BACKSPACE)biography=false;
+            return;
+        }
+    }
+    if(k==SDLK_F5&&(scene==Lobby||online::client())){online::show();return;}
+    if(online::client()){
+        if(k==SDLK_ESCAPE)online::show();
+        else if(scene==Lobby&&(k==SDLK_UP||k==SDLK_DOWN)&&online::seat>0)
+            online::selectRole((slot[online::seat]+castSize+(k==SDLK_UP?1:-1))%castSize);
+        return;
+    }
+    if(scene==Replay){if(k==SDLK_ESCAPE||k==SDLK_RETURN||k==SDLK_R)stopFilm();return;}
+    if(scene==Lobby){
+        if(k==SDLK_F6){openPage(0);startMatch(false,true);return;}
+        if(k==SDLK_TAB){openPage((page+1)%4);return;}
+        if(k==SDLK_F2||k==SDLK_F3||k==SDLK_F4){openPage(k==SDLK_F2?1:k==SDLK_F3?2:3);return;}
+        if(page){if(k==SDLK_F1)openPage(0);else pageKey(k);return;}
+    }
+    if(k==SDLK_F1){if(scene==Round)scene=Pause;help=true;return;}
+    if(scene==Lobby){
+        switch(k){
+            case SDLK_LEFT:case SDLK_A:cursor=(cursor+3)%4;break;
+            case SDLK_RIGHT:case SDLK_D:cursor=(cursor+1)%4;break;
+            case SDLK_UP:case SDLK_W:choice(1);break;
+            case SDLK_DOWN:case SDLK_S:choice(-1);break;
+            case SDLK_SPACE:changeMode(cursor,1);break;
+            case SDLK_RETURN:startMatch();break;
+            case SDLK_ESCAPE:quit=true;break;
+        }
+    }else if(scene==Round){
+        if(k==SDLK_ESCAPE||k==SDLK_P)scene=Pause;
+        if(rule==Practice){
+            if(k==SDLK_T)run.dummy=!run.dummy;
+            if(k==SDLK_R)begin();
+            if(k==SDLK_I){drop.id=trainingItem++%10;collect(0);}
+        }
+    }
+    else if(scene==Pause){
+        if(k==SDLK_ESCAPE||k==SDLK_P||k==SDLK_RETURN)scene=Round;
+        if(k==SDLK_Q||k==SDLK_BACKSPACE)scene=Lobby;
+    }else{
+        if(k==SDLK_RETURN)startMatch(true);
+        if(k==SDLK_R)startFilm();
+        if(k==SDLK_ESCAPE||k==SDLK_BACKSPACE)scene=Lobby;
+    }
+}
+void click(float x,float y,int button){
+    SDL_RenderCoordinatesFromWindow(r,x,y,&x,&y);
+    if(bindings::visible){bindings::click(x,y);return;}
+    if(settings::visible){settings::click(x,y);return;}
+    if(!help&&!biography&&((online::panel&&x>796&&x<1035&&y>=22&&y<=75)||
+        (!online::panel&&scene==Lobby&&!page&&x>1040&&y>=16&&y<=72)||
+        (!online::panel&&scene==Pause&&x>=465&&x<=815&&y>=330&&y<385))){
+        settings::open();return;
+    }
+    if(!online::panel&&!help&&!biography&&scene==Lobby&&!page&&x>=1000&&y>=582&&y<615){command(SDLK_F12);return;}
+    if(online::panel){online::mouse(x,y);return;}
+    if(help){help=false;return;}
+    if(scene==Lobby&&page==0){
+        if(biography){
+            if(y>=596&&y<=666){
+                if(x>=70&&x<=435)command(SDLK_ESCAPE);
+                if(x>=454&&x<=821)command(SDLK_RIGHT);
+                if(x>=838&&x<=1205)command(SDLK_F8);
+            }
+            return;
+        }
+        if(y>=134&&y<=179){
+            if(x<231){command(SDLK_F7);return;}
+            if(x>1040){command(SDLK_F8);return;}
+        }
+    }
+    if(scene==Lobby&&page==0&&y>=77&&y<=132){
+        if(x<245){command(SDLK_F5);return;}
+        if(x>1030&&!online::client()){command(SDLK_F6);return;}
+    }
+    if(online::client()){
+        if(scene==Lobby&&y>=553&&y<=615&&x>=288&&x<992)online::selectRole(int(x-288)/64);
+        else if(y>615||y<75)online::show();
+        return;
+    }
+    if(scene==Lobby){
+        if(page){extraClick(x,y,button);return;}
+        if(y<85&&x<247){openPage(1);return;}
+        if(y>=553&&y<=615&&x>=288&&x<992){
+            slot[cursor]=clamp(int(x-288)/64,0,castSize-1);tone(530,720,.055f);
+        }else if(y>182&&y<553&&x>=40&&x<1240){
+            cursor=int(x-40)/300;
+            int dir=button==SDL_BUTTON_RIGHT||x-48-cursor*300<70?-1:1;
+            if(y>=481)changeMode(cursor,dir);else choice(dir);
+        }else if(y>615&&x>=795)startMatch();
+        else if(y>=553&&y<=615&&x>974)command(y>584?SDLK_V:SDLK_SPACE);
+        else if(y>663&&x<260)command(SDLK_F11);
+        else if(y>661&&x>260)openPage(x<520?2:3);
+        else if(y>615&&x>260)openPage(1);
+        else if(y>615)help=true;
+
+    }else if(scene==Round&&y<50&&x>1060)scene=Pause;
+    else if(scene==Replay)stopFilm();
+    else if(scene==Result){
+        if(y>620&&x<695)startFilm();
+        else if(y>620)scene=Lobby;
+        else startMatch(true);
+    }
+    else if(scene==Pause){
+        if(y>492&&y<539){command(SDLK_F12);return;}
+        if(y>540)scene=Lobby;else command(SDLK_RETURN);
+    }
+}
+void sun(){
+    box(0,0,1280,720,gold);
+    for(int j=0;j<24;j++){
+        float a=j*tau/24+.03f*sin(t*.4f);
+        poly(0xffb917,{{640,372},{640+990*cos(a),372+990*sin(a)},{640+990*cos(a+.13f),372+990*sin(a+.13f)}});
+    }
+    for(int j=0;j<21;j++)for(int i=0;i<11;i++)for(int s:{0,1}){
+        float x=j*14+i%2*7;
+        oval(s?1280-x:x,i*14,4-j*.18f,4-j*.18f,ink,55);
+    }
+}
+void lobby(){
+    if(biography){drawBiography();return;}
+    if(page==1){optionsPage();return;}
+    if(page==2){builder();return;}
+    if(page==3){passport();return;}
+    sun();
+    stripe(-24,22,222,40,ink);label("TAB   SPIELMODI",90,42,16,milk,1);
+    stripe(1048,22,260,40,ink);label("O   EINSTELLUNGEN",1166,42,17,milk,1);
+    stripe(-24,80,252,48,ink);
+    label(online::host()?"F5   HOST  +"+to_string(online::people()):online::client()?"F5   VERBUNDEN":"F5   ONLINE",111,104,20,gold,1);
+    stripe(1044,80,266,48,ink);
+    stripe(-24,136,242,40,ink);label("F7   INFO",104,156,18,milk,1);
+    stripe(1054,136,256,40,ink);label("F8   HANDBUCH",1166,156,18,milk,1);
+    label(online::client()?(online::watching()?"ZUSCHAUER":"DU  •  P"+to_string(online::seat+1)):"F6   NUR COMPUTER",1166,104,19,gold,1);
+    for(int j=0;j<3;j++){
+        stripe(271+j*20,54+j*16,89-j*15,9,ink);
+        stripe(931,54+j*16,90-j*13,9,ink);
+    }
+    poster("E-POST",487,71,97,milk,-4,6);
+    poster("CHAOS",794,65,108,red,-4,6);
+    stripe(428,126,415,39,ink,11);
+    if(online::inRoom())online::voiceBar(640,145,396);
+    else label("FEIERABEND ODER ESKALATION!",640,145,22,milk,2);
+    for(int i=0;i<4;i++){
+        float x=48+300*i,y=198+(cursor==i?-7:0);
+        auto role=roles[slot[i]];
+        C c=role.color;
+        if(i==cursor)box(x-5,y-5,294,358,milk);
+        box(x+6,y+7,283,348,ink);box(x,y,284,348,ink);
+        box(x+6,y+6,272,216,c);
+        poly(role.shade,{{x+6,y+200},{x+278,y+60},{x+278,y+222},{x+6,y+222}});
+        for(int j=0;j<5;j++)line(x+8,y+119+j*17,x+273,y+23+j*16,5,milk);
+        star(x+139,y+145,102,role.shade,12,t*.09f);
+        for(int j=0;j<6;j++)for(int h=0;h<6;h++)oval(x+259-j*11,y+17+h*11,3-j*.4f,3-j*.4f,ink,91);
+        actor(slot[i],x+131,y+229,2.08f,1,0,0,0,false,true);
+        stripe(x,y,69,41,ink,9);label("P"+to_string(i+1),x+35,y+19,26,tags[i],2);
+        if(!mode[i]||(solo(opt.rule)&&i>0))box(x+6,y+6,272,216,ink,86);
+        poly(ink,{{x,y+215},{x+284,y+195},{x+284,y+300},{x,y+300}});
+        poster(role.name,x+142,y+217,46,milk,-4,3);
+        label(role.job+"   /   "+role.special,x+142,y+263,15,c,1,0,251);
+        box(x+7,y+287,270,54,mode[i]?milk:0x343451);
+        label(solo(opt.rule)&&i>0?"Solo":modes[mode[i]],x+142,y+313,23,mode[i]?ink:pale,1);
+        C a=mode[i]?ink:pale;
+        for(int s:{-1,1}){
+            float cx=x+142+s*108;
+            line(cx-s*4,y+304,cx+s*4,y+313,4,a);line(cx+s*4,y+313,cx-s*4,y+322,4,a);
+        }
+        if(cursor==i)poly(ink,{{x+131,y-20},{x+153,y-20},{x+142,y-9}});
+    }
+    label(online::client()?"Du bist P"+to_string(online::seat+1):"← →   Platz wählen",153,570,19,ink,1);
+    label("↑ ↓   Figur wählen",153,595,19,ink,1);
+    for(int i=0;i<castSize;i++){
+        float cx=319+i*64;bool chosen=slot[cursor]==i;
+        stripe(cx-31,555,58,56,ink,6);
+        stripe(cx-27,559,50,48,chosen?milk:roles[i].color,5);
+        actor(i,cx-3,606,chosen?.51f:.44f,1,0,0,0);
+    }
+    label(online::client()?"Tastatur 1 / Pad 1":"Leertaste   Steuerung",1118,570,18,ink,1);
+    stripe(1017,583,202,29,ink,7);label("F12   Tasten",1121,596,17,gold,1);
+    box(0,615,1280,105,ink);
+    if(online::client()){
+        label(rules[opt.rule]+"   /   "+stages[opt.stage],318,666,25,gold,1);
+        label(online::watching()?"Solo-Modus  •  Du schaust zu":"Der Host startet die Schicht",895,666,26,milk,1);return;
+    }
+    label("F1   Spielhilfe",132,649,23,milk,1);label("F11   Vollbild",129,684,18,pale,1);
+    stripe(264,626,502,78,0x303451);
+    label("F2   "+rules[opt.rule]+"   /   "+(opt.rule==Tour?"6 Einsätze":stages[opt.stage]),520,647,22,gold,1);
+    label("F3   Werkstatt      F4   Stempelpass",520,683,17,milk,1);
+    stripe(813,639,404,65,0xac2e36,15);stripe(806,630,404,65,red,15);
+    label("ENTER   SCHICHT STARTEN",1016,661,29,milk,2);
+}
+void overlay(){
+    box(0,0,1280,720,ink,195);
+    if(help){
+        stripe(190,78,881,561,ink,23);stripe(226,85,805,75,gold);
+        label("KURZE EINWEISUNG",640,121,47,ink);
+        label("Treffer erhöhen den Stress. Je höher der Wert, desto weiter fliegst du!",640,205,21,milk,1);
+        label("Ladeschlag halten und loslassen. Block + Angriff wirft Gegner hinter dich.",640,240,19,pale,1);
+        const string titles[]={"Aktion","Tastatur 1","Tastatur 2","Gamepad"};
+        for(int i=0;i<4;i++)label(titles[i],330+206*i,279,19,gold,1);
+        for(int j=0;j<7;j++){
+            label(bindings::actions[j],330,312+31*j,18,milk,1);
+            for(int i=0;i<3;i++){
+                int id=bindings::index(i,j);
+                label(id<0?"Stick / Kreuz":bindings::caption(id),536+206*i,312+31*j,18,milk,1,0,188);
+            }
+        }
+        label("Block + Sprung lässt dich durch Plattformen fallen. Spezial rettet dich am Rand.",640,548,19,gold,1);
+        label("Volle gelbe Leiste + Spezial = Finale       /       ESC   Zurück",640,600,22,milk,1);
+    }else if(scene==Result){
+        resultScreen();
+    } else {
+        poster("KAFFEEPAUSE",640,270,96,gold,-5,6);
+        stripe(468,333,334,47,ink);label("O   Einstellungen",640,355,22,gold,1);
+        if(online::client()){label("Der Host hat pausiert.    F5   Online-Raum",640,407,24,milk,1);return;}
+        label("ESC   Weiterspielen",640,407,28,milk,1);
+        label("F1   Spielhilfe        M   Ton        F11   Vollbild",640,473,21,pale,1);
+        label("F12   Tastenbelegung",640,514,20,gold,1);
+        label("Q   Zum Schichtplan",640,567,21,gold,1);
+    }
+}
+void render(){
+    SDL_SetRenderDrawColor(r,20,22,43,255);SDL_RenderClear(r);
+    if(cache.size()>480)clearText();
+    if(bindings::visible){bindings::draw();flush();return;}
+    if(settings::visible){settings::draw();flush();return;}
+    if(scene==Lobby)lobby();else drawRound();
+    if(help||scene==Pause||scene==Result)overlay();
+    if(online::panel)online::draw();
+    else if(t<until&&page==0){
+        stripe(379,539,510,62,ink);label(notice,640,569,21,gold,1);
+    }
+    if(online::inRoom()&&!online::panel&&(scene!=Lobby||help||page||biography)){
+        if(scene!=Lobby&&!help&&scene!=Result)online::voiceBar(165,61,305);
+        else if(online::voiceActive())online::voiceBar(640,18,390);
+    }
+    flush();
+}

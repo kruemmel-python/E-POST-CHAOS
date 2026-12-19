@@ -1,0 +1,23 @@
+# Lokale Builds und Release-Pakete
+/KR_BUILD/
+/EPostChaos-*/
+/Tests/
+/output/
+/tmp/
+*.exe
+*.dll
+*.zip
+*.pdb
+*.obj
+*.log
+__pycache__/
+
+# Lokale Aufzeichnungen und Arbeitsdateien
+*.mp4
+*.mkv
+*.webm
+/codedump.md
+.env
+.env.*
+Thumbs.db
+Desktop.ini

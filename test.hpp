@@ -1,0 +1,359 @@
+#pragma once
+// Headless integration check with actual SDL rendering and fixed-step matches.
+int testGame(){
+    SDL_Init(0);
+    std::ofstream out("Testbericht.txt");
+    auto surface=SDL_CreateSurface(1280,720,SDL_PIXELFORMAT_ARGB8888);
+    r=SDL_CreateSoftwareRenderer(surface);
+    if(!r)return 2;
+    SDL_SetRenderDrawBlendMode(r,SDL_BLENDMODE_BLEND);
+    int errors=0;
+    auto check=[&](bool ok,string name){out<<(ok?"OK  ":"FEHLER  ")<<name<<std::endl;if(!ok)errors++;};
+    auto snap=[&](const char* path){render();SDL_RenderPresent(r);check(SDL_SavePNG(surface,path),path);};
+    snap("Schichtplan.png");
+    click(104,156,SDL_BUTTON_LEFT);check(biography,"Klick auf Info");snap("Info.png");
+    click(640,629,SDL_BUTTON_LEFT);check(biography&&research,"Klick auf Forschung");snap("Forschung.png");
+    command(SDLK_LEFT);check(biography&&!research,"Zurueck zum Developer");
+    click(250,629,SDL_BUTTON_LEFT);check(!biography&&scene==Lobby,"Zurueck aus Info");
+    command(SDLK_F7);check(biography,"Info mit F7");command(SDLK_ESCAPE);
+    check(!biography&&scene==Lobby,"Info mit Esc verlassen");
+    command(SDLK_F1);snap("Spielhilfe.png");command(SDLK_ESCAPE);
+    command(SDLK_RETURN);check(scene==Round,"Start");
+    Keys keys[4]{};
+    for(int i=0;i<162;i++)tick(keys);
+    command(SDLK_ESCAPE);int saved=frame;tick(keys);check(scene==Pause&&frame==saved,"Pause");
+    command(SDLK_RETURN);
+    keys[0].jump=true;tick(keys);tick(keys);keys[0]={};
+    check(p[0].jumps==0&&p[0].y<510,"Doppelsprung");
+    check(knockback(100,100,100)>knockback(30,100,100),"Stress");
+    begin();frame=1;
+    p[0].x=632;p[0].y=292;p[0].ground=3;
+    movePlayer(0,{0,true,false,false,true});
+    check(p[0].y>292 && p[0].ground==-1,"Plattform verlassen");
+    p[0].x=111;p[0].y=576;p[0].cd=9;
+    movePlayer(0,{0,false,false,true});
+    check(p[0].vy<0 && p[0].vx>0 && !p[0].rescue,"Rettung am Rand");
+    begin();p[1].x=p[0].x+54;
+    movePlayer(1,{0,false,false,false,true});
+    hit(1,1,16,92);check(p[1].stress==0&&p[1].block>0,"Block");
+    p[1].guarding=false;
+    movePlayer(0,{0,false,true});
+    for(int k=0;k<8;k++)movePlayer(0,{});
+    check(p[1].stress==12 && p[1].vx>0,"Ein Treffer pro Angriff");
+    begin();frame=1;p[0].x=-100;tick(keys);
+    check(p[0].hp==2 && p[0].wait,"Leben verloren");
+    for(int k=0;k<88;k++)tick(keys);
+    check(active(0)&&p[0].inv>0&&p[0].stress==0,"Wiedereinstieg");
+    for(int k=0;k<4;k++){
+        begin();p[0].k=k;p[1].x=p[0].x+59;
+        movePlayer(0,{0,false,false,true});
+        check(p[0].move==k+2,"Spezial "+roles[k].name);
+    }
+    for(int j=0;j<10;j++){begin();drop.id=j;collect(0);check(drop.id==-1,"Gegenstand "+to_string(j));}
+    for(int j=0;j<4;j++){begin();ev=j;eventStart();check(living()==2,"Ereignis "+to_string(j));}
+    for(int i=0;i<4;i++)mode[i]=3;
+    begin();frame=61;t=1.2f;drop={640,257,7,320};
+    p[0].stress=42;p[1].stress=88;p[2].stress=107;p[3].stress=23;
+    p[2].x=491;p[2].y=409;p[3].x=788;p[3].y=409;
+    snap("Kuvertierhalle.png");
+    for(int n=0;n<12;n++){
+        mode[2]=n%3>0?3:0;mode[3]=n%3==2?3:0;
+        for(int i=0;i<4;i++)slot[i]=(i+n)%4;
+        begin();
+        for(int k=0;k<60*240&&scene==Round;k++){
+            tick(keys);
+            if(n==2&&k==421){t=k*dt;snap("Gefecht.png");}
+        }
+        check(scene==Result,"Runde "+to_string(n+1)+" nach "+to_string(frame/60)+" s");
+        if(n==2)snap("Feierabend.png");
+    }
+    command(SDLK_R);check(scene==Replay,"Replay aktiv");
+    int last=frame;
+    for(int k=0;k<1100&&scene==Replay;k++)tick(keys);
+    check(scene==Result && frame==last,"Replay kehrt zum Ergebnis zurueck");
+    command(SDLK_ESCAPE);
+    for(int i=0;i<4;i++){slot[i]=i+4;mode[i]=3;}
+    snap("Neuzugaenge.png");
+    command(SDLK_F2);command(SDLK_RIGHT);check(opt.rule==Clocked,"Spieleinstellungen");
+    opt.stage=2;opt.rule=Collect;snap("Regeln.png");
+    command(SDLK_F3);command(SDLK_RIGHT);command(SDLK_E);
+    check(workshop[1].x==315&&workshop[1].w==247,"Plattform verschoben und verbreitert");
+    snap("Werkstatt.png");command(SDLK_RETURN);until=0;
+    check(page==0&&opt.stage==6,"Werkstatt aktiviert");
+    opt={};mode[0]=1;mode[2]=mode[3]=0;
+    for(int k=4;k<castSize;k++){
+        slot[0]=k;begin();
+        movePlayer(0,{0,false,false,true});
+        check(p[0].move==k+3,"Spezial "+roles[k].name);
+    }
+    begin();p[1].x=p[0].x+66;
+    for(int i=0;i<32;i++)movePlayer(0,{0,false,false,false,false,true});
+    for(int i=0;i<6;i++)movePlayer(0,{});
+    check(p[1].stress>19,"Ladeschlag");
+    begin();p[1].x=p[0].x+49;p[1].guarding=true;
+    movePlayer(0,{0,false,true,false,true});
+    check(p[1].vx<0&&p[1].stress>0,"Wurf durch Block");
+    begin();p[0].super=100;movePlayer(0,{0,false,false,true});
+    check(!p[0].super&&p[0].move==6,"Finale");
+    const char* shotsByStage[]={"Halle.png","Pause.png","Server.png","Rampe.png","Drucksaal.png","Chef.png","Eigenbau.png"};
+    for(int j=0;j<7;j++){
+        opt.rule=j==5?Chief:j==2?Collect:Classic;opt.stage=j;
+        slot[0]=j+3;slot[1]=(j+5)%10;begin();frame=61;
+        for(int i=0;i<102;i++)tick(keys);
+        snap(shotsByStage[j]);
+        check(scene==Round&&p[0].hp>0,"Arena "+stages[j]);
+    }
+    opt.rule=Practice;begin();frame=2;
+    command(SDLK_T);check(!run.dummy,"Training Gegner an");command(SDLK_I);
+    check(run.stats[0].goods==1,"Training Gegenstand");
+    command(SDLK_R);check(run.dummy&&frame<0,"Training Reset");
+    opt.rule=Teams;mode[2]=3;mode[3]=3;begin();hit(2,1,25,100,false,0);
+    check(p[2].stress==0,"Teamschutz");
+    p[1].hp=p[3].hp=0;evaluate();check(scene==Result&&team(winner)==0,"Teamsieg");
+    mode[2]=mode[3]=0;
+    opt.rule=Clocked;begin();hit(1,1,12,100,false,0);fall(1);
+    check(!announcement.empty(),"Durchsage bei fruehem K. o.");
+    check(run.stats[0].points==1&&run.stats[1].points==-1&&p[1].hp,"Zeitvertrag Wertung");
+    frame=limit;evaluate();check(scene==Result&&winner==0,"Zeitlimit");
+    opt.rule=Collect;begin();run.stats[1].points=7;fall(1);
+    check(run.stats[1].points==3,"Porto halbiert");
+    opt.rule=Survival;begin();int rival=p[1].k;fall(1);spawn(1,false);
+    check(run.count==1&&p[1].k!=rival,"Verstaerkung");
+    opt.rule=Tour;startMatch();
+    for(int j=0;j<6;j++){
+        check(chapter==j&&scene==Round,"Karriere "+to_string(j+1));
+        if(rule==Targets){
+            for(int i=0;i<10;i++){int mask=0;objectiveHit(0,run.tx,run.ty,50,45,11,mask);}
+        }else if(rule==Chief){
+            int hp=run.chief.health;int mask=0;objectiveHit(0,640,411,45,50,hp,mask);
+        }else for(int i=1;i<4;i++)p[i].hp=0;
+        frame=600;evaluate();check(scene==Result&&run.passed,"Karriere Ziel "+to_string(j+1));
+        if(j<5)command(SDLK_RETURN);
+    }
+    check(records.cups==1&&records.chiefs==1,"Erfolge");
+    saveFile="Testprofil.txt";saveBook();records={};workshop=presets[0];readBook();
+    check(records.cups==1&&workshop[1].w==247,"Profil und Werkstatt wieder geladen");saveFile.clear();
+    command(SDLK_ESCAPE);command(SDLK_F4);snap("Pass.png");command(SDLK_RETURN);
+    for(int i=0;i<4;i++)mode[i]=3;
+    for(int j=0;j<14;j++){
+        opt={};opt.stage=j%7;opt.rule=j==13?Chief:j%4;opt.seconds=30;
+        opt.gravity=j%3;opt.difficulty=j%3;
+        for(int i=0;i<4;i++)slot[i]=(j+i)%castSize;
+        begin();
+        for(int k=0;k<14400&&scene==Round;k++)tick(keys);
+        check(scene==Result,"Simulation "+rules[opt.rule]+" / "+stages[stage]+" "+to_string(frame/60)+"s");
+    }
+    scene=Lobby;opt={};page=0;mode[0]=1;mode[1]=3;mode[2]=mode[3]=0;
+    command(SDLK_F5);snap("Online.png");command(SDLK_ESCAPE);
+    command(SDLK_F5);command(SDLK_B);
+    for(char c:string("127.0.0.1"))command(c);
+    command(SDLK_RETURN);
+    for(char c:string("12345678"))command(c);
+    check(online::address=="127.0.0.1"&&online::code=="12345678","Online-Formular");
+    command(SDLK_ESCAPE);online::address.clear();online::code.clear();
+    int roundsBefore=records.rounds;
+    for(int id=0;id<RuleCount;id++){
+        scene=Lobby;opt.rule=id;opt.seconds=30;opt.stage=id%6;
+        slot[0]=id;mode[0]=1;mode[1]=3;mode[2]=mode[3]=0;
+        command(SDLK_F6);
+        check(scene==Round&&onlyBots()&&p[0].mode==3,"F6 "+rules[id]);
+        for(int i=0;i<60*200&&scene==Round;i++) {
+            tick(keys);
+            if(id==Practice&&frame>=1200)break;
+        }
+        bool ok=scene==Result;
+        if(id==Practice)ok=scene==Round&&!run.dummy&&run.stats[0].hits+run.stats[1].hits>0;
+        if(id==Targets)ok=ok&&run.count==10;
+        check(ok,"KI-Simulation "+rules[id]+" "+to_string(frame/60)+"s");
+        if(id==Tour){
+            for(int i=0;i<250&&scene==Result;i++)tick(keys);
+            check(scene==Round&&onlyBots(),"Automatischer Karrierewechsel");
+        }
+        scene=Lobby;mode[0]=3;command(SDLK_RETURN);
+        check(scene==Round&&onlyBots(),"Enter ohne Menschen "+rules[id]);
+    }
+    check(roundsBefore==records.rounds,"Kein Stempel bei KI-Partien");
+    for(int id=0;id<RuleCount;id++){
+        scene=Lobby;opt.rule=id;std::fill_n(mode,4,0);
+        command(SDLK_F6);
+        check(scene==Round&&onlyBots()&&living()>=(solo(id)||id==Chief?1:2),"Leere Plaetze F6 "+rules[id]);
+    }
+    scene=Lobby;opt={};mode[0]=1;mode[1]=3;slot[0]=4;slot[1]=5;until=0;
+    command(SDLK_RETURN);
+    check(scene==Round&&!onlyBots()&&p[0].mode==1,"Lokale Steuerung nach KI-Schicht");
+    frame=120;
+    auto packet=online::makeView();
+    check(!online::receiveView(packet.substr(0,packet.size()-1)),"Unvollstaendiges Spielbild verworfen");
+    auto wrong=packet;wrong[5]=char(240);
+    check(!online::receiveView(wrong),"Ungueltige Figur verworfen");
+    check(online::receiveView(packet)&&slot[0]==4&&p[0].k==4,"Spielbild empfangen");
+    scene=Lobby;opt={};mode[0]=1;mode[1]=3;slot[0]=0;slot[1]=1;slot[2]=2;slot[3]=3;
+    snap("Schichtplan.png");
+    cursor=0;click(959,580,SDL_BUTTON_LEFT);check(slot[0]==devId,"Ralf im Schichtplan");snap("Ralf.png");
+    mode[1]=2;opt.stage=2;startMatch();frame=45;p[0].x=640;p[1].x=930;
+    p[0].inv=p[1].inv=0;keys[0]={0,false,false,true};tick(keys);keys[0]={};
+    check(shots.size()==2&&shots.front().vx<0&&shots.back().vx>0,"Doppelklick in beide Richtungen");
+    for(int j=0;j<15;j++)tick(keys);
+    snap("Doppelklick.png");auto mousePacket=online::makeView();
+    for(int j=0;j<35;j++)tick(keys);
+    check(p[1].stress>0&&shots.empty(),"Maustreffer und Rueckkehr");
+    check(online::receiveView(mousePacket)&&p[0].k==devId&&shots.size()==2&&shots.front().owner==0&&shots.back().kind==9,"Ralf im Online-Spielbild");
+    begin();frame=45;p[0].super=100;movePlayer(0,{0,false,false,true});
+    check(p[0].super==0&&p[0].move==6&&shots.size()==2&&shots.back().vx>1000,"Ralf Finale Kernelpanik");
+    scene=Lobby;page=0;until=0;
+    bindings::file="Testtasten.txt";
+    click(1118,596,SDL_BUTTON_LEFT);check(bindings::visible,"Tastenmenue per Klick");
+    click(502,284,SDL_BUTTON_LEFT);bindings::key(SDLK_SPACE,SDL_SCANCODE_SPACE);
+    check(bindings::draft[2]==SDL_SCANCODE_SPACE,"Sprung neu zuweisen");
+    click(770,330,SDL_BUTTON_LEFT);bindings::key(SDLK_F,SDL_SCANCODE_F);
+    check(bindings::draft[10]==SDL_SCANCODE_F&&bindings::draft[3]==SDL_SCANCODE_K,"Doppelte Tasten zwischen Spielern tauschen");
+    click(1040,376,SDL_BUTTON_LEFT);bindings::assign(SDL_GAMEPAD_BUTTON_LEFT_SHOULDER,true);
+    check(bindings::draft[17]==SDL_GAMEPAD_BUTTON_LEFT_SHOULDER,"Gamepad Spezial neu belegt");
+    click(500,513,SDL_BUTTON_LEFT);bindings::key(SDLK_X,SDL_SCANCODE_X);
+    check(bindings::draft[14]==SDL_SCANCODE_X,"Sprechtaste neu belegt");
+    click(505,329,SDL_BUTTON_LEFT);bindings::key(SDLK_F1,SDL_SCANCODE_F1);
+    check(bindings::waiting&&bindings::draft[3]==SDL_SCANCODE_K,"Reservierte Taste abgewiesen");
+    command(SDLK_ESCAPE);snap("Tasten.png");
+    click(1015,650,SDL_BUTTON_LEFT);bindings::current=bindings::standard;bindings::load();
+    bool pressed[SDL_SCANCODE_COUNT]{};pressed[SDL_SCANCODE_SPACE]=pressed[SDL_SCANCODE_F]=true;
+    check(!bindings::visible&&bindings::keyboard(0,pressed).jump&&!bindings::keyboard(0,pressed).hit&&bindings::keyboard(1,pressed).hit
+        &&bindings::current[17]==SDL_GAMEPAD_BUTTON_LEFT_SHOULDER,"Tasten gespeichert, geladen und im Kampf ausgewertet");
+    SDL_VirtualJoystickDesc desc{};SDL_INIT_INTERFACE(&desc);
+    desc.type=SDL_JOYSTICK_TYPE_GAMEPAD;desc.naxes=SDL_GAMEPAD_AXIS_COUNT;desc.nbuttons=SDL_GAMEPAD_BUTTON_COUNT;
+    SDL_InitSubSystem(SDL_INIT_GAMEPAD);
+    auto virtualId=SDL_AttachVirtualJoystick(&desc);
+    pads[0]=SDL_OpenGamepad(virtualId);
+    if(pads[0]){
+        auto stick=SDL_GetGamepadJoystick(pads[0]);
+        SDL_SetJoystickVirtualButton(stick,SDL_GAMEPAD_BUTTON_LEFT_SHOULDER,true);
+        SDL_UpdateGamepads();
+        check(readControls(4).special&&!readControls(4).hit,"Virtuelles Gamepad loest neu belegtes Spezial aus");
+        SDL_CloseGamepad(pads[0]);pads[0]=nullptr;
+    }else check(false,"Virtuelles SDL Gamepad");
+    if(virtualId)SDL_DetachVirtualJoystick(virtualId);
+    command(SDLK_F12);command(SDLK_DELETE);command(SDLK_ESCAPE);
+    check(bindings::current[2]==SDL_SCANCODE_SPACE,"Abbrechen behaelt alte Tasten");
+    command(SDLK_F12);command(SDLK_DELETE);command(SDLK_F2);
+    check(bindings::current==bindings::standard,"Tasten auf Standard");
+    command(SDLK_F12);snap("Tasten-Standard.png");command(SDLK_ESCAPE);
+    std::ofstream(bindings::file)<<"EPOST_KEYS_1 400000 1";bindings::load();bindings::file.clear();
+    check(bindings::current==bindings::standard,"Defektes Tastenprofil ignoriert");
+    scene=Round;until=0;
+    SDL_SetHintWithPriority(SDL_HINT_AUDIO_DRIVER,"dummy",SDL_HINT_OVERRIDE);
+    bool dummy=SDL_InitSubSystem(SDL_INIT_AUDIO)&&SDL_GetCurrentAudioDriver()&&string(SDL_GetCurrentAudioDriver())=="dummy";
+    check(dummy,"Virtuelles Headset ohne Hardwarezugriff");
+    if(dummy){
+        int frames=0;auto collectFrame=[&](const string& b){if(b.size()==voice::samples+1&&b[0]=='V')++frames;};
+        voice::capture(false,true,true,collectFrame);
+        voice::capture(true,true,true,collectFrame);
+        check(!voice::microphone,"Kein Senden beim Beitritt mit gehaltener Taste");
+        voice::capture(true,true,false,collectFrame);
+        for(int i=0;i<60&&!frames;i++){voice::capture(true,true,true,collectFrame);SDL_Delay(5);}
+        check(voice::microphone&&frames,"Sprechtaste und Aufnahme virtueller Audiodaten");
+        voice::capture(true,true,false,collectFrame);
+        check(!voice::microphone,"Loslassen schliesst Mikrofon");
+        voice::capture(true,true,true,collectFrame);
+        voice::capture(true,false,true,collectFrame);voice::capture(true,true,true,collectFrame);
+        check(!voice::microphone&&!voice::armed,"Fokusverlust stoppt Senden bis zum neuen Tastendruck");
+        int worst=0;
+        for(int i=-32768;i<=32767;++i)worst=max(worst,abs(i-voice::expandSample(voice::compressSample(i))));
+        check(worst<=644,"Sprachcodec ueber den gesamten 16-Bit-Bereich");
+        online::state=online::Guest;online::seat=1;mode[1]=mode[2]=mode[3]=online::remote;
+        string msg=voice::encode(voice::Frame{});
+        check(!online::clientMessage(msg)&&!online::clientMessage(msg+char(4))&&!online::clientMessage(msg+char(1)),"Fehlende, fremde und eigene Absender abgewiesen");
+        check(online::clientMessage(msg+char(2))&&voice::players[2].output,"P3 auf virtuellem Headset");
+        command(SDLK_F5);click(732,489,SDL_BUTTON_LEFT);online::clientMessage(msg+char(2));
+        check(voice::players[2].silenced&&!voice::players[2].output,"Einzelne Stimme per Mausklick stumm");
+        online::clientMessage(msg+char(0));command(SDLK_F10);
+        check(voice::players[0].output&&voice::volume==100,"Andere Stimme und separate Lautstaerke");
+        snap("Sprachchat.png");command(SDLK_ESCAPE);snap("Sprachchat-Kampf.png");
+        command(SDLK_F9);online::clientMessage(msg+char(0));
+        check(!voice::enabled&&!voice::players[0].output,"F9 beendet Sprachwiedergabe");
+        command(SDLK_F9);voice::capture(true,true,false,collectFrame);voice::capture(true,true,true,collectFrame);
+        command(SDLK_F9);check(!voice::microphone&&!voice::armed,"F9 schliesst Mikrofon beim Sprechen");
+        command(SDLK_F9);voice::capture(true,true,false,collectFrame);voice::capture(true,true,true,collectFrame);
+        command(SDLK_F5);click(350,444,SDL_BUTTON_LEFT);frames=0;
+        for(int j=0;j<14;j++){voice::capture(true,true,false,collectFrame);SDL_Delay(6);}
+        check(voice::automatic&&voice::microphone&&!voice::sending()&&!frames,"Auto hoert lokal ohne Senden bei Stille");
+        auto inject=[&](const voice::Frame& f){voice::gate.process(f,voice::sensitivity,[&](auto& a){collectFrame(voice::encode(a));});};
+        voice::Frame signal{};
+        for(int i=0;i<voice::samples;i++)signal[i]=Sint16(1500*sin(tau*100*i/voice::rate));
+        for(int j=0;j<12;j++)inject(signal);
+        check(!frames,"Gleichmaessiges Brummen wird nicht gesendet");
+        signal={};signal[58]=30000;inject(signal);inject(voice::Frame{});
+        check(!frames,"Einzelner Klick bleibt stumm");
+        for(int i=0;i<voice::samples;i++)signal[i]=Sint16(1900*sin(tau*150*i/voice::rate)+1250*sin(tau*450*i/voice::rate));
+        inject(signal);inject(signal);
+        check(voice::sending()&&frames==6,"Automatischer Sprachbeginn mit Vorlauf");
+        snap("Sprachautomatik.png");
+        for(int j=0;j<12;j++)inject(voice::Frame{});
+        check(voice::sending(),"Kurze Sprechpause ueberbrueckt");
+        for(int j=0;j<12;j++)inject(voice::Frame{});
+        check(!voice::sending()&&frames==24,"Automatisches Ende nach 360 ms");
+        click(698,443,SDL_BUTTON_LEFT);check(voice::sensitivity==2,"Empfindlichkeit per Klick");
+        voice::SpeechGate sensitive,strict;
+        for(auto& value:signal)value/=10;
+        check(sensitive.detects(signal,2)&&!strict.detects(signal,0),"Leise Stimme nur bei erhoehter Empfindlichkeit");
+        snap("Automatik-Bereit.png");
+        voice::capture(true,false,false,collectFrame);
+        check(!voice::microphone&&!voice::gate.count,"Automatik stoppt bei Fokusverlust");
+        voice::capture(true,true,false,collectFrame);command(SDLK_F9);
+        check(!voice::microphone&&!voice::enabled,"F9 beendet Automatik sofort");
+        command(SDLK_F9);voice::capture(true,true,false,collectFrame);
+        command(SDLK_ESCAPE);online::leave();check(!voice::automatic&&!voice::microphone&&!voice::players[2].silenced,"Raum verlassen gibt Sprachgeraete frei");
+        settings::file="Testoptionen.txt";
+        scene=Lobby;page=0;until=0;
+        click(1160,42,SDL_BUTTON_LEFT);
+        check(settings::visible&&!settings::preview::active()&&!voice::microphone,"Einstellungen per Klick ohne Aufnahme");
+        snap("Einstellungen.png");
+        click(358,180,SDL_BUTTON_LEFT);check(settings::choice>=0,"Auswahlliste fuer Headset");
+        command(SDLK_DOWN);command(SDLK_RETURN);
+        click(363,263,SDL_BUTTON_LEFT);snap("Mikrofone.png");command(SDLK_DOWN);command(SDLK_RETURN);
+        check(!settings::draft.in.name.empty()&&!settings::draft.out.name.empty(),"Virtuelle Ein- und Ausgabe ausgewaehlt");
+        click(405,343,SDL_BUTTON_LEFT);click(380,421,SDL_BUTTON_LEFT);
+        click(380,506,SDL_BUTTON_LEFT);
+        auto selected=settings::draft;
+        click(963,419,SDL_BUTTON_LEFT);
+        check(settings::preview::recording&&!voice::microphone,"Lokaler Mikrofontest hat separaten Aufnahmestrom");
+        frames=0;voice::automatic=true;
+        voice::capture(true,true,false,collectFrame);voice::play(2,msg.data()+1);
+        check(!voice::microphone&&!voice::players[2].output&&!frames,"Raum-Audio im Test getrennt");
+        SDL_Delay(80);settings::preview::update(true);
+        check(settings::preview::elapsed>0&&settings::preview::clip.empty(),"Leere Aufnahme erzeugt keine Hoerprobe");
+        for(int i=0;i<voice::samples;i++)signal[i]=Sint16(3300*sin(tau*150*i/voice::rate)+1200*sin(tau*450*i/voice::rate));
+        for(int j=0;j<90;j++)settings::preview::consume(signal);
+        check(settings::preview::detector.talking()&&!settings::preview::clip.empty(),"Sprachaktivierung und Pegel im Test");
+        snap("Mikrofontest.png");
+        command(SDLK_T);command(SDLK_P);
+        check(!settings::preview::recording&&settings::preview::playing,"Lokale Hoerprobe ohne gleichzeitige Aufnahme");
+        settings::preview::update(false);
+        check(!settings::preview::active()&&settings::preview::clip.empty(),"Fokusverlust entfernt Hoerprobe");
+        command(SDLK_K);check(settings::preview::playing,"Testtoene auf gewaehlter Ausgabe");
+        command(SDLK_K);command(SDLK_T);settings::preview::elapsed=settings::preview::limit;
+        settings::preview::update(true);
+        check(!settings::preview::active(),"Test endet nach sechs Sekunden");
+        command(SDLK_TAB);snap("Spieloptionen.png");command(SDLK_TAB);
+        click(1080,655,SDL_BUTTON_LEFT);
+        check(!settings::visible&&settings::mic==selected.in&&voice::automatic&&sound&&music,"Audioauswahl angewendet");
+        settings::setValues({});settings::loadProfile();
+        check(settings::mic==selected.in&&settings::headset==selected.out&&!voice::automatic&&
+          voice::volume==selected.volume&&voice::sensitivity==selected.sensitivity,"Profil laedt Geraete und Pegel ohne Autoaufnahme");
+        command(SDLK_O);command(SDLK_T);
+        // Simulate removal by giving the cached entry an obsolete id.
+        auto index=settings::input.index(settings::draft.in);
+        if(index>0)settings::input.entries[index].id=0;
+        settings::refresh();
+        check(index>0&&!settings::preview::active()&&settings::input.resolve(settings::mic),"Geraetewechsel beendet Test und aktualisiert Zuordnung");
+        settings::draft.in={"Nicht vorhandenes Testmikrofon"};
+        command(SDLK_T);check(!settings::preview::recording,"Kein Wechsel auf fremdes Mikrofon");
+        command(SDLK_F2);check(settings::visible,"Fehlendes Geraet abgewiesen");
+        command(SDLK_ESCAPE);check(settings::mic==selected.in,"Abbruch behaelt gespeicherte Auswahl");
+        online::show();command(SDLK_O);check(settings::visible,"Optionen aus Online-Menue");
+        command(SDLK_ESCAPE);command(SDLK_ESCAPE);
+        if(sound)SDL_DestroyAudioStream(sound);
+        if(music)SDL_DestroyAudioStream(music);
+        sound=music=nullptr;
+    }
+    clearText();SDL_DestroyRenderer(r);SDL_DestroySurface(surface);SDL_Quit();
+    return errors?3:0;
+}

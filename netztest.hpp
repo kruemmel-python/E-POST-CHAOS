@@ -1,0 +1,108 @@
+#pragma once
+// Runs only on loopback. Each participant uses the production socket pump.
+int networkTest(string job){
+    using namespace online;
+    if(job!="Host"&&job!="Gast1"&&job!="Gast2"&&job!="Gast3"&&job!="Abweisung")return 7;
+    SDL_SetHintWithPriority(SDL_HINT_AUDIO_DRIVER,"dummy",SDL_HINT_OVERRIDE);
+    if(!SDL_Init(SDL_INIT_AUDIO)||!SDL_GetCurrentAudioDriver()||string(SDL_GetCurrentAudioDriver())!="dummy")return 11;
+    voice::Frame testTone{};
+    for(int j=0;j<voice::samples;j++)testTone[j]=Sint16(3200*sin(tau*150*j/voice::rate)+1250*sin(tau*450*j/voice::rate));
+    voice::SpeechGate testGate;
+    bool voiceOK=false,pauseOK=false;Uint64 nextTalk=0,pauseStart=0;int talkSteps=0;
+    std::ofstream out("Netz-"+job+".txt");
+    bool master=job=="Host",bad=job=="Abweisung";
+    if(master){
+        if(!startHost(true)) {out<<message;return 8;}
+        std::ofstream("Raum.tmp")<<code;
+        out<<"Loopback bereit"<<std::endl;
+    }else{
+        address="127.0.0.1";std::ifstream("Raum.tmp")>>code;
+        if(bad)code="00000000";
+        if(!join()){out<<message;return 9;}
+    }
+    bool miceSeen=false,done=false,sent=false,hitSeen=false,paused=false,played=false,watch=false,receivedJump=false;
+    int phase=0,steps=0,seen=0;
+    const int extra[]={Clocked,Teams,Collect,Chief};
+    uint64_t started=SDL_GetTicks();
+    while(SDL_GetTicks()-started<18000&&!done){
+        online::poll();
+        Keys local[4]{},guest{};
+        if((scene==Pause||(scene==Round&&rule==Classic))&&inRoom()){
+            ++talkSteps;
+            auto now=SDL_GetTicks();
+            if(now>=nextTalk){
+                testGate.process(testTone,1,[](const voice::Frame& f){sendAudio(voice::encode(f));});
+                nextTalk=now+20;
+            }
+            int me=myVoiceId();
+            if(voice::players[me].output){out<<"Unerwartetes Echo"<<std::endl;break;}
+            if(!voiceOK&&voice::players[(me+1)%4].output&&voice::players[(me+2)%4].output&&voice::players[(me+3)%4].output){
+                voiceOK=true;out<<"Sprachchat: drei Stimmen im Kampf ohne eigenes Echo OK"<<std::endl;
+            }
+            if(scene==Pause){
+                if(!pauseStart)pauseStart=now;
+                if(!pauseOK&&voice::players[(me+1)%3].activeUntil>pauseStart+245&&
+                   voice::players[(me+2)%3].activeUntil>pauseStart+245&&!voice::players[3].output){
+                    pauseOK=true;out<<"Sprachchat in Pause und Freigabe P4 OK"<<std::endl;
+                }
+            }
+        }
+        if(master){
+            if(phase==0&&people()==3&&slot[1]==5&&slot[2]==6&&slot[3]==7){
+                opt.rule=Classic;opt.stage=6;opt.lives=1;opt.frequency=0;opt.chaos=false;
+                workshop[1].w=175;startMatch();frame=2;p[0].x=632;p[1].x=680;
+                out<<"3 Gaeste und Figurenwahl OK"<<std::endl;phase=1;
+            }else if(phase==1){
+                hitSeen|=p[0].stress>=12;
+                receivedJump|=p[2].vy<0;
+                if(hitSeen&&receivedJump&&people()==2&&p[3].mode==3){
+                    out<<"Eingaben, Treffer und KI-Ersatz OK"<<std::endl;
+                    scene=Pause;phase=2;steps=0;
+                }
+            }else if(phase==2&&++steps>70){
+                scene=Round;for(int i:{0,2,3})p[i].x=-160;
+                phase=3;steps=0;
+            }else if(phase==3&&++steps>95){
+                if(scene!=Result||winner!=1)break;
+                out<<"Pause und Ergebnis P2 OK"<<std::endl;
+                scene=Lobby;phase=4;steps=0;
+            }else if(phase>=4&&phase<8&&++steps>70){
+                scene=Lobby;slot[0]=devId;opt.rule=extra[phase-4];opt.stage=phase-3;startMatch();frame=10;
+                if(scene!=Round)break;
+                if(rule==Clocked)movePlayer(0,{0,false,false,true});
+                ++phase;steps=0;
+            }else if(phase==8&&++steps>70){
+                scene=Lobby;opt.rule=Targets;command(SDLK_F6);frame=10;phase=9;steps=0;
+            }else if(phase==9&&++steps>120){
+                done=people()==0;
+            }
+        }else if(state==Guest){
+            if(bad)break;
+            if(!sent){selectRole(seat+4);sent=true;out<<"Platz P"<<seat+1<<std::endl;}
+            if(scene==Round&&rule==Classic){
+                if(decks[1].w!=175||slot[seat]!=seat+4)break;
+                if(!played){guest.hit=seat==1;guest.jump=seat==2;played=true;}
+                hitSeen|=p[0].stress>=12;
+                if(seat==3&&hitSeen&&voiceOK&&talkSteps>35){out<<"Ausstieg im Kampf OK"<<std::endl;done=true;}
+            }
+            if(scene==Pause)paused=true;
+            if(scene==Result&&winner==1&&hitSeen&&paused)watch=true;
+            if(scene==Round&&rule==Clocked&&p[0].k==devId&&shots.size()==2&&
+                shots.front().kind==8&&shots.back().kind==9&&shots.back().owner==0&&!miceSeen){
+                miceSeen=true;out<<"Ralf und beide Maeuse OK"<<std::endl;
+            }
+            if(scene==Round&&watch&&!watching()&&seen<4&&rule==extra[seen]&&stage==seen+1){
+                out<<"Spielbild "<<rules[rule]<<" OK"<<std::endl;seen++;
+            }
+            if(scene==Round&&rule==Targets&&watching()&&watch&&miceSeen&&seen==4){
+                out<<"Treffer, Pause, P2-Sieg und KI-Zuschauen OK"<<std::endl;done=true;
+            }
+        }else if(state==Off){
+            out<<message<<std::endl;done=bad&&message.find("Code")!=string::npos;break;
+        }
+        advance(local,guest);SDL_Delay(4);
+    }
+    if(!bad&&(!voiceOK||((master||seat!=3)&&!pauseOK)))done=false;
+    out<<(done?"OK":"FEHLER")<<" Phase "<<phase<<" Frame "<<frame<<" Szene "<<scene<<std::endl;
+    shutdownNet();SDL_Quit();return done?0:10;
+}

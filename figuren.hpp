@@ -1,0 +1,256 @@
+#pragma once
+struct Role { string name,job,special,quote; C color,shade; int weight,speed; };
+const Role roles[]={
+    {"KLAUS","KAFFEE-KLAUS","Koffein-Sprint","Erst mal 'nen Kaffee!",0xff5947,0xb4213d,95,355},
+    {"TORSTEN","TECHNIKER","Schlüsselwirbel","Läuft doch wieder!",0x47caff,0x2362ba,116,275},
+    {"KERSTIN","KUVERTIERUNG","Brief-Bumerang","Geht heute noch raus!",0x59e4a6,0x087b73,90,375},
+    {"STEFAN","SCHICHTLEITUNG","Überstunden-Welle","Ich trag das mal ein.",0xc29aff,0x6935b7,105,310},
+    {"INGO","IT-SUPPORT","Neustart","Das war vor dem Update schon so.",0x5be5fb,0x17658b,88,356},
+    {"RITA","REINIGUNG","Wischsalto","Vorsicht, frisch gewischt!",0xff89bc,0xad245d,96,368},
+    {"LUTZ","LOGISTIK","Paketbogen","Passt noch auf die Palette.",0xffad39,0xbe4b26,125,268},
+    {"BIRGIT","BÜRO","Rundmail","Ich hab euch alle in CC gesetzt.",0x89dc63,0x128064,94,334},
+    {"DIETER","DRUCKSAAL","Tonerkanone","Wer hat A3 in Fach zwei gelegt?",0xf9cb72,0x9e5936,109,295},
+    {"ALEX","AZUBI","Abtauchen","Ich hol kurz den WLAN-Schlüssel.",0x99a2ff,0x5449b8,84,397},
+    {"RALF","DEVELOPER","Doppelklick","Zwei Mäuse. Kein einziger Bug.",0x36efda,0x106275,108,322}
+};
+constexpr int castSize=sizeof(roles)/sizeof(roles[0]);
+const string finals[]={"KAFFEETSUNAMI!","GENERALÜBERHOLUNG!","EXPRESSVERSAND!","SAMSTAGSARBEIT!",
+    "SYSTEMFEHLER!","GRUNDREINIGUNG!","PALETTENLAWINE!","ALLEN ANTWORTEN!","ENDLOSDRUCK!","WAR ICH NICHT!","KERNELPANIK!"};
+constexpr int devId=10;
+void pcMouse(float x,float y,C light,bool cable){
+    if(cable){
+        float s=x<0?-1:1;
+        float u=x+15*s,v=y-16+sin(t*5)*2;
+        float px=x,py=y-10;
+        for(Point p: {Point(x,y-19),Point(x+7*s,y-23),Point(u,v),Point(u,y+4),Point(x,y+13)}){
+            line(px,py,p.x,p.y,3,ink);oval(p.x,p.y,1.5,1.5,ink);px=p.x;py=p.y;
+        }
+    }
+    disc(x,y,10,14,light,2.4f);
+    oval(x,y-1,8.5f,12,0x33394c);
+    for(int s:{-1,1})oval(x+4*s,y-6,3.8f,5.7f,0xe9eff5);
+    box(x-2,y-11,4,10,ink);box(x-1,y-9,2,6,light);
+    poly(light,{{x-5,y+2},{x,y+5},{x+5,y+2},{x,y+9}});
+}
+void parcel(float x,float y,float s){
+    box(x-s-2,y-s-2,2*s+4,2*s+4,ink);box(x-s,y-s,2*s,2*s,0xef9248);
+    box(x-s*.22f,y-s,s*.44f,2*s,0xffd791);box(x+.05f*s,y-.8f*s,.77f*s,.63f*s,milk);
+    for(int i=1;i<5;i++)box(x+i*.14f*s,y-.74f*s,1,s*.31f,ink);
+}
+void tool(int k,float x,float y,float a){
+    if(k==4){
+        box(x-11,y-28,27,34,ink);box(x-9,y-26,23,29,0x475078);
+        for(int i=0;i<5;i++)for(int j=0;j<4;j++)box(x-7+j*5,y-23+i*5,3,3,i==3?gold:milk);
+    }else if(k==5){
+        float u=sin(a),v=-cos(a),X=x+u*26,Y=y+v*26;
+        line(x-u*15,y-v*15,X,Y,7,ink);line(x-u*14,y-v*14,X,Y,3,gold);
+        for(int i=-2;i<=2;i++)disc(X+i*4,Y+abs(i),4,7,i%2?pale:milk,1);
+        box(X-8,Y+5,16,5,0xe93567);
+    }else if(k==6)parcel(x+1,y-11,14);
+    else if(k==7){
+        disc(x+5,y-12,9,16,ink);box(x,y-24,10,26,0x48576c);
+        disc(x-1,y-24,8,6,red);disc(x-1,y+1,8,6,red);
+    }else if(k==8){
+        box(x-10,y-23,24,29,ink);box(x-8,y-21,20,16,0x4a5578);
+        for(int j=0;j<3;j++)box(x-8+j*7,y-14,6,9,j==0?gold:j==1?0xff39a5:0x39ccff);
+    }else if(k==9){
+        box(x-12,y-19,25,30,ink);box(x-10,y-17,21,26,0xf44349);
+        box(x-6,y-12,14,7,milk);for(int j=0;j<4;j++)box(x-13,y-13+j*6,5,2,pale);
+    }else if(k==0){
+        disc(x+10,y-4,6,6,milk);oval(x+11,y-4,3,3,ink);
+        box(x-11,y-17,23,24,ink); box(x-9,y-15,19,20,milk);
+        box(x-9,y,19,4,0xc0ced9);box(x-5,y-10,10,7,red);
+        oval(x,y-15,10,3,ink); oval(x,y-15,8,2,0x764030);
+        for(int i=0;i<3;i++) {
+            float p=std::fmod(t*1.6f+i*.33f,1.f);
+            oval(x+sin(p*7)*4,y-19-14*p,2+p*2,3,milk,int(240*(1-p)));
+        }
+    } else if(k==1){
+        float u=sin(a),v=-cos(a),X=x+u*31,Y=y+v*31;
+        line(x-u*8,y-v*8,X,Y,12,ink);line(x-u*8,y-v*8,X,Y,7,0x93afc9);
+        line(x-u*7,y-v*7,X,Y,2,milk);
+        for(int s:{-1,1}){
+            float j=X+s*v*9,l=Y-s*u*9;
+            line(X-u*4,Y-v*4,j,l,10,ink); line(j,l,j+u*13,l+v*13,10,ink);
+            line(X-u*4,Y-v*4,j,l,6,pale);line(j,l,j+u*12,l+v*12,6,pale);
+        }
+    } else if(k==2) {
+        envelope(x-3,y-10,29,0xffd049);envelope(x+4,y-5,30);
+    } else {
+        box(x-11,y-24,28,37,ink); box(x-9,y-22,24,33,0xbd6e41); box(x-7,y-19,20,28,milk);
+        box(x-3,y-25,12,7,ink);box(x-1,y-24,8,4,pale);
+        for(int j=0;j<3;j++) box(x-4,y-13+j*6,14,2,ink);
+        line(x+3,y+1,x+14,y-7,3,red);
+    }
+}
+// Feet on the origin. Limbs, props and expression react to the simulation.
+// Ralf's portrait shares the body's transform in the lobby, HUD and match.
+void developerHead(C skin,bool hurt){
+    auto lens=[](float x,float y,float w,float h,float r,C c){
+        box(x-w+r,y-h,2*w-2*r,2*h,c);box(x-w,y-h+r,2*w,2*h-2*r,c);
+        for(int i:{-1,1})for(int j:{-1,1})oval(x+i*(w-r),y+j*(h-r),r,r,c);
+    };
+    disc(0,-73,25,27,0xd68060,2.5);
+    oval(2,-74,23,25,skin);oval(6,-80,18,18,0xffbb91);
+    oval(-9,-94,6,2,0xffdab2);oval(-16,-90,2,1.4,0xffdab2);
+    line(-5,-87,9,-88,1,0xef9d77);
+    disc(-23,-65,5,7,skin,1.7);oval(-24,-65,2.4,4,0xbc7056);
+    // Flowing locks, with pewter at the temples and warmer streaks at the tips.
+    poly(ink,{{-22,-69},{22,-65},{24,-52},{18,-36},{6,-22},{-6,-15},{-16,-29},{-23,-47}});
+    auto lock=[](float x,float top,float bottom,float end,float radius,C col,float phase){
+        float px=x,py=top,pw=radius;
+        for(int j=1;j<=12;j++){
+            float u=j/12.f,v=u*u;
+            float a=x+(end-x)*v+sin(u*9+phase)*2.3f*u;
+            float y=top+u*(bottom-top),w=radius*(1-u*u*u);
+            poly(col,{{px-pw,py},{px+pw,py},{a+w,y},{a-w,y}});
+            px=a;py=y;pw=w;
+        }
+    };
+    for(int i=0;i<7;i++){
+        float x=-18+i*6,tip=-17-abs(i-2)*3;
+        float start=-55-abs(i-4)*2.65f, end=x*.57f-5;
+        oval(x,start,4.7f,3,0x806454);
+        lock(x,start,tip,end,5,i%2?0x664636:0x815b42,i);
+        lock(x-1,start+1,tip-3,end-1,2.7,i==2||i==5?0x96673f:0x9b897c,i);
+        lock(x-1,start+3,tip-5,end,1.2,i==2||i==5?0xffbe71:0xe8ddd0,i);
+        lock(x+1.6f,start+4,tip-9,end+3,.65,0x563931,i);
+    }
+    oval(5,-63,16,14,skin);oval(6,-54,11,6,skin);
+    oval(-9,-62,5,2.6,0xe68c69);oval(18,-63,4,2,0xe68c69);
+    line(-23,-73,-12,-72,2.2,ink);line(2,-73,10,-74,2,ink);
+    for(int j:{0,1}){
+        float x=-5+j*20,y=-71-j*1.6f;
+        line(x-7,y-8,x-1,y-9.3f,2.1,0x704433);
+        oval(x-1,y-9.3f,1.05,1.05,0x704433);
+        line(x-1,y-9.3f,x+6,y-8.6f,2.1,0x704433);
+        lens(x,y,9.3,6.3,3.5,ink);lens(x,y,8,5.1,2.6,0xffc39c);
+        if(hurt){
+            line(x-4,y-3,x+4,y+3,2,ink);line(x-4,y+3,x+4,y-3,2,ink);
+        }else{
+            oval(x+.2f,y,5.6,3.6,milk);oval(x+1,y,3.2,3.6,0x495956);
+            oval(x+1,y,2.2,2.9,ink);oval(x+2,y-1.6f,1.1,1.1,milk);
+            line(x-5,y-2.2f,x+4,y-3.2f,1.4f,0x573435);
+        }
+    }
+    if(hurt)oval(6,-54,4,3,ink);
+    else {oval(6,-55,8,2.4,0x823e34);oval(6,-56,8,2.1,skin);line(11,-54,14,-56,1.4,0x823e34);}
+    for(int s:{-1,1}){
+        poly(0x754028,{{6,-61},{6+7.f*s,-61},{6+12.f*s,-54},{6+5.f*s,-57},{6,-57}});
+        line(6+s*2,-60,6+s*8,-57.7f,1.2,0xcb8d51);
+    }
+    oval(6,-62,4.7,3.1,0xc67355);oval(6,-63.5,4.1,3.3,0xf29a76);
+    oval(5,-64.5,1.8,1,0xffceac);
+}
+void actor(int k,float x,float y,float size,int dir,float walk,float punch,float lift,bool hurt=false,bool pose=false,bool away=false){
+    auto f=roles[k];
+    Transform old=tr;
+    tr={old.x+x,old.y+y,size,float(dir)};
+    C skin[]={0xffb676,0xb97047,0xe68c58,0xffc493,0xd18c60,0xeb9561,0x99512e,0xffbd96,0xf5b576,0xc17a51,0xf7a47d};
+    static_assert(std::size(skin)==castSize);
+    C sc=skin[k],hair=k==0?0x713421:k==2?0x632441:k==5?0xa33032:k==7?0x844425:k==8?0x9898ae:0x372535;
+    float bob=sin(t*5+k)*1.3f-abs(walk)*2;
+    for(int s:{-1,1}){
+        float foot=s*(10+walk*7),fy=-6-abs(lift)*4-max(0.f,s*walk)*7;
+        line(s*7,-26,foot,fy,14,ink);
+        line(s*7,-26,foot,fy,8,0x42466a);
+        disc(foot+2,fy,10,5,ink,1);box(foot-6,fy+2,17,2,milk);
+    }
+    tr.y+=bob*size;
+    float bx=-23-punch*5,by=-31+walk*5-lift*10;
+    if(k==devId){bx=-35-punch*4;by=pose?-50:-34-lift*5;}
+    line(-12,-44,bx,by,14,ink);line(-12,-44,bx,by,9,f.shade);disc(bx,by,6,7,sc);
+    disc(0,-36,18,19,f.shade,3);oval(2,-39,16,15,f.color);
+    box(-16,-28,32,5,ink);box(0,-28,7,4,gold);
+    if(k==1||k==2||k==6||k==8){
+        box(-10,-50,5,22,milk);box(9,-50,5,22,milk);box(-16,-35,32,4,gold);
+    } else if(k==3){
+        poly(milk,{{-9,-52},{14,-51},{5,-31}});poly(red,{{4,-49},{9,-35},{4,-30},{1,-36}});
+    } else {box(-12,-43,12,8,milk);box(-10,-41,8,3,red);}
+    if(k==devId){disc(0,-36,18,19,0x252739,3);oval(2,-39,16,15,0x343649);}
+    float reach=pose?8:punch*30;
+    float hx=24+reach,hy=(pose?-56:-36)-punch*6-lift*9-walk*3;
+    line(12,-44,hx,hy,16,ink);line(12,-44,hx,hy,11,f.color);
+    line(17,-44,hx,hy,5,f.shade);
+    tr.y+=size*(hurt?-4:0);
+    if(k==2||k==5||k==7||k==9){
+        disc(-23,-77,14,17,hair);disc(-29,-85,8,10,hair);
+        line(-24,-83,-15,-69,5,gold);
+    }
+    if(k==devId)developerHead(sc,hurt);
+    else{
+    disc(-2,-71,24,23,hair,2.5);
+    disc(-22,-64,6,7,sc);
+    disc(2,-68,22,21,sc,2.6f);
+    oval(8,-66,17,15,k>=4?sc:k==1?0xd38856:k==2?0xffab68:0xffcb92);
+    }
+    if(k==4){
+        for(int j=0;j<5;j++)disc(-17+j*8,-85-(j%2)*4,8,8,ink,1);
+        disc(-20,-70,8,11,f.color);line(-20,-66,-12,-56,3,ink);disc(-9,-56,4,2,pale,1);
+    }
+    if(k==5||k==7){
+        disc(-10,-91,12,10,hair);
+        for(int j=0;j<4;j++)oval(-16+j*9,-84,9,6,hair);
+        line(-22,-81,-11,-94,4,k==5?gold:f.color);disc(-22,-58,3,4,gold,1);
+        if(k==5)poly(gold,{{-18,-87},{-36,-92},{-27,-77}});
+    }
+    if(k==6||k==9){
+        disc(-1,-86,23,12,k==6?red:f.shade);
+        box(k==6?-24:-34,-86,57,7,ink);box(k==6?-22:-32,-85,53,4,f.color);
+        if(k==6){oval(5,-54,16,7,ink);oval(6,-56,8,3,milk);}
+        else for(int j=0;j<3;j++)poly(hair,{{-16.f+j*9,-80},{-9.f+j*9,-74},{-3.f+j*9,-81}});
+    }
+    if(k==8){
+        oval(1,-87,23,8,hair);disc(-20,-74,8,12,red);
+        for(int j=0;j<4;j++)line(1,-89,7+j*4,-99+j,5,hair);
+        oval(7,-58,12,4,hair);
+    }
+    if(k==0){
+        for(int i=0;i<4;i++) poly(hair,{{-23.f+i*10,-81},{-29.f+i*10,-98.f-i%2*4},{-4.f+i*10,-84}});
+        poly(hair,{{-21,-73},{-15,-87},{17,-88},{-3,-82}});
+        oval(5,-54,11,6,hair);oval(7,-56,8,3,milk);
+    }
+    if(k==1){
+        oval(3,-56,19,11,ink);oval(7,-56,10,4,milk);
+        disc(-2,-84,24,15,gold,2.5f);box(-26,-86,50,6,0xf19623);
+        box(-5,-100,9,16,ink);box(-3,-99,5,15,0xffef76);
+        box(-28,-85,59,8,ink);box(-26,-83,55,4,gold);
+    }
+    if(k==2){
+        oval(-13,-80,10,13,hair);
+        disc(-2,-86,23,10,f.color); box(-24,-85,55,7,ink);box(-22,-84,51,4,f.color);
+        envelope(0,-90,10);disc(-23,-60,3,3,gold,1);
+    }
+    if(k==3){
+        poly(ink,{{-22,-70},{-25,-91},{-9,-87},{23,-99},{20,-83},{-13,-80}});
+        line(-10,-85,17,-92,2,pale);
+    }
+    if(k!=devId){
+    for(int j:{0,1}){
+        float ex=-4+j*19,ey=-69;
+        if(hurt){
+            line(ex-4,ey-4,ex+4,ey+4,3,ink);line(ex+4,ey-4,ex-4,ey+4,3,ink);
+        } else {
+            if(k==4||k==7)disc(ex,ey,7,7,milk);
+            else if(k==3) {box(ex-9,ey-7,18,14,ink);box(ex-7,ey-5,14,10,milk);}
+            else oval(ex,ey,7,6,milk);
+            oval(ex+2,ey,3,5,ink);oval(ex+3,ey-2,1.3,1.3,milk);
+            line(ex-7,ey-9+j*4,ex+6,ey-5-j*4,3,ink);
+        }
+    }
+    if(k==3){line(-23,-72,-10,-70,3,ink);box(4,-71,4,3,ink);}
+    if(hurt) oval(6,-55,5,6,ink);
+    else if(k==2||k==3||k>=4) {line(1,-55,13,-57,3,ink);line(12,-56,15,-59,2,ink);}
+    if(k==0||k==1) {oval(2,-60,7,3,hair);oval(13,-60,7,3,hair);}
+    }
+    if(k==devId){
+        if(!away){
+            pcMouse(bx-1,by-7,0xff426d,true);pcMouse(hx+5,hy-6,0x37ffe2,true);
+        }
+        disc(bx+4,by+3,5,5,sc);
+    }else tool(k,hx+4,hy-2,pose?.42f:.28f+punch*1.32f);
+    if(k!=devId)oval(7,-63,4,3,sc);
+    disc(hx-3,hy+3,6,6,sc);
+    line(hx-5,hy+2,hx-1,hy+2,1.5,ink);
+    tr=old;
+}

@@ -1,0 +1,196 @@
+#pragma once
+#include "welten.hpp"
+void hall(){
+    box(-40,-40,1360,800,0x243450);
+    for(int i=0;i<7;i++){
+        float x=i*212-95;
+        box(x,50,203,286,0x517596);
+        for(int j=0;j<5;j++){
+            box(x+6,53+j*55,191,51,0x709ab4+j*0x040505);
+            box(x+99,53+j*55,5,51,0x507491);
+        }
+        poly(0xfffbc3,{{x+42,54},{x+92,54},{x+15,202},{x,202},{x,150}},28);
+        box(x-8,20,13,390,0x324967);box(x-8,25,3,385,0x517695);
+        line(x,42,x+210,140,11,0x304362);
+        box(x+27,62,145,12,ink);box(x+30,70,139,6,0xc0feff);
+        box(x+24,69,150,12,milk,42);
+        poly(0xe4ffff,{{x+30,77},{x+167,77},{x+215,238},{x-30,238}},18);
+    }
+    for(int i=0;i<20;i++){
+        float h=20+(i*47)%74;
+        box(i*70-30,341-h,68,h,0x547896);
+        for(int j=0;j<3;j++)box(i*70-21+j*16,347-h,10,7,0x88afbe);
+    }
+    box(-20,122,1340,16,0x263953);box(-20,125,1340,8,0xda893b);
+    box(-20,125,1340,3,0xffcf6b);
+    for(int i=0;i<3;i++){
+        float x=std::fmod(t*59+i*550,1550.f)-125;
+        box(x,132,52,10,0x2c425c);
+        for(int j:{0,1})line(x+7+j*36,141,x+1+j*49,190,3,0x344961);
+        box(x-10,187,78,43,0x985e49);box(x-6,189,70,36,0xd39861);
+        box(x+19,189,13,36,0xecc084);box(x-2,207,18,12,0xffddaa);
+    }
+    box(-20,330,1320,305,0x344967);
+    for(int j=0;j<9;j++){
+        float x=j*160-30;
+        box(x,341,147,156,0x456082);box(x+5,343,135,9,0x6081a2);
+        for(int y=0;y<5;y++)box(x+24,377+y*7,90,3,0x2b405e);
+        box(x,466,147,9,0x7993a7);
+    }
+    for(int s:{0,1}){
+        float x=s?1134:-29;
+        box(x,253,180,302,0x22334c);box(x+6,260,168,287,0x536e91);
+        box(x+26,241,129,20,0x344764);box(x+32,239,117,6,0xf6a947);
+        box(x+18,285,144,75,0x1e293e);box(x+28,294,124,56,0x2e596e);
+        for(int i=0;i<6;i++)box(x+36+i*19,303,9,8,(i+int(t*4))%3?0x61d7bd:0xffae35);
+        label(s?"KUV 02":"KUV 01",x+90,333,23,0xa0e3db);
+        box(x+13,390,155,81,ink);
+        for(int j=0;j<3;j++){
+            float pos=std::fmod(t*112+j*55,165.f);
+            box(x+12+pos,413,17,34,0xb5c6cc);
+        }
+        box(x+8,461,166,19,0x869ba4);
+        for(int j=0;j<7;j++)oval(x+21+j*22,470,8,8,0x374662);
+        for(int j=0;j<5;j++)box(x+30,493+j*8,121,5,0x243854);
+    }
+    box(-40,553,1360,190,0x19283f);
+    for(int x=-80;x<1400;x+=110)line(x,566,x*1.6f-384,730,4,0x33465d);
+    for(int y:{580,620,684})box(-40,y,1400,4,0x33465d);
+    for(int x:{230,454,794,1018}){
+        box(x,558,40,114,ink);box(x+6,558,28,114,0x354763);
+        line(x+17,573,x+(x<640?86:-52),646,14,ink);
+    }
+    box(538,107,204,62,ink);box(543,112,194,52,0xffc539);
+    label("E-POST",640,137,46,ink,0,-3);
+    for(int j=1;j<=3;j++){
+        auto d=decks[j];
+        box(d.x+8,d.y+13,d.w-16,23,ink);
+        box(d.x+13,d.y+14,d.w-26,15,0x466278);
+        for(int i=0;i<6;i++)box(d.x+19+i*31,d.y+19,20,6,0x172b3c);
+        box(d.x-3,d.y-2,d.w+6,19,ink);box(d.x,d.y,d.w,13,gold);box(d.x,d.y,d.w,4,milk);
+        for(int i=0;i<7;i++)stripe(d.x+6+i*30,d.y+4,11,9,0xc17a22,5);
+    }
+    box(164,531,952,55,ink);box(170,537,940,6,0xeefffa);
+    box(170,568,940,12,gold);
+    for(int j=0;j<31;j++){
+        float x=188+30*j,a=t*4*belt();
+        oval(x,555,11,11,0x6a8498);line(x-8*cos(a),555-8*sin(a),x+8*cos(a),555+8*sin(a),4,0x334868);
+        stripe(x-13,568,14,12,ink,9);
+    }
+    for(int j=0;j<22;j++){
+        float x=181+std::fmod(940+42*j+belt()*std::fmod(t*38,924.f),924.f);
+        box(x,536,7,7,0x647486);
+    }
+    for(int j:{0,1}){
+        float x=j?1101:180;
+        disc(x,556,22,22,0xffba24,4);disc(x,556,14,14,0x465b70);
+        poly(milk,{{x+10*belt(),556},{x-6*belt(),547},{x-6*belt(),565}});
+    }
+}
+void drawItem(){
+    float x=drop.x,y=drop.y+sin(t*5)*5;
+    star(x,y,36,gold,9,t);disc(x,y,21,21,ink);
+    switch(drop.id){
+        case 0:tool(0,x,y+5,0);break;
+        case 1:for(int i=0;i<3;i++)oval(x,y+6-i*6,14,6,i==1?0x64c548:0xffc172);break;
+        case 2:box(x-12,y-11,24,24,gold);box(x-4,y-12,8,13,ink);box(x-12,y+5,24,4,milk);break;
+        case 3:box(x-7,y-14,14,28,0x38bfff);star(x,y,10,milk,5);break;
+        case 4:box(x-12,y-13,24,26,milk);box(x-8,y-3,16,6,red);box(x-3,y-8,6,16,red);break;
+        case 5:box(x-6,y,6,13,red);poly(milk,{{x-13,y-6},{x+12,y-13},{x+12,y+8},{x-13,y+2}});break;
+        case 6:box(x-11,y-11,5,18,red);box(x-11,y+4,25,4,red);for(int j:{-8,9})oval(x+j,y+10,3,3,milk);break;
+        case 7:envelope(x,y,30,gold);break;
+        case 8:envelope(x-3,y-4,24);envelope(x+4,y+4,24);break;
+        case 9:box(x-7,y-10,14,24,red);box(x-7,y-2,14,8,milk);box(x-11,y-14,15,4,pale);break;
+    }
+    poster(items[drop.id],x,y-42,18,milk,-4,2);
+}
+void drawRound(){
+    Transform origin{shake*sin(t*93)*.6f,shake*cos(t*72)*.44f};
+    tr=origin;
+    if(stage)room();else hall();
+    stageObjects();
+    if(drop.id>=0)drawItem();
+    for(auto& s:shots){
+        if(s.kind==8||s.kind==9){
+            auto& a=p[s.owner];float x=a.x+(s.kind==8?-32:32),y=a.y-40;
+            C tint=s.kind==8?0xff426d:0x37ffe2;
+            float lastX=x,lastY=y;
+            for(int j=1;j<=12;j++){
+                float u=j/12.f,X=x+(s.x-x)*u,Y=y+(s.y-y)*u+sin(u*tau*.5f)*19;
+                line(lastX,lastY,X,Y,5,ink);line(lastX,lastY,X,Y,2,tint);
+                lastX=X;lastY=Y;
+            }
+            Transform old=tr;tr={old.x+s.x,old.y+s.y,1.3f,1};pcMouse(0,0,tint,false);tr=old;
+        }
+        else if(s.kind==2)for(int j=0;j<4;j++)box(s.x-23,s.y-j*6,46,5,milk);
+        else if(s.kind==3) {box(s.x-23,s.y-18,46,36,ink);label("404",s.x,s.y,23,0x68ffbb);}
+        else if(s.kind==4)parcel(s.x,s.y,19);
+        else if(s.kind==5)disc(s.x,s.y,12,12,s.vy==0?gold:s.vy<0?0xff3388:0x55ccff);
+        else if(s.kind==6)star(s.x,s.y,42,red,9,t*8);
+        else {line(s.x-s.vx*.085f,s.y,s.x,s.y,6,gold);envelope(s.x,s.y,39,s.kind==7?gold:milk);}
+    }
+    for(int i=0;i<4;i++)if(active(i)){
+        auto& f=p[i];float x=f.x,y=f.y;
+        if(f.ground>=0)oval(x,y-1,39,6,ink,130);
+        if(f.guarding){oval(x,y-50,60,65,tags[i],130);oval(x,y-50,55,60,ink,70);}
+        if(f.move==3||f.move==5||f.move==6||f.move==8){
+            float d=f.move==3?107.f:f.move==5?max(1,15-f.attack)*13.f:max(1,24-f.attack)*17.f;
+            if(f.move==8)d=94;
+            oval(x,y-43,d,69,f.move==6?roles[f.k].color:gold,94);
+            for(int j=0;j<10;j++){
+                float a=t*16+j*tau/10;
+                line(x+d*cos(a),y-43+69*sin(a),x+d*cos(a+.37f),y-43+69*sin(a+.37f),5,milk);
+            }
+        }
+        if(f.move==2||f.roll)for(int j=0;j<6;j++)line(x,y-17-j*10,x-sign(f.vx)*(54+j%3*13),y-17-j*10,5,tags[i]);
+        if(f.inv>12)star(x,y-48,67,(frame/5)%2?milk:gold,12,t*3);
+        float walk=f.ground<0?.45f:abs(f.vx)>80?sin(t*24):0;
+        bool away=f.k==devId&&std::any_of(shots.begin(),shots.end(),[i](const Missile& m){return m.owner==i&&m.kind>=8;});
+        actor(f.k,x,y,f.roll?.6f:1.f,f.face,walk,f.attack?1:0,f.ground<0,f.stun>0,false,away);
+        if(f.move==1&&f.attack>4)star(x+74*f.face,y-45,17,gold,6);
+        if(f.charge)star(x+41*f.face,y-41,9+f.charge*.6f,gold,8,t*10);
+        if(f.move==14||f.move==15)star(x+80*f.face,y-45,36,f.move==15?red:milk,7,t);
+        if(f.glitch)poster("OFFLINE",x,y-100,15,red,0,2);
+        float yy=clamp(y-126,43.f,585.f),xx=clamp(x,30.f,1250.f);
+        poly(ink,{{xx-9,yy+11},{xx+9,yy+11},{xx,yy+20}});
+        stripe(xx-25,yy-14,44,28,ink,6);stripe(xx-22,yy-11,38,22,tags[i],6);
+        label("P"+to_string(i+1),xx,yy,16,ink,1);
+    }
+    tr={};
+    for(auto& e:fx){
+        if(e.msg.empty())stripe(e.x,e.y,7,5,e.color,3);
+        else poster(e.msg,clamp(e.x,145.f,1135.f),clamp(e.y,64.f,573.f),26,e.color,-6,2);
+    }
+    box(0,615,1280,105,ink);box(0,615,1280,4,0x465675);
+    int n=0,j=0;for(auto& f:p)n+=f.mode!=0;
+    for(int i=0;i<4;i++)if(p[i].mode){
+        auto& f=p[i];auto role=roles[f.k];
+        float x=640+(j++-n*.5f)*315+10;
+        C c=f.hp?tags[i]:0x737585;
+        stripe(x,628,282,78,c,14); stripe(x+7,633,270,68,ink,12);
+        actor(f.k,x+41,699,.64f,1,0,0,0,!f.hp);
+        label("P"+to_string(i+1)+"  "+role.name,x+124,650,21,c);
+        if(rule==Clocked||rule==Collect)label(to_string(run.stats[i].points)+(rule==Clocked?" Pkt.":" Porto"),x+124,677,18,milk,1);
+        else if(rule==Practice||rule==Targets)label(to_string(run.stats[i].hits)+" Treffer",x+124,677,15,pale,1);
+        else if(f.hp)for(int h=0;h<f.hp;h++)envelope(x+91+min(31,83/max(1,f.hp-1))*h,678,f.hp>3?15:22,c);
+        else label("FEIERABEND",x+124,680,16,pale);
+        label(f.wait&&f.hp?"...":f.hp?to_string(f.stress)+"%":"AUS",x+219,664,43,f.stress>=100?red:milk,0,0,94);
+        if(f.hp){
+            box(x+79,693,178,5,0x3e4563);box(x+79,693,1.78f*f.super,5,gold);
+            if(!f.cd)oval(x+262,648,4,4,c);
+            if(rule==Teams)label(team(i)?"B":"A",x+22,642,19,team(i)?0x52cff5:red);
+            if(f.super==100&&f.buff<0)poster("FINALE!",x+147,602,21,gold,-3,2);
+        }
+        if(f.buff>=0)poster(items[f.buff],x+150,601,18,gold,0,2);
+    }
+    scoreboard();
+    if(evTime>0 && evTime>205){
+        stripe(393,0,480,76,ink,13);label(events[ev],640,24,30,gold);label(eventInfo[ev],640,57,17,milk,1);
+    }
+    if(frame<=29)poster(frame>0?"LOS!":to_string(1-frame/50),640,345,123,gold,-7,7);
+    if(frame<0)poster(opt.rule==Tour?orders[chapter]:goals[rule],640,553,24,milk,-2,3);
+    if(scene==Replay){
+        float progress=online::client()?online::replayPercent*.01f:float(playback)/max(1,int(film.size()*3));
+        box(0,713,1280.f*progress,7,gold);
+    }
+}

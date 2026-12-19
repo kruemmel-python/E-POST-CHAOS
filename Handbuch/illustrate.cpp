@@ -1,0 +1,97 @@
+#define main original_entry_point
+#include "KR_BUILD/kr_cpp.cpp"
+#undef main
+SDL_Surface* paper;
+void canvas(int w,int h,float z=1){
+    if(r){clearText();SDL_DestroyRenderer(r);SDL_DestroySurface(paper);}
+    paper=SDL_CreateSurface(w,h,SDL_PIXELFORMAT_ARGB8888);
+    r=SDL_CreateSoftwareRenderer(paper);
+    SDL_SetRenderDrawBlendMode(r,SDL_BLENDMODE_BLEND);SDL_SetRenderScale(r,z,z);tr={};
+}
+void wipe(){SDL_SetRenderDrawColor(r,0,0,0,0);SDL_RenderClear(r);tr={};}
+void save(string name){
+    flush();SDL_RenderPresent(r);
+    if(!SDL_SavePNG(paper,("art/"+name+".png").c_str())){std::cerr<<SDL_GetError();exit(5);}
+}
+void screen(string name){render();save(name);}
+void setRound(int level,int game,int one,int two,int n=2){
+    opt={};opt.rule=game;opt.stage=level;slot[0]=one;slot[1]=two;
+    mode[0]=1;mode[1]=3;mode[2]=mode[3]=n>2?3:0;
+    begin();t=1.6f;frame=394;
+    p[0].x=438;p[1].x=860;p[0].stress=42;p[1].stress=118;
+    p[0].super=68;p[1].super=38;
+    if(!timed()&&rule!=Practice)p[0].hp=2;
+}
+int main(){
+    SDL_Init(0);t=.64f;
+    canvas(900,836);
+    for(int k=0;k<castSize;k++){
+        wipe();actor(k,k==devId?450:376,795,k==devId?7.1f:7.35f,1,0,0,0,false,true);save("f"+to_string(k));
+        wipe();actor(k,298,787,6.65f,1,.95f,1,1);save("a"+to_string(k));
+    }
+    canvas(432,432,5);t=0;
+    for(int j=0;j<10;j++){wipe();tr={143,143};drop={-100,-100,j,300};drawItem();save("i"+to_string(j));}
+    canvas(1600,1120,5);wipe();run.chief.x=160;run.chief.y=121;t=2;drawChief();save("boss");
+    canvas(2560,1440,2);
+    t=.4;screen("lobby");
+    SDL_SetHintWithPriority(SDL_HINT_AUDIO_DRIVER,"dummy",SDL_HINT_OVERRIDE);
+    if(!SDL_InitSubSystem(SDL_INIT_AUDIO)||!SDL_GetCurrentAudioDriver()||string(SDL_GetCurrentAudioDriver())!="dummy")return 11;
+    settings::open();settings::draft.automatic=true;settings::row=3;
+    settings::preview::record();
+    voice::Frame sample{};
+    for(int i=0;i<voice::samples;i++)sample[i]=Sint16(1500*sin(tau*150*i/voice::rate)+1200*sin(tau*450*i/voice::rate));
+    for(int j=0;j<175;j++)settings::preview::consume(sample);
+    screen("settings");settings::close();
+    bindings::open();bindings::row=2;bindings::draft[2]=SDL_SCANCODE_SPACE;screen("keys");bindings::visible=false;
+    biography=true;screen("info");research=true;screen("research");research=biography=false;
+    slot[0]=devId;screen("ralf");slot[0]=0;
+    page=1;opt.rule=Collect;opt.stage=2;screen("rules");page=0;
+    online::show();screen("online");
+    online::state=online::Hosting;online::localIPs="192.0.2.24";online::code="58391426";
+    online::message="Raum geöffnet. Teile IPv4 und Code mit deinen Gästen.";screen("host");
+    online::state=online::Off;online::address="192.0.2.24";online::focus=3;online::message="";screen("join");
+    online::panel=false;online::state=online::Guest;online::seat=1;cursor=1;mode[1]=8;slot[1]=5;screen("guest");
+    online::panel=true;online::address="192.0.2.24";mode[2]=mode[3]=8;
+    voice::players[0].activeUntil=SDL_GetTicks()+10000;
+    voice::automatic=true;voice::players[2].silenced=true;screen("chat");
+    voice::reset();online::panel=false;mode[2]=mode[3]=0;
+    online::state=online::Off;cursor=0;mode[1]=3;slot[1]=1;
+    page=2;workshop[1]={186,285,422};workshop[2]={710,329,386};workshop[3]={455,239,270};deck=2;screen("build");page=0;
+    setRound(6,Classic,3,7);screen("own");
+    for(int i=0;i<6;i++){
+        setRound(i,Classic,(i+2)%10,(i+4)%10);
+        p[0].x=382;p[1].x=924;p[1].y=decks[2].y;p[1].ground=2;
+        drop={644, decks[3].y-34,i,300};screen("map"+to_string(i));
+    }
+    setRound(2,Classic,devId,1);p[0].x=640;p[1].x=930;
+    Keys none[4]{};movePlayer(0,{0,false,false,true});
+    for(int j=0;j<16;j++)tick(none);screen("mice");
+    setRound(0,Classic,0,1);p[1].hp=3;drop={640,257,7,320};screen("hud");
+    setRound(0,Classic,0,1);p[0].x=578;p[1].x=651;p[0].stress=p[1].stress=0;
+    p[0].super=p[1].super=0;p[0].hp=3;
+    movePlayer(0,{0,false,true});for(int k=0;k<4;k++)movePlayer(0,{});screen("hit");
+    Keys idle[4]{};
+    for(int k=0;k<11;k++)tick(idle);screen("launch");
+    setRound(3,Classic,2,6);p[0].x=570;p[1].x=856;
+    p[0].guarding=true;screen("guard");p[0].guarding=false;p[0].charge=43;screen("charge");
+    p[0].charge=0;p[1].x=625;movePlayer(0,{0,false,true,false,true});for(int k=0;k<6;k++)tick(idle);screen("throw");
+    setRound(2,Classic,7,5);p[0].x=636;p[0].super=100;screen("ready");
+    movePlayer(0,{0,false,false,true});for(int i=0;i<14;i++)tick(idle);screen("final");
+    setRound(4,Classic,devId,8);p[0].x=575;p[0].roll=12;p[0].vx=540;screen("roll");
+    setRound(0,Classic,devId,2);p[0].x=84;p[0].y=552;p[0].ground=-1;screen("edge");
+    movePlayer(0,{1,false,false,true});for(int k=0;k<15;k++)movePlayer(0,{1});screen("back");
+    setRound(2,Collect,9,7);run.stats[0].points=6;run.stats[1].points=9;
+    run.coins={{692,361,140},{867,313,200},{535,490,450}};screen("coins");
+    setRound(5,Teams,3,4,4);slot[2]=5;slot[3]=9;p[2].k=5;p[3].k=9;
+    p[0].x=332;p[1].x=925;p[2].x=525;p[3].x=756;screen("team");
+    setRound(1,Practice,5,8);screen("training");
+    setRound(3,Targets,2,0);run.count=4;positionTarget();screen("target");
+    setRound(5,Chief,8,7);p[0].x=348;p[1].x=963;
+    for(int j=0;j<3;j++){auto& b=run.chief;b.action=j;b.cycle=124;b.aim=330;b.health=324;screen("chief"+to_string(j));}
+    setRound(2,Tour,1,0);chapter=3;begin();frame=-90;screen("tour");
+    chapter=0;setRound(1,Classic,7,6);ev=0;evTime=300;for(int j=0;j<6;j++)shots.push_back({260.f+j*148,150.f+39*j,0,400,-1,50,2});screen("paper");
+    ev=-1;evTime=0;shots.clear();scene=Pause;screen("pausemenu");
+    scene=Lobby;page=3;records={15,28,2,851,4,0,7,587,31};screen("pass");
+    setRound(0,Classic,devId,1);p[1].hp=0;winner=0;scene=Result;run.stats[0].kos=3;run.stats[0].falls=1;run.stats[1].falls=3;run.stats[1].kos=1;screen("result");
+    clearText();SDL_DestroyRenderer(r);SDL_DestroySurface(paper);SDL_Quit();
+}
