@@ -133,8 +133,11 @@ void drawRound(){
         auto& f=p[i];float x=f.x,y=f.y;
         if(f.ground>=0)oval(x,y-1,39,6,ink,130);
         if(f.guarding){oval(x,y-50,60,65,tags[i],130);oval(x,y-50,55,60,ink,70);}
-        if(f.move==3||f.move==5||f.move==6||f.move==8){
-            float d=f.move==3?107.f:f.move==5?max(1,15-f.attack)*13.f:max(1,24-f.attack)*17.f;
+        if(f.move==6&&f.attack>24){
+            oval(x,y-48,62+(42-f.attack)*2,66,roles[f.k].color,84);
+        }
+        if(f.move==3||f.move==5||(f.move==6&&f.k==3&&f.attack<=24)||f.move==8){
+            float d=f.move==3?107.f:f.move==5?max(1,15-f.attack)*13.f:80+max(0,24-f.attack)*16.f;
             if(f.move==8)d=94;
             oval(x,y-43,d,69,f.move==6?roles[f.k].color:gold,94);
             for(int j=0;j<10;j++){
@@ -151,15 +154,18 @@ void drawRound(){
         if(f.charge)star(x+41*f.face,y-41,9+f.charge*.6f,gold,8,t*10);
         if(f.move==14||f.move==15)star(x+80*f.face,y-45,36,f.move==15?red:milk,7,t);
         if(f.glitch)poster("OFFLINE",x,y-100,15,red,0,2);
-        float yy=clamp(y-126,43.f,585.f),xx=clamp(x,30.f,1250.f);
-        poly(ink,{{xx-9,yy+11},{xx+9,yy+11},{xx,yy+20}});
-        stripe(xx-25,yy-14,44,28,ink,6);stripe(xx-22,yy-11,38,22,tags[i],6);
-        label("P"+to_string(i+1),xx,yy,16,ink,1);
     }
     tr={};
+    auto marks=markers();
+    int messages=0;
     for(auto& e:fx){
         if(e.msg.empty())stripe(e.x,e.y,7,5,e.color,3);
-        else poster(e.msg,clamp(e.x,145.f,1135.f),clamp(e.y,64.f,573.f),26,e.color,-6,2);
+        else if(messages<4){
+            float x=clamp(e.x,145.f,1135.f),y=clamp(e.y,154.f,549.f);
+            for(int j=0;j<4;j++)if(active(j)&&abs(x-marks[j].x)<163&&abs(y-marks[j].y)<37)y=marks[j].y+42;
+            if(y<555)label(e.msg,x,y,23,e.color,2,0,270);
+            messages++;
+        }
     }
     box(0,615,1280,105,ink);box(0,615,1280,4,0x465675);
     int n=0,j=0;for(auto& f:p)n+=f.mode!=0;
@@ -181,14 +187,30 @@ void drawRound(){
             if(rule==Teams)label(team(i)?"B":"A",x+22,642,19,team(i)?0x52cff5:red);
             if(f.super==100&&f.buff<0)poster("FINALE!",x+147,602,21,gold,-3,2);
         }
-        if(f.buff>=0)poster(items[f.buff],x+150,601,18,gold,0,2);
+        if(f.move==6&&f.attack>24)label(warning[f.k],x+141,600,17,gold,1,0,274);
+        else if(f.buff>=0)poster(items[f.buff],x+150,601,18,gold,0,2);
     }
     scoreboard();
     if(evTime>0 && evTime>205){
         stripe(393,0,480,76,ink,13);label(events[ev],640,24,30,gold);label(eventInfo[ev],640,57,17,milk,1);
     }
     if(frame<=29)poster(frame>0?"LOS!":to_string(1-frame/50),640,345,123,gold,-7,7);
+    if(frame<0&&rule==Classic&&!onlyBots()){
+        stripe(205,580,870,31,ink);
+        label("Schlag   /   Block + Schlag wirft   /   Zweimal springen   /   Spezial am Rand rettet   /   F1 Hilfe",640,595,17,gold,1,0,821);
+    }
     if(frame<0)poster(opt.rule==Tour?orders[chapter]:goals[rule],640,553,24,milk,-2,3);
+    for(int i=0;i<4;i++)if(active(i)){
+        float xx=marks[i].x,yy=marks[i].y;
+        if(abs(xx-p[i].x)>5||abs(yy-p[i].y+126)>5)
+            line(xx,yy,clamp(p[i].x,0.f,1280.f),clamp(p[i].y-96,42.f,574.f),2,tags[i]);
+    }
+    for(int i=0;i<4;i++)if(active(i)){
+        float xx=marks[i].x,yy=marks[i].y;
+        poly(ink,{{xx-9,yy+11},{xx+9,yy+11},{xx,yy+20}});
+        stripe(xx-25,yy-14,44,28,ink,6);stripe(xx-22,yy-11,38,22,tags[i],6);
+        label("P"+to_string(i+1),xx,yy,16,ink,1);
+    }
     if(scene==Replay){
         float progress=online::client()?online::replayPercent*.01f:float(playback)/max(1,int(film.size()*3));
         box(0,713,1280.f*progress,7,gold);

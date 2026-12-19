@@ -79,6 +79,15 @@ void padChange(SDL_JoystickID id,bool add){
     if(add)for(auto& pad:pads)if(!pad){pad=SDL_OpenGamepad(id);return;}
 }
 SDL_Keycode mapped(int id){
+    if(restartAsk){
+        if(id==SDL_GAMEPAD_BUTTON_WEST)return SDLK_R;
+        if(id==SDL_GAMEPAD_BUTTON_NORTH)return SDLK_N;
+    }
+    if(page==2&&!naming){
+        if(id==SDL_GAMEPAD_BUTTON_BACK)return SDL_Keycode(SDLK_1+(selectedPlan+1)%5);
+        if(id==SDL_GAMEPAD_BUTTON_NORTH)return SDLK_L;
+        if(id==SDL_GAMEPAD_BUTTON_RIGHT_STICK)return SDLK_DELETE;
+    }
     switch(id){
         case SDL_GAMEPAD_BUTTON_DPAD_LEFT:return SDLK_LEFT;
         case SDL_GAMEPAD_BUTTON_DPAD_RIGHT:return SDLK_RIGHT;
@@ -107,6 +116,7 @@ Keys readControls(int m){
 }
 #include "test.hpp"
 #include "netztest.hpp"
+#include "bildtakt.hpp"
 
 int play(){
     SDL_SetAppMetadata("E-POST CHAOS",gameVersion,"de.kr.epostchaos");
@@ -118,7 +128,7 @@ int play(){
     if(!SDL_Init(SDL_INIT_VIDEO|SDL_INIT_GAMEPAD))return 1;
     if(!smoke){
         if(char* dir=SDL_GetPrefPath("KR","EPostChaos")){
-            saveFile=std::filesystem::u8path(dir)/"Stempelpass.txt";SDL_free(dir);readBook();
+            saveFile=std::filesystem::path(reinterpret_cast<const char8_t*>(dir))/"Stempelpass.txt";SDL_free(dir);readBook();
             bindings::file=saveFile.parent_path()/"Tasten.txt";bindings::load();
             settings::file=saveFile.parent_path()/"Optionen.txt";settings::loadProfile();
         }else saveFailed=true;
@@ -148,10 +158,13 @@ int play(){
         speech=false;
         std::ofstream("Audiotest.txt")<<"SAPI "<<(speaker.voice?"OK":"fehlt")<<"  SDL "<<(music&&sound?"OK":"fehlt");
     }
+    FrameClock clock;
+    if(!clock.open())info("Bildausgabe prüfen");
     Uint64 last=SDL_GetTicksNS();
     double lag=0;
     int step=0;
     while(!quit){
+        clock.beforeInput();
         if(smoke&&step==0){
             for(auto key:{SDLK_F12,SDLK_RETURN,SDLK_X,SDLK_F2}){
                 SDL_Event e{};e.type=SDL_EVENT_KEY_DOWN;e.key.key=key;
@@ -180,8 +193,17 @@ int play(){
         while(SDL_PollEvent(&e)){
             switch(e.type){
                 case SDL_EVENT_QUIT:quit=true;break;
+                case SDL_EVENT_WINDOW_DISPLAY_CHANGED:
+                case SDL_EVENT_WINDOW_ENTER_FULLSCREEN:
+                case SDL_EVENT_WINDOW_LEAVE_FULLSCREEN:
+                case SDL_EVENT_DISPLAY_CURRENT_MODE_CHANGED:clock.refresh();break;
+                case SDL_EVENT_RENDER_TARGETS_RESET:discardSkyline();clock.refresh();break;
+                case SDL_EVENT_RENDER_DEVICE_RESET:clearText();clock.refresh();break;
                 case SDL_EVENT_AUDIO_DEVICE_ADDED:case SDL_EVENT_AUDIO_DEVICE_REMOVED:settings::refresh();break;
                 case SDL_EVENT_WINDOW_FOCUS_LOST:settings::preview::stop(true);voice::stop();if(scene==Round&&online::state==online::Off&&!onlyBots())scene=Pause;break;
+                case SDL_EVENT_TEXT_INPUT:
+                    if(naming&&e.text.text&&validName(draftName+e.text.text))draftName+=e.text.text;
+                    break;
                 case SDL_EVENT_KEY_DOWN:
                     if(!e.key.repeat){
                         if(bindings::visible)bindings::key(e.key.key,e.key.scancode);
@@ -227,7 +249,7 @@ int play(){
             Keys guest=local;
             guest.jump&=!previousGuest.jump;guest.hit&=!previousGuest.hit;guest.special&=!previousGuest.special;
             previousGuest=local;
-            if(settings::visible){std::fill_n(keys,4,Keys{});guest={};}
+            if(settings::visible||(!smoke&&SDL_GetKeyboardFocus()!=win)){std::fill_n(keys,4,Keys{});guest={};}
             online::advance(keys,guest);lag-=dt;
         }
         speaker.update();playMusic();render();
@@ -242,8 +264,11 @@ int play(){
             if((step==16&&scene!=Pause)||(step==19&&scene!=Round)||step>21)return 6;
             ++step;
         }
-        SDL_RenderPresent(r);
-        auto used=SDL_GetTicksNS()-now;
+        auto submitted=SDL_GetTicksNS();
+        const bool shown=SDL_RenderPresent(r);
+        auto end=SDL_GetTicksNS();
+        if(shown)clock.presented(now,submitted,end);else clock.refresh();
+        auto used=end-now;
         if(used<8000000)SDL_DelayNS(8000000-used);
     }
     settings::close();online::shutdownNet();

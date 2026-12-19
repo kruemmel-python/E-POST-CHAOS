@@ -1,0 +1,42 @@
+#requires -Version 7.0
+param([Parameter(Mandatory)][string]$Run)
+$ErrorActionPreference='Stop'
+$root=Split-Path -Parent $PSScriptRoot
+$run=(New-Item -ItemType Directory -Force $Run).FullName
+$cache=(New-Item -ItemType Directory -Path (Join-Path "$root/tmp" ('Entpackt-'+[guid]::NewGuid().ToString('N')))).FullName
+$previous=@{}
+foreach($key in 'PATH','APPDATA','RUSTFLAGS','EPOST_TEST','EPOST_NET_TEST','EPOST_WINDOW_TEST'){
+    $previous[$key]=[Environment]::GetEnvironmentVariable($key)
+}
+function Start-PortableTest([string]$exe,[string]$where,[string]$key,[string]$flag){
+    New-Item -ItemType Directory -Force $where | Out-Null
+    [Environment]::SetEnvironmentVariable($key,$flag)
+    try{
+        $p=Start-Process -FilePath $exe -WorkingDirectory $where -WindowStyle Hidden -PassThru
+        if(!$p.WaitForExit(150000)){throw "Zeitlimit $key"}
+        "$key Exit $($p.ExitCode)" | Tee-Object "$run/Fenster.log" -Append
+        if($p.ExitCode -ne 0){throw "$key fehlgeschlagen"}
+    }finally{Remove-Item -LiteralPath "Env:$key" -ErrorAction SilentlyContinue}
+}
+try{
+    $env:APPDATA=$cache
+    foreach($key in 'EPOST_TEST','EPOST_NET_TEST','EPOST_WINDOW_TEST'){Remove-Item -LiteralPath "Env:$key" -ErrorAction SilentlyContinue}
+    $package="$run/EPostChaos-0.8.2-Windows-x64.zip"
+    $deliver=@('EPostChaos.exe','libiconv-2.dll','libiconv-Lizenz.txt','EPostTLS.dll','OpenSSL-Lizenz.txt','SDL3-Lizenz.txt','SDL3.dll','Spielanleitung.pdf','Spielanleitung.txt')
+    $components=$deliver | ForEach-Object {Join-Path "$root/EPostChaos-0.8.2" $_}
+    Compress-Archive -LiteralPath $components -DestinationPath $package
+    Expand-Archive $package -DestinationPath "$cache/Portable"
+    foreach($file in $deliver){
+        if((Get-FileHash "$root/EPostChaos-0.8.2/$file").Hash -ne (Get-FileHash "$cache/Portable/$file").Hash){throw "Paketinhalt $file abweichend"}
+    }
+    $env:PATH="$env:SystemRoot\System32;$env:SystemRoot"
+    Start-PortableTest "$cache/Portable/EPostChaos.exe" "$run/Portabel" EPOST_TEST 1
+    Start-PortableTest "$cache/Portable/EPostChaos.exe" "$run/Portabel" EPOST_WINDOW_TEST 1
+    if(!(Test-Path "$run/Portabel/Fenstertest.png") -or !(Test-Path "$run/Portabel/Audiotest.txt")){throw 'Fensterbeleg fehlt'}
+    & "$root/Netztest.ps1" -Exe "$cache/Portable/EPostChaos.exe" -TestsDir "$run/Portabel/Netz" *> "$run/Portabel/Netz.log"
+    if(!(Select-String -Path "$run/Portabel/Netz.log" -Pattern '240 Antworten TLS 1.3')){throw 'Netzbeleg fehlt'}
+    if((Get-FileHash "$run/Portabel/Produkt.trace").Hash -ne (Get-FileHash "$run/Headless.trace").Hash){throw 'Portables Paket abweichend'}
+    "Portabel geprüft $($deliver.Count) Dateien" | Tee-Object "$run/Fenster.log" -Append
+}finally{
+    foreach($key in $previous.Keys){if($null -eq $previous[$key]){Remove-Item -LiteralPath "Env:$key" -ErrorAction SilentlyContinue}else{[Environment]::SetEnvironmentVariable($key,$previous[$key])}}
+}

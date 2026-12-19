@@ -1,35 +1,43 @@
 #pragma once
+void applyBossHit(int damage){
+    auto& b=run.chief;b.health=max(0,b.health-damage);b.flash=10;
+    burst(b.x,b.y-26,red,"-"+to_string(damage));tone(118,55,.09f);shake=max(shake,5);
+}
+void finishTarget(){
+    burst(run.tx,run.ty,gold,"ERLEDIGT!",22);tone(660,1140,.11f);
+    if(++run.count<10)positionTarget();
+}
 void objectiveHit(int i,float x,float y,float reach,float height,int damage,int& mask){
     if(i<0||(mask&16))return;
     if(rule==Targets&&abs(run.tx-x)<reach+15&&abs(run.ty-y)<height+7){
         mask|=16;
-        burst(run.tx,run.ty,gold,"ERLEDIGT!",22);tone(660,1140,.11f);
-        if(++run.count<10)positionTarget();
+        if(gathering)targetClaimed=true;else finishTarget();
     }
     auto& b=run.chief;
     if(rule==Chief&&!b.flash&&abs(x-b.x)<reach+70&&abs(y-b.y)<height+59){
-        mask|=16;b.health=max(0,b.health-damage);b.flash=7;
+        mask|=16;if(gathering)bossDamage+=damage;else applyBossHit(damage);
         p[i].super=min(100,p[i].super+damage);run.stats[i].hits++;
-        burst(b.x,b.y-26,red,"-"+to_string(damage));tone(118,55,.09f);shake=5;
     }
 }
 void managerAction(){
     auto& b=run.chief;
     if(b.flash)--b.flash;
     b.phase=b.health*2<b.maximum;
-    int speed=b.phase?2:1;
+    int speed=b.cycle<90?2:1;
     b.cycle+=speed;
-    b.x=640+sin(frame*.016f)*282;
+    // Give the chair a wider route and vary how fast it crosses the platforms.
+    b.x=640+sin(frame*.021f+.38f*sin(frame*.033f))*347;
     b.y=427+sin(frame*.041f)*47;
     if(b.cycle>=90&&b.cycle<90+speed){
+        b.cycle=90;
         b.aim=b.x;
         float nearest=10000;
-        for(int i=0;i<4;i++)if(active(i)&&abs(p[i].x-b.x)<nearest){
+        for(int i=0;i<4;i++)if(active(i)&&(abs(p[i].x-b.x)<nearest||(abs(p[i].x-b.x)==nearest&&p[i].x<b.aim))){
             nearest=abs(p[i].x-b.x);b.aim=p[i].x;
         }
         tone(215,675,.16f);
     }
-    if(b.cycle<162)return;
+    if(b.cycle<(b.phase?144:162))return;
     if(b.action==0){
         burst(b.aim,488,red,"ABGELEHNT!",32);shake=13;
         for(int i=0;i<4;i++)if(abs(p[i].x-b.aim)<91)hit(i,sign(p[i].x-b.aim),18,117,true);
@@ -38,12 +46,12 @@ void managerAction(){
     }else{
         for(int d:{-1,1})shots.push_back({b.x,496,490.f*d,0,-1,150,6});
     }
-    tone(121,33,.19f);b.cycle=0;b.action=(b.action+1)%3;
+    tone(121,33,.19f);b.cycle=0;b.action=(b.action+1+rnd(2))%3;
 }
 void fall(int i){
     const string lines[]={"Erfolgreich ausgestempelt.","Zurück an den Absender!","Empfänger nicht angetroffen.","Die Sendung wurde umgeleitet."};
     announcement=lines[(max(0,frame)+i)%4];
-    auto& f=p[i];f.hp--;f.wait=88;
+    auto& f=p[i];f.hp--;f.wait=70;
     auto& s=run.stats[i];s.falls++;
     if(f.credit&&f.last>=0){
         auto& a=run.stats[f.last];a.kos++;
@@ -64,8 +72,8 @@ void objectives(){
         }
         for(auto& c:run.coins){
             c.life--;
-            for(int i=0;i<4;i++)if(active(i)&&abs(p[i].x-c.x)<42&&abs(p[i].y-44-c.y)<55){
-                run.stats[i].points++;c.life=0;tone(700,1070,.07f);burst(c.x,c.y,gold,"+1",4);break;
+            int i=claimant(c.x,c.y,44,55);if(i>=0){
+                run.stats[i].points++;c.life=0;tone(700,1070,.07f);burst(c.x,c.y,gold,"+1",4);
             }
         }
         std::erase_if(run.coins,[](auto c){return c.life<=0;});
@@ -118,7 +126,10 @@ void evaluate(){
         if(rule==Chief&&winner>=0)records.chiefs++;
         if(rule==Targets&&winner==0&&(!records.targetTime||frame<records.targetTime))records.targetTime=frame;
         if(rule==Survival)records.wave=max(records.wave,run.count);
-        if(run.passed&&chapter==5)records.cups++;
+        if(run.passed&&p[0].mode!=3&&p[0].mode!=8){
+            if(chapter==5&&progress.next!=6)records.cups++;
+            if(chapter+1>=progress.next)progress={chapter+1,p[0].k,opt};
+        }
         saveBook();
     }
 }

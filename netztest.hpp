@@ -1,7 +1,15 @@
 #pragma once
+#include "netzprobe.hpp"
 // Runs only on loopback. Each participant uses the production socket pump.
 int networkTest(string job){
     using namespace online;
+    for(string name:{"Pruefhost","Alt","Identitaet","Manuell","Platz","Voll","Messung"})if(name==job){
+        SDL_SetHintWithPriority(SDL_HINT_AUDIO_DRIVER,"dummy",SDL_HINT_OVERRIDE);
+        if(!SDL_Init(SDL_INIT_AUDIO))return 12;
+        std::ofstream report("Netz-"+job+".txt");int code=linkProof(job,report);
+        report<<(code?"FEHLER ":"OK ")<<code<<std::endl;
+        online::shutdownNet();SDL_Quit();return code;
+    }
     if(job!="Host"&&job!="Gast1"&&job!="Gast2"&&job!="Gast3"&&job!="Abweisung")return 7;
     SDL_SetHintWithPriority(SDL_HINT_AUDIO_DRIVER,"dummy",SDL_HINT_OVERRIDE);
     if(!SDL_Init(SDL_INIT_AUDIO)||!SDL_GetCurrentAudioDriver()||string(SDL_GetCurrentAudioDriver())!="dummy")return 11;
@@ -13,10 +21,10 @@ int networkTest(string job){
     bool master=job=="Host",bad=job=="Abweisung";
     if(master){
         if(!startHost(true)) {out<<message;return 8;}
-        std::ofstream("Raum.tmp")<<code;
+        std::ofstream("Raum.tmp")<<invitation();
         out<<"Loopback bereit"<<std::endl;
     }else{
-        address="127.0.0.1";std::ifstream("Raum.tmp")>>code;
+        string raw;std::ifstream("Raum.tmp")>>raw;if(!parseInvite(raw))return 9;
         if(bad)code="00000000";
         if(!join()){out<<message;return 9;}
     }
@@ -50,7 +58,9 @@ int networkTest(string job){
         if(master){
             if(phase==0&&people()==3&&slot[1]==5&&slot[2]==6&&slot[3]==7){
                 opt.rule=Classic;opt.stage=6;opt.lives=1;opt.frequency=0;opt.chaos=false;
-                workshop[1].w=175;startMatch();frame=2;p[0].x=632;p[1].x=680;
+                workshop[1].w=175;startMatch();frame=2;
+                // The scripted punch needs a common surface irrespective of the four-way spawn draw.
+                for(int j:{0,1}){p[j].x=j?680:632;p[j].y=535;p[j].ground=0;p[j].face=j?-1:1;}
                 out<<"3 Gaeste und Figurenwahl OK"<<std::endl;phase=1;
             }else if(phase==1){
                 hitSeen|=p[0].stress>=12;
@@ -78,7 +88,7 @@ int networkTest(string job){
             }
         }else if(state==Guest){
             if(bad)break;
-            if(!sent){selectRole(seat+4);sent=true;out<<"Platz P"<<seat+1<<std::endl;}
+            if(!sent){out<<"TLS 1.3 "<<transport::protection(server.tls)<<std::endl;selectRole(seat+4);sent=true;out<<"Platz P"<<seat+1<<std::endl;}
             if(scene==Round&&rule==Classic){
                 if(decks[1].w!=175||slot[seat]!=seat+4)break;
                 if(!played){guest.hit=seat==1;guest.jump=seat==2;played=true;}

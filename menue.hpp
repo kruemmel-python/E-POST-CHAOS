@@ -26,7 +26,8 @@ void changeMode(int i,int dir){
     }while(true);
     tone(360,510,.06f);
 }
-void startMatch(bool again=false,bool automatic=false){
+bool restartAsk=false;
+void startMatch(bool again=false,bool automatic=false,bool resume=false){
     if(online::client())return;
     if(!again)cpuShow=automatic;
     int n=0;
@@ -39,14 +40,33 @@ void startMatch(bool again=false,bool automatic=false){
     if(solo(opt.rule)&&!lineup(0)){info("P1 aktivieren oder F6 für KI drücken.");return;}
     if(opt.rule==Teams&&(!(lineup(0)||lineup(2))||!(lineup(1)||lineup(3)))){info("Bitte beide Teams besetzen.");return;}
     if(n<(solo(opt.rule)||opt.rule==Chief?1:2)){info("Bitte weitere Plätze aktivieren!");return;}
-    if(!again)chapter=0;
-    else if(run.passed)chapter=(chapter+1)%6;
+    if(!again&&opt.rule==Tour&&!automatic&&mode[0]!=3&&progress.next&&!resume){
+        restartAsk=true;return;
+    }
+    if(!resume){
+        if(!again)chapter=0;
+        else if(run.passed)chapter=(chapter+1)%6;
+    }
     until=0;begin();
 }
 void choice(int d){
     slot[cursor]=(slot[cursor]+castSize+d)%castSize;tone(530,720,.055f);
 }
 void command(SDL_Keycode k){
+    if(scene==Lobby&&page==2&&naming){planKey(k);return;}
+    if(restartAsk){
+        if(k==SDLK_ESCAPE)restartAsk=false;
+        if(k==SDLK_N){
+            auto old=progress;progress={};saveBook();restartAsk=false;
+            if(saveFailed){progress=old;info("Spielstand konnte nicht gespeichert werden");return;}
+            startMatch();
+        }else if(k==SDLK_RETURN||k==SDLK_R){
+            bool music=opt.music;opt=progress.rules;opt.music=music;
+            slot[0]=progress.hero;chapter=min(5,progress.next-int(k==SDLK_R));
+            restartAsk=false;startMatch(false,false,true);
+        }
+        return;
+    }
     if(bindings::visible){bindings::key(k);return;}
     if(settings::visible){settings::key(k);return;}
     if(k==SDLK_O&&!(online::inRoom()&&bindings::current[bindings::talk]==SDL_SCANCODE_O)&&!help&&!biography&&(online::panel||scene==Pause||(scene==Lobby&&!page))){
@@ -125,6 +145,15 @@ void click(float x,float y,int button){
         settings::open();return;
     }
     if(!online::panel&&!help&&!biography&&scene==Lobby&&!page&&x>=1000&&y>=582&&y<615){command(SDLK_F12);return;}
+    if(restartAsk){
+        if(x>335&&x<945){
+            if(y>=310&&y<368)command(SDLK_RETURN);
+            if(y>=376&&y<434)command(SDLK_R);
+            if(y>=456&&y<509)command(SDLK_N);
+            if(y>=524&&y<580)command(SDLK_ESCAPE);
+        }
+        return;
+    }
     if(online::panel){online::mouse(x,y);return;}
     if(help){help=false;return;}
     if(scene==Lobby&&page==0){
@@ -190,12 +219,21 @@ void sun(){
     }
 }
 void lobby(){
+    if(restartAsk){
+        sun();stripe(136,114,1000,496,ink,10);
+        poster("KARRIERE",640,187,68,gold,-3,3);
+        label(roles[progress.hero].name+"   /   "+difficultyName[progress.rules.difficulty]+(progress.rules.hardTour?"   /   1 LEBEN":""),640,265,24,pale);
+        label("ENTER   Weiter mit "+missions[min(5,progress.next)],640,339,31,gold);
+        label("R   Wiederholen   /   "+missions[progress.next-1],640,406,24,milk);
+        label("N   Fortschritt löschen und neu starten",640,484,22,red);
+        label("ESC   Abbrechen",640,554,20,milk);return;
+    }
     if(biography){drawBiography();return;}
     if(page==1){optionsPage();return;}
     if(page==2){builder();return;}
     if(page==3){passport();return;}
     sun();
-    stripe(-24,22,222,40,ink);label("TAB   SPIELMODI",90,42,16,milk,1);
+    stripe(-24,22,222,40,ink);label("TAB   MENÜ",90,42,16,milk,1);
     stripe(1048,22,260,40,ink);label("O   EINSTELLUNGEN",1166,42,17,milk,1);
     stripe(-24,80,252,48,ink);
     label(online::host()?"F5   HOST  +"+to_string(online::people()):online::client()?"F5   VERBUNDEN":"F5   ONLINE",111,104,20,gold,1);
@@ -211,7 +249,7 @@ void lobby(){
     poster("CHAOS",794,65,108,red,-4,6);
     stripe(428,126,415,39,ink,11);
     if(online::inRoom())online::voiceBar(640,145,396);
-    else label("FEIERABEND ODER ESKALATION!",640,145,22,milk,2);
+    else label("1   FIGUR     /     2   GERÄT     /     3   START",640,145,17,milk,2);
     for(int i=0;i<4;i++){
         float x=48+300*i,y=198+(cursor==i?-7:0);
         auto role=roles[slot[i]];
@@ -225,7 +263,7 @@ void lobby(){
         for(int j=0;j<6;j++)for(int h=0;h<6;h++)oval(x+259-j*11,y+17+h*11,3-j*.4f,3-j*.4f,ink,91);
         actor(slot[i],x+131,y+229,2.08f,1,0,0,0,false,true);
         stripe(x,y,69,41,ink,9);label("P"+to_string(i+1),x+35,y+19,26,tags[i],2);
-        if(!mode[i]||(solo(opt.rule)&&i>0))box(x+6,y+6,272,216,ink,86);
+        if(!mode[i]||(solo(opt.rule)&&i>0))box(x+6,y+6,272,216,ink,178);
         poly(ink,{{x,y+215},{x+284,y+195},{x+284,y+300},{x,y+300}});
         poster(role.name,x+142,y+217,46,milk,-4,3);
         label(role.job+"   /   "+role.special,x+142,y+263,15,c,1,0,251);
@@ -276,7 +314,7 @@ void overlay(){
                 label(id<0?"Stick / Kreuz":bindings::caption(id),536+206*i,312+31*j,18,milk,1,0,188);
             }
         }
-        label("Block + Sprung lässt dich durch Plattformen fallen. Spezial rettet dich am Rand.",640,548,19,gold,1);
+        label("Zweimal springen. Block + Sprung fällt durch. Spezial rettet am Rand.",640,548,19,gold,1);
         label("Volle gelbe Leiste + Spezial = Finale       /       ESC   Zurück",640,600,22,milk,1);
     }else if(scene==Result){
         resultScreen();

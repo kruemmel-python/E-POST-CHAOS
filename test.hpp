@@ -1,4 +1,6 @@
 #pragma once
+#include <psapi.h>
+#include "produkttest.hpp"
 // Headless integration check with actual SDL rendering and fixed-step matches.
 int testGame(){
     SDL_Init(0);
@@ -354,6 +356,7 @@ int testGame(){
         if(music)SDL_DestroyAudioStream(music);
         sound=music=nullptr;
     }
+    productTests(check,snap);
     clearText();SDL_DestroyRenderer(r);SDL_DestroySurface(surface);SDL_Quit();
     return errors?3:0;
 }

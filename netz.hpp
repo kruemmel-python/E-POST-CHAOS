@@ -1,4 +1,6 @@
 #pragma once
+#include <cstring>
+#include "tls.hpp"
 #include "netzbild.hpp"
 #include "sprache.hpp"
 namespace online {
@@ -9,6 +11,23 @@ Status state=Off;
 bool ready=false,panel=false;
 int focus=0;
 string address,code,message,localIPs;
+string roomPin,expectedPin,comparePin;
+bool verified=false;
+int chosenIP=0;
+vector<string> addresses;
+std::deque<Uint64> denied;
+string invitation(){
+    if(addresses.empty()||roomPin.empty())return {};
+    return "EPOST6|"+addresses[chosenIP]+"|47931|"+code+"|"+roomPin;
+}
+bool parseInvite(string value){
+    std::replace(value.begin(),value.end(),'|',' ');
+    std::istringstream input(value);string v,ip,target,number,pin,tail;in_addr test{};
+    if(!(input>>v>>ip>>target>>number>>pin)||input>>tail||v!="EPOST6"||target!="47931"||
+       inet_pton(AF_INET,ip.c_str(),&test)!=1||number.size()!=8||number.find_first_not_of("0123456789")!=string::npos||
+       pin.size()!=64||pin.find_first_not_of("0123456789ABCDEF")!=string::npos)return false;
+    address=ip;code=number;expectedPin=pin;focus=3;message="Ziel prüfen und mit Enter verbinden";return true;
+}
 SOCKET listener=INVALID_SOCKET;
 uint64_t lastUpdate=0;
 Options localOptions;
@@ -28,27 +47,53 @@ struct Link {
     uint64_t heard=0,lastControls=0,voiceWindow=0;
     int voiceCount=0;
     string input,output;
+    void* tls=nullptr;
+    int writing=0;
+    bool secure=false;
+    size_t peakQueue=0;int audioLost=0;
+    bool attach(bool serving){
+        tls=transport::makeLink(s,serving,serving?nullptr:expectedPin.c_str());return tls!=nullptr;
+    }
+    int negotiate(){
+        if(!tls)return -1;
+        if(secure)return 1;
+        if(!comparePin.empty()&&!verified&&!host())return 0;
+        char actual[65]{};
+        int n=transport::handshake(tls,actual,!host()&&verified);
+        if(n==-2&&!host()){comparePin=actual;message="Fingerabdruck unabhängig vergleichen. J bestätigt die Übereinstimmung.";return 0;}
+        if(n>0){secure=true;heard=SDL_GetTicks();}
+        return n;
+    }
     Keys keys;
     bool valid()const{return s!=INVALID_SOCKET;}
-    void reset(){closeFd(s);*this=Link{};}
+    void reset(){if(tls)transport::releaseLink(tls);closeFd(s);*this=Link{};}
     void assign(SOCKET fd){reset();s=fd;heard=SDL_GetTicks();}
     bool sendPending(){
         if(output.empty())return true;
-        int n=send(s,output.data(),int(output.size()),0);
-        if(n==SOCKET_ERROR)return WSAGetLastError()==WSAEWOULDBLOCK;
-        output.erase(0,n);return n!=0;
+        if(!secure)return false;
+        if(!writing)writing=int(output.size());
+        peakQueue=max(peakQueue,output.size());
+        int n=transport::push(tls,output.data(),writing);
+        if(n<0)return false;
+        if(n){output.erase(0,n);writing=0;}
+        return true;
     }
     bool write(const string& body){
-        if(body.empty()||body.size()>maxBody||output.size()>32768)return false;
+        if(!secure||body.empty()||body.size()>maxBody||output.size()>32768)return false;
         output+=char(body.size()&255);output+=char(body.size()>>8);output+=body;
         return sendPending();
     }
     template<class Receive>bool read(Receive receive){
+        if(!secure){
+            int n=negotiate();
+            if(n<=0)return n==0&&SDL_GetTicks()-heard<60000;
+        }
+        if(writing){if(!sendPending())return false;if(writing)return SDL_GetTicks()-heard<10000;}
         char buffer[8192];
         for(int i=0;i<6;i++){
-            int n=recv(s,buffer,sizeof(buffer),0);
-            if(!n)return false;
-            if(n<0){if(WSAGetLastError()!=WSAEWOULDBLOCK)return false;break;}
+            int n=transport::pull(tls,buffer,sizeof(buffer));
+            if(n<0)return false;
+            if(!n)break;
             input.append(buffer,n);
             while(input.size()>=2){
                 size_t len=(unsigned char)input[0]+256u*(unsigned char)input[1];
@@ -69,12 +114,14 @@ bool connected(int i){return inRoom()&&(i==0||mode[i]==remote);}
 void broadcastAudio(int from,const string& body){
     // Only the host assigns a sender. No echo and no backlog behind game traffic.
     string packet=body+char(from);
-    for(auto& peer:peers)if(peer.id>0&&peer.id!=from&&peer.output.empty())peer.write(packet);
+    for(auto& peer:peers)if(peer.id>0&&peer.id!=from){
+        if(peer.output.empty())peer.write(packet);else peer.audioLost++;
+    }
 }
 void sendAudio(const string& body){
     if(settings::visible)return;
     if(host())broadcastAudio(0,body);
-    else if(state==Guest&&server.output.empty())server.write(body);
+    else if(state==Guest){if(server.output.empty())server.write(body);else server.audioLost++;}
 }
 void dropPeer(Link& x){
     if(x.id>0){
@@ -99,6 +146,8 @@ void leave(string reason=""){
         film.clear();fx.clear();shots.clear();
     }
     closeFd(listener);server.reset();for(auto& x:peers)dropPeer(x);
+    if(transport::endRoom)transport::endRoom();
+    roomPin.clear();expectedPin.clear();comparePin.clear();verified=false;addresses.clear();chosenIP=0;denied.clear();
     state=Off;seat=-1;code.clear();message=reason;focus=0;lastUpdate=0;
 }
 bool init(){
@@ -114,7 +163,8 @@ string interfaces(){
             auto& c=cards[i];if(!(c.iiFlags&IFF_UP)||(c.iiFlags&IFF_LOOPBACK))continue;
             char s[INET_ADDRSTRLEN]{};
             if(inet_ntop(AF_INET,&c.iiAddress.AddressIn.sin_addr,s,sizeof(s))){
-                if(!names.empty())names+="   /   ";names+=s;
+                if(!names.empty())names+="   /   ";
+                names+=s;addresses.push_back(s);
             }
         }
     }
@@ -134,15 +184,20 @@ bool startHost(bool loopback=false){
     if(BCryptGenRandom(nullptr,(PUCHAR)&r,sizeof(r),BCRYPT_USE_SYSTEM_PREFERRED_RNG)!=0){
         closeFd(listener);message="Raumcode konnte nicht erzeugt werden.";return false;
     }
+    char digest[65]{};
+    if(!transport::load()||!transport::newRoom(1,digest)){closeFd(listener);message="TLS fehlt oder Zertifikat konnte nicht erstellt werden.";return false;}
+    roomPin=digest;addresses.clear();chosenIP=0;if(loopback)addresses.push_back("127.0.0.1");
     code=to_string(10000000+(r%90000000));state=Hosting;localIPs=loopback?"127.0.0.1":interfaces();
     message="Raum geöffnet. Teile IPv4 und Code mit deinen Gästen.";return true;
 }
 bool join(){
     if(state!=Off||scene!=Lobby||!init())return false;
     sockaddr_in a{};a.sin_family=AF_INET;a.sin_port=htons(port);
-    if(inet_pton(AF_INET,address.c_str(),&a.sin_addr)!=1||code.size()!=8){
+    if(inet_pton(AF_INET,address.c_str(),&a.sin_addr)!=1||code.size()!=8||code.find_first_not_of("0123456789")!=string::npos){
         message="IPv4 und achtstelligen Raumcode prüfen.";return false;
     }
+    if(!transport::load()||!transport::newRoom(0,nullptr)){message="TLS konnte nicht gestartet werden.";return false;}
+    comparePin.clear();verified=false;
     localOptions=opt;std::copy_n(mode,4,localModes);std::copy_n(slot,4,localSlots);
     server.assign(socket(AF_INET,SOCK_STREAM,IPPROTO_TCP));
     if(!configureSocket(server.s)||(connect(server.s,(sockaddr*)&a,sizeof(a))&&WSAGetLastError()!=WSAEWOULDBLOCK)){
@@ -152,7 +207,10 @@ bool join(){
 }
 bool hostMessage(Link& x,const string& body){
     if(x.id<0){
-        if(body!="EPOST5-"+code||scene!=Lobby)return false;
+        auto now=SDL_GetTicks();
+        while(!denied.empty()&&now-denied.front()>30000)denied.pop_front();
+        if(denied.size()>=5||scene!=Lobby)return false;
+        if(body!="EPOST6-"+code){denied.push_back(now);return false;}
         for(int i=1;i<4;i++)if(mode[i]==0||mode[i]==3){
             x.oldMode=mode[i];x.id=i;mode[i]=remote;
             info("Gast auf P"+to_string(i+1)+" verbunden");
@@ -204,20 +262,28 @@ void poll(){
         for(int i=0;i<4;i++){
             SOCKET s=accept(listener,nullptr,nullptr);if(s==INVALID_SOCKET)break;
             auto x=std::find_if(std::begin(peers),std::end(peers),[](auto& a){return !a.valid();});
-            if(x==std::end(peers)||scene!=Lobby||!configureSocket(s))closeFd(s);else x->assign(s);
+            if(x==std::end(peers)||scene!=Lobby||!configureSocket(s))closeFd(s);else {x->assign(s);if(!x->attach(true))x->reset();}
         }
         for(auto& x:peers)if(x.valid()&&!x.read([&](const auto& b){return hostMessage(x,b);}))dropPeer(x);
     }else if(client()){
         if(state==Connecting){
+            if(!server.tls){
             WSAPOLLFD fd{server.s,POLLWRNORM,0};
             int n=WSAPoll(&fd,1,0);
             if(n==0&&SDL_GetTicks()-server.heard<6500)return;
             int err=0,len=sizeof(err);
             if(n<1||!(fd.revents&POLLWRNORM)||getsockopt(server.s,SOL_SOCKET,SO_ERROR,(char*)&err,&len)||err||
-               !server.write("EPOST5-"+code)){
+               !server.attach(false)){
                 leave("Host nicht erreichbar. Adresse und Port prüfen.");panel=true;return;
             }
-            state=Joining;
+            }
+            int n=server.negotiate();
+            if(n<0||SDL_GetTicks()-server.heard>59000){
+                leave("TLS oder Hostidentität ungültig. Version und Einladung prüfen.");panel=true;return;
+            }
+            if(!n)return;
+            if(!server.write("EPOST6-"+code)){leave("TLS-Verbindung beendet.");panel=true;return;}
+            comparePin.clear();state=Joining;
         }
         if(!server.read(clientMessage)){
             leave(state==Guest?"Verbindung beendet.":"Code, Version oder freie Plätze prüfen.");panel=true;

@@ -1,6 +1,7 @@
-param([string]$KR = 'H:\KR-Compiler\release-stage-v4.3.2\KR-Compiler-Windows-x64-v4.3.2',[switch]$Test)
+param([string]$KR = 'H:\KR-Compiler\release-stage-v4.3.2\KR-Compiler-Windows-x64-v4.3.2',[switch]$Test,[string]$OpenSSL='C:\msys64\mingw64',[string]$TestsDir=(Join-Path $PSScriptRoot 'Tests'))
 $ErrorActionPreference = 'Stop'
 $env:PATH = "$KR\toolchain\bin;$env:PATH"
+$env:RUSTFLAGS='-D warnings'
 Push-Location $KR
 try {
     & "$KR\runtime\jdk\bin\java.exe" -cp "$KR\dist\KR-Compiler-IDE.jar" kr.compile.KrCliMain $PSScriptRoot WINDOWS
@@ -9,8 +10,13 @@ try {
 $build = Join-Path $PSScriptRoot 'KR_BUILD'
 $app = Get-ChildItem -LiteralPath $build -Filter 'epostchaos-*.exe' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
 if (!$app) { throw 'EPostChaos.exe fehlt' }
+& "$KR/toolchain/bin/g++.exe" -std=c++20 -Wall -Wextra -Werror -fsyntax-only "-I$PSScriptRoot" "-I$KR/toolchain/include" "$build/kr_cpp.cpp"
+if ($LASTEXITCODE) {throw 'Strikte C++-Prüfung fehlgeschlagen'}
+& "$PSScriptRoot/TLS.ps1" -OpenSSL $OpenSSL -Output $build
+Copy-Item "$KR/toolchain/bin/libiconv-2.dll" "$build/libiconv-2.dll"
+Copy-Item "$PSScriptRoot/libiconv-Lizenz.txt" "$build/libiconv-Lizenz.txt"
 if ($Test) {
-    $folder = New-Item -Path (Join-Path $PSScriptRoot 'Tests') -ItemType Directory -Force
+    $folder = New-Item -Path $TestsDir -ItemType Directory -Force
     $env:EPOST_TEST = '1'
     try {
         $process = Start-Process -FilePath $app.FullName -WorkingDirectory $folder.FullName -PassThru -Wait -WindowStyle Hidden
@@ -18,7 +24,7 @@ if ($Test) {
         if ($process.ExitCode -ne 0) { throw "Test fehlgeschlagen ($($process.ExitCode))" }
     } finally { Remove-Item Env:EPOST_TEST }
 }
-$release = New-Item -ItemType Directory -Force -Path (Join-Path $PSScriptRoot 'EPostChaos-0.7.0')
+$release = New-Item -ItemType Directory -Force -Path (Join-Path $PSScriptRoot 'EPostChaos-0.8.2')
 $manual = Join-Path $PSScriptRoot 'output\pdf\Spielanleitung.pdf'
 if (!(Test-Path -LiteralPath $manual)) { $manual = Join-Path $PSScriptRoot 'Spielanleitung.pdf' }
 if (Test-Path -LiteralPath $manual) {
@@ -31,7 +37,8 @@ Copy-Item -LiteralPath (Join-Path $build 'SDL3.dll') -Destination $release.FullN
 Copy-Item -LiteralPath "$KR\toolchain\licenses\sdl3\LICENSE.txt" -Destination (Join-Path $release.FullName 'SDL3-Lizenz.txt')
 Copy-Item -LiteralPath $app.FullName -Destination (Join-Path $release.FullName 'EPostChaos.exe')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Spielanleitung.txt') -Destination $release.FullName
-foreach ($file in @('SDL3.dll','SDL3-Lizenz.txt','EPostChaos.exe')) {
+foreach ($tls in 'libiconv-2.dll','libiconv-Lizenz.txt','EPostTLS.dll','OpenSSL-Lizenz.txt') {Copy-Item -LiteralPath (Join-Path $build $tls) -Destination $release.FullName}
+foreach ($file in @('libiconv-2.dll','EPostTLS.dll','OpenSSL-Lizenz.txt','SDL3.dll','SDL3-Lizenz.txt','EPostChaos.exe')) {
     $src=Join-Path $release.FullName $file
     $dst=Join-Path $PSScriptRoot $file
     if (!(Test-Path -LiteralPath $dst) -or (Get-FileHash -LiteralPath $src).Hash -ne (Get-FileHash -LiteralPath $dst).Hash) {

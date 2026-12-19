@@ -12,7 +12,7 @@ $oldPath = $env:PATH
 Push-Location $root
 try {
     $env:PATH = "$KR\toolchain\bin;$env:PATH"
-    & "$KR\toolchain\bin\g++.exe" -std=c++20 "-I$root" "-I$root\KR_BUILD" "-I$KR\toolchain\include" Handbuch/illustrate.cpp KR_BUILD/rust_module/target/release/libkr_rust.a "-L$KR\toolchain\lib" -lSDL3 -lgdi32 -luser32 -limm32 -lole32 -loleaut32 -lshell32 -lsetupapi -lversion -lwinmm -lws2_32 -luserenv -lbcrypt -lntdll -o $binary
+    & "$KR\toolchain\bin\g++.exe" -std=c++20 -Wall -Wextra -Werror "-I$root" "-I$root\KR_BUILD" "-I$KR\toolchain\include" Handbuch/illustrate.cpp KR_BUILD/rust_module/target/release/libkr_rust.a "-L$KR\toolchain\lib" -lSDL3 -lgdi32 -luser32 -limm32 -lole32 -loleaut32 -lshell32 -lsetupapi -lversion -lwinmm -lws2_32 -luserenv -lbcrypt -lntdll -o $binary
     if ($LASTEXITCODE) { throw 'Bildgenerator konnte nicht gebaut werden.' }
     $process = Start-Process -FilePath $binary -WorkingDirectory $work -PassThru -Wait -WindowStyle Hidden
     if ($process.ExitCode) { throw 'Illustrationen konnten nicht erstellt werden.' }

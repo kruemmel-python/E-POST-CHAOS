@@ -16,8 +16,31 @@ void skyline(bool night){
             if((a+j+b)%3)box(x+7+a*16,y+12+b*21,10,12,light,(a+b+j)%5==0?130:47);
     }
 }
+void drawBackdrop(){
+    box(-24,-24,1330,800,skies[stage]);
+    if(stage==2||stage==3||stage==5)skyline(stage==2);
+}
+void backdrop(){
+    if(stage!=2&&stage!=3&&stage!=5){drawBackdrop();return;}
+    flush();
+    if(skylineStage!=stage){
+        discardSkyline();
+        // Keep 24 pixels of overscan so the camera can shake without exposing a border.
+        auto target=SDL_GetRenderTarget(r);
+        auto tex=SDL_CreateTexture(r,SDL_PIXELFORMAT_RGBA8888,SDL_TEXTUREACCESS_TARGET,1328,768);
+        if(!tex||!SDL_SetTextureBlendMode(tex,SDL_BLENDMODE_NONE)||!SDL_SetRenderTarget(r,tex)){
+            if(tex)SDL_DestroyTexture(tex);
+            drawBackdrop();return;
+        }
+        auto original=tr;tr={24,24};drawBackdrop();flush();tr=original;
+        SDL_SetRenderTarget(r,target);
+        skylineTexture=tex;skylineStage=stage;
+    }
+    SDL_FRect dst{tr.x-24,tr.y-24,1328,768};
+    if(!SDL_RenderTexture(r,skylineTexture,nullptr,&dst)){discardSkyline();drawBackdrop();}
+}
 void room(){
-    C c=accents[stage];box(-24,-24,1330,800,skies[stage]);
+    C c=accents[stage];backdrop();
     if(stage==1){
         for(int j=0;j<17;j++)for(int a=0;a<7;a++)
             box(j*78,57+a*66,75,63,(j+a)%2?0x629796:0x588c91);
@@ -42,7 +65,6 @@ void room(){
         line(640,149,601,149,6,ink);line(640,149,640,94,5,ink);
         line(640,149,640+54*cos(t),149+54*sin(t),2,red);oval(640,149,6,6,ink);
     }else if(stage==2||stage==5){
-        skyline(stage==2);
         for(int i=0;i<=6;i++){box(i*214-9,0,18,520,ink);box(i*214,0,4,520,0x444361);}
         box(-10,80,1300,11,ink);
         box(-10,416,1300,150,0x28213f);
@@ -67,7 +89,6 @@ void room(){
             for(int i=0;i<5;i++){float x=134+i*224;box(x,359,110,142,0x402c42);box(x+8,366,94,119,0x573449);}
         }
     }else if(stage==3){
-        skyline(false);
         for(int j:{0,1}){
             float x=52+1120*j;
             box(x,80,33,420,ink);box(x+5,84,21,415,0xb45d3f);

@@ -1,6 +1,6 @@
 [project]
 name = "EPostChaos"
-version = "0.7.0"
+version = "0.8.2"
 entry = "main.kr"
 target_type = "gui"
 

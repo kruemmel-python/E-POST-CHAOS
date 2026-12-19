@@ -1,6 +1,16 @@
 #pragma once
 constexpr float dt=1.f/60;
 std::mt19937 rng{17};
+#ifdef EPOST_LAB
+int labPlan=0,labEvents=0;
+std::array<uint64_t,10> labActions{};
+bool reverseOrder=false,labFixedStarts=false;
+#endif
+unsigned roundKey=0,paintSeed=0;
+unsigned scramble(unsigned x){
+    x^=x>>16;x*=0x7feb352dU;x^=x>>15;x*=0x846ca68bU;return x^(x>>16);
+}
+int paint(int n){return int(scramble(++paintSeed)%n);}
 int rnd(int n){return int(rng()%n);}
 int sign(float n){return n<0?-1:1;}
 enum State{Lobby,Round,Pause,Result,Replay};
@@ -18,7 +28,8 @@ struct Fighter {
     float x=0,y=0,vx=0,vy=0;
     int stun=0,inv=0,wait=0,cd=0,attack=0,move=0,mask=0,roll=0,block=0,buff=-1,btime=0;
     int charge=0,strength=0,last=-1,credit=0,super=0,chain=0,combo=0,glitch=0;
-    bool guarding=false,rescue=true;
+    bool guarding=false,rescue=true,respawnGuard=false;
+    unsigned mind=0;int nextThink=0;
     Keys ai;
 };
 struct Missile {float x,y,vx,vy;int owner,life,kind,mask=0;};
@@ -44,63 +55,57 @@ void tone(float from,float end,float sec,float gain=.13f);
 void burst(float x,float y,C color,string msg="",int count=12){
     if(!msg.empty())fx.push_back({x,y-32,0,-70,color,48,msg});
     for(int j=0;j<count;j++){
-        float a=rnd(628)*.01f,v=70+rnd(340);
-        fx.push_back({x,y,cos(a)*v,sin(a)*v-100,j%3?color:milk,12+rnd(22),""});
+        float a=paint(628)*.01f,v=70+paint(340);
+        fx.push_back({x,y,cos(a)*v,sin(a)*v-100,j%3?color:milk,12+paint(22),""});
     }
+}
+std::array<int,4> spawnPoint{0,1,2,3};
+void chooseSpawnPoints(){
+    spawnPoint={0,1,2,3};
+#ifdef EPOST_LAB
+    if(labFixedStarts)return;
+#endif
+    if(opt.rule!=Classic&&opt.rule!=Clocked&&opt.rule!=Collect)return;
+    for(int i=0;i<4;i++)if(!lineup(i))return;
+    // Keep the four physical starts and their respawns together. No draws from the gameplay stream.
+    std::mt19937 draw(roundKey);
+    for(int j=3;j>0;--j)std::swap(spawnPoint[j],spawnPoint[std::uniform_int_distribution<int>(0,j)(draw)]);
 }
 void spawn(int i,bool first){
     auto& f=p[i]; int life=first?opt.lives:f.hp,m=lineup(i),k=slot[i];
     int meter=first?0:f.super;
     int initial=life;setupPlayer(i,m,k,initial);
     f={};f.k=k;f.mode=m;f.hp=m?(first?initial:life):0;f.super=meter;
-    float start[]={384,896,574,706};
-    f.x=first?(i<2?start[i]:decks[3].x+decks[3].w*(i==2?.25f:.75f)):600+i*26;
-    f.y=first?(i<2?535:decks[3].y):115;
-    f.face=f.x>640?-1:1;f.inv=first?0:105;
-    f.ground=first?(i<2?0:3):-1;
+    int point=spawnPoint[i];
+    float start[]={384,896};
+    f.x=first?(point<2?start[point]:decks[3].x+decks[3].w*(point==2?.25f:.75f)):600+point*26;
+    if(first&&stage==6&&point>=2)f.x=clamp(f.x,decks[3].x+15,decks[3].x+decks[3].w-15);
+    f.y=first?(point<2?535:decks[3].y):115;
+    f.mind=scramble(roundKey^unsigned(f.x*32+f.y*1024+k*72331)^unsigned(frame));
+    f.nextThink=max(frame,0)+1+int(f.mind%unsigned(opt.difficulty==0?16:opt.difficulty==1?8:5));
+    f.face=f.x>640?-1:1;f.inv=first?0:84;f.respawnGuard=!first;
+    f.ground=first?(point<2?0:3):-1;
 }
 void begin(){
+    roundKey=rng();paintSeed=roundKey;
     autoNext=0;
-    scene=Round;frame=-150;winner=-1;shake=evTime=slow=0;ev=-1;nextEvent=1380;
-    shots.clear();fx.clear();drop={};configure();
+    scene=Round;frame=-150;winner=-1;shake=evTime=slow=0;ev=-1;nextEvent=690;
+    shots.clear();fx.clear();drop={};configure();chooseSpawnPoints();
     announcement=opt.rule==Tour?orders[chapter]:rule==Chief?"Achtung. Der Chef kommt!":rule==Targets?"Zehn Briefe. Die Zeit läuft!":"Alle an die Arbeit!";
     for(int i=0;i<4;i++) spawn(i,true);
+    if(rule==Chief)run.chief.action=rnd(3);
     if(rule==Practice&&onlyBots())run.dummy=false;
 }
-void hit(int i,int dir,int damage,int power,bool rising=false,int attacker=-1,bool grab=false){
-    auto& f=p[i];
-    if(!active(i)||f.inv||f.roll)return;
-    if(!enemy(i,attacker))return;
-    if(f.guarding&&!grab){
-        f.block+=16;f.vx=dir*120;burst(f.x,f.y-50,pale,"",4);tone(290,130,.06f);return;
-    }
-    if(attacker>=0){
-        f.last=attacker;f.credit=240;
-        auto& a=p[attacker];a.super=min(100,a.super+damage);run.stats[attacker].hits++;
-        a.chain=a.combo>0?a.chain+1:1;a.combo=75;
-        if(a.chain>=3)burst(a.x,a.y-98,gold,to_string(a.chain)+"er SERIE!",4);
-    }
-    if(rule==Collect&&run.stats[i].points){
-        --run.stats[i].points;
-        run.coins.push_back({clamp(f.x+dir*56,210.f,1070.f),clamp(f.y-35,215.f,490.f),320});
-    }
-    f.charge=0;f.guarding=false;f.super=min(100,f.super+damage/3);
-    f.stress=min(999,f.stress+damage);
-    float v=knockback(f.stress,power,roles[f.k].weight);
-    f.vx=dir*v*(rising?.65f:1.f);f.vy=-v*(rising?1.05f:.59f)-165;
-    f.ground=-1;f.stun=clamp(int(v/35)+5,12,44);f.attack=f.move=0;
-    f.inv=12;shake=v>900?10:4;
-    burst(f.x,f.y-48,gold,pops[rnd(4)],18);tone(165,38,.12f,.21f);
-    if(v>1150)slow=6;
-}
+#include "kontakte.hpp"
 void wave(int i,float radius,int damage,int power,bool up=false,bool grab=false){
+    if(preparing){zones.push_back({i,radius,damage,power,up,grab});return;}
     auto& f=p[i];
     bool front=f.move==1||f.move==14||grab;
     objectiveHit(i,f.x+(front?f.face*radius*.4f:0),f.y-48,front?radius*.65f:radius,up?126:82,damage,f.mask);
     for(int j=0;j<4;j++) if(enemy(i,j) && active(j) && !(f.mask&(1<<j))){
         float dx=p[j].x-f.x,dy=p[j].y-f.y;
         if(abs(dx)<=radius && abs(dy)<(up?126:82) && (!front||dx*f.face>=-18)){
-            hit(j,grab?-f.face:sign(dx),damage,power,up,i,grab);f.mask|=1<<j;
+            hit(j,grab?-f.face:dx==0?f.face:sign(dx),damage,power,up,i,grab);f.mask|=1<<j;
         }
     }
 }
@@ -110,7 +115,7 @@ void collect(int i){
     burst(f.x,f.y-80,gold,items[id]);tone(480,1050,.16f);
     switch(id){
         case 1:case 4:f.stress=max(0,f.stress-(id==1?20:40));break;
-        case 2:f.inv=210;break;
+        case 2:f.inv=210;f.respawnGuard=false;break;
         case 5:f.mask=0;f.move=0;wave(i,260,14,115);break;
         case 6:f.vx=f.face*970;f.attack=26;f.move=2;f.mask=0;f.cd=44;break;
         case 8:for(int d:{-1,1})shots.push_back({f.x,f.y-45,d*570.f,0,i,72,1});break;
@@ -119,11 +124,15 @@ void collect(int i){
     }
 }
 void eventStart(){
+#ifdef EPOST_LAB
+    labEvents++;
+#endif
     const string lines[]={"Papierstau! Fach drei bitte öffnen.","Achtung, Schichtwechsel!","Heute machen wir länger.","Der Bus fährt gleich!"};
     announcement=lines[ev];
     if(ev==1){
         vector<int> ids;
         for(int i=0;i<4;i++)if(active(i))ids.push_back(i);
+        std::sort(ids.begin(),ids.end(),physicalLess);
         for(size_t j=1;j<ids.size();j++){
             auto &a=p[ids[j-1]],&b=p[ids[j]];
             std::swap(a.x,b.x);std::swap(a.y,b.y);a.ground=b.ground=-1;
@@ -132,12 +141,30 @@ void eventStart(){
     } else if(ev==2) for(auto& f:p) if(f.hp)f.stress=min(999,f.stress+25);
     tone(650,225,.32f);
 }
+// Projectile travel uses the same launch speeds and lifetimes as the move itself.
+struct PathSpec{float speed;int life;};
+constexpr PathSpec pathSpec[]={{680,15},{0,21},{630,72},{0,21},{742,55},{410,21},{460,114},{520,57},{540,39},{0,21},{735,46}};
+bool canSpecial(const Fighter& f,float dx,float dy,float vx){
+    float gap=abs(dx);auto q=pathSpec[f.k];
+    switch(f.k){
+        case 0:return gap<73+q.speed*q.life*dt&&f.x+sign(dx)*160>170&&f.x+sign(dx)*160<1110;
+        case 1:return gap<118;
+        case 3:return gap<14*13;
+        case 5:return gap<105&&dy<35;
+        case 9:return abs(gap-164)<116;
+    }
+    bool returns=f.k==2||f.k==devId;
+    float flight=gap/max(1.f,q.speed-sign(dx)*vx);
+    if(flight>min(.57f,q.life*dt/(returns?2:1)))return false;
+    float height=f.k==6?-425*flight+520*flight*flight:0;
+    return abs(dy-height)<(f.k==8?55+185*flight:returns?65:55);
+}
 Keys bot(int i){
     auto& f=p[i];float best=1e5f;int target=-1;
     if(rule==Practice&&run.dummy&&i==1)return {};
     for(int j=0;j<4;j++)if(enemy(i,j)&&active(j)){
         float d=abs(p[j].x-f.x)+abs(p[j].y-f.y);
-        if(d<best){best=d;target=j;}
+        if(d<best||(d==best&&target>=0&&physicalLess(j,target))){best=d;target=j;}
     }
     Keys keys;
     bool danger=f.x<187||f.x>1093||f.y>545;
@@ -166,22 +193,44 @@ Keys bot(int i){
         return keys;
     }
     int period=opt.difficulty==0?16:opt.difficulty==1?8:5;
-    if((frame+i*2)%period==0){
+    bool think=frame>=f.nextThink;
+#ifdef EPOST_LAB
+    if(labPlan)think=(frame+(labPlan==2?0:labPlan==1?(1-i)*2:i*2))%period==0;
+#endif
+    if(think){
+        auto choose=[&](unsigned channel,unsigned n){return scramble(f.mind^unsigned(frame)*0x9e3779b9U^channel)%n;};
+        f.nextThink=frame+period+int(choose(7,5))-2;
+#ifdef EPOST_LAB
+        if(i<2){labActions[i]++;labActions[2+i]=labActions[2+i]*31+frame;}
+#endif
+        float gap=abs(dx),speed=roles[f.k].speed;
+        bool ledge=f.x<decks[0].x+90||f.x>decks[0].x+decks[0].w-90;
+        bool threatened=!boss&&other.attack&&gap<118&&abs(dy)<85;
         f.ai={};
-        if(abs(dx)>40||dx*f.face<0) f.ai.move=sign(dx);
-        if(abs(dx)<240 && dy<-70 && f.vy>=-60) f.ai.jump=true;
-        if(abs(dx)<145 && dy>90 && f.ground>0) f.ai.jump=f.ai.guard=true;
-        if(abs(dy)<(boss?125:72) && !f.cd){
-            if(abs(dx)<91 && rnd(5))f.ai.hit=true;
-            else if(abs(dx)<(f.k==2||f.k==devId?310:155)&&rnd(3)==0)f.ai.special=true;
+        if(gap>40||dx*f.face<0)f.ai.move=sign(dx);
+        if(gap<240&&dy<-70&&f.vy>=-60)f.ai.jump=true;
+        if(gap<145&&dy>90&&f.ground>0){f.ai.jump=f.ai.guard=true;f.ai.move=0;}
+        if(f.charge){
+            f.ai.heavy=!threatened&&gap>100&&f.charge<34;
+            f.ai.move=sign(dx);
+        }else if(!f.stun&&!f.attack&&!f.cd&&abs(dy)<(boss?125:78)){
+            float travel=gap/max(speed,1.f);
+            bool line=canSpecial(f,dx,dy,other.vx);
+            if(f.super==100&&gap<210)f.ai.special=true;
+            else if(!boss&&other.guarding&&gap<62&&opt.difficulty>0&&dx*f.face>=0){
+                f.ai.hit=f.ai.guard=true;f.ai.move=0;
+            }else if(threatened&&f.ground>=0&&choose(2,8-opt.difficulty*3)==0){
+                f.ai.guard=true;f.ai.move=0;
+            }else if(!ledge&&!threatened&&f.ground>=0&&gap>86&&travel<.63f&&
+                     (boss||other.stun||dx*other.vx<0)&&choose(3,4)==0)f.ai.heavy=true;
+            else if(gap<style[f.k].reach+4&&choose(4,5))f.ai.hit=true;
+            else if(line&&choose(5,4)==0)f.ai.special=true;
         }
-        if(f.super==100&&abs(dx)<280&&abs(dy)<100)f.ai.special=true;
-        if(other.attack && best<100 && rnd(8-opt.difficulty*3)==0)f.ai.guard=true;
-        if(other.guarding&&abs(dx)<58&&opt.difficulty>0){f.ai.hit=f.ai.guard=true;f.ai.move=0;}
         if(boss&&run.chief.cycle>105&&abs(f.x-run.chief.aim)<96)f.ai.move=sign(f.x-run.chief.aim);
     }
     keys=f.ai;f.ai.jump=f.ai.hit=f.ai.special=false;
     return keys;
 }
 #include "auftraege.hpp"
+#include "marken.hpp"
 

@@ -1,6 +1,7 @@
+param([string]$TestsDir=(Join-Path $PSScriptRoot "Tests"),[string]$Exe=(Join-Path $PSScriptRoot 'EPostChaos.exe'))
 $ErrorActionPreference='Stop'
-$exe=Join-Path $PSScriptRoot 'EPostChaos.exe'
-$dir=Join-Path $PSScriptRoot ('Tests\Netz-'+[guid]::NewGuid().ToString('N'))
+$exe=(Resolve-Path -LiteralPath $Exe).Path
+$dir=Join-Path $TestsDir ('Netz-'+[guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $dir | Out-Null
 function Start-EPostTestPeer([string]$JobName) {
     $env:EPOST_NET_TEST=$JobName
@@ -21,5 +22,41 @@ $report=Get-ChildItem -LiteralPath $dir -Filter 'Netz-*.txt' | ForEach-Object { 
 $report
 $tmp=Join-Path $dir 'Raum.tmp'
 if (Test-Path -LiteralPath $tmp) { Remove-Item -LiteralPath $tmp }
-if (!$ok) { throw 'Netzwerktest fehlgeschlagen' }
-$report | Set-Content -Path (Join-Path $PSScriptRoot 'Tests\Netztest.txt') -Encoding UTF8
+if (!$ok -or !($report -match '3 Gaeste und Figurenwahl OK') -or !($report -match 'TLS 1.3')) { throw 'Netzwerktest fehlgeschlagen' }
+$report | Set-Content -Path (Join-Path $TestsDir 'Netztest.txt') -Encoding UTF8
+
+function Wait-EPostPeer($proc,[string]$name) {
+    if (!$proc.WaitForExit(45000) -or $proc.ExitCode -ne 0) {throw "$name gescheitert, Code $($proc.ExitCode) in $dir"}
+}
+function Wait-EPostSignal([string]$file) {
+    foreach ($n in 1..300) {
+        if(Test-Path (Join-Path $dir $file)){return}
+        Start-Sleep -Milliseconds 40
+    }
+    throw "Kein Signal $file"
+}
+try {
+    $proof=Start-EPostTestPeer Pruefhost
+    Wait-EPostSignal Aktuell.tmp
+    foreach ($job in 'Alt','Identitaet','Manuell'){
+        Wait-EPostPeer (Start-EPostTestPeer $job) $job
+    }
+    Start-Sleep -Milliseconds 100
+    $seat=Start-EPostTestPeer Platz
+    Wait-EPostSignal Besetzt.tmp
+    Wait-EPostPeer (Start-EPostTestPeer Voll) Voll
+    New-Item "$dir/Weiter.tmp" -ItemType File | Out-Null
+    Wait-EPostPeer $seat Platz
+    Start-Sleep -Milliseconds 150
+    New-Item "$dir/Messen.tmp" -ItemType File | Out-Null
+    Wait-EPostPeer (Start-EPostTestPeer Messung) Messung
+    New-Item "$dir/Ende.tmp" -ItemType File | Out-Null
+    Wait-EPostPeer $proof Pruefhost
+    Get-ChildItem "$dir/Netz-*.txt" | ForEach-Object { $_.Name; Get-Content $_ } | Set-Content "$TestsDir/Netztest.txt" -Encoding UTF8
+    Get-Content "$TestsDir/Netztest.txt"
+} finally {
+    foreach ($file in 'Vorher.tmp','Aktuell.tmp'){
+        $path=Join-Path $dir $file
+        if(Test-Path -LiteralPath $path){Remove-Item -LiteralPath $path}
+    }
+}

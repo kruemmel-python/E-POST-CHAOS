@@ -47,9 +47,9 @@ int main(){
     slot[0]=devId;screen("ralf");slot[0]=0;
     page=1;opt.rule=Collect;opt.stage=2;screen("rules");page=0;
     online::show();screen("online");
-    online::state=online::Hosting;online::localIPs="192.0.2.24";online::code="58391426";
+    online::state=online::Hosting;online::localIPs="192.0.2.24";online::code="BEISPIEL";online::roomPin="SHA-256   /   Fingerabdruck des Hosts im Spiel vergleichen";
     online::message="Raum geöffnet. Teile IPv4 und Code mit deinen Gästen.";screen("host");
-    online::state=online::Off;online::address="192.0.2.24";online::focus=3;online::message="";screen("join");
+    online::state=online::Off;online::roomPin.clear();online::code="";online::address="192.0.2.24";online::focus=3;online::message="";screen("join");
     online::panel=false;online::state=online::Guest;online::seat=1;cursor=1;mode[1]=8;slot[1]=5;screen("guest");
     online::panel=true;online::address="192.0.2.24";mode[2]=mode[3]=8;
     voice::players[0].activeUntil=SDL_GetTicks()+10000;
@@ -65,18 +65,22 @@ int main(){
     }
     setRound(2,Classic,devId,1);p[0].x=640;p[1].x=930;
     Keys none[4]{};movePlayer(0,{0,false,false,true});
-    for(int j=0;j<16;j++)tick(none);screen("mice");
+    for(int j=0;j<16;j++)tick(none);
+    screen("mice");
     setRound(0,Classic,0,1);p[1].hp=3;drop={640,257,7,320};screen("hud");
     setRound(0,Classic,0,1);p[0].x=578;p[1].x=651;p[0].stress=p[1].stress=0;
     p[0].super=p[1].super=0;p[0].hp=3;
     movePlayer(0,{0,false,true});for(int k=0;k<4;k++)movePlayer(0,{});screen("hit");
     Keys idle[4]{};
-    for(int k=0;k<11;k++)tick(idle);screen("launch");
+    for(int k=0;k<11;k++)tick(idle);
+    screen("launch");
     setRound(3,Classic,2,6);p[0].x=570;p[1].x=856;
     p[0].guarding=true;screen("guard");p[0].guarding=false;p[0].charge=43;screen("charge");
-    p[0].charge=0;p[1].x=625;movePlayer(0,{0,false,true,false,true});for(int k=0;k<6;k++)tick(idle);screen("throw");
+    p[0].charge=0;p[1].x=625;movePlayer(0,{0,false,true,false,true});for(int k=0;k<6;k++)tick(idle);
+    screen("throw");
     setRound(2,Classic,7,5);p[0].x=636;p[0].super=100;screen("ready");
-    movePlayer(0,{0,false,false,true});for(int i=0;i<14;i++)tick(idle);screen("final");
+    movePlayer(0,{0,false,false,true});for(int i=0;i<26;i++)tick(idle);
+    screen("final");
     setRound(4,Classic,devId,8);p[0].x=575;p[0].roll=12;p[0].vx=540;screen("roll");
     setRound(0,Classic,devId,2);p[0].x=84;p[0].y=552;p[0].ground=-1;screen("edge");
     movePlayer(0,{1,false,false,true});for(int k=0;k<15;k++)movePlayer(0,{1});screen("back");

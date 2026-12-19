@@ -4,6 +4,9 @@
 /Tests/
 /output/
 /tmp/
+/Ergebnis/
+/Auftrag/
+/Headless.trace
 *.exe
 *.dll
 *.zip

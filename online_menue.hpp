@@ -70,6 +70,18 @@ void activate(){
     join();
 }
 void key(SDL_Keycode k){
+    if(host()&&k==SDLK_C&&!addresses.empty()){
+        SDL_SetClipboardText(invitation().c_str());info("Einladung kopiert");return;
+    }
+    if(host()&&k==SDLK_RIGHT&&!addresses.empty()){chosenIP=(chosenIP+1)%addresses.size();return;}
+    if(state==Connecting&&!comparePin.empty()&&k==SDLK_J){verified=true;return;}
+    if(state==Off&&k==SDLK_V&&(SDL_GetModState()&SDL_KMOD_CTRL)){
+        char* text=SDL_GetClipboardText();string v=text?text:"";SDL_free(text);
+        if(v.starts_with("EPOST")){
+            if(!parseInvite(v)){message="Ungültige Einladung oder falsche Version.";expectedPin.clear();}
+            return;
+        }
+    }
     if(inRoom()&&k==SDLK_5){voice::changeMode();return;}
     if(inRoom()&&k==SDLK_6){voice::sensitivity=(voice::sensitivity+1)%3;return;}
     if(inRoom()&&k>=SDLK_1&&k<=SDLK_4){mutePlayer(k-SDLK_1);return;}
@@ -83,8 +95,9 @@ void key(SDL_Keycode k){
     if(k==SDLK_RETURN||k==SDLK_KP_ENTER){activate();return;}
     if(state!=Off)return;
     if(k==SDLK_H){startHost();return;}
-    if(k==SDLK_B){focus=1;return;}
+    if(k==SDLK_B){expectedPin.clear();focus=1;return;}
     if(focus!=1&&focus!=2)return;
+    expectedPin.clear();
     string& field=focus==1?address:code;
     if(k==SDLK_BACKSPACE&&!field.empty())field.pop_back();
     if(k==SDLK_DELETE)field.clear();
@@ -102,6 +115,7 @@ void key(SDL_Keycode k){
 }
 void mouse(float x,float y){
     if(y<95&&x>1030){key(SDLK_ESCAPE);return;}
+    if(host()&&y>=171&&y<265){key(x>870?SDLK_RIGHT:SDLK_C);return;}
     if(inRoom()){
         if(y>=380&&y<=417){
             if(x>=568&&x<=836)voice::toggle();
@@ -137,7 +151,7 @@ void draw(){
         label("H   Auf diesem PC hosten",350,314,22,focus==0?ink:milk,1);
         label("Der Host bestimmt Modus und Arena.",350,393,19,milk,1);
         label("Bis zu drei Gäste auf P2 bis P4.",350,431,18,pale,1);
-        label("Nur im Schichtplan beitreten.",350,465,18,pale,1);
+        label("Strg + V   Einladung einfügen",350,465,18,pale,1);
         label("B   Beitreten",915,209,27,gold,1);
         for(int i=1;i<=2;i++){
             int y=248+(i-1)*90;
@@ -151,11 +165,15 @@ void draw(){
         stripe(705,432,412,60,focus==3?gold:red);label("VERBINDEN",916,461,24,focus==3?ink:milk,1);
     }else{
         box(149,171,982,368,0x303451);
-        label(host()?"Host-IPv4":address,640,197,20,pale,1);
-        label(host()?localIPs:state==Guest?"DEIN PLATZ   P"+to_string(seat+1):"Verbindung wird aufgebaut …",640,235,30,milk,1,0,916);
+        label(host()?"C   Einladung kopieren    /    →   Adresse wechseln":address,640,197,20,pale,1);
+        label(host()?(addresses.empty()?localIPs:addresses[chosenIP]):state==Guest?"DEIN PLATZ   P"+to_string(seat+1):"Verbindung wird aufgebaut …",640,235,30,milk,1,0,916);
         if(host()){
             stripe(388,267,493,50,ink);label("CODE    "+code,641,291,32,gold,1);
-            label(to_string(people())+" / 3 Gäste verbunden    •    Freie Plätze auf Aus oder Computer stellen",640,343,18,milk,1);
+            label(roomPin,640,343,17,milk,1,0,939);
+        }else if(state==Connecting&&!comparePin.empty()){
+            label("SHA-256   /   Host über einen zweiten Kanal fragen",640,303,22,gold,1);
+            label(comparePin,640,365,19,milk,1,0,943);
+            label("Nur bei identischer Anzeige J drücken. Esc bricht ab.",640,420,19,gold,1);
         }else if(state==Guest){
             label(watching()?"Du schaust zu":"Du spielst mit Tastatur 1 oder Pad 1",640,286,23,gold,1);
             label("Im Schichtplan mit ↑ und ↓ deine Figur wählen. Der Host startet.",640,337,18,milk,1);
@@ -169,6 +187,6 @@ void draw(){
     }
     if(!inRoom())label(message.empty()?"↑ ↓   Auswahl     ENTER   Bestätigen     ENTF   Feld leeren":message,640,580,21,gold,1,0,1100);
     label("Direktverbindung   /   TCP 47931   /   IPv4     •     Für vertrauenswürdige Mitspieler im LAN oder VPN",640,642,19,milk,1);
-    label("Spiel und Sprachchat sind unverschlüsselt.   •   F9 schaltet den Sprachchat ein oder aus.",640,682,17,pale,1);
+    label("TLS 1.3 für Spiel und Sprache   •   Einladung privat teilen   •   Keine automatische Routerfreigabe",640,682,17,pale,1);
 }
 }

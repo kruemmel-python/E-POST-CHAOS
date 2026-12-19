@@ -18,8 +18,8 @@ const string taglines[]={"Richtungswechsel am Band","Kaffeetische auf Rollen","D
 const string difficultyName[]={"Azubi","Profi","Legende"};
 const string missions[]={"Probezeit","Nachtschicht","Expressauftrag","Doppelschicht","Die Chefetage","Letzte Abmahnung"};
 const string orders[]={"Besiege Alex","Besiege Ingo im Serverraum","Triff zehn Briefe in 45 Sekunden",
-    "Schlage Lutz und Dieter im Doppel","Gewinne gegen Stefan mit nur einem Leben","Zerlege den Bürostuhl!"};
-struct Options {int rule=Classic,stage=0,lives=3,seconds=90,difficulty=1,frequency=1,gravity=1;bool chaos=true,music=true;} opt;
+    "Schlage Lutz und Dieter im Doppel","Gewinne gegen Stefan auf dem Förderband","Zerlege den Bürostuhl!"};
+struct Options {int rule=Classic,stage=0,lives=3,seconds=90,difficulty=1,frequency=1,gravity=1;bool chaos=true,music=true,hardTour=false;} opt;
 struct Records {
     int rounds=0,kos=0,chiefs=0,targetTime=0,wave=0,cups=0,stamps=0,heroes=0,arenas=0;
 } records;
@@ -36,26 +36,7 @@ Layout workshop=presets[0];
 Layout layout(int id){return id==6?workshop:presets[id];}
 std::filesystem::path saveFile;
 bool saveFailed=false;
-void saveBook(){
-    if(saveFile.empty())return;
-    std::ofstream out(saveFile);
-    auto a=records;
-    out<<a.rounds<<" "<<a.kos<<" "<<a.chiefs<<" "<<a.targetTime<<" "<<a.wave<<" "<<a.cups<<" "<<a.stamps<<" "<<a.heroes<<" "<<a.arenas<<"\n";
-    for(auto d:workshop)out<<d.x<<" "<<d.w<<" "<<d.y<<"\n";
-    out.flush();saveFailed=!out;
-}
-void readBook(){
-    std::ifstream in(saveFile);
-    Records a;
-    if(in>>a.rounds>>a.kos>>a.chiefs>>a.targetTime>>a.wave>>a.cups>>a.stamps>>a.heroes>>a.arenas)records=a;
-    Layout work=presets[0];
-    for(auto& d:work)if(!(in>>d.x>>d.w>>d.y))return;
-    for(int i=1;i<4;i++){
-        auto d=work[i];
-        if(!(d.x>=120&&d.x+d.w<=1160&&d.w>=120&&d.w<=360&&d.y>=205&&d.y<=462))return;
-    }
-    work[0]=presets[0][0];workshop=work;
-}
+#include "profil.hpp"
 int rule=0,stage=0,chapter=0,limit=0,trainingItem=0;
 int team(int i){return rule==Teams?i%2:rule==Chief?0:opt.rule==Tour&&chapter==3?(i!=0):i;}
 bool enemy(int i,int j){return j<0||team(i)!=team(j);}
@@ -153,7 +134,7 @@ void setupPlayer(int i,int& m,int& k,int& hp){
             m=(i==1&&chapter!=2&&chapter!=5)||(i==2&&chapter==3)?3:0;
             k=i==1?rival[chapter]:8;
         }
-        hp=i==0?(chapter==4?1:3):(chapter==3?1:2);
+        hp=i==0?(chapter==4&&opt.hardTour?1:3):(chapter==3?1:2);
     }else if(rule==Practice&&i)m=i==1?3:0;
     else if(rule==Targets&&i)m=0;
     else if(rule==Survival&&i){m=i==1?3:0;hp=1;k=(run.count+slot[0]+1)%castSize;}

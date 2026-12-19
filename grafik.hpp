@@ -75,7 +75,15 @@ void star(float x,float y,float size,C c,int n=10,float angle=0){
 // Rasterize local Windows fonts once. Tint the resulting masks in SDL.
 struct Glyph { SDL_Texture* tex; int w,h; };
 std::unordered_map<string,Glyph> cache;
+// One opaque background at a time. Renderer changes also invalidate the glyph cache.
+SDL_Texture* skylineTexture=nullptr;
+int skylineStage=-1;
+void discardSkyline(){
+    if(skylineTexture)SDL_DestroyTexture(skylineTexture);
+    skylineTexture=nullptr;skylineStage=-1;
+}
 void clearText(){
+    discardSkyline();
     for(auto& entry:cache) SDL_DestroyTexture(entry.second.tex);
     cache.clear();
 }
@@ -91,7 +99,7 @@ Glyph makeText(const string& s,int size,int face){
     GetTextExtentPoint32W(dc,ws.c_str(),count-1,&sz);
     int w=sz.cx+size,h=sz.cy+4;
     BITMAPINFO bi{};
-    bi.bmiHeader={sizeof(BITMAPINFOHEADER),w,-h,1,32,BI_RGB};
+    bi.bmiHeader={sizeof(BITMAPINFOHEADER),w,-h,1,32,BI_RGB,0,0,0,0,0};
     void* bits=nullptr;
     auto bmp=CreateDIBSection(dc,&bi,DIB_RGB_COLORS,&bits,nullptr,0);
     auto oldB=SelectObject(dc,bmp);

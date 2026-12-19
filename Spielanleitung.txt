@@ -1,13 +1,24 @@
 E-POST CHAOS – Feierabend oder Eskalation!
-Windows x64 · Version 0.7.0
+Windows x64 · Version 0.8.2
 
 SCHICHTBEGINN
 
-Entpacke das ZIP vollständig. Lass SDL3.dll neben EPostChaos.exe liegen.
+Entpacke alle neun Dateien in einen Ordner. Lass SDL3.dll, libiconv-2.dll,
+EPostTLS.dll und Spielanleitung.pdf neben EPostChaos.exe liegen.
 Starte EPostChaos.exe und drücke Enter. Du spielst Kaffee-Klaus gegen
 Techniker Torsten. Beide haben drei Leben. Jeder Treffer erhöht den
 Stress und damit den Rückstoß beim nächsten Treffer. Erst wenn du aus
 der Arena fliegst, verlierst du ein Leben. 100 % Stress sind kein Limit.
+
+Im freien Viererkampf bei Feierabend, Zeitvertrag und Portojagd werden
+die Startpunkte ausgelost. Die Nummer über deiner Figur bleibt gleich.
+Scheidet bei Feierabend zu viert jemand endgültig aus, verkürzt sich
+für die übrigen Figuren die Wartezeit auf höchstens 0,5 Sekunden und
+der Schutz nach der Rückkehr auf höchstens 0,8 Sekunden.
+Alle vier Chaosereignisse können als erstes auftreten. Anschließend
+wechselt die Art bei jeder Auslösung. In der Chefvisite fährt der Stuhl
+weiter nach außen. Warte kurz, bis er nach einem Treffer nicht mehr
+aufblitzt, und setze dann den nächsten Schlag an.
 
 F7   INFO UND FORSCHUNG   /   F8   HANDBUCH
 
@@ -40,20 +51,23 @@ direkt zurück. KI-Partien sammeln keine Stempel.
 
 F5   ONLINE MIT BIS ZU VIER PCS
 
-Alle verwenden Version 0.7.0. Der Host braucht eine erreichbare IPv4-Adresse
-und TCP-Port 47931. Die Verbindung ist direkt und unverschlüsselt. Verwende
+Alle verwenden Version 0.8.2. Der Host braucht eine erreichbare IPv4-Adresse
+und TCP-Port 47931. Die Verbindung ist direkt mit TLS 1.3 geschützt. Verwende
 ein vertrauenswürdiges lokales Netz oder für Spiele über das Internet ein
 gemeinsames privates VPN. Es gibt keinen Vermittlungsserver, keine Konten
 und keine automatische Routerfreigabe. Der Code gilt für diesen Raum.
 
 1. Als Host P2 bis P4 für Gäste auf Aus oder Computer stellen. Im Schichtplan
-   F5 drücken und mit H den Raum eröffnen. Die passende IPv4-Adresse und
+   F5 drücken und mit H den Raum eröffnen. Mit → die IPv4 wählen und mit C
+   die Einladung kopieren. Vertraulich weitergeben. Alternativ Adresse und
    den achtstelligen Raumcode privat an die Mitspieler geben. Bei mehreren
    Adressen die Adresse des gemeinsamen Netzes oder VPNs wählen. Mit Esc
    zum Schichtplan zurückkehren. Der Raum bleibt geöffnet.
-2. Als Gast F5, dann B drücken. IPv4-Adresse des Hosts eingeben. Enter drücken,
+2. Als Gast F5, dann Strg + V. Ziel prüfen und Enter drücken.
+   Für den manuellen Beitritt B drücken. IPv4-Adresse des Hosts eingeben. Enter drücken,
    Raumcode eingeben und mit Enter verbinden. Einfügen mit Strg + V ist
-   möglich. Entf leert das Feld. Beitreten ist im Schichtplan möglich.
+   möglich. Entf leert das Feld. Den kompletten SHA-256-Fingerabdruck
+   unabhängig mit dem Host vergleichen. Nur bei Gleichheit J drücken.
 3. Der Host vergibt freie Plätze ab P2. Gäste wählen ihre Figur mit ↑ / ↓
    oder per Porträt. Sie steuern immer mit Tastatur 1 oder ihrem ersten
    Gamepad, unabhängig von der angezeigten Spielernummer.
@@ -66,8 +80,8 @@ und keine automatische Routerfreigabe. Der Code gilt für diesen Raum.
    Der Host beendet den Raum dort mit F5 und Raum schließen.
 
 Bei Problemen die Version, IPv4, Code, freien Plätze, Erreichbarkeit über
-TCP 47931 und den Schichtplan des Hosts prüfen. Der Raumcode verschlüsselt
-keine Daten. 127.0.0.1 funktioniert nur zwischen Instanzen auf demselben PC.
+TCP 47931 und den Schichtplan des Hosts prüfen. TLS schützt die Daten.
+Der Raumcode regelt den Zutritt. 127.0.0.1 funktioniert nur zwischen Instanzen auf demselben PC.
 
 EINSTELLUNGEN   /   O
 
@@ -138,7 +152,7 @@ F5 im Schichtplan  Klicke im Raum auf einen fremden Platz oder drücke
 
 M schaltet Musik und Effekte, V die Durchsagen. Beide sind vom Sprachchat
 unabhängig. Das Spiel speichert keine Gespräche. Der Host leitet Stimmen
-an die übrigen PCs weiter. Der Sprachchat ist wie das Spiel unverschlüsselt.
+an die übrigen PCs weiter. Der Sprachchat ist wie das Spiel mit TLS geschützt.
 Spielt nur mit vertrauten Personen im lokalen Netz oder im privaten VPN.
 
 DREI TIPPS ZUM EINSTIEG
@@ -181,8 +195,10 @@ Chefvisite      Alle aktiven Plätze gegen den Produktionsleiter. Der rote
                 Chef schneller. Greife ihn in der Luft oder am Boden an.
 Karriere        Sechs Einsätze für P1 mit festen Arenen und Gegnern. Nach
                 einem Sieg geht es mit Enter weiter. Bei einer Niederlage
-                kannst du denselben Einsatz wiederholen. Die Rückkehr
-                zum Schichtplan beendet die laufende Karriere.
+                kannst du denselben Einsatz wiederholen. Nach einem Sieg
+                speichert das Spiel den Stand. Enter setzt fort, R wiederholt,
+                N bestätigt den Neustart. Unter F2 bietet die Arenazeile
+                optional nur ein Leben gegen Stefan.
 Dauerschicht    P1 gegen immer neue Gegner. Jeder Rauswurf zählt.
 
 Bei Zeitvertrag und Portojagd gewinnt die höchste Punktzahl nach Zeit.
@@ -239,6 +255,8 @@ Mit F3 entwirfst du eine eigene Arena. Die Leertaste wählt eine von drei
 Plattformen aus. Mit den Pfeiltasten verschiebst du sie, Q und E ändern
 ihre Breite. R stellt den Grundriss wieder her. Enter speichert die Arena
 und wählt sie für die nächste Partie aus. Die untere Ebene bleibt fest.
+Die Tasten 1 bis 5 wählen einen Platz. L lädt, N benennt ihn um. Enter
+bestätigt das Überschreiben oder das Löschen nach Entf. Esc bricht ab.
 Unter F4 siehst du neun Abzeichen und deine lokalen Rekorde. Nur Runden
 mit menschlicher Beteiligung zählen. Das Spiel speichert deine Bühne und
 den Stempelpass unter %APPDATA%\KR\EPostChaos\Stempelpass.txt.

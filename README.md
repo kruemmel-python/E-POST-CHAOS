@@ -4,15 +4,17 @@
 
 <p align="center">
   <strong>2D-Plattformkampf für bis zu vier Spieler in der Spätschicht</strong><br>
-  Windows x64 · 0.7.0 · Deutsch · Lokal &amp; online
+  Windows x64 · 0.8.2 · Deutsch · Lokal &amp; online
 </p>
 
 <p align="center">
-  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v0.7.0/EPostChaos-0.7.0-Windows-x64.zip"><strong>Windows-Paket herunterladen</strong></a> ·
+  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v0.8.2/EPostChaos-0.8.2-Windows-x64.zip"><strong>Für Windows x64 herunterladen</strong></a> ·
   <a href="./Spielanleitung.pdf">Spielanleitung (PDF)</a> ·
   <a href="./docs/Mehrspieler.md">Mehrspieler &amp; Headset</a> ·
-  <a href="./docs/Entwicklung.md">Selbst bauen</a>
+  <a href="./Labor/README.md">Prüfstand</a>
 </p>
+
+[Neu in 0.8.2](docs/Neuerungen.md) · Spätere Eingabeabfrage vor dem Bildwechsel bei 60 Hz.
 
 Kaffee-Klaus setzt zum Koffein-Sprint an. Kerstins Brief trifft dich ein zweites Mal auf dem Rückweg. Und während du noch überlegst, wer den Papierstau behebt, wechselt das Förderband die Richtung.
 
@@ -22,10 +24,16 @@ In **E-POST CHAOS** treibst du mit jedem Treffer den Stress deiner Gegner hoch. 
 | :---: | :---: |
 | [![Vier Figuren kämpfen über dem Förderband. Unten stehen Stress und übrige Leben.](docs/images/kuvertierhalle.png)](docs/images/kuvertierhalle.png) | [![Zwei Spieler weichen dem Stempel des mechanischen Bürostuhls aus.](docs/images/chefvisite.png)](docs/images/chefvisite.png) |
 
+## Neu in 0.8.2
+
+Das Spiel stimmt die Eingabeabfrage auf den Bildwechsel ab. VSync bleibt aktiv. Bei hohem Zeichenaufwand startet der nächste Durchlauf früher. Die Warnweste schützt jetzt auch nach dem ersten endgültigen Ausscheiden in einer Viererrunde volle 3,5 Sekunden.
+
+Sobald jemand bei Feierabend zu viert endgültig ausscheidet, kommen die übrigen Figuren schneller in die Runde zurück. Gleichzeitige Schläge können beide treffen. In freien Viererkämpfen werden die Startpunkte ausgelost. Jede Figur hat ein eigenes Finale mit Vorwarnung. Die Werkstatt bietet fünf benennbare Plätze und die Karriere merkt sich den nächsten Einsatz. [Änderungen und Gegenmittel](docs/Neuerungen.md)
+
 ## Die erste Runde
 
-1. Lade das [Windows-Paket für x64](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v0.7.0/EPostChaos-0.7.0-Windows-x64.zip) herunter und entpacke es vollständig.
-2. Starte `EPostChaos.exe`. Lass `SDL3.dll` und `Spielanleitung.pdf` im selben Ordner wie die EXE.
+1. Lade das [Windows-ZIP](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v0.8.2/EPostChaos-0.8.2-Windows-x64.zip) herunter und entpacke es vollständig in einen eigenen Ordner.
+2. Starte `EPostChaos.exe`. Lass `SDL3.dll`, `libiconv-2.dll`, `EPostTLS.dll` und `Spielanleitung.pdf` im selben Ordner wie die EXE.
 3. Drücke im Schichtplan <kbd>Enter</kbd>. Du spielst Kaffee-Klaus gegen Techniker Torsten. Beide starten mit drei Leben.
 
 **Zu zweit an einem PC** wechselt ihr mit **→** zu P2 und wählt mit der Leertaste **Tastatur 2**. Für drei oder vier Personen aktiviert ihr weitere Plätze und weist Gamepads zu. [So sieht der Schichtplan aus.](docs/images/schichtplan.png)
@@ -74,12 +82,12 @@ Wähle aus **elf Figuren** und **sechs Arenen** oder baue in der **Werkstatt** m
 ## Online spielen und sprechen
 
 > [!IMPORTANT]
-> Die Direktverbindung überträgt Spiel und Sprachchat **unverschlüsselt**. Spielt mit vertrauten Personen im lokalen Netz oder über ein gemeinsames privates VPN.
+> Spiel und Sprachchat verwenden TLS 1.3. Teile Einladungen nur über einen vertrauten Kanal. Spielt mit vertrauten Personen im lokalen Netz oder über ein gemeinsames privates VPN.
 
 Ein Host und bis zu drei Gäste spielen ohne Konto oder Vermittlungsserver. Verwendet dieselbe Spielversion. Der Host muss über IPv4 und TCP-Port `47931` erreichbar sein.
 
-- **Raum eröffnen** – Freie Gastplätze auf **Aus** oder **Computer** stellen. Im Schichtplan <kbd>F5</kbd>, dann <kbd>H</kbd> drücken. IPv4-Adresse und achtstelligen Raumcode privat teilen.
-- **Beitreten** – <kbd>F5</kbd>, dann <kbd>B</kbd> drücken. Adresse und Code nacheinander mit <kbd>Enter</kbd> bestätigen.
+- **Raum eröffnen** – Freie Gastplätze auf **Aus** oder **Computer** stellen. Im Schichtplan <kbd>F5</kbd>, dann <kbd>H</kbd> drücken. Mit → die IPv4-Adresse wählen und mit **C** die Einladung kopieren.
+- **Beitreten** – <kbd>F5</kbd>, dann <kbd>Strg + V</kbd>. Ziel prüfen und mit Enter bestätigen. Manuell mit B, Adresse und Code den Fingerabdruck separat vergleichen.
 - **Headset testen** – Mit <kbd>O</kbd> die Einstellungen öffnen, mit <kbd>T</kbd> den Sprachtest starten und mit <kbd>P</kbd> die lokale Probe anhören. Im Raum schaltet <kbd>5</kbd> zwischen Sprechtaste und Automatik um.
 
 Alle fünf Mehrspielermodi funktionieren online. Bei Solo-Einsätzen und reinen Computerpartien schauen die Gäste zu. Der [Mehrspieler-Leitfaden](docs/Mehrspieler.md) erklärt Platzvergabe, Sprachaktivierung und Verbindungsprobleme.
@@ -97,4 +105,4 @@ Unter <kbd>F7</kbd> → **Forschung** stellt Ralf [TATARUS](https://github.com/k
 
 ## Lizenzhinweise
 
-Für den Spielcode ist in diesem Projekt keine eigene Lizenz angegeben. Die [Lizenz von SDL3](SDL3-Lizenz.txt) liegt dem Windows-Paket bei.
+Für den Spielcode ist in diesem Projekt keine eigene Lizenz angegeben. Für den TLS-Baustein gilt die [OpenSSL-Lizenz](OpenSSL-Lizenz.txt). SDL3 lädt [GNU libiconv](libiconv-Lizenz.txt) aus dem Spielordner. Die [Lizenz von SDL3](SDL3-Lizenz.txt) liegt dem Windows-Paket bei.

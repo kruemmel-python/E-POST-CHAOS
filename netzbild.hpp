@@ -1,8 +1,8 @@
 #pragma once
-// Protocol 5: length-prefixed messages, bounded integers, positions in quarter pixels.
+// Protocol 6: length-prefixed messages, bounded integers, positions in quarter pixels.
 // Only fields used for drawing are received. The host owns the entire simulation.
 namespace online {
-constexpr int remote=8, version=5;
+constexpr int remote=8, version=6;
 int seat=-1, replayPercent=0;
 struct Writer {
     string data;
@@ -50,16 +50,16 @@ string makeView(){
         w.byte(f.k);w.byte(f.mode);w.byte(f.hp);w.word(f.stress);w.byte(f.face>0);w.byte(f.ground+1);
         w.point(f.x);w.point(f.y);w.point(f.vx);
         w.byte(f.stun);w.byte(f.inv);w.byte(f.wait);w.byte(f.cd);w.byte(f.attack);w.byte(f.move);
-        w.byte(f.roll);w.byte(f.buff+1);w.byte(f.charge);w.byte(f.super);w.byte(f.glitch);w.byte(f.guarding);
+        w.byte(f.roll);w.byte(f.buff+1);w.byte(f.charge);w.byte(f.super);w.byte(f.glitch);w.byte(f.guarding);w.byte(f.rescue);w.byte(f.jumps);w.byte(f.block);w.point(f.vy);
     }
-    for(auto a:run.stats){w.number(a.kos);w.number(a.falls);w.number(a.hits);w.number(a.points);}
+    for(auto a:run.stats){w.number(a.kos);w.number(a.falls);w.number(a.hits);w.number(a.points);w.number(a.goods);}
     auto b=run.chief;w.point(b.x);w.point(b.y);w.point(b.aim);
     w.word(b.health);w.word(b.maximum);w.byte(b.flash);w.byte(b.cycle);w.byte(b.action);w.byte(b.phase);
     w.point(drop.x);w.point(drop.y);w.byte(drop.id+1);
     int n=min(48,int(run.coins.size()));w.byte(n);
     for(int i=0;i<n;i++){w.point(run.coins[i].x);w.point(run.coins[i].y);}
     n=min(64,int(shots.size()));w.byte(n);
-    for(int i=0;i<n;i++){auto s=shots[i];w.point(s.x);w.point(s.y);w.point(s.vx);w.point(s.vy);w.byte(s.kind);w.byte(s.owner+1);}
+    for(int i=0;i<n;i++){auto s=shots[i];w.point(s.x);w.point(s.y);w.point(s.vx);w.point(s.vy);w.byte(s.kind);w.byte(s.owner+1);w.byte(s.life);}
     n=min(90,int(fx.size()));w.byte(n);
     for(int i=int(fx.size())-n;i<int(fx.size());i++){
         auto& e=fx[i];w.point(e.x);w.point(e.y);w.number(e.color);w.text(e.msg);
@@ -82,26 +82,26 @@ bool receiveView(const string& data){
         progress.tx=in.point();progress.ty=in.point();int delay=in.word(),percent=in.byte(100);
         for(auto& d:view.ground){
             d.x=in.point();d.w=in.point();d.y=in.point();
-            if(d.w<=0||d.w>1100)return false;
+            if(d.w<=0||d.w>1100||d.x<0||d.x+d.w>1280||d.y<100||d.y>600)return false;
         }
         for(auto& f:view.actors){
-            f.k=in.byte(castSize-1);f.mode=in.byte(remote);f.hp=in.byte(5);f.stress=in.word();
+            f.k=in.byte(castSize-1);f.mode=in.byte(remote);f.hp=in.byte(5);f.stress=in.word();if(f.stress>999)return false;
             f.face=in.byte(1)?1:-1;f.ground=in.byte(4)-1;f.x=in.point();f.y=in.point();f.vx=in.point();
-            f.stun=in.byte();f.inv=in.byte();f.wait=in.byte();f.cd=in.byte();f.attack=in.byte();f.move=in.byte(15);
+            f.stun=in.byte();f.inv=in.byte();f.wait=in.byte();f.cd=in.byte();f.attack=in.byte(42);f.move=in.byte(15);
             f.roll=in.byte();f.buff=in.byte(10)-1;f.charge=in.byte(50);f.super=in.byte(100);
-            f.glitch=in.byte();f.guarding=in.byte(1);
+            f.glitch=in.byte();f.guarding=in.byte(1);f.rescue=in.byte(1);f.jumps=in.byte(3);f.block=in.byte();f.vy=in.point();
         }
-        for(auto& a:progress.stats){a.kos=in.number();a.falls=in.number();a.hits=in.number();a.points=in.number();}
+        for(auto& a:progress.stats){a.kos=in.number();a.falls=in.number();a.hits=in.number();a.points=in.number();a.goods=in.number();if(min({a.kos,a.falls,a.hits,a.goods})<0)return false;}
         auto& b=progress.chief;b.x=in.point();b.y=in.point();b.aim=in.point();b.health=in.word();b.maximum=in.word();
         b.flash=in.byte();b.cycle=in.byte();b.action=in.byte(2);b.phase=in.byte(1);
         view.item.x=in.point();view.item.y=in.point();view.item.id=in.byte(10)-1;
         progress.coins.resize(in.byte(48));
         for(auto& c:progress.coins){c.x=in.point();c.y=in.point();}
         view.projectiles.resize(in.byte(64));
-        for(auto& s:view.projectiles){s.x=in.point();s.y=in.point();s.vx=in.point();s.vy=in.point();s.kind=in.byte(9);s.owner=in.byte(4)-1;if(s.kind>=8&&s.owner<0)return false;}
+        for(auto& s:view.projectiles){s.x=in.point();s.y=in.point();s.vx=in.point();s.vy=in.point();s.kind=in.byte(9);s.owner=in.byte(4)-1;s.life=in.byte(150);if(s.kind>=8&&s.owner<0)return false;}
         view.effects.resize(in.byte(90));
         for(auto& e:view.effects){e.x=in.point();e.y=in.point();e.color=in.number();e.msg=in.text();}
-        if(!in.done()||view.frame< -150||end<0||end>10800||(view.ev<0&&view.evTime)||
+        if(!in.done()||view.evTime>450||view.frame< -150||end<0||end>10800||(view.ev<0&&view.evTime)||
            (kind==Chief&&(!b.maximum||b.health>b.maximum)))return false;
         if(next==Round&&view.shake>shake)tone(165,38,.10f);
         if(next==Round&&view.frame>=0&&frame<0)tone(780,950,.14f);

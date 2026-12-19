@@ -24,7 +24,7 @@ Für ein gemeinsames Spiel gegen den Chef wählt ihr **Chefvisite**. Beim **Schi
 ## Über mehrere PCs
 
 > [!IMPORTANT]
-> Die Verbindung einschließlich Sprache ist unverschlüsselt. Verwendet ein vertrauenswürdiges LAN oder ein gemeinsames privates VPN. Teilt Adresse und Raumcode nur mit euren Mitspielern.
+> TLS 1.3 schützt den Verbindungsaufbau und die Übertragung von Raumcode, Spiel und Sprache. Der Host verarbeitet alle Stimmen. Verwendet ein vertrauenswürdiges LAN oder ein gemeinsames privates VPN. Teilt Adresse und Raumcode nur mit euren Mitspielern.
 
 Alle PCs sollten dieselbe Spielversion verwenden. Der Host benötigt eine für die Gäste erreichbare IPv4-Adresse und TCP-Port `47931`. Das Spiel öffnet keine Routerfreigaben und ändert keine Firewallregeln.
 
@@ -32,13 +32,13 @@ Alle PCs sollten dieselbe Spielversion verwenden. Der Host benötigt eine für d
 
 1. Stelle die vorgesehenen Gastplätze P2 bis P4 auf **Aus** oder **Computer**.
 2. Öffne mit **F5** das Online-Menü und drücke **H**. Bei mehreren IPv4-Adressen wähle die des gemeinsamen Netzes.
-3. Teile diese Adresse und den achtstelligen Raumcode privat. Kehre mit **Esc** in den Schichtplan zurück. Der Raum bleibt geöffnet.
+3. Mit → wählst du die Adresse. **C** kopiert die Einladung samt Ziel, Port, Code und SHA-256-Fingerabdruck. Teile sie vertraulich und entferne sie anschließend aus deiner Zwischenablage. Kehre mit **Esc** in den Schichtplan zurück. Der Raum bleibt geöffnet.
 4. Warte, bis alle Gäste ihre Figur gewählt haben. Stelle mit **F2** die Regeln ein und starte die Partie im Schichtplan mit **Enter**.
 
 ### Als Gast
 
-1. Öffne mit **F5** das Online-Menü und drücke **B**.
-2. Gib die IPv4-Adresse des Hosts ein, bestätige mit **Enter** und wiederhole das mit dem Raumcode. **Strg + V** fügt Text ein, **Entf** leert das Feld.
+1. Öffne **F5** und füge die vertraulich erhaltene Einladung mit **Strg + V** ein. Prüfe die angezeigte IPv4 und drücke Enter. Bei einem neuen Raum brauchst du eine neue Einladung.
+2. Alternativ drückst du **B**, gibst die IPv4 und den Raumcode jeweils mit Enter ein. Vergleiche alle 64 Zeichen des angezeigten Fingerabdrucks über einen unabhängigen Kanal mit dem Host. Nur bei vollständiger Übereinstimmung mit **J** bestätigen, sonst Esc. Nach fünf Fehlversuchen sperrt der Raum weitere Anmeldungen bis der älteste Versuch 30 Sekunden zurückliegt.
 3. Wähle deine Figur über die Porträtleiste oder mit **↑** und **↓**. Auch auf P2, P3 oder P4 verwendest du an deinem PC **Tastatur 1** oder **Gamepad 1**.
 
 Der Host steuert Pause, Revanche und Wiederholung. Bei **Einarbeitung**, **Express-Check**, **Karriere**, **Dauerschicht** und beim Computerstart über **F6** schauen Gäste zu. Der Stempelpass wertet nur menschliche Spieler am Host-PC aus.

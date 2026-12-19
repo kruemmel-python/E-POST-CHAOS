@@ -1,22 +1,29 @@
 #pragma once
 struct Role { string name,job,special,quote; C color,shade; int weight,speed; };
 const Role roles[]={
-    {"KLAUS","KAFFEE-KLAUS","Koffein-Sprint","Erst mal 'nen Kaffee!",0xff5947,0xb4213d,95,355},
-    {"TORSTEN","TECHNIKER","Schlüsselwirbel","Läuft doch wieder!",0x47caff,0x2362ba,116,275},
-    {"KERSTIN","KUVERTIERUNG","Brief-Bumerang","Geht heute noch raus!",0x59e4a6,0x087b73,90,375},
-    {"STEFAN","SCHICHTLEITUNG","Überstunden-Welle","Ich trag das mal ein.",0xc29aff,0x6935b7,105,310},
-    {"INGO","IT-SUPPORT","Neustart","Das war vor dem Update schon so.",0x5be5fb,0x17658b,88,356},
+    {"KLAUS","KAFFEE-KLAUS","Koffein-Sprint","Erst mal 'nen Kaffee!",0xff5947,0xb4213d,98,355},
+    {"TORSTEN","TECHNIKER","Schlüsselwirbel","Läuft doch wieder!",0x47caff,0x2362ba,106,275},
+    {"KERSTIN","KUVERTIERUNG","Brief-Bumerang","Geht heute noch raus!",0x59e4a6,0x087b73,98,375},
+    {"STEFAN","SCHICHTLEITUNG","Überstunden-Welle","Ich trag das mal ein.",0xc29aff,0x6935b7,103,310},
+    {"INGO","IT-SUPPORT","Neustart","Das war vor dem Update schon so.",0x5be5fb,0x17658b,99,356},
     {"RITA","REINIGUNG","Wischsalto","Vorsicht, frisch gewischt!",0xff89bc,0xad245d,96,368},
-    {"LUTZ","LOGISTIK","Paketbogen","Passt noch auf die Palette.",0xffad39,0xbe4b26,125,268},
-    {"BIRGIT","BÜRO","Rundmail","Ich hab euch alle in CC gesetzt.",0x89dc63,0x128064,94,334},
-    {"DIETER","DRUCKSAAL","Tonerkanone","Wer hat A3 in Fach zwei gelegt?",0xf9cb72,0x9e5936,109,295},
-    {"ALEX","AZUBI","Abtauchen","Ich hol kurz den WLAN-Schlüssel.",0x99a2ff,0x5449b8,84,397},
-    {"RALF","DEVELOPER","Doppelklick","Zwei Mäuse. Kein einziger Bug.",0x36efda,0x106275,108,322}
+    {"LUTZ","LOGISTIK","Paketbogen","Passt noch auf die Palette.",0xffad39,0xbe4b26,116,268},
+    {"BIRGIT","BÜRO","Rundmail","Ich hab euch alle in CC gesetzt.",0x89dc63,0x128064,101,334},
+    {"DIETER","DRUCKSAAL","Tonerkanone","Wer hat A3 in Fach zwei gelegt?",0xf9cb72,0x9e5936,104,295},
+    {"ALEX","AZUBI","Abtauchen","Ich hol kurz den WLAN-Schlüssel.",0x99a2ff,0x5449b8,89,397},
+    {"RALF","DEVELOPER","Doppelklick","Zwei Mäuse. Kein einziger Bug.",0x36efda,0x106275,102,322}
 };
 constexpr int castSize=sizeof(roles)/sizeof(roles[0]);
 const string finals[]={"KAFFEETSUNAMI!","GENERALÜBERHOLUNG!","EXPRESSVERSAND!","SAMSTAGSARBEIT!",
     "SYSTEMFEHLER!","GRUNDREINIGUNG!","PALETTENLAWINE!","ALLEN ANTWORTEN!","ENDLOSDRUCK!","WAR ICH NICHT!","KERNELPANIK!"};
 constexpr int devId=10;
+// Distinct basic reach and recovery, same three-frame windup for all.
+struct Style{int reach,recovery,power;};
+constexpr Style style[]={{89,22,100},{82,26,99},{97,21,106},{98,23,100},{101,20,106},
+    {96,22,99},{85,25,103},{99,21,105},{89,23,102},{92,19,104},{87,23,103}};
+constexpr const char* warning[]={"SPRINT · SPRINGEN","WIRBEL · ABSTAND","RÜCKFLUG · BLOCK","DRUCKWELLE · ROLLE",
+    "STÖRUNG · SPRINGEN","SALTO · SEITWÄRTS","PAKETE · LÜCKE","RUNDMAIL · SPRUNG","FÄCHER · BLOCK",
+    "SPRUNG · UMDREHEN","MÄUSE · RÜCKWEG"};
 void pcMouse(float x,float y,C light,bool cable){
     if(cable){
         float s=x<0?-1:1;

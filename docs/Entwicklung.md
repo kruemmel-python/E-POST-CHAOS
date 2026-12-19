@@ -6,11 +6,12 @@ Das Projekt kombiniert KR Unified Language, C++20 und Rust. Die KR Compiler IDE 
 
 ## Voraussetzungen
 
-- [KR Compiler IDE](https://github.com/kruemmel-python/KR-Compiler-IDE) für Windows. Für Version 0.7.0 kam das Windows-Paket 4.3.2 zum Einsatz.
+- [KR Compiler IDE](https://github.com/kruemmel-python/KR-Compiler-IDE) für Windows. Für Version 0.8.2 kam das Windows-Paket 4.3.2 zum Einsatz.
 - Die vollständige Toolchain mit JDK, Cargo, C++20-Compiler und SDL3. Das Buildskript erwartet die Unterordner `dist`, `runtime` und `toolchain` im KR-Installationsverzeichnis.
+- Für [TLS.ps1](../TLS.ps1) den MSYS2-MinGW64-GCC mit OpenSSL 3.6 und statischen Bibliotheken bereitstellen. Standardpfad ist C:/msys64/mingw64, überschreibbar mit `-OpenSSL`. Die portable DLL enthält OpenSSL und wird nur für Online-Spiele benötigt. Vor dem IDE-Start einmal das PowerShell-Skript Bauen.ps1 ausführen.
 - Die Windows-Schriften Impact und Segoe UI. Für die Erzeugung des Handbuchs zusätzlich Consolas, Python 3 und ReportLab.
 
-Figuren, Arenen, Musik und Effekte entstehen im Programmcode. Die optionalen Durchsagen nutzen die lokale Windows-Sprachausgabe. Python wird nur für die PDF-Erstellung benötigt.
+Figuren, Arenen, Musik und Effekte entstehen im Programmcode. Die optionalen Durchsagen nutzen die lokale Windows-Sprachausgabe. Python wird für die PDF-Erstellung und die automatisierte Auswertung im Labor benötigt.
 
 ## Windows-Build
 
@@ -27,12 +28,16 @@ $KR = 'C:\Tools\KR-Compiler-Windows-x64-v4.3.2'
 .\Bauen.ps1 -KR $KR -Test
 ```
 
-[Bauen.ps1](../Bauen.ps1) ruft den KR-Compiler auf und führt mit `-Test` die Spielprüfungen aus. Der Parameter `-KR` überschreibt den lokalen Standardpfad des Skripts. Die spielbare Fassung entsteht im Ordner `EPostChaos-0.7.0`. Das Skript kopiert die EXE und die Laufzeitdateien außerdem in den Projektstamm.
+[Bauen.ps1](../Bauen.ps1) ruft den KR-Compiler auf und führt mit `-Test` die Spielprüfungen aus. Der Parameter `-KR` überschreibt den lokalen Standardpfad des Skripts. Die spielbare Fassung entsteht im Ordner `EPostChaos-0.8.2`. Das Skript kopiert die EXE und die Laufzeitdateien außerdem in den Projektstamm.
 
 | Datei im Windows-Paket | Zweck |
 | --- | --- |
 | `EPostChaos.exe` | Spielstart |
 | `SDL3.dll` | SDL-Laufzeitbibliothek |
+| `libiconv-2.dll` | Zeichensatzkonvertierung für SDL3 |
+| `libiconv-Lizenz.txt` | Lizenz von GNU libiconv |
+| `EPostTLS.dll` | TLS für alle Netzwerkdaten |
+| `OpenSSL-Lizenz.txt` | Lizenz des TLS-Bausteins |
 | `SDL3-Lizenz.txt` | Lizenztext von SDL3 |
 | `Spielanleitung.pdf` | Bebildertes Handbuch für F8 |
 | `Spielanleitung.txt` | Textfassung |
@@ -70,7 +75,7 @@ try {
 
 </details>
 
-Für Version 0.7.0 bestanden 238 Einzelprüfungen, der Fenstertest und der lokale Netzwerktest. Die Karriereprüfungen stellen Siegbedingungen gezielt her. Der Sprachtest nutzt virtuelle Geräte und synthetische Signale. Klang, Latenz über mehrere PCs, physische Controller und Spielbalance müssen zusätzlich unter realen Bedingungen beurteilt werden.
+Version 0.8.2 bestand 263 Einzelprüfungen im Windows-Build und erneut im entpackten Paket. Der Fenstertest und der lokale Netzwerktest bestanden ebenfalls. Die kurzen Karriereprüfungen stellen Siegbedingungen gezielt her. Die Messreihen im Labor spielen die Einsätze vollständig aus. Der Sprachtest nutzt virtuelle Geräte und synthetische Signale. Klang, Latenz über mehrere PCs, physische Controller und Spielbalance müssen zusätzlich unter realen Bedingungen beurteilt werden.
 
 ## Projektstruktur
 
@@ -90,7 +95,7 @@ Für Version 0.7.0 bestanden 238 Einzelprüfungen, der Fenstertest und der lokal
 
 Das Spiel berechnet 60 Simulationsschritte pro Sekunde. Die Rust-Funktion `launch_speed` in [main.kr](../main.kr) berechnet den Rückstoß aus Stress, Angriffskraft und Gewicht. Für die Wiederholung bleiben bis zu acht Sekunden an Momentaufnahmen im Arbeitsspeicher.
 
-Der Host simuliert die Spielwelt. Die Gäste senden Eingaben und empfangen Momentaufnahmen. Version 0.7.0 verwendet Protokoll 5 über TCP-Port `47931`. Der Host leitet Stimmen über dieselbe Verbindung an die übrigen PCs weiter. Die Übertragung ist unverschlüsselt.
+Der Host simuliert die Spielwelt. Die Gäste senden Eingaben und empfangen Momentaufnahmen. Version 0.8.2 verwendet Protokoll 6 über TCP-Port `47931`. Der Host leitet Stimmen über dieselbe Verbindung an die übrigen PCs weiter. Alle Kanäle laufen über TLS 1.3 mit einem neuen selbstsignierten Zertifikat pro Raum und SHA-256-Pinning. Der Host stellt die Raumidentität bereit. Die Sitzung hat keinen Klartextmodus.
 
 ### Sprachverarbeitung
 
@@ -102,11 +107,11 @@ Das Spiel legt die folgenden Dateien unter `%APPDATA%\KR\EPostChaos` ab.
 
 | Datei | Inhalt |
 | --- | --- |
-| `Stempelpass.txt` | Abzeichen, Rekorde und die Werkstattbühne |
+| `Stempelpass.txt` | Abzeichen, Rekorde, Karriere und fünf Werkstattplätze |
 | `Tasten.txt` | Tastatur- und Gamepad-Belegung |
 | `Optionen.txt` | Audioauswahl, Empfindlichkeit, Lautstärke und Spieloptionen |
 
-Geräte werden über ihren Namen und bei Namensgleichheit über die Reihenfolge zugeordnet. Die laufende Karriere und die automatische Mikrofonaktivierung werden nicht dauerhaft gespeichert.
+Geräte werden über ihren Namen und bei Namensgleichheit über die Reihenfolge zugeordnet. Das Format EPOST_BOOK_2 enthält fünf Bühnen und den letzten Karriereabschluss. Das Mikrofon startet nach dem Laden nie automatisch.
 
 ## Handbuch neu erzeugen
 
@@ -117,6 +122,14 @@ Die fertige [Spielanleitung](../Spielanleitung.pdf) liegt im Projektstamm. Für 
 ```
 
 [illustrate.cpp](../Handbuch/illustrate.cpp) rendert Spielszenen und Beispieldaten mit SDL3. [manual.py](../Handbuch/manual.py) setzt die 35 Seiten samt Navigation und Lesezeichen. [Erstellen.ps1](../Handbuch/Erstellen.ps1) legt das PDF unter `output\pdf` ab und kopiert es in den Projektstamm sowie die vorhandenen Build- und Versionsordner.
+
+## Abnahme 0.8.2
+
+[Die Zeitsteuerung](../bildtakt.hpp) wartet bei aktivem VSync und Anzeigeperioden von 12 bis 18 ms vor der Eingabeabfrage. Für Simulation und Ausgabe reserviert sie mindestens 9 ms. Liegt die letzte Rechenzeit plus 3 ms darüber, steigt die Reserve sofort und sinkt schrittweise. Nach einer verspäteten Ausgabe korrigiert die Steuerung die Phase. Bei 120 oder 144 Hz entfällt die zusätzliche Wartezeit. Das bisherige Schutzlimit in der Hauptschleife bleibt bestehen. [Messverfahren](../Labor/README.md)
+
+Der separate [Prüfstand](../Labor/README.md) beschreibt den Wiederholungsbefehl, die Kennzahlen und den vollständigen Abgleich mit den sechs Originaldateien. Die Desktop- und Pakettests umfassen 263 Prüfungen. Die Prozesse für den tragbaren Test sehen im Suchpfad ausschließlich Windows-Systemordner. SDL3 benötigt die mitgelieferte libiconv-2.dll. Die Bibliothek stammt aus der KR-Toolchain und stimmt byteweise mit dem installierten [MSYS2-Paket für GNU libiconv](https://packages.msys2.org/package/mingw-w64-x86_64-libiconv) 1.19-1 überein.
+
+Die Kampfschritte stehen in [simulation.hpp](../simulation.hpp), die Kontaktauflösung in [kontakte.hpp](../kontakte.hpp), die Markierungen in [marken.hpp](../marken.hpp) und die Profilverwaltung in [profil.hpp](../profil.hpp). Die [TLS-Anbindung](../tls.cpp) verwendet OpenSSL 3.6.3, das über TLS.ps1 statisch in EPostTLS.dll gelinkt wird. Der Quellstand verwendet keine externen Dienste für die lokale Runde.
 
 ## Hintergrund
 

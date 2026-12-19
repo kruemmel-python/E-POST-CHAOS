@@ -3,14 +3,63 @@
 int row=0,deck=1;
 string titles[]={"Schichtplan","Spielregeln","Werkstatt","Stempelpass"};
 Layout backup;
+void openPage(int n);
+int pending=0;
+bool naming=false;
+string draftName;
+void stopName(){
+    if(naming&&win)SDL_StopTextInput(win);
+    naming=false;
+}
+void planKey(SDL_Keycode k){
+    auto& q=plans[selectedPlan];
+    if(naming){
+        if(k==SDLK_BACKSPACE&&!draftName.empty()){
+            size_t pos=draftName.size()-1;
+            while(pos&&((draftName[pos]&0xc0)==0x80))--pos;
+            draftName.erase(pos);
+        }
+        if(k==SDLK_ESCAPE)stopName();
+        if(k==SDLK_RETURN&&!draftName.empty()&&validName(draftName)){
+            auto old=q.name;q.name=draftName;stopName();
+            auto temp=workshop;workshop=backup;saveBook();workshop=temp;
+            if(saveFailed)q.name=old;
+        }
+        return;
+    }
+    if(k==SDLK_ESCAPE){if(pending)pending=0;else openPage(0);return;}
+    if(k==SDLK_DELETE&&!q.name.empty()){pending=2;return;}
+    if(k==SDLK_RETURN){
+        if(!pending&&!q.name.empty()){pending=1;return;}
+        auto previous=q;
+        if(pending==2){
+            q={};auto temp=workshop;workshop=backup;saveBook();workshop=temp;
+            if(saveFailed)q=previous;
+            pending=0;return;
+        }
+        if(!usable(workshop)){pending=3;return;}
+        if(q.name.empty())q.name="Bühne "+to_string(selectedPlan+1);
+        q.platforms=workshop;saveBook();
+        if(saveFailed){q=previous;pending=0;return;}
+        backup=workshop;opt.stage=6;openPage(0);info("Bühne gespeichert und gewählt");return;
+    }
+    pending=0;
+    if(k>=SDLK_1&&k<=SDLK_5)selectedPlan=int(k-SDLK_1);
+    if(k==SDLK_L&&!q.name.empty())workshop=q.platforms;
+    if(k==SDLK_N&&!q.name.empty()){
+        draftName.clear();naming=true;if(win)SDL_StartTextInput(win);
+    }
+}
+
 void openPage(int n){
     if(page==2&&n!=2)workshop=backup;
     if(page!=2&&n==2)backup=workshop;
-    page=n;until=0;tone(385,570,.07f);
+    stopName();pending=0;page=n;until=0;tone(385,570,.07f);
 }
 void adjust(int d){
     if(row==0)opt.rule=(opt.rule+RuleCount+d)%RuleCount;
-    if(row==1)opt.stage=(opt.stage+7+d)%7;
+    if(row==1&&opt.rule==Tour)opt.hardTour=!opt.hardTour;
+    if(row==1&&opt.rule!=Tour)opt.stage=(opt.stage+7+d)%7;
     if(row==2)opt.lives=1+(opt.lives+4+d)%5;
     if(row==3)opt.seconds=30+(opt.seconds-30+180+d*30)%180;
     if(row==4)opt.difficulty=(opt.difficulty+3+d)%3;
@@ -30,12 +79,9 @@ void editDeck(int dx,int dy,int dw){
     workshop[deck]=d;
 }
 void pageKey(SDL_Keycode k){
+    if(page==2){planKey(k);if(page!=2||k==SDLK_RETURN||k==SDLK_ESCAPE||naming)return;}
     if(k==SDLK_ESCAPE){openPage(0);return;}
     if(k==SDLK_RETURN){
-        if(page==2){
-            backup=workshop;opt.stage=6;saveBook();openPage(0);
-            info(saveFailed?"Speichern fehlgeschlagen":"Werkstatt als Arena gewählt");return;
-        }
         openPage(0);return;
     }
     if(page==1){
@@ -62,9 +108,9 @@ void optionsPage(){
     header();
     const string freq[]={"Aus","Normal","Häufig"},grav[]={"Mond","Normal","Schwer"};
     const string names[]={"Modus","Arena","Leben","Zeitlimit","Computer","Gegenstände","Ereignisse","Schwerkraft","Musik"};
-    const string values[]={rules[opt.rule],opt.rule==Tour?"Einsatzplan":stages[opt.stage],to_string(opt.lives),durationText(opt.seconds*60),
+    const string values[]={rules[opt.rule],opt.rule==Tour?(opt.hardTour?"1 Leben":"Standard"):stages[opt.stage],to_string(opt.lives),durationText(opt.seconds*60),
         difficultyName[opt.difficulty],freq[opt.frequency],opt.chaos?"An":"Aus",grav[opt.gravity],opt.music?"An":"Aus"};
-    const string hints[]={"Wähle einen von neun Spielmodi.",opt.rule==Tour?"Die Karriere wählt jede Arena selbst.":taglines[opt.stage],
+    const string hints[]={"Wähle einen von neun Spielmodi.",opt.rule==Tour?"Einsatz 5 gegen Stefan mit drei Leben oder als Ein-Leben-Challenge.":taglines[opt.stage],
         "Gilt im Einzel-, Team-, Boss- und Endloskampf.","Zeitvertrag, Portojagd und Express-Check nutzen die Uhr.",
         "Bestimmt Reaktion, Blocken und Stärke des Chefs.","Häufigkeit der zufälligen Lieferungen.",
         "Aktiviert Papierstau, Schichtwechsel und mehr.","Verändert Sprunghöhe und Falltempo.","Originale elektronische Schichtmusik."};
@@ -103,7 +149,12 @@ void builder(){
     header();
     for(int i=0;i<27;i++)box(100+i*41,168,2,415,0x344263);
     for(int j=0;j<11;j++)box(100,168+j*41,1068,2,0x344263);
-    label("WERKSTATT    /    PLATTFORM "+to_string(deck),640,124,37,gold);
+    for(int j=0;j<5;j++){
+        float x=48+j*238;auto& q=plans[j];bool chosen=j==selectedPlan;
+        box(x,92,230,65,chosen?gold:0x303451);
+        label(to_string(j+1)+"  "+(q.name.empty()?"Frei":q.name),x+75,124,19,chosen?ink:milk,1,0,138);
+        if(!q.name.empty())for(auto a:q.platforms)box(x+141+a.x*.068f,85+a.y*.115f,a.w*.068f,3,chosen?ink:pale);
+    }
     for(int i=0;i<4;i++){
         auto a=workshop[i];C c=i==deck?gold:i?pale:0x6889aa;
         box(a.x-4,a.y-3,a.w+8,35,ink);box(a.x,a.y,a.w,26,c);
@@ -111,7 +162,11 @@ void builder(){
         if(i==deck)actor(slot[0],a.x+a.w/2,a.y,.81f,1,0,0,0);
     }
     label("Leertaste   Wählen       Pfeile   Verschieben       Q / E   Breite       R   Zurücksetzen",640,620,20,milk,1);
-    stripe(323,651,622,45,gold);label("ENTER   Speichern und als Arena wählen",640,674,22,ink,1);
+    label("1–5  Platz     L  Laden     N  Umbenennen     Entf  Löschen     Enter  Speichern und spielen",640,657,19,gold,1);
+    string status=naming?"Neuer Name   "+draftName+"_    Enter bestätigen":pending==2?"Bühne löschen? Enter bestätigt, Esc bricht ab":
+        pending==1?"Platz überschreiben? Enter bestätigt, Esc bricht ab":saveFailed?"Speichern fehlgeschlagen. Profil prüfen.":
+        !usable(workshop)?"Plattformen zu weit auseinander oder überlappend":"Werkstatt   /   Plattform "+to_string(deck);
+    label(status,640,693,18,milk,1);
 }
 void passport(){
     header();auto a=records;
@@ -134,7 +189,14 @@ void passport(){
 void extraClick(float x,float y,int button){
     if(y<90){openPage(clamp(int((x-26)/307),0,3));return;}
     if(page==1&&x<582&&y>=108&&y<603){row=int(y-108)/55;adjust(button==SDL_BUTTON_RIGHT||x<333?-1:1);}
-    else if(page==2&&y<600){
+    else if(page==2&&y>=92&&y<159&&x>=48&&x<1238){
+        if(!naming)planKey(SDL_Keycode(SDLK_1+int((x-48)/238)));
+    }else if(page==2&&y>=635&&y<678){
+        if(x<350)pageKey(SDLK_L);
+        else if(x<628)pageKey(SDLK_N);
+        else if(x<820)pageKey(SDLK_DELETE);
+        else pageKey(SDLK_RETURN);
+    }else if(page==2&&y>=160&&y<600){
         for(int i=1;i<=3;i++){
             auto d=workshop[i];
             if(x>d.x&&x<d.x+d.w&&abs(y-d.y)<34){deck=i;return;}
