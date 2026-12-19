@@ -5,7 +5,7 @@ struct Body {
     int k=0,x=0,y=0,vx=0,vy=0,face=1,hp=3,stress=0,jumps=2,shield=0,stun=0,cd=0,attack=0,inv=0,ko=0,last=-1,charge=0;
     bool human=false;
 };
-constexpr int variants[]={Classic,Clocked,Teams,Collect,CaptureCoffee,Bean,SlowChaos};
+constexpr int variants[]={Classic,Clocked,Teams,Collect,CaptureCoffee,Bean,SlowChaos,DeveloperWar};
 bool supports(int kind){for(int id:variants)if(id==kind)return true;return false;}
 int nextKind(int kind){int k=0;for(int id:variants){++k;if(id==kind)return variants[k%std::size(variants)];}return Classic;}
 struct Match {
@@ -16,8 +16,15 @@ struct Match {
     int floors[4][3]{{116,1164,552},{206,492,410},{788,1074,410},{502,778,281}};
     unsigned winner=0;
 } state;
-bool sided(){return state.kind==Teams||state.kind==CaptureCoffee;}
-bool points(){return state.kind!=Classic&&state.kind!=Teams&&state.kind!=SlowChaos;}
+// Only the authority stores these frames. No external RNG, sounds or stats in tick().
+constexpr int rewindTicks=8;
+struct SavedTick { Match before{}; Keys input[8]{}; };
+SavedTick history[rewindTicks];
+int validHistory=0;
+
+bool uprising(){return state.kind==DeveloperWar;}
+bool sided(){return uprising()||state.kind==Teams||state.kind==CaptureCoffee;}
+bool points(){return !uprising()&&state.kind!=Classic&&state.kind!=Teams&&state.kind!=SlowChaos;}
 bool prizes(){return state.kind==Collect||state.kind==CaptureCoffee||state.kind==Bean;}
 bool slow(){return state.kind==SlowChaos&&state.clock%480>=330;}
 int tally(int side){int v=0;for(int i=0;i<8;i++)if(state.team[i]==side)v+=state.score[i];return v;}
@@ -29,18 +36,18 @@ void relocate(){
     state.carrier=-1;state.lock=30;
 }
 bool active(){return state.running;}
-void human(int i,bool value){if(i>=0&&i<8)state.seats[i].human=value;}
+void human(int i,bool value){if(i>=0&&i<8&&state.seats[i].human!=value){state.seats[i].human=value;validHistory=0;}}
 int x(int i){return state.seats[i].x;}
 int y(int i){return state.seats[i].y;}
 unsigned winnerMask(){return state.winner;}
-void stop(){state=Match{};}
+void stop(){state=Match{};validHistory=0;}
 void spawn(Body& a,int i){
     auto base=state.floors[0];
     a.x=base[0]+(base[1]-base[0])*(i+1)/9;a.y=max(100,base[2]-(i%2?150:225));a.inv=80;a.vx=a.vy=a.cd=a.stun=a.attack=a.shield=a.stress=a.charge=0;
     a.face=i<4?1:-1;a.jumps=2;a.last=-1;
 }
 void begin(const int rolesIn[8],const bool humans[8],int kind=Classic,int map=0,int lives=3,int seconds=120,const int* teams=nullptr){
-    state=Match{};state.running=true;state.kind=supports(kind)?kind:Classic;
+    state=Match{};validHistory=0;state.running=true;state.kind=supports(kind)?kind:Classic;
     state.stage=clamp(map,0,arenaCount-1);state.limit=90+60*clamp(seconds,30,180);
     auto platforms=layout(state.stage);
     for(int j=0;j<4;j++){
@@ -50,6 +57,11 @@ void begin(const int rolesIn[8],const bool humans[8],int kind=Classic,int map=0,
     for(int i=0;i<8;i++){
         state.team[i]=teams&&teams[i]>=0&&teams[i]<=1?teams[i]:i%2;
         auto& a=state.seats[i];a.k=clamp(rolesIn[i],0,castSize-1);a.human=humans[i];a.hp=points()?1:clamp(lives,1,9);spawn(a,i);
+    }
+    if(uprising()){
+        for(int i=0;i<8;i++)state.team[i]=int(i!=0);
+        auto& architect=state.seats[0];
+        architect.k=devId;architect.hp=min(9,architect.hp*2+1);architect.charge=100;
     }
     if(!sideMask(0)||!sideMask(1))state.team[7]=1-state.team[0];
     relocate();state.lock=0;
@@ -68,7 +80,7 @@ Keys ai(int i){
     bool edge=a.x<state.floors[0][0]+24||a.x>state.floors[0][1]-24;
     k.move=edge?sign((state.floors[0][0]+state.floors[0][1])/2-a.x):abs(dx)>36?sign(dx):0;
     k.jump=(edge||dy< -74)&&a.vy>=0&&a.jumps>0;
-    k.hit=best<103;k.special=best<162&&a.charge>=50;
+    k.hit=best<103;k.special=best<(uprising()&&i==0?218:162)&&a.charge>=50;
     k.guard=!edge&&best<90&&(state.clock+i*31)%89<11;
     k.heavy=best<78&&(state.clock+i*23)%74<29;
     return k;
@@ -85,6 +97,7 @@ void tick(const Keys input[8]){
     for(int i=0;i<8;i++)key[i]=state.seats[i].human?input[i]:ai(i);
     for(int i=0;i<8;i++){
         auto& a=state.seats[i];auto& k=key[i];if(!a.hp)continue;
+        if(uprising()&&i==0&&state.clock%10==0)a.charge=min(100,a.charge+1);
         if(a.human){k.jump|=state.delay[i]&1;k.hit|=bool(state.delay[i]&2);k.special|=bool(state.delay[i]&4);}
         state.delay[i]=0;
         for(int* timer:{&a.inv,&a.cd,&a.attack,&a.stun})if(*timer)--*timer;
@@ -111,12 +124,20 @@ void tick(const Keys input[8]){
             auto& a=sampled.seats[i];
             if(i==j||(sided()&&state.team[i]==state.team[j])||!a.hp||a.stun||(a.attack!=23&&a.attack!=16&&a.attack!=8))continue;
             bool special=a.attack==23;int dx=b.x-a.x;
-            if(abs(dx)>(special?172:95)||abs(b.y-a.y)>96||(!special&&dx*a.face< -25))continue;
+            if(abs(dx)>(special?(uprising()&&i==0?232:172):95)||abs(b.y-a.y)>(special&&uprising()&&i==0?166:96)||(!special&&dx*a.face< -25))continue;
             if(b.shield){b.vx=a.face*3;continue;}
             int d=(special?25:a.attack==16?16:9)+a.k%4;
+            if(uprising()){
+                if(!i)d+=special?21:8;
+                if(!j)d=max(2,d/2);
+            }
             b.stress=min(999,b.stress+d);b.last=i;b.inv=12;b.stun=min(27,8+b.stress/11);
             b.vx=(dx?sign(dx):a.face)*min(32,(4+d/4+b.stress/10)*100/roles[b.k].weight);
-            b.vy=-min(22,5+b.stress/12);b.attack=0;
+            b.vy=-min(22,5+b.stress/12);
+            if(uprising()&&j==0){
+                b.inv=32;b.stun/=2;b.vx=b.vx*3/4;b.vy=b.vy*3/4;
+                if(b.attack<20)b.attack=0;
+            }else b.attack=0;
             if(state.carrier==j){state.carrier=-1;state.lock=15;state.prizeX=clamp(b.x,100,1180);state.prizeY=clamp(b.y-32,100,555);}
             state.seats[i].charge=min(100,state.seats[i].charge+22);
             b.charge=min(100,b.charge+11);break;
@@ -148,9 +169,15 @@ void tick(const Keys input[8]){
         if(a.hp){last=i;++living;remaining|=1<<state.team[i];}
     }
     if(sided()){
-        if(state.kind==Teams&&(remaining==1||remaining==2)){state.winner=sideMask(remaining-1);return;}
+        if((state.kind==Teams||uprising())&&(remaining==1||remaining==2)){state.winner=sideMask(remaining-1);return;}
         if(!remaining||state.clock>=state.limit||(state.kind==CaptureCoffee&&max(tally(0),tally(1))>=5)){
             int a=tally(0),b=tally(1);
+            if(uprising()){
+                // Compare fractions of the original stock rather than seven raw life totals.
+                int soloLives=state.seats[0].hp+state.falls[0],crewLives=state.seats[1].hp+state.falls[1];
+                a=state.seats[0].hp*crewLives*7;
+                for(int j=1;j<8;j++)b+=state.seats[j].hp*soloLives;
+            }
             if(state.kind==Teams)for(int j=0;j<8;j++){
                 auto& f=state.seats[j];(state.team[j]?b:a)+=10000*f.hp+f.ko*100-f.stress;
             }
@@ -167,6 +194,31 @@ void tick(const Keys input[8]){
             if(score==best)state.winner|=1u<<i;
         }
     }
+}
+void rememberTick(const Keys input[8]){
+    if(!active()||state.winner)return;
+    auto& saved=history[state.clock%rewindTicks];saved.before=state;
+    for(int i=0;i<8;i++)saved.input[i]=input[i];
+    validHistory=min(rewindTicks,validHistory+1);
+    gross::tick(input);
+}
+// A repeated button press, stale timestamp, reconnect or match result falls
+// through to the normal input path. Continuous movement is never backdated.
+bool rewindAction(int seat,int target,Keys action){
+    if(!active()||state.winner||seat<0||seat>=8||!state.seats[seat].human||
+       target<90||target>state.clock||target<=state.clock-validHistory||
+       !(action.jump||action.hit||action.special))return false;
+    auto& start=history[(target-1)%rewindTicks];
+    auto& key=start.input[seat];
+    if(start.before.clock!=target-1||!start.before.seats[seat].hp||key.jump||key.hit||key.special)return false;
+    int end=state.clock;
+    key.jump=action.jump;key.hit=action.hit;key.special=action.special;
+    state=start.before;
+    for(int t=target;t<=end&&!state.winner;t++){
+        auto& step=history[(t-1)%rewindTicks];step.before=state;
+        gross::tick(step.input);
+    }
+    return true;
 }
 template<class W> void write(W& w){
     w.word(state.clock);w.byte(state.winner);
@@ -208,7 +260,11 @@ template<class R> bool read(R& in){
         a.last=in.byte(8)-1;a.charge=in.byte(100);a.ko=in.word();if(a.ko>5000)return false;
         if(!a.face||a.x< -52||a.x>1332||a.y< -8192||a.y>720||a.stress>999)return false;
     }
+    if(next.kind==DeveloperWar){
+        if(next.seats[0].k!=devId)return false;
+        for(int j=0;j<8;j++)if(next.team[j]!=int(j!=0))return false;
+    }
     if(!in.done())return false;
-    state=next;return true;
+    state=next;validHistory=0;return true;
 }
 }

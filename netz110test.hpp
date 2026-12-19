@@ -114,7 +114,7 @@ int switchProof(const string& job,std::ostream& out){
         assignedSquad[0]=0;assignedSquad[1]=0;assignedSquad[2]=1;
         opt.rule=Teams;opt.stage=9;
         Link invalid;
-        if(admit(invalid,"EPOST11-"+code)||invalid.id!=-1)return 94;
+        if(admit(invalid,"EPOST12-"+code)||invalid.id!=-1)return 94;
         std::ofstream("Tausch.tmp")<<invitation();
     }else{
         string s;std::ifstream("Tausch.tmp")>>s;phrase=pw;

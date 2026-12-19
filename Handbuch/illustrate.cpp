@@ -133,7 +133,7 @@ int main(){
         for(int j=0;j<305&&scene==Round;j++)tick(idle);
         screen("neu"+to_string(id));scene=Lobby;
     }
-    cpuShow=false;opt.rule=Story;modi::secondStory=modi::thirdStory=false;startMatch();command(SDLK_TAB);screen("story110");command(SDLK_TAB);if(!modi::thirdStory)return 15;screen("story120");command(SDLK_TAB);if(!modi::fourthStory)return 16;screen("story130");command(SDLK_ESCAPE);
+    cpuShow=false;opt.rule=Story;modi::secondStory=modi::thirdStory=false;startMatch();command(SDLK_TAB);screen("story110");command(SDLK_TAB);if(!modi::thirdStory)return 15;screen("story120");command(SDLK_TAB);if(!modi::fourthStory)return 16;screen("story130");command(SDLK_TAB);if(!modi::fifthStory)return 17;screen("story140");command(SDLK_ESCAPE);
     scene=Lobby;modi::visible=false;atelier::enter();atelier::key(SDLK_F2);screen("ki110");atelier::visible=false;
     settings::open();settings::switchTab(3);screen("voice110");settings::close();
     page=0;scene=Lobby;portal::visible=false;modi::visible=false;
@@ -162,5 +162,21 @@ int main(){
     hub::panel=0;modi::workdayStart(true);
     for(int j=0;j<550&&scene==Round;j++)tick(field);
     screen("tag130");
+    scene=Lobby;portal::visible=false;modi::visible=false;hub::panel=0;
+    hub::campus::resetDay();
+    leben::open(std::filesystem::current_path()/"Musterprofil");
+    hub::open(45);
+    for(int i=0;i<600;i++){
+        SDL_Delay(20);hub::campus::senses(.02f);
+        if(hub::campus::traceCount>=35)break;
+    }
+    if(leben::view.state<0||!leben::view.values[79].steps){leben::close();return 18;}
+    for(int id=43;id<=49;id++){
+        hub::open(id);
+        if(id==43||id==47)hub::selection=devId;
+        if(id==49){command(SDLK_TAB);command(SDLK_V);command(SDLK_A);}
+        screen("leben"+to_string(id));
+    }
+    leben::close();
     clearText();SDL_DestroyRenderer(r);SDL_DestroySurface(paper);SDL_Quit();
 }

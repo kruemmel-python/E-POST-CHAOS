@@ -7,7 +7,7 @@ void discard(){
     history=false;
 }
 void shutdown(){
-    campus::save();tech::stop();mods::stop();
+    leben::close();campus::save();tech::stop();mods::stop();
     if(portal::enabled){preferences();modi::flushSeason();if(!home.empty())std::ofstream(home/"Lauf.txt")<<"OK";}
     studio::clip.close(true);discard();
 }
@@ -48,7 +48,7 @@ void extras(){
             }
         }else{
             envelope(mid,281,73,j?gold:milk);
-            label(j?"1.3.0":"E-POST",mid,366,24,gold);
+            label(j?"1.4.0":"E-POST",mid,366,24,gold);
             label(j?ranks[rank()]:"CHAOS",mid,399,19,milk,1,0,wings-28);
         }
     }

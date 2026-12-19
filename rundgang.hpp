@@ -13,7 +13,7 @@ const string sites[][12]={
 string roomLabel(int zone,int i);
 bool peer(int i){
     auto& q=online::positions[i];
-    return online::inRoom()&&i!=online::playerIndex()&&q.area==level&&SDL_GetTicks()-q.seen<1500;
+    return online::inRoom()&&i!=online::visitorIndex()&&q.area==level&&SDL_GetTicks()-q.seen<1500;
 }
 int hourOfDay(){return (8+data.hour+int(worldTime/24))%24;}
 int weather(){return (data.simDay+int(worldTime/32))%5;}
@@ -103,7 +103,7 @@ void approach(float elapsed){
     if(!level&&door==1&&!data.stock&&worldTime>clockedIn){
         note="Klaus   /   Ohne Kaffee streike ich!";bond(0,-1);clockedIn=worldTime+10;
     }
-    if(parcelAt>=0&&parcelFloor==level)for(int j=0;j<8;j++)if(peer(j)){
+    if(parcelAt>=0&&parcelFloor==level)for(int j=0;j<online::worldPlaces;j++)if(peer(j)){
         auto& q=online::positions[j];
         if(abs(q.x-dx(parcelAt))<90&&abs(q.y-dy(parcelAt))<85){
             parcelAt=-1;data.errands++;note="Im Team zugestellt!   /   "+drawCard(data.errands+data.day);store();break;
@@ -170,10 +170,7 @@ void hall(){
         if(weather()==4&&viewOptions.value[5]&&int(walk*5)%58==0)box(0,98,1280,479,milk,72);
     }
     if(!level&&chase>worldTime)actor(5,ritaX,ritaY,.9f,x<ritaX?-1:1,sin(walk*12),1,0);
-    for(int j=0;j<8;j++)if(peer(j)){
-        auto q=online::positions[j];actor(q.role,q.x,q.y,.92f,1,0,0,0);
-        label("P"+to_string(j+1),q.x,q.y-102,18,gold);
-    }
+    online::drawVisitors(level);
     oval(x,y+15,44,9,ink,130);actor(card.pic,x,y+14,1.04f,x>dx(door)?-1:1,sin(walk*8),0,0);
     star(x,y-107,13,gold,5,walk);int friendId=npc(door);
     label(roomLabel(level,door)+"   /   "+(parcelAt>=0?"→ "+floors[parcelFloor]+"   "+roomLabel(parcelFloor,parcelAt):level?"Zustellung":hints[door])+"     •     "+roles[friendId].name+"   /   "+relation(friendId),640,598,23,gold,1,0,1130);

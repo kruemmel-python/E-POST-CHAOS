@@ -15,7 +15,7 @@ int main(int argc,char** argv){
     ofstream test("Probe.f32",ios::binary);
     set<size_t> seen;
     cout<<"id,rms,peak,stereo,frames\n";
-    for(int key=0;key<100;key++){
+    for(int key=0;key<int(std::size(tempo));key++){
         band::mix.reset();
         double peak=0,sum=0,stereo=0,total=0;
         size_t id=0;

@@ -90,7 +90,7 @@ void fighterPulse(int i){
             box(x-24,y-31,49,17,ink);line(x-21,y-20,x+21,y-25,5,0x42ffdf);
             float xx=clamp(x,140.f,1140.f);
             box(xx-116,y-123,232,33,ink);
-            label("T A T A R U S",xx,y-107,21,0x36efda,1);
+            label("TATARUS • SYSTEM OVERRIDE",xx,y-107,17,0x36efda,1,0,222);
             box(xx-116,y-90,232*(42-f.attack)/18.f,5,0x36efda);
             return;
         }
@@ -112,6 +112,17 @@ void fighterPulse(int i){
             float a=move==technique::Blue?x:x+f.face*d;
             box(a-d,y-65,2*d,130,0x1e57e5,110);box(a-d,y-65,2*d,12,0x1e57e5);
             for(int n=0;n<3;n++)box(a-d+10,y-38+n*11,44+23*n,4,pale,170);
+        }else if(move==technique::Merge){
+            // Two independent branches converge at the origin of the missiles.
+            float progress=clamp((21-f.attack)/17.f,0.f,1.f);
+            for(int d:{-1,1}){
+                float u=x+d*(viewOptions.calm()?122.f:166.f-progress*116.f);
+                C accent=d<0?0x60ffe1:0xfe9961;
+                box(u-31,y-67,62,20,ink,205);
+                label(d<0?"main":"patch",u,y-57,16,accent,1);
+                line(u,y+15,x,y+34,3,accent);
+                actor(devId,u,y+22,.56f,-d,0,progress,0);
+            }
         }else if(move==technique::Undo){
             for(int j=0;j<8;j++){
                 float a=j*tau/8-phase*8;
@@ -121,6 +132,19 @@ void fighterPulse(int i){
         return;
     }
     if(f.k<11||(move<16&&!final)||(final&&f.attack>24))return;
+    if(f.k>=64&&(move==f.k+70||final)){
+        float gain=clamp((final?24:21)-float(f.attack),0.f,16.f)/16;
+        int n=f.k-64;
+        if(!viewOptions.calm())for(int trail=0;trail<6;trail++){
+            float a=(gain*1.6f-trail*.13f-.78f)*(n%2?1:-1);
+            float reach=(final?132.f:59.f)+4*(n%5);
+            float px=x+f.face*reach*cos(a),py=y+(final?102.f:61.f)*sin(a);
+            if(n%3==0)oval(px,py,6-trail*.6f,6-trail*.6f,c,202-trail*24);
+            else if(n%3==1)box(px,py,7,9,trail%2?c:pale,197-trail*24);
+            else line(px,py,px-8*f.face,py+4,3,c);
+        }
+        if(final)label(finals[f.k],clamp(x,161.f,1119.f),y-109,17,gold,1,0,297);
+    }
     if(f.k==19){
         for(int j=-2;j<=2;j++)line(x-f.face*23,y+j*14,x-f.face*(99-j*j*10),y+j*14,5,c);
         oval(x,y+47,67,6,c,153);

@@ -1,0 +1,3 @@
+64 Rollbacks bei 1 bis 8 Ticks Verspaetung bitgleich. Alte, doppelte und KI-Eingaben zurueckgewiesen.
+73776 Bilder mit acht Plaetzen, 8 Varianten in 80 Arenen, 240 Teams, Enden und Teilpakete geprueft.
+19305 native Netzwerkbilder fuer alle 80 Modi, 80 Figuren, 80 Arenen und 16 KI-Stufen, groesstes Paket 1910 Bytes. Alle 400 IDs geprueft.

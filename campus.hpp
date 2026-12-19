@@ -1,14 +1,23 @@
 #pragma once
 namespace campus {
 using firm::data;
-constexpr const char* names[]={"Empfangshalle","Produktion","Kantine","Umkleide","Raucherunterstand","Geschäftsführung","Personalabteilung","Betriebsrat","Tiefgarage","Dachterrasse","Serverzentrum","Geheimlabor","Ralfs Entwicklerbüro","Untergrund","Weihnachtsfeier","Fitnessraum","Logistikzentrum","Verlassener Altbau","Roboterlager","Firmenmuseum"};
-constexpr int decor[]={48,42,31,44,41,34,32,34,19,41,24,38,45,43,49,33,39,26,52,54};
+constexpr const char* names[]={"Empfangshalle","Produktion","Kantine","Umkleide","Raucherunterstand","Geschäftsführung","Personalabteilung","Betriebsrat","Tiefgarage","Dachterrasse","Serverzentrum","Geheimlabor","Ralfs Entwicklerbüro","Untergrund","Weihnachtsfeier","Fitnessraum","Logistikzentrum","Verlassener Altbau","Roboterlager","Firmenmuseum",
+    "Kaffeerösterei","Wohnblock","Supermarkt","Feierabendkneipe","Betriebsarzt","TATARUS-Zentrum","Firmenbank","U-Bahn","Urlaubsinsel","Alte Konzernzentrale",
+    "Parallelbetrieb","AURELIS","MYCELIA","Compilerwerk","Robotik","Multicore","Logistikhof","Paketbahnhof","Sendestudio","Dachgarten"};
+constexpr int decor[]={48,42,31,44,41,34,32,34,19,41,24,38,45,43,49,33,39,26,52,54,30,31,37,44,33,45,34,52,41,26,38,53,43,24,52,51,39,42,55,49};
 const string research[]={"KR IDE","Compiler","Multicore","TATARUS","AURELIS","MYCELIA","Robotik","Hardware","Automatisierung","KR-Architekt","Developer Mode"};
 const string secrets[]={"404 Sprünge","Git Merge Apocalypse","Berufserfahrung","Unkündbar","Lichtgeschwindigkeit","Geisterstunde","Freitag 15:59","Abmahnung","Buchhaltung","Unbehandelte Ausnahme","Chat-Bert tröstet","Geheime Etage 11","Hacker-Legende","Vorschau 1.4.0","Paketbote","Dienstwagen","Leerer Akku","Chefvisite","Beste Freunde","Hausverbot","Stammgast","Krach im Labor","Spindschlüssel","Nachtschichtzulage","Retro-Konsole","Drucker in Rente","Fehler 404","Doppelte Buchführung","Kaffeegott","Hundert Schichten","Trefferquote","Bühnenarbeiter",
-    "Besucherausweis","Fließbandarbeit","Tagesgericht","Ersatzuniform","Luft holen","Goldener Füller","Unbefristet","Streikrecht","Parkticket","Hubschrauberpilot","Kabelsalat","Geheimhaltungsstufe","Zweite Maus","Rohrpost","Wichtelgeschenk","Rückenschule","Zollfrei","Altlasten","Automatisiert","Zeitreise"};
-static_assert(std::size(secrets)==52);
-const char* tasks[]={"Besucherausweise drucken","Band neu einstellen","Menü ausgeben","Uniform abholen","Durchatmen","Vorlage unterzeichnen","Urlaub beantragen","Pause durchsetzen","Wagen nehmen","Rundflug starten","Server neu starten","Probe sichern","KR IDE starten","Rohrpost öffnen","Geschenk auspacken","Gewichte stemmen","Paket sortieren","Sicherung wechseln","Roboter starten","Archiv lesen"};
-struct NPC{float u=0,v=0;int room=0,need=0;};
+    "Besucherausweis","Fließbandarbeit","Tagesgericht","Ersatzuniform","Luft holen","Goldener Füller","Unbefristet","Streikrecht","Parkticket","Hubschrauberpilot","Kabelsalat","Geheimhaltungsstufe","Zweite Maus","Rohrpost","Wichtelgeschenk","Rückenschule","Zollfrei","Altlasten","Automatisiert","Zeitreise",
+    "Doppio","Eigene vier Wände","Großeinkauf","Stammtisch","Krankschreibung","Versuchsperson","Kreditwürdig","Fahrschein","Sonnenbrand","Staubschicht",
+    "Andere Seite","Lichtblick","Pilzgeflecht","Warnungsfrei","Servomotor","Alle Kerne","Rückwärtsgang","Bahnsteigkante","Auf Sendung","Grüner Daumen",
+    "Eingestellt","Vollbesetzung","Faire Bezahlung","Gratiskaffee","Automatisiert","Kantinenstern","Laborleitung","Spielgeld","Großauftrag","Millionenpost",
+    "Sozialvertrag","Kapitaldecke","Unwetter","Erster Schnee","Nachtschwärmer","Frühaufsteher","Freundschaft","Rivalen","Selbstläufer","Unfallfrei beginnt morgen",
+    "Experiment geglückt","Versuchsreihe","Renovierung","Schulden","Erspartes","Streik","Wunschkonzert","Wetterfrosch","Betriebsausgabe","Arztbesuch"};
+static_assert(std::size(secrets)==102);
+const char* tasks[]={"Besucherausweise drucken","Band neu einstellen","Menü ausgeben","Uniform abholen","Durchatmen","Vorlage unterzeichnen","Urlaub beantragen","Pause durchsetzen","Wagen nehmen","Rundflug starten","Server neu starten","Probe sichern","KR IDE starten","Rohrpost öffnen","Geschenk auspacken","Gewichte stemmen","Paket sortieren","Sicherung wechseln","Roboter starten","Archiv lesen",
+    "Espresso rösten","Wohnung einrichten","Kaffee einkaufen","Dart spielen","Erholen","Monitor öffnen","Kredit oder Tilgung","U-Bahn nehmen","Urlaub machen","Tresor suchen",
+    "Welt wechseln","Licht bündeln","Netzwerk starten","Build ausführen","Roboter bauen","Last verteilen","Fahrzeug wechseln","Fracht abholen","Nachrichten lesen","Gemüse ernten"};
+struct NPC{float u=0,v=0;int room=0,need=0;float moving=0;};
 NPC employees[castSize];
 float x=623,y=460,minute=0,wait=0,travel=0,clock=0,saveAt=0;
 bool car=false,autoWalk=false,map=false;
@@ -16,13 +25,18 @@ int tourStop=-1,destination=-1,parcel=-1,actorId=devId,coffee=0,focus=-1,pose=0;
 int arcadeMode=0,points=0,column=2,lineId=1,round=0;
 float until=0;
 bool dirty=false;
-void save(){if(dirty){dirty=!firm::store();if(dirty)note="Campus konnte nicht gespeichert werden";}}
+void resetDay();
+void extraOpen(int);
+void operations();
+int explored(){return std::popcount(unsigned(data.visited))+std::popcount(unsigned(data.visited2));}
+bool visited(int j){return (j<20?data.visited:data.visited2)&(1<<(j%20));}
+void save(){if(dirty&&!online::inRoom()){dirty=!firm::store();if(dirty)note="Campus konnte nicht gespeichert werden";}}
 void find(int n){
-    if(n<0||n>=52||data.eggs[n]||firm::bad||firm::modded)return;
+    if(n<0||n>=102||online::inRoom()||data.eggs[n]||firm::bad||firm::modded)return;
     data.eggs[n]=1;dirty=true;
     announcements.push_back("Geheimarchiv   /   "+secrets[n]);
 }
-int labPoints(){return 1+std::popcount(unsigned(data.visited))/2+data.errands+card.a[Games]/4-std::popcount(unsigned(data.tree));}
+int labPoints(){return 1+explored()/2+data.errands+card.a[Games]/4-std::popcount(unsigned(data.tree));}
 bool ready(int j){return j<9?(j%3==0||(data.tree&(1<<(j-1)))):j==9?(data.tree&511)==511:(data.tree&512);}
 void unlock(int j){
     if(data.tree&(1<<j)){note=research[j]+" ist einsatzbereit";return;}
@@ -30,16 +44,21 @@ void unlock(int j){
     data.tree|=1<<j;dirty=true;save();note=research[j]+" freigeschaltet";
 }
 void room(int j){
-    data.roomId=j;data.visited|=1<<j;dirty=true;
+    data.roomId=j;
+    if(!online::inRoom()){(j<20?data.visited:data.visited2)|=1<<(j%20);dirty=true;}
     note=names[j];focus=-1;travel=0;
     if(j==12&&data.minutes/60==3){find(13);note="1.4.0   /   Der Build von morgen läuft schon.";}
-    if(j==parcel){data.packages++;data.errands++;parcel=-1;find(14);note="Zugestellt!   "+firm::drawCard(data.packages+data.day);}
+    if(!online::inRoom()&&j==parcel){data.packages++;data.errands++;parcel=-1;find(14);note="Zugestellt!   "+firm::drawCard(data.packages+data.day);}
 }
 int job(int k){
-    switch(k){case 0:return 2;case 1:return 1;case 3:return 5;case 4:return 10;case 5:return 0;case 9:return 10;case devId:return 12;case 32:return 11;default:return k*13%20;}
+    switch(k){case 0:return 2;case 1:return 1;case 3:return 5;case 4:return 10;case 5:return 0;case 9:return 10;case devId:return 12;case 32:return 11;default:return k*13%40;}
 }
 int schedule(int k){
     int block=(data.minutes/30+k*3)%12;
+    const auto& mind=leben::view.values[k];
+    if(mind.distress>.72||data.injury[k])return 24;
+    if(mind.caution>.53&&data.enemies[k])return 21;
+    if(data.friends[k]&&mind.initiative>.19&&block==2)return job(data.friends[k]-1);
     if(k==0&&block%3)return 2;
     if(k==devId&&data.minutes>=1200)return 12;
     if(k==5&&block<5)return data.roomId;
@@ -48,17 +67,17 @@ int schedule(int k){
     if(block==7)return 4;
     if(block==9)return 15;
     if(block==10)return 8;
-    if(block==11)return (job(k)+6)%20;
+    if(block==11)return (job(k)+6)%40;
     return job(k);
 }
 void start(){
     actorId=card.pic;clock=minute=wait=travel=0;saveAt=12;car=autoWalk=map=false;tourStop=destination=parcel=-1;coffee=0;
     x=623;y=460;room(data.roomId);
-    for(int k=0;k<castSize;k++)employees[k]={float(170+k*103%895),float(326+k*71%215),job(k),k%48};
+    car=data.vehicle!=0;
 }
 void go(int h,int v){
     int a=data.roomId%5+h,b=data.roomId/5+v;
-    if(a<0||a>=5||b<0||b>=4)return;
+    if(a<0||a>=5||b<0||b>=8)return;
     room(b*5+a);if(h)x=h>0?105:1175;if(v)y=v>0?305:543;
 }
 void move(float dx,float dy){
@@ -79,9 +98,16 @@ string speech(int k){
     return roles[k].quote;
 }
 void converse(int k,int stance){
+    if(online::inRoom()){note="Online-Rundgang   /   Nutze den Sprachchat";return;}
     if(k<0){note="Geh näher an einen Kollegen heran";return;}
     auto& d=data;int prior=d.memories[k];d.meetings[k]++;d.memories[k]=d.roomId+1;
     if(stance>0)d.favors[k]++;else if(stance<0)d.disputes[k]++;
+    if(stance){
+        int kind=stance<0?epclife::Dispute:d.enemies[k]==actorId+1?epclife::Clarify:epclife::Help;
+        leben::signal(k,kind,actorId,d.roomId);
+        if(stance<0){d.enemies[k]=actorId+1;if(d.friends[k]==actorId+1)d.friends[k]=0;}
+        else{d.friends[k]=actorId+1;if(d.enemies[k]==actorId+1)d.enemies[k]=0;}
+    }
     d.bonds[k]=clamp(d.bonds[k]+stance,0,20);
     if(stance<0&&d.roomId==11)find(21);
     if(d.favors[k]>=5)find(18);
@@ -95,17 +121,18 @@ void converse(int k,int stance){
     dirty=true;save();
 }
 void interact(){
+    if(online::inRoom()){note="Gemeinsame Tour   /   Stationen im lokalen Spiel";return;}
     int j=data.roomId;find(32+j);dirty=true;
     note=tasks[j];
     switch(j){
-        case 0:case 16:parcel=(j+1+int(scramble(data.packages+data.day)%19))%20;note="Eilpost nach "+string(names[parcel]);break;
+        case 0:case 16:parcel=(j+1+int(scramble(data.packages+data.day)%39))%40;note="Eilpost nach "+string(names[parcel]);break;
         case 1:data.stock=min(100,data.stock+1);break;
         case 2:if(++coffee>=42){find(4);note="Lichtgeschwindigkeit!";}data.morale=min(100,data.morale+2);break;
         case 3:actorId=(actorId+1)%castSize;find(22);break;
         case 4:case 7:data.minutes=(data.minutes+15)%1440;break;
         case 5:find(17);data.minutes=(data.minutes+60)%1440;break;
         case 6:data.morale=100;break;
-        case 8:car=!car;find(15);break;
+        case 8:car=!car;data.vehicle=car;find(15);break;
         case 9:room(0);break;
         case 10:data.faults=0;break;
         case 11:data.lab=1;break;
@@ -116,6 +143,22 @@ void interact(){
         case 17:data.dirt=0;break;
         case 18:autoWalk=!autoWalk;break;
         case 19:panel=39;selection=32+j;break;
+        case 20:data.stock=min(100,data.stock+6);break;
+        case 21:if(data.cash>=100){data.house=(data.house+1)%6;data.cash-=100;}else note="Einrichtung kostet 100 Euro";break;
+        case 22:if(data.cash>=5){data.cash-=5;data.stock=min(100,data.stock+10);}else note="Fünf Euro fehlen";break;
+        case 23:panel=42;arcadeMode=2;points=0;autoWalk=false;break;
+        case 24:data.injury[actorId]=0;data.morale=min(100,data.morale+15);leben::signal(actorId,epclife::Help,33,j);find(101);break;
+        case 25:extraOpen(43);selection=actorId;break;
+        case 26:if(!data.loans){data.loans=500;data.cash+=500;}else if(data.cash>=data.loans){data.cash-=data.loans;data.loans=0;}else note="Tilgung ab 500 Euro";break;
+        case 27:room(37);break;
+        case 28:data.morale=100;data.minutes=600;break;
+        case 29:if(data.minutes<360){data.cash+=50;data.minutes=361;note="Nachtschichtzulage   +50";}break;
+        case 30:room(0);break;
+        case 31:case 32:case 33:case 34:case 35:extraOpen(46);selection=j-30;break;
+        case 36:data.vehicle=(data.vehicle+1)%4;car=data.vehicle;note=std::array<string,4>{"Zu Fuß","Dienstwagen","Gabelstapler","Paket-LKW"}[data.vehicle];break;
+        case 37:parcel=16;note="Eilpost ins Logistikzentrum";break;
+        case 38:extraOpen(48);break;
+        case 39:data.morale=min(100,data.morale+3);data.stock=min(100,data.stock+2);break;
     }
     save();
 }
@@ -124,10 +167,12 @@ void elapse(){
     for(int j=0;j<castSize;j++){
         auto& e=employees[j];
         e.need=clamp(e.need+(e.room==2?-8:1),0,100);
-        int target=schedule(j);
+        int target=schedule(j);e.moving=target==e.room?.02f:.71f;
         if(e.room%5!=target%5)e.room+=target%5>e.room%5?1:-1;
         else if(e.room!=target)e.room+=target>e.room?5:-5;
     }
+    for(int k=0;k<castSize;k++){data.workplaceId[k]=employees[k].room+1;data.need[k]=employees[k].need;}
+    operations();
     if(data.minutes%30==0){
         if(employees[1].room==1)data.faults=clamp(data.faults+(data.minutes%90==0?1:-1),0,100);
         if(employees[0].room==2)data.stock=max(0,data.stock-1);
@@ -138,9 +183,9 @@ void elapse(){
 void tick(float dt){
     dt=min(.12f,dt);clock+=dt;
     minute+=dt;wait-=dt;
-    if(minute>=1){minute-=1;elapse();}
+    if(minute>=1){minute-=1;if(!online::inRoom())elapse();}
     if(clock>=saveAt){saveAt=clock+15;save();}
-    if(data.roomId==8&&x<370&&y<395){travel+=dt;if(travel>=660){find(11);room(11);}}else travel=0;
+    if(!online::inRoom()&&data.roomId==8&&x<370&&y<395){travel+=dt;if(travel>=660){find(11);room(11);}}else travel=0;
     auto keys=SDL_GetKeyboardState(nullptr);float h=0,v=0;
     if(win&&SDL_GetKeyboardFocus()==win){
         h=keys[SDL_SCANCODE_D]-keys[SDL_SCANCODE_A];v=keys[SDL_SCANCODE_S]-keys[SDL_SCANCODE_W];
@@ -155,14 +200,15 @@ void tick(float dt){
     if(autoWalk&&destination<0){
         if(tourStop<0)tourStop=data.roomId;
         if(parcel>=0)destination=parcel;
-        else destination=tourStop=(tourStop+1)%20;
+        else destination=tourStop=(tourStop+1)%40;
     }
     if(destination>=0){
-        if(destination==data.roomId){destination=-1;if(autoWalk&&parcel<0&&data.roomId!=9&&data.roomId!=12&&data.roomId!=13&&data.roomId!=18&&data.roomId!=19)interact();}
+        if(destination==data.roomId){destination=-1;if(autoWalk&&parcel<0&&data.roomId<20&&data.roomId!=9&&data.roomId!=12&&data.roomId!=13&&data.roomId!=18&&data.roomId!=19)interact();}
         else if(destination%5!=data.roomId%5)h=destination%5>data.roomId%5?1:-1;
         else v=destination>data.roomId?1:-1;
     }
-    float d=dt*(car||coffee>=42?510:223);if(!map)move(h*d,v*d);
+    float d=dt*(coffee>=42?715:car?360+data.vehicle*78:223);if(!map)move(h*d,v*d);
+    if(online::inRoom())online::worldPosition(6+data.roomId,int(x),int(y),actorId);
     focus=-1;float best=170;
     for(int k=0;k<castSize;k++){
         auto& e=employees[k];if(e.room!=data.roomId||k==actorId)continue;
@@ -171,12 +217,12 @@ void tick(float dt){
         e.u+=clamp(tx-e.u,-91*dt,91*dt);e.v+=clamp(ty-e.v,-74*dt,74*dt);
         float distance=abs(e.u-x)+abs(e.v-y);
         if(distance<best){best=distance;focus=k;}
-        if(chase&&distance<43&&wait<=0){
+        if(!online::inRoom()&&chase&&distance<43&&wait<=0){
             wait=25;note=roles[k].name+"   /   "+speech(k);
             if(k==5)data.dirt=0;else data.minutes=(data.minutes+5)%1440;
         }
     }
-    if((h||v)&&data.roomId==0&&data.dirt==0&&wait<=0)data.dirt=1;
+    if(!online::inRoom()&&(h||v)&&data.roomId==0&&data.dirt==0&&wait<=0)data.dirt=1;
 }
 void check(){
     if(!portal::enabled||firm::bad||firm::modded||saveFile.empty())return;

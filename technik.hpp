@@ -1,4 +1,5 @@
 #pragma once
+namespace campus {void resetDay();}
 namespace tech {
 bool telemetry=false;
 void monitorFrame(){
@@ -69,7 +70,7 @@ void apply(){
 void init(bool retry=true){
     if(home.empty())return;
     auto marker=home/"Lauf.txt";std::ifstream previous(marker);string token;
-    if(retry&&previous>>token&&token=="EPC110")std::ofstream(home/"Absturz.log",std::ios::app)<<"1.3.0   Letzter Lauf ohne regulären Abschluss\n";
+    if(retry&&previous>>token&&token=="EPC110")std::ofstream(home/"Absturz.log",std::ios::app)<<"1.4.0   Letzter Lauf ohne regulären Abschluss\n";
     previous.close();std::ofstream(marker)<<"EPC110";
     std::ifstream in(home/"Technik.txt");string key;bool flags[display::Total]{};
     bool ok=bool(in>>key>>monitor>>cap>>color>>rumble>>updates>>language::english)&&key=="TECH_1";
@@ -95,6 +96,7 @@ void change(int d,bool accept){
         if(i==0){if(!immutable)save();if(!corrupt)saveBook();firm::store();}
         bool ok=i==0?archive::snapshot(dir/"Export"):i==6?archive::snapshot(dir/"Sicherung"/"1"):
             archive::restore(i==1?dir/"Export":dir/"Sicherung"/to_string(i-1));
+        if(ok&&i>=1&&i<=4)campus::resetDay();
         note=ok?"Profilaktion erfolgreich":"Abbruch   /   Dateien, Version oder Schreibrechte prüfen";
         if(!ok)log("Profilaktion "+to_string(i)+" fehlgeschlagen");
         return;

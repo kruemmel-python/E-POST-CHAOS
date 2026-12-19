@@ -21,7 +21,7 @@ async def directory_probe():
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
         try:
             sock.setblocking(False)
-            tag = b"EP11" + bytes([63, 55, 8]) + b"45678\x01\x02\x03"
+            tag = b"EP12" + bytes([79, 79, 8]) + b"45678\x01\x02\x03"
             await loop.sock_sendto(sock, tag, endpoint)
             await loop.sock_sendto(sock, b"QA" + bytes(30), endpoint)
             data, _ = await asyncio.wait_for(loop.sock_recvfrom(sock, 32), 2)
@@ -35,21 +35,21 @@ async def directory_probe():
 def core_probe(args):
     room = Server.Room(args)
     core = room.core
-    if (core.cast, core.arenas, core.rules) != (64, 56, 64):
+    if (core.cast, core.arenas, core.rules) != (80, 80, 80):
         raise RuntimeError("Veralteter Spielkern")
     count = 0
     for i in range(core.rules):
         args.modus = i
         args.arena = i % core.arenas
-        args.ki = i % 15
+        args.ki = i % 16
         core.lobby(args)
-        core.lib.epc_seat(1, 63, 1)
+        core.lib.epc_seat(1, 79, 1)
         core.lib.epc_begin(900+i)
         for t in range(720):
             phase = core.lib.epc_step(2 if t % 100 < 15 else 1, 1, 1, 0)
             if t % 60 == 0:
                 packet = core.snapshot(1)
-                if packet[:5] != bytes([83, 11, phase, i, args.arena]):
+                if packet[:5] != bytes([83, 12, phase, i, args.arena]):
                     raise RuntimeError(f"Falsches Netzbild bei Modus {i}")
                 count += 1
             if phase == 3:
@@ -58,7 +58,7 @@ def core_probe(args):
     for args.modus in (0, 9):
         core.lobby(args)
         lib = core.lib
-        lib.epc_seat(1, 63, 1)
+        lib.epc_seat(1, 79, 1)
         lib.epc_begin(982)
         if lib.epc_controllers(0) != 2:
             raise RuntimeError("Aktiver Fernplatz fehlt")
@@ -71,7 +71,7 @@ def core_probe(args):
         lib.epc_seat(1, -1, -1)
         if lib.epc_controllers(0) != 0:
             raise RuntimeError("Nach Abbruch fehlt die KI")
-        lib.epc_seat(1, 63, 1)
+        lib.epc_seat(1, 79, 1)
         if lib.epc_controllers(0) != 2:
             raise RuntimeError("Wiederherstellung des Spielplatzes fehlt")
     print("KI-Ersatz, Inaktivität und Rückkehr in Einzelkampf und Firmenpokal OK")
@@ -125,7 +125,7 @@ async def network_probe(tmp, args, cert, pin, test):
     try:
         if test.spiel:
             path = tmp/"Server.tmp"
-            Server.write_invite(path, f"EPOST11|127.0.0.1|47931|{room.code}|{pin}")
+            Server.write_invite(path, f"EPOST12|127.0.0.1|47931|{room.code}|{pin}")
             job = "Dediziert8" if args.acht else "Dediziert"
             env = dict(os.environ, EPOST_NET_TEST=job, APPDATA=str(tmp))
             env.pop("EPOST_TEST", None)
@@ -144,12 +144,12 @@ async def network_probe(tmp, args, cert, pin, test):
             path.unlink()
             return
         r, w = await connect(port, pin)
-        send(w, b"EPOST11-" + room.code.encode())
+        send(w, b"EPOST12-" + room.code.encode())
         if await asyncio.wait_for(r.read(1), 3):
             raise RuntimeError("Passwort fehlt und Zugang wurde trotzdem gewährt")
         w.close()
         r, w = await connect(port, pin)
-        send(w, b"EPOST11-" + room.code.encode() + room.suffix)
+        send(w, b"EPOST12-" + room.code.encode() + room.suffix)
         ack = await receive(r, b"P")
         if len(ack)!=18 or ack[:2]!=b"P1":
             raise RuntimeError("Kein Spielplatz")
@@ -157,15 +157,17 @@ async def network_probe(tmp, args, cert, pin, test):
         send(w, b"I"+os.urandom(16).hex().encode())
         if await receive(r,b"i") != b"i1":
             raise RuntimeError("Saisonprofil nicht zugewiesen")
-        send(w, b"Z"+struct.pack("<BHHB", 6, 1279, 719, 47))
+        send(w, b"Z"+struct.pack("<BHHB", 46, 1279, 719, 79))
         world = await receive(r,b"Z")
-        if world[7:13] != struct.pack("<BHHB", 6, 1279, 719, 47):
+        if world[7:13] != struct.pack("<BHHB", 46, 1279, 719, 79):
             raise RuntimeError("Weltposition falsch übermittelt")
         send(w, b"C\x20")
         send(w, b"A\x01")
         while (await receive(r, b"S"))[2] == 0:
             pass
-        w.close()
+        # Simulate the intended unannounced loss. TLS close_notify races the
+        # next full-duplex frame and would test an orderly shutdown instead.
+        w.transport.abort()
         await w.wait_closed()
         await asyncio.sleep(.2)
         r, w = await connect(port, pin)
@@ -174,6 +176,8 @@ async def network_probe(tmp, args, cert, pin, test):
         if again[:2] != ack[:2] or again == ack:
             raise RuntimeError("Wiedereinstieg gescheitert")
         send(w, b"X")
+        await w.drain()
+        await asyncio.wait_for(r.read(),3)
         w.close()
         await w.wait_closed()
         print("TLS 1.3, Passwort, Start, echte Trennung und Wiederaufnahme mit neuem Ticket OK")
@@ -195,18 +199,24 @@ async def mass_probe(root, args, cert, pin):
     room = Server.Room(args)
     lib = room.core.lib
     V = Server.VECTOR
-    for kind in (0, 1, 2, 3, 46, 49, 60):
+    for kind in (0, 1, 2, 3, 46, 49, 60, 79):
         args.modus = kind
         room.core.lobby(args)
-        if not lib.epc_mass_begin(V(*range(56,64)), V(*[0,1]*4), 255):
+        if not lib.epc_mass_begin(V(*range(72,80)), V(*[0,1]*4), 255):
             raise RuntimeError(f"Großkampf {kind} nicht gestartet")
         for tick in range(120):
             lib.epc_mass_step(V(*[0,2]*4), 255)
+        if (lib.epc_mass_rewind(7,112,5) or not lib.epc_mass_rewind(7,113,5)
+                or lib.epc_mass_rewind(7,113,5)):
+            raise RuntimeError(f"Rollback-Fenster oder Mehrfacheingabe bei {kind}")
+        if kind == 79 and (lib.epc_mass_seat(0,0) != 10 or lib.epc_mass_seat(0,1) != 0
+                           or any(lib.epc_mass_seat(i,1) != 1 for i in range(1,8))):
+            raise RuntimeError("Ralf gegen sieben mit falscher Teamverteilung")
         if not lib.epc_mass_view(room.core.buf, Server.LIMIT):
             raise RuntimeError("Fehlendes Acht-Spieler-Bild")
     args.modus = 2
     room.core.lobby(args)
-    print("Alle sieben Varianten im Großkampf mit acht Plätzen simuliert")
+    print("Alle acht Varianten im Großkampf mit acht Plätzen und Eingabe-Rollback simuliert")
     listener = await asyncio.start_server(room.accept, "127.0.0.1", 0, ssl=cert)
     port = listener.sockets[0].getsockname()[1]
     loop = asyncio.create_task(room.run())
@@ -215,15 +225,36 @@ async def mass_probe(root, args, cert, pin):
         for i in (*Server.MASS,*Server.WATCHERS):
             r,w = await connect(port,pin)
             clients[i] = r,w
-            send(w, (b"EPOST11-" if i in Server.MASS else b"WATCH11-")+room.code.encode()+room.suffix)
+            send(w, (b"EPOST12-" if i in Server.MASS else b"WATCH12-")+room.code.encode()+room.suffix)
             if (await receive(r,b"P"))[1] != i+48:
                 raise RuntimeError(f"Platz {i} nicht zugewiesen")
             if i in Server.MASS:
-                send(w,b"C"+bytes([56+Server.MASS.index(i)]))
+                send(w,b"C"+bytes([72+Server.MASS.index(i)]))
                 send(w,b"A\x01")
             else:
                 send(w,b"T\x03")
-        for prefix in (b"WATCH11-",b"EPOST11-"):
+        expected = b"Z"
+        for index,identity in enumerate(Server.WORLD):
+            pos = struct.pack("<BHHB",46,1279-50*index,719,79-index)
+            send(clients[identity][1],b"Z"+pos)
+            expected += pos
+        async def verify_world():
+            while (await receive(clients[23][0],b"Z")) != expected:
+                pass
+        await asyncio.wait_for(verify_world(),2)
+        print("Campus mit 16 getrennten Positionen im letzten Raum OK")
+        send(clients[0][1], b"T\x05")
+        send(clients[0][1], b"V"+bytes(320))
+        if (await receive(clients[1][0],b"V")) != b"V"+bytes(321):
+            raise RuntimeError("Flüstern auf 50 Pixel nicht angekommen")
+        try:
+            await asyncio.wait_for(receive(clients[9][0],b"V"),.18)
+        except asyncio.TimeoutError:
+            pass
+        else:
+            raise RuntimeError("Flüstern in 350 Pixel Entfernung mitgehört")
+        print("Flüstern mit Entfernungstest OK")
+        for prefix in (b"WATCH12-",b"EPOST12-"):
             r,w = await connect(port,pin)
             send(w,prefix+room.code.encode()+room.suffix)
             if await asyncio.wait_for(r.read(1),2):
@@ -291,7 +322,7 @@ async def run(test):
     args = Server.options().parse_args(["--kern", str(test.kern), "--wartezeit", "2", "--bereit"])
     core_probe(args)
     args.modus = 0
-    args.arena = 55
+    args.arena = 79
     with tempfile.TemporaryDirectory() as folder:
         root = Path(folder)
         score_probe(root)

@@ -1,0 +1,10 @@
+UDP-Verzeichnis, Quell-IP, Modus, Arena und Passwortflag OK
+80 Modi und 80 Arenen, 932 Netzbilder aus dem nativen Kern OK
+KI-Ersatz, Inaktivität und Rückkehr in Einzelkampf und Firmenpokal OK
+Fünf Turniergrößen und Nachrücken in einen freien KI-Platz OK
+Saisonwertung, getrennter Saisonstart und Ablehnung veränderter Stände OK
+Dedizierter Server, native Spielbilder, letzte Arena, letzte Rolle und TLS 1.3 OK
+OK 0
+
+Dedizierter Grosskampf auf P1, Team-Kaffee, letzte Arena und Rolle OK
+OK 0

@@ -1,6 +1,38 @@
 #pragma once
 // Run a complete room with distinct game processes. The last entrant replaces a
 // live bot. Once all peers have the backup ticket, lose TCP without sending !.
+int campusProof(std::ostream& out){
+    using namespace online;
+    if(!startHost(true))return 170;
+    hub::firm::data.roomId=12;
+    int visits=hub::firm::data.visited2;
+    for(int cause=0;cause<4;cause++){
+        openLeague();leagueKey(SDLK_9);syncTour();
+        if(hub::panel!=36||hub::firm::data.roomId!=12)return 171;
+        hub::campus::room(39);
+        if(hub::firm::data.roomId!=39||hub::firm::data.visited2!=visits)return 172;
+        worldPosition(45,456,321,79);
+        if(positions[0].area!=45)return 173;
+        if(cause==0)hub::key(SDLK_ESCAPE);
+        if(cause==1){startLarge();startLarge();if(!gross::active())return 174;}
+        if(cause==3)leave();
+        syncTour(cause==2);
+        if(hub::panel||visitPanel||hub::firm::data.roomId!=12)return 175;
+        if(cause==1)stopLarge();
+    }
+    out<<"Lokaler Raum nach Esc, Grosskampf, Spielende und Trennung erhalten."<<std::endl;
+    opt.rule=DeveloperWar;opt.stage=79;watchOnly=false;strictMode=true;groupSize=3;
+    auto now=SDL_GetTicks();
+    found={{"127.0.0.1","A",79,Teams,4,now+1000},{"127.0.0.2","B",79,DeveloperWar,2,now+1000},
+           {"127.0.0.3","C",79,DeveloperWar,4,now+1000}};
+    found[2].locked=true;autoMatch=true;matching(now);
+    if(!autoMatch)return 176;
+    found[2].locked=false;matching(now);
+    if(autoMatch||selected!=2)return 177;
+    found[2].until=now;if(seekMatch(now)!=-1)return 178;
+    out<<"Laufende Suche, Gruppengroesse, Modus, Kennwort und Ablauf geprueft."<<std::endl;
+    return 0;
+}
 int groupProof(const string& job,std::ostream& out){
     using namespace online;
     const bool big=job.starts_with("Acht"),owner=job.back()=='0';
@@ -51,6 +83,8 @@ int groupProof(const string& job,std::ostream& out){
                     bool positioned=true;
                     for(int i=1;i<count-1;i++)
                         if(positions[i].area!=4||positions[i].x!=40+i*33||positions[i].role!=i+1)positioned=false;
+                    if(big)for(int i=8;i<16;i++)
+                        if(positions[i].area!=45||positions[i].x!=40+i*33||positions[i].role!=79)positioned=false;
                     if(positioned){
                         out<<count<<"er Raum, Weltpositionen und TLS-Freiwilliger OK"<<std::endl;
                         if(big){openLeague();if(!roomPicture("Spielnetz.png"))return 144;startLarge();}
@@ -118,6 +152,7 @@ int galleryProof(std::ostream& out){
         if(state==Guest){
             if(original<0)original=server.id;
             if(!viewer||playerIndex()!=-1||!audience(server.id)||server.id!=original||!server.secure)return 153;
+            if(!gross::active()&&!kept&&visitorIndex()>=8)worldPosition(45,40+visitorIndex()*33,212,79);
             if(gross::active()&&gross::state.clock>30){
                 if(!before&&nextHost==1&&!kept){
                     std::ofstream("RangVor"+to_string(original)+".tmp")<<gross::state.clock;before=true;

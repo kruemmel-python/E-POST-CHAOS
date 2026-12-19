@@ -10,7 +10,27 @@ int queryOffset=0;
 vector<Place> found,saved;
 Uint64 advertised=0;
 int selected=0,member=1;
-bool inBook=false;
+bool inBook=false,autoMatch=false,strictMode=false;
+int groupSize=1;
+int seekMatch(Uint64 now){
+    int pick=-1,high=-1;
+    for(int i=0;i<int(found.size());i++){
+        auto& candidate=found[i];
+        if(candidate.locked||(!watchOnly&&candidate.free<groupSize)||candidate.until<=now||
+           (strictMode&&candidate.rule!=opt.rule))continue;
+        int value=(candidate.rule==opt.rule?100:0)+(candidate.arena==opt.stage?10:0)+
+                  (candidate.big?8:4)-candidate.free+(candidate.live==watchOnly?20:0);
+        if(value>high){pick=i;high=value;}
+    }
+    return pick;
+}
+void matching(Uint64 now){
+    if(inBook||!autoMatch)return;
+    int pick=seekMatch(now);
+    if(pick<0){message="Suche läuft   /   M stoppt";return;}
+    selected=pick;autoMatch=false;
+    message="Treffer   /   "+rules[found[pick].rule]+"   •   Adresse prüfen und mit Enter bestätigen";
+}
 bool validAddress(const string& ip){
     in_addr value{};
     return inet_pton(AF_INET,ip.c_str(),&value)==1&&value.s_addr!=INADDR_ANY&&value.s_addr!=INADDR_BROADCAST;
@@ -79,7 +99,7 @@ string announcement(){
     int available=0;
     for(int i=1;i<4;i++)available+=(!mode[i]||mode[i]==3)&&claims[i].until<=SDL_GetTicks();
     if(large)for(int i=4;i<8;i++)available+=!fleetLive[i]&&claims[wireId(i)].until<=SDL_GetTicks();
-    string data="EP11";data+=char(opt.rule);data+=char(opt.stage);data+=char(available);data+=shortCode;data+=char(!phrase.empty());data+=char(region);data+=char((large?1:0)|((scene!=Lobby||gross::active())?2:0));
+    string data="EP12";data+=char(opt.rule);data+=char(opt.stage);data+=char(available);data+=shortCode;data+=char(!phrase.empty());data+=char(region);data+=char((large?1:0)|((scene!=Lobby||gross::active())?2:0));
     return data;
 }
 bool announceTo(SOCKET source,ULONG ip,unsigned short targetPort){
@@ -100,7 +120,7 @@ void sendListing(){
         message="LAN-Anzeige nicht möglich. Netzwerk prüfen.";
 }
 void directoryEntry(const string& ip,const char* packet,int count,Uint64 now,bool outside=false){
-    if(count!=15||std::memcmp(packet,"EP11",4)||!validAddress(ip))return;
+    if(count!=15||std::memcmp(packet,"EP12",4)||!validAddress(ip))return;
     string tag(packet+7,5);
     if(tag.find_first_not_of("0123456789")!=string::npos||(unsigned char)packet[12]>1)return;
     int kind=(unsigned char)packet[4],map=(unsigned char)packet[5],open=(unsigned char)packet[6];
@@ -133,6 +153,7 @@ void receiveListings(){
             if(inet_ntop(AF_INET,&target,ip,sizeof(ip)))directoryEntry(ip,packet+4,n-4,now,true);
         }else directoryEntry(ip,packet,n,now);
     }
+    matching(now);
 }
 int observerCount(){
     if(!host())return viewers;
@@ -202,11 +223,11 @@ bool admit(Link& x,const string& body){
         return false;
     }
     if(denied.size()>=5)return false;
-    bool watch=body.starts_with("WATCH11-");
+    bool watch=body.starts_with("WATCH12-");
     bool ongoing=scene!=Lobby||gross::active();
     if(!watch&&ongoing&&(!lateEntry||(!gross::active()&&(scene!=Round||solo(opt.rule)||opt.rule==Cup))))return false;
     string suffix=phrase.empty()?"":"|"+phrase;
-    if((!watch&&!body.starts_with("EPOST11-"))||(body.substr(8)!=code+suffix&&(!listed||body.substr(8)!="*"+suffix))){
+    if((!watch&&!body.starts_with("EPOST12-"))||(body.substr(8)!=code+suffix&&(!listed||body.substr(8)!="*"+suffix))){
         denied.push_back(now);return false;
     }
     if(watch){

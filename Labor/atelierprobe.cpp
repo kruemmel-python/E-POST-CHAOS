@@ -85,13 +85,13 @@ int main(){
         check(!academy::competition&&academy::data.played==(round+1)*academy::perRound,"Spieltag "+to_string(round+1));
         if(academy::competition){command(SDLK_ESCAPE);break;}
     }
-    check(academy::data.played==2016,"2016 echte Ligaduelle");
+    check(academy::data.played==3160,"3160 echte Ligaduelle");
     check(records.rounds==0&&records.kos==0&&academy::data.learned==academy::Counts{},"Keine fiktiven Spielerleistungen in der KI-Liga");
     a::load();
-    for(auto& row:academy::data.board)check(row.played==63,"63 echte Gegner pro Teilnehmer");
+    for(auto& row:academy::data.board)check(row.played==79,"79 echte Gegner pro Teilnehmer");
     snap("Abschlusstabelle");
     command(SDLK_DOWN);command(SDLK_DOWN);command(SDLK_RETURN);
-    check(academy::data.played==2016,"Rückfrage vor Saisonreset");
+    check(academy::data.played==3160,"Rückfrage vor Saisonreset");
     command(SDLK_RETURN);check(academy::data.played==0,"Liga zurückgesetzt");
     command(SDLK_ESCAPE);fs::remove(academy::file());a::load();
     command(SDLK_DOWN);command(SDLK_RETURN);a::text("Ralf ä");command(SDLK_BACKSPACE);a::text("K.");
@@ -107,6 +107,9 @@ int main(){
     check(a::available(22)&&!a::available(23)&&!a::available(24),"Varieté und Forstdienst noch gesperrt");
     records.kos=35;records.rounds=20;
     check(a::available(23)&&a::available(24),"Neue Freischaltungen am Grenzwert");
+    check(!a::available(29),"Schmied noch gesperrt");
+    records.rounds=25;
+    check(a::available(29),"Schmied am Grenzwert");
     portal::dispatch(11);
     for(int k=0;k<castSize;k++){
         a::hero=k;
@@ -122,7 +125,7 @@ int main(){
     a::focus=13;command(SDLK_RETURN);a::text("Nächste Runde!");command(SDLK_RETURN);snap("Individuell");
     command(SDLK_DOWN);check(a::focus==a::count-1,"Übernehmen ausgewählt");
     command(SDLK_RETURN);check(!a::visible&&!a::failed,"Auf dem neuen Platz angelegt");a::load();
-    check(looks[castSize-1].line=="Nächste Runde!"&&looks[castSize-1].costume==24&&looks[castSize-1].weapon==castSize,"Berufe und alle Werte speichern");
+    check(looks[castSize-1].line=="Nächste Runde!"&&looks[castSize-1].costume==29&&looks[castSize-1].weapon==castSize,"Berufe und alle Werte speichern");
     auto original=a::file();
     saveFile=dir/"Profil2";a::load();check(looks[10].name.empty()&&!looks[castSize-1].weapon,"Profiltrennung");
     portal::dispatch(11);a::click(1140,154,SDL_BUTTON_LEFT);
@@ -135,7 +138,7 @@ int main(){
         legacy<<"END\n";
     }
     a::load();check(!a::damaged&&looks[20].weapon==21&&looks[20].name=="Alt 20"&&looks[21].name.empty(),"Alte 21 Rollen lesen");
-    a::save();a::load();check(!a::damaged&&looks[20].line=="Test"&&looks[32].line.empty(),"Migration der 21 Rollen auf 64");
+    a::save();a::load();check(!a::damaged&&looks[20].line=="Test"&&looks[32].line.empty(),"Migration der 21 Rollen auf 80");
     {
         std::ofstream legacy(a::file());
         legacy<<"EPOST_ATELIER_2\n";
@@ -143,7 +146,7 @@ int main(){
         legacy<<"END\n";
     }
     a::load();check(!a::damaged&&looks[32].weapon==33&&looks[32].name=="Eins 32"&&looks[33].name.empty(),"Alte 33 Rollen lesen");
-    a::save();a::load();check(!a::damaged&&looks[32].costume==12&&looks[47].line.empty(),"Migration der 33 Rollen auf 64");
+    a::save();a::load();check(!a::damaged&&looks[32].costume==12&&looks[47].line.empty(),"Migration der 33 Rollen auf 80");
     {
         std::ofstream legacy(a::file());
         legacy<<"EPOST_ATELIER_3\n";
@@ -153,7 +156,15 @@ int main(){
     a::load();check(!a::damaged&&looks[47].weapon==48&&looks[47].skillMode==3&&looks[47].passiveId==47&&
         looks[47].personality==-1&&looks[48].name.empty(),"Alte 48 Rollen lesen");
     looks[63].personality=9;looks[55].name="Mit Leerzeichen";
-    a::save();a::load();check(!a::damaged&&looks[47].costume==19&&looks[63].personality==9&&looks[55].name=="Mit Leerzeichen","Migration auf 64");
+    a::save();a::load();check(!a::damaged&&looks[47].costume==19&&looks[63].personality==9&&looks[55].name=="Mit Leerzeichen","Migration auf 80");
+    {
+        std::ofstream legacy(a::file());
+        legacy<<"EPOST_ATELIER_4\n";
+        for(int i=0;i<64;i++)legacy<<std::quoted(roles[i].name)<<" 24 0 0 0 0 0 0 64 3 2 0 \"Eins "<<i<<"\" \"Akte\" 3 1 63 9\n";
+        legacy<<"END\n";
+    }
+    a::load();check(!a::damaged&&looks[63].personality==9&&looks[63].passiveId==63&&looks[63].name=="Eins 63"&&looks[64].name.empty(),"Alte 64 Rollen lesen");
+    a::save();a::load();check(!a::damaged&&looks[63].weapon==64&&looks[79].line.empty(),"Migration 64 auf 80");
     {std::ofstream broken(a::file());broken<<"EPOST_ATELIER_1\nKLAUS 2147483647\n";}
     auto bytes=fs::file_size(a::file());
     a::load();a::save();check(a::damaged&&a::failed&&fs::file_size(a::file())==bytes,"Beschädigter Stand bleibt erhalten");
@@ -176,7 +187,7 @@ int main(){
     }
     box(0,0,1280,720,ink);
     for(int k=0;k<castSize;k++){
-        int x=40+k%16*80,y=129+k/16*175;
+        int x=40+k%16*80,y=98+k/16*143;
         actor(k,x,y,.817f,1,0,0,0);
         auto split=roles[k].name.find(' ');
         label(roles[k].name.substr(0,split),x,y+21,15,roles[k].color,1,0,73);
@@ -203,6 +214,15 @@ int main(){
     snap("Projektile");
     shots.clear();for(int q=40;q<66;q++)shots.push_back({93.f+(q-40)%13*91,185.f+((q-40)/13)*96,310,0,0,31,q});
     snap("Projektile120");
+    shots.clear();for(int q=66;q<98;q++)shots.push_back({109.f+(q-66)%8*148,163.f+((q-66)/8)*89,310,0,0,31,q});
+    snap("Projektile140");
+    begin();frame=97;p[0].x=545;p[1].x=1010;
+    k[0]={1,false,true,true,false,true};tick(k);k[0]={};
+    for(int j=0;j<5;j++)tick(k);
+    check(p[0].move==technique::Merge&&shots.size()==2,"Zwei Zweige vor der Zusammenführung");snap("Merge");
+    slot[0]=79;begin();frame=97;p[0].super=100;k[0].special=true;tick(k);k[0]={};
+    for(int j=0;j<22;j++)tick(k);
+    check(p[0].move==6&&p[0].attack>0&&p[0].attack<24,"Dr. Bug im Finale");snap("DrBug");slot[0]=devId;
     begin();frame=97;p[0].compiler=100;p[0].cmd=10;
     k[0]={0,false,false,true,true,true};tick(k);check(p[0].godTime==240&&p[0].compiler==0,"Kosten Godmode");k[0]={};
     for(int j=0;j<52;j++)tick(k);

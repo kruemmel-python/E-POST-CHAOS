@@ -52,20 +52,77 @@ constexpr Joint list[]={
     {57,48,Fan,277,25,148,"Vollfarbstrahl"},
     {62,0,Rain,243,24,146,"Java extra stark"},
     {63,59,Rally,288,25,138,"Gesetzliche Ruhezeit"},
-    {5,44,Sweep,327,24,138,"Flur unter Wasser"}
-};
-static_assert(std::size(list)==50);
+    {5,44,Sweep,327,24,138,"Flur unter Wasser"},
+    {64,6,Rush,241,24,136,"Doppelfracht"},
+    {65,17,Rain,260,25,137,"Pfennigregen"},
+    {66,30,Trap,279,26,138,"Routerverknotung"},
+    {67,25,Fan,298,27,139,"Doppelalarm"},
+    {68,22,Repeat,317,24,140,"Schlüsselnotdienst"},
+    {69,35,Sweep,258,25,141,"Barcode-Marathon"},
+    {70,7,Barrier,277,26,142,"Blindkopie"},
+    {71,18,Scatter,296,27,143,"Fristablauf"},
+    {72,3,Pulse,315,24,144,"Einigkeit am Freitag"},
+    {73,72,Rally,256,25,136,"Zeitausgleich"},
+    {74,40,Trap,275,26,137,"Schattensprung"},
+    {75,43,Rain,294,27,138,"Spaltengewitter"},
+    {76,8,Scatter,313,24,139,"Tonerverlust"},
+    {77,58,Fan,254,25,140,"Fernwartung"},
+    {78,63,Rally,273,26,141,"Streikchor"},
+    {79,10,Repeat,292,27,142,"Widersprüchliche Ausnahme"},
+    {64,50,Rush,311,24,143,"Motorisierte Europalette"},
+    {65,55,Barrier,252,25,144,"Etatschutz"},
+    {66,4,Pulse,271,26,136,"Abgestöpselt"},
+    {67,11,Sweep,290,27,137,"Löschleitung"},
+    {68,41,Barrier,309,24,138,"Hausrecht vor Gericht"},
+    {69,57,Fan,250,25,139,"Laserraster"},
+    {70,12,Trap,269,26,140,"Geheimakte"},
+    {71,29,Repeat,288,27,141,"Doppelte Abwesenheit"},
+    {72,59,Rally,307,24,142,"Verdiente Pause"},
+    {73,46,Rain,248,25,143,"Überstundensatz"},
+    {74,51,Scatter,267,26,144,"Sternenbruch"},
+    {75,34,Fan,286,27,136,"Buchungsfeuer"},
+    {76,60,Rain,305,24,137,"Rundablage voll"},
+    {77,56,Trap,246,25,138,"Homeoffice-Zwilling"},
+    {78,13,Pulse,265,26,139,"Pausenabstimmung"},
+    {79,47,Repeat,284,27,140,"Unendliche Rekursion"},
+    {64,68,Rush,303,24,141,"Gabelschlüssel"},
+    {65,71,Trap,244,25,142,"Gehaltssperre"},
+    {66,77,Fan,263,26,143,"Drahtloses Kabel"},
+    {67,74,Sweep,282,27,144,"Blaulicht"},
+    {68,70,Barrier,301,24,136,"Zutritt verweigert"},
+    {69,76,Scatter,242,25,137,"Duplexscanner"},
+    {70,79,Repeat,261,26,138,"Schwärzung fehlgeschlagen"},
+    {71,73,Rain,280,27,139,"Gekündigte Nachtschicht"},
+    {72,74,Rally,299,24,140,"Sternstunden"},
+    {73,75,Pulse,318,25,141,"Stundenbilanz"},
+    {74,79,Sweep,259,26,142,"Nachtfalter"},
+    {75,65,Repeat,278,27,143,"Brutto gleich netto"},
+    {76,67,Barrier,297,24,144,"Löschpapier"},
+    {77,72,Rush,316,25,136,"Fernpendler"},
+    {78,73,Fan,257,26,137,"Schluss mit Mehrarbeit"},
+    {79,66,Trap,276,27,138,"Schleifenfehler"},
+    {10,66,Scatter,295,24,139,"Compilerwarnungen"},
+    {32,79,Pulse,314,25,140,"Berechneter Irrtum"}};
+static_assert(std::size(list)==100);
+static_assert([](){
+    bool seen[castSize][castSize]{};
+    for(auto& d:list){
+        if(d.left==d.right||seen[d.left][d.right])return false;
+        seen[d.left][d.right]=seen[d.right][d.left]=true;
+    }
+    return true;
+}());
 int index(int a,int b){
     for(int n=0;n<int(std::size(list));n++){
         auto& j=list[n];if((a==j.left&&b==j.right)||(a==j.right&&b==j.left))return n+1;
     }
     return 0;
 }
-string name(int id){return id>0&&id<=50?list[id-1].title:"DOPPELSCHICHT!";}
+string name(int id){return id>0&&id<=100?list[id-1].title:"DOPPELSCHICHT!";}
 void perform(int i){
     auto& a=p[i];int age=24-a.attack;
     if(age<0)return;
-    if(!a.tandem||a.tandem>50){
+    if(!a.tandem||a.tandem>100){
         if(!age){wave(i,246,28,144,true);burst(a.x,a.y-49,gold,"DOPPELSCHICHT!",22);}
         return;
     }

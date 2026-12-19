@@ -81,7 +81,7 @@ string encode(const Frame& pcm){
     for(int i=0;i<samples;++i)msg[1+i]=char(compressSample(pcm[i]));
     return msg;
 }
-void play(int id,const char* data,float pan=0,float attenuation=1,float height=0,float behind=0){
+void play(int id,const char* data,float pan=0,float attenuation=1,float height=0,float behind=0,bool hall=false){
     if(id<0||id>=online::endpointCount)return;
     auto& ch=players[id];
     auto now=SDL_GetTicks();
@@ -108,7 +108,7 @@ void play(int id,const char* data,float pan=0,float attenuation=1,float height=0
     if(mixer.echo)reference.append(pcm);
     if(ch.gain>0)subtitles::track.push(id,pcm);
     if(now>=ch.activeUntil)ch.ears={};
-    auto buffer=mixer.spatial?ch.ears.render(pcm,pan,attenuation,height,behind):panFrame(pcm,0,1);
+    auto buffer=mixer.spatial?ch.ears.render(pcm,pan,attenuation,height,behind,hall):panFrame(pcm,0,1);
     if(!SDL_PutAudioStreamData(ch.output,buffer.data(),2*bytes)){fail();return;}
     ch.activeUntil=now+240;
 }

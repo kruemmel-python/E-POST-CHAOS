@@ -40,11 +40,16 @@ void draw(){
         oval(f.x,f.y,36,6,ink,96);
         actor(f.k,f.x,f.y,.82f,f.face,f.vx?sin(state.clock*.2f):0,f.attack>0,f.vy!=0,f.stun>0);
         if(f.shield)oval(f.x,f.y-39,46,53,c,94);
+        if(uprising()&&!i&&f.attack>=20){
+            bool impact=f.attack<=23;
+            oval(f.x,f.y-39,232,166,impact?red:gold,impact?85:46);
+            label("SYSTEM OVERRIDE",clamp(f.x,131,1149),clamp(f.y-142,118,548),20,gold,1);
+        }
         if(f.attack)line(f.x,f.y-39,f.x+(f.attack>19?150:76)*f.face,f.y-43,6,c);
         box(f.x-19,f.y-105,38,21,c);label("P"+to_string(i+1),f.x,f.y-95,16,ink,1);
     }
     if(state.winner||state.clock<90){
-        string s=state.winner==255?"UNENTSCHIEDEN":state.winner?"SIEG  ":"ACHTUNG!";
+        string s=state.winner==255?"UNENTSCHIEDEN":state.winner?"SIEG  ":uprising()?"RALF GEGEN ALLE":"ACHTUNG!";
         for(int i=0;i<8;i++)if(state.winner!=255&&(state.winner&(1u<<i)))s+=" P"+to_string(i+1);
         stripe(240,226,800,102,ink);label(s,640,277,49,gold,0,0,718);
     }

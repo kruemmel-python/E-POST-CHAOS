@@ -35,12 +35,12 @@ vector<string> addresses;
 std::deque<Uint64> denied;
 string invitation(bool relay=false){
     if((!relay&&addresses.empty())||roomPin.empty())return {};
-    return "EPOST11|"+(relay?string("127.0.0.1"):addresses[chosenIP])+"|47931|"+code+"|"+roomPin;
+    return "EPOST12|"+(relay?string("127.0.0.1"):addresses[chosenIP])+"|47931|"+code+"|"+roomPin;
 }
 bool parseInvite(string value){
     std::replace(value.begin(),value.end(),'|',' ');
     std::istringstream input(value);string v,ip,target,number,pin,tail;in_addr test{};
-    if(!(input>>v>>ip>>target>>number>>pin)||input>>tail||v!="EPOST11"||target!="47931"||
+    if(!(input>>v>>ip>>target>>number>>pin)||input>>tail||v!="EPOST12"||target!="47931"||
        inet_pton(AF_INET,ip.c_str(),&test)!=1||number.size()!=8||number.find_first_not_of("0123456789")!=string::npos||
        pin.size()!=64||pin.find_first_not_of("0123456789ABCDEF")!=string::npos)return false;
     publicJoin=false;address=ip;code=number;expectedPin=pin;focus=3;message="Ziel prüfen und mit Enter verbinden";return true;
@@ -169,7 +169,7 @@ void dropPeer(Link& x){
             claims[i]={x.session,SDL_GetTicks()+20000,desk::sheet.id,x.oldMode,i<4?slot[i]:extended(i)?fleetRole[indexOf(i)]:0,badge[i].group,x.channel};
         if(x.player()&&badge[i].afk&&mode[i]==remote&&p[i].mode==3)p[i].mode=remote;
         if(nextHost==i)successorCode.clear();
-        if(!audience(i))positions[indexOf(i)]={};
+        if(int place=worldSlot(i);place>=0){positions[place]={};worldReceived[place]=0;}
         badge[i]={};members.rtt[i]=0;voice::players[i].reset();
     }
     if(x.player()){
@@ -291,7 +291,7 @@ bool hostMessage(Link& x,const string& body){
     }
     if(body.size()==2&&body[0]=='T'){
         int route=(unsigned char)body[1];
-        if(route>AudienceVoice||(!audience(x.id)&&route==AudienceVoice)||(audience(x.id)&&route!=RoomVoice&&route!=AudienceVoice))return false;
+        if((route>AudienceVoice&&route!=WhisperVoice)||(!audience(x.id)&&route==AudienceVoice)||(audience(x.id)&&route!=RoomVoice&&route!=AudienceVoice))return false;
         x.channel=route;x.useTeam=route==TeamVoice;return true;
     }
     if(!audience(x.id)&&!body.empty()&&body[0]=='Y'){
@@ -325,7 +325,8 @@ bool hostMessage(Link& x,const string& body){
         if(p[x.id].mode==remote)council::accept(x.id,round,id,what);
         return true;
     }
-    if(body.size()!=2)return false;
+    bool stamped=body.size()==4&&body[0]=='K';
+    if(body.size()!=2&&!stamped)return false;
     unsigned arg=(unsigned char)body[1];
     if(body[0]=='C'&&arg<castSize){
         if(scene==Lobby&&!gross::active()){
@@ -337,6 +338,13 @@ bool hostMessage(Link& x,const string& body){
     if(body[0]!='K'||arg>127||(arg&3)==3)return false;
     x.lastControls=SDL_GetTicks();
     Keys k=unpack(arg);x.latest=arg;
+    if(stamped){
+        int target=(unsigned char)body[2]+256*(unsigned char)body[3];
+        if(!gross::active())return true;
+        if(gross::rewindAction(indexOf(x.id),target,k)){
+            k.jump=k.hit=k.special=false;x.lastActivity=x.lastControls;
+        }
+    }
     if(gross::active()||(x.player()&&scene==Round&&(p[x.id].mode==remote||badge[x.id].afk))){
         k.hit|=x.keys.hit;k.jump|=x.keys.jump;k.special|=x.keys.special;x.keys=k;
     }else x.keys={};
@@ -456,7 +464,7 @@ void poll(){
             }
             if(!n)return;
             if(verified&&!comparePin.empty())expectedPin=comparePin;
-            const string credentials=reconnects?"R"+resumeKey:string(watchOnly?"WATCH11-":"EPOST11-")+(publicJoin?"*":code)+(phrase.empty()?"":"|"+phrase);
+            const string credentials=reconnects?"R"+resumeKey:string(watchOnly?"WATCH12-":"EPOST12-")+(publicJoin?"*":code)+(phrase.empty()?"":"|"+phrase);
             if(!server.write(credentials)){lostLink();return;}
             comparePin.clear();state=Joining;
         }
@@ -484,7 +492,12 @@ void advance(Keys* keys,Keys guestInput){
     if(gross::active()&&host()){runLarge(guestInput);return;}
     if(state==Guest&&(gross::active()||extended(server.id))){
         if(panel||!gross::active())guestInput={};
-        if(!server.write(viewer?"W":string("K")+char(pack(guestInput))))lostLink();
+        string input=viewer?"W":string("K")+char(pack(guestInput));
+        if(!viewer&&gross::active()&&(guestInput.hit||guestInput.jump||guestInput.special)){
+            int target=gross::state.clock+1;
+            input+=char(target&255);input+=char(target>>8);
+        }
+        if(!server.write(input))lostLink();
         return;
     }
     if(host()&&hostDriver&&scene!=Lobby){keys[hostDriver]=guestInput;keys[0]={};}

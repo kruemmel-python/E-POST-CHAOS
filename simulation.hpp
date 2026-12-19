@@ -114,6 +114,24 @@ void finisher(int i){
         case 61:if(!age)for(int d:{-1,1})for(int n:{-1,0,1})fire(x,y-57*n,787*d,96*n,45,79);break;
         case 62:if(!age)for(int d:{-1,1})for(int n:{0,1})fire(x,y-69*n,817*d,92*n,42,80);break;
         case 63:if(age<14)wave(i,118+age*11,26,145,true);break;
+        case 64:
+            if(age<13){f.vx=f.face*min(720.f,abs((f.face>0?1090.f:190.f)-x)*7);wave(i,125,27,147,true);}
+            break;
+        case 65:if(!age)for(int n=-2;n<=2;n++)fire(x,y-38*n,757*f.face,n*97-61,39,83);break;
+        case 66:if(age<19)wave(i,83+age*12,24,142);break;
+        case 67:if(!age)for(int d:{-1,1})for(int n:{-1,0,1})fire(x,y,d*739,n*192,41,85);break;
+        case 68:if(!age)for(int d:{-1,1})fire(x+154*d,y,-d*703,0,51,86);break;
+        case 69:if(!age)for(int d:{-1,1})for(int n=-1;n<=1;n++)fire(x,y+47*n,d*860,0,32,87);break;
+        case 70:if(age==6)wave(i,244,27,141);break;
+        case 71:if(!age)for(int n=-2;n<=2;n++)fire(x+78*n,y-149,0,532,47,89);break;
+        case 72:if(age==3||age==11)wave(i,age==3?151:244,26,147,true);break;
+        case 73:if(!age)for(int n=-3;n<=3;n++)fire(x+66*n,y-169,0,452+24*abs(n),48,91);break;
+        case 74:if(!age)for(int d:{-1,1})for(int n:{-1,1})fire(x,y-23,d*826,-84+n*112,44,92);break;
+        case 75:if(age<14)wave(i,98+13*age,25,142);break;
+        case 76:if(!age)for(int n=-3;n<=3;n++)fire(x+n*79,y-162,-n*22,495,44,94);break;
+        case 77:if(!age)for(int d:{-1,1})for(int n:{0,1})fire(x+201*d,y-48*n,-d*733,n*68,52,95);break;
+        case 78:if(age>=4&&age<15)wave(i,80+age*16,24,141,true);break;
+        case 79:if(!age)for(int d:{-1,1})for(int n:{-1,0,1})fire(x,y+36*n,d*761,93*n,50,97);break;
         case 32:
             if(!age)for(int d:{-1,1})for(int j=-1;j<=1;j++)fire(x,y+j*64,d*705.f,-j*70.f,44,31);
             break;

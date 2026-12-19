@@ -1,0 +1,725 @@
+OK  Schichtplan.png
+OK  Klick auf Info
+OK  Info.png
+OK  Klick auf Forschung
+OK  Forschung.png
+OK  Zurueck zum Developer
+OK  Zurueck aus Info
+OK  Info mit F7
+OK  Info mit Esc verlassen
+OK  Spielhilfe.png
+OK  Start
+OK  Pause
+OK  Doppelsprung
+OK  Stress
+OK  Plattform verlassen
+OK  Rettung am Rand
+OK  Block
+OK  Ein Treffer pro Angriff
+OK  Leben verloren
+OK  Wiedereinstieg
+OK  Spezial KLAUS
+OK  Spezial TORSTEN
+OK  Spezial KERSTIN
+OK  Spezial STEFAN
+OK  Gegenstand 0
+OK  Gegenstand 1
+OK  Gegenstand 2
+OK  Gegenstand 3
+OK  Gegenstand 4
+OK  Gegenstand 5
+OK  Gegenstand 6
+OK  Gegenstand 7
+OK  Gegenstand 8
+OK  Gegenstand 9
+OK  Ereignis 0
+OK  Ereignis 1
+OK  Ereignis 2
+OK  Ereignis 3
+OK  Kuvertierhalle.png
+OK  Runde 1 nach 26 s
+OK  Runde 2 nach 27 s
+OK  Gefecht.png
+OK  Runde 3 nach 31 s
+OK  Feierabend.png
+OK  Runde 4 nach 38 s
+OK  Runde 5 nach 26 s
+OK  Runde 6 nach 25 s
+OK  Runde 7 nach 44 s
+OK  Runde 8 nach 24 s
+OK  Runde 9 nach 27 s
+OK  Runde 10 nach 34 s
+OK  Runde 11 nach 37 s
+OK  Runde 12 nach 31 s
+OK  Replay aktiv
+OK  Replay kehrt zum Ergebnis zurueck
+OK  Neuzugaenge.png
+OK  Spieleinstellungen
+OK  Regeln.png
+OK  Plattform verschoben und verbreitert
+OK  Werkstatt.png
+OK  Werkstatt aktiviert
+OK  Spezial INGO
+OK  Spezial RITA
+OK  Spezial LUTZ
+OK  Spezial BIRGIT
+OK  Spezial DIETER
+OK  Spezial ALEX
+OK  Spezial RALF
+OK  Spezial HORST
+OK  Spezial DAGMAR
+OK  Spezial BERND
+OK  Spezial KARIN
+OK  Spezial PASCAL
+OK  Spezial SIGGI
+OK  Spezial BODO
+OK  Spezial PETRA
+OK  Spezial FRED
+OK  Spezial KEVIN
+OK  Spezial MONIKA
+OK  Spezial UWE
+OK  Spezial HEINZ
+OK  Spezial SABINE
+OK  Spezial GÜNTHER
+OK  Spezial OLAF
+OK  Spezial MANDY
+OK  Spezial WOLFGANG
+OK  Spezial RENATE
+OK  Spezial JENS
+OK  Spezial HERBERT
+OK  Spezial CHAT-BERT
+OK  Spezial HOLGER
+OK  Spezial GABI
+OK  Spezial NORBERT
+OK  Spezial SANDRA
+OK  Spezial JÜRGEN
+OK  Spezial NICOLE
+OK  Spezial MANFRED
+OK  Spezial WALTER
+OK  Spezial ANKE
+OK  Spezial MARCEL
+OK  Spezial SILKE
+OK  Spezial DETLEF
+OK  Spezial YVONNE
+OK  Spezial FRANK
+OK  Spezial BUG-404
+OK  Spezial GÜNTER GRAFIK
+OK  Spezial SANDRA SICHERHEIT
+OK  Spezial MEHMET MOTOR
+OK  Spezial CLAUDIA CLOUD
+OK  Spezial BENNY BACKUP
+OK  Spezial OLGA ORDNUNG
+OK  Spezial TIM TICKET
+OK  Spezial FRANZI FINANCE
+OK  Spezial VIKTOR VIRTUAL
+OK  Spezial LISA LASER
+OK  Spezial RONNY ROUTER
+OK  Spezial PAULA PAUSE
+OK  Spezial SVEN SCHREDDER
+OK  Spezial ERWIN ENERGIE
+OK  Spezial JENNY JAVA
+OK  Spezial GÜNNI GEWERKSCHAFT
+OK  Spezial HERBERT HUBWAGEN
+OK  Spezial GISELA GEHALTSABRECHNUNG
+OK  Spezial KEVIN KABELSALAT
+OK  Spezial BIANCA BRANDSCHUTZ
+OK  Spezial HORST HAUSORDNUNG
+OK  Spezial SANDRA SCANNER
+OK  Spezial DETLEF DATENSCHUTZ
+OK  Spezial ANDREA ABMAHNUNG
+OK  Spezial FRANK FEIERABEND
+OK  Spezial UDO ÜBERSTUNDEN
+OK  Spezial NICOLE NACHTSCHICHT
+OK  Spezial EDGAR EXCEL
+OK  Spezial PETER PAPIERSTAU
+OK  Spezial VANESSA VPN
+OK  Spezial GINA GEWERKSCHAFT
+OK  Spezial DR. BUG
+OK  Ladeschlag
+OK  Wurf durch Block
+OK  Finale
+OK  Halle.png
+OK  Arena Kuvertierhalle
+OK  Pause.png
+OK  Arena Pausenraum
+OK  Server.png
+OK  Arena Servernacht
+OK  Rampe.png
+OK  Arena Laderampe
+OK  Drucksaal.png
+OK  Arena Drucksaal
+OK  Chef.png
+OK  Arena Direktion
+OK  Eigenbau.png
+OK  Arena Werkstatt
+OK  Training Gegner an
+OK  Training Gegenstand
+OK  Training Reset
+OK  Teamschutz
+OK  Teamsieg
+OK  Durchsage bei fruehem K. o.
+OK  Zeitvertrag Wertung
+OK  Zeitlimit
+OK  Porto halbiert
+OK  Verstaerkung
+OK  Karriere 1
+OK  Karriere Ziel 1
+OK  Karriere 2
+OK  Karriere Ziel 2
+OK  Karriere 3
+OK  Karriere Ziel 3
+OK  Karriere 4
+OK  Karriere Ziel 4
+OK  Karriere 5
+OK  Karriere Ziel 5
+OK  Karriere 6
+OK  Karriere Ziel 6
+OK  Erfolge
+OK  Profil und Werkstatt wieder geladen
+OK  Pass.png
+OK  Simulation Feierabend / Kuvertierhalle 25s
+OK  Simulation Zeitvertrag / Pausenraum 30s
+OK  Simulation Schichtduell / Servernacht 43s
+OK  Simulation Portojagd / Laderampe 30s
+OK  Simulation Feierabend / Drucksaal 30s
+OK  Simulation Zeitvertrag / Direktion 30s
+OK  Simulation Schichtduell / Werkstatt 27s
+OK  Simulation Portojagd / Kuvertierhalle 30s
+OK  Simulation Feierabend / Pausenraum 22s
+OK  Simulation Zeitvertrag / Servernacht 30s
+OK  Simulation Schichtduell / Laderampe 21s
+OK  Simulation Portojagd / Drucksaal 30s
+OK  Simulation Feierabend / Direktion 26s
+OK  Simulation Chefvisite / Werkstatt 21s
+OK  Online.png
+OK  Online-Formular
+OK  F6 Feierabend
+OK  KI-Simulation Feierabend 21s
+OK  Enter ohne Menschen Feierabend
+OK  F6 Zeitvertrag
+OK  KI-Simulation Zeitvertrag 30s
+OK  Enter ohne Menschen Zeitvertrag
+OK  F6 Schichtduell
+OK  KI-Simulation Schichtduell 35s
+OK  Enter ohne Menschen Schichtduell
+OK  F6 Portojagd
+OK  KI-Simulation Portojagd 30s
+OK  Enter ohne Menschen Portojagd
+OK  F6 Einarbeitung
+OK  KI-Simulation Einarbeitung 20s
+OK  Enter ohne Menschen Einarbeitung
+OK  F6 Express-Check
+OK  KI-Simulation Express-Check 10s
+OK  Enter ohne Menschen Express-Check
+OK  F6 Chefvisite
+OK  KI-Simulation Chefvisite 17s
+OK  Enter ohne Menschen Chefvisite
+OK  F6 Karriere
+OK  KI-Simulation Karriere 28s
+OK  Automatischer Karrierewechsel
+OK  Enter ohne Menschen Karriere
+OK  F6 Dauerschicht
+OK  KI-Simulation Dauerschicht 27s
+OK  Enter ohne Menschen Dauerschicht
+OK  F6 Firmenpokal
+OK  KI-Simulation Firmenpokal 35s
+OK  Enter ohne Menschen Firmenpokal
+OK  F6 Nachtschicht
+OK  KI-Simulation Nachtschicht 5s
+OK  Enter ohne Menschen Nachtschicht
+OK  F6 Chef für einen Tag
+OK  KI-Simulation Chef für einen Tag 30s
+OK  Enter ohne Menschen Chef für einen Tag
+OK  F6 Paket-Raubzug
+OK  KI-Simulation Paket-Raubzug 17s
+OK  Enter ohne Menschen Paket-Raubzug
+OK  F6 Der Saboteur
+OK  KI-Simulation Der Saboteur 6s
+OK  Enter ohne Menschen Der Saboteur
+OK  F6 Büro-Fußball
+OK  KI-Simulation Büro-Fußball 15s
+OK  Enter ohne Menschen Büro-Fußball
+OK  F6 Schichtroulette
+OK  KI-Simulation Schichtroulette 60s
+OK  Enter ohne Menschen Schichtroulette
+OK  F6 Kollegen-Kombo
+OK  KI-Simulation Kollegen-Kombo 31s
+OK  Enter ohne Menschen Kollegen-Kombo
+OK  F6 Chaos-Sandbox
+OK  KI-Simulation Chaos-Sandbox 18s
+OK  Enter ohne Menschen Chaos-Sandbox
+OK  F6 Operation Feierabend
+OK  KI-Simulation Operation Feierabend 3s
+OK  Enter ohne Menschen Operation Feierabend
+OK  F6 Zombie-Nachtschicht
+OK  KI-Simulation Zombie-Nachtschicht 90s
+OK  Enter ohne Menschen Zombie-Nachtschicht
+OK  F6 Wer hat den Kaffee geklaut?
+OK  KI-Simulation Wer hat den Kaffee geklaut? 14s
+OK  Enter ohne Menschen Wer hat den Kaffee geklaut?
+OK  F6 König der Kantine
+OK  KI-Simulation König der Kantine 49s
+OK  Enter ohne Menschen König der Kantine
+OK  F6 Das letzte Paket
+OK  KI-Simulation Das letzte Paket 25s
+OK  Enter ohne Menschen Das letzte Paket
+OK  F6 Würfelwahnsinn
+OK  KI-Simulation Würfelwahnsinn 120s
+OK  Enter ohne Menschen Würfelwahnsinn
+OK  F6 Gabelstapler-Rennen
+OK  KI-Simulation Gabelstapler-Rennen 23s
+OK  Enter ohne Menschen Gabelstapler-Rennen
+OK  F6 Verteidigt die Kantine!
+OK  KI-Simulation Verteidigt die Kantine! 105s
+OK  Enter ohne Menschen Verteidigt die Kantine!
+OK  F6 Boss-Rush
+OK  KI-Simulation Boss-Rush 65s
+OK  Enter ohne Menschen Boss-Rush
+OK  F6 Präzisionsschicht
+OK  KI-Simulation Präzisionsschicht 8s
+OK  Enter ohne Menschen Präzisionsschicht
+OK  F6 Bürostuhl-Battle-Royale
+OK  KI-Simulation Bürostuhl-Battle-Royale 48s
+OK  Enter ohne Menschen Bürostuhl-Battle-Royale
+OK  F6 Feierabend-Royale
+OK  KI-Simulation Feierabend-Royale 51s
+OK  Enter ohne Menschen Feierabend-Royale
+OK  F6 Der Maulwurf
+OK  KI-Simulation Der Maulwurf 10s
+OK  Enter ohne Menschen Der Maulwurf
+OK  F6 Büro-Horror
+OK  KI-Simulation Büro-Horror 6s
+OK  Enter ohne Menschen Büro-Horror
+OK  F6 Paket-Bowling
+OK  KI-Simulation Paket-Bowling 75s
+OK  Enter ohne Menschen Paket-Bowling
+OK  F6 Chef gegen alle
+OK  KI-Simulation Chef gegen alle 18s
+OK  Enter ohne Menschen Chef gegen alle
+OK  F6 Boden ist Kaffee
+OK  KI-Simulation Boden ist Kaffee 60s
+OK  Enter ohne Menschen Boden ist Kaffee
+OK  F6 Schichtüberleben
+OK  KI-Simulation Schichtüberleben 33s
+OK  Enter ohne Menschen Schichtüberleben
+OK  F6 Zeitreise
+OK  KI-Simulation Zeitreise 25s
+OK  Enter ohne Menschen Zeitreise
+OK  F6 Maschinenaufstand
+OK  KI-Simulation Maschinenaufstand 36s
+OK  Enter ohne Menschen Maschinenaufstand
+OK  F6 Betriebsolympiade
+OK  KI-Simulation Betriebsolympiade 120s
+OK  Enter ohne Menschen Betriebsolympiade
+OK  F6 Verstecken
+OK  KI-Simulation Verstecken 17s
+OK  Enter ohne Menschen Verstecken
+OK  F6 Kaffee-Kartell
+OK  KI-Simulation Kaffee-Kartell 44s
+OK  Enter ohne Menschen Kaffee-Kartell
+OK  F6 Paket-Pong
+OK  KI-Simulation Paket-Pong 73s
+OK  Enter ohne Menschen Paket-Pong
+OK  F6 Weltraumschicht
+OK  KI-Simulation Weltraumschicht 75s
+OK  Enter ohne Menschen Weltraumschicht
+OK  F6 Der letzte Azubi
+OK  KI-Simulation Der letzte Azubi 15s
+OK  Enter ohne Menschen Der letzte Azubi
+OK  F6 Der große Betriebsausflug
+OK  KI-Simulation Der große Betriebsausflug 14s
+OK  Enter ohne Menschen Der große Betriebsausflug
+OK  F6 Kündigungs-Royale
+OK  KI-Simulation Kündigungs-Royale 65s
+OK  Enter ohne Menschen Kündigungs-Royale
+OK  F6 Capture the Coffee
+OK  KI-Simulation Capture the Coffee 17s
+OK  Enter ohne Menschen Capture the Coffee
+OK  F6 Der verrückte Paketdienst
+OK  KI-Simulation Der verrückte Paketdienst 16s
+OK  Enter ohne Menschen Der verrückte Paketdienst
+OK  F6 Büroimperium
+OK  KI-Simulation Büroimperium 90s
+OK  Enter ohne Menschen Büroimperium
+OK  F6 Die letzte Kaffeebohne
+OK  KI-Simulation Die letzte Kaffeebohne 116s
+OK  Enter ohne Menschen Die letzte Kaffeebohne
+OK  F6 Geisterschicht
+OK  KI-Simulation Geisterschicht 34s
+OK  Enter ohne Menschen Geisterschicht
+OK  F6 Die große Inventur
+OK  KI-Simulation Die große Inventur 19s
+OK  Enter ohne Menschen Die große Inventur
+OK  F6 Büro-Kart-Rennen
+OK  KI-Simulation Büro-Kart-Rennen 19s
+OK  Enter ohne Menschen Büro-Kart-Rennen
+OK  F6 Der Boden verschwindet
+OK  KI-Simulation Der Boden verschwindet 19s
+OK  Enter ohne Menschen Der Boden verschwindet
+OK  F6 Chef gegen Betriebsrat
+OK  KI-Simulation Chef gegen Betriebsrat 25s
+OK  Enter ohne Menschen Chef gegen Betriebsrat
+OK  F6 Entwickler gegen Bugs
+OK  KI-Simulation Entwickler gegen Bugs 34s
+OK  Enter ohne Menschen Entwickler gegen Bugs
+OK  F6 Infektion – Montagvirus
+OK  KI-Simulation Infektion – Montagvirus 4s
+OK  Enter ohne Menschen Infektion – Montagvirus
+OK  F6 Büro-Golf
+OK  KI-Simulation Büro-Golf 13s
+OK  Enter ohne Menschen Büro-Golf
+OK  F6 Das perfekte Team
+OK  KI-Simulation Das perfekte Team 35s
+OK  Enter ohne Menschen Das perfekte Team
+OK  F6 Unsichtbare Kollegen
+OK  KI-Simulation Unsichtbare Kollegen 75s
+OK  Enter ohne Menschen Unsichtbare Kollegen
+OK  F6 Zeitlupe-Chaos
+OK  KI-Simulation Zeitlupe-Chaos 75s
+OK  Enter ohne Menschen Zeitlupe-Chaos
+OK  F6 Maschinenführer
+OK  KI-Simulation Maschinenführer 5s
+OK  Enter ohne Menschen Maschinenführer
+OK  F6 Die längste Nachtschicht
+OK  KI-Simulation Die längste Nachtschicht 5s
+OK  Enter ohne Menschen Die längste Nachtschicht
+OK  F6 Der große Firmenkrieg
+OK  KI-Simulation Der große Firmenkrieg 29s
+OK  Enter ohne Menschen Der große Firmenkrieg
+OK  F6 Allen antworten
+OK  KI-Simulation Allen antworten 0s
+OK  Enter ohne Menschen Allen antworten
+OK  F6 Der große Firmenumzug
+OK  KI-Simulation Der große Firmenumzug 9s
+OK  Enter ohne Menschen Der große Firmenumzug
+OK  F6 Betriebsrat gegen Chefetage
+OK  KI-Simulation Betriebsrat gegen Chefetage 53s
+OK  Enter ohne Menschen Betriebsrat gegen Chefetage
+OK  F6 Montagswahnsinn
+OK  KI-Simulation Montagswahnsinn 21s
+OK  Enter ohne Menschen Montagswahnsinn
+OK  F6 Homeoffice-Hölle
+OK  KI-Simulation Homeoffice-Hölle 24s
+OK  Enter ohne Menschen Homeoffice-Hölle
+OK  F6 Die letzte Toilettenpapierrolle
+OK  KI-Simulation Die letzte Toilettenpapierrolle 9s
+OK  Enter ohne Menschen Die letzte Toilettenpapierrolle
+OK  F6 Paket-Stapelduell
+OK  KI-Simulation Paket-Stapelduell 14s
+OK  Enter ohne Menschen Paket-Stapelduell
+OK  F6 Schichtmanager
+OK  KI-Simulation Schichtmanager 12s
+OK  Enter ohne Menschen Schichtmanager
+OK  F6 Der Boden ist frisch gewischt
+OK  KI-Simulation Der Boden ist frisch gewischt 51s
+OK  Enter ohne Menschen Der Boden ist frisch gewischt
+OK  F6 Büro-Diebstahl
+OK  KI-Simulation Büro-Diebstahl 11s
+OK  Enter ohne Menschen Büro-Diebstahl
+OK  F6 Das perfekte Bewerbungsgespräch
+OK  KI-Simulation Das perfekte Bewerbungsgespräch 26s
+OK  Enter ohne Menschen Das perfekte Bewerbungsgespräch
+OK  F6 Kaffee-Braumeister
+OK  KI-Simulation Kaffee-Braumeister 10s
+OK  Enter ohne Menschen Kaffee-Braumeister
+OK  F6 Die geheime Weihnachtsfeier
+OK  KI-Simulation Die geheime Weihnachtsfeier 21s
+OK  Enter ohne Menschen Die geheime Weihnachtsfeier
+OK  F6 Doppelgänger
+OK  KI-Simulation Doppelgänger 19s
+OK  Enter ohne Menschen Doppelgänger
+OK  F6 Chef, ich bin krank!
+OK  KI-Simulation Chef, ich bin krank! 9s
+OK  Enter ohne Menschen Chef, ich bin krank!
+OK  F6 Ralf gegen den Rest der Welt
+OK  KI-Simulation Ralf gegen den Rest der Welt 34s
+OK  Enter ohne Menschen Ralf gegen den Rest der Welt
+OK  Kein Stempel bei KI-Partien
+OK  Leere Plaetze F6 Feierabend
+OK  Leere Plaetze F6 Zeitvertrag
+OK  Leere Plaetze F6 Schichtduell
+OK  Leere Plaetze F6 Portojagd
+OK  Leere Plaetze F6 Einarbeitung
+OK  Leere Plaetze F6 Express-Check
+OK  Leere Plaetze F6 Chefvisite
+OK  Leere Plaetze F6 Karriere
+OK  Leere Plaetze F6 Dauerschicht
+OK  Leere Plaetze F6 Firmenpokal
+OK  Leere Plaetze F6 Nachtschicht
+OK  Leere Plaetze F6 Chef für einen Tag
+OK  Leere Plaetze F6 Paket-Raubzug
+OK  Leere Plaetze F6 Der Saboteur
+OK  Leere Plaetze F6 Büro-Fußball
+OK  Leere Plaetze F6 Schichtroulette
+OK  Leere Plaetze F6 Kollegen-Kombo
+OK  Leere Plaetze F6 Chaos-Sandbox
+OK  Leere Plaetze F6 Operation Feierabend
+OK  Leere Plaetze F6 Zombie-Nachtschicht
+OK  Leere Plaetze F6 Wer hat den Kaffee geklaut?
+OK  Leere Plaetze F6 König der Kantine
+OK  Leere Plaetze F6 Das letzte Paket
+OK  Leere Plaetze F6 Würfelwahnsinn
+OK  Leere Plaetze F6 Gabelstapler-Rennen
+OK  Leere Plaetze F6 Verteidigt die Kantine!
+OK  Leere Plaetze F6 Boss-Rush
+OK  Leere Plaetze F6 Präzisionsschicht
+OK  Leere Plaetze F6 Bürostuhl-Battle-Royale
+OK  Leere Plaetze F6 Feierabend-Royale
+OK  Leere Plaetze F6 Der Maulwurf
+OK  Leere Plaetze F6 Büro-Horror
+OK  Leere Plaetze F6 Paket-Bowling
+OK  Leere Plaetze F6 Chef gegen alle
+OK  Leere Plaetze F6 Boden ist Kaffee
+OK  Leere Plaetze F6 Schichtüberleben
+OK  Leere Plaetze F6 Zeitreise
+OK  Leere Plaetze F6 Maschinenaufstand
+OK  Leere Plaetze F6 Betriebsolympiade
+OK  Leere Plaetze F6 Verstecken
+OK  Leere Plaetze F6 Kaffee-Kartell
+OK  Leere Plaetze F6 Paket-Pong
+OK  Leere Plaetze F6 Weltraumschicht
+OK  Leere Plaetze F6 Der letzte Azubi
+OK  Leere Plaetze F6 Der große Betriebsausflug
+OK  Leere Plaetze F6 Kündigungs-Royale
+OK  Leere Plaetze F6 Capture the Coffee
+OK  Leere Plaetze F6 Der verrückte Paketdienst
+OK  Leere Plaetze F6 Büroimperium
+OK  Leere Plaetze F6 Die letzte Kaffeebohne
+OK  Leere Plaetze F6 Geisterschicht
+OK  Leere Plaetze F6 Die große Inventur
+OK  Leere Plaetze F6 Büro-Kart-Rennen
+OK  Leere Plaetze F6 Der Boden verschwindet
+OK  Leere Plaetze F6 Chef gegen Betriebsrat
+OK  Leere Plaetze F6 Entwickler gegen Bugs
+OK  Leere Plaetze F6 Infektion – Montagvirus
+OK  Leere Plaetze F6 Büro-Golf
+OK  Leere Plaetze F6 Das perfekte Team
+OK  Leere Plaetze F6 Unsichtbare Kollegen
+OK  Leere Plaetze F6 Zeitlupe-Chaos
+OK  Leere Plaetze F6 Maschinenführer
+OK  Leere Plaetze F6 Die längste Nachtschicht
+OK  Leere Plaetze F6 Der große Firmenkrieg
+OK  Leere Plaetze F6 Allen antworten
+OK  Leere Plaetze F6 Der große Firmenumzug
+OK  Leere Plaetze F6 Betriebsrat gegen Chefetage
+OK  Leere Plaetze F6 Montagswahnsinn
+OK  Leere Plaetze F6 Homeoffice-Hölle
+OK  Leere Plaetze F6 Die letzte Toilettenpapierrolle
+OK  Leere Plaetze F6 Paket-Stapelduell
+OK  Leere Plaetze F6 Schichtmanager
+OK  Leere Plaetze F6 Der Boden ist frisch gewischt
+OK  Leere Plaetze F6 Büro-Diebstahl
+OK  Leere Plaetze F6 Das perfekte Bewerbungsgespräch
+OK  Leere Plaetze F6 Kaffee-Braumeister
+OK  Leere Plaetze F6 Die geheime Weihnachtsfeier
+OK  Leere Plaetze F6 Doppelgänger
+OK  Leere Plaetze F6 Chef, ich bin krank!
+OK  Leere Plaetze F6 Ralf gegen den Rest der Welt
+OK  Lokale Steuerung nach KI-Schicht
+OK  Unvollstaendiges Spielbild verworfen
+OK  Ungueltige Figur verworfen
+OK  Spielbild empfangen
+OK  Schichtplan.png
+OK  Figurenwahl KLAUS
+OK  Figurenwahl TORSTEN
+OK  Figurenwahl KERSTIN
+OK  Figurenwahl STEFAN
+OK  Figurenwahl INGO
+OK  Figurenwahl RITA
+OK  Figurenwahl LUTZ
+OK  Figurenwahl BIRGIT
+OK  Figurenwahl DIETER
+OK  Figurenwahl ALEX
+OK  Figurenwahl RALF
+OK  Naechste Figurenseite
+OK  Figurenwahl HORST
+OK  Figurenwahl DAGMAR
+OK  Figurenwahl BERND
+OK  Figurenwahl KARIN
+OK  Figurenwahl PASCAL
+OK  Figurenwahl SIGGI
+OK  Figurenwahl BODO
+OK  Figurenwahl PETRA
+OK  Figurenwahl FRED
+OK  Figurenwahl KEVIN
+OK  Figurenwahl MONIKA
+OK  Naechste Figurenseite
+OK  Figurenwahl UWE
+OK  Figurenwahl HEINZ
+OK  Figurenwahl SABINE
+OK  Figurenwahl GÜNTHER
+OK  Figurenwahl OLAF
+OK  Figurenwahl MANDY
+OK  Figurenwahl WOLFGANG
+OK  Figurenwahl RENATE
+OK  Figurenwahl JENS
+OK  Figurenwahl HERBERT
+OK  Figurenwahl CHAT-BERT
+OK  Naechste Figurenseite
+OK  Figurenwahl HOLGER
+OK  Figurenwahl GABI
+OK  Figurenwahl NORBERT
+OK  Figurenwahl SANDRA
+OK  Figurenwahl JÜRGEN
+OK  Figurenwahl NICOLE
+OK  Figurenwahl MANFRED
+OK  Figurenwahl WALTER
+OK  Figurenwahl ANKE
+OK  Figurenwahl MARCEL
+OK  Figurenwahl SILKE
+OK  Naechste Figurenseite
+OK  Figurenwahl DETLEF
+OK  Figurenwahl YVONNE
+OK  Figurenwahl FRANK
+OK  Figurenwahl BUG-404
+OK  Figurenwahl GÜNTER GRAFIK
+OK  Figurenwahl SANDRA SICHERHEIT
+OK  Figurenwahl MEHMET MOTOR
+OK  Figurenwahl CLAUDIA CLOUD
+OK  Figurenwahl BENNY BACKUP
+OK  Figurenwahl OLGA ORDNUNG
+OK  Figurenwahl TIM TICKET
+OK  Naechste Figurenseite
+OK  Figurenwahl FRANZI FINANCE
+OK  Figurenwahl VIKTOR VIRTUAL
+OK  Figurenwahl LISA LASER
+OK  Figurenwahl RONNY ROUTER
+OK  Figurenwahl PAULA PAUSE
+OK  Figurenwahl SVEN SCHREDDER
+OK  Figurenwahl ERWIN ENERGIE
+OK  Figurenwahl JENNY JAVA
+OK  Figurenwahl GÜNNI GEWERKSCHAFT
+OK  Figurenwahl HERBERT HUBWAGEN
+OK  Figurenwahl GISELA GEHALTSABRECHNUNG
+OK  Naechste Figurenseite
+OK  Figurenwahl KEVIN KABELSALAT
+OK  Figurenwahl BIANCA BRANDSCHUTZ
+OK  Figurenwahl HORST HAUSORDNUNG
+OK  Figurenwahl SANDRA SCANNER
+OK  Figurenwahl DETLEF DATENSCHUTZ
+OK  Figurenwahl ANDREA ABMAHNUNG
+OK  Figurenwahl FRANK FEIERABEND
+OK  Figurenwahl UDO ÜBERSTUNDEN
+OK  Figurenwahl NICOLE NACHTSCHICHT
+OK  Figurenwahl EDGAR EXCEL
+OK  Figurenwahl PETER PAPIERSTAU
+OK  Naechste Figurenseite
+OK  Figurenwahl VANESSA VPN
+OK  Figurenwahl GINA GEWERKSCHAFT
+OK  Figurenwahl DR. BUG
+OK  Umlauf zur ersten Figurenseite
+OK  Zurueck zur letzten Figurenseite
+OK  Ralf im Schichtplan
+OK  Ralf.png
+OK  Doppelklick in beide Richtungen
+OK  Doppelklick.png
+OK  Maustreffer und Rueckkehr
+OK  Ralf im Online-Spielbild
+OK  Ralf Finale TATARUS
+OK  Tastenmenue per Klick
+OK  Sprung neu zuweisen
+OK  Doppelte Tasten zwischen Spielern tauschen
+OK  Gamepad Spezial neu belegt
+OK  Sprechtaste neu belegt
+OK  Reservierte Taste abgewiesen
+OK  Tasten.png
+OK  Tasten gespeichert, geladen und im Kampf ausgewertet
+OK  Virtuelles Gamepad loest neu belegtes Spezial aus
+OK  Abbrechen behaelt alte Tasten
+OK  Tasten auf Standard
+OK  Tasten-Standard.png
+OK  Defektes Tastenprofil ignoriert
+OK  Virtuelles Headset ohne Hardwarezugriff
+OK  Kein Senden beim Beitritt mit gehaltener Taste
+OK  Sprechtaste und Aufnahme virtueller Audiodaten
+OK  Loslassen schliesst Mikrofon
+OK  Fokusverlust stoppt Senden bis zum neuen Tastendruck
+OK  Sprachcodec ueber den gesamten 16-Bit-Bereich
+OK  Fehlende, fremde und eigene Absender abgewiesen
+OK  P3 auf virtuellem Headset
+OK  Einzelne Stimme per Mausklick stumm
+OK  Andere Stimme und separate Lautstaerke
+OK  Sprachchat.png
+OK  Sprachchat-Kampf.png
+OK  F9 beendet Sprachwiedergabe
+OK  F9 schliesst Mikrofon beim Sprechen
+OK  Auto hoert lokal ohne Senden bei Stille
+OK  Gleichmaessiges Brummen wird nicht gesendet
+OK  Einzelner Klick bleibt stumm
+OK  Automatischer Sprachbeginn mit Vorlauf
+OK  Sprachautomatik.png
+OK  Kurze Sprechpause ueberbrueckt
+OK  Automatisches Ende nach 360 ms
+OK  Empfindlichkeit per Klick
+OK  Leise Stimme nur bei erhoehter Empfindlichkeit
+OK  Automatik-Bereit.png
+OK  Automatik stoppt bei Fokusverlust
+OK  F9 beendet Automatik sofort
+OK  Raum verlassen gibt Sprachgeraete frei
+OK  Einstellungen per Klick ohne Aufnahme
+OK  Einstellungen.png
+OK  Auswahlliste fuer Headset
+OK  Mikrofone.png
+OK  Virtuelle Ein- und Ausgabe ausgewaehlt
+OK  Lokaler Mikrofontest hat separaten Aufnahmestrom
+OK  Raum-Audio im Test getrennt
+OK  Leere Aufnahme erzeugt keine Hoerprobe
+OK  Sprachaktivierung und Pegel im Test
+OK  Mikrofontest.png
+OK  Lokale Hoerprobe ohne gleichzeitige Aufnahme
+OK  Fokusverlust entfernt Hoerprobe
+OK  Testtoene auf gewaehlter Ausgabe
+OK  Test endet nach sechs Sekunden
+OK  Spieloptionen.png
+OK  Audioauswahl angewendet
+OK  Profil laedt Geraete und Pegel ohne Autoaufnahme
+OK  Geraetewechsel beendet Test und aktualisiert Zuordnung
+OK  Kein Wechsel auf fremdes Mikrofon
+OK  Fehlendes Geraet abgewiesen
+OK  Abbruch behaelt gespeicherte Auswahl
+OK  Optionen aus Online-Menue
+OK  Altprofil und Einzelarena
+OK  Zweite Arena angelegt
+OK  Umbenennung UTF-8
+OK  Ueberschreiben braucht Bestaetigung
+OK  Loeschen braucht Bestaetigung
+OK  Laden, bestaetigen, aktivieren
+OK  Ueberlappung abgelehnt
+OK  Unerreichbare Plattform abgelehnt
+OK  Checkpoint nach abgeschlossenem Einsatz
+OK  Fortsetzen angeboten
+OK  Fortsetzen ohne Gutschrift
+OK  Letzten Einsatz wiederholen
+OK  KI ohne Profilzugriff
+OK  Neustart abgesagt
+OK  Neustart bestaetigt
+OK  Unterbrochenes Schreiben
+OK  Schreibschutz bewahrt Original
+OK  Beschaedigtes Profil bleibt unangetastet
+OK  Protokoll 5 abgelehnt
+OK  Geladene Arena im Netzbild
+OK  Geladene Arena im Replay
+OK  Alte Einladung abgelehnt
+OK  F8 PDF am Programmort
+OK  Dichte.png
+OK  Lastprobe bis Replay
+OK  Erster Arbeitstag
+OK  Arbeitstag.png
+OK  Kurs abgebrochen, Regeln erhalten
+OK  Personalakte
+OK  Akte.png
+OK  Effekte.png
+OK  Einweisung
+OK  Schnellpartie bis Ergebnis
+OK  Abrechnung.png
+OK  Sofortige Revanche
+OK  Zwei ausgeschiedene Tastaturen
+OK  Betriebsrat.png
+OK  Doppelklick bei gleichzeitiger Rundmail
+OK  Eine fremde Maus ersetzt keine eigene
+OK  Protokoll 6 abgelehnt
+OK  Aktiver Gast darf nicht abstimmen
+OK  Ausgeschiedener Gast
+OK  Doppelte Stimme verworfen
+OK  Unvollständige Stimme abgelehnt
+OK  Geordnetes Beenden

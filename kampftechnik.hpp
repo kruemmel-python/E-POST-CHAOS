@@ -51,6 +51,36 @@ void special(int i,int k){
         case 61:fire(49,-53);fire(55,56,.91f);break;
         case 62:fire(49,-8);break;
         case 63:f.vx=0;break;
+        case 64:f.vx=402*f.face;break;
+        case 65:fire(69,-46);break;
+        case 66:f.vx=-90*f.face;break;
+        case 67:for(int n:{-1,1})fire(49,n*95,.97f);break;
+        case 68:fire(40,0);break;
+        case 69:fire(58,0);break;
+        case 70:f.fieldX=int(f.x+f.face*46);f.fieldY=int(f.y-47);f.shieldTime=max(f.shieldTime,13);break;
+        case 71:fire(41,-29);break;
+        case 72:f.vx=556*f.face;break;
+        case 73:f.vx=0;break;
+        case 74:fire(49,-40);break;
+        case 75:f.fieldX=int(f.x);f.fieldY=int(f.y-47);break;
+        case 76:for(int n:{0,1})fire(35+n*47,n?42:-42,n?.89f:1.f);break;
+        case 77:{
+            float to=clamp(f.x+f.face*129,186.f,1094.f);
+            if(f.x>=180&&f.x<=1100&&f.ground>=0){
+                burst(f.x,f.y-43,roles[k].color,"",7);
+                // Keep facing the closest visible opponent after leaving the tunnel.
+                float nearest=1e9f;int turn=-f.face;
+                for(int j=0;j<4;j++)if(active(j)&&enemy(i,j)){
+                    float d=abs(p[j].x-to)+abs(p[j].y-f.y);
+                    if(d<nearest){nearest=d;turn=p[j].x>to?1:-1;}
+                    else if(d==nearest)turn=-f.face;
+                }
+                f.x=to;f.ground=-1;f.face=turn;f.inv=max(f.inv,7);
+            }
+            fire(46,0,.92f);break;
+        }
+        case 78:f.vx=0;break;
+        case 79:fire(53,0);break;
     }
 }
 void animate(int i){
@@ -80,6 +110,13 @@ void animate(int i){
         case 113:if(age>=5&&age<11)wave(i,169,13,106);break;
         case 114:if(age<13)wave(i,112,14,100,true);break;
         case 117:if(age>=6&&age<12)wave(i,108+age*4,14,104,true);break;
+        case 134:if(age<=10){f.vx=f.face*462;if(age>=2)wave(i,95,13,102);}break;
+        case 136:if(age>=3&&age<11)wave(i,90+(age-3)*11,14,102);break;
+        case 140:if(age>=6&&age<13)wave(i,136,15,104);break;
+        case 142:if(age<11){f.vx=f.face*527;wave(i,95,13,105);}break;
+        case 143:if(age==7||age==13)wave(i,age==7?96:136,15,107,true);break;
+        case 145:if(age>=5&&age<10)wave(i,146,15,103);break;
+        case 148:if(age>=3&&age<14)wave(i,42+age*10,14,104,true);break;
         case Drag:if(age>=3&&age<9)wave(i,195,11,65);break;
         case Right:
             if(f.strength){wave(i,147,19,119,true);f.strength=0;f.attack=7;}
@@ -117,6 +154,15 @@ void advance(Missile& s){
         case 76:if(s.life==25||s.life==14)s.x+=sign(s.vx)*24;break;
         case 79:s.vy=137*sin(s.life*.55f);break;
         case 80:if(s.life==19)s.vx=-s.vx;break;
+        case 83:s.vy+=207*dt;break;
+        case 85:if(s.life%14==7)s.vy=-s.vy;break;
+        case 86:if(s.life==19&&s.origin!=desk::Ultimate)s.vx=-s.vx;break;
+        case 87:if(s.life==18)s.vx*=1.24f;break;
+        case 89:s.vy+=95*dt;break;
+        case 92:s.vy+=293*dt;break;
+        case 94:s.vy+=65*sin(s.life*.67f);break;
+        case 95:if(s.life==18)s.x+=sign(s.vx)*34;break;
+        case 97:if(s.life%6==0)s.y+=s.life%12?-17:17;break;
         case 19:{
             // Adjust pitch only. Once the target passes, the drone cannot turn around.
             float dy=0,dist=600;

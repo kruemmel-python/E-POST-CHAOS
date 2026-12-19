@@ -28,13 +28,13 @@ void playMusic(Speaker& singer){
     bool listen=hub::panel==16;
     if(settings::visible||(!opt.music&&!listen)||muted||scene==Pause){SDL_ClearAudioStream(music);return;}
     const int playlist[]={0,1,4,3,2,5,0,0,1,7,3,5,2,2,9,7,6,4,8,10,11,12,13,14,15,16,17,18,19,
-        25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35,36,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86};
+        25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35,36,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,100,101,102,103};
     static_assert(std::size(playlist)==arenaCount);
     int key=listen?hub::track:gross::active()?58:hub::panel==36?72+hub::firm::data.roomId:hub::panel==38?69:hub::panel==40?96:hub::panel==42?93:hub::panel==22?37:hub::panel==29?56:hub::panel==34?38:scene==Lobby?(hub::firm::season=="Weihnachtspost"?59:0):
         scene==Result?(winner>=0&&p[winner].mode!=3?53:54):rule==Chief?60:modi::nightProject()?65:rule==Cup?57:
         p[0].k==devId&&frame<0?32:
         frame<0?20+p[0].k%5:
-        stage==6?clamp(run.custom[3],0,99):playlist[stage];
+        stage==6?clamp(run.custom[3],0,119):playlist[stage];
     if(key!=lastTrack){step=0;band::mix.reset();lastTrack=key;SDL_ClearAudioStream(music);}
     if(SDL_GetAudioStreamQueued(music)>37000)return;
     using band::tempo;using band::bass;using band::lead;
@@ -170,6 +170,7 @@ Keys readControls(int m){
         action(0),action(1),action(2),action(4),action(3)};
 }
 #include "test.hpp"
+#include "netzcampus.hpp"
 #include "netztest.hpp"
 #include "bildtakt.hpp"
 
@@ -257,9 +258,7 @@ int play(){
         if(scene!=Pause)t+=elapsed;
         lag+=elapsed*modi::rate()*hub::cinema::speed();
         online::poll();
-        if(online::openWorld){online::openWorld=false;portal::visible=false;hub::open(22);}
-        if(hub::panel==22&&(scene!=Lobby||gross::active()))hub::panel=0;
-        if(hub::panel!=22&&online::inRoom())online::worldPosition(-1,0,0,0);
+        online::syncTour();
         if(scene!=Lobby)biography=false;
         if(scene!=Lobby&&scene!=Pause)bindings::visible=false;
         SDL_Event e;
@@ -373,7 +372,17 @@ int play(){
         if(hub::tech::cap)minimum=1000000000ULL/hub::tech::limits[hub::tech::cap];
         if(used<minimum)SDL_DelayPrecise(minimum-used);
     }
-    hub::shutdown();flushBook();settings::close();online::shutdownNet();
+    if(smoke){
+        leben::open(std::filesystem::current_path()/"Fensterprofil");
+        leben::Senses inputs{};
+        for(int i=0;i<2000&&leben::view.state==-10;++i){SDL_Delay(10);leben::feed(inputs);}
+        bool good=leben::view.state>=0&&leben::view.state!=3;
+        for(auto& organism:leben::view.values)good&=organism.steps>0&&organism.pulse>0&&organism.synapses>0;
+        std::ofstream("Lebensprobe.txt")<<leben::view.state<<" "<<leben::view.values.size()<<" "<<leben::view.values[0].steps;
+        leben::close();
+        if(!good||leben::out.saved!=1)return 11;
+    }
+    online::syncTour(true);hub::shutdown();flushBook();settings::close();online::shutdownNet();
     if(!smoke&&!settings::file.empty())settings::saveProfile();
     if(music)SDL_DestroyAudioStream(music);
     if(sound)SDL_DestroyAudioStream(sound);

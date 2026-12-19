@@ -51,6 +51,11 @@ int main(){
     // IDs 192 to 299 are reserved by the 1.2 album. The new base series starts at 300.
     for(int i=0;i<192;i++)firm::data.count[i]=1;
     for(int i=300;i<364;i++)firm::data.count[i]=1;
+    for(int i=500;i<564;i++)firm::data.count[i]=1;
+    for(int i=64;i<80;i++){
+        check(firm::subject(500+4*(i-64))==i&&firm::subject(564+2*(i-64))==i,"Album 1.4");
+        check(firm::subject(620+i)==i&&firm::subject(700+i)==i,"Montagsakte und Duodruck");
+    }
     for(int i=0;i<64;i++){
         check(firm::subject(411+i)==i,"Nachtakte");
         check(firm::subject(i<48?4*i:300+4*(i-48))==i,"Albumzuordnung");
@@ -104,6 +109,18 @@ int main(){
     check(hub::save()&&firm::store(),"Profil 1.2 migrieren");
     hub::read();firm::load();
     check(!immutable&&!firm::bad&&card.pic==47&&firm::data.count[299]&&firm::data.experience[47]==9800,"Migration 1.2 erneut laden");
+    if(fs::exists(root/"Alt130"/"Firma.txt")){
+        archive::reload(root/"Alt130");
+        check(archive::sound()&&card.name=="Schicht Süd"&&card.pic==47,"EPC_CARD_4");
+        check(!corrupt&&book.wear[63]==7&&workshopTools[3]==99,"EPOST_BOOK_7");
+        check(!firm::bad&&firm::data.tree==2047&&firm::data.count[299]&&firm::data.seasonNo>=2,"EPC_FIRMA_3");
+        int score=firm::data.headlines[0];book.wear[79]=book.earned[79]=7;
+        records.heroesHigh=1ULL<<15;records.arenasHigh=1ULL<<15;card.pic=79;
+        firm::data.need[79]=96;firm::data.workplaceId[79]=40;
+        saveBook();check(!saveFailed&&hub::save()&&firm::store(),"Profil 1.3 migrieren");
+        archive::reload(root/"Alt130");
+        check(archive::sound()&&book.wear[79]==7&&card.pic==79&&firm::data.need[79]==96&&firm::data.workplaceId[79]==40&&firm::data.headlines[0]==score&&records.heroesHigh==(1ULL<<15)&&records.arenasHigh==(1ULL<<15),"Profil 1.4 wiederherstellen");
+    }
     clearText();SDL_DestroyRenderer(r);SDL_DestroySurface(canvas);SDL_Quit();
     std::cout<<count<<" Pruefungen, "<<errors<<" Fehler\n";return errors?1:0;
 }

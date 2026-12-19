@@ -4,7 +4,7 @@ int confirmKick=-1;
 Uint64 confirmation=0;
 bool confirmOpen=false;
 void closeExtras(){
-    closeFd(directory);pane=Pane::Connection;
+    autoMatch=false;closeFd(directory);pane=Pane::Connection;
     message.clear();confirmKick=-1;confirmOpen=false;
 }
 void extras(){
@@ -25,18 +25,14 @@ void directoryKey(SDL_Keycode k){
     }
     if(k==SDLK_Z){watchOnly=!watchOnly;return;}
     if(k==SDLK_M&&!inBook){
-        int pick=-1,high=-1;
-        for(int i=0;i<int(found.size());i++){
-            auto& candidate=found[i];
-            if(candidate.locked||(!watchOnly&&!candidate.free)||candidate.until<=SDL_GetTicks())continue;
-            int value=(candidate.rule==opt.rule?100:0)+(candidate.arena==opt.stage?10:0)+
-                      (candidate.big?8:4)-candidate.free+(candidate.live==watchOnly?20:0);
-            if(value>high){pick=i;high=value;}
-        }
-        if(pick<0){message="Noch kein passender offener Raum in dieser Region.";return;}
-        selected=pick;
-        message="Vorschlag   /   "+rules[found[pick].rule]+"   •   Adresse prüfen und mit Enter bestätigen";return;
+        autoMatch=!autoMatch;message.clear();matching(SDL_GetTicks());return;
     }
+    if(!inBook&&(k==SDLK_PLUS||k==SDLK_EQUALS||k==SDLK_MINUS||k==SDLK_R)){
+        if(k==SDLK_R)strictMode=!strictMode;
+        else groupSize=clamp(groupSize+(k==SDLK_MINUS?-1:1),1,8);
+        message.clear();matching(SDL_GetTicks());return;
+    }
+    autoMatch=false;
     if(k==SDLK_K&&!inBook){
         string tag=clipboard();int pick=-1;
         for(int i=0;i<int(found.size());i++)if(found[i].tag==tag){
@@ -70,7 +66,7 @@ void localReport(){
     auto file=saveFile.parent_path()/"Meldungen.txt";
     std::ofstream out(file,std::ios::app);
     out<<stamp.wYear<<'-'<<stamp.wMonth<<'-'<<stamp.wDay<<" UTC "<<stamp.wHour<<':'<<stamp.wMinute
-       <<"  EPC11  "<<channelName(member)<<"  "<<roles[slot[member]].name<<"  "
+       <<"  EPC12  "<<channelName(member)<<"  "<<roles[slot[member]].name<<"  "
        <<rules[opt.rule]<<"  "<<stages[opt.stage]<<"  Szene "<<scene<<"  Frame "<<frame<<'\n';
     out.close();
     message=out?"Meldung lokal in Meldungen.txt gespeichert. Zum Teilen selbst ergänzen.":"Meldung konnte nicht gespeichert werden.";
@@ -153,13 +149,15 @@ void drawDirectory(){
         C fg=selected==i?ink:milk;
         label(room.label,256,y+23,20,fg,1,0,290);
         label(room.address,542,y+23,20,fg,1);
-        label(inBook?"Mit aktuellem Code beitreten":rules[room.rule]+"   /   "+stages[room.arena]+"   /   frei "+to_string(room.free),912,y+23,19,fg,1,0,510);
+        bool live=std::any_of(found.begin(),found.end(),[&](const Place& e){return e.address==room.address&&e.until>SDL_GetTicks();});
+        label(inBook?(live?"Raum sichtbar   /   Code prüfen":"Kein aktiver Raumeintrag"):rules[room.rule]+"   /   "+stages[room.arena]+"   /   frei "+to_string(room.free),912,y+23,19,fg,1,0,510);
     }
     label(message.empty()?"M   Spiel finden    •    K   Kurzcode einsetzen    •    N   Name    •    D   Passwort und Vermittlung":message,640,568,19,gold,1,0,1100);
     optionTile(0,3,606,"F    Adresse speichern");
     optionTile(1,3,606,inBook?"Entf    Entfernen":"N    Mit Namen speichern");
     optionTile(2,3,606,inBook?"Enter    Adresse übernehmen":"Enter    Verbinden",true);
-    label("LAN   /   UDP 47932     •     Vermittlung   /   UDP 47934     •     Fingerabdruck unabhängig vergleichen",640,685,18,pale,1);
+    label(inBook?"Anzeige meldet nur gelistete Räume an der Adresse   /   Fingerabdruck vergleichen":
+        "M   Suche   /   + −   Plätze "+to_string(groupSize)+"   /   R   "+(strictMode?rules[opt.rule]:"Alle Modi")+"   /   Fingerabdruck vergleichen",640,685,18,pale,1,0,1100);
 }
 void drawRoster(){
     label(viewer?"TRIBÜNE":"RAUM & TEAM",640,106,46,milk);

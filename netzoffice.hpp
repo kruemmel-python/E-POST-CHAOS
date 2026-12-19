@@ -1,5 +1,5 @@
 #pragma once
-const string routes[]={"Raum","Team","Gruppe","Tribüne","Firmenfunk"};
+const string routes[]={"Raum","Team","Gruppe","Tribüne","Firmenfunk","Flüstern"};
 bool confirmList=false;
 int officeRow=0;
 string clipboard(){
@@ -88,8 +88,8 @@ void officeKey(SDL_Keycode k){
     if(k==SDLK_C&&inRoom()){
         if(viewer)changeRoute(audienceOn()?RoomVoice:AudienceVoice);
         else{
-            int path=channel==GroupVoice?(host()?RadioVoice:RoomVoice):channel==RadioVoice?RoomVoice:channel+1;
-            if(path==GroupVoice&&!badge[myVoiceId()].group)path=host()?RadioVoice:RoomVoice;
+            int path=channel==GroupVoice?(host()?RadioVoice:WhisperVoice):channel==RadioVoice?WhisperVoice:channel==WhisperVoice?RoomVoice:channel+1;
+            if(path==GroupVoice&&!badge[myVoiceId()].group)path=host()?RadioVoice:WhisperVoice;
             changeRoute(path);
         }
         return;

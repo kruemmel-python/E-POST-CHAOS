@@ -39,14 +39,19 @@ void drawWorld(){
     }
     if(!data.minutes||data.merges)actor(47,240+73*cos(clock),344+22*sin(clock),1.2f,1,0,0,1);
     actor(actorId,x,y-(car?27:0),1.14f,1,1,pose==1,pose==2);
+    if(online::inRoom())online::drawVisitors(6+j);
+    if(data.weather&&(j==0||j==9||j==14||j==20||j==28||j==39))for(int n=0;n<75;n++){
+        float a=std::fmod(117*n+24*clock,1280.f),b=std::fmod(53*n+clock*(data.weather==2?72:420),580.f);
+        if(data.weather==2)oval(a,b,3,3,milk,179);else line(a,b,a+5,b+11,2,pale);
+    }
     stripe(33,26,929,54,0x263953);
     label(names[j],305,52,31,gold,1,0,505);
-    label(to_string(data.minutes/60)+":"+(data.minutes%60<10?"0":"")+to_string(data.minutes%60)+"   /   "+to_string(std::popcount(unsigned(data.visited)))+" von 20",791,52,23,milk,1);
+    label(to_string(data.minutes/60)+":"+(data.minutes%60<10?"0":"")+to_string(data.minutes%60)+"   /   "+to_string(explored())+" von 40",791,52,23,milk,1);
     stripe(1045,36,180,51,red);label("ESC   Zurück",1135,60,20,milk,1);
     if(j%5)label("‹",48,420,65,gold);
     if(j%5<4)label("›",1233,420,65,gold);
     if(j>4)label("↑",640,279,25,gold);
-    if(j<15)label("↓",640,559,25,gold);
+    if(j<35)label("↓",640,559,25,gold);
     if(parcel>=0){stripe(23,102,389,45,ink);label("Ziel   /   "+string(names[parcel]),216,124,17,gold,1,0,365);}
     box(0,585,1280,135,ink);
     if(focus>=0){
@@ -56,10 +61,10 @@ void drawWorld(){
     label("WASD   Gehen    •    Tab   Plan    •    Leertaste   Reden    •    G / X   Helfen / Streit    •    Enter   Aktion    •    F6   Rundgang",640,640,18,milk,1,0,1203);
     if(map){
         stripe(65,118,1150,428,ink);
-        for(int k=0;k<20;k++){
-            float u=88+k%5*222,v=149+k/5*91;
-            stripe(u,v,213,81,k==j?gold:(data.visited&(1<<k))?0x226457:0x283550);
-            label(names[k],u+107,v+40,19,k==j?ink:milk,1,0,194);
+        for(int k=0;k<40;k++){
+            float u=88+k%5*222,v=149+k/5*45;
+            stripe(u,v,213,40,k==j?gold:visited(k)?0x226457:0x283550);
+            label(names[k],u+107,v+20,19,k==j?ink:milk,1,0,194);
         }
         label("Ziel anklicken zum automatischen Gehen",640,526,15,pale,1);
     }
@@ -78,15 +83,15 @@ void office(){
 }
 void archiveView(){
     int a=selection;
-    for(int j=0;j<52;j++){
-        float u=72+88*(j%13),v=130+89*(j/13);
+    for(int j=a/52*52;j<min(102,a/52*52+52);j++){
+        float u=72+88*(j%13),v=130+89*((j%52)/13);
         stripe(u,v,79,80,j==a?gold:data.eggs[j]?0x176659:0x283658);
         if(data.eggs[j])star(u+40,v+33,21,j==a?ink:gold,5);
         label(to_string(j+1),u+40,v+59,16,a==j?ink:milk,1);
     }
     label(secrets[a],640,522,31,gold,1);
-    label(data.eggs[a]?"Gefunden   •   "+string(a<32?"Personalakte":names[a-32]):a<32?"Noch gesperrt":"Benutze die Station im Raum "+string(names[a-32]),640,569,20,milk,1);
-    label("Pfeile   Blättern   /   "+to_string(std::count(std::begin(data.eggs),std::end(data.eggs),1))+" von 52   /   Enter   Zum Campus",640,625,20,pale,1);
+    label(data.eggs[a]?"Gefunden   •   "+string((a<32||a>=72)?"Personalakte":names[a-32]):(a<32||a>=72)?"Noch gesperrt":"Benutze die Station im Raum "+string(names[a-32]),640,569,20,milk,1);
+    label("Pfeile   Blättern   /   "+to_string(std::count(std::begin(data.eggs),std::end(data.eggs),1))+" von 102   /   Enter   Zum Campus",640,625,20,pale,1);
 }
 int selectionPlayer=0,transferTarget=8;
 void newsroom(){
@@ -129,7 +134,7 @@ void draw(){
     if(f)f();
 }
 void update(float dt){
-    check();
+    check();senses(dt);
     if(panel==36)tick(dt);
     if(panel==42&&until<=t){
         bool ok=arcadeMode==2?column==lineId%3:(column==lineId)!=(arcadeMode==1);
@@ -141,6 +146,7 @@ void update(float dt){
 }
 void input(SDL_Keycode k,int h,int v){
     if(panel==36){
+        if(!online::inRoom()&&(k==SDLK_L||k==SDLK_M)){extraOpen(k==SDLK_L?43:44);return;}
         if(k==SDLK_TAB)map=!map;
         if(k==SDLK_F6)autoWalk=!autoWalk;
         if(k==SDLK_RETURN)interact();
@@ -160,7 +166,7 @@ void input(SDL_Keycode k,int h,int v){
             }
         }
     }else if(panel==39){
-        selection=(selection+52+h+13*v)%52;
+        selection=(selection+102+h+13*v)%102;
         if(k==SDLK_RETURN){panel=36;start();}
     }else if(panel==40){
         selection=(selection+8+v)%8;selectionPlayer=(selectionPlayer+castSize+h)%castSize;
@@ -177,7 +183,7 @@ void input(SDL_Keycode k,int h,int v){
 }
 void click(float u,float v,int b){
     if(panel==36&&map){
-        if(u>=88&&u<1198&&v>=149&&v<513)destination=int(u-88)/222+5*(int(v-149)/91);
+        if(u>=88&&u<1198&&v>=149&&v<509)destination=int(u-88)/222+5*(int(v-149)/45);
         map=false;return;
     }
     if(panel==36&&v<575){destination=-1;move(u-x,v-y);return;}
@@ -186,7 +192,7 @@ void click(float u,float v,int b){
         else if(u>=1009&&v>=259&&v<501)selection=9+int(v-259)/121;
         else{input(SDLK_TAB,0,0);return;}
     }
-    if(panel==39&&u>=72&&u<1216&&v>=130&&v<486){selection=int(u-72)/88+13*(int(v-130)/89);return;}
+    if(panel==39&&u>=72&&u<1216&&v>=130&&v<486){selection=min(101,selection/52*52+int(u-72)/88+13*(int(v-130)/89));return;}
     if(panel==40){input(SDLK_DOWN,0,1);return;}
     if(panel==42){column=clamp(int(u-320)/130,0,4);return;}
     input(b==SDL_BUTTON_RIGHT?SDLK_SPACE:SDLK_RETURN,0,0);

@@ -36,6 +36,7 @@ function Wait-EPostSignal([string]$file) {
     throw "Kein Signal $file"
 }
 try {
+    Wait-EPostPeer (Start-EPostTestPeer Campus) Campus
     $proof=Start-EPostTestPeer Pruefhost
     Wait-EPostSignal Aktuell.tmp
     foreach ($job in 'Alt','Identitaet','Manuell'){

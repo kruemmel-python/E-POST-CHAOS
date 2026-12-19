@@ -42,8 +42,8 @@ constexpr Nature traits[]={
     {80,48,57,38,76,60,52,83,91,67},
     {70,55,64,51,81,67,63,96,53,75},
     {60,13,71,64,86,74,74,24,60,83},
-    {50,20,78,77,91,81,85,37,67,98}
-};
+    {50,20,78,77,91,81,85,37,67,98},
+    {95,15,88,67,78,81,31,66,21,69}, {56,44,55,33,64,27,83,43,91,81}, {76,24,55,84,55,93,26,32,89,61}, {95,21,49,22,99,42,76,45,91,99}, {65,26,53,62,69,32,80,54,71,79}, {63,42,72,48,60,55,70,23,86,59}, {53,38,47,25,82,19,84,76,77,81}, {77,21,72,12,58,33,81,94,69,50}, {71,54,62,99,53,95,11,45,53,70}, {82,13,70,21,93,58,83,62,60,81}, {67,11,51,55,80,41,95,34,72,96}, {56,40,47,34,72,28,95,57,99,79}, {61,38,71,43,78,43,61,68,84,92}, {74,29,59,84,49,77,50,59,96,44}, {97,13,48,55,99,75,93,46,87,99}, {92,19,86,90,25,96,10,87,89,24}};
 static_assert(std::size(traits)==castSize);
 float preference(int i,int j){
     if(!opt.modern||opt.difficulty<10)return 0;
@@ -154,6 +154,39 @@ void archetype(int i,int target,float dx,float dy,bool ledge,unsigned pick){
             if(v.charge>12&&gap<145&&f.ground>=0&&f.block<42){key={};key.guard=true;}
             else if(!ledge&&v.guarding&&gap<68){key={};key.hit=key.guard=true;key.move=dir;}
             break;
+    }
+}
+
+// Only react to motion and attack windups which have reached the simulation.
+// Retain every existing evade, rescue and objective input.
+void readStyle(int i,int target,float dx,float dy,bool ledge,unsigned pick){
+    auto& a=p[i];const auto& b=p[target];
+    if(ledge||a.ground<0||a.stun||a.attack||a.charge||a.roll||a.ai.jump||a.super>=100||abs(dy)>64)return;
+    const auto& pattern=patterns[i][target];
+    float gap=abs(dx);
+    if(pattern.repeats>=2&&frame-pattern.seen<100&&b.attack&&gap<113&&a.block<46&&!a.fatigue&&pick<77){
+        a.ai={};a.ai.guard=true;
+    }else if(!a.cd&&a.parry&&gap<107){
+        a.ai={};a.ai.hit=true;a.ai.move=sign(dx);
+    }else if(b.guarding&&gap<65&&!a.cd&&pick<70){
+        a.ai={};a.ai.guard=a.ai.hit=true;a.ai.move=sign(dx);
+    }else if(!b.attack&&b.cd>16&&gap<style[a.k].reach&&a.face*dx>0&&!a.cd&&pick<72){
+        a.ai={};a.ai.hit=true;
+    }
+}
+// The game installs the snapshot provider. No expensive simulation runs here.
+// Do not let a local organism affect replay, online play or league measurements.
+void respond(int i,int target,float dx,float dy,bool ledge,unsigned pick){
+    if(!talent::organism||!local||competition||testBench||scene!=Round)return;
+    auto& a=p[i];const auto& b=p[target];
+    if(ledge||a.ground<0||a.stun||a.attack||a.charge||a.roll||a.ai.jump||a.super>=100||abs(dy)>72)return;
+    const auto state=talent::organism(a.k);
+    float gap=abs(dx);
+    if(state.caution>state.initiative&&pick<state.caution*79&&gap<142&&(b.charge||b.attack)&&a.block<48&&!a.fatigue){
+        a.ai={};a.ai.guard=true;
+    }else if(state.initiative>state.caution&&pick<state.initiative*68&&!b.attack&&!a.cd&&!a.ai.guard&&!a.ai.special&&!a.ai.heavy&&!a.ai.hit&&gap<194){
+        a.ai.move=sign(dx);
+        if(gap<style[a.k].reach&&a.face*dx>0)a.ai.hit=true;
     }
 }
 }

@@ -1,5 +1,7 @@
 #pragma once
+#include "montagbild.hpp"
 void nightScene(int id){
+    if(id>=56){mondayScene(id);return;}
     using namespace display;
     const C c=accents[id];float z=activeFX(Parallax)?t:0;
     float phase=.5f+.5f*cos(z*.062f+id);
@@ -112,6 +114,7 @@ void nightScene(int id){
     box(0,82,1280,450,ink,70);
 }
 void nightSignal(int n){
+    if(stage>=56){mondaySignal(n);return;}
     using namespace shiftFX;
     if(stage==41&&n>135&&n<305)for(int i=0;i<6;i++)label(">>>",196+i*176,450,29,n>184?milk:gold);
     if(stage==42&&frame%480>235&&frame%480<320)label("!",640,decks[3].y-44,32,red);

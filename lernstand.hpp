@@ -8,7 +8,7 @@ struct Standing {
     int score()const{return 3*wins+draws;}
 };
 constexpr int perRound=castSize/2,total=castSize*(castSize-1)/2;
-static_assert(castSize==64);
+static_assert(castSize==80);
 struct Memory {
     int wins=0,help=0,spam=0,coffee=0,fear=0,teams=0;
     int high=0,floor=0,aid=0,rescue=0,pressure=0,openings=0;
@@ -57,8 +57,8 @@ void load(){
     string token;Profile temp;
     if(!(in>>token>>temp.enabled>>temp.played)||temp.played<0)return;
     if(token=="EPC_ACADEMY_1")temp.roster=33;
-    else if((token!="EPC_ACADEMY_2"&&token!="EPC_ACADEMY_3")||!(in>>temp.roster)||
-        (temp.roster!=33&&temp.roster!=48&&temp.roster!=castSize))return;
+    else if((token!="EPC_ACADEMY_2"&&token!="EPC_ACADEMY_3"&&token!="EPC_ACADEMY_4")||!(in>>temp.roster)||
+        (temp.roster!=33&&temp.roster!=48&&temp.roster!=64&&temp.roster!=castSize))return;
     if(temp.played>temp.roster*(temp.roster-1)/2)return;
     for(int& v:temp.learned)if(!(in>>v)||v<0||v>100000000)return;
     int recorded=0;
@@ -69,12 +69,12 @@ void load(){
         if(row.wins+row.draws>row.played||row.kos>row.played||row.falls>row.played)return;
         recorded+=row.played;
     }
-    const int memories=token=="EPC_ACADEMY_1"?0:token=="EPC_ACADEMY_2"?48:castSize;
+    const int memories=token=="EPC_ACADEMY_1"?0:token=="EPC_ACADEMY_2"?48:token=="EPC_ACADEMY_3"?64:castSize;
     for(int id=0;id<memories;id++){
         auto& x=temp.memory[id];
         for(int* v:{&x.wins,&x.help,&x.spam,&x.coffee,&x.fear,&x.teams})
             if(!(in>>*v)||*v<0||*v>10000000)return;
-        if(token=="EPC_ACADEMY_3")for(int* v:{&x.high,&x.floor,&x.aid,&x.rescue,&x.pressure,&x.openings,
+        if(token=="EPC_ACADEMY_3"||token=="EPC_ACADEMY_4")for(int* v:{&x.high,&x.floor,&x.aid,&x.rescue,&x.pressure,&x.openings,
                                                  &x.vsPunch,&x.vsSkill,&x.vsThrow,&x.vsHeavy,&x.counters})
             if(!(in>>*v)||*v<0||*v>10000000)return;
     }
@@ -86,7 +86,7 @@ bool save(){
     if(saveFile.empty()||damaged)return false;
     auto tmp=file();tmp+=".tmp";
     std::ofstream out(tmp,std::ios::trunc);
-    out<<"EPC_ACADEMY_3 "<<int(data.enabled)<<" "<<data.played<<" "<<data.roster<<"\n";
+    out<<"EPC_ACADEMY_4 "<<int(data.enabled)<<" "<<data.played<<" "<<data.roster<<"\n";
     for(int v:data.learned)out<<v<<" ";
     out<<"\n";
     for(int n=0;n<data.roster;n++){

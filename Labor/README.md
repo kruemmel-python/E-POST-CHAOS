@@ -1,4 +1,16 @@
-# Windows-Abnahme für 1.3.0
+# Windows-Abnahme für 1.4.0
+
+Der Windows-Build erfordert die [KR-Toolchain](../docs/Entwicklung.md), PowerShell 7, Python und die [Serverkerne](../docs/Mehrspieler.md) für Windows und Linux aus demselben Quellstand. Die Grafikmessung verwendet VSync und benötigt eine Windows-Desktopsitzung.
+
+```powershell
+./Labor/Abnahme140.ps1 -ServerBin ./Online -Balance -Vermittlung
+```
+
+Das Skript bündelt die einzeln ausführbaren Prüfungen für Spiel, Organismen, Profile, Regeln, Figuren, Studio, Musik und Netz. Jeder Durchlauf erhält ein eigenes Verzeichnis. Die Balanceoption startet den Pilotversuch und eine unabhängige Bestätigung für Rita gegen Torsten. Die Vermittlung ist optional. Der Lauf enthält keinen Vierstundentest.
+
+Der [Abnahmebericht](../docs/Abnahme140.md) beschreibt die tatsächlich durchgeführten Einzelläufe und ihre Grenzen. Die folgenden historischen Abläufe beziehen sich auf den jeweiligen Quellstand.
+
+## Windows-Abnahme für 1.3.0
 
 Der Windows-Build erfordert die [KR-Toolchain](../docs/Entwicklung.md), PowerShell 7 und Python. Die [Serverkerne](../docs/Mehrspieler.md) für Windows und Linux müssen zum gleichen Stand gehören. Für Grafik und VSync wird die lokale Windows-Sitzung benötigt.
 

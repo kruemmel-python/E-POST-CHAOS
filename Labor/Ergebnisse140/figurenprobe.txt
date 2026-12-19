@@ -1,0 +1,17 @@
+Praktikant 80 Duelle, 258544 Simulationsaufrufe, 2224 Treffer
+Azubi 80 Duelle, 188933 Simulationsaufrufe, 2178 Treffer
+Fachkraft 80 Duelle, 162415 Simulationsaufrufe, 2051 Treffer
+Profi 80 Duelle, 146115 Simulationsaufrufe, 1962 Treffer
+Schichtleiter 80 Duelle, 147958 Simulationsaufrufe, 1978 Treffer
+Geschäftsführer 80 Duelle, 136897 Simulationsaufrufe, 1855 Treffer
+Unkündbar 80 Duelle, 134138 Simulationsaufrufe, 1855 Treffer
+Teamleitung 80 Duelle, 140064 Simulationsaufrufe, 1905 Treffer
+Vorstand 80 Duelle, 141416 Simulationsaufrufe, 1945 Treffer
+Haus-KI 80 Duelle, 136125 Simulationsaufrufe, 1832 Treffer
+Regionalleitung 80 Duelle, 142248 Simulationsaufrufe, 1931 Treffer
+Konzernspitze 80 Duelle, 131016 Simulationsaufrufe, 1810 Treffer
+Automatik 80 Duelle, 131453 Simulationsaufrufe, 1784 Treffer
+Zentralrechner 80 Duelle, 133445 Simulationsaufrufe, 1827 Treffer
+Legende 80 Duelle, 128053 Simulationsaufrufe, 1738 Treffer
+Ralf hat den Quellcode gelesen 80 Duelle, 129639 Simulationsaufrufe, 1750 Treffer
+2408 Pruefungen, 0 Fehler

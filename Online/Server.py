@@ -25,6 +25,7 @@ PORT, LISTING = 47931, 47934
 PLAYERS = (1, 2, 3)
 WATCHERS = (4, 5, *range(10,24))
 MASS = (0,1,2,3,6,7,8,9)
+WORLD = MASS + WATCHERS[:8]
 VECTOR = ctypes.c_int * 8
 LIMIT = 16384
 
@@ -64,8 +65,8 @@ class Core:
         self.lib = ctypes.CDLL(str(path.resolve()))
         self.buf = ctypes.create_string_buffer(LIMIT)
         self.version, self.cast, self.arenas, self.rules = (self.lib.epc_count(i) for i in range(4))
-        if self.version != 11:
-            raise RuntimeError("Serverkern benötigt Protokoll 11.")
+        if self.version != 12:
+            raise RuntimeError("Serverkern benötigt Protokoll 12.")
         self.lib.epc_mass_view.argtypes = [ctypes.c_void_p, ctypes.c_int]
         self.lib.epc_view.argtypes = [ctypes.c_int, ctypes.c_void_p, ctypes.c_int]
         self.lib.epc_cup.argtypes = [ctypes.c_void_p, ctypes.c_int]
@@ -137,7 +138,7 @@ class Room:
         if args.minimum > len(self.players):
             raise ValueError("Für mehr als drei Spieler --acht verwenden.")
         if args.acht and not self.core.lib.epc_mass_ok(args.modus):
-            raise ValueError("--acht unterstützt die Modi 0, 1, 2, 3, 46, 49 und 60.")
+            raise ValueError("--acht unterstützt die Modi 0, 1, 2, 3, 46, 49, 60 und 79.")
         self.heroes = list(range(8))
         self.teams = (args.teams if args.acht else "-"+args.teams).ljust(8,"-")
         self.groups = (args.gruppen if args.acht else "0"+args.gruppen).ljust(8,"0")
@@ -206,11 +207,11 @@ class Room:
             if peer.id in self.peers:
                 return False
         else:
-            watch = data.startswith(b"WATCH11-")
+            watch = data.startswith(b"WATCH12-")
             self.attempts = [at for at in self.attempts if now-at < 30]
             if len(self.attempts) >= 5 or (self.phase and not watch and not self.args.nachruecken):
                 return False
-            if not ((watch or data.startswith(b"EPOST11-")) and (
+            if not ((watch or data.startswith(b"EPOST12-")) and (
                     secrets.compare_digest(data[8:], self.code.encode() + self.suffix)
                     or self.public and secrets.compare_digest(data[8:], b"*"+self.suffix))):
                 self.attempts.append(now)
@@ -258,6 +259,16 @@ class Room:
                 continue
             if peer.id in WATCHERS or other.id in WATCHERS:
                 permitted = self.args.tribuene and peer.id in WATCHERS and other.id in WATCHERS and peer.route == other.route == 3
+            elif peer.route == 5:
+                if other.route not in (0,5):
+                    continue
+                if self.phase:
+                    permitted = self.core.lib.epc_near(MASS.index(peer.id),MASS.index(other.id))
+                else:
+                    room,x,y,_ = struct.unpack("<BHHB",peer.pos)
+                    target,tx,ty,_ = struct.unpack("<BHHB",other.pos)
+                    permitted = (room != 0 and room == target and now-peer.pos_at<1.1 and
+                                 now-other.pos_at<1.1 and (x-tx)**2+(y-ty)**2<=260**2)
             elif 2 in (peer.route, other.route):
                 groups = self.groups
                 permitted = (peer.route == other.route == 2 and
@@ -283,8 +294,14 @@ class Room:
         elif op == b"V" and len(msg) == 321:
             if not p.muted:
                 self.voice(p, msg, now)
-        elif op == b"T" and len(msg) == 2 and (n in (0, 3) if p.id in WATCHERS else n <= 2):
+        elif op == b"T" and len(msg) == 2 and (n in (0, 3) if p.id in WATCHERS else n in (0, 1, 2, 5)):
             p.route = n
+        elif op == b"Z" and len(msg) == 7:
+            area, x, y, role = struct.unpack("<BHHB", msg[1:])
+            if p.id not in WORLD or area > 46 or x >= 1280 or y >= 720 or role >= self.core.cast:
+                return False
+            if not self.phase and (not area or now-p.pos_at >= .032):
+                p.pos, p.pos_at = msg[1:], now
         elif p.id in WATCHERS:
             return msg == b"W"
         elif op == b"I" and self.ladder and len(msg) == 33 and not self.phase:
@@ -294,24 +311,25 @@ class Room:
             else:
                 p.identity = identity
                 p.send(b"i1")
-        elif op == b"Z" and len(msg) == 7:
-            area, x, y, role = struct.unpack("<BHHB", msg[1:])
-            if area > 6 or x >= 1280 or y >= 720 or role >= self.core.cast:
-                return False
-            if not self.phase and now-p.pos_at >= .032:
-                p.pos, p.pos_at = msg[1:], now
         elif op == b"B" and len(msg) == 10:
             if self.args.acht:
                 return False
             self.core.lib.epc_vote(p.id, *struct.unpack("<iiB", msg[1:]))
-        elif len(msg) != 2:
-            return False
-        elif op == b"K" and n <= 127 and n & 3 != 3:
+        elif op == b"K" and len(msg) in (2,4):
+            n = msg[1]
+            if n > 127 or n & 3 == 3 or len(msg)==4 and not self.args.acht:
+                return False
+            if len(msg)==4 and not self.phase:
+                return True
             p.input_at = now
             if n != 1:
                 p.activity = now
             p.latest = n
+            if len(msg)==4 and self.core.lib.epc_mass_rewind(MASS.index(p.id),int.from_bytes(msg[2:],"little"),n):
+                n &= ~28
             p.keys = n | (p.keys & 28)
+        elif len(msg) != 2:
+            return False
         elif op == b"Q" and p.seq == n:
             value = max(1, min(65535, round((now-p.sent)*1000)))
             p.jitter = (p.jitter*3 + abs(value-p.ping))//4 if p.ping else 0
@@ -377,7 +395,7 @@ class Room:
                 p.seq, p.sent = p.seq % 255 + 1, now
                 p.send(b"Q"+bytes([p.seq]))
         if self.udp and (not self.phase or self.args.nachruecken):
-            advert = b"EP11"+bytes([self.args.modus, self.args.arena, len(self.players)-sum(i in self.players for i in self.peers)])
+            advert = b"EP12"+bytes([self.args.modus, self.args.arena, len(self.players)-sum(i in self.players for i in self.peers)])
             advert += self.tag.encode() + bytes([bool(self.suffix), self.args.region, int(self.args.acht)+(2 if self.phase else 0)])
             if self.args.verzeichnis:
                 self.udp.sendto(advert, (str(self.args.verzeichnis), LISTING))
@@ -409,10 +427,10 @@ class Room:
         if not self.phase:
             if now-self.last_pos >= .065:
                 self.last_pos = now
-                world = [bytes(6)]*8
-                for peer in active:
-                    if now-peer.pos_at < 1.1:
-                        world[MASS.index(peer.id)] = peer.pos
+                world = [bytes(6)]*len(WORLD)
+                for peer in self.peers.values():
+                    if peer.active and peer.id in WORLD and now-peer.pos_at < 1.1:
+                        world[WORLD.index(peer.id)] = peer.pos
                 visible = any(point[0] for point in world)
                 if visible or self.world_shown:
                     for peer in self.peers.values():
@@ -558,7 +576,7 @@ async def main():
         ctx, pin = context(*certificate(Path(folder), args.openssl))
     server = await asyncio.start_server(room.accept, str(args.bind), PORT, ssl=ctx, ssl_handshake_timeout=6)
     async with server:
-        write_invite(args.einladung, f"EPOST11|{address}|47931|{room.code}|{pin}")
+        write_invite(args.einladung, f"EPOST12|{address}|47931|{room.code}|{pin}")
         print(f"Spielserver bereit. Einladung privat teilen. Strg+C beendet den Server.", flush=True)
         try:
             await room.run()

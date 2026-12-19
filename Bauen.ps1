@@ -12,6 +12,7 @@ $app = Get-ChildItem -LiteralPath $build -Filter 'epostchaos-*.exe' | Sort-Objec
 if (!$app) { throw 'EPostChaos.exe fehlt' }
 & "$KR/toolchain/bin/g++.exe" -std=c++20 -Wall -Wextra -Werror -fsyntax-only "-I$PSScriptRoot" "-I$KR/toolchain/include" "$build/kr_cpp.cpp"
 if ($LASTEXITCODE) {throw 'Strikte C++-Prüfung fehlgeschlagen'}
+& "$PSScriptRoot/Tatarus/Bauen.ps1" -KR $KR -Out $build
 & "$PSScriptRoot/TLS.ps1" -OpenSSL $OpenSSL -Output $build
 Copy-Item "$KR/toolchain/bin/libiconv-2.dll" "$build/libiconv-2.dll"
 Copy-Item "$PSScriptRoot/libiconv-Lizenz.txt" "$build/libiconv-Lizenz.txt"
@@ -26,7 +27,7 @@ if ($Test) {
         if ($process.ExitCode -ne 0) { throw "Test fehlgeschlagen ($($process.ExitCode))" }
     } finally { Remove-Item Env:EPOST_TEST }
 }
-$release = New-Item -ItemType Directory -Force -Path (Join-Path $PSScriptRoot 'EPostChaos-1.3.0')
+$release = New-Item -ItemType Directory -Force -Path (Join-Path $PSScriptRoot 'EPostChaos-1.4.0')
 $manual = Join-Path $PSScriptRoot 'output\pdf\Spielanleitung.pdf'
 if (!(Test-Path -LiteralPath $manual)) { $manual = Join-Path $PSScriptRoot 'Spielanleitung.pdf' }
 if (Test-Path -LiteralPath $manual) {
@@ -39,8 +40,8 @@ Copy-Item -LiteralPath (Join-Path $build 'SDL3.dll') -Destination $release.FullN
 Copy-Item -LiteralPath "$KR\toolchain\licenses\sdl3\LICENSE.txt" -Destination (Join-Path $release.FullName 'SDL3-Lizenz.txt')
 Copy-Item -LiteralPath $app.FullName -Destination (Join-Path $release.FullName 'EPostChaos.exe')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Spielanleitung.txt') -Destination $release.FullName
-foreach ($tls in 'libiconv-2.dll','libiconv-Lizenz.txt','EPostTLS.dll','OpenSSL-Lizenz.txt') {Copy-Item -LiteralPath (Join-Path $build $tls) -Destination $release.FullName}
-foreach ($file in @('libiconv-2.dll','EPostTLS.dll','OpenSSL-Lizenz.txt','SDL3.dll','SDL3-Lizenz.txt','EPostChaos.exe')) {
+foreach ($tls in 'libiconv-2.dll','libiconv-Lizenz.txt','EPostTLS.dll','EPostTatarus.dll','OpenSSL-Lizenz.txt') {Copy-Item -LiteralPath (Join-Path $build $tls) -Destination $release.FullName}
+foreach ($file in @('libiconv-2.dll','EPostTLS.dll','EPostTatarus.dll','OpenSSL-Lizenz.txt','SDL3.dll','SDL3-Lizenz.txt','EPostChaos.exe')) {
     $src=Join-Path $release.FullName $file
     $dst=Join-Path $PSScriptRoot $file
     if (!(Test-Path -LiteralPath $dst) -or (Get-FileHash -LiteralPath $src).Hash -ne (Get-FileHash -LiteralPath $dst).Hash) {
@@ -48,7 +49,8 @@ foreach ($file in @('libiconv-2.dll','EPostTLS.dll','OpenSSL-Lizenz.txt','SDL3.d
     }
 }
 
-foreach($relative in 'Installieren.ps1','Online/Relay.py','Online/Relaytest.py','docs/Mehrspieler.md','docs/Modi100.md','docs/Figuren100.md','docs/images/schichtplan.png','docs/images/headset.png','Mods/Nachtschalter.epmod','docs/Mods.md','docs/Modi110.md','docs/Figuren110.md','Online/Verzeichnis.py','Online/Server.py','Online/Saison.py','docs/Modi120.md','docs/Figuren120.md','docs/Studio120.md','docs/Modi130.md','docs/Figuren130.md','docs/Studio130.md','docs/images/modi130-arbeitstag.png','docs/images/modi130-kuendigungsroyale.png','docs/images/modi130-pokal64.png','docs/images/modi130-projekt-nachtschicht.png','assets/Orchester.epc','assets/Orchester.json','Setup.ps1','Online/Servertest.py','Online/Serverbau.py','Online/Serverkern.cpp'){
+Compress-Archive -LiteralPath "$PSScriptRoot/Tatarus" -DestinationPath "$($release.FullName)/TATARUS-Quellen.zip" -Force
+foreach($relative in 'Installieren.ps1','Online/Relay.py','Online/Relaytest.py','docs/Mehrspieler.md','docs/Modi100.md','docs/Figuren100.md','docs/images/schichtplan.png','docs/images/headset.png','Mods/Nachtschalter.epmod','docs/Mods.md','docs/Modi110.md','docs/Figuren110.md','Online/Verzeichnis.py','Online/Server.py','Online/Saison.py','docs/Modi120.md','docs/Figuren120.md','docs/Studio120.md','docs/images/modi140-montag.png','docs/images/modi140-kaffee.png','docs/images/modi140-dark-ralf.png','docs/Modi140.md','docs/Figuren140.md','docs/images/figuren140.png','docs/images/drbug140.png','docs/images/merge140.png','docs/Netzabnahme140.md','docs/Leben140.md','docs/images/leben140.png','docs/Modi130.md','docs/Figuren130.md','docs/Studio130.md','docs/images/modi130-arbeitstag.png','docs/images/modi130-kuendigungsroyale.png','docs/images/modi130-pokal64.png','docs/images/modi130-projekt-nachtschicht.png','assets/Orchester.epc','assets/Orchester.json','Setup.ps1','Online/Servertest.py','Online/Serverbau.py','Online/Serverkern.cpp'){
     $target=Join-Path $release.FullName $relative
     New-Item -ItemType Directory -Force -Path (Split-Path -Parent $target) | Out-Null
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $relative) -Destination $target

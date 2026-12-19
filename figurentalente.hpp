@@ -1,11 +1,15 @@
 #pragma once
 namespace talent {
+struct Appraisal {float caution=0,initiative=0;};
+Appraisal (*organism)(int role)=nullptr;
 constexpr const char* profiles[]={"Draufgänger","Vorsichtiger Taktiker","Konterspezialist","Fallensteller","Gegenstandssammler",
     "Teamspieler","Opportunistischer Abstauber","Rettungsspezialist","Chaotischer Unberechenbarer","Strategischer Analyst"};
 int temper(int k);
 int rival(int k){
     constexpr int rivals[]={5,4,6,59,54,0,2,3,57,18,47,44,32,3,0,52,22,34,9,37,62,29,16,61,53,44,37,21,50,3,58,32,10,5,17,6,42,50,54,23,11,13,48,55,25,18,63,49,
-        42,47,37,53,60,51,4,43,10,8,30,3,52,23,32,46};
+        42,47,37,53,60,51,4,43,10,8,30,3,52,23,32,46,
+    6,17,30,25,22,35,7,18,3,72,40,43,8,58,63,10};
+    static_assert(std::size(rivals)==castSize);
     return rivals[k];
 }
 string story(int k){
@@ -73,7 +77,23 @@ string story(int k){
         "Benny bringt jede geschredderte Akte zurück. Sven macht aus der nächsten Kopie Luftschlangen.",
         "Heinz sucht den Kurzschluss. Erwin lädt derweil die gesamte Halle für die Nachtschicht auf.",
         "Chat-Bert hat einen Pausengenerator geschrieben. Jenny sucht den Ausgang der Endlosschleife.",
-        "Frank rechnet die Pause als Beratung ab. Günni sammelt Unterschriften für einen pünktlichen Feierabend."};
+        "Frank rechnet die Pause als Beratung ab. Günni sammelt Unterschriften für einen pünktlichen Feierabend.",
+    "Lutz nennt die Palette leer. Herbert besteht auf einer zweiten Leerfahrt.",
+    "Bodo sucht einen Cent. Gisela gibt ihm stattdessen einen Beleg über null Euro.",
+    "Jens vermisst den Anschluss. Kevin hat ihn als Schnürsenkel benutzt.",
+    "Günther übt die Räumung. Bianca evakuiert vorsorglich den Sammelpunkt.",
+    "Uwe hat letzte Nacht alles abgeschlossen. Horst öffnet heute direkt die Wand.",
+    "Norbert will jedes Paket zählen. Sandra scannt einfach sein ganzes Regal.",
+    "Birgit schickt die Gästeliste an alle. Detlef schwärzt sogar die Briefmarke.",
+    "Petra kündigt eine Besprechung an. Andrea mahnt die fehlende Tagesordnung ab.",
+    "Stefan plant eine Spätschicht. Frank verweist auf die Ortszeit von Tokio.",
+    "Frank ist schon weg. Udo übernimmt die nächste Schicht und die davor.",
+    "Walter hat die Taschenlampe vergessen. Nicole leiht ihm den halben Mond.",
+    "Silke verschiebt eine Spalte. Edgar braucht drei Arbeitstage für die Rückgängig-Taste.",
+    "Dieter bestellt einen größeren Drucker. Peter bestellt eine kleinere Bedienungsanleitung.",
+    "Ronny sucht den Router. Vanessa ist längst über den Toaster eingewählt.",
+    "Günni ruft zur Aussprache. Seine Stellvertreterin Gina bringt ein zweites Megafon.",
+    "Ralf startet den Debugger. Dr. Bug fragt freundlich nach dem Passwort."};
     static_assert(std::size(stories)==castSize);
     return stories[k];
 }
@@ -146,8 +166,23 @@ constexpr Kit kits[]={
     {{"Randbeschnitt","Streifenschnitt","Rundablage"},"Partikelschnitt","Aktenstaub",6,6},
     {{"Drehstrom","Sicherung raus","Spannungsbogen"},"Umspannwerk","Blitzableiter",1,6},
     {{"Heapwurf","Stacktrace","Lambda"},"Ausnahmezustand","Objektpool",10,6},
-    {{"Transparent","Sprechchor","Trillerpfeife"},"Urabstimmung jetzt","Solidarität",7,6}
-};
+    {{"Transparent","Sprechchor","Trillerpfeife"},"Urabstimmung jetzt","Solidarität",7,6},
+    {{"Paketgurt","Ladeluke","Leerfahrt"},"Hochregalsturz","Hublast",6,6},
+    {{"Urlaubsabrechnung","Bruttoschub","Belegsturm"},"Pfändung","Rückzahlung",8,5},
+    {{"Verlängerung","Kabeltrommel","Knotentrick"},"Kurzschluss im Keller","Zugentlastung",4,5},
+    {{"Sammelpunkt","Sprinkler","Notrufknopf"},"Räumungsprobe","Notbeleuchtung",7,5},
+    {{"Seiteneingang","Hauptschlüssel","Sperrfrist"},"Schlüsseldienst","Schließdienst",1,5},
+    {{"Papiereinzug","Farbprofil","Scanfehler"},"Doppelseite","Lesekopf",2,5},
+    {{"Löschfrist","Selbstauskunft","Schwarzliste"},"Auskunftssperre","Privatsphäre",1,4},
+    {{"Vermerk","Verhör","Rückschein"},"Dienstgespräch","Probezeit",9,6},
+    {{"Feiertag","Sonderfreitag","Fluchtroute"},"Brückentag","Gleitzeit",5,4},
+    {{"Zuschlag","Schichtwechsel","Diensttausch"},"Zeitdilatation","Resturlaub",6,4},
+    {{"Nachtsicht","Mondschein","Dämmerung"},"Polarnacht","Nachtkaffee",0,4},
+    {{"Sverweis","Zeilensprung","Säulendiagramm"},"Kreisbezug","Feste Spalte",11,6},
+    {{"Tonerfach","Einzug","Schräglage"},"Duplexstau","Papierreserve",3,5},
+    {{"Fernumleitung","Funkloch","Fernzugang"},"Doppeltunnel","Roaming",2,4},
+    {{"Solidaritätsmarsch","Gegenantrag","Urwahl"},"Warnstreik","Rückhalt",7,6},
+    {{"Haltepunkt","Bitfehler","Rücksprung"},"Endlosrekursion","Speicherschutz",10,5}};
 static_assert(std::size(kits)==castSize);
 string skill(int k,int n){return n>0&&n<=3?string(kits[k].arts[n-1]):roles[k].special;}
 string ultimate(int k,int n){return n?string(kits[k].finale):finals[k];}

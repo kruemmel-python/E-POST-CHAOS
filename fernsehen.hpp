@@ -53,7 +53,7 @@ void keep(int back){
     std::copy_n(mode,4,oldMode);std::copy_n(slot,4,oldRole);
     portal::visible=false;panel=0;page=0;played=half=false;
 }
-void duel(int back,int left,int right,bool bots,int venue){
+void duel(int back,int left,int right,bool bots,int venue,int experiment=-1){
     if(online::inRoom())return;
     keep(back);a=left;b=right;cpuShow=bots;
     mode[0]=bots?3:1;mode[1]=3;mode[2]=mode[3]=0;slot[0]=a;slot[1]=b;
@@ -61,6 +61,7 @@ void duel(int back,int left,int right,bool bots,int venue){
     opt.music=saved.music;opt.seconds=30;opt.hazards=opt.chaos=live();opt.expanded=live();
     if(back==34&&classic){opt.modern=false;opt.difficulty=1;}
     if(back==31&&selection==3)opt.difficulty=11;
+    if(experiment>=0){opt.rule=experiment;opt.chaos=true;opt.expanded=true;opt.hazards=true;}
     begin();
     if(live())for(int i:{0,1})if(data.injury[p[i].k])p[i].stress=12;
     if(back==31&&!bots&&selection!=3){

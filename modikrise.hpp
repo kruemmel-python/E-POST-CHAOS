@@ -56,9 +56,12 @@ bool rebellion(){return rule==Story&&run.shift.third;}
 bool blackout(){return rule==Story&&run.shift.nextGen;}
 #include "modiretouren.hpp"
 #include "modinacht.hpp"
+int sideDeck();
+float centerOf(int deck);
+#include "modibuch140.hpp"
 bool stories(){return blackout()||rebellion()||nightProject();}
 bool secretRoom(){return stories()&&run.shift.field.inside>0;}
-int storyTargets(){return nightProject()?nightBook[run.shift.mission].count:rebellion()?returns[run.shift.mission].targets:blackout()?seasonTwo[run.shift.mission].targets:goalCount[run.shift.mission];}
+int storyTargets(){return monday()?mondayBook[run.shift.mission].stops:nightProject()?nightBook[run.shift.mission].count:rebellion()?returns[run.shift.mission].targets:blackout()?seasonTwo[run.shift.mission].targets:goalCount[run.shift.mission];}
 int endings(const Field& w){
     if(std::popcount(unsigned(w.secrets))>=3&&std::popcount(unsigned(w.jobs))>=6)return 3;
     int signatures=std::popcount(unsigned(w.signs));

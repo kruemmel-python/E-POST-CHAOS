@@ -25,8 +25,8 @@ bool parse(const fs::path& path,Pack& p){
     if(!(in>>tag)||(tag!="EPC_MOD_1"&&tag!="EPC_MOD_2"&&tag!="EPC_MOD_3"))return false;
     bool advanced=tag=="EPC_MOD_3",modern=advanced||tag=="EPC_MOD_2";p.version=advanced?3:modern?2:1;
     if(!title(p.name)||!title(p.author)||!word("FIGUR")||
-       !number(p.hero,0,castSize-1)||!title(p.heroName,20)||!number(p.skin,0,advanced?24:modern?19:12)||!number(p.weapon,0,castSize))return false;
-    if(!word("ARENA")||!number(p.decor,0,advanced?49:modern?34:22)||!number(p.motion,0,3)||!number(p.hazard,0,3))return false;
+       !number(p.hero,0,castSize-1)||!title(p.heroName,20)||!number(p.skin,0,advanced?29:modern?19:12)||!number(p.weapon,0,castSize))return false;
+    if(!word("ARENA")||!number(p.decor,0,advanced?73:modern?34:22)||!number(p.motion,0,3)||!number(p.hazard,0,3))return false;
     for(int j=1;j<=3;j++){
         auto& pl=p.layout[j];int x,w,y;
         if(!number(x,135,1050)||!number(w,110,440)||!number(y,175,465))return false;
@@ -43,7 +43,7 @@ bool parse(const fs::path& path,Pack& p){
     }
     if(advanced){
         int count;
-        if(!word("REGIE")||!number(p.dependency,130,130)||!number(p.style.personality,-1,9)||!number(count,0,29))return false;
+        if(!word("REGIE")||!number(p.dependency,130,140)||!number(p.style.personality,-1,9)||!number(count,0,97))return false;
         for(int j=0;j<count;j++){
             Part z;
             if(!word("TEIL")||!number(z.type,0,11)||!number(z.x,115,1100)||!number(z.y,161,533)||!number(z.w,42,326)||!number(z.group,0,3)||z.x+z.w>1165)return false;

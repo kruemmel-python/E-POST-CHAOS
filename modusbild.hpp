@@ -26,7 +26,9 @@ void trophy(float x,float y){
 }
 #include "modimaschinen.hpp"
 #include "modinachtbild.hpp"
+#include "modibild140.hpp"
 void machineSprite(int type,float x,float y,bool hurt=false){
+    if(type>=35&&type<=44){mondayBoss(type,x,y,hurt);return;}
     if(type>=23&&type<=34){digitalBoss(type,x,y,hurt);return;}
     if(type>=15&&type<=22){rebelBoss(type,x,y,hurt);return;}
     if(type>=7&&type<=14){factoryUnit(type,x,y,hurt);return;}
@@ -98,6 +100,7 @@ string moveName(){
     };
     auto& d=run.shift;
     if(!d.boss)return d.wave%4==1?"Papierregen":d.wave%4==3?"Bodenstempel":"Stoßwelle";
+    if(d.boss>=35)return mondayThreat[clamp(d.boss-35,0,9)];
     if(d.boss>=23)return nightWarning();
     return hints[d.boss][clamp(run.chief.action,0,2)];
 }
@@ -116,7 +119,11 @@ void backdrop(){
     auto& d=run.shift;
     if(secretRoom()){archive();return;}
     objectiveArt();
-    if(rule>=Outing)arcArt();else if(thirdShift())shiftArt();
+    if(monday()&&!d.field.task&&frame<1500){
+        float x=centerOf(sideDeck()),y=decks[sideDeck()].y-45;
+        disc(x,y,28,28,gold);envelope(x,y,37);
+    }
+    if(rule>=MailAll)officeScene();else if(rule>=Outing)arcArt();else if(thirdShift())shiftArt();
     if(d.day)dayArt();
     if(battle()){
         auto& b=run.chief;
@@ -147,6 +154,10 @@ void hud(){
         if(d.day){
             left="Arbeitstag    •    "+workClock();
             center=d.room.index==12?"ENDBOSS FREIGESCHALTET!":"Der ganz normale Arbeitstag";
+        }else if(monday()){
+            left="Montag   "+to_string(d.mission+1)+" / 40";
+            center=mondayBook[d.mission].title;hint=mondayGoal(d.mission)+(d.field.task?"   •   Post gesichert":"");
+            if(!d.boss)right=to_string(run.count)+" / "+to_string(storyTargets())+"   "+right;
         }else if(nightProject()){
             left="Nachtschicht   "+to_string(d.mission+1)+" / 30";
             center=nightBook[d.mission].title;hint=nightTask(d.mission);
@@ -169,7 +180,7 @@ void hud(){
     if(battle()){
         auto& b=run.chief;
         center=bosses[d.boss]+"   "+to_string(b.health)+" / "+to_string(b.maximum);
-        hint=b.cycle>=70?"Achtung!   "+moveName():b.phase?"Phase 2   /   Kürzere Angriffsintervalle":"Den Automaten direkt angreifen!";
+        hint=b.cycle>=70?"Achtung!   "+moveName():b.phase?"Phase 2   /   Kürzere Angriffsintervalle":monday()?"Boss direkt angreifen!":"Den Automaten direkt angreifen!";
 
     }
     if(rule==Cup)center=roundName(d.roundSize);
@@ -202,6 +213,7 @@ void hud(){
     }
     if(rule==Sandbox)center=d.custom.infinite?"Unbegrenzte Leben   /   K. o. minus Stürze":"Bis zum letzten Leben";
     if(d.day||d.fourth)nightHUD(center,right,hint);
+    else if(rule>=MailAll)officeHud(center,hint);
     else if(rule>=Outing)shiftHUD130(center,right,hint);
     else if(thirdShift())dutyHUD(center,right,hint);
     else if(rebellion())returnHUD(center,right,hint);
@@ -251,7 +263,7 @@ bool result(){
         else if(winner>=0){sub=roundName(d.roundSize)+" geschafft!";next="Zum Turnierbaum";}
         else sub="Leben, Stress und Treffer gleich. Das Duell wird wiederholt.";
     }
-    if(rule==Story&&!stories()&&!d.day){
+    if(rule==Story&&!stories()&&!d.day&&!d.fifth){
         title=run.passed?(d.mission==9?"FEIERABEND!":"Einsatz geschafft!"):"Frist verpasst!";
         sub=chapters[d.mission]+"    /    "+to_string(d.signatures)+" Unterschriften";
         if(run.passed&&d.mission==9)sub=ending(d.signatures);
@@ -267,7 +279,15 @@ bool result(){
         title=winner==d.hidden?"Sabotage geglückt!":"Das Team gewinnt!";
         sub=d.hidden<4?"Der Saboteur war P"+to_string(d.hidden+1)+"   "+wardrobe::nameFor(p[d.hidden].k):"Die Rolle bleibt geheim.";
     }
-    if(d.day||d.fourth||rule>=Outing)report130(title,sub,next);
+    if(d.fifth){
+        title=run.passed?(d.mission==39?"MONTAG GESCHAFFT!":"Einsatz geschafft!"):"Frist verpasst!";
+        sub=mondayBook[d.mission].title;
+        if(d.mission==39&&run.passed)sub=mondayEndings[mondayEnding(d.field.signs,d.field.jobs)];
+        next=run.passed?(d.mission==39?"Zur Kapitelübersicht":"Nächstes Kapitel"):"Neuer Versuch";
+    }else if(rule>=MailAll){
+        if(rule==MailAll)title=run.passed?"POSTEINGANG LEER!":"POSTFACH VOLL!";
+        if(rule==DeveloperWar&&winner>=0)title=winner==d.leader?"RALF GEWINNT!":"DAS BÜRO GEWINNT!";
+    }else if(d.day||d.fourth||rule>=Outing)report130(title,sub,next);
     else if(rebellion()||thirdShift())dutyReport(title,sub,next);else modeReport(title,sub,next);
     podium();costPanel();
     stripe(165,252,938,69,ink);label(title,640,286,47,milk,0,-1,873);
@@ -284,7 +304,7 @@ bool result(){
             data=rule==Precision?to_string(a.points)+" / 10 Ziele":rule==Canteen?timeStamp(a.points):rule==Forklift?to_string(a.points)+" / 3 Runden":to_string(a.points)+" Punkte";
         if(rule==Detective)data=to_string(d.field.marker[i])+" / 2 Hinweise";
         if(rule==Royale)data=p[i].hp?"Im Kreis":"Ausgeschieden";
-        if(rule>=Outing)data=status130(i);else if(thirdShift())data=performance(i);
+        if(rule>=MailAll)data=officeStatus(i);else if(rule>=Outing)data=status130(i);else if(thirdShift())data=performance(i);
         label(data,x,491,21,gold,1,0,246);
     }
     if(!preview&&!online::client()&&(loadError||writeError))label("Schichtfolge nicht gespeichert",640,533,18,red,1);

@@ -1,6 +1,6 @@
 #pragma once
 namespace archive {
-const char* parts[]={"Stempelpass.txt","Ausweis.txt","Schichtfolge100.txt","Stempelpass.txt.Figuren","Firma.txt","KI-Training.txt"};
+const char* parts[]={"Stempelpass.txt","Ausweis.txt","Schichtfolge100.txt","Stempelpass.txt.Figuren","Firma.txt","KI-Training.txt","Favoriten.txt"};
 bool sound(){return !(corrupt||immutable||firm::bad||academy::damaged||atelier::damaged||modi::loadError);}
 void reload(fs::path path){
     saveFile=path/parts[0];book={};records={};progress={};selectedPlan=0;plans={};workshop=presets[0];workshopTools={};
@@ -16,7 +16,7 @@ int files(const fs::path& path){
     for(int i=0;i<int(std::size(parts));i++){
         auto name=path/parts[i];
         if(!fs::exists(name,ec)){if(ec)return -1;continue;}
-        if(!fs::is_regular_file(name,ec)||fs::file_size(name,ec)>32768||ec||(GetFileAttributesW(name.c_str())&FILE_ATTRIBUTE_REPARSE_POINT))return -1;
+        if(!fs::is_regular_file(name,ec)||fs::file_size(name,ec)>131072||ec||(GetFileAttributesW(name.c_str())&FILE_ATTRIBUTE_REPARSE_POINT))return -1;
         mask|=1<<i;
     }
     return mask;

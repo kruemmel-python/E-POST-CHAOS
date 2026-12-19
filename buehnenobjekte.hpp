@@ -1,6 +1,6 @@
 #pragma once
 // Additional objects exist only for the lifetime of an offline custom match.
-int brokenUntil[29]{},gateUntil[4]{};
+int brokenUntil[97]{},gateUntil[4]{};
 bool switches[4]{};
 int simulationTick=0;
 const string objects[]={"Plattform","Aufzug","Schiebetür","Stapler","Wasser","Lava","Leuchte","Bruchglas","Auslöser","Schalter","Gegner","Boss"};
@@ -23,7 +23,7 @@ void extraFloor(int i,float prev){
 }
 void place(){
     studioFloor=extraFloor;simulationTick=-200;
-    std::fill_n(brokenUntil,29,-201);std::fill_n(gateUntil,4,-201);std::fill_n(switches,4,false);
+    std::fill_n(brokenUntil,97,-201);std::fill_n(gateUntil,4,-201);std::fill_n(switches,4,false);
     for(const auto& z:activePack().parts){
         if(z.type==10&&p[1].mode){p[1].x=z.x;p[1].y=z.y;p[1].ground=-1;}
         if(z.type==11&&rule==Chief){run.chief.x=z.x;run.chief.y=z.y;run.chief.aim=z.x;}

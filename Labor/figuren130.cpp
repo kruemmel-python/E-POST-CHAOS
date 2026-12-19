@@ -47,7 +47,7 @@ void duos(){
         }
     }
     reverseOrder=false;
-    check(ids.size()==64&&names.size()==50&&pairs.size()==50,"Alle 64 Figuren in 50 Paarungen");
+    check(ids.size()==80&&names.size()==100&&pairs.size()==100,"Alle 80 Figuren in 100 Paarungen");
     arena(10,false,1,1);p[0].super=p[2].super=100;steps(1,skill,{},skill);
     check(p[0].move==technique::Pair&&!p[0].tandem,"Klassisches Team-Finale erhalten");
     arena(10,true,1,1);p[0].super=p[2].super=100;p[2].x=240;steps(1,skill,{},skill);

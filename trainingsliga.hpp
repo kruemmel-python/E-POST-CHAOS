@@ -195,7 +195,7 @@ void helpPage(int id){
     }
     if(first){
         label("Ralf   /   Sprung + Block + Schlag wechselt die Forschungsform für 15 Sekunden.",640,543,20,gold,1);
-        label("TATARUS   •   AURELIS   •   KR Mycelia Memory   •   Sub-Quanten-Gravitation   •   KR Compiler Master",640,575,18,milk,1,0,1166);
+        label("TATARUS   /   STRG + Z setzt bei 35 % Compiler auch den gestiegenen Stress zurück.",640,575,18,milk,1,0,1166);
         label("Voller Balken in der goldenen Form   /   Geheimfinale KR-IDE",640,611,20,pale,1);
     }else{
         label("Die Rettung am Rand und das geladene Finale haben Vorrang.",640,551,20,gold,1);

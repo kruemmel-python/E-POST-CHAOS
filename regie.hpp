@@ -30,9 +30,9 @@ void input(SDL_Keycode k,int h,int v){
     }
     int n=int(a.parts.size());kind=(kind+12+v)%12;
     if(k==SDLK_N||k==SDLK_RETURN){
-        if(n==29){note="Alle 29 Zusatzplätze belegt";return;}
+        if(n==97){note="Alle 97 Zusatzplätze belegt";return;}
         if(kind>=10)for(auto z:a.parts)if(z.type==kind){note="Startpunkt schon gesetzt";return;}
-        a.parts.push_back({kind,168+(n%6)*151,186+n/6*73,115,0});part=n;
+        a.parts.push_back({kind,141+(n%10)*99,175+n/10*38,86,0});part=n;
         if(kind==11)a.chapters[editor::sceneId].rule=4;
         return;
     }
@@ -90,7 +90,7 @@ void draw(){
             stripe(999,113+j*37,201,34,j==kind?gold:0x283951);
             label("+  "+mods::objects[j],1099,130+j*37,17,j==kind?ink:milk,1);
         }
-        label(to_string(a.parts.size()+3)+" / 32    •    G   Gruppe    Q / E   Breite",794,60,17,pale,1);
+        label(to_string(a.parts.size()+3)+" / 100    •    G   Gruppe    Q / E   Breite",794,60,17,pale,1);
     }
     label(graph?"N   Kapitel   /   Leertaste   Sieg oder Verlust   /   Entf   Verbindung löschen":"↑ ↓   Werkzeug   /   N   Einfügen   /   ← →   Teil   /   Ziehen oder WASD   /   Entf   Löschen",640,570,18,gold,1);
     label("Tab   Story / Bühne       B   Chaos Studio       X   Export       I   Import       T   Test       F6   KI",640,626,21,milk,1);

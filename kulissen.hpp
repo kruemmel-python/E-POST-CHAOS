@@ -79,7 +79,22 @@ void floorWarnings(){
     if(frame<0)return;
     const int cycle=frame%360;machines();
     if(stage>=41&&live())nightSignal(cycle);
-    if(ev>=150&&evTime>0&&evTime<=450){int q=(ev-150)/5;if(q!=1&&q!=9&&q!=11&&q!=16&&q!=19&&q!=4&&q!=10&&q!=14)box(232+204*(ev%5)-89,166,178,368,evTime>330?gold:red,43);}
+    if(ev>=150&&evTime>0&&evTime<=450){
+        int q=(ev-150)/5,v=ev%5;
+        bool global=q==1||q==4||q==9||q==10||q==11||q==14||q==16||q==19||q==29||q==31||
+            q==35||q==36||q==44||q==47||q==49;
+        if(!global){
+            float width=93+13*v,x=232+204*v;
+            bool useful=q==7||q==17||q==22||q==23||q==24||q==33||q==38||q==39||q==41;
+            C c=evTime>330?gold:useful?0x55dfaf:red;
+            if(q==37){
+                box(0,166,x,368,0x68ddea,42);box(x,166,1280-x,368,0x55dfaf,42);
+                box(x,166,3,368,gold);
+            }else{
+                box(x-width,166,width*2,368,c,43);box(x-width,528,width*2,6,c,172);
+            }
+        }
+    }
     auto warn=[](float x,float range){
         box(x-range,531,range*2,9,red);
         for(int j=-1;j<2;j++)label("!",x+j*range*.72f,506,28,int(t*5)%2?gold:milk);

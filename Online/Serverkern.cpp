@@ -60,7 +60,7 @@ SERVER_API int epc_controllers(int original){
     return mask;
 }
 SERVER_API int epc_lobby(int kind,int map,int difficulty,int lives,int seconds){
-    if(kind<0||kind>=RuleCount||map<0||map>=arenaCount||difficulty<0||difficulty>14||
+    if(kind<0||kind>=RuleCount||map<0||map>=arenaCount||difficulty<0||difficulty>=int(std::size(difficultyName))||
        lives<1||lives>9||seconds<30||seconds>180)return 0;
     gross::stop();reserved=0;scene=Lobby;opt={};opt.rule=kind;opt.stage=map;opt.lives=lives;opt.seconds=seconds;
     opt.difficulty=difficulty;opt.expanded=true;opt.modern=true;chapter=0;cpuShow=false;modi::preview=false;
@@ -106,6 +106,11 @@ SERVER_API int epc_step(int a,int b,int c,int afk){
         p[i].mode=(afk&(1<<i))?3:online::remote;
     t+=dt;tick(input);return scene;
 }
+SERVER_API int epc_near(int i,int j){
+    if(i<0||j<0||i>7||j>7||i==j)return 0;
+    if(gross::active())return std::hypot(gross::x(i)-gross::x(j),gross::y(i)-gross::y(j))<=260;
+    return scene==Round&&i<4&&j<4&&p[i].hp&&p[j].hp&&std::hypot(p[i].x-p[j].x,p[i].y-p[j].y)<=260;
+}
 SERVER_API int epc_side(int i){
     return i>=0&&i<4&&scene!=Lobby&&(rule==Teams||modi::sides(rule))?team(i):-1;
 }
@@ -143,8 +148,12 @@ SERVER_API int epc_mass_step(const int* actions,int mask){
         gross::human(i,(mask>>i)&1);
         input[i]=online::unpack(actions[i]&127);
     }
-    gross::tick(input);
+    gross::rememberTick(input);
     return gross::winnerMask();
+}
+SERVER_API int epc_mass_rewind(int i,int target,int bits){
+    if(bits<0||bits>127||(bits&3)==3)return 0;
+    return gross::rewindAction(i,target,online::unpack(bits));
 }
 SERVER_API int epc_mass_seat(int i,int query){
     if(i<0||i>7||!gross::active())return -1;

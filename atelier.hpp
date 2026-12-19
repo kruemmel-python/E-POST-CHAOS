@@ -9,18 +9,20 @@ string draft;
 std::array<Look,castSize> working{};
 constexpr int Look::* fields[]={&Look::costume,&Look::head,&Look::hair,&Look::beard,&Look::glasses,&Look::body,
                                 &Look::skin,&Look::weapon,&Look::voice,&Look::victory,&Look::emote};
-constexpr int choices[]={25,5,7,4,4,4,7,castSize+1,4,5,int(std::size(reactions))};
+constexpr int choices[]={30,5,7,4,4,4,7,castSize+1,4,5,int(std::size(reactions))};
 static_assert(std::size(choices)==std::size(fields));
 const string captions[]={"Kampfstil","Rufname","Kostüm","Frisur","Haarfarbe","Bart","Brille","Statur",
                          "Hautton","Werkzeug","Stimme","Jubel","Emote","Spruch","Übernehmen"};
 constexpr int count=int(std::size(captions));
-const string costumes[]={"Original","Nachtschicht","Wikinger","TATARUS","Gold","Homeoffice","KR Master","Freitag 15:59","Neon","Postheld","Winterdienst","AURELIS","Hacker","Labor","Kupfer","Galaxie","Eiszeit","Punk","Roboter","Papierflieger","Tiefsee","Rennteam","Mondbasis","Varieté","Forstdienst"};
+const string costumes[]={"Original","Nachtschicht","Wikinger","TATARUS","Gold","Homeoffice","KR Master","Freitag 15:59","Neon","Postheld","Winterdienst","AURELIS","Hacker","Labor","Kupfer","Galaxie","Eiszeit","Punk","Roboter","Papierflieger","Tiefsee","Rennteam","Mondbasis","Varieté","Forstdienst",
+    "Tiefenstrom","MYCELIA","Premiere","Frostlabor","Schmied"};
 const string tools[]={"Kaffeebecher","Schraubenschlüssel","Briefe","Klemmbrett","Tastatur","Wischmopp","Paket","Telefon",
                       "Toner","Notizblock","Zwei PC-Mäuse","Rohrzange","Schredder","Gesetzbuch","Pfanne","Kopierer",
                       "Absperrung","Taschenrechner","Personalakte","Sackkarre","Tablet","Kalender","Schranke",
                       "Zange","Lupe","Feuerlöscher","Reifen","Glocke","Leitkegel","Schichtbuch","Router","Stock","Chatfenster",
  "Riesenspritze","Taschenrechner","Inventurscanner","Werbebanner","Radkreuz","Headset","Lötkolben","Taschenlampe","Gesetzbuch","Grafiktablett","Excel-Tabelle","Feuerwehrschlauch","Motivationskarten","Präsentationskoffer","Fehlerfenster",
- "Pfadfeder","Schutzschild","Turbolader","Wolkenstab","Bandlaufwerk","Messschieber","Ticketspender","Buchungsschere","Spiegelwürfel","Lasermodul","Funkrouter","Wecker","Reißwolf","Stromzange","Java-Tasse","Streikschild"};
+ "Pfadfeder","Schutzschild","Turbolader","Wolkenstab","Bandlaufwerk","Messschieber","Ticketspender","Buchungsschere","Spiegelwürfel","Lasermodul","Funkrouter","Wecker","Reißwolf","Stromzange","Java-Tasse","Streikschild",
+    "Hubwagen","Gehaltsstreifen","Patchkabel","Löschpistole","Schlüsselring","Handscanner","Schwarzmarker","Abmahnungsmappe","Stechkarte","Zeitstempel","Mondlaterne","Rechenblatt","Walzenkassette","WLAN-Antenne","Megafon","Glitchkolben"};
 static_assert(std::size(costumes)==choices[0]&&std::size(tools)==castSize);
 int voiceChoice(){return scene==Result&&winner>=0&&winner<4?looks[p[winner].k].voice:0;}
 bool available(int n){
@@ -48,6 +50,11 @@ bool available(int n){
         case 22:return records.kos>=18;
         case 23:return records.rounds>=20;
         case 24:return records.kos>=35;
+        case 25:return true;
+        case 26:return records.kos>=10;
+        case 27:return records.rounds>=16;
+        case 28:return records.kos>=30;
+        case 29:return records.rounds>=25;
         default:return false;
     }
 }
@@ -55,7 +62,7 @@ string requirement(int n){
     if(available(n))return "Freigeschaltet";
     if(n==12)return "Geheimcode im Hauptmenü";
     if(n>=14){
-        const int need[]={4,8,12,12,25,15,0,6,18,20,35};
+        const int need[]={4,8,12,12,25,15,0,6,18,20,35,0,10,16,30,25};
         return to_string(n%2?records.rounds:records.kos)+" / "+to_string(need[n-14])+(n%2?" Runden":" K. o.");
     }
     if(n==8||n==11)return to_string(records.kos)+" / "+(n==8?"8":"30")+" K. o.";
@@ -79,20 +86,20 @@ void load(){
     if(std::filesystem::file_size(path,ec)>32768||ec)return;
     auto loaded=looks;
     std::ifstream in(path);string tag;
-    if(!(in>>tag)||(tag!="EPOST_ATELIER_1"&&tag!="EPOST_ATELIER_2"&&tag!="EPOST_ATELIER_3"&&tag!="EPOST_ATELIER_4"))return;
-    int size=tag=="EPOST_ATELIER_1"?21:tag=="EPOST_ATELIER_2"?33:tag=="EPOST_ATELIER_3"?48:castSize;
+    if(!(in>>tag)||(tag!="EPOST_ATELIER_1"&&tag!="EPOST_ATELIER_2"&&tag!="EPOST_ATELIER_3"&&tag!="EPOST_ATELIER_4"&&tag!="EPOST_ATELIER_5"))return;
+    int size=tag=="EPOST_ATELIER_1"?21:tag=="EPOST_ATELIER_2"?33:tag=="EPOST_ATELIER_3"?48:tag=="EPOST_ATELIER_4"?64:castSize;
     for(int k=0;k<size;k++){
         Look& l=loaded[k];
         if(!(in>>std::quoted(tag))||tag!=roles[k].name)return;
         for(size_t j=0;j<std::size(fields);j++){
             int& v=l.*fields[j];
-            int end=j==0&&size<castSize?(size==21?8:size==33?13:20):j==7?size+1:choices[j];
+            int end=j==0&&size<castSize?(size==21?8:size==33?13:size==48?20:25):j==7?size+1:choices[j];
             if(!(in>>v)||v<0||v>=end)return;
         }
         if(!(in>>std::quoted(l.name)>>std::quoted(l.line))||!validText(l.name,20)||!validText(l.line,40))return;
         if(size>=48&&(!(in>>l.skillMode>>l.finishMode>>l.passiveId)||l.skillMode<0||l.skillMode>3||
            l.finishMode<0||l.finishMode>1||l.passiveId< -1||l.passiveId>=size))return;
-        if(size==castSize&&(!(in>>l.personality)||l.personality< -1||l.personality>=10))return;
+        if(size>=64&&(!(in>>l.personality)||l.personality< -1||l.personality>=10))return;
         if(!available(l.costume))l.costume=0;
     }
     if(!(in>>tag)||tag!="END"||(in>>tag)||!in.eof())return;
@@ -106,7 +113,7 @@ void save(){
     auto path=file(),tmp=path;tmp+=".tmp";
     std::ofstream out(tmp,std::ios::trunc);
     if(!out)return;
-    out<<"EPOST_ATELIER_4\n";
+    out<<"EPOST_ATELIER_5\n";
     for(int k=0;k<castSize;k++){
         auto& l=looks[k];out<<std::quoted(roles[k].name);
         for(auto field:fields)out<<" "<<l.*field;

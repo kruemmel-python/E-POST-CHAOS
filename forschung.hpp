@@ -4,7 +4,7 @@ namespace technique {
 // Save the role before activating a copied attack. Changing the fighter id
 // itself would silently change weight, team bookkeeping and unlocks.
 void launch(int i,int k){
-    auto& f=p[i];f.move=k>=48?k+54:k>=33?k+31:2+k+(k>=4)+2*(k>=11)+6*(k>=21);
+    auto& f=p[i];f.move=k>=64?k+70:k>=48?k+54:k>=33?k+31:2+k+(k>=4)+2*(k>=11)+6*(k>=21);
     f.attack=21;f.cd=52;f.mask=0;
     auto shot=[&](float h,float vx,float vy,int kind){shots.push_back({f.x,f.y-h,vx,vy,i,pathSpec[k].life,kind});};
     switch(k){
@@ -123,6 +123,11 @@ bool research(int i,Keys& key,int move){
         case Git:case Undo:{
             auto old=history.previous();f.x=old.x;f.y=old.y;f.vx=f.vy=0;f.ground=-1;
             if(move==Git)f.face=old.face;
+            // Spend compiler energy only for the enhanced, explicitly selected TATARUS form.
+            if(move==Undo&&opt.modern&&f.form==1&&f.compiler>=35&&f.stress>old.stress){
+                f.compiler-=35;f.stress=old.stress;f.lastLoss=0;
+                burst(f.x,f.y-81,tint[f.form],"STRG + Z",9);
+            }
             f.inv=max(f.inv,10);f.cd=90;f.attack=10;
             burst(f.x,f.y-50,roles[devId].color,"",12);break;
         }

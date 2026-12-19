@@ -7,12 +7,12 @@ void openLeague(){
     pane=Pane::League;message.clear();tableOpen=stands=false;
     leagueSelection=max(0,playerIndex());
 }
-void fieldJoin(){
-    if(!inRoom()||viewer||scene!=Lobby||gross::active()){message="Die Firmenwelt braucht einen Spielerplatz im Schichtplan.";return;}
-    openWorld=true;panel=false;pane=Pane::Connection;
+void fieldJoin(bool night=false){
+    if(!inRoom()||visitorIndex()<0||scene!=Lobby||gross::active()){message="Rundgang im Schichtplan für P1–8 und Zuschauer 1–8.";return;}
+    nightTour=night;openWorld=true;panel=false;pane=Pane::Connection;
 }
 bool directLeague(SDL_Keycode k){
-    if(k==SDLK_W){fieldJoin();return true;}
+    if(k==SDLK_W||k==SDLK_9){fieldJoin(k==SDLK_9);return true;}
     if(k==SDLK_8||k==SDLK_0){
         if(!host()||scene!=Lobby){message="Großkampf im Schichtplan beim Host öffnen.";return true;}
         if(k==SDLK_8){
@@ -83,6 +83,7 @@ void leagueKey(SDL_Keycode k){
         opt.rule=gross::nextKind(opt.rule);message=rules[opt.rule];return;
     }
     if(k==SDLK_T&&host()&&large&&!gross::active()){
+        if(opt.rule==DeveloperWar){message="P1 spielt Ralf gegen P2 bis P8.";return;}
         auto& n=fleetTeam[leagueSelection];n=(n+2)%3-1;message=n<0?"Automatische Teamwahl":n?"Team B":"Team A";return;
     }
     if(k==SDLK_A&&large&&state==Guest&&!viewer&&!gross::active()){
@@ -116,7 +117,7 @@ void leagueButton(int j,string name){
 void drawLeague(){
     label(stands?"TRIBÜNE    /    "+to_string(observerCount())+" VON 16":tableOpen?"SAISON    /    "+(season.empty()?"LOKAL":season):"SPIELNETZ    /    "+string(large?"ACHT PLÄTZE":"VIER PLÄTZE"),640,103,34,milk,1);
     leagueButton(0,gross::active()?"8   Ende":large?"8   Starten":"8   Großkampf");
-    leagueButton(1,"W   Firmenwelt");leagueButton(2,lateEntry?"J   Nachrücken an":"J   Nachrücken aus");
+    leagueButton(1,"W   Welt    /    9   Campus");leagueButton(2,lateEntry?"J   Nachrücken an":"J   Nachrücken aus");
     leagueButton(3,"H   "+zones[region]);leagueButton(4,tableOpen?"Tab   Spieler":"Tab   Rangliste");
     if(stands){
         for(int j=0;j<16;j++){
@@ -148,9 +149,9 @@ void drawLeague(){
             auto& b=badge[id];auto& v=voice::players[id];
             C fg=selected?ink:milk;
             box(70,y,1140,41,selected?gold:0x2d3354);
-            label("P"+to_string(j+1)+(large&&fleetTeam[j]>=0?(fleetTeam[j]?" B":" A"):""),119,y+20,19,fg,1);
+            label("P"+to_string(j+1)+(large&&opt.rule==DeveloperWar?(j?" B":" A"):large&&fleetTeam[j]>=0?(fleetTeam[j]?" B":" A"):""),119,y+20,19,fg,1);
             label(available?(b.name.empty()?"Verbunden":b.name):j>=4&&!large?"—":"Frei / KI",293,y+20,18,fg,1,0,224);
-            label(j<4||large?roles[j<4?slot[j]:fleetRole[j]].name:"",548,y+20,18,fg,1,0,260);
+            label(j<4||large?roles[large&&opt.rule==DeveloperWar&&!j?devId:j<4?slot[j]:fleetRole[j]].name:"",548,y+20,18,fg,1,0,260);
             if(!available)continue;
             label(b.group?"Gruppe "+to_string(b.group):"Offen",762,y+20,17,fg,1);
             label(b.afk?"KI aktiv":to_string(members.rtt[id])+" ms",910,y+20,17,fg,1);
@@ -164,7 +165,7 @@ void drawLeague(){
 void leagueClick(float x,float y){
     if(x>=54&&x<1229&&y>=136&&y<180){
         const SDL_Keycode choices[]={SDLK_8,SDLK_W,SDLK_J,SDLK_H,SDLK_TAB};
-        leagueKey(choices[int(x-54)/235]);return;
+        leagueKey(x>=406&&x<524?SDLK_9:choices[int(x-54)/235]);return;
     }
     if(x>=70&&x<1210&&y>=198&&y<558){if(stands)watchSelection=int(y-198)/45+(x>=646?8:0);else leagueSelection=int(y-198)/45;}
 }

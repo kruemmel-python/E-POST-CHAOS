@@ -76,13 +76,13 @@ void cards(){
     }
     stripe(780,125,390,472,c,8);box(791,135,369,451,ink);
     label(subjectTitle(selection),976,176,35,c,0,0,344);
-    label(venueCard(selection)>=0?"Schauplatz":selection>=411?"Geheimdokument":selection>=192&&(selection<300||selection>=364)?(selection%2?"Signatur":"Talent"):edition[grade],976,217,21,milk,1);
+    label(venueCard(selection)>=0?"Schauplatz":selection>=620?"Montagsausgabe":selection>=564?"Sonderdruck":selection>=500?edition[grade]:selection>=411?"Geheimdokument":selection>=192&&(selection<300||selection>=364)?(selection%2?"Signatur":"Talent"):edition[grade],976,217,21,milk,1);
     if(data.count[selection])actor(k,977,441,1.63f,1,0,grade==1,grade==2,false,grade==3);
     else label("?",976,346,110,c);
     int stars=grade+2;
     for(int j=0;j<stars;j++)star(977+28*(j-.5f*(stars-1)),467,13,c);
     string texts[]={roles[k].quote,roles[k].special,"Nach 18 Uhr nur mit Zuschlag.",k==devId?"5 Sterne. Eine DLL fehlt.":finals[k]};
-    label(venueCard(selection)>=0?taglines[venueCard(selection)]:selection>=475?finals[k]:selection>=411?talent::story(k):selection>=192&&(selection<300||selection>=364)?(selection%2?talent::ultimate(k,1):talent::passive(k)):texts[grade],976,510,18,milk,1,0,348);
+    label(venueCard(selection)>=0?taglines[venueCard(selection)]:selection>=780?roles[k].special:selection>=700?finals[k]:selection>=620?talent::story(k):selection>=564?talent::passive(k):selection>=500?texts[grade]:selection>=475?finals[k]:selection>=411?talent::story(k):selection>=192&&(selection<300||selection>=364)?(selection%2?talent::ultimate(k,1):talent::passive(k)):texts[grade],976,510,18,milk,1,0,348);
     label(data.count[selection]?"Im Album":"Preis   "+to_string(3+grade)+" doppelte Karten",976,556,19,c,1);
     label("Pfeile   Karte      /      Tab   Nächste Seite      /      Enter   Doppelte eintauschen",640,632,20,pale,1);
 }
@@ -92,7 +92,7 @@ void career(){
     auto& d=data;
     label(season.empty()?ranks[rank()]:season,834,60,23,gold,1,0,372);
     for(int j=0;j<8;j++){
-        int n=min(needs[j],j==6?std::popcount(unsigned(d.tasks[j]))+std::popcount(unsigned(d.high)):d.tasks[j]);
+        int n=min(needs[j],j==6?std::popcount(unsigned(d.tasks[j]))+std::popcount(unsigned(d.high))+std::popcount(unsigned(d.high2)):d.tasks[j]);
         float v=125+j*58;
         stripe(65,v,614,51,n==needs[j]?0x1d6260:0x303855);
         label(j<4?"TAG":"WOCHE",133,v+25,15,gold,1);

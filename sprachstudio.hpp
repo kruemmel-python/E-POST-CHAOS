@@ -102,12 +102,16 @@ struct Processor {
 struct Ears {
     std::array<float,16> ring{};
     float shadow[2]{},previous=0;
-    int cursor=0;
-    std::array<Sint16,samples*2> render(const Frame& pcm,float pan,float gain,float height,float back){
+    std::array<float,640> reflection{};
+    int cursor=0,tap=0;
+    std::array<Sint16,samples*2> render(const Frame& pcm,float pan,float gain,float height,float back,bool hall=false){
         std::array<Sint16,samples*2> output{};
         int lag=int(std::round(std::abs(pan)*10));
         for(int i=0;i<samples;i++){
-            ring[cursor]=pcm[i]+.22f*height*(pcm[i]-previous);previous=pcm[i];
+            const float bounced=hall?.17f*reflection[tap]:0;
+            reflection[tap]=hall?pcm[i]+bounced:0;
+            tap=(tap+1)%int(reflection.size());
+            ring[cursor]=pcm[i]+.22f*height*(pcm[i]-previous)+bounced;previous=pcm[i];
             for(int ear=0;ear<2;ear++){
                 float shadowing=max(0.f,ear?-pan:pan);
                 float source=ring[(cursor+16-(shadowing>0?lag:0))%16];

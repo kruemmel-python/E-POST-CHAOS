@@ -1,5 +1,5 @@
 #pragma once
-enum VoicePath {RoomVoice,TeamVoice,GroupVoice,AudienceVoice,RadioVoice};
+enum VoicePath {RoomVoice,TeamVoice,GroupVoice,AudienceVoice,RadioVoice,WhisperVoice};
 int channel=RoomVoice;
 bool audienceEnabled=false,afkEnabled=true,successorEnabled=false;
 bool standby=false,serverEnded=false;
@@ -78,17 +78,21 @@ int pathFor(int id){
     return RoomVoice;
 }
 int observerCount();
+bool nearForWhisper(int speaker,int listener);
+bool campusMix(int from,int to,float& pan,float& attenuation,float& height,float& back,bool& hall);
 bool canTalk(){
     if(viewer)return audienceOn();
     if(teamOnly||channel==TeamVoice)return inTeamGame();
     if(channel==GroupVoice)return inRoom()&&badge[myVoiceId()].group>0;
     if(channel==RadioVoice)return host();
+    if(channel==WhisperVoice)return inRoom()&&!viewer;
     return host()?people()>observerCount():state==Guest;
 }
 bool audible(int from,int to){
     int a=pathFor(from),b=pathFor(to);
     if(audience(from)||audience(to))return audienceEnabled&&audience(from)&&audience(to)&&a==AudienceVoice&&b==AudienceVoice;
     if(from==0&&a==RadioVoice)return true;
+    if(a==WhisperVoice)return (b==RoomVoice||b==WhisperVoice)&&nearForWhisper(from,to);
     if(a==GroupVoice||b==GroupVoice)
         return a==GroupVoice&&b==GroupVoice&&badge[from].group&&badge[from].group==badge[to].group;
     if(a==TeamVoice||b==TeamVoice){
@@ -110,7 +114,9 @@ void listenTo(int id,const char* data){
         height=clamp(-dy/430.f,-1.f,1.f);back=clamp(-dx*p[me].face/500.f,0.f,1.f);
         pan=clamp(dx/720,-.92f,.92f);gain=clamp(1-std::hypot(dx,dy)/1450,.35f,1.f);
     }
-    voice::play(id,data,pan,gain,height,back);
+    bool hall=false;
+    if(voice::mixer.spatial&&scene==Lobby&&!gross::active())campusMix(id,me,pan,gain,height,back,hall);
+    voice::play(id,data,pan,gain,height,back,hall);
 }
 void clearOffice(){
     for(auto& b:badge)b={};

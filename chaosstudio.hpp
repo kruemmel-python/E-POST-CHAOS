@@ -29,7 +29,7 @@ bool publish(){
     out<<"\nSTUDIO";
     auto& l=a.style;
     for(int n:{a.weather,a.lights,a.breakable,a.vehicle,a.persona,l.head,l.hair,l.beard,l.body,l.skin,l.glasses,l.skillMode,l.finishMode,l.passiveId,l.victory,l.voice})out<<" "<<n;
-    out<<"\nREGIE 130 "<<l.personality<<" "<<a.parts.size();
+    out<<"\nREGIE 140 "<<l.personality<<" "<<a.parts.size();
     for(auto z:a.parts)out<<"\nTEIL "<<z.type<<" "<<z.x<<" "<<z.y<<" "<<z.w<<" "<<z.group;
     for(auto& c:a.chapters)out<<"\nRUNDE "<<c.rule<<" "<<c.enemy<<" "<<c.gravity<<" "<<c.lives<<" "<<std::quoted(c.dialogue)<<" "<<c.yes<<" "<<c.no<<" "<<c.goal<<" "<<c.cut;
     out<<"\nENDE\n";out.close();mods::Pack checked;
@@ -50,13 +50,13 @@ vector<Field> rows(){
     auto text=[&](string name,string& s){list.push_back({name,s,nullptr,0,0,&s});};
     if(tab==0){
         text("Titel",a.name);text("Autor",a.author);
-        add("Kulisse",a.decor,0,49,a.decor?stages[a.decor+6]:"Neutral");
+        add("Kulisse",a.decor,0,73,a.decor?stages[a.decor+6]:"Neutral");
         add("Plattform",deck,1,3);add("Bewegung",a.motion,0,3);add("Gefahr",a.hazard,0,3);
         add("Wetter",a.weather,0,3,std::array<string,4>{"Klar","Regen","Schnee","Funken"}[a.weather]);
         add("Licht",a.lights,0,2);add("Kisten",a.breakable,0,1);add("Fahrzeug",a.vehicle,0,2);
     }else if(tab==1){
         add("Vorlage",a.hero,0,castSize-1,roles[a.hero].name);text("Rufname",a.heroName);
-        add("Kostüm",a.skin,0,24,atelier::costumes[a.skin]);add("Statur",l.body,0,3);add("Frisur",l.head,0,4);add("Haarfarbe",l.hair,0,6);
+        add("Kostüm",a.skin,0,29,atelier::costumes[a.skin]);add("Statur",l.body,0,3);add("Frisur",l.head,0,4);add("Haarfarbe",l.hair,0,6);
         add("Bart",l.beard,0,3);add("Haut",l.skin,0,6);add("Brille",l.glasses,0,3);add("Waffe",a.weapon,0,castSize,a.weapon?atelier::tools[a.weapon-1]:"Original");
     }else if(tab==2){
         add("Spezial",l.skillMode,0,3,talent::skill(a.hero,l.skillMode));add("Finale",l.finishMode,0,1,talent::ultimate(a.hero,l.finishMode));
@@ -74,7 +74,7 @@ vector<Field> rows(){
         add("Bei Sieg",c.yes,0,int(a.chapters.size()),c.yes?to_string(c.yes):"Weiter");
         add("Bei Verlust",c.no,0,int(a.chapters.size()),c.no?to_string(c.no):"Wiederholen");
     }else if(tab==4){
-        add("Ereignis",a.pick,0,249,events[a.pick]);text("Titel",a.event);add("Sekunden",a.period,6,60);add("Lieferung",a.delivery,0,9);text("Paket",a.item);
+        add("Ereignis",a.pick,0,399,events[a.pick]);text("Titel",a.event);add("Sekunden",a.period,6,60);add("Lieferung",a.delivery,0,9);text("Paket",a.item);
     }else for(int j=0;j<8;j++)add("Note "+to_string(j+1),a.lead[j],0,36);
     return list;
 }

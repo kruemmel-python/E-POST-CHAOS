@@ -16,7 +16,7 @@ void paddle(int i,Keys k){
         k.hit=inbound&&abs(d.x-u.x)<55&&abs(d.y-u.y)<80;
     }
     if(!u.lock&&k.hit)u.lock=22;
-    float rate=p[i].mode==3?3.7f+clamp(opt.difficulty,0,14)*.11f:6.8f;
+    float rate=p[i].mode==3?3.7f+clamp(opt.difficulty,0,15)*.11f:6.8f;
     u.y=clamp(u.y+dir*rate,145.f,503.f);p[i].x=u.x;p[i].y=u.y+49;
 }
 void pongStep(){

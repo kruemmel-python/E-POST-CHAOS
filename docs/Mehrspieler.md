@@ -2,7 +2,7 @@
 
 # Mehrspieler und Sprachchat
 
-Zwei Personen können sich eine Tastatur teilen. Für eine Runde zu viert könnt ihr zusätzliche Gamepads anschließen oder bis zu drei weitere PCs über das Netzwerk verbinden. Im Schichtplan stehen vier Plätze zur Verfügung. Das Spielnetz bietet sieben Regelvarianten für bis zu acht aktive Spieler-PCs. Bis zu 16 weitere PCs können zuschauen.
+Zwei Personen können sich eine Tastatur teilen. Für eine Runde zu viert könnt ihr zusätzliche Gamepads anschließen oder bis zu drei weitere PCs über das Netzwerk verbinden. Im Schichtplan stehen vier Plätze zur Verfügung. Das Spielnetz bietet acht Regelvarianten für bis zu acht aktive Spieler-PCs. Bis zu 16 weitere PCs können zuschauen.
 
 ## An einem PC
 
@@ -26,7 +26,7 @@ Für ein gemeinsames Spiel gegen den Chef wählt ihr **Chefvisite**. Beim **Schi
 > [!IMPORTANT]
 > TLS 1.3 schützt den Verbindungsaufbau und die Übertragung von Raumcode, Spiel und Sprache. Der Host verarbeitet alle Stimmen. Verwendet ein vertrauenswürdiges LAN oder ein gemeinsames privates VPN. Teilt Adresse und Raumcode nur mit euren Mitspielern.
 
-Alle PCs müssen Spielversion 1.3.0 mit Protokoll 11 verwenden. Lokale Filmdateien aus 1.0.0, 1.1.0 und 1.2.0 bleiben im Replay-Studio lesbar. Der Host benötigt eine für die Gäste erreichbare IPv4-Adresse und TCP-Port `47931`. Das Spiel öffnet keine Routerfreigaben und ändert keine Firewallregeln.
+Alle PCs müssen Spielversion 1.4.0 mit Protokoll 12 verwenden. Lokale Filmdateien aus 1.0.0, 1.1.0, 1.2.0 und 1.3.0 bleiben im Replay-Studio lesbar. Der Host benötigt eine für die Gäste erreichbare IPv4-Adresse und TCP-Port `47931`. Das Spiel öffnet keine Routerfreigaben und ändert keine Firewallregeln.
 
 ### Als Host
 
@@ -85,7 +85,7 @@ Drücke **F5 → D → V** oder klicke in der Leitstelle auf die untere Leiste. 
 
 ### Acht aktive Spieler
 
-Im Großkampf laufen die Spielregeln in einem eigenen Acht-Spieler-Kern mit kompakten Bühnen und gemeinsamem Kampfsystem. Für vier Spieler bleiben die ausführlichen Rollenmechaniken, Story, Turnierduelle und alle 64 Modi im Schichtplan verfügbar.
+Im Großkampf laufen die Spielregeln in einem eigenen Acht-Spieler-Kern mit kompakten Bühnen und gemeinsamem Kampfsystem. Für vier Spieler bleiben die ausführlichen Rollenmechaniken, Story, Turnierduelle und alle 80 Modi im Schichtplan verfügbar.
 
 | Modusnummer | Großkampf |
 | --- | --- |
@@ -96,24 +96,31 @@ Im Großkampf laufen die Spielregeln in einem eigenen Acht-Spieler-Kern mit komp
 | 46 | Kaffee ins eigene Lager bringen |
 | 49 | Bohnen sammeln |
 | 60 | Kampf mit Zeitlupenphasen |
+| 79 | Ralf gegen den Rest der Welt. P1 ist Ralf, P2 bis P8 bilden das andere Team. |
+
+Im Kampf gegen sieben startet Ralf mit der doppelten Zahl an Leben plus einem weiteren Leben, höchstens neun. Seine Spezialattacke trifft in größerem Umkreis. Er steckt Treffer besser weg und lädt seine Energie auch ohne Treffer auf. Läuft die Zeit ab, entscheidet der Anteil der verbliebenen Leben am jeweiligen Startvorrat. Bei Gleichstand gibt es ein Unentschieden.
 
 
 1. Starte unter **F5 → H** einen privaten Raum. Öffne **D** und drücke **8** einmal. Die Leitstelle bietet jetzt acht Plätze für den Großkampf. Der Host spielt auf P1. Sieben weitere PCs können als Spieler und 16 als Zuschauer beitreten.
 2. Teile die Einladung. Gast-PCs verwenden die erste Tastatur oder das erste Gamepad. Jeder wählt im Spielnetz mit **Q** und **E** seine Figur. Freie Plätze besetzt die KI. Im Großkampf nehmen pro PC jeweils eine Person und ein Audiokanal teil.
-3. Der Host startet mit einem zweiten Druck auf **8**. Vorher wechselt der Host im Spielnetz mit **R** zwischen sieben Regeln. **T** wechselt für den markierten Platz zwischen Team A, Team B und Automatik. Während des Großkampfs öffnet **F5** das Online-Menü. Mit **Esc** beendet der Host den Kampf und kehrt ins Spielnetz zurück.
+3. Der Host startet mit einem zweiten Druck auf **8**. Vorher wechselt der Host im Spielnetz mit **R** zwischen acht Regeln. **T** wechselt für den markierten Platz zwischen Team A, Team B und Automatik. Während des Großkampfs öffnet **F5** das Online-Menü. Mit **Esc** beendet der Host den Kampf und kehrt ins Spielnetz zurück.
 4. Über **0** wechselt der Host zurück zu den vier regulären Plätzen. Zuerst verlassen Gäste auf P5 bis P8 den Raum.
 
 **J** im Spielnetz schaltet beim Host das Nachrücken ein. Nun können Gäste während laufender Kämpfe einen freien KI-Platz mit der dort kämpfenden Figur übernehmen. Reservierte Plätze bleiben für die Wiederverbindung gesperrt. Solo-Runden und Partien mit festem Turnierplan sind für diese Funktion ausgenommen. Ein öffentlich gelisteter Host zeigt auch den laufenden Raum an, wenn er Nachrücken freigibt.
 
 Wähle im Spielnetz mit **↑ ↓** den Platz. **S** schaltet die Stimme lokal stumm, **+ −** ändern ihren Pegel. Mit **G** weist der Host die Gruppe zu. **B** sperrt nach Bestätigung die IP-Adresse für diese Sitzung. Bei einem Relay kann eine Sperre mehrere Personen betreffen. Aktive Figuren können räumlich gehört werden. Die freie Kamera für Zuschauer funktioniert auch im Großkampf.
 
+### Was bei verspäteten Tastendrücken passiert
+
+Bei einem Großkampf schickt der Gast für Sprung, Schlag und Spezialaktion die Nummer des Spielschritts mit. Der Host oder dedizierte Server kann bis zu acht Spielschritte zurückgehen und den Kampf mit dieser Aktion neu berechnen. Bei 60 Schritten pro Sekunde entspricht das rund 133 Millisekunden. Die Korrektur erscheint im nächsten Spielbild. Laufbewegungen bleiben beim normalen Empfangstakt. Nach einem Platzwechsel zwischen KI und Mensch beginnt die Aufzeichnung neu. Ein feststehendes Ergebnis bleibt bestehen. Für die regulären vier Plätze gelten weiterhin die Eingabepuffer ohne Rückrechnung.
+
 ### Gemeinsam durch die Firmenwelt
 
-Öffnet innerhalb desselben Raums vor dem Kampf auf jedem beteiligten Spieler-PC **F5 → D → W**. Im selben Bereich erscheinen die Positionen und Figuren der anderen Teilnehmer. Übertragen werden Bereich, Position und Figur. Gespeicherte Einzelspielerfortschritte bleiben lokal. Wer den Bereich verlässt oder die Verbindung verliert, verschwindet nach kurzer Zeit. Die Firmenwelt kann auch der Ausgangspunkt für eine private Gruppe im Sprachchat sein.
+Öffnet innerhalb desselben Raums vor dem Kampf auf jedem beteiligten Spieler-PC **F5 → D → V → W** für den Rundgang oder **F5 → D → V → 9** für den Campus mit 40 Räumen. Im Achterraum können P1 bis P8 und die ersten acht Zuschauer vor dem Kampf zusammen unterwegs sein. Ihr erkennt die Gäste an P1 bis P8 und Z1 bis Z8. Die Zuschauer behalten ihre Plätze auf der Tribüne und deren getrennten Sprachkanal. Im selben Bereich erscheinen die Positionen und Figuren der anderen Teilnehmer. Übertragen werden Bereich, Position und Figur. Gespeicherte Einzelspielerfortschritte bleiben lokal. Wer den Bereich verlässt oder die Verbindung verliert, verschwindet nach kurzer Zeit. Die Firmenwelt kann auch der Ausgangspunkt für eine private Gruppe im Sprachchat sein.
 
 ### Region und Freunde
 
-Unter **F5 → D → V → H** legt der Host die zu veröffentlichende Region fest. Im Serverbrowser **F5 → L** wechselt **G** den Filter. **M** schlägt einen offenen Raum in der gewählten Region vor. Der aktuelle Modus, belegte Plätze und die gewünschte Rolle als Spieler oder Zuschauer beeinflussen die Auswahl. Bestätige erst nach Prüfung der Adresse mit **Enter**. Verfügbar sind alle Regionen, Europa, Nordamerika, Südamerika, Asien, Ozeanien und Afrika. Die Region ist eine Angabe des Betreibers. Der tatsächliche Ping wird nach dem Beitritt in der Leitstelle angezeigt. Mit **F** und **N** speicherst du einen Raum oder eine bekannte IP mit dem Namen eines Freundes. Die Liste liegt lokal. Für private Räume brauchst du weiterhin eine aktuelle Einladung oder den aktuellen Raumcode.
+Unter **F5 → D → V → H** legt der Host die zu veröffentlichende Region fest. Im Serverbrowser **F5 → L** wechselt **G** den Filter. Mit **+** und **−** legst du fest, wie viele freie Plätze deine Gruppe braucht. **R** grenzt die Suche auf die aktuell gewählte Regel ein. **M** sucht einen offenen Raum, bis ein Treffer vorliegt oder du mit **M** abbrichst. Die Suche überspringt Räume mit Kennwort. Jede Person tritt selbst bei. Die Suche reserviert keine Plätze. Der aktuelle Modus, belegte Plätze und die gewünschte Rolle als Spieler oder Zuschauer beeinflussen die Auswahl. Bestätige erst nach Prüfung der Adresse mit **Enter**. Verfügbar sind alle Regionen, Europa, Nordamerika, Südamerika, Asien, Ozeanien und Afrika. Die Region ist eine Angabe des Betreibers. Der tatsächliche Ping wird nach dem Beitritt in der Leitstelle angezeigt. Mit **F** und **N** speicherst du einen Raum oder eine bekannte IP mit dem Namen eines Freundes. Die Liste liegt lokal. Für private Räume brauchst du weiterhin eine aktuelle Einladung oder den aktuellen Raumcode.
 
 ### Saisonwertung
 
@@ -208,7 +215,7 @@ Jeder Spieler-PC hat eine gemeinsame Sprechtaste. In der Pause bleibt der Raumka
 
 ## Betriebsrat
 
-Alle PCs brauchen Protokoll 11 und eine neue Einladung. Die TLS- und Fingerabdruckprüfung bleibt bestehen.
+Alle PCs brauchen Protokoll 12 und eine neue Einladung. Die TLS- und Fingerabdruckprüfung bleibt bestehen.
 Wer im Feierabend, Schichtduell oder der Chefvisite sein letztes Leben verliert, darf mit den eigenen Tasten reagieren.
 Angriff applaudiert. Spezial, Sprung, Ladeschlag und Block wählen vier feste Sprüche. Links oder rechts ändert die Stimme für die nächste Standardarena.
 Es gilt eine Reaktion pro Person in 180 Spielschritten und insgesamt eine in 65 Schritten. Der Host prüft Platz, Runde und Aktionsnummer.
@@ -227,6 +234,8 @@ Im Einstellungsmenü öffnet der vierte Reiter **Studio** die Mikrofon- und Stim
 4. Aktiviere auf Wunsch räumliche Wiedergabe. Über Kopfhörer verändern Entfernung, Höhe und Blickrichtung die Lautstärke, Laufzeit und Klangfarbe an beiden Ohren. Für die Ortung verwendet das Spiel die Positionen der Figuren auf der Bühne. Sprechblasen kennzeichnen aktive Stimmen über den Figuren.
 
 In der Leitstelle wechselt **C** zwischen den verfügbaren Sprachkanälen. Der **Gruppenkanal** erfordert die Zuweisung durch den Host. Nur Mitglieder derselben Gruppe, die ebenfalls den Gruppenkanal gewählt haben, erhalten die Stimme. Der Host verarbeitet die Audiodaten für die Verteilung. Für Live-Durchsagen kann der Host den **Firmenfunk** wählen. Er erreicht die Spielerplätze unabhängig von ihrer Gruppe. Individuelle Stummschaltung bleibt wirksam.
+
+Mit **F5 → D → C** erreichst du auch **Flüstern**. Wenn du sprichst, hören dich nur Spieler im Raumkanal oder im Flüstermodus in höchstens 260 Bildpunkten Abstand. Im Campus und beim Rundgang müssen beide im selben Bereich sein. Im Kampf zählen die Figurenpositionen. Die normale Raumstimme der anderen hörst du weiterhin. Der Host empfängt und verteilt die Übertragung. Die Entfernungsprüfung ist kein Vertraulichkeitsschutz. Mit räumlicher Wiedergabe ändern sich Richtung und Pegel und in einigen Bereichen hörst du einen kurzen Nachhall.
 
 Auf der **Tribüne** ist Sprache zunächst ausgeschaltet. Erst nach Freigabe durch den Host mit **A** können die Zuschauer unabhängig mit **C** in der Leitstelle zustimmen. In **F5 → D → V → U** wählst du mit den Pfeiltasten eine Stimme. **S** schaltet sie stumm, **−** und **+** ändern ihre Lautstärke. Spieler und Zuschauer hören sich gegenseitig nicht.
 
@@ -282,7 +291,7 @@ python Online/Server.py --bind 192.168.10.25 --lan --passwort Raum.txt --modus 2
 | --- | --- |
 | `--bind`, `--adresse` | Lokale Bindeadresse und optional abweichende erreichbare IPv4 in der Einladung. Bei `0.0.0.0` ist die Zieladresse erforderlich. |
 | `--minimum`, `--wartezeit`, `--bereit` | Ein bis drei aktive Gäste im klassischen Raum oder bis zu acht mit `--acht`, 2 bis 120 Sekunden Wartezeit und auf Wunsch Bereitschaft aller Spieler. |
-| `--modus`, `--arena`, `--ki` | Modus von 0 bis 63, Arena von 0 bis 55 und KI-Stufe von 0 bis 14. |
+| `--modus`, `--arena`, `--ki` | Modus von 0 bis 79, Arena von 0 bis 79 und KI-Stufe von 0 bis 15. |
 | `--leben`, `--sekunden` | 1 bis 9 Leben und 30 bis 180 Sekunden, soweit der Modus diese Regeln nutzt. |
 | `--teams`, `--gruppen` | Angaben für P2 bis P4 oder mit `--acht` für P1 bis P8. A, B oder Minus für das Team und 0 bis 3 für die Gruppe. 0 bedeutet keine Gruppe. |
 | `--lan`, `--verzeichnis` | Optionale lokale Anzeige oder Veröffentlichung bei der angegebenen IPv4. Öffentlich gelistete Räume erlauben den Beitritt ohne privaten Raumcode. Ein konfiguriertes Passwort bleibt erforderlich. |

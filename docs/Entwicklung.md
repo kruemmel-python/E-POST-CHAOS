@@ -6,7 +6,7 @@ Das Projekt kombiniert KR Unified Language, C++20 und Rust. Die KR Compiler IDE 
 
 ## Voraussetzungen
 
-- [KR Compiler IDE](https://github.com/kruemmel-python/KR-Compiler-IDE) für Windows. Für Version 1.3.0 kam das Windows-Paket 4.3.2 zum Einsatz.
+- [KR Compiler IDE](https://github.com/kruemmel-python/KR-Compiler-IDE) für Windows. Für Version 1.4.0 kam das Windows-Paket 4.3.2 zum Einsatz.
 - Die vollständige Toolchain mit JDK, Cargo, C++20-Compiler und SDL3. Das Buildskript erwartet die Unterordner `dist`, `runtime` und `toolchain` im KR-Installationsverzeichnis.
 - Für [TLS.ps1](../TLS.ps1) den MSYS2-MinGW64-GCC mit OpenSSL 3.6 und statischen Bibliotheken bereitstellen. Standardpfad ist C:/msys64/mingw64, überschreibbar mit `-OpenSSL`. Die portable DLL enthält OpenSSL und wird nur für Online-Spiele benötigt. Vor dem IDE-Start einmal das PowerShell-Skript Bauen.ps1 ausführen.
 - Die Windows-Schriften Impact und Segoe UI. Für die Erzeugung des Handbuchs zusätzlich Consolas, Python 3 und ReportLab.
@@ -28,11 +28,13 @@ $KR = 'C:\Tools\KR-Compiler-Windows-x64-v4.3.2'
 .\Bauen.ps1 -KR $KR -Test
 ```
 
-[Bauen.ps1](../Bauen.ps1) ruft den KR-Compiler auf und führt mit `-Test` die Spielprüfungen aus. Der Parameter `-KR` überschreibt den lokalen Standardpfad des Skripts. Die spielbare Fassung entsteht im Ordner `EPostChaos-1.3.0`. Das Skript kopiert die EXE und die Laufzeitdateien außerdem in den Projektstamm.
+[Bauen.ps1](../Bauen.ps1) ruft den KR-Compiler auf und führt mit `-Test` die Spielprüfungen aus. Der Parameter `-KR` überschreibt den lokalen Standardpfad des Skripts. Die spielbare Fassung entsteht im Ordner `EPostChaos-1.4.0`. Das Skript kopiert die EXE und die Laufzeitdateien außerdem in den Projektstamm.
 
 | Datei im Windows-Paket | Zweck |
 | --- | --- |
 | `EPostChaos.exe` | Spielstart |
+| `EPostTatarus.dll` | Organismussimulation für die Belegschaft |
+| `TATARUS-Quellen.zip` | Komplette Quellen des eingebundenen Moduls und Lizenz |
 | `assets/Orchester.epc` und `Orchester.json` | Lokale Musikbank und Quellenverzeichnis |
 | `SDL3.dll` | SDL-Laufzeitbibliothek |
 | `libiconv-2.dll` | Zeichensatzkonvertierung für SDL3 |
@@ -54,7 +56,7 @@ Der Parameter `-ServerBin` von Bauen.ps1 benennt das Verzeichnis mit den zwei se
 
 ## Tests
 
-Der [Prüfbericht für Version 1.3.0](Abnahme130.md) enthält Paketprüfung, Netzwerkmessungen, Bildzeiten und Testgrenzen. Der [Prüfstand](../Labor/README.md) beschreibt den Wiederholungsablauf.
+Der [Prüfbericht für Version 1.4.0](Abnahme140.md) enthält Paketprüfung, Netzwerkmessungen, Bildzeiten und Testgrenzen. Der [Prüfstand](../Labor/README.md) beschreibt den Wiederholungsablauf.
 
 Nach einem erfolgreichen Build prüft dieser Befehl die direkte Netzwerkverbindung.
 
@@ -107,11 +109,17 @@ Version 1.3.0 bestand 514 Einzelprüfungen im Windows-Build und erneut im entpac
 
 Das Spiel berechnet 60 Simulationsschritte pro Sekunde. Die Rust-Funktion `launch_speed` in [main.kr](../main.kr) berechnet den Rückstoß aus Stress, Angriffskraft und Gewicht. Für die schnelle Wiederholung bleiben bis zu acht Sekunden an Momentaufnahmen im Arbeitsspeicher. Separat speichert das Studio in lokalen und selbst gehosteten Partien bis zu 54.000 Bilddatensätze für maximal 30 Minuten bei 30 Bildern pro Sekunde. Nachladen und Videoexport laufen lokal.
 
-Der Host simuliert die Spielwelt. Die Gäste senden Eingaben und empfangen Momentaufnahmen. Version 1.3.0 verwendet Protokoll 10 über TCP-Port `47931`. Der Host leitet Stimmen über dieselbe Verbindung an die übrigen PCs weiter. Alle Kanäle laufen über TLS 1.3 mit einem neuen selbstsignierten Zertifikat pro Raum und SHA-256-Pinning. Der Host stellt die Raumidentität bereit. Die Sitzung hat keinen Klartextmodus.
+Der Host simuliert die Spielwelt. Die Gäste senden Eingaben und empfangen Momentaufnahmen. Version 1.4.0 verwendet Protokoll 12 über TCP-Port `47931`. Der Host leitet Stimmen über dieselbe Verbindung an die übrigen PCs weiter. Alle Kanäle laufen über TLS 1.3 mit einem neuen selbstsignierten Zertifikat pro Raum und SHA-256-Pinning. Der Host stellt die Raumidentität bereit. Die Sitzung hat keinen Klartextmodus.
 
 ### Sprachverarbeitung
 
 SDL3 erfasst ein Monosignal mit 16 kHz in Blöcken von 20 ms. Die µ-Law-Kodierung benötigt pro sendendem PC und Empfänger rund 128 kbit/s an Audiodaten. Die lokale Sprachaktivierung berücksichtigt Pegel, Hintergrundgeräusch und Periodizität. Der Vorlauf umfasst bis zu 120 ms einschließlich Sprachbeginn. Die Automatik überbrückt Pausen von bis zu 360 ms. Sprachdaten sind weder Teil der Wiederholungen noch der Profildateien.
+
+## TATARUS in 1.4.0
+
+[Bauen.ps1](../Bauen.ps1) ruft [Tatarus/Bauen.ps1](../Tatarus/Bauen.ps1) auf. Der Ordner Tatarus enthält alle für das Modul verwendeten Originalquellen, die Spielbrücke, die Lizenz und die dokumentierten Änderungen. Die mitgelieferten Referenztests laufen mit `./Tatarus/Bauen.ps1 -Tests`. Vor einem Wechsel der Toolchain ein leeres Ausgabeverzeichnis angeben.
+
+[leben.hpp](../leben.hpp) lädt das Modul aus dem Programmverzeichnis, übergibt die Reize und übernimmt Messwerte über einen Mutex. Die 80 Organismen werden in vier Gruppen parallel berechnet. Der Renderthread verarbeitet immer die letzte vollständige Gruppe. Die Profilwechsel warten auf die laufende Speicherung. Siehe [Spielablauf und Datensicherung](Leben140.md).
 
 ## Erweiterungen in 1.3.0
 

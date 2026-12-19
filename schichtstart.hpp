@@ -4,22 +4,24 @@ bool visible=false,enabled=false,retro=false;
 int tab=0,pick=0,secret=0;
 float entered=0;
 constexpr int count=7;
-const char* sections[]={"SPIELEN","EXTRAS","ZENTRALE","FIRMA","STUDIO","NACHT"};
+const char* sections[]={"SPIELEN","EXTRAS","ZENTRALE","FIRMA","STUDIO","NACHT","LEBEN"};
 const char* entries[][count]={
     {"Schnellspiel","Operation Feierabend","Firmenpokal","Nachtschicht","Online spielen","Alle Spielmodi","Erster Arbeitstag"},
     {"Personalakten","Mitarbeiterausweis","Firmenzeitung","Erfolge","Figureneditor","Arena-Werkstatt","Replay-Studio"},
     {"Einstellungen","Tastenbelegung","Jukebox","Bild & Sprache","Handbuch","Entwickler","Beenden"},
     {"Firmenrundgang","Statistikbüro","Sammelkarten","Karriere & Aufträge","Firmenwahnsinn","Mod-Verwaltung","Technik & Sicherung"},
     {"E-POST CHAOS TV","Firmenliga","Meisterschule","Chaos Studio","Mein Büro","Forschungslabor","Großkampf"},
-    {"Nacht auf dem Campus","Der ganz normale Arbeitstag","Ralfs Entwicklerbüro","Geheimarchiv","TV • Sportredaktion","Bühnenregie","Pausen-Arcade"}
+    {"Nacht auf dem Campus","Der ganz normale Arbeitstag","Ralfs Entwicklerbüro","Geheimarchiv","TV • Sportredaktion","Bühnenregie","Pausen-Arcade"},
+    {"TATARUS • Live-Monitor","Firma leiten","Firma sich selbst überlassen","Forschungswelten","Kollegen finden","Die Schichtschau","Spielsuche & Favoriten"}
 };
 const char* tips[][count]={
-    {"Plätze besetzen und loslegen","Vier Kampagnen, 80 Kapitel","Turnier mit bis zu 64 Teilnehmern","Welle für Welle gegen die Maschinen","Gemeinsam im Netzwerk","Regeln und Arenen wählen","Von der ersten Übung zum Sieg"},
+    {"Plätze besetzen und loslegen","Fünf Kampagnen, 121 Kapitel","Turnier mit bis zu 64 Teilnehmern","Welle für Welle gegen die Maschinen","Gemeinsam im Netzwerk","Regeln und Arenen wählen","Von der ersten Übung zum Sieg"},
     {"Training und Ausrüstung","Profil wechseln und Karriere ansehen","Das war eure letzte Schicht","Alle Trophäen im Überblick","Eigene Kollegen gestalten","Plattformen, Fallen und Versand","Szenen sichten und Clips exportieren"},
     {"Audio, Mikrofon und Effekte","Zwei Tastaturen und Gamepad","Der Soundtrack zur Spätschicht","Darstellung, Kommentar und Updates","Bebilderte Spielanleitung","Ralf Krümmel und seine Forschung","Jetzt wirklich Feierabend machen"},
-    {"Aufzug, Produktion und Untergrund","Spielbilanz, Heatmap und Export","500 Karten und ein Tauschschalter","Wochenziele und Büroausstattung","Den Laden am Laufen halten","Eigene Kampagnen spielen","Ausgabe, Sprache, Effekte und Spielstände"},
+    {"Aufzug, Produktion und Untergrund","Spielbilanz, Heatmap und Export","800 Karten und ein Tauschschalter","Wochenziele und Büroausstattung","Den Laden am Laufen halten","Eigene Kampagnen spielen","Ausgabe, Sprache, Effekte und Spielstände"},
     {"KI live, Tipp und Spielanalyse","Aufstieg, Abstieg und Pokal","Talente, Prüfungen und Prestige","Kampagnen entwerfen und teilen","Möbel, Auszeichnungen und Aufgaben","Experimente im Geheimlabor","Acht Plätze, eine letzte Schicht"},
-    {"20 Abteilungen frei erkunden","06:00 Uhr. Alles läuft nach Plan.","Forschungsbaum und Developer Mode","Geheimnisse, Briefe und Dokumente","Nachrichten, Interviews und Transfers","Objekte, Plattformen und Storypfade","Drei Spiele für die Kaffeepause"}
+    {"40 Abteilungen frei erkunden","06:00 Uhr. Alles läuft nach Plan.","Forschungsbaum und Developer Mode","Geheimnisse, Briefe und Dokumente","Nachrichten, Interviews und Transfers","Objekte, Plattformen und Storypfade","Drei Spiele für die Kaffeepause"},
+    {"Körper, Nervensystem und Gedächtnis","Personal, Kaffee und Forschung","Alle 80 Kollegen im Dienst beobachten","Sechs Experimente mit Ralf","Beziehungen und Persönlichkeit","Nachrichten aus eurem Betrieb","Modus, Figur und Arena schnell wählen"}
 };
 string keys,caption;
 int prints=0;
@@ -51,7 +53,7 @@ void point(float x,float y,bool press){
         if(x>802&&x<1010&&y>=660){dispatch(21);return;}
     }
     if(y>=174&&y<226&&x>=52&&x<577){
-        if(press){tab=clamp(int(x-52)/87,0,5);pick=0;}
+        if(press){tab=clamp(int(x-52)/75,0,6);pick=0;}
     }else if(x>=49&&x<=575&&y>=234&&y<234+count*54){
         pick=int(y-234)/54;
         if(press)dispatch(tab*count+pick);
@@ -68,7 +70,7 @@ void key(SDL_Keycode k){
     if(k==SDLK_UP||k==SDLK_W)pick=(pick+count-1)%count;
     else if(k==SDLK_DOWN||k==SDLK_S)pick=(pick+1)%count;
     else if(k==SDLK_TAB||k==SDLK_RIGHT||k==SDLK_LEFT||k==SDLK_A||k==SDLK_D){
-        tab=(tab+((k==SDLK_LEFT||k==SDLK_A)?5:1))%6;pick=0;
+        tab=(tab+((k==SDLK_LEFT||k==SDLK_A)?6:1))%7;pick=0;
     }else if(k==SDLK_RETURN||k==SDLK_SPACE)dispatch(tab*count+pick);
     else if(k==SDLK_ESCAPE){if(tab==2&&pick==6)quit=true;else{tab=2;pick=6;}return;}
     else if(k==SDLK_O)dispatch(14);
@@ -81,7 +83,7 @@ void key(SDL_Keycode k){
     else if(k==SDLK_F7)dispatch(19);
     else if(k==SDLK_F8)dispatch(18);
     else if(k==SDLK_F12)dispatch(15);
-    else if(k==SDLK_F6){visible=false;if(tab==5&&pick==1)modi::workdayStart(true);else startMatch(false,true);return;}
+    else if(k==SDLK_F6){visible=false;if(tab==6){dispatch(tab*count+pick);return;}if(tab==5&&pick==1)modi::workdayStart(true);else startMatch(false,true);return;}
     else return;
     tone(370,490,.04f,.05f);
 }
@@ -150,7 +152,7 @@ void draw(){
     label("E-POST",172,93,85,milk,0,-3);
     label("CHAOS",410,86,92,gold,0,-3);
     label("FEIERABEND ODER ESKALATION!",282,144,19,pale,1);
-    for(int i=0;i<6;i++){stripe(54+i*87,176,81,43,i==tab?gold:0x303653,6);label(sections[i],94+i*87,197,14,i==tab?ink:milk,1);}
+    for(int i=0;i<7;i++){stripe(54+i*75,176,70,43,i==tab?gold:0x303653,6);label(sections[i],89+i*75,197,14,i==tab?ink:milk,1,0,65);}
     for(int i=0;i<count;i++){
         float y=235+54*i;bool hot=pick==i;
         stripe(52,y,hot?519:503,48,hot?red:0x252a47,8);
@@ -166,6 +168,6 @@ void draw(){
         stripe(625,266,605,91,ink);label(caption,927,310,24,gold,1,0,551);
     }
     label("F10   Rundgang",904,690,18,gold,1);
-    label("E-POST   /   1.3.0",1167,690,18,mint,1);
+    label("E-POST   /   1.4.0",1167,690,18,mint,1);
 }
 }
