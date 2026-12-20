@@ -32,7 +32,10 @@ const char* seasonTitle[]={"Frühling","Sommer","Herbst","Winter"};
 struct MoraleReport{
     int target=-1,exhausted=0,resting=0,stock=0,price=0,salary=0,breaks=0,faults=0;
 } moraleReport;
+namespace board {void load();void close();}
+namespace roster {void plan(bool);}
 void resetDay(){
+    board::load();
     moraleReport={};
     world={};dance=holiday=beard=zeroG=false;
     loadDiary();leben::observed=record;
@@ -42,6 +45,7 @@ void resetDay(){
         employees[k]={float(170+k*103%895),float(326+k*71%215),data.workplaceId[k]?data.workplaceId[k]-1:job(k),data.workplaceId[k]?data.need[k]:k%48};
         for(int v=0;v<12;v++)if(!data.temperament[k][v])data.temperament[k][v]=15+scramble(k*19+v+483)%81;
     }
+    roster::plan(false);
     for(int k=0;k<castSize;k++)planShift(k);
     data.temperament[0][8]=100;data.temperament[5][9]=95;
     for(int& v:fav)v=-1;
@@ -50,12 +54,18 @@ void resetDay(){
 }
 // Conditions define a sustainable level, not a permanent loss every half hour.
 // Use the active shift only. A depleted pantry should hurt, but not lock out recovery.
+#include "wirtschaft160.hpp"
+#include "personal160.hpp"
+#include "bau160.hpp"
+#include "dienstplan160.hpp"
+#include "spiele160.hpp"
+#include "vorstand160.hpp"
 int moraleTarget(int exhausted,int resting){
     const auto& d=data;
     int conditions=65+4*(d.kitchen-1)+5*(d.breaks-2)+2*(d.salary-15)
                    -3*(d.coffeePrice-1)-(d.stock?0:22);
     int strain=(18*exhausted-10*resting)/max(1,d.staff);
-    return clamp(conditions-strain-2*min(5,d.faults),0,100);
+    return clamp(conditions+economy::moraleBonus()-strain-2*min(5,d.faults),0,100);
 }
 void operations(){
     auto& d=data;
@@ -77,17 +87,20 @@ void operations(){
             if(helps){d.friends[a]=b+1;d.friends[b]=a+1;if(d.enemies[a]==b+1)d.enemies[a]=0;if(d.enemies[b]==a+1)d.enemies[b]=0;}
             else{d.enemies[b]=a+1;if(d.friends[b]==a+1)d.friends[b]=0;}
             leben::signal(b,helps?epclife::Help:epclife::Dispute,a,employees[b].room);
+            people::encounter(a,b,helps);
             report(roles[a].name+(helps?" hilft ":" streitet mit ")+roles[b].name+"   /   "+names[employees[b].room]);
             break;
         }
     }
     if(d.minutes%30==0){
+        economy::beginPeriod();
+        roster::plan(true);
         int workforce=0,exhausted=0,resting=0;
         for(int j=0;j<d.staff;j++){
-            int k=(d.elapsedDays*13+j)%castSize;
+            int k=roster::shift[j];
             auto& mind=leben::view.values[k];
             auto q=d.temperament[k];
-            bool idle=mind.distress>.72||mind.caution>q[7]*.01+.35||employees[k].need>80;
+            bool idle=economy::poached(k)||people::absent(k)||mind.distress>.72||mind.caution>q[7]*.01+.35||employees[k].need>80;
             exhausted+=idle;
             const auto& role=world.crew[k];
             if(employees[k].room==role.aim&&(role.task==DutyRest||role.task==DutyCare||role.task==DutyCoffee))++resting;
@@ -105,8 +118,10 @@ void operations(){
         int goods=min(lines*5,workforce)*(24-d.breaks)*(100+d.science*5)/100;
         if(!d.morale){goods=0;find(97);report("Streik! Prüfe Lohn, Pausen und Kaffeepreis.");}
         if(d.weather==3)goods=goods*3/4;
+        goods=goods?economy::production(goods):0;
         d.output=min(1000000000,d.output+goods);
-        d.budget=clamp(d.budget+goods*3+d.coffeePrice*d.staff/5-d.staff*d.salary/2,0,99999999);
+        d.budget=clamp(d.budget+goods*3+d.coffeePrice*d.staff/5-d.staff*d.salary/2,0,1000000000);
+        board::tick(goods);
         if(scramble(d.elapsedDays*1451u+d.minutes)%20>=unsigned(14+d.breaks)){
             d.accidents++;d.faults=min(100,d.faults+1);report("Torsten sucht die Anleitung für Maschine "+to_string(d.faults));
         }else report(to_string(goods)+" Briefe in der letzten halben Stunde.");
@@ -128,14 +143,16 @@ void manage(int i,int delta){
     if(i==7)d.stock=min(100,d.stock+25);
     if(i==8){d.faults=0;++d.repairs;}
     if(i==9)d.morale=100;
+    if(i==0)roster::plan();
     note=significance[i];report(string(investments[i])+" geändert");dirty=true;save();
 }
 void senses(float delta){
     const bool running=panel==44||panel==45||panel==48||panel==54||(panel==56&&leben::preview==2);
     if(!online::inRoom()&&running&&!leben::freezeTrial){
         worldAccumulator+=min(.2f,delta)*speed;
+        if(board::open)board::update();
         while(worldAccumulator>=1){elapse();worldAccumulator-=1;}
-        if(dirty&&int(t)%20==0&&data.minutes%30==0)save();
+        if(dirty&&t>=board::saveAt){board::saveAt=t+15;save();}
     }
     if(!leben::service.joinable())return;
     leben::Senses inputs{};
@@ -182,6 +199,7 @@ void choose(int dir){
     for(int i=0;i<100;i++){selection=(selection+100+dir)%100;if(matches(selection))return;}
 }
 void extraOpen(int n){
+    board::close();
     panel=n;selection=0;
     if(n==43||n==47)selection=card.pic;
     if(n==45)speed=10;
@@ -189,6 +207,8 @@ void extraOpen(int n){
     if(n==49){searchTab=0;query.clear();selection=picked();}
 }
 void extraKey(SDL_Keycode k,int h,int v){
+    if(board::open){board::key(k,h,v);return;}
+    if((panel==44||panel==45||panel==48)&&k==SDLK_B){board::show();return;}
     if(panel==43||panel==45||panel==47){
         selection=(selection+castSize+h+8*v)%castSize;
         int a=selection;
@@ -243,6 +263,8 @@ void extraKey(SDL_Keycode k,int h,int v){
     }
 }
 void extraClick(float u,float v,int b){
+    if(board::open){board::click(u,v,b);return;}
+    if((panel==44||panel==45||panel==48)&&v>657&&u<400){board::show();return;}
     if(panel==44&&v>=147&&v<557){selection=int((v-147)/41);manage(selection,b==SDL_BUTTON_RIGHT?-1:1);return;}
     if(panel==46&&u>=82&&u<1192&&v>=160&&v<500){selection=int(u-82)/370+int(v-160)/170*3;extraKey(SDLK_RETURN,0,0);return;}
     extraKey(SDLK_UNKNOWN,u<640?-1:1,0);

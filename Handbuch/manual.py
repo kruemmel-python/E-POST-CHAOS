@@ -14,7 +14,7 @@ for font,name in zip('TBHIMR',['impact','segoeuib','seguibl','segoeuiz','consola
  fm.registerFont(TTFont(font,'C:/Windows/Fonts/'+name+'.ttf'))
 W,H=480,679
 c=canvas.Canvas(str(out),pagesize=(W,H),pageCompression=1)
-c.setTitle('E-POST CHAOS | Spielanleitung 1.5.3')
+c.setTitle('E-POST CHAOS | Spielanleitung 1.6.0')
 c.setAuthor('Ralf Krümmel')
 c.setSubject('Feierabend oder Eskalation! • Windows x64')
 c.setViewerPreference('DisplayDocTitle','true')
@@ -85,13 +85,13 @@ def page(ch,title,tag='',dark=False):
  if 181<=n<=196 or 251<=n<=270:
   dest=441+(64+n-181 if n<=196 else 80+n-251)
   txt('PERSONALAKTE   /   '+str(dest)+' >',454,12,11,'H',D,None,'r');link(dest,280,8,178,24)
- elif n!=225:txt('E-POST CHAOS   /   1.5.3',454,13,10.5,'M',ink,None,'r')
+ elif n!=225:txt('E-POST CHAOS   /   1.6.0',454,13,10.5,'M',ink,None,'r')
  txt(title.upper(),25,43,38,'T',ink,428)
  if tag:txt(tag,27,84,11.2,'I',G if dark else D,428)
  box(24,640,432,1.3,ink)
  txt('INHALT',26,651,10,'H',ink);link(2,20,643,70,30)
  if n>2:txt('<  ZURÜCK',130,651,10,'B',ink);link(n-1,116,643,90,30)
- if n<610:txt('WEITER  >',266,651,10,'B',ink);link(n+1,254,643,90,30)
+ if n<642:txt('WEITER  >',266,651,10,'B',ink);link(n+1,254,643,90,30)
  sl(396,642,52,37,Y);txt('%02d'%n,425,648,19,'T',K,None,'c')
 def word(s,x,y,z,q):
  for off,col in ((-5,K),(0,q)):
@@ -100,7 +100,7 @@ def word(s,x,y,z,q):
   c.setFont('T',z);c.drawString(x,y+off,s)
 page('','Spielanleitung')
 box(0,0,480,679,Y);rays(244,357,'#FFB91B');dots(5,9,'#DC8512');dots(369,517,'#CD7416')
-sl(24,18,202,26,K);txt('WINDOWS   /   VERSION 1.5.3',128,25,11,'H',Y,None,'c')
+sl(24,18,202,26,K);txt('WINDOWS   /   VERSION 1.6.0',128,25,11,'H',Y,None,'c')
 sl(246,18,201,26,K);txt('SUCHEN & REGISTER   >',351,25,11,'H',P,None,'c')
 c.saveState();c.translate(21,H-142);c.rotate(3)
 z=423/fm.stringWidth('E-POST CHAOS','T',1)
@@ -118,7 +118,7 @@ for i,(num,name) in enumerate([(3,'Schnellstart'),(4,'Plätze & Figuren'),(5,'Ka
  x=25+(i//15)*219;y=113+(i%15)*29
  jump(name,num,x,y,207)
 
-jump('Firma',52,26,555,105);jump('Studio',74,141,555,94);jump('Nacht',116,242,555,99);jump('1.5.3',221,351,555,104)
+jump('Firma',52,26,555,105);jump('Studio',74,141,555,94);jump('Nacht',116,242,555,99);jump('Konzern',611,351,555,104)
 body('Rot markiert P1. Die Beispiele verwenden die Standardtasten von Tastatur 1.',27,590,273,10.4,'R',K,3)
 jump('Suchen & Register',355,294,588,162)
 page('01   /   Schichtbeginn','Die erste Runde','In unter einer Minute vom Desktop ans Förderband.')
@@ -289,7 +289,7 @@ txt('3   /   Speichern',231,517,16,'H')
 body('1–5 wählen den Platz. L lädt, N benennt um. Enter speichert. Überschreiben und Löschen mit Entf brauchen dein OK.',231,544,216,11.6,'R',K,5)
 page('07   /   Online','Einen Raum eröffnen','F5   /   Der Host leitet die Runde. Bis zu 24 Zuschauer können dabei sein.')
 shot('host',y=114)
-row(1,370,'Plätze freimachen','Alle brauchen Version 1.5.3. Stelle freie Plätze ab P2 im Schichtplan auf „Aus“ oder „Computer“.')
+row(1,370,'Plätze freimachen','Alle brauchen Version 1.6.0. Stelle freie Plätze ab P2 im Schichtplan auf „Aus“ oder „Computer“.')
 row(2,432,'F5 drücken, dann H','Der Host muss im gemeinsamen Netz über IPv4 und TCP-Port 47931 erreichbar sein. Ein privates Relay ist optional.')
 row(3,494,'Zugangsdaten privat teilen','Wähle die IPv4 mit Pfeil rechts. C kopiert die Einladung. Teile sie privat über einen vertrauten Kanal. Esc führt zurück.')
 note('TLS 1.3 schützt den Raum. Nutzt LAN oder VPN. Die Einladung öffnet keine Routerports. Die Abbildung zeigt eine Beispieladresse.',560,70,'NETZWERK')
@@ -426,7 +426,7 @@ feature('Deine Figur','Extras   /   Figureneditor. Der Kampfstil legt die spiele
  ('Weitere Werkzeuge','Spezial und Schlag feuern Code. Mit Richtung bremst der Task-Manager das Ziel. Spezial und Ladeschlag lösen den Bluescreen aus.')],
  'Tab zeigt Ralfs Kombinationen. Ein anderes Werkzeug ändert die Optik. Kostüme schaltest du mit Runden und K. o. frei.')
 for start in (11,16):
- page('12   /   Version 1.5.3','Verstärkung '+('I' if start==11 else 'II'),'Jede Rolle bringt ein eigenes Spezial und ein eigenes Finale mit.')
+ page('12   /   Version 1.6.0','Verstärkung '+('I' if start==11 else 'II'),'Jede Rolle bringt ein eigenes Spezial und ein eigenes Finale mit.')
  for j,(name,job,move,end) in enumerate([
   ('Horst','Hausmeister','Rohrbruch','Land unter'),('Dagmar','Datenschutz','DSGVO-Tornado','Löschfrist'),('Bernd','Betriebsrat','Zwangspause','Streik'),('Karin','Kantine','Currywurst-Regen','Großküche'),('Pascal','Praktikum','Fehlerhafte Kopie','Kopierschwarm'),
   ('Siggi','Werkschutz','Zutritt verweigert','Sperrzone'),('Bodo','Buchhaltung','Kostenexplosion','Kassensturz'),('Petra','Personal','Abmahnungswelle','Kündigungswelle'),('Fred','Transport','Expresszustellung','Eilfracht'),('Kevin','Digitalisierung','Automatisierung','KI-Übernahme')][start-11:start-6]):
@@ -434,7 +434,7 @@ for start in (11,16):
   box(25,y,430,97,K if j%2==0 else B);image('f'+str(start+j),37,y+1,100)
   txt(name.upper(),153,y+12,23,'T',Y);txt(job,433,y+19,12,'H',G,153,'r')
   txt('Spezial   /   '+move,153,y+46,12,'B',P);txt('Finale    /   '+end,153,y+68,12,'B',P)
-page('12   /   Version 1.5.3','Zwölf Schauplätze','F3 für eigene Bühnen. Mit T testest du deinen Entwurf und mit Esc kehrst du zurück.')
+page('12   /   Version 1.6.0','Zwölf Schauplätze','F3 für eigene Bühnen. Mit T testest du deinen Entwurf und mit Esc kehrst du zurück.')
 for i,name in enumerate(['Großraumbüro','Kantine','Parkplatz','Dachterrasse','Personalabteilung','Aufzug','Förderbandzentrum','Weihnachtsfeier','Homeoffice','TATARUS-Labor','Serverfarm','Geschäftsführung']):
  x=26+146*(i%3);y=113+i//3*106
  shot('arena'+str(i+7),x,y,134);txt(name,x+67,y+80,10.6,'B',K,137,'c')
@@ -1216,6 +1216,28 @@ for k,effect in enumerate(cityEffects):
  plain.append(str(n)+'   '+places[k]+'   /   '+tasks[k])
  prose(effect)
 assert n==610,n
+chapters=[s.split('|') for s in (root/'Handbuch/konzern160.txt').read_text('utf8').splitlines() if s]
+assert len(chapters)==21
+games=[s.strip('|').split('|') for s in (root/'docs/Personal160.md').read_text('utf8').split('## Zehn Minispiele')[1].splitlines() if s.startswith('| ')][1:]
+assert len(games)==10
+for name,instructions,bonus in games:
+ chapters.append([name.strip(),instructions.strip(),'Mit Enter selbst starten oder mit F6 die CPU übernehmen lassen. Fünf Treffer in 35 Sekunden bringen den Bonus. Drei Fehler beenden die Runde.','Gewinn bei Erfolg   /   '+bonus.strip()])
+page('Konzern 1.6.0','Die Konzernzentrale','B in der Firmenleitung oder im Beobachtermodus öffnet die Zentrale.')
+plain.append('KONZERNZENTRALE   /   1.6.0')
+for i,(title,first,second,tip) in enumerate(chapters):
+ entry(title,612+i,25+(i//16)*219,105+(i%16)*33,211,'',30)
+ plain.append(str(612+i)+'   '+title)
+image('f10',332,602,28)
+for i,(title,first,second,tip) in enumerate(chapters):
+ page('Konzern 1.6.0',title,'Q und E wechseln die Seite. Esc führt zurück. Für die Übersicht unten auf Konzern klicken.')
+ shot('konzern'+(str(i) if i<20 else 'Welt' if i==20 else 'spiel'+str(i-21)))
+ row(1,362,'So geht es',first,4)
+ row(2,456,'Am Zug',second,4)
+ note(tip,549,78)
+ txt('KONZERN   /   611',175,13,9,'H',K,65,'c');link(611,141,8,66,21)
+ plain.append(str(n)+'   '+title)
+ for s in (first,second,tip):prose(s)
+assert n==642,n
 prefix=(root/'Spielanleitung.txt').read_text('utf8').split('\nPRAXISHANDBUCH UND REGISTER\n',1)[0].rstrip()
 (out.parent/'Spielanleitung.txt').write_bytes((prefix+'\n\n'+'\n'.join(plain)+'\n').encode('utf8'))
 c.save()

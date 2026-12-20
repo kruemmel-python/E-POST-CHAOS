@@ -5,6 +5,8 @@ string unit(double d,string suffix=""){
     return string(value)+suffix;
 }
 void extraDraw(){
+    if(board::open){board::draw();return;}
+    if(panel==44||panel==45||panel==48){stripe(38,661,285,45,0x195060);label("B    Konzernzentrale",180,683,19,gold,1);}
     auto& d=data;
     constexpr C mint=0x5ef2c1,navy=0x19314d,blue=0x253e59;
     auto caption=[](string s){label(s,640,618,19,gold,1,0,1190);};

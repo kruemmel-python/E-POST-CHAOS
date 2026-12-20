@@ -48,7 +48,7 @@ void extras(){
             }
         }else{
             envelope(mid,281,73,j?gold:milk);
-            label(j?"1.5.3":"E-POST",mid,366,24,gold);
+            label(j?"1.6.0":"E-POST",mid,366,24,gold);
             label(j?ranks[rank()]:"CHAOS",mid,399,19,milk,1,0,wings-28);
         }
     }

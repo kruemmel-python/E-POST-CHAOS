@@ -225,6 +225,29 @@ int main(){
         hub::campus::room(place);hub::campus::actorId=(place+40)%100;
         screen("stadt"+to_string(place));
     }
+    namespace ca=hub::campus;
+    namespace b=hub::campus::board;
+    hub::open(45);
+    ca::data.budget=2249197;ca::data.morale=39;ca::data.stock=0;ca::data.staff=100;
+    b::show();
+    for(int j=0;j<12;j++)b::action(14,j,1);
+    for(int id=0;id<20;id++){
+        if(id==15){
+            ca::data.staff=20;ca::data.budget=15313039;ca::data.morale=73;
+            ca::economy::state.strategy=5;
+            for(int j=0;j<12;j++){
+                ca::build160::state.level[j]=j==0?7:j==1?5:4;
+                ca::build160::state.wear[j]=100;
+            }
+            ca::roster::plan(true);ca::roster::service();
+        }
+        b::selectPage(id);wipe();ca::extraDraw();save("konzern"+to_string(id));
+        if(id==5){b::mapView=true;wipe();ca::extraDraw();save("konzernWelt");}
+    }
+    for(int j=0;j<10;j++){
+        ca::games160::start(j,false);wipe();ca::extraDraw();save("konzernspiel"+to_string(j));
+    }
+    b::close();
     leben::close();
     clearText();SDL_DestroyRenderer(r);SDL_DestroySurface(paper);SDL_Quit();
 }

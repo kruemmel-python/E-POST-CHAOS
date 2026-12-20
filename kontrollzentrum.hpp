@@ -38,6 +38,8 @@ static_assert(std::size(tools)==30);
 const char* groups[]={"Effekte","Firmenwelt","Personal","Kampftest","Diagnose"};
 struct Backup {
     firm::Ledger ledger=data;
+    board::Snapshot holdings{economy::state,people::state,build160::state,board::progress};
+    MoraleReport morale=moraleReport;
     Workday workforce=world;
     decltype(diary) journal=diary;
     decltype(history) news=history;
@@ -48,7 +50,10 @@ struct Backup {
     float px=x,py=y,timer=minute,elapsed=clock,acc=worldAccumulator,next=saveAt,delay=wait,lift=travel,untilNews=bulletinAt;
     Backup(){std::copy_n(employees,castSize,staff.begin());}
     void restore(){
+        economy::state=holdings.money;people::state=holdings.staff;build160::state=holdings.land;board::progress=holdings.game;
+        moraleReport=morale;
         data=ledger;world=workforce;diary=journal;history=news;std::copy_n(staff.begin(),castSize,employees);
+        roster::plan();
         actorId=person;coffee=drink;parcel=post;focus=following;destination=path;tourStop=station;pose=stance;
         speed=daySpeed;bulletins=bull;car=vehicle;autoWalk=walking;map=plan;dirty=changed;writing=write;
         x=px;y=py;minute=timer;clock=elapsed;worldAccumulator=acc;saveAt=next;wait=delay;travel=lift;bulletinAt=untilNews;
@@ -192,8 +197,14 @@ void exportFiles(){
         file<<k+1<<","<<employees[k].room+1<<","<<c.aim+1<<","<<c.task<<","<<employees[k].need<<","<<m.steps<<","<<m.pulse<<","<<m.respiration<<","<<m.oxygen<<","<<m.distress<<","<<m.initiative<<","<<m.caution<<","<<m.forecast<<","<<m.spikes<<","<<m.synapses<<","<<m.interactions<<"\n";
     }
     for(auto i=entries.rbegin();i!=entries.rend();++i)log<<*i<<"\n";
-    log.close();file.close();
-    if(log&&file)logLine("KR-Messwerte.csv und KR-Protokoll.txt im Profil gespeichert.");
+    std::ofstream company(dir/"KR-Konzern.csv");
+    company<<"day,minutes,cash,debt,arrears,morale,stock,shipments,strategy,pressure,contracts,sites,staff,rank,trust,skill\n";
+    for(int k=0;k<100;k++){
+        auto& e=economy::state;auto& p=people::state.staff[k];
+        company<<data.elapsedDays<<","<<data.minutes<<","<<data.budget<<","<<e.debt<<","<<e.arrears<<","<<data.morale<<","<<data.stock<<","<<data.output<<","<<e.strategy<<","<<people::state.pressure<<","<<e.wins<<","<<std::popcount(unsigned(e.sites))<<","<<k+1<<","<<p.rank<<","<<p.trust<<","<<p.skill<<"\n";
+    }
+    company.close();log.close();file.close();
+    if(log&&file&&company)logLine("KR-Messwerte.csv, KR-Konzern.csv und KR-Protokoll.txt gespeichert.");
     else logLine("Export fehlgeschlagen. Prüfe den Profilordner.",true);
 }
 void execute(int id,int value=-1){

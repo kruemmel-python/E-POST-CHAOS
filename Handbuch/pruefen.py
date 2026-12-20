@@ -8,7 +8,7 @@ root = Path(__file__).resolve().parents[1]
 pdf = Path(sys.argv[1]) if len(sys.argv)>1 else root/'output/pdf/Spielanleitung.pdf'
 book = PdfReader(pdf, strict=True)
 plain = pdf.with_suffix('.txt').read_text('utf8')
-assert len(book.pages)==len(book.outline)==610
+assert len(book.pages)==len(book.outline)==642
 ids = {p.indirect_reference.idnum:i for i,p in enumerate(book.pages,1)}
 def values(file, symbol):
     body = (root/file).read_text('utf8').split(symbol+'[]={',1)[1].split('};',1)[0]
@@ -27,11 +27,11 @@ for i,p in enumerate(book.pages,1):
         assert 0<=x<u<=480 and 0<=y<v<=679,(i,a)
         links[i].append(ids[a['/Dest'][0].idnum])
     assert 355 in links[i] and 2 in links[i],i
-    if 1<i<610:
+    if 1<i<642:
         assert i+1 in links[i],i
     if 360<=i<=540 or i>=571:
         assert p['/Resources'].get('/XObject'),i
-assert set(range(1,611))-{1} <= set(sum(links.values(),[]))
+assert set(range(1,643))-{1} <= set(sum(links.values(),[]))
 roles = values('figuren.hpp','roles')
 gear = values('atelier.hpp','tools')
 finals = values('figuren.hpp','finals')
@@ -56,4 +56,7 @@ for n,count,first in [(356,16,360),(357,20,376),(358,20,396),(359,20,416)]:
     assert set(range(first,first+count))<=set(links[n])
 for i,name in enumerate(values('modidaten.hpp','sportNames')):
     assert clean(name) in pages[364+i],name
+assert set(range(612,643))<=set(links[611])
+for i in range(612,643): assert 611 in links[i]
+for i,title in enumerate(values('vorstand160.hpp','tabs')): assert clean(title) in pages[612+i]
 print(len(pages),'Seiten,',sum(map(len,links.values())),'interne Links, 100 Personalakten, 300 Registereinträge und 76 Praxisanleitungen geprüft.')

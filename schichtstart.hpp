@@ -178,6 +178,6 @@ void draw(){
         stripe(625,266,605,91,ink);label(caption,927,310,24,gold,1,0,551);
     }
     label("F10   Rundgang",904,690,18,gold,1);
-    label("E-POST   /   1.5.3",1167,690,18,mint,1);
+    label("E-POST   /   1.6.0",1167,690,18,mint,1);
 }
 }

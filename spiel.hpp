@@ -140,6 +140,13 @@ void padChange(SDL_JoystickID id,bool add){
     if(add)for(auto& pad:pads)if(!pad){pad=SDL_OpenGamepad(id);return;}
 }
 SDL_Keycode mapped(int id){
+    if(scene==Lobby&&(hub::panel==44||hub::panel==45||hub::panel==48)&&!settings::visible){
+        if(id==SDL_GAMEPAD_BUTTON_LEFT_STICK)return SDLK_B;
+        if(hub::campus::board::open){
+            if(id==SDL_GAMEPAD_BUTTON_LEFT_SHOULDER)return SDLK_Q;
+            if(id==SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER)return SDLK_E;
+        }
+    }
     if(portal::visible||hub::panel>=22||modi::visible||atelier::visible){
         if(id==SDL_GAMEPAD_BUTTON_BACK)return SDLK_ESCAPE;
         if(id==SDL_GAMEPAD_BUTTON_NORTH)return atelier::visible?SDLK_F2:SDLK_F6;
@@ -306,6 +313,8 @@ int play(){
                 case SDL_EVENT_MOUSE_WHEEL:
                     if(settings::visible&&settings::choice>=0&&e.wheel.y!=0)
                         settings::key(e.wheel.y>0?SDLK_UP:SDLK_DOWN);
+                    else if(scene==Lobby&&hub::campus::board::open&&!settings::visible&&e.wheel.y!=0)
+                        hub::key(e.wheel.y>0?SDLK_UP:SDLK_DOWN);
                     break;
                 case SDL_EVENT_MOUSE_BUTTON_UP:hub::editor::drag=0;hub::director::drag=false;break;
                 case SDL_EVENT_MOUSE_MOTION:

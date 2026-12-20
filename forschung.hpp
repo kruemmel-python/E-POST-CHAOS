@@ -5,7 +5,9 @@ namespace technique {
 // itself would silently change weight, team bookkeeping and unlocks.
 void launch(int i,int k){
     auto& f=p[i];f.move=k>=64?k+70:k>=48?k+54:k>=33?k+31:2+k+(k>=4)+2*(k>=11)+6*(k>=21);
-    f.attack=21;f.cd=52;f.mask=0;
+    // Keep the 21-frame attack and projectile paths intact. Re-aiming a
+    // single lens saves 0.2 s, reloading the two shelves costs 0.2 s.
+    f.attack=21;f.cd=k==80?40:k==89?64:52;f.mask=0;
     auto shot=[&](float h,float vx,float vy,int kind){shots.push_back({f.x,f.y-h,vx,vy,i,pathSpec[k].life,kind});};
     switch(k){
         case 0:f.vx=f.face*680;f.attack=15;break;

@@ -4,20 +4,20 @@
 
 <p align="center">
   <strong>Plattformkampf für vier Personen · Großkampf für bis zu acht PCs</strong><br>
-  Windows x64 · 1.5.3 · Deutsch &amp; Englisch · Lokal &amp; online
+  Windows x64 · 1.6.0 · Deutsch &amp; Englisch · Lokal &amp; online
 </p>
 
 <p align="center">
-  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.5.3/EPostChaos-1.5.3-Windows-x64.zip"><strong>Windows x64 · 1.5.3 herunterladen</strong></a> ·
-  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.5.3/EPostChaos-1.5.3-Developer.zip"><strong>Developer-ZIP · 1.5.3</strong></a> ·
-  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/tag/v1.5.3">Release 1.5.3</a> ·
-  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.5.3/Spielanleitung.pdf">Anleitung 1.5.3 (PDF)</a> ·
-  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.5.3/SHA256SUMS.txt">SHA-256</a> ·
+  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.6.0/EPostChaos-1.6.0-Windows-x64.zip"><strong>Windows x64 · 1.6.0 herunterladen</strong></a> ·
+  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.6.0/EPostChaos-1.6.0-Developer.zip"><strong>Developer-ZIP · 1.6.0</strong></a> ·
+  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/tag/v1.6.0">Release 1.6.0</a> ·
+  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.6.0/Spielanleitung.pdf">Anleitung 1.6.0 (PDF)</a> ·
+  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.6.0/SHA256SUMS.txt">SHA-256</a> ·
   <a href="./docs/Mehrspieler.md">Mehrspieler &amp; Headset</a> ·
   <a href="./Labor/README.md">Prüfstand</a>
 </p>
 
-[100 Figuren](docs/Figuren150.md) · [100 Spielmodi](docs/Modi150.md) · [Neurozentrum](docs/Leben150.md) · [Spielnetz](docs/Mehrspieler.md) · [Anleitung 1.5.3](Spielanleitung.pdf) · [Prüfbericht](docs/Abnahme153.md)
+[100 Figuren](docs/Figuren150.md) · [100 Spielmodi](docs/Modi150.md) · [Neurozentrum](docs/Leben150.md) · [Spielnetz](docs/Mehrspieler.md) · [Anleitung 1.6.0](Spielanleitung.pdf) · [Prüfbericht](docs/Abnahme160.md)
 
 Kaffee-Klaus setzt zum Koffein-Sprint an. Kerstins Brief trifft dich ein zweites Mal auf dem Rückweg. Und während du noch überlegst, wer den Papierstau behebt, wechselt das Förderband die Richtung.
 
@@ -27,13 +27,29 @@ In **E-POST CHAOS** treibst du mit jedem Treffer den Stress deiner Gegner hoch. 
 | :---: | :---: |
 | [![Vier Figuren kämpfen über dem Förderband. Unten stehen Stress und übrige Leben.](docs/images/kuvertierhalle.png)](docs/images/kuvertierhalle.png) | [![Zwei Spieler weichen dem Stempel des mechanischen Bürostuhls aus.](docs/images/chefvisite.png)](docs/images/chefvisite.png) |
 
+## Version 1.6.0 · Der Vorstand hat den Verstand verloren!
+
+Zwei Millionen Euro auf dem Konto und keine Bohne im Automaten? Drücke in **Firma sich selbst überlassen** oder **Firmenleitung** die Taste **B**. Die Konzernzentrale verbindet 100 persönliche Laufbahnen mit der Bilanz, dem Fuhrpark, der Bauverwaltung und sechs konkurrierenden Unternehmen. Mit **Q** und **E** wechselst du den Bereich. **F6** delegiert eines der zehn Bürospiele an die CPU.
+
+[Erste Schritte](docs/Konzern160.md) · [Investitionen und Aufträge](docs/Wirtschaft160.md) · [Campus](docs/Bau160.md) · [Personal und Minispiele](docs/Personal160.md) · [Gemeinsame Geschäftsführung](docs/Vorstand160.md) · [Handbuch ab Seite 611](Spielanleitung.pdf#page=611) · [Balance](docs/Balance160.md) · [Prüfbericht 1.6.0](docs/Abnahme160.md)
+
+| [Lagebericht](docs/images/lagebericht160.png) | [Campus und Schichtbesetzung](docs/images/campus160.png) |
+| :---: | :---: |
+| [![Lagebericht mit Moralziel, Kaffeevorrat und Firmenwert](docs/images/lagebericht160.png)](docs/images/lagebericht160.png) | [![Campus mit zwölf Gebäuden und 26 besetzten Stellen](docs/images/campus160.png)](docs/images/campus160.png) |
+
+**So kommt der Campus wieder in Gang.** Wähle unter **Autonomie** eine der sieben aktiven Strategien. Nach einem Ausbau und alle 30 Firmenminuten besetzt die Firma offene Stellen. Fehlen sechs Kräfte, kostet die Einstellung einmalig 2.100 € zuzüglich der laufenden Löhne. Mit **Wartung an** werden Gebäude ab 90 % Verschleiß repariert. Reserve, Tageslimit und Einzelgrenze gelten für beides.
+
+**Vor dem ersten Start** die Windows-ZIP vollständig entpacken und `EPostChaos.exe` öffnen. Das Handbuch erklärt die Zentrale ab [Seite 611](Spielanleitung.pdf#page=611). Für die gemeinsame Geschäftsführung gibt es einen [separaten Browserdienst](docs/Vorstand160.md). Für lokale Partien genügt das Spiel.
+
+**Prüfstand 1.6.0** · 847 integrierte Prüfungen und 1.927 Konzernprüfungen bestanden. Bernd gewinnt im direkten KI-Duell inzwischen 36,19 % der Kämpfe gegen Lothar. Der Vorteil für Lothar bleibt messbar. Umfang und Grenzen der Tests stehen im [Prüfbericht](docs/Abnahme160.md).
+
 ## Version 1.5.3 · Faire Würfe und zwei Montage
 
 Im Startmenü führen **1** zur lokalen Runde, **2** zur Kampagne und **3** zu Ritas Testkopie. In der Montagsschleife zählt die Summe beider Minuten. Die Wurf-KI berücksichtigt Figur und Versuch. Torfahrten und Treffer werden auch im letzten Schritt des Zehnkampfs gewertet.
 
 [Neuerungen](docs/Neuerungen153.md) · [Meisterziele](docs/Meister153.tsv) · [Abnahme und offene Prüfungen](docs/Abnahme153.md)
 
-**Online spielen** · Alle PCs brauchen Version 1.5.3 mit Protokoll 14. Erstellt nach dem Update eine neue Einladung.
+**Online spielen** · Alle PCs brauchen dieselbe Spielversion mit Protokoll 14. Erstellt nach dem Update eine neue Einladung.
 
 **Prüfstand** · Die Windows-Version bestand 847 integrierte Tests. Für die KI wurden 89.104 Duelle und 2.400 Viererrunden ausgewertet. Der vierstündige Mischbetrieb, die Balanceanalyse für Bernd und Lothar und einzelne Praxisprüfungen stehen noch aus.
 
@@ -237,13 +253,13 @@ Bei Solo-Einsätzen, Firmenpokal und reinen Computerpartien schauen die Gäste z
 
 ## Handbuch und Entwicklung
 
-**[Developer-ZIP 1.5.3 herunterladen](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.5.3/EPostChaos-1.5.3-Developer.zip)** · 8,06 MB
+**[Developer-ZIP 1.6.0 herunterladen](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.6.0/EPostChaos-1.6.0-Developer.zip)** · 8,11 MB
 
 Das bereinigte Quellpaket enthält das KR-Projekt, TATARUS, die Serverquellen, die Musikbank und den Handbuchgenerator. Entpacke die ZIP und öffne `EPostChaos/EPostChaos.krproject` in der KR Compiler IDE. Die beiliegende `README.md` erklärt die Voraussetzungen und den ersten Build.
 
-SHA-256 der Developer-ZIP · `58f36b1ff5d3db9a6523140604114d5802d32a042b65c68b32fc6ce8779d2a97`
+SHA-256 der Developer-ZIP · `73b9d7d0e9ec2cff43263311f1ba67a6215e94a9ae4cfeebcf67eaabb6f8b02f`
 
-- **[Bebildertes Handbuch](Spielanleitung.pdf)** · 610 Seiten mit [Wegweiser](Spielanleitung.pdf#page=355), [Sportarten](Spielanleitung.pdf#page=356), [100 Personalakten](Spielanleitung.pdf#page=436) und Registern für alle Modi, Arenen und Campusorte. Im Spiel öffnest du es mit <kbd>F8</kbd>. Eine [Textfassung](Spielanleitung.txt) liegt ebenfalls bei.
+- **[Bebildertes Handbuch](Spielanleitung.pdf)** · 642 Seiten mit [Wegweiser](Spielanleitung.pdf#page=355), [Sportarten](Spielanleitung.pdf#page=356), [100 Personalakten](Spielanleitung.pdf#page=436) und Registern für alle Modi, Arenen und Campusorte. Im Spiel öffnest du es mit <kbd>F8</kbd>. Eine [Textfassung](Spielanleitung.txt) liegt ebenfalls bei.
 - **[Projekt bauen und testen](docs/Entwicklung.md)** · KR Compiler IDE, C++20, Rust und SDL3. Der Leitfaden beschreibt den Windows-Build, die Tests und die Erzeugung des Handbuchs.
 
 ## Entwickler

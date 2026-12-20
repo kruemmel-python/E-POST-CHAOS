@@ -1,5 +1,19 @@
 # Windows-Abnahme
 
+## Abnahme 1.6.0
+
+[Prüfbericht](../docs/Abnahme160.md) · [Konzern](Konzern160.ps1) · [Balance](../docs/Balance160.md) · [Browserrollen](Verbund160.py)
+
+Nach dem KR-Build im Projektordner startet PowerShell 7 die Konzernprüfung mit drei lokalen HTTP-Rollen.
+
+```powershell
+$env:EPOST_PYTHON = 'python'
+./Labor/Konzern160.ps1
+python Online/Vorstandtest.py
+```
+
+Der Prüfstand legt einen eigenen Ordner unter `tmp` an. Für die zusätzliche Profilprobe setzt du `EPOST_CAMPUS_FIXTURE` auf einen Ordner mit Kopien von `Firma.txt` und `Konzern160.bin`. Der Aufruf `./Labor/Konzern160.ps1 -Job CampusProfil160` prüft die Besetzung nach 30 Firmenminuten und erneutem Laden. Verwende ein Profil mit ausgebautem Campus und genügend Budget für die offenen Stellen.
+
 ## Abnahme 1.5.3
 
 [Prüfbericht und Aufrufe](../docs/Abnahme153.md) · [Messwerte](Ergebnisse153) · [Windows](Abnahme153.ps1) · [Linux und WSL](Abnahme153.sh)
@@ -26,6 +40,20 @@ Die Spielversion erzeugt keine synthetische Sprache. Die optionale Sprachprobe [
 
 ## Windows-Abnahme
 
+## Abnahme 1.6.0
+
+[Prüfbericht](../docs/Abnahme160.md) · [Konzern](Konzern160.ps1) · [Balance](../docs/Balance160.md) · [Browserrollen](Verbund160.py)
+
+Nach dem KR-Build im Projektordner startet PowerShell 7 die Konzernprüfung mit drei lokalen HTTP-Rollen.
+
+```powershell
+$env:EPOST_PYTHON = 'python'
+./Labor/Konzern160.ps1
+python Online/Vorstandtest.py
+```
+
+Der Prüfstand legt einen eigenen Ordner unter `tmp` an. Für die zusätzliche Profilprobe setzt du `EPOST_CAMPUS_FIXTURE` auf einen Ordner mit Kopien von `Firma.txt` und `Konzern160.bin`. Der Aufruf `./Labor/Konzern160.ps1 -Job CampusProfil160` prüft die Besetzung nach 30 Firmenminuten und erneutem Laden. Verwende ein Profil mit ausgebautem Campus und genügend Budget für die offenen Stellen.
+
 ## Abnahme 1.5.3
 
 [Prüfbericht und Aufrufe](../docs/Abnahme153.md) · [Messwerte](Ergebnisse153) · [Windows](Abnahme153.ps1) · [Linux und WSL](Abnahme153.sh)
@@ -44,6 +72,20 @@ Der [Abnahmebericht](../docs/Abnahme140.md) beschreibt die tatsächlich durchgef
 
 ## Windows-Abnahme
 
+## Abnahme 1.6.0
+
+[Prüfbericht](../docs/Abnahme160.md) · [Konzern](Konzern160.ps1) · [Balance](../docs/Balance160.md) · [Browserrollen](Verbund160.py)
+
+Nach dem KR-Build im Projektordner startet PowerShell 7 die Konzernprüfung mit drei lokalen HTTP-Rollen.
+
+```powershell
+$env:EPOST_PYTHON = 'python'
+./Labor/Konzern160.ps1
+python Online/Vorstandtest.py
+```
+
+Der Prüfstand legt einen eigenen Ordner unter `tmp` an. Für die zusätzliche Profilprobe setzt du `EPOST_CAMPUS_FIXTURE` auf einen Ordner mit Kopien von `Firma.txt` und `Konzern160.bin`. Der Aufruf `./Labor/Konzern160.ps1 -Job CampusProfil160` prüft die Besetzung nach 30 Firmenminuten und erneutem Laden. Verwende ein Profil mit ausgebautem Campus und genügend Budget für die offenen Stellen.
+
 ## Abnahme 1.5.3
 
 [Prüfbericht und Aufrufe](../docs/Abnahme153.md) · [Messwerte](Ergebnisse153) · [Windows](Abnahme153.ps1) · [Linux und WSL](Abnahme153.sh)
@@ -61,6 +103,20 @@ Der Ablauf erstellt einen neuen Ordner, prüft das Spiel, ältere Profile, die M
 ## Archiv der Prüfungen
 
 ### Windows-Abnahme
+
+## Abnahme 1.6.0
+
+[Prüfbericht](../docs/Abnahme160.md) · [Konzern](Konzern160.ps1) · [Balance](../docs/Balance160.md) · [Browserrollen](Verbund160.py)
+
+Nach dem KR-Build im Projektordner startet PowerShell 7 die Konzernprüfung mit drei lokalen HTTP-Rollen.
+
+```powershell
+$env:EPOST_PYTHON = 'python'
+./Labor/Konzern160.ps1
+python Online/Vorstandtest.py
+```
+
+Der Prüfstand legt einen eigenen Ordner unter `tmp` an. Für die zusätzliche Profilprobe setzt du `EPOST_CAMPUS_FIXTURE` auf einen Ordner mit Kopien von `Firma.txt` und `Konzern160.bin`. Der Aufruf `./Labor/Konzern160.ps1 -Job CampusProfil160` prüft die Besetzung nach 30 Firmenminuten und erneutem Laden. Verwende ein Profil mit ausgebautem Campus und genügend Budget für die offenen Stellen.
 
 ## Abnahme 1.5.3
 
@@ -83,6 +139,20 @@ Der Lauf legt ein neues Verzeichnis in `Ergebnis` an. Die Standardprüfung baut 
 Die Abschnitte ab hier dokumentieren die historischen Prüfungen der Vorgängerversion.
 
 ## Windows-Abnahme
+
+## Abnahme 1.6.0
+
+[Prüfbericht](../docs/Abnahme160.md) · [Konzern](Konzern160.ps1) · [Balance](../docs/Balance160.md) · [Browserrollen](Verbund160.py)
+
+Nach dem KR-Build im Projektordner startet PowerShell 7 die Konzernprüfung mit drei lokalen HTTP-Rollen.
+
+```powershell
+$env:EPOST_PYTHON = 'python'
+./Labor/Konzern160.ps1
+python Online/Vorstandtest.py
+```
+
+Der Prüfstand legt einen eigenen Ordner unter `tmp` an. Für die zusätzliche Profilprobe setzt du `EPOST_CAMPUS_FIXTURE` auf einen Ordner mit Kopien von `Firma.txt` und `Konzern160.bin`. Der Aufruf `./Labor/Konzern160.ps1 -Job CampusProfil160` prüft die Besetzung nach 30 Firmenminuten und erneutem Laden. Verwende ein Profil mit ausgebautem Campus und genügend Budget für die offenen Stellen.
 
 ## Abnahme 1.5.3
 

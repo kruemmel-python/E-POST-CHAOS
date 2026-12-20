@@ -67,6 +67,15 @@ string finishSport(int result){
         text=(title?"Pokal gewonnen!   ":"Saison beendet   ")+to_string(club.points)+" / 36";
         ++club.season;club.games=club.points=0;
     }
+    if(discipline==11&&!firm::testing&&!online::inRoom()&&!board::protectedFile){
+        auto& e=economy::state;
+        for(int i:{2,3,4})if(e.fleet[i]&&e.wear[i]<100){
+            e.wear[i]=min(100,e.wear[i]+(result==0?4:12));
+            if(result==0)economy::post(8,3500);
+            text+=result==0?"   /   Werbung +3.500 €":"   /   Fahrzeugverschleiß +12";
+            dirty=true;save();break;
+        }
+    }
     saveClub();return text;
 }
 const char* shows[]={"Geisterstunde","Guten Morgen","Frühschicht","Klaus kocht Kaffee","Produktion live","Kantinenfunk","Ralf erklärt","Feierabend!","Firmenliga","K. o. des Tages","Das große Turnier","Nachtschicht"};

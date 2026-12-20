@@ -58,7 +58,12 @@ void planShift(int k){
     if(k==3&&h>=18&&h<22){choose(DutyVisit,data.roomId,7);return;}
     choose(DutyWork,assigned,12+int(role.drive*9));
 }
-int schedule(int k){planShift(k);return world.crew[k].aim;}
+int schedule(int k){
+    planShift(k);
+    auto& role=world.crew[k];
+    if(role.task==DutyWork)role.aim=roster::workplace(k,role.aim);
+    return people::destination(k,role.aim);
+}
 string duty(int k){
     auto& c=world.crew[k];
     return employees[k].room!=c.aim?string("→ ")+names[c.aim]:string(activity[c.task]);

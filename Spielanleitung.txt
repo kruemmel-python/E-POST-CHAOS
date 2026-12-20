@@ -1,5 +1,5 @@
 E-POST CHAOS – Feierabend oder Eskalation!
-Windows x64 · Version 1.5.3
+Windows x64 · Version 1.6.0
 
 SCHNELL FINDEN   /   F8 öffnet die bebilderte Ausgabe
 Suche in dieser Datei mit Strg + F nach Namen, Spielmodus oder Ort.
@@ -8,12 +8,16 @@ PDF ab Seite 355   Wegweiser und praktische Anleitungen
 PDF ab Seite 436   Personen A bis Z, danach Einzelprofile ab Seite 441
 PDF ab Seite 541   Spielmodi, Arenen ab 551 und Campusorte ab 561
 
+KONZERNZENTRALE 1.6.0
+In der Firmenleitung oder im Beobachtermodus öffnet B die Konzernzentrale.
+Die neuen Bereiche stehen ab Seite 611. Mehr unter docs/Konzern160.md.
+
 NEU IN 1.5.3
 1 führt zur lokalen Runde, 2 zur Kampagne und 3 zu Ritas Testkopie.
 In der Montagsschleife zählt die Summe beider Läufe.
 Im Derby bedeutet +1 Treffer und +2 Torfahrt. Die Wertung umfasst
 den letzten Schritt jedes Abschnitts. Die neuen Meisterziele findest
-du bei den Personalakten. Für Online-Partien benötigen alle Version 1.5.3.
+du bei den Personalakten. Für Online-Partien benötigen alle Version 1.6.0.
 
 NEU IN 1.5.2   /   BÜRO-OLYMPIADE UND FIRMENMORAL
 
@@ -159,7 +163,7 @@ direkt zurück. KI-Partien sammeln keine Stempel.
 
 F5   ONLINE MIT BIS ZU ACHT SPIELPLÄTZEN UND 24 ZUSCHAUERN
 
-Alle verwenden Version 1.5.3. Der Host braucht eine erreichbare IPv4-Adresse
+Alle verwenden Version 1.6.0. Der Host braucht eine erreichbare IPv4-Adresse
 und TCP-Port 47931. Die Verbindung ist direkt mit TLS 1.3 geschützt. Verwende
 ein vertrauenswürdiges lokales Netz oder für Spiele über das Internet ein
 gemeinsames privates VPN. Es gibt keinen zentralen Server, keine Konten
@@ -3046,3 +3050,239 @@ Weitere Hinweise stehen auf Seite 163.
 610   Dachgarten   /   Gemüse ernten
 Die Ernte bringt bis zu drei Punkte Moral und zwei Vorratseinheiten. Beide
 Werte sind auf 100 begrenzt.
+KONZERNZENTRALE   /   1.6.0
+612   Finanzen
+613   Investieren
+614   Aufträge
+615   Fuhrpark
+616   Forschung
+617   Standorte
+618   Autonomie
+619   Konkurrenz
+620   Kaffee
+621   Personal
+622   Privatleben
+623   Betriebsrat
+624   Nachrichten
+625   Erfolge
+626   Bauverwaltung
+627   Campus
+628   Szenarien
+629   Mini-Spiele
+630   Lagebericht
+631   Teamleitung
+632   Weltkarte
+633   Bewerbungsgespräch
+634   Finanzamt-Finale
+635   Kaffee-Katastrophe
+636   Serverraum-Inferno
+637   Gabelstapler
+638   Meeting-Survival
+639   Inventur-Insanity
+640   Tarif-Terror
+641   Büro-Umbau
+642   Vorstand gegen Belegschaft
+612   Finanzen
+Prüfe Kasse und Rückstände. Die nächsten vier Zeilen zeigen das Ergebnis für
+1, 7, 30 und 365 Tage einschließlich des laufenden Tages.
+Rechts nimmt 50.000 € Kredit auf, links tilgt ihn. Mitternacht kostet 0,1 %
+Zinsen. Bei einer Sanierung geht eine Produktionslinie an die Gläubiger.
+Der Balkenverlauf unten links zeigt die letzten 30 Tage. Rot bedeutet
+Verlust.
+613   Investieren
+Wähle eine Anlage und lies die Betriebskosten je halbe Stunde. Enter kauft
+sie einmalig. Prüfe danach deine Rücklage.
+Ein Kaffeeautomat versorgt dich bei 20 oder weniger Portionen. Mit Automatik
+gilt auch die Einkaufsregel. Die Rösterei senkt den Preis.
+Die goldene Vorstandstoilette kostet 99.999 €. Für alle anderen sinkt die
+Moral um acht Punkte.
+614   Aufträge
+Starte mit Schief & Krumm. In 48 halben Stunden müssen 5.000 Pakete beim
+Kunden sein. Es läuft immer nur ein Großauftrag.
+Prüfe die letzte Zeile. Stau am Eingang verlangt mehr Sortierleistung. Bei
+voller Rampe helfen zusätzliche Fahrzeuge. Die erste Lieferung braucht vier
+Takte.
+Frist verpasst? Die Strafe beträgt zehn Prozent der Grundvergütung. Der Ruf
+sinkt ebenfalls.
+615   Fuhrpark
+Kaufe eine Fahrzeugklasse in den ersten zehn Zeilen. Die folgenden zehn
+Zeilen steigern die Leistung um je 25 Prozent pro Ausbaustufe.
+Weiter unten findest du Werkstatt und Fahrerauswahl. Links und rechts
+wechseln die Person. Initiative hilft beim Transport. Stress kann ihn
+bremsen.
+Wurde dein Fahrer abgeworben, bestimme einen Ersatz. Eine Kaskoversicherung
+reduziert Werkstattkosten.
+616   Forschung
+Wähle eines von acht Projekten. Ein laufendes Projekt belegt das Labor bis
+zum Abschluss. Die Wirkung siehst du unten im Fenster.
+Das Forschungszentrum halbiert die Dauer. Entwicklerkaffee beschleunigt das
+Projekt, solange noch Vorrat da ist.
+Erforsche Robotik, bevor du Lieferroboter kaufst. Sonst liefert der Roboter
+höchstens Ausreden.
+617   Standorte
+Kaufe eine Filiale mit Enter. Der Ertrag hängt von Wetter und Moral ab. Bei
+mieser Stimmung entstehen auch Verluste.
+Für Auslandsfilialen ist der Flughafen erforderlich. Für die Mondstation
+brauchst du das orbitale Paketzentrum.
+Leertaste zeigt die Weltkarte. Ein Klick auf eine Station wählt ihre Zeile
+aus.
+618   Autonomie
+Wähle mit links oder rechts zwischen manueller Leitung und sieben
+Strategien. Lege eine Mindestreserve und ein Tageslimit fest.
+Jede aktive Strategie besetzt Campusstellen nach dem Ausbau und alle 30
+Firmenminuten. Für jede zusätzliche Schichtkraft braucht sie 350 € und
+ausreichend Restbudget.
+Die Grenzen gelten für automatische Einkäufe. Gehälter, laufende Kosten und
+Strafen bleiben fällig.
+619   Konkurrenz
+Rechts kauft die gewählte Firma. Links schließt für 10.000 € eine
+Partnerschaft. Unter den Angeboten siehst du Kapital, Personal und
+Standorte.
+Bei weniger als 35 Prozent Moral und mindestens fünf Schichtkräften kann die
+Konkurrenz einen Kollegen für sieben Tage abwerben.
+Ein insolventer Konkurrent kann für 50.000 € als Tochter neu starten.
+620   Kaffee
+Wähle eine Mischung. Die unterste Zeile füllt den Vorrat auf. Der aktuelle
+Effekt steht unter der Auswahl.
+Espresso beschleunigt die Arbeit. Entwicklerkaffee hilft im Labor. Für
+knappe Kassen bietet sich der Vergleich der Nachfüllpreise an.
+Bei leerem Vorrat sinkt das Moralziel um 22 Punkte. Auch Millionäre müssen
+Bohnen bestellen.
+621   Personal
+Wähle oben mit links und rechts eine Person. Fortbildung erhöht das Können.
+Eine Beförderung kostet 500 € und setzt genügend Können voraus.
+Plane Urlaub, Schichten, Mentoren und Prämien. In der Zeile für
+Beschäftigung entlässt links die Person. Rechts stellt sie wieder ein.
+Die Schichtgröße änderst du separat in der bisherigen Firmenleitung über M.
+622   Privatleben
+Blättere in der ersten Zeile durch die Belegschaft. Vergleiche Guthaben,
+Sparziel und Anliegen mit den sechs letzten Erinnerungen.
+Die persönlichen Wünsche wechseln wöchentlich. Wer genug gespart hat, kauft
+bei Tageswechsel ein und besucht um 19 Uhr den passenden Ort.
+Ein Mentor kann die Entwicklung beschleunigen. Achte auf Belastung und
+Urlaubsanträge.
+623   Betriebsrat
+Lies den Streikdruck. Ab 50 Prozent gibt es eine Warnung. Ab 85 Prozent
+können unzufriedene Kollegen zeitweise ausfallen.
+Ein Tarifvertrag macht Kaffee gratis und schafft eine weitere Pause bis zum
+Limit. Eine Vermittlung hängt vom Vertrauen in die ausgewählte Person ab.
+Eine ignorierte Warnung erhöht den Druck um zehn Punkte.
+624   Nachrichten
+Blättere durch die letzten 16 Meldungen. Die Redaktion verarbeitet alle drei
+Firmenstunden die Lage im Betrieb.
+26 Anlässe und zehn Reaktionen ergeben 260 Kombinationen. Vergleiche die
+Auswirkungen mit den persönlichen Erinnerungen und der Bilanz.
+Eine Reparaturschulung kann bei einem Ausfall direkt helfen. Andernfalls
+wächst das Können.
+625   Erfolge
+Prüfe das Zeichen vor jedem Titel. Ein Plus kennzeichnet erreichte Ziele.
+Lies die jeweilige Bedingung unter der Liste.
+Die Firma prüft die elf Auszeichnungen alle 30 Firmenminuten. Für
+langfristige Ziele lohnt sich ein Blick auf die Automatik.
+Geld allein macht keinen guten Chef. Es reicht aber für den goldenen
+Toilettensitz.
+626   Bauverwaltung
+Wähle ein Gebäude. Enter kauft die nächste Stufe zum Grundpreis mal
+Zielstufe. Links wartet das Gebäude gegen Bezahlung.
+Plane je zwei angefangene Stufen eine Schichtkraft ein. Fehlen Personal oder
+Kapital, ruhen Zusatzleistungen. Mit Wartung an repariert die Automatik ab
+90 Prozent Verschleiß.
+Unter 20 Prozent Moral lässt sich zunächst nur das Betriebsratsbüro bauen.
+627   Campus
+Die zwölf Grundstücke entsprechen den Gebäuden der Bauverwaltung. Klicke ein
+Feld für die passende Zeile oder nutze die Pfeile.
+Bei 26 benötigten und 20 gebuchten Kräften kosten sechs neue Stellen 2.100 €
+plus laufenden Lohn. Unter Personal siehst du die automatische Zuteilung.
+Die Anzeige trennt Stellen und Schichtgröße. Die Figuren zeigen die
+tatsächliche Anwesenheit. Enter baut aus, Links wartet das Gebäude.
+628   Szenarien
+Wähle eines von elf Zielen. Die zweite Bestätigung startet es in der
+aktuellen Firma. Eine vorherige Profilsicherung ist sinnvoll.
+Das Ziel steht unter der Liste. Bei einem Wechsel bleiben Käufe und Schulden
+erhalten. Der Sanierer übernimmt 100.000 € zusätzliche Schulden.
+Gemeinsame Geschäftsführung benötigt Online/Vorstand.py. Hinweise stehen in
+docs/Vorstand160.md.
+629   Mini-Spiele
+Wähle ein Spiel und starte mit Enter oder delegiere mit F6. Die nächsten
+Übungsseiten erklären alle zehn Aufgaben.
+Für einen Bonus brauchst du fünf Treffer in 35 Sekunden. Der dritte Fehler
+beendet den Versuch. Esc führt zur Zentrale zurück.
+Wer vor dem Start pausiert, kann sich ohne Zeitdruck durch die Firmenbilanz
+ganz auf die Runde konzentrieren.
+630   Lagebericht
+Öffne mit B aus der Firmenleitung oder dem Beobachtermodus. Q und E
+blättern. Mit den Pfeilen und Enter öffnest du die passende Abteilung.
+Leertaste pausiert die Firma. F6 ändert das Tempo. Die Zahlen bei Lohn und
+Pausen zeigen ihren Einfluss auf das Moralziel.
+Für die bisherige Firmenleitung schließe die Zentrale und drücke M. Am
+Gamepad öffnet der linke Stick die Zentrale.
+631   Teamleitung
+Wähle pro Team die Leitung, ein Tageslimit und die Freigabe. Die IT kümmert
+sich um Störungen, die Logistik um Kaffee.
+Personal schafft bei Bedarf Pausen. Forschung steigert den Forschungsstand.
+Alle vier beachten die Reserve. Die Budgets gelten bis Mitternacht.
+Abwesende Kollegen können nichts bewilligen. Prüfe bei Stillstand auch
+Urlaub und Schichtzeiten.
+632   Weltkarte
+Drücke auf der Standortseite die Leertaste. Die Karte verbindet elf mögliche
+Niederlassungen und zeigt den Ausbau der Firma.
+Wähle einen Standort mit der Maus oder den Pfeilen. Ein Klick bringt dich
+zurück zur Liste. Prüfe vor dem Kauf die Voraussetzungen.
+Für die Mondstation gibt es keine Pendlerpauschale.
+633   Bewerbungsgespräch
+Vergleiche die drei Werte für die gesuchte Eigenschaft. Wähle den höchsten
+mit links oder rechts und Enter oder per Klick. Gleichstand zählt.
+Mit Enter selbst starten oder mit F6 die CPU übernehmen lassen. Fünf Treffer
+in 35 Sekunden bringen den Bonus. Drei Fehler beenden die Runde.
+Gewinn bei Erfolg   /   Vertrauen der ausgewählten Person +10
+634   Finanzamt-Finale
+Multipliziere Stückzahl und Einzelpreis. Wähle den passenden Beleg.
+Mit Enter selbst starten oder mit F6 die CPU übernehmen lassen. Fünf Treffer
+in 35 Sekunden bringen den Bonus. Drei Fehler beenden die Runde.
+Gewinn bei Erfolg   /   2.500 €
+635   Kaffee-Katastrophe
+Klicke erst Kaffee, dann Müde. Alternativ bewege den gelben Rahmen mit den
+Pfeilen und bestätige jeweils mit Enter.
+Mit Enter selbst starten oder mit F6 die CPU übernehmen lassen. Fünf Treffer
+in 35 Sekunden bringen den Bonus. Drei Fehler beenden die Runde.
+Gewinn bei Erfolg   /   35 Portionen
+636   Serverraum-Inferno
+Finde 120 °C und bestätige innerhalb von 3,5 Sekunden.
+Mit Enter selbst starten oder mit F6 die CPU übernehmen lassen. Fünf Treffer
+in 35 Sekunden bringen den Bonus. Drei Fehler beenden die Runde.
+Gewinn bei Erfolg   /   Bis zu drei Reparaturen
+637   Gabelstapler
+Fahre in Einzelschritten zum Paket, lade mit Enter, fahre zur Rampe und lade
+ab. Meide Öl. Mit der Maus klickst du auf Nachbarfelder und zum Laden auf
+das eigene Feld.
+Mit Enter selbst starten oder mit F6 die CPU übernehmen lassen. Fünf Treffer
+in 35 Sekunden bringen den Bonus. Drei Fehler beenden die Runde.
+Gewinn bei Erfolg   /   2.500 €
+638   Meeting-Survival
+Warte auf Grün. Drücke Enter oder Leertaste oder klicke innerhalb von 0,72
+Sekunden.
+Mit Enter selbst starten oder mit F6 die CPU übernehmen lassen. Fünf Treffer
+in 35 Sekunden bringen den Bonus. Drei Fehler beenden die Runde.
+Gewinn bei Erfolg   /   Moral +8
+639   Inventur-Insanity
+Ziehe die gelieferte Menge von der Bestellung ab und wähle den Fehlbestand.
+Mit Enter selbst starten oder mit F6 die CPU übernehmen lassen. Fünf Treffer
+in 35 Sekunden bringen den Bonus. Drei Fehler beenden die Runde.
+Gewinn bei Erfolg   /   2.500 €
+640   Tarif-Terror
+Wähle den Betrag zwischen den genannten Grenzen.
+Mit Enter selbst starten oder mit F6 die CPU übernehmen lassen. Fünf Treffer
+in 35 Sekunden bringen den Bonus. Drei Fehler beenden die Runde.
+Gewinn bei Erfolg   /   Streikdruck −15
+641   Büro-Umbau
+Wähle ein freies Feld unmittelbar neben, über oder unter der Steckdose.
+Diagonal reicht das Kabel nicht.
+Mit Enter selbst starten oder mit F6 die CPU übernehmen lassen. Fünf Treffer
+in 35 Sekunden bringen den Bonus. Drei Fehler beenden die Runde.
+Gewinn bei Erfolg   /   Moral +8
+642   Vorstand gegen Belegschaft
+Kontere erst bei Grün mit Enter, Leertaste oder Klick. Das Zeitfenster
+beträgt 0,48 Sekunden.
+Mit Enter selbst starten oder mit F6 die CPU übernehmen lassen. Fünf Treffer
+in 35 Sekunden bringen den Bonus. Drei Fehler beenden die Runde.
+Gewinn bei Erfolg   /   Streikdruck −15
