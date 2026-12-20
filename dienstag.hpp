@@ -199,13 +199,16 @@ void futureDraw(){
     }else if(panel==52){
         txt("Eine Tasse mehr für "+roles[subject].name+"    /    Startwert "+to_string(seed),640,135,26,mint);
         if(trialState==2){
-            txt("Tag              Briefe A / B                Hilfe A / B                 Punkte A / B                Puls A / B                verändert",640,186,18,pale);
+            txt("Tag              Briefe A / B                Hilfe A / B                 Punkte A / B                Puls B − A           Antriebswerte Δ",640,186,18,pale);
             for(int i=0;i<10;i++){
                 auto a=outcomes.days[0][i],b=outcomes.days[1][i];int y=226+i*34;
                 auto pair=[](int x,int y){return to_string(x)+" / "+to_string(y);};
                 box(84,y-15,1112,31,i%2?blue:navy);txt(to_string(i+1),127,y,16);
                 txt(pair(a.goods,b.goods),300,y,18);txt(pair(a.allies,b.allies),505,y,18);txt(pair(a.points,b.points),704,y,18);
-                txt(unit(a.pulse)+" / "+unit(b.pulse),902,y,17);box(1018,y-7,b.affected*1.14f,14,mint);txt(to_string(b.affected),1156,y,16,gold);
+                char delta[48];
+                double change=b.pulse-a.pulse;
+                std::snprintf(delta,sizeof delta,"%+.5f",abs(change)<.000005?0.:change);
+                txt(delta,902,y,17);box(1018,y-7,b.affected*1.14f,14,mint);txt(to_string(b.affected),1156,y,16,gold);
             }
         }else{
             txt(trialState<0?"Experiment fehlgeschlagen":trialState==1?"Beide Firmen simulieren zehn Schichten …":"Zwei neue Firmen mit je 100 TATARUS-Organismen",640,286,29);

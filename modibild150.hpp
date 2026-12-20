@@ -37,11 +37,19 @@ string tuesdayStatus(int i){
         int id=sportId();
         bool throwing=id==3||id==4||id==6;
         string result=to_string(s.cash[i])+(throwing?" m":" P");
+        if(id==11){
+            if(s.sector[i]&&frame-s.sector[i]<30)result+="  +1";
+            if(s.sector[4+i]&&frame-s.sector[4+i]<30)result+="  +2";
+        }
         if(throwing)result=to_string(s.tail[i])+" %  •  "+result;
         return s.outcome?points+" MP  /  "+result:result;
     }
     if(rule==MassCup)return to_string(s.cash[i])+" übrig  •  "+points+" Siege";
-    if(rule==MondayLoop)return points+"  •  zuvor "+to_string(s.cash[i]);
+    if(rule==MondayLoop){
+        if(frame<=3600)return "1  /  "+points;
+        int first=s.cash[i],second=run.stats[i].points;
+        return to_string(first)+" + "+points+" = "+to_string(first+second)+"  ("+(second>=first?"+":"")+to_string(second-first)+")";
+    }
     if(rule==MissingMail)return "Nr. "+to_string(mailNumber(i))+"  •  "+points;
     if(rule==LivingArena||rule==RalfLab||rule==LunchFight)return to_string(run.stats[i].hits)+" Treffer";
     if(rule==Evacuate)return s.tools[i]?"Zum Ausgang!":points+" gerettet";
@@ -183,8 +191,8 @@ void tuesdayHud(string& center,string& hint){
         center=to_string(d.field.value)+" Rollen im Turnier   •   Runde "+to_string(min(7,frame/480+1))+" / 7";
         hint="Trainiert euer Team mit Angriff am markierten Pult vor den K.-o.-Duellen.";
     }else if(rule==MondayLoop){
-        center=frame<=3600?"1. Montag   •   Setzt eure Bestmarke":"2. Montag   •   Schlagt euren Schatten";
-        hint="Bleibt an der eigenen Farbmarke. Die größte Verbesserung gewinnt.";
+        center=frame<=3600?"1. Montag   •   Setzt eure Bestmarke":"2. Montag   •   Beide Läufe zählen";
+        hint="Bleibt an der eigenen Farbmarke. Die höchste Summe gewinnt.";
     }else if(rule==SocketWar){
         center="Strom   "+to_string(d.score[0])+" / "+to_string(d.score[1]);
         hint="Haltet die markierte Steckdose 15 Sekunden ohne Gegner.";

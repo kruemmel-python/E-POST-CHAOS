@@ -215,6 +215,9 @@ void portal::dispatch(int n){
         case 18:command(SDLK_F8);enter();break;
         case 19:command(SDLK_F7);break;
         case 20:quit=true;break;
+        case 56:opt.rule=Classic;break;
+        case 57:opt.rule=Story;startMatch();break;
+        case 58:hub::open(56);hub::campus::control::ritaStart();break;
         case 36:modi::workdayStart(false);break;
         default:hub::open(n>=21?n+1:n);if(n==26&&keys.ends_with("KR"))hub::firm::side=1;break;
     }

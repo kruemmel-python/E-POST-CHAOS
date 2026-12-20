@@ -1340,6 +1340,18 @@ void spawn(int i,bool first){
     if(first&&rule==DeskGames){
         constexpr float lanes[]={384,896,510,770};
         f.x=lanes[point];f.y=535;
+        int sport=run.shift.room.index;
+        if(sport==11){
+            // Assign lanes by a seeded draw over entrants, independent of slot order.
+            // No consumption of the match RNG. Duplicate roles use distinct lanes.
+            auto ticket=[](int j){return scramble(roundKey^unsigned(slot[j]+1)*2654435761u);};
+            int lane=0;
+            for(int j=0;j<4;j++)if(lineup(j))
+                lane+=ticket(j)<ticket(i)||(ticket(j)==ticket(i)&&j<i);
+            f.x=lanes[lane];
+        }
+        if(sport==2)f.x=640;
+        if(sport==1||sport==8)f.x=lanes[point%2];
     }
     f.mind=scramble(roundKey^unsigned(f.x*32+f.y*1024+k*72331)^unsigned(frame));
     f.nextThink=max(frame,0)+1+int(f.mind%unsigned(decisionPeriod[opt.difficulty]));

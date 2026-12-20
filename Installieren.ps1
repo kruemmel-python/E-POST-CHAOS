@@ -1,6 +1,6 @@
 # Optional im entpackten Paket. Keine Administratorrechte erforderlich.
 param(
-    [string]$Ziel = (Join-Path $env:LOCALAPPDATA 'Programs\EPostChaos\1.5.2'),
+    [string]$Ziel = (Join-Path $env:LOCALAPPDATA 'Programs\EPostChaos\1.5.3'),
     [switch]$OhneVerknuepfung,
     [switch]$Entfernen
 )
@@ -13,11 +13,11 @@ foreach($lib in 'Online\EPostServer.dll','Online\libepostserver.so'){
     if(Test-Path -LiteralPath (Join-Path $PSScriptRoot $lib)){$files+=$lib}
 }
 $manifest=Join-Path $Ziel 'Installationsliste.json'
-$link=Join-Path ([Environment]::GetFolderPath('Programs')) 'E-POST CHAOS 1.5.2.lnk'
+$link=Join-Path ([Environment]::GetFolderPath('Programs')) 'E-POST CHAOS 1.5.3.lnk'
 if($Entfernen){
     if(-not (Test-Path -LiteralPath $manifest -PathType Leaf)){throw 'Keine Installationsliste vorhanden.'}
     $installed=Get-Content -Raw -LiteralPath $manifest | ConvertFrom-Json
-    if($installed.Version -ne '1.5.2'){throw 'Falsche Installationsversion.'}
+    if($installed.Version -ne '1.5.3'){throw 'Falsche Installationsversion.'}
     $root=(Resolve-Path -LiteralPath $Ziel).Path
     if(($root -ne (Resolve-Path -LiteralPath $PSScriptRoot).Path)){throw 'Bitte das Skript im Installationsordner verwenden.'}
     foreach($relative in $files){
@@ -42,7 +42,7 @@ if($bank.samples.Count -ne 55 -or $bank.sha256 -ne (Get-FileHash -LiteralPath (J
 $created=@{}
 if(Test-Path -LiteralPath $manifest){
     $previous=Get-Content -Raw -LiteralPath $manifest | ConvertFrom-Json
-    if($previous.Version -ne '1.5.2'){throw 'Andere Installation im Zielverzeichnis.'}
+    if($previous.Version -ne '1.5.3'){throw 'Andere Installation im Zielverzeichnis.'}
     foreach($item in $previous.Files.PSObject.Properties){$created[$item.Name]=$item.Value}
 }
 foreach($relative in $files){
@@ -71,5 +71,5 @@ if(-not $OhneVerknuepfung -and -not (Test-Path -LiteralPath $link)){
     $shortcut.Save()
     $shortcutHash=(Get-FileHash -LiteralPath $link).Hash
 }
-@{Version='1.5.2';Files=$created;Link=$shortcutHash} | ConvertTo-Json | Set-Content -Encoding utf8 -LiteralPath $manifest
-Write-Output "E-POST CHAOS 1.5.2 ist installiert in $Ziel."
+@{Version='1.5.3';Files=$created;Link=$shortcutHash} | ConvertTo-Json | Set-Content -Encoding utf8 -LiteralPath $manifest
+Write-Output "E-POST CHAOS 1.5.3 ist installiert in $Ziel."

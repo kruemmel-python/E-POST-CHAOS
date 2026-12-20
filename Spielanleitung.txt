@@ -1,5 +1,5 @@
 E-POST CHAOS – Feierabend oder Eskalation!
-Windows x64 · Version 1.5.2
+Windows x64 · Version 1.5.3
 
 SCHNELL FINDEN   /   F8 öffnet die bebilderte Ausgabe
 Suche in dieser Datei mit Strg + F nach Namen, Spielmodus oder Ort.
@@ -7,6 +7,13 @@ Das Praxishandbuch am Ende enthält alle Disziplinen und 100 Personalakten.
 PDF ab Seite 355   Wegweiser und praktische Anleitungen
 PDF ab Seite 436   Personen A bis Z, danach Einzelprofile ab Seite 441
 PDF ab Seite 541   Spielmodi, Arenen ab 551 und Campusorte ab 561
+
+NEU IN 1.5.3
+1 führt zur lokalen Runde, 2 zur Kampagne und 3 zu Ritas Testkopie.
+In der Montagsschleife zählt die Summe beider Läufe.
+Im Derby bedeutet +1 Treffer und +2 Torfahrt. Die Wertung umfasst
+den letzten Schritt jedes Abschnitts. Die neuen Meisterziele findest
+du bei den Personalakten. Für Online-Partien benötigen alle Version 1.5.3.
 
 NEU IN 1.5.2   /   BÜRO-OLYMPIADE UND FIRMENMORAL
 
@@ -152,7 +159,7 @@ direkt zurück. KI-Partien sammeln keine Stempel.
 
 F5   ONLINE MIT BIS ZU ACHT SPIELPLÄTZEN UND 24 ZUSCHAUERN
 
-Alle verwenden Version 1.5.2. Der Host braucht eine erreichbare IPv4-Adresse
+Alle verwenden Version 1.5.3. Der Host braucht eine erreichbare IPv4-Adresse
 und TCP-Port 47931. Die Verbindung ist direkt mit TLS 1.3 geschützt. Verwende
 ein vertrauenswürdiges lokales Netz oder für Spiele über das Internet ein
 gemeinsames privates VPN. Es gibt keinen zentralen Server, keine Konten
@@ -975,16 +982,16 @@ Tipp  Übernimm allein zuerst die Mitte und reagiere auf die Markierung. Im
 Team sollte möglichst niemand dasselbe Pult bewachen.
 
 390   MONTAGSSCHLEIFE
-Zwei Minuten  /  die größte Verbesserung gewinnt
+Zwei Minuten  /  die höchste Summe gewinnt
 
 1. Stell dich auf deine Farbmarke. Der Aufenthalt bringt automatisch Punkte.
 Alle vier Sekunden wechselt das Ziel.
 2. Nach einer Minute beginnt der zweite Lauf. Dein Schatten zeigt den
 aufgezeichneten Weg aus dem ersten Durchgang.
-3. Nimm kürzere Wege und erreiche die Felder früher. Am Schluss zählt der
-zweite Wert abzüglich des ersten.
-Tipp  Wer sich von 18 auf 26 steigert, schlägt jemanden, der von 27 auf 31
-kommt. Acht Punkte Zuwachs schlagen vier.
+3. Nimm kürzere Wege und erreiche die Felder früher. Beide Läufe zählen. Die
+Differenz in Klammern zeigt nur den Fortschritt.
+Tipp  18 + 26 ergibt 44 Punkte. Mit 27 + 31 gewinnst du mit 58 Punkten.
+Gleiche Höchstsummen ergeben ein Remis.
 
 391   DIE GROSSE EVAKUIERUNG
 Gemeinsam sechs Personen retten  /  links abholen, rechts abgeben
@@ -1661,7 +1668,7 @@ Werkzeug   Klemmbrett
 Spezial   Überstunden-Welle
 Finale   SAMSTAGSARBEIT!
 Tempo 310   Gewicht 103   Reichweite 98   Erholung 23   Kraft 100
-Meisteraufgabe   Eine Überstunden-Welle trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Eine Überstunden-Welle · Treffer ab 100 % eigenem Stress
 Gegenmittel   DRUCKWELLE · ROLLE
 
 445   INGO   /   IT-SUPPORT
@@ -1697,7 +1704,7 @@ Werkzeug   Telefon
 Spezial   Rundmail
 Finale   ALLEN ANTWORTEN!
 Tempo 336   Gewicht 106   Reichweite 101   Erholung 21   Kraft 106
-Meisteraufgabe   Eine Rundmail trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Eine Rundmail · Treffer gegen ein Ziel ab 100 % Stress
 Gegenmittel   RUNDMAIL · SPRUNG
 
 449   DIETER   /   DRUCKSAAL
@@ -1706,7 +1713,7 @@ Werkzeug   Toner
 Spezial   Tonerkanone
 Finale   ENDLOSDRUCK!
 Tempo 295   Gewicht 104   Reichweite 91   Erholung 23   Kraft 103
-Meisteraufgabe   Eine Tonersalve trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Eine Tonersalve · Treffer nach eigenem Block in derselben Runde
 Gegenmittel   FÄCHER · BLOCK
 
 450   ALEX   /   AZUBI
@@ -1733,7 +1740,7 @@ Werkzeug   Rohrzange
 Spezial   Rohrbruch
 Finale   LAND UNTER!
 Tempo 291   Gewicht 108   Reichweite 92   Erholung 25   Kraft 103
-Meisteraufgabe   Ein Rohrbruch trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Ein Rohrbruch · Treffer ab 100 % eigenem Stress
 Gegenmittel   FLUT · SPRINGEN
 
 453   DAGMAR   /   DATENSCHUTZ
@@ -1742,7 +1749,7 @@ Werkzeug   Schredder
 Spezial   DSGVO-Tornado
 Finale   LÖSCHFRIST!
 Tempo 369   Gewicht 96   Reichweite 96   Erholung 21   Kraft 103
-Meisteraufgabe   Ein DSGVO-Tornado trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Ein DSGVO-Tornado · Treffer nach eigenem Block in derselben Runde
 Gegenmittel   SCHREDDER · ABSTAND
 
 454   BERND   /   BETRIEBSRAT
@@ -1769,7 +1776,7 @@ Werkzeug   Kopierer
 Spezial   Fehlerhafte Kopie
 Finale   KOPIERSCHWARM!
 Tempo 384   Gewicht 94   Reichweite 95   Erholung 21   Kraft 106
-Meisteraufgabe   Deine Kopien treffen 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Deine Kopien · Treffer gegen ein Ziel ab 100 % Stress
 Gegenmittel   KOPIE · SPRINGEN
 
 457   SIGGI   /   WERKSCHUTZ
@@ -1796,7 +1803,7 @@ Werkzeug   Personalakte
 Spezial   Abmahnungswelle
 Finale   KÜNDIGUNGSWELLE!
 Tempo 352   Gewicht 97   Reichweite 98   Erholung 22   Kraft 104
-Meisteraufgabe   Eine Abmahnung trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Eine Abmahnung · Treffer nach eigenem Block in derselben Runde
 Gegenmittel   AKTEN · BLOCK
 
 460   FRED   /   TRANSPORT
@@ -1805,7 +1812,7 @@ Werkzeug   Sackkarre
 Spezial   Expresszustellung
 Finale   EILFRACHT!
 Tempo 294   Gewicht 106   Reichweite 89   Erholung 25   Kraft 102
-Meisteraufgabe   Eine Expressfahrt trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Eine Expressfahrt · Treffer ab 100 % eigenem Stress
 Gegenmittel   EXPRESS · SPRINGEN
 
 461   KEVIN   /   DIGITALISIERUNG
@@ -1823,7 +1830,7 @@ Werkzeug   Kalender
 Spezial   Terminkollision
 Finale   KALENDER DES GRAUENS!
 Tempo 348   Gewicht 97   Reichweite 95   Erholung 22   Kraft 101
-Meisteraufgabe   Ein Termin trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Ein Termin · Treffer gegen ein Ziel ab 75 % Stress
 Gegenmittel   KALENDER · BLOCK
 
 463   UWE   /   PFÖRTNER
@@ -1841,7 +1848,7 @@ Werkzeug   Zange
 Spezial   Kurzschluss
 Finale   STROMAUSFALL!
 Tempo 316   Gewicht 102   Reichweite 94   Erholung 23   Kraft 102
-Meisteraufgabe   Ein Kurzschluss trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Ein Kurzschluss · Treffer ab 100 % eigenem Stress
 Gegenmittel   STROM · SPRUNG
 
 465   SABINE   /   QUALITÄTSKONTROLLE
@@ -1859,7 +1866,7 @@ Werkzeug   Feuerlöscher
 Spezial   Pulverkanone
 Finale   EVAKUIERUNG!
 Tempo 302   Gewicht 105   Reichweite 91   Erholung 24   Kraft 102
-Meisteraufgabe   Eine Pulverladung trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Eine Pulverladung · Treffer nach eigenem Block in derselben Runde
 Gegenmittel   PULVER · BLOCK
 
 467   OLAF   /   FUHRPARK
@@ -1868,7 +1875,7 @@ Werkzeug   Reifen
 Spezial   Reifenwurf
 Finale   MASSENKARAMBOLAGE!
 Tempo 291   Gewicht 105   Reichweite 90   Erholung 24   Kraft 102
-Meisteraufgabe   Ein Reifen trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Ein Reifen · Treffer gegen ein Ziel ab 90 % Stress
 Gegenmittel   REIFEN · SPRUNG
 
 468   MANDY   /   EMPFANG
@@ -1877,7 +1884,7 @@ Werkzeug   Glocke
 Spezial   Besucheransturm
 Finale   TAG DER OFFENEN TÜR!
 Tempo 371   Gewicht 96   Reichweite 97   Erholung 21   Kraft 103
-Meisteraufgabe   Eine Besuchergruppe trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Eine Besuchergruppe · Treffer nach eigenem Standardschlag in derselben Runde
 Gegenmittel   TÜREN · SPRUNG
 
 469   WOLFGANG   /   ARBEITSSCHUTZ
@@ -1922,7 +1929,7 @@ Werkzeug   Chatfenster
 Spezial   Halluzination
 Finale   DIGITALE TRANSFORMATION!
 Tempo 328   Gewicht 99   Reichweite 94   Erholung 23   Kraft 102
-Meisteraufgabe   Eine Halluzination trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Eine Halluzination · Treffer nach eigenem Block in derselben Runde
 Gegenmittel   BITS · BLOCK
 
 474   HOLGER   /   BETRIEBSARZT
@@ -1931,7 +1938,7 @@ Werkzeug   Riesenspritze
 Spezial   Riesenspritze
 Finale   KOLLEKTIVE KRANKSCHREIBUNG!
 Tempo 320   Gewicht 100   Reichweite 93   Erholung 24   Kraft 102
-Meisteraufgabe   Riesenspritze trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Riesenspritze · Treffer ab 75 % eigenem Stress
 Gegenmittel   SPRITZE · ABSTAND
 
 475   GABI   /   LOHNBUCHHALTUNG
@@ -1940,7 +1947,7 @@ Werkzeug   Taschenrechner
 Spezial   Taschenrechner
 Finale   GEHALTSKÜRZUNG!
 Tempo 355   Gewicht 95   Reichweite 100   Erholung 22   Kraft 105
-Meisteraufgabe   Taschenrechner trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Taschenrechner · Treffer gegen ein Ziel ab 90 % Stress
 Gegenmittel   ZAHLEN · BLOCK
 
 476   NORBERT   /   LAGERVERWALTUNG
@@ -1949,7 +1956,7 @@ Werkzeug   Inventurscanner
 Spezial   Inventurscanner
 Finale   VOLLSTÄNDIGE INVENTUR!
 Tempo 294   Gewicht 106   Reichweite 95   Erholung 25   Kraft 103
-Meisteraufgabe   Inventurscanner trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Inventurscanner · Treffer nach eigenem Standardschlag in derselben Runde
 Gegenmittel   SCAN · DUCKEN
 
 477   SANDRA   /   MARKETING
@@ -1958,7 +1965,7 @@ Werkzeug   Werbebanner
 Spezial   Werbebanner
 Finale   VIRALER WAHNSINN!
 Tempo 371   Gewicht 95   Reichweite 94   Erholung 21   Kraft 104
-Meisteraufgabe   Werbebanner trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Werbebanner · Treffer nach eigenem Block in derselben Runde
 Gegenmittel   BANNER · ABSTAND
 
 478   JÜRGEN   /   FUHRPARKLEITUNG
@@ -1967,7 +1974,7 @@ Werkzeug   Radkreuz
 Spezial   Radkreuz
 Finale   DIENSTWAGENLAWINE!
 Tempo 297   Gewicht 108   Reichweite 94   Erholung 24   Kraft 104
-Meisteraufgabe   Radkreuz trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Radkreuz · Treffer gegen ein Ziel ab 75 % Stress
 Gegenmittel   KREUZ · BLOCK
 
 479   NICOLE   /   KUNDENSERVICE
@@ -1976,7 +1983,7 @@ Werkzeug   Headset
 Spezial   Headset
 Finale   ENDLOSE WARTESCHLEIFE!
 Tempo 357   Gewicht 99   Reichweite 101   Erholung 20   Kraft 106
-Meisteraufgabe   Headset trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Headset · Treffer ab 90 % eigenem Stress
 Gegenmittel   ECHO · SPRUNG
 
 480   MANFRED   /   ELEKTRONIK
@@ -1985,7 +1992,7 @@ Werkzeug   Lötkolben
 Spezial   Lötkolben
 Finale   ÜBERSPANNUNG!
 Tempo 315   Gewicht 100   Reichweite 88   Erholung 25   Kraft 101
-Meisteraufgabe   Lötkolben trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Lötkolben · Treffer nach eigenem Block in derselben Runde
 Gegenmittel   FUNKEN · ABSTAND
 
 481   WALTER   /   NACHTWACHE
@@ -1994,7 +2001,7 @@ Werkzeug   Taschenlampe
 Spezial   Taschenlampe
 Finale   TOTALE VERDUNKELUNG!
 Tempo 302   Gewicht 102   Reichweite 92   Erholung 23   Kraft 104
-Meisteraufgabe   Taschenlampe trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Taschenlampe · Treffer nach eigenem Standardschlag in derselben Runde
 Gegenmittel   LICHT · BLOCK
 
 482   ANKE   /   RECHTSABTEILUNG
@@ -2003,7 +2010,7 @@ Werkzeug   Gesetzbuch
 Spezial   Gesetzbuch
 Finale   EINSTWEILIGE VERFÜGUNG!
 Tempo 343   Gewicht 99   Reichweite 94   Erholung 22   Kraft 103
-Meisteraufgabe   Gesetzbuch trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Gesetzbuch · Treffer nach eigenem Block in derselben Runde
 Gegenmittel   URTEIL · ABSTAND
 
 483   MARCEL   /   MEDIENGESTALTUNG
@@ -2012,7 +2019,7 @@ Werkzeug   Grafiktablett
 Spezial   Grafiktablett
 Finale   PIXELKATASTROPHE!
 Tempo 356   Gewicht 94   Reichweite 99   Erholung 22   Kraft 105
-Meisteraufgabe   Grafiktablett trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Grafiktablett · Treffer gegen ein Ziel ab 90 % Stress
 Gegenmittel   PIXEL · BLOCK
 
 484   SILKE   /   CONTROLLING
@@ -2021,7 +2028,7 @@ Werkzeug   Excel-Tabelle
 Spezial   Excel-Tabelle
 Finale   BUDGETVERNICHTUNG!
 Tempo 348   Gewicht 97   Reichweite 94   Erholung 22   Kraft 103
-Meisteraufgabe   Excel-Tabelle trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Excel-Tabelle · Treffer nach eigenem Standardschlag in derselben Runde
 Gegenmittel   ZEILEN · SPRUNG
 
 485   DETLEF   /   BETRIEBSFEUERWEHR
@@ -2030,7 +2037,7 @@ Werkzeug   Feuerwehrschlauch
 Spezial   Feuerwehrschlauch
 Finale   JAHRHUNDERTFLUT!
 Tempo 287   Gewicht 108   Reichweite 89   Erholung 25   Kraft 104
-Meisteraufgabe   Feuerwehrschlauch trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Feuerwehrschlauch · Treffer ab 60 % eigenem Stress
 Gegenmittel   WASSER · SPRUNG
 
 486   YVONNE   /   PERSONALENTWICKLUNG
@@ -2039,7 +2046,7 @@ Werkzeug   Motivationskarten
 Spezial   Motivationskarten
 Finale   ZWANGSTEAMBUILDING!
 Tempo 364   Gewicht 98   Reichweite 99   Erholung 21   Kraft 105
-Meisteraufgabe   Motivationskarten trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Motivationskarten · Treffer gegen ein Ziel ab 75 % Stress
 Gegenmittel   KARTEN · BLOCK
 
 487   FRANK   /   EXTERNER BERATER
@@ -2048,7 +2055,7 @@ Werkzeug   Präsentationskoffer
 Spezial   Präsentationskoffer
 Finale   800-FOLIEN-PRÄSENTATION!
 Tempo 309   Gewicht 103   Reichweite 93   Erholung 23   Kraft 102
-Meisteraufgabe   Präsentationskoffer trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Präsentationskoffer · Treffer nach eigenem Block in derselben Runde
 Gegenmittel   FOLIEN · ABSTAND
 
 488   BUG-404   /   ENTLAUFENER PROGRAMMFEHLER
@@ -2057,7 +2064,7 @@ Werkzeug   Fehlerfenster
 Spezial   Fehlerfenster
 Finale   SYSTEMABSTURZ!
 Tempo 347   Gewicht 99   Reichweite 96   Erholung 22   Kraft 104
-Meisteraufgabe   Fehlerfenster trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Fehlerfenster · Treffer ab 100 % eigenem Stress
 Gegenmittel   FEHLER · BLOCK
 
 489   GÜNTER GRAFIK   /   MEDIENGESTALTUNG
@@ -2066,7 +2073,7 @@ Werkzeug   Pfadfeder
 Spezial   Vektorexplosion
 Finale   KONTURENKOLLAPS!
 Tempo 352   Gewicht 99   Reichweite 96   Erholung 22   Kraft 103
-Meisteraufgabe   Vektorexplosion trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Vektorexplosion · Treffer nach eigenem Standardschlag in derselben Runde
 Gegenmittel   VEKTOR · SPRUNG
 
 490   SANDRA SICHERHEIT   /   IT-SICHERHEIT
@@ -2075,7 +2082,7 @@ Werkzeug   Schutzschild
 Spezial   Digitale Schutzwand
 Finale   QUARANTÄNEZONE!
 Tempo 305   Gewicht 104   Reichweite 92   Erholung 24   Kraft 103
-Meisteraufgabe   Digitale Schutzwand trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Digitale Schutzwand · Treffer nach eigenem Block in derselben Runde
 Gegenmittel   SCHILD · ABSTAND
 
 491   MEHMET MOTOR   /   FAHRZEUGTECHNIK
@@ -2084,7 +2091,7 @@ Werkzeug   Turbolader
 Spezial   Turbolader
 Finale   VOLLGAS IM PARKHAUS!
 Tempo 308   Gewicht 101   Reichweite 91   Erholung 24   Kraft 103
-Meisteraufgabe   Turbolader trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Turbolader · Treffer gegen ein Ziel ab 90 % Stress
 Gegenmittel   TURBO · SPRUNG
 
 492   CLAUDIA CLOUD   /   CLOUD-ADMINISTRATION
@@ -2093,7 +2100,7 @@ Werkzeug   Wolkenstab
 Spezial   Datengewitter
 Finale   WOLKENBRUCH!
 Tempo 358   Gewicht 96   Reichweite 97   Erholung 21   Kraft 104
-Meisteraufgabe   Datengewitter trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Datengewitter · Treffer ab 100 % eigenem Stress
 Gegenmittel   REGEN · ROLLE
 
 493   BENNY BACKUP   /   DATENSICHERUNG
@@ -2102,7 +2109,7 @@ Werkzeug   Bandlaufwerk
 Spezial   Wiederherstellung
 Finale   LETZTER SICHERUNGSPUNKT!
 Tempo 334   Gewicht 105   Reichweite 94   Erholung 23   Kraft 102
-Meisteraufgabe   Wiederherstellung trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Wiederherstellung · Treffer nach eigenem Standardschlag in derselben Runde
 Gegenmittel   KOPIE · BLOCK
 
 494   OLGA ORDNUNG   /   QUALITÄTSMANAGEMENT
@@ -2111,7 +2118,7 @@ Werkzeug   Messschieber
 Spezial   Normierungsstrahl
 Finale   ISO-KONTROLLE!
 Tempo 328   Gewicht 102   Reichweite 94   Erholung 23   Kraft 103
-Meisteraufgabe   Normierungsstrahl trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Normierungsstrahl · Treffer gegen ein Ziel ab 75 % Stress
 Gegenmittel   NORM · SPRUNG
 
 495   TIM TICKET   /   HELPDESK
@@ -2120,7 +2127,7 @@ Werkzeug   Ticketspender
 Spezial   Ticketlawine
 Finale   PRIORITÄT ROT!
 Tempo 358   Gewicht 98   Reichweite 98   Erholung 21   Kraft 104
-Meisteraufgabe   Ticketlawine trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Ticketlawine · Treffer ab 90 % eigenem Stress
 Gegenmittel   TICKETS · BLOCK
 
 496   FRANZI FINANCE   /   CONTROLLING
@@ -2129,7 +2136,7 @@ Werkzeug   Buchungsschere
 Spezial   Budgetkürzung
 Finale   HAUSHALTSSPERRE!
 Tempo 361   Gewicht 97   Reichweite 96   Erholung 22   Kraft 103
-Meisteraufgabe   Budgetkürzung trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Budgetkürzung · Treffer nach eigenem Standardschlag in derselben Runde
 Gegenmittel   KÜRZUNG · ABSTAND
 
 497   VIKTOR VIRTUAL   /   VIRTUALISIERUNG
@@ -2138,7 +2145,7 @@ Werkzeug   Spiegelwürfel
 Spezial   Virtuelle Doppelgänger
 Finale   PARALLELBETRIEB!
 Tempo 344   Gewicht 103   Reichweite 96   Erholung 22   Kraft 103
-Meisteraufgabe   Virtuelle Doppelgänger trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Virtuelle Doppelgänger · Treffer nach eigenem Block in derselben Runde
 Gegenmittel   DOPPEL · SPRUNG
 
 498   LISA LASER   /   DRUCKTECHNIK
@@ -2147,7 +2154,7 @@ Werkzeug   Lasermodul
 Spezial   Laserfeuer
 Finale   VIERFARBBLITZ!
 Tempo 365   Gewicht 96   Reichweite 98   Erholung 21   Kraft 105
-Meisteraufgabe   Laserfeuer trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Laserfeuer · Treffer nach eigenem Standardschlag in derselben Runde
 Gegenmittel   LASER · DUCKEN
 
 499   RONNY ROUTER   /   NETZWERKTECHNIK
@@ -2156,7 +2163,7 @@ Werkzeug   Funkrouter
 Spezial   Verbindung unterbrochen
 Finale   FUNKLOCH!
 Tempo 326   Gewicht 106   Reichweite 95   Erholung 23   Kraft 102
-Meisteraufgabe   Verbindung unterbrochen trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Verbindung unterbrochen · Treffer gegen ein Ziel ab 90 % Stress
 Gegenmittel   PING · BLOCK
 
 500   PAULA PAUSE   /   PAUSENAUFSICHT
@@ -2165,7 +2172,7 @@ Werkzeug   Wecker
 Spezial   Zwangserholung
 Finale   SCHICHT IM SCHACHT!
 Tempo 313   Gewicht 103   Reichweite 94   Erholung 24   Kraft 102
-Meisteraufgabe   Zwangserholung trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Zwangserholung · Treffer nach eigenem Block in derselben Runde
 Gegenmittel   PAUSE · ABSTAND
 
 501   SVEN SCHREDDER   /   AKTENVERNICHTUNG
@@ -2174,7 +2181,7 @@ Werkzeug   Reißwolf
 Spezial   Papierwirbel
 Finale   KONFETTIKANONE XXL!
 Tempo 296   Gewicht 102   Reichweite 91   Erholung 24   Kraft 103
-Meisteraufgabe   Papierwirbel trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Papierwirbel · Treffer ab 60 % eigenem Stress
 Gegenmittel   PAPIER · ROLLE
 
 502   ERWIN ENERGIE   /   GEBÄUDETECHNIK
@@ -2183,7 +2190,7 @@ Werkzeug   Stromzange
 Spezial   Stromüberladung
 Finale   ENERGIEWENDE!
 Tempo 301   Gewicht 101   Reichweite 91   Erholung 24   Kraft 103
-Meisteraufgabe   Stromüberladung trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Stromüberladung · Treffer nach eigenem Block in derselben Runde
 Gegenmittel   STROM · SPRUNG
 
 503   JENNY JAVA   /   SOFTWAREENTWICKLUNG
@@ -2192,7 +2199,7 @@ Werkzeug   Java-Tasse
 Spezial   Endlosschleife
 Finale   GARBAGE COLLECTION!
 Tempo 355   Gewicht 102   Reichweite 96   Erholung 22   Kraft 104
-Meisteraufgabe   Endlosschleife trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Endlosschleife · Treffer gegen ein Ziel ab 90 % Stress
 Gegenmittel   LOOP · BLOCK
 
 504   GÜNNI GEWERKSCHAFT   /   ARBEITNEHMERVERTRETUNG
@@ -2201,7 +2208,7 @@ Werkzeug   Streikschild
 Spezial   Generalstreik
 Finale   TARIFRUNDE!
 Tempo 298   Gewicht 103   Reichweite 92   Erholung 24   Kraft 103
-Meisteraufgabe   Generalstreik trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Generalstreik · Treffer nach eigenem Standardschlag in derselben Runde
 Gegenmittel   STREIK · ABSTAND
 
 505   HERBERT HUBWAGEN   /   LAGERLOGISTIK
@@ -2210,7 +2217,7 @@ Werkzeug   Hubwagen
 Spezial   Gabelstoß
 Finale   PALETTEN-APOKALYPSE!
 Tempo 302   Gewicht 104   Reichweite 90   Erholung 25   Kraft 102
-Meisteraufgabe   Gabelstoß trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Gabelstoß · Treffer ab 60 % eigenem Stress
 Gegenmittel   GABEL · SPRUNG
 
 506   GISELA GEHALTSABRECHNUNG   /   LOHNBUCHHALTUNG
@@ -2219,7 +2226,7 @@ Werkzeug   Gehaltsstreifen
 Spezial   Abzugsmarke
 Finale   NETTOLOHNVERNICHTER!
 Tempo 352   Gewicht 98   Reichweite 94   Erholung 23   Kraft 102
-Meisteraufgabe   Abzugsmarke trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Abzugsmarke · Treffer nach eigenem Block in derselben Runde
 Gegenmittel   ABZUG · BLOCK
 
 507   KEVIN KABELSALAT   /   IT-AUSHILFE
@@ -2228,7 +2235,7 @@ Werkzeug   Patchkabel
 Spezial   Kabelpeitsche
 Finale   KABELBRUCH IM NETZWERK!
 Tempo 352   Gewicht 99   Reichweite 96   Erholung 22   Kraft 103
-Meisteraufgabe   Kabelpeitsche trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Kabelpeitsche · Treffer nach eigenem Standardschlag in derselben Runde
 Gegenmittel   KABEL · ABSTAND
 
 508   BIANCA BRANDSCHUTZ   /   SICHERHEITSDIENST
@@ -2237,7 +2244,7 @@ Werkzeug   Löschpistole
 Spezial   Löschsalve
 Finale   KOMPLETT-EVAKUIERUNG!
 Tempo 327   Gewicht 102   Reichweite 93   Erholung 24   Kraft 103
-Meisteraufgabe   Löschsalve trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Löschsalve · Treffer nach eigenem Block in derselben Runde
 Gegenmittel   SCHAUM · BLOCK
 
 509   HORST HAUSORDNUNG   /   HAUSMEISTER
@@ -2246,7 +2253,7 @@ Werkzeug   Schlüsselring
 Spezial   Schlüsselring
 Finale   GENERALSCHLÜSSEL DES GRAUENS!
 Tempo 306   Gewicht 104   Reichweite 95   Erholung 23   Kraft 102
-Meisteraufgabe   Schlüsselring trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Schlüsselring · Treffer gegen ein Ziel ab 60 % Stress
 Gegenmittel   SCHLÜSSEL · SPRUNG
 
 510   SANDRA SCANNER   /   POSTEINGANG
@@ -2255,7 +2262,7 @@ Werkzeug   Handscanner
 Spezial   Barcodeblitz
 Finale   600-DPI-VERNICHTUNG!
 Tempo 357   Gewicht 99   Reichweite 98   Erholung 21   Kraft 105
-Meisteraufgabe   Barcodeblitz trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Barcodeblitz · Treffer nach eigenem Standardschlag in derselben Runde
 Gegenmittel   RASTER · BLOCK
 
 511   DETLEF DATENSCHUTZ   /   DATENSCHUTZ
@@ -2264,7 +2271,7 @@ Werkzeug   Schwarzmarker
 Spezial   Deckbalken
 Finale   VOLLSTÄNDIGE SCHWÄRZUNG!
 Tempo 329   Gewicht 102   Reichweite 96   Erholung 22   Kraft 104
-Meisteraufgabe   Deckbalken trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Deckbalken · Treffer ab 90 % eigenem Stress
 Gegenmittel   BALKEN · ABSTAND
 
 512   ANDREA ABMAHNUNG   /   PERSONALABTEILUNG
@@ -2273,7 +2280,7 @@ Werkzeug   Abmahnungsmappe
 Spezial   Roter Brief
 Finale   FRISTLOSE KÜNDIGUNG!
 Tempo 335   Gewicht 99   Reichweite 95   Erholung 22   Kraft 104
-Meisteraufgabe   Roter Brief trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Roter Brief · Treffer nach eigenem Block in derselben Runde
 Gegenmittel   BRIEF · BLOCK
 
 513   FRANK FEIERABEND   /   STAMMBELEGSCHAFT
@@ -2282,7 +2289,7 @@ Werkzeug   Stechkarte
 Spezial   Fluchttür
 Finale   FREITAG 13 UHR!
 Tempo 364   Gewicht 99   Reichweite 92   Erholung 24   Kraft 103
-Meisteraufgabe   Fluchttür trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Fluchttür · Treffer nach eigenem Standardschlag in derselben Runde
 Gegenmittel   UHR · ABSTAND
 
 514   UDO ÜBERSTUNDEN   /   NACHTDIENST
@@ -2291,7 +2298,7 @@ Werkzeug   Zeitstempel
 Spezial   Spätstempel
 Finale   UNENDLICHE NACHTSCHICHT!
 Tempo 301   Gewicht 105   Reichweite 99   Erholung 23   Kraft 103
-Meisteraufgabe   Spätstempel trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Spätstempel · Treffer gegen ein Ziel ab 75 % Stress
 Gegenmittel   STEMPEL · ROLLE
 
 515   NICOLE NACHTSCHICHT   /   NACHTWACHE
@@ -2300,7 +2307,7 @@ Werkzeug   Mondlaterne
 Spezial   Mondsichel
 Finale   MONDFINSTERNIS!
 Tempo 353   Gewicht 101   Reichweite 99   Erholung 21   Kraft 105
-Meisteraufgabe   Mondsichel trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Mondsichel · Treffer nach eigenem Standardschlag in derselben Runde
 Gegenmittel   MOND · SPRUNG
 
 516   EDGAR EXCEL   /   CONTROLLING
@@ -2309,7 +2316,7 @@ Werkzeug   Rechenblatt
 Spezial   Zellensperre
 Finale   PIVOT-TABELLE DES TODES!
 Tempo 317   Gewicht 102   Reichweite 94   Erholung 22   Kraft 104
-Meisteraufgabe   Zellensperre trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Zellensperre · Treffer ab 100 % eigenem Stress
 Gegenmittel   ZELLEN · ABSTAND
 
 517   PETER PAPIERSTAU   /   DRUCKERTECHNIK
@@ -2318,7 +2325,7 @@ Werkzeug   Walzenkassette
 Spezial   Blattauswurf
 Finale   10.000 BLATT A4!
 Tempo 331   Gewicht 102   Reichweite 93   Erholung 23   Kraft 102
-Meisteraufgabe   Blattauswurf trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Blattauswurf · Treffer nach eigenem Block in derselben Runde
 Gegenmittel   PAPIER · ROLLE
 
 518   VANESSA VPN   /   HOMEOFFICE
@@ -2327,7 +2334,7 @@ Werkzeug   WLAN-Antenne
 Spezial   Tunnelwechsel
 Finale   VERBINDUNG GETRENNT!
 Tempo 358   Gewicht 100   Reichweite 98   Erholung 21   Kraft 104
-Meisteraufgabe   Tunnelwechsel trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Tunnelwechsel · Treffer nach eigenem Standardschlag in derselben Runde
 Gegenmittel   TUNNEL · SPRUNG
 
 519   GINA GEWERKSCHAFT   /   TARIFKOMMISSION
@@ -2336,7 +2343,7 @@ Werkzeug   Megafon
 Spezial   Trillerpfeife
 Finale   BUNDESWEITER STREIK!
 Tempo 311   Gewicht 102   Reichweite 92   Erholung 24   Kraft 102
-Meisteraufgabe   Trillerpfeife trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Trillerpfeife · Treffer gegen ein Ziel ab 90 % Stress
 Gegenmittel   PFIFF · ABSTAND
 
 520   DR. BUG   /   FEHLGESCHLAGENES EXPERIMENT
@@ -2345,7 +2352,7 @@ Werkzeug   Glitchkolben
 Spezial   Ausnahmefehler
 Finale   UNBEHANDELTE AUSNAHME!
 Tempo 337   Gewicht 100   Reichweite 96   Erholung 22   Kraft 103
-Meisteraufgabe   Ausnahmefehler trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Ausnahmefehler · Treffer ab 100 % eigenem Stress
 Gegenmittel   FEHLER · BLOCK
 
 521   BERND BETRIEBSBLIND   /   QUALITÄTSKONTROLLE
@@ -2354,7 +2361,7 @@ Werkzeug   Prüflupe
 Spezial   Blinder Fleck
 Finale   DAS HABE ICH NOCH NIE GESEHEN!
 Tempo 316   Gewicht 98   Reichweite 92   Erholung 22   Kraft 102
-Meisteraufgabe   Blinder Fleck trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Blinder Fleck · Treffer ab 60 % eigenem Stress
 Gegenmittel   LUPE · SPRUNG
 
 522   MONIKA MAHNUNG   /   FORDERUNGEN
@@ -2363,7 +2370,7 @@ Werkzeug   Säumnisuhr
 Spezial   Zahlungsziel
 Finale   LETZTE ZAHLUNGSAUFFORDERUNG!
 Tempo 337   Gewicht 101   Reichweite 95   Erholung 23   Kraft 104
-Meisteraufgabe   Zahlungsziel trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Zahlungsziel · Treffer nach eigenem Standardschlag in derselben Runde
 Gegenmittel   BELEG · BLOCK
 
 523   RÜDIGER RÜCKLÄUFER   /   RETOUREN
@@ -2372,7 +2379,7 @@ Werkzeug   Kleberolle
 Spezial   Umkehretikett
 Finale   ALLES ZURÜCK ZUM ABSENDER!
 Tempo 318   Gewicht 104   Reichweite 98   Erholung 24   Kraft 103
-Meisteraufgabe   Umkehretikett trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Umkehretikett · Treffer gegen ein Ziel ab 90 % Stress
 Gegenmittel   RETOURE · SPRUNG
 
 524   SUSI SONDERPAUSE   /   PRODUKTION
@@ -2381,7 +2388,7 @@ Werkzeug   Gong
 Spezial   Pausengong
 Finale   BEZAHLTE ZEITREISE!
 Tempo 339   Gewicht 99   Reichweite 94   Erholung 22   Kraft 102
-Meisteraufgabe   Pausengong trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Pausengong · Treffer nach eigenem Block in derselben Runde
 Gegenmittel   GONG · ABSTAND
 
 525   WERNER WARTUNGSVERTRAG   /   TECHNIK
@@ -2390,7 +2397,7 @@ Werkzeug   Werkzeugkasten
 Spezial   Serviceklappe
 Finale   GARANTIE ABGELAUFEN!
 Tempo 320   Gewicht 102   Reichweite 97   Erholung 23   Kraft 104
-Meisteraufgabe   Serviceklappe trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Serviceklappe · Treffer nach eigenem Standardschlag in derselben Runde
 Gegenmittel   SCHRAUBEN · BLOCK
 
 526   OLAF OUTLOOK   /   VERWALTUNG
@@ -2399,7 +2406,7 @@ Werkzeug   Mailserver
 Spezial   Terminserie
 Finale   40 MILLIONEN E-MAILS!
 Tempo 341   Gewicht 105   Reichweite 93   Erholung 24   Kraft 103
-Meisteraufgabe   Terminserie trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Terminserie · Treffer ab 75 % eigenem Stress
 Gegenmittel   POSTFACH · ROLLE
 
 527   ERIKA ESKALATION   /   MANAGEMENT
@@ -2408,7 +2415,7 @@ Werkzeug   Sprechrohr
 Spezial   Dienstweg
 Finale   ICH HOLE MEINEN VORGESETZTEN!
 Tempo 322   Gewicht 100   Reichweite 96   Erholung 22   Kraft 102
-Meisteraufgabe   Dienstweg trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Dienstweg · Treffer gegen ein Ziel ab 90 % Stress
 Gegenmittel   PFEIL · SPRUNG
 
 528   HARRY HOMEOFFICE   /   FERNARBEIT
@@ -2417,7 +2424,7 @@ Werkzeug   Webcam
 Spezial   Videokachel
 Finale   VERBINDUNG UNTERBROCHEN!
 Tempo 343   Gewicht 103   Reichweite 92   Erholung 23   Kraft 104
-Meisteraufgabe   Videokachel trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Videokachel · Treffer nach eigenem Block in derselben Runde
 Gegenmittel   FENSTER · BLOCK
 
 529   KATJA KANTINE   /   GASTRONOMIE
@@ -2426,7 +2433,7 @@ Werkzeug   Kochkelle
 Spezial   Speiseplan
 Finale   SCHNITZEL-TSUNAMI!
 Tempo 324   Gewicht 98   Reichweite 95   Erholung 24   Kraft 103
-Meisteraufgabe   Speiseplan trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Speiseplan · Treffer nach eigenem Standardschlag in derselben Runde
 Gegenmittel   PFANNE · SPRUNG
 
 530   LOTHAR LAGERBESTAND   /   LOGISTIK
@@ -2435,7 +2442,7 @@ Werkzeug   Kistenstapel
 Spezial   Hochregal
 Finale   INVENTUR DES TODES!
 Tempo 345   Gewicht 101   Reichweite 98   Erholung 22   Kraft 102
-Meisteraufgabe   Hochregal trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Hochregal · Treffer nach eigenem Standardschlag in derselben Runde
 Gegenmittel   KISTE · ROLLE
 
 531   PETRA PASSWORT   /   IT-SICHERHEIT
@@ -2444,7 +2451,7 @@ Werkzeug   Vorhängeschloss
 Spezial   Sperrcode
 Finale   PASSWORT GESTERN ABGELAUFEN!
 Tempo 326   Gewicht 104   Reichweite 94   Erholung 23   Kraft 104
-Meisteraufgabe   Sperrcode trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Sperrcode · Treffer nach eigenem Block in derselben Runde
 Gegenmittel   SCHLOSS · BLOCK
 
 532   BODO BLAUMACHER   /   PERSONAL
@@ -2453,7 +2460,7 @@ Werkzeug   Fieberthermometer
 Spezial   Freistellung
 Finale   UNBEFRISTETE KRANKHEIT!
 Tempo 347   Gewicht 99   Reichweite 97   Erholung 24   Kraft 103
-Meisteraufgabe   Freistellung trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Freistellung · Treffer ab 100 % eigenem Stress
 Gegenmittel   BETT · SPRUNG
 
 533   HEIKE HOTLINE   /   KUNDENDIENST
@@ -2462,7 +2469,7 @@ Werkzeug   Telefonhörer
 Spezial   Rückrufschleife
 Finale   EWIGE WARTESCHLEIFE!
 Tempo 328   Gewicht 102   Reichweite 93   Erholung 22   Kraft 102
-Meisteraufgabe   Rückrufschleife trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Rückrufschleife · Treffer gegen ein Ziel ab 60 % Stress
 Gegenmittel   SCHALL · BLOCK
 
 534   UWE UMLEITUNG   /   TRANSPORT
@@ -2471,7 +2478,7 @@ Werkzeug   Umleitungsschild
 Spezial   Einbahnstraße
 Finale   VOLLSTÄNDIGE STRASSENSPERRUNG!
 Tempo 349   Gewicht 105   Reichweite 96   Erholung 23   Kraft 104
-Meisteraufgabe   Einbahnstraße trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Einbahnstraße · Treffer nach eigenem Standardschlag in derselben Runde
 Gegenmittel   SCHRANKE · SPRUNG
 
 535   GERD GLEITZEIT   /   ZEITERFASSUNG
@@ -2480,7 +2487,7 @@ Werkzeug   Stempeluhr
 Spezial   Minutensprung
 Finale   FREITAG AM MONTAG!
 Tempo 330   Gewicht 100   Reichweite 92   Erholung 24   Kraft 103
-Meisteraufgabe   Minutensprung trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Minutensprung · Treffer ab 90 % eigenem Stress
 Gegenmittel   ZEIGER · ROLLE
 
 536   INES INVENTUR   /   LAGER
@@ -2489,7 +2496,7 @@ Werkzeug   Zählbrett
 Spezial   Zählmarke
 Finale   FEHLBESTAND!
 Tempo 351   Gewicht 103   Reichweite 95   Erholung 22   Kraft 102
-Meisteraufgabe   Zählmarke trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Zählmarke · Treffer gegen ein Ziel ab 100 % Stress
 Gegenmittel   ZAHLEN · BLOCK
 
 537   MANFRED MEETING   /   PROJEKTLEITUNG
@@ -2498,7 +2505,7 @@ Werkzeug   Projektor
 Spezial   Folienschlacht
 Finale   ENDLOSE PRÄSENTATION!
 Tempo 332   Gewicht 98   Reichweite 98   Erholung 23   Kraft 104
-Meisteraufgabe   Folienschlacht trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Folienschlacht · Treffer nach eigenem Standardschlag in derselben Runde
 Gegenmittel   FOLIEN · SPRUNG
 
 538   TINA TARIFVERTRAG   /   BETRIEBSRAT
@@ -2507,7 +2514,7 @@ Werkzeug   Tariffahne
 Spezial   Verhandlungsrunde
 Finale   BEZAHLTER GENERALSTREIK!
 Tempo 353   Gewicht 101   Reichweite 94   Erholung 24   Kraft 103
-Meisteraufgabe   Verhandlungsrunde trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Verhandlungsrunde · Treffer nach eigenem Standardschlag in derselben Runde
 Gegenmittel   FAHNE · ABSTAND
 
 539   SABINE SONNENURLAUB   /   VERWALTUNG
@@ -2516,7 +2523,7 @@ Werkzeug   Sonnenschirm
 Spezial   Sonnenstich
 Finale   SECHS WOCHEN ABWESENHEIT!
 Tempo 334   Gewicht 104   Reichweite 97   Erholung 22   Kraft 102
-Meisteraufgabe   Sonnenstich trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Sonnenstich · Treffer gegen ein Ziel ab 90 % Stress
 Gegenmittel   SONNE · BLOCK
 
 540   NORBERT NEUSTART   /   IT-SUPPORT
@@ -2525,7 +2532,7 @@ Werkzeug   Ein-Aus-Schalter
 Spezial   Resetknopf
 Finale   AUS- UND WIEDER EINGESCHALTET!
 Tempo 355   Gewicht 99   Reichweite 93   Erholung 23   Kraft 104
-Meisteraufgabe   Resetknopf trifft 2 Gegner · ab 3 Plätzen
+Meisteraufgabe   Resetknopf · Treffer ab 100 % eigenem Stress
 Gegenmittel   RESET · SPRUNG
 
 SPIELMODI
@@ -2624,7 +2631,7 @@ SPIELMODI
  92   Die letzte Gehaltserhöhung   /   Haltet die goldene Beförderungsmappe!   /   S. 387
  93   Paket-Stapelchaos   /   Balanciert die Ladung auf eurem Paketstapel.   /   S. 388
  94   IT-Notdienst   /   Schaltet zusammen die überhitzten Server ab.   /   S. 389
- 95   Montagsschleife   /   60 Sekunden. Übertrefft die erste Schicht im zweiten Durchlauf.   /   S. 390
+ 95   Montagsschleife   /   Zwei Läufe à 60 Sekunden. Beide zählen.   /   S. 390
  96   Die große Evakuierung   /   Führt alle Kollegen gemeinsam zum Ausgang.   /   S. 391
  97   TATARUS-Arena   /   Duell mit individuellen Reaktionen der lokalen KI.   /   S. 392
  98   Ralfs Experimente   /   Alle 15 Sekunden wechseln die Naturgesetze.   /   S. 393

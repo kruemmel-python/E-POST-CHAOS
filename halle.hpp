@@ -237,7 +237,16 @@ void drawRound(){
             label(actionName(m,3)+" Applaus",x+125,675,15,pale,1,0,120);
             label(actionName(m,0)+" / "+actionName(m,1)+"   "+(v?stages[v-1]:"Arena wählen"),x+160,693,13,gold,1,0,202);
         }else label("FEIERABEND",x+124,680,16,pale);
-        label(f.wait&&f.hp?"...":f.hp?to_string(f.stress)+"%":"AUS",x+219,664,43,f.stress>=100?red:milk,0,0,94);
+        if(council::eligible(i)&&rule==Classic){
+            // Only already public HUD values. No camera, input or simulation changes.
+            int live[4]{},count=0;
+            for(int j=0;j<4;j++)if(p[j].mode&&p[j].hp>0)live[count++]=j;
+            label(f.credit&&f.last>=0?"K.O. P"+to_string(f.last+1):"AUS",x+222,649,16,milk,1,0,76);
+            if(count){
+                int j=live[viewOptions.calm()?0:(max(frame,0)/180)%count];
+                label("P"+to_string(j+1)+"  "+to_string(p[j].stress)+"%",x+222,673,15,tags[j],1,0,72);
+            }
+        }else label(f.wait&&f.hp?"...":f.hp?to_string(f.stress)+"%":"AUS",x+219,664,43,f.stress>=100?red:milk,0,0,94);
         if(f.hp){
             box(x+79,693,178,5,0x3e4563);box(x+79,693,1.78f*f.super,5,gold);
             if(!f.cd)oval(x+262,648,4,4,c);

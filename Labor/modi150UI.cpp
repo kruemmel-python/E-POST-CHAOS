@@ -174,6 +174,16 @@ int main(){
     std::cout<<"Derby erster Treffer "<<first<<" / Treffer "<<run.stats[0].hits<<" + "<<run.stats[1].hits<<std::endl;
     command(SDLK_ESCAPE);
     expect(hub::panel==53&&scene==Lobby,"Derby zum Sportmanager zurück");
+    command(SDLK_ESCAPE);
+    hub::panel=0;portal::visible=false;
+    prepareLocal();opt.rule=Classic;opt.lives=1;cpuShow=false;begin();frame=0;
+    p[0].x=-200;p[0].y=920;step();
+    expect(council::eligible(0),"Beobachten nach Ausscheiden");
+    for(bool english:{false,true}){
+        language::english=english;
+        snap(english?"Spectator":"Beobachtung");
+    }
+    language::english=false;
     fs::remove(dir/"Schichtfolge100.txt");if(fs::is_empty(dir))fs::remove(dir);
     SDL_DestroyRenderer(r);SDL_DestroySurface(surface);SDL_Quit();
     std::cout<<tests<<" UI-Prüfungen / "<<errors<<" Fehler\n";

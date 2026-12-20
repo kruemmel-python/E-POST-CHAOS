@@ -110,7 +110,7 @@ const char* glossary=R"epc(%    /    Ausfälle	%    /    Outages
 1.3.0    •    WINDOWS x64    •    KR + C++20 + RUST	1.3.0    •    Windows x64    •    KR + C++20 + RUST
 1.4.0    •    WINDOWS x64    •    KR + C++20 + RUST	1.4.0 • WINDOWS x64 • KR + C++20 + RUST
 1.4.0   /   Der Build von morgen läuft schon.	1.4.0   /   Tomorrow’s build is already underway.
-1.5.2   /   Der Build von morgen läuft schon.	1.5.2 / The build of tomorrow is already running.
+1.5.3   /   Der Build von morgen läuft schon.	1.5.3 / The build of tomorrow is already running.
 10 Briefe	10 letters
 10 Niederlagen überstehen	10 defeats survived
 10 Wellen überleben	10 waves survived
@@ -149,7 +149,7 @@ const char* glossary=R"epc(%    /    Ausfälle	%    /    Outages
 2 Räume, 1 Lieferung oder 4 Partien bringen 1 Punkt	2 rooms, 1 delivery or 4 games bring 1 point
 2 bis 4 Plätze	2 to 4 seats
 2. Montag	2nd Monday
-2. Montag   •   Schlagt euren Schatten	2nd Monday - Beat your shadow
+2. Montag   •   Beide Läufe zählen	2nd Monday - Both runs count
 20 Abteilungen frei erkunden	Explore 20 departments
 20 Dienste im laufenden Betrieb	20 On-going Services
 20 Favoriten gespeichert. Erst einen Eintrag entfernen.	20 Favorites saved. First, remove one entry.
@@ -188,7 +188,7 @@ const char* glossary=R"epc(%    /    Ausfälle	%    /    Outages
 6   Empfindlichkeit   /	6   sensitivity   /
 6 Arenen gespielt	6 arenas played
 6 Einsätze	6 missions
-60 Sekunden. Übertrefft die erste Schicht im zweiten Durchlauf.	60 seconds. Exceeds the first shift in the second pass.
+Zwei Läufe à 60 Sekunden. Beide zählen.	Two 60-second runs. Both count.
 600-DPI-VERNICHTUNG!	600-DPI DETERMINATION!
 64 Bewerber. Ein Vertrag. Bleib bis zum Schluss im Kreis!	64 applicants. One contract. Stay in the circle until the end!
 7    Tribüne 1 sperren	7    Closure of grandstand 1
@@ -321,7 +321,7 @@ Abwesenheitsnotiz	Out of office
 Abwurfzone	Dropping zone
 Abzug	Deductions
 Abzugsmarke	Deduction mark
-Abzugsmarke trifft 2 Gegner · ab 3 Plätzen	Deduction mark hits 2 opponents · from 3 places
+Abzugsmarke · Treffer nach eigenem Block in derselben Runde	Land your special after blocking in the same round
 Abzüge	Deductions
 Abzüge gibt es morgen.	There will be deductions tomorrow.
 Acht Plätze geöffnet. Gäste einladen, dann erneut 8 drücken.	Eight seats open. Invite guests, press 8 again.
@@ -365,7 +365,7 @@ Aktenrutsche • 3	Slide of documents • 3
 Aktenrutsche • 4	Document Slide • 4
 Aktenrutsche • 5	Document Slide • 5
 Aktenschrank	Filing cabinet
-Aktenschrank-Weitwurf	Filing cabinet wide throw
+Aktenschrank-Weitwurf	Filing Cabinet Toss
 Aktenschränke leeren	File cabinets empty
 Aktenstaub	File dust
 Aktensturz	Falling of the files
@@ -640,7 +640,7 @@ Auskunftssperre	Blocking of information
 Auslöser	Trigger
 Ausnahme	Derogation
 Ausnahmefehler	Exceptional error
-Ausnahmefehler trifft 2 Gegner · ab 3 Plätzen	Exceptional Error Meets 2 Opponents · From 3 Places
+Ausnahmefehler · Treffer ab 100 % eigenem Stress	Land your special at 100% own stress or higher
 Ausnahmezustand	State of emergency
 Ausrollen am Freitag?	Rolling out on Friday?
 Ausstempeln!	Stamp it out!
@@ -728,7 +728,7 @@ Bandwechsel	Band changes
 Barcode	Bar code
 Barcode-Marathon	Barcode marathon
 Barcodeblitz	Barcode flash
-Barcodeblitz trifft 2 Gegner · ab 3 Plätzen	Barcode flash hits 2 opponents · from 3 places
+Barcodeblitz · Treffer nach eigenem Standardschlag in derselben Runde	Land your special after landing a punch in the same round
 Barrikade bauen (3 Teile)	Building Barricades (3 parts)
 Bart	Beard
 Bassstoß am Boden • 1	Bass bump on the ground • 1
@@ -929,7 +929,7 @@ Bitte weitere Plätze aktivieren!	Please activate more seats!
 Bitte wenden Sie Ihre Schreibtischkante.	Please apply your desk edge.
 Bitte zuerst die Sprechtaste auf einen freien Platz legen.	Please first place the key on a free seat.
 Blattauswurf	Leaf ejection
-Blattauswurf trifft 2 Gegner · ab 3 Plätzen	Leaf ejection meets 2 opponents · from 3 places
+Blattauswurf · Treffer nach eigenem Block in derselben Runde	Land your special after blocking in the same round
 Blau	Blue
 Blaue Stunde	Blue hour
 Blaulicht	Blue light
@@ -945,11 +945,11 @@ Bleib in Bewegung, sonst folgt ein Anruf • Spur 3	Stay moving, otherwise a cal
 Bleib in Bewegung, sonst folgt ein Anruf • Spur 4	Stay moving, otherwise a call will follow • Lane 4
 Bleib in Bewegung, sonst folgt ein Anruf • Spur 5	Stay moving, otherwise a call will follow • Lane 5
 Bleibe in der Videokonferenz und starte den Router bei Störungen neu.	Stay in the video conference and restart the router in case of interference.
-Bleibt an der eigenen Farbmarke. Die größte Verbesserung gewinnt.	Stick to your own color brand. The biggest improvement wins.
+Bleibt an der eigenen Farbmarke. Die höchste Summe gewinnt.	Stay on your colour marker. Highest total wins.
 Blinde Kopie	Blind copy
 Blinder Espresso	Blind espresso
 Blinder Fleck	Blind spot
-Blinder Fleck trifft 2 Gegner · ab 3 Plätzen	Blind spot hits 2 opponents · from 3 places
+Blinder Fleck · Treffer ab 60 % eigenem Stress	Land your special at 60% own stress or higher
 Blindkopie	Blind copy
 Blindstart	Blind start
 Blinker links	Blinker left
@@ -1112,7 +1112,7 @@ Buchungssatz	Recording rate
 Buchungsschere	Booking shears
 Buchungsstorno	Booking cancellation
 Budgetkürzung	Budget cuts
-Budgetkürzung trifft 2 Gegner · ab 3 Plätzen	Budget cut meets 2 opponents · from 3 places
+Budgetkürzung · Treffer nach eigenem Standardschlag in derselben Runde	Land your special after landing a punch in the same round
 Budgetstopp • 1	Budget Stop • 1
 Budgetstopp • 2	Budget Stop • 2
 Budgetstopp • 3	Budget Stop • 3
@@ -1424,7 +1424,7 @@ Datei fehlt oder ist ungültig	File missing or invalid
 Dateien, Version oder Schreibrechte prüfen	Check files, version or writing privileges
 Daten ab 1.1.0, Archivwerte für Einsätze und Siege	Data from 1.1.0, archive values for bets and victories
 Datengewitter	Data storms
-Datengewitter trifft 2 Gegner · ab 3 Plätzen	Data storm hits 2 opponents · from 3 places
+Datengewitter · Treffer ab 100 % eigenem Stress	Land your special at 100% own stress or higher
 Datenlift in Bewegung	Data lift in motion
 Datennebel	Data nebulae
 Datenrettung	Data recovery services
@@ -1447,10 +1447,10 @@ Debug-Modus	Debug mode
 Debugger	Debuggers
 Debugger gesucht.	Looking for a debugger.
 Deckbalken	Covering beams
-Deckbalken trifft 2 Gegner · ab 3 Plätzen	Cover bars meet 2 opponents · from 3 seats
+Deckbalken · Treffer ab 90 % eigenem Stress	Land your special at 90% own stress or higher
 Defekte Kopie	Defective copy
 Defekte Sicherung	Defective fuse
-Deine Kopien treffen 2 Gegner · ab 3 Plätzen	Your copies will hit 2 opponents · from 3 seats
+Deine Kopien · Treffer gegen ein Ziel ab 100 % Stress	Land your special against a target at 100% stress or higher
 Deine Nase hat heute genug gearbeitet.	Your nose has worked enough today.
 Deine Schicht dauert länger als dein Schild.	Your shift lasts longer than your shield.
 Deine eigene Bühne	Your own stage
@@ -1970,7 +1970,7 @@ Dienstwagen waschen	Washing of company cars
 Dienstwagen-Derby	Company car derby
 Dienstwagenrakete	Company rocket
 Dienstweg	Official channels
-Dienstweg trifft 2 Gegner · ab 3 Plätzen	Official route meets 2 opponents · from 3 seats
+Dienstweg · Treffer gegen ein Ziel ab 90 % Stress	Land your special against a target at 90% stress or higher
 Diese Akte war nie hier.	This file was never here.
 Diese Funktion steuert der Host.	This function is controlled by the host.
 Diese Karte hast du bereits	You already have this card
@@ -1981,7 +1981,7 @@ Dieter verbraucht alle Tonerkartuschen. Lisa druckt die nächste Abrechnung mit 
 Digital unterschreiben	Sign digitally
 Digitale Kopie	Digital copy
 Digitale Schutzwand	Digital protective wall
-Digitale Schutzwand trifft 2 Gegner · ab 3 Plätzen	Digital protective wall meets 2 opponents · from 3 places
+Digitale Schutzwand · Treffer nach eigenem Block in derselben Runde	Land your special after blocking in the same round
 Digitaler Schichtleiter	Digital shift conductor
 Digitalisierung läuft	Digitalization is underway
 Digitalisierungslabor	Digitalisation laboratory
@@ -2145,7 +2145,7 @@ Dämmerung	Twilight
 E Alle Biografien als CSV	E All biographies as CSV
 E CSV	E CS
 E-POST   /   1.4.0	E-POST / 1.4.0
-E-POST   /   1.5.2	E-POST / 1.5.2
+E-POST   /   1.5.3	E-POST / 1.5.3
 E-POST   /   ONLINE	E-POST / ONLINE
 E-POST CHAOS	POST CHAOS
 E-POST CHAOS - Feierabend oder Eskalation!	E-POST CHAOS - evening or escalation!
@@ -2250,7 +2250,7 @@ Ein Brief fällt auf den Gehweg • 4	A letter falls on the sidewalk • 4
 Ein Brief fällt auf den Gehweg • 5	A letter falls on the sidewalk • 5
 Ein Bug im Zutrittssystem kommt jeden Morgen vor ihr. Heute kontrolliert sie am Eingang.	A bug in the access system comes in front of her every morning, and today she checks at the entrance.
 Ein Bug weniger, drei Features mehr.	One bug less, three features more.
-Ein DSGVO-Tornado trifft 2 Gegner · ab 3 Plätzen	A GDPR tornado hits 2 opponents · from 3 places
+Ein DSGVO-Tornado · Treffer nach eigenem Block in derselben Runde	Land your special after blocking in the same round
 Ein Doppelklick trifft auf dem Rückweg mit beiden Mäusen	A double click meets on the way back with both mice
 Ein Drache bewacht die letzte ungeschwärzte Empfängerliste.	A dragon guards the last unblackened recipient list.
 Ein Entwickler mit zwei Mäusen gegen die ganze Belegschaft!	A developer with two mice against the entire workforce!
@@ -2271,7 +2271,7 @@ Ein Kaffee für alle	A coffee for everyone
 Ein Kaffee für zwei	A coffee for two
 Ein Kalender hat ein rotes Blatt. Wer hat den Dienstag beantragt?	A calendar has a red sheet. Who requested Tuesday?
 Ein Kegel trifft einen Gegner in der Luft	A cone hits an opponent in the air
-Ein Kurzschluss trifft 2 Gegner · ab 3 Plätzen	A short circuit hits 2 opponents · from 3 places
+Ein Kurzschluss · Treffer ab 100 % eigenem Stress	Land your special at 100% own stress or higher
 Ein König aus Knisterfolie fordert drei Kopien der Kaufquittung.	A king of Knisterfolie demands three copies of the purchase receipt.
 Ein Löschprogramm bauen	Build an erasure program
 Ein Messschritt pro Person und Schicht. Die Originalprofile bleiben unberührt.	One measurement step per person per shift. The original profiles remain unaffected.
@@ -2281,15 +2281,15 @@ Ein Neustart wird empfohlen.	A restart is recommended.
 Ein Paar Arbeitsschuhe hat ...	A pair of work shoes have...
 Ein Paket für alle	A package for everyone
 Ein Paketbogen trifft einen Gegner in der Luft	A packet sheet hits an opponent in the air
-Ein Reifen trifft 2 Gegner · ab 3 Plätzen	A tire hits 2 opponents · from 3 places
+Ein Reifen · Treffer gegen ein Ziel ab 90 % Stress	Land your special against a target at 90% stress or higher
 Ein Rettungsteam schicken	Send a rescue team
-Ein Rohrbruch trifft 2 Gegner · ab 3 Plätzen	A pipe break hits 2 opponents · from 3 places
+Ein Rohrbruch · Treffer ab 100 % eigenem Stress	Land your special at 100% own stress or higher
 Ein Scanner bucht die Frühschicht auf den letzten Flug nach Lima.	A scanner booked the early shift on the last flight to Lima.
 Ein Schutzschild wird verlost	A protective shield is given away
 Ein Stempel fehlt.	A stamp is missing.
 Ein Tag frei für die ganze Abteilung.	One day off for the whole department.
 Ein Teamspiel gewinnen	Winning a team game
-Ein Termin trifft 2 Gegner · ab 3 Plätzen	An appointment meets 2 opponents · from 3 places
+Ein Termin · Treffer gegen ein Ziel ab 75 % Stress	Land your special against a target at 75% stress or higher
 Ein Update blockiert den letzten Zug. Die Anzeige verspricht eine Minute.	An update blocks the last move. The display promises one minute.
 Ein Update frisst die letzte Minute. Rettet die ungespeicherte Zukunft.	An update eats the last minute. Save the unsaved future.
 Ein Update zu viel	One update too many
@@ -2316,18 +2316,18 @@ Ein zweiter Ralf wartet am Tor. Seine Brille ist spiegelverkehrt.	A second ralf 
 Ein-Aus-Schalter	On-off switches
 Einarbeitung	Training
 Einbahnstraße	One-way street
-Einbahnstraße trifft 2 Gegner · ab 3 Plätzen	One-way street meets 2 opponents · from 3 places
-Eine Abmahnung trifft 2 Gegner · ab 3 Plätzen	A warning will hit 2 opponents · from 3 places
-Eine Besuchergruppe trifft 2 Gegner · ab 3 Plätzen	A group of visitors meets 2 opponents · from 3 seats
+Einbahnstraße · Treffer nach eigenem Standardschlag in derselben Runde	Land your special after landing a punch in the same round
+Eine Abmahnung · Treffer nach eigenem Block in derselben Runde	Land your special after blocking in the same round
+Eine Besuchergruppe · Treffer nach eigenem Standardschlag in derselben Runde	Land your special after landing a punch in the same round
 Eine Currywurst trifft einen Gegner in der Luft	A currywurst hits an opponent in the air
 Eine Drohne trifft den Gegner in der Luft	A drone hits the enemy in the air
 Eine Ebene höher	One level higher
 Eine Eilsitzung starten	Starting a rush session
-Eine Expressfahrt trifft 2 Gegner · ab 3 Plätzen	An express ride meets 2 opponents · from 3 seats
+Eine Expressfahrt · Treffer ab 100 % eigenem Stress	Land your special at 100% own stress or higher
 Eine Firmenminute	One minute
 Eine Frage der Kühlung	A question of cooling
 Eine Gehaltspanne erleben	Experiencing a salary range
-Eine Halluzination trifft 2 Gegner · ab 3 Plätzen	A hallucination meets 2 opponents · from 3 places
+Eine Halluzination · Treffer nach eigenem Block in derselben Runde	Land your special after blocking in the same round
 Eine Hintertür nutzen	Using a back door
 Eine Kanne für alle	A pot for everyone
 Eine Kleinigkeit	A little something
@@ -2340,9 +2340,9 @@ Eine Prämie auf dem Steg • 2	A premium on the jetty • 2
 Eine Prämie auf dem Steg • 3	A premium on the jetty • 3
 Eine Prämie auf dem Steg • 4	A premium on the jetty • 4
 Eine Prämie auf dem Steg • 5	A premium on the jetty • 5
-Eine Pulverladung trifft 2 Gegner · ab 3 Plätzen	A powder load hits 2 opponents · from 3 places
+Eine Pulverladung · Treffer nach eigenem Block in derselben Runde	Land your special after blocking in the same round
 Eine Pumpe anwerfen	Starting a pump
-Eine Rundmail trifft 2 Gegner · ab 3 Plätzen	A newsletter meets 2 opponents · from 3 places
+Eine Rundmail · Treffer gegen ein Ziel ab 100 % Stress	Land your special against a target at 100% stress or higher
 Eine Sonderfahrt buchen	Booking a special trip
 Eine Stechuhr will alle Sekunden für sich. Zieht den Stecker!	A clock wants to be on its own every second. Pull the plug!
 Eine Stelle wird frei.	One job becomes vacant.
@@ -2351,7 +2351,7 @@ Eine Stunde	One hour
 Eine Stunde kämpfen	Fighting for an hour
 Eine Tabelle hat alle Wochenenden ausgeblendet. Sucht die Filter.	A table has hidden all weekends. Look for the filters.
 Eine Tasse mehr für	One more cup for
-Eine Tonersalve trifft 2 Gegner · ab 3 Plätzen	A toner salvo hits 2 opponents · from 3 places
+Eine Tonersalve · Treffer nach eigenem Block in derselben Runde	Land your special after blocking in the same round
 Eine Tür ist auch nur eine Wand mit Griff.	A door is also just a wall with a handle.
 Eine Unterschrift fehlt noch.	A signature is still missing.
 Eine Unterschrift fehlt, neunundneunzig sind doppelt.	One signature is missing, ninety-nine are double.
@@ -2361,7 +2361,7 @@ Eine einzige Steckdose hat noch Zukunft. Ladet das Handy!	A single outlet has a 
 Eine künstliche Intelligenz übernimmt die Maschinen. Die Belegschaft gilt ab sofort als unzustellbare Ware.	Artificial intelligence takes over the machines and the workforce is now considered to be undeliverable goods.
 Eine lebende Personalakte zählt jeden verpassten Nebenauftrag.	A living personnel file counts every missed side order.
 Eine starke Führungskraft gegen das gesamte Team. Wer zuletzt steht, gewinnt.	A strong leader against the whole team. Whoever stands last wins.
-Eine Überstunden-Welle trifft 2 Gegner · ab 3 Plätzen	An overtime wave hits 2 opponents · from 3 places
+Eine Überstunden-Welle · Treffer ab 100 % eigenem Stress	Land your special at 100% own stress or higher
 Eine ältere Version des Compilers kennt den Notausgang. Tragt fünf Programmteile zusammen!	An older version of the compiler knows the emergency exit.
 Einen Bon rekonstruieren	Reconstructing a Bon
 Einen Schnellpatch liefern	Delivering a Quick Patch
@@ -2436,7 +2436,7 @@ Endloskopie	Endless copy
 Endloskurve	Endless curve
 Endlosrekursion	Endless recursion
 Endlosschleife	Endless loop
-Endlosschleife trifft 2 Gegner · ab 3 Plätzen	Endless loop hits 2 opponents · from 3 places
+Endlosschleife · Treffer gegen ein Ziel ab 90 % Stress	Land your special against a target at 90% stress or higher
 Energie	Energy
 Energieabzug, Block halten	Energy extraction, block holding
 Energieraub	Stealing of energy
@@ -2587,7 +2587,7 @@ Eure Verstärkungen bleiben erhalten.	Your reinforcements are preserved.
 Europa	Europe
 Excel-Monster	Excel Monsters
 Excel-Tabelle	Excel table
-Excel-Tabelle trifft 2 Gegner · ab 3 Plätzen	Excel table meets 2 opponents · from 3 places
+Excel-Tabelle · Treffer nach eigenem Standardschlag in derselben Runde	Land your special after landing a punch in the same round
 Exoskelett	Exoskeleton
 Experiment fehlgeschlagen	Experiment failed
 Experiment geglückt	The experiment succeeded
@@ -2836,7 +2836,7 @@ Fehler mit Überzeugung	Mistakes with conviction
 Fehler ohne Fehlercode	Error without error code
 Fehler.log	Error.log
 Fehlerfenster	Error window
-Fehlerfenster trifft 2 Gegner · ab 3 Plätzen	Error window hits 2 opponents · from 3 places
+Fehlerfenster · Treffer ab 100 % eigenem Stress	Land your special at 100% own stress or higher
 Fehlerfrei	Fault-free
 Fehlerhafte Kopie	Incorrect copy
 Fehlerliste	Error List
@@ -2892,7 +2892,7 @@ Feuerfest	Refractory
 Feuerlöscher	Fire extinguishers
 Feuerwache	Fire station
 Feuerwehrschlauch	Fire brigade hose
-Feuerwehrschlauch trifft 2 Gegner · ab 3 Plätzen	Fire hose hits 2 opponents · from 3 places
+Feuerwehrschlauch · Treffer ab 60 % eigenem Stress	Land your special at 60% own stress or higher
 Fieberthermometer	Fever thermometers
 Figur	FIG.
 Figur gestalten	FIG. 1 shows a shape
@@ -2969,7 +2969,7 @@ Flottenwechsel	Change of fleet
 Flucht zur Metro	Escape to the Metro
 Fluchtroute	Escape route
 Fluchttür	Escape door
-Fluchttür trifft 2 Gegner · ab 3 Plätzen	Escape door meets 2 opponents · from 3 seats
+Fluchttür · Treffer nach eigenem Standardschlag in derselben Runde	Land your special after landing a punch in the same round
 Fluchtweg	Escape route
 Flughafen	Airport
 Flughafen-Rollfeld	Airport runway
@@ -2981,7 +2981,7 @@ Fokus	Focus
 Folgt eurer Farbmarke und bestätigt mit Angriff.	Follow your color mark and confirm with attack.
 Folie Nummer Null	Film number zero
 Folienschlacht	Film battle
-Folienschlacht trifft 2 Gegner · ab 3 Plätzen	Slide battle meets 2 opponents · from 3 places
+Folienschlacht · Treffer nach eigenem Standardschlag in derselben Runde	Land your special after landing a punch in the same round
 Forscher	Researchers
 Forschung	Research
 Forschung erhöht die Ausbeute jeder Linie.	Research increases the yield of each line.
@@ -3045,7 +3045,7 @@ Freimarke	Free trade mark
 Freisprechen	Hands-free
 Freisteller	Excluded
 Freistellung	Exemption
-Freistellung trifft 2 Gegner · ab 3 Plätzen	Exemption meets 2 opponents · from 3 places
+Freistellung · Treffer ab 100 % eigenem Stress	Land your special at 100% own stress or higher
 Freitag	Friday
 Freitag 15:59	Friday 15:59
 Freitag auf Probe	Friday on trial
@@ -3167,7 +3167,7 @@ Gabelstapler	Forklift trucks
 Gabelstapler-Rennen	Forklift racing
 Gabelstaplerstau	Forklift truck jam
 Gabelstoß	Fork-type joint
-Gabelstoß trifft 2 Gegner · ab 3 Plätzen	Fork kick hits 2 opponents · from 3 places
+Gabelstoß · Treffer ab 60 % eigenem Stress	Land your special at 60% own stress or higher
 Gabi hat einen Cent zu viel gefunden. Bodo trägt ihn persönlich zur Bank.	Gabi has found a cent too many. Bodo personally carries him to the bank.
 Galaxie	Galactic galaxy
 Gamepad fehlt. Bitte Steuerung ändern.	Gamepad missing. Please change controls.
@@ -3274,7 +3274,7 @@ Gemüse ernten	Harvesting of vegetables
 Gemütlich	Comfortable
 Generalinspektion	General Inspection
 Generalstreik	General strike
-Generalstreik trifft 2 Gegner · ab 3 Plätzen	General strike meets 2 opponents · from 3 places
+Generalstreik · Treffer nach eigenem Standardschlag in derselben Runde	Land your special after landing a punch in the same round
 Gepäck verstauen	Stow luggage
 Gepäckband	Luggage belt
 Gerade eben noch Kunst.	Just yet another art.
@@ -3309,7 +3309,7 @@ Geschäftsführung vertrauen	Trust in management
 Gesendet im Chat	Sent in chat
 Gesendet im Chat   •   Post bereit, warten, leiser, lauter, stumm oder Untertitel	Sent in chat • Post ready, wait, quieter, louder, mute or subtitles
 Gesetzbuch	Code of Conduct
-Gesetzbuch trifft 2 Gegner · ab 3 Plätzen	Code of Law meets 2 opponents · from 3 places
+Gesetzbuch · Treffer nach eigenem Block in derselben Runde	Land your special after blocking in the same round
 Gesetzliche Ruhezeit	Legal rest period
 Gesichert	Saved
 Gespeichert	Stored
@@ -3374,7 +3374,7 @@ Gondeln besetzen	Occupying gondolas
 Gott des Feierabends	God of the Night
 Grafikeffekte	Graphics
 Grafiktablett	Graphic tablet
-Grafiktablett trifft 2 Gegner · ab 3 Plätzen	Graphic tablet meets 2 opponents · from 3 places
+Grafiktablett · Treffer gegen ein Ziel ab 90 % Stress	Land your special against a target at 90% stress or higher
 Gratis Energy-Drink	Free Energy Drink
 Gratis Pausenbrot	Free break bread
 Gratiskaffee	Free coffee
@@ -3477,7 +3477,7 @@ Haute Cuisine	Haute cuisine
 Hautton	Skin shade
 Headset  /  Ausgabe	Headset  /  Display
 Headset auf Halde	Headset on Halde
-Headset trifft 2 Gegner · ab 3 Plätzen	Headset meets 2 opponents · from 3 seats
+Headset · Treffer ab 90 % eigenem Stress	Land your special at 90% own stress or higher
 Headsetpflicht	Headset requirement
 Heapwurf	Heap throw
 Heilende Münzen aufsammeln	Collecting healing coins
@@ -3530,7 +3530,7 @@ Hoch und runter	Up and down
 Hochdruck-Toner-Reinigung	High-pressure toner cleaning
 Hochrechnung	Grossing-up
 Hochregal	High shelf
-Hochregal trifft 2 Gegner · ab 3 Plätzen	High shelf meets 2 opponents · from 3 places
+Hochregal · Treffer nach eigenem Standardschlag in derselben Runde	Land your special after landing a punch in the same round
 Hochregallager	High-bay storage
 Hochregalsturz	High-bay fall
 Hochspannung	High voltage
@@ -3708,7 +3708,7 @@ Interne Hauspost	Domestic mail
 Inventur	Inventory
 Inventurlicht	Inventory light
 Inventurscanner	Inventory scanner
-Inventurscanner trifft 2 Gegner · ab 3 Plätzen	Inventory scanner meets 2 opponents · from 3 places
+Inventurscanner · Treffer nach eigenem Standardschlag in derselben Runde	Land your special after landing a punch in the same round
 Irgendwer hat das Ende eingesteckt.	Someone got the end.
 Irokese	Iroquois
 Isolierung	Insulation
@@ -3844,7 +3844,7 @@ KURZARBEIT	SHORT WORK
 KURZE EINWEISUNG	SHORT INFORMATION
 KUVERTIERUNG	CUVERTING
 Kabelpeitsche	Cable whip
-Kabelpeitsche trifft 2 Gegner · ab 3 Plätzen	Cable whip hits 2 opponents · from 3 seats
+Kabelpeitsche · Treffer nach eigenem Standardschlag in derselben Runde	Land your special after landing a punch in the same round
 Kabelpräsentation	Cable presentation
 Kabelrolle	Cable roller
 Kabelsalat	Cable lettuce
@@ -4273,7 +4273,7 @@ Langsame Erholung am Boden	Slow recovery on the ground
 Langsamer sinken	Slower decline
 Laser-Toner-Fusion	Laser toner fusion
 Laserfeuer	Laser fire
-Laserfeuer trifft 2 Gegner · ab 3 Plätzen	Laser fire hits 2 opponents · from 3 places
+Laserfeuer · Treffer nach eigenem Standardschlag in derselben Runde	Land your special after landing a punch in the same round
 Lasermodul	Laser module
 Laserraster	Laser grids
 Lass dich nach dem Schlag nicht erwischen!	Don’t get caught after the blow!
@@ -4474,10 +4474,10 @@ Löschleitung	Extinguishing line
 Löschpapier	Fire-fighting paper
 Löschpistole	Extinguishing pistol
 Löschsalve	Extinguishing salvo
-Löschsalve trifft 2 Gegner · ab 3 Plätzen	Firefighting salvo hits 2 opponents · from 3 places
+Löschsalve · Treffer nach eigenem Block in derselben Runde	Land your special after blocking in the same round
 Löscht feindliche Geschosse in der Nähe.	Delete enemy bullets nearby.
 Lötkolben	Soldering iron
-Lötkolben trifft 2 Gegner · ab 3 Plätzen	Soldering iron meets 2 opponents · from 3 places
+Lötkolben · Treffer nach eigenem Block in derselben Runde	Land your special after blocking in the same round
 Lötzinn	Soldering tin
 Lüftung	Ventilation
 Lüftungsprobe	Ventilation sample
@@ -4596,7 +4596,7 @@ Minute gerettet	Minutes saved
 Minuten	Minutes
 Minuten    •    Finale mit	Minutes • Final with
 Minutensprung	Minute jump
-Minutensprung trifft 2 Gegner · ab 3 Plätzen	Minute jump to 2 opponents · from 3 places
+Minutensprung · Treffer ab 90 % eigenem Stress	Land your special at 90% own stress or higher
 Mischt drei Zutaten. Der richtige Kaffee explodiert!	Mix three ingredients. The real coffee explodes!
 Mit	With
 Mit 5 freihändig sprechen.	Speaking with 5 hands-free.
@@ -4645,7 +4645,7 @@ Mondschein	Moonlight
 Mondschwerkraft	Moon gravity
 Mondschwerkraft im Büro	Moon gravity in the office
 Mondsichel	Sun crescent
-Mondsichel trifft 2 Gegner · ab 3 Plätzen	crescent moon meets 2 opponents · from 3 places
+Mondsichel · Treffer nach eigenem Standardschlag in derselben Runde	Land your special after landing a punch in the same round
 Mondstation E-POST	Moon station E-POST
 Mondstrand	Moon beach
 Monika findet ein freies Zeitfenster. Renate hat es schon für die Nachtschicht reserviert.	Monika finds a free time window. Renate has already reserved it for the night shift.
@@ -4678,7 +4678,7 @@ Morgen kommt der Patch.	Tomorrow comes the patch.
 Morgengrauen	Dawn
 Morgensturm	Morning Storm
 Motivationskarten	Motivational cards
-Motivationskarten trifft 2 Gegner · ab 3 Plätzen	Motivation cards hit 2 opponents · from 3 places
+Motivationskarten · Treffer gegen ein Ziel ab 75 % Stress	Land your special against a target at 75% stress or higher
 Motorisierte Europalette	Motorised Europallet
 Multicore • Verteiler	Multicore • Distributors
 Multitalent	Multi-talent
@@ -4907,7 +4907,7 @@ Norbert hat Lothar beim Zählen doppelt erfasst.	Norbert has double counted Loth
 Norbert will jedes Paket zählen. Sandra scannt einfach sein ganzes Regal.	Norbert wants to count every package. Sandra just scans his whole shelf.
 Nordamerika	North America
 Normierungsstrahl	Standardization beam
-Normierungsstrahl trifft 2 Gegner · ab 3 Plätzen	Normalization beam hits 2 opponents · from 3 places
+Normierungsstrahl · Treffer gegen ein Ziel ab 75 % Stress	Land your special against a target at 75% stress or higher
 Notbeleuchtung	Emergency lighting
 Notdienst	Emergency services
 Note	Note:
@@ -5140,7 +5140,7 @@ Paketverlust	Package loss
 Paketverlust trifft ein Ziel in der Luft	Packet Loss Hits a Target in the Air
 Paketwaage	Parcel scales
 Paketwechsel	Packet change
-Paketweitwurf	Package width
+Paketweitwurf	Parcel Toss
 Paketwurf	Packaging
 Paketzentrum	Package centre
 Palettenvortrag	Pallet presentation
@@ -5153,7 +5153,7 @@ Papiereinzug	Paper feeder
 Papierflieger	Paper airplanes
 Papierflieger kreuzen die Halle	Paper planes cross the hall
 Papierflieger von beiden Seiten	Paper planes from both sides
-Papierflieger-Weltmeisterschaft	Paper Flyer World Championship
+Papierflieger-Weltmeisterschaft	Paper Plane World Championship
 Papierlawine	Paper avalanches
 Papierlawine von beiden Seiten	Paper avalanche from both sides
 Papierregen	Paperwork
@@ -5167,7 +5167,7 @@ Papierstau! Fach drei bitte öffnen.	Paper jam! Open tray three, please.
 Papierwalzen im Eilgang	Paper rolls in rapid motion
 Papierwand	Paper wall
 Papierwirbel	Paper vertebrae
-Papierwirbel trifft 2 Gegner · ab 3 Plätzen	Paper vertebra hits 2 opponents · from 3 places
+Papierwirbel · Treffer ab 60 % eigenem Stress	Land your special at 60% own stress or higher
 Parallel-Ich	Parallel Me
 Parallelbetrieb	Parallel operation
 Parallelfirma	Parallel company
@@ -5215,7 +5215,7 @@ Pausen-Arcade	Break room arcade
 Pausenabstimmung	Pause vote
 Pausenbrot	Break bread
 Pausengong	Gong pauses
-Pausengong trifft 2 Gegner · ab 3 Plätzen	Break gong meets 2 opponents · from 3 places
+Pausengong · Treffer nach eigenem Block in derselben Runde	Land your special after blocking in the same round
 Pausenhof	Temporary farm
 Pausenkaffee	Coffee breaks
 Pausenkopie	Replication of breaks
@@ -5431,7 +5431,7 @@ Provision	Provisions
 Prozessor löten	Soldering of the processor
 Prämien beschlagnahmen	Premiums seizures
 Präsentationskoffer	Presentation cases
-Präsentationskoffer trifft 2 Gegner · ab 3 Plätzen	Presentation suitcase meets 2 opponents · from 3 seats
+Präsentationskoffer · Treffer nach eigenem Block in derselben Runde	Land your special after blocking in the same round
 Präsenz	Presence
 Präzisionsschicht	Precision layer
 Prüffrist	Review period
@@ -5526,7 +5526,7 @@ RUNDLÄUFER	CROSS-LAUGHTERS
 RUNDMAIL · SPRUNG	ROUNDMAIL · SPRING
 Rabattaktion	Discount action
 Rache	Vengeance
-Radkreuz trifft 2 Gegner · ab 3 Plätzen	Radkreuz meets 2 opponents · from 3 places
+Radkreuz · Treffer gegen ein Ziel ab 75 % Stress	Land your special against a target at 75% stress or higher
 Radlager	Wheel bearings
 Radler im Schnee	Cyclists in the snow
 Radstation	Wheel station
@@ -5674,7 +5674,7 @@ Reservefach	Reserve compartment
 Reservefarbe	Reserve colour
 Reservekern	Reserve core
 Resetknopf	Reset button
-Resetknopf trifft 2 Gegner · ab 3 Plätzen	Reset button hits 2 opponents · from 3 seats
+Resetknopf · Treffer ab 100 % eigenem Stress	Land your special at 100% own stress or higher
 Ressort	Resort
 Restbestand	Remaining stock
 Restposten verkaufen	Sell residual items
@@ -5712,7 +5712,7 @@ Riese	Giant
 Riesen	Giant
 Riesenrad	Ferris wheel
 Riesenspritze	Giant syringe
-Riesenspritze trifft 2 Gegner · ab 3 Plätzen	Giant injection hits 2 opponents · from 3 places
+Riesenspritze · Treffer ab 75 % eigenem Stress	Land your special at 75% own stress or higher
 Risiko	Risk exposure
 Risikoaufschlag	Exposures subject to risk margin
 Rita	Rita
@@ -5772,7 +5772,7 @@ Rot bricht weg!	Red is breaking away!
 Rotationspresse	Rotary press
 Rote Zahlen	Red numbers
 Roter Brief	Red letter
-Roter Brief trifft 2 Gegner · ab 3 Plätzen	Red letter meets 2 opponents · from 3 places
+Roter Brief · Treffer nach eigenem Block in derselben Runde	Land your special after blocking in the same round
 Rotor prüfen	Test the rotor
 Routen und Gespräche gestalten	Designing routes and conversations
 Router	Routers
@@ -5833,7 +5833,7 @@ Rückruf in C	Recall in C
 Rückruf in Farbe	Recall in colour
 Rückrufbitte	Recall request
 Rückrufschleife	Recall loop
-Rückrufschleife trifft 2 Gegner · ab 3 Plätzen	Recall loop meets 2 opponents · from 3 places
+Rückrufschleife · Treffer gegen ein Ziel ab 60 % Stress	Land your special against a target at 60% stress or higher
 Rückschein	Receipt
 Rücksendung gestoppt!	Return stopped!
 Rücksendung • 1	Returns • 1
@@ -6081,7 +6081,7 @@ Schlag wirft Pakete. Gegner treffen!	Blow throws packages. Hit opponents!
 Schlag während einer Rolle	Blow during a role
 Schlage Lutz und Dieter im Doppel	Beat Lutz and Dieter in doubles
 Schlagt Mails zurück, bevor Kopien das Postfach füllen!	Strike back mails before copies fill the mailbox!
-Schlagt euren Schatten	Beat your shadow
+Beide Läufe zählen	Both runs count
 Schlauchrolle	Tubing roller
 Schleicht euch mit einem Attest am Chef vorbei!	Sneak past the boss with a certificate!
 Schleichweg	Close way
@@ -6106,7 +6106,7 @@ Schlüsselbund	Keychain
 Schlüsseldienst	Key service
 Schlüsselnotdienst	Key Emergency Service
 Schlüsselring	Key ring
-Schlüsselring trifft 2 Gegner · ab 3 Plätzen	Key ring hits 2 opponents · from 3 places
+Schlüsselring · Treffer gegen ein Ziel ab 60 % Stress	Land your special against a target at 60% stress or higher
 Schlüsseltausch	Key exchange
 Schlüsselwirbel	Key vertebrae
 Schlüsselwurf	Keystroke
@@ -6252,7 +6252,7 @@ Serverzentrum	Server centre
 Service im Postfach	Post office box service
 Servicefenster	Service windows
 Serviceklappe	Service flap
-Serviceklappe trifft 2 Gegner · ab 3 Plätzen	Service flap meets 2 opponents · from 3 places
+Serviceklappe · Treffer nach eigenem Standardschlag in derselben Runde	Land your special after landing a punch in the same round
 Setzt Bühnenaufbau, Hindernisse und Ereignis zurück.	Reset stage setup, obstacles and event.
 Setzt Position und Blickrichtung um drei Sekunden zurück.	Resets position and direction of view by three seconds.
 Setzt eure Bestmarke	Set your mark.
@@ -6359,7 +6359,7 @@ Sonnenbrand	Sunburn
 Sonnenbrille	Sunglasses
 Sonnenschirm	Sun umbrella
 Sonnenstich	Sunstroke
-Sonnenstich trifft 2 Gegner · ab 3 Plätzen	Sunstroke hits 2 opponents · from 3 places
+Sonnenstich · Treffer gegen ein Ziel ab 90 % Stress	Land your special against a target at 90% stress or higher
 Sonntag	Sunday
 Sortierband	Sorting tape
 Sortierdrohne	Sorting drone
@@ -6401,10 +6401,10 @@ Speicherschutz	Storage protection
 Speichert …	Stored ...
 Speicherung vorgemerkt	Storage earmarked
 Speiseplan	Meal plan
-Speiseplan trifft 2 Gegner · ab 3 Plätzen	Meal plan meets 2 opponents · from 3 places
+Speiseplan · Treffer nach eigenem Standardschlag in derselben Runde	Land your special after landing a punch in the same round
 Sperrband	Locking tape
 Sperrcode	Locking code
-Sperrcode trifft 2 Gegner · ab 3 Plätzen	Lock code hits 2 opponents · from 3 places
+Sperrcode · Treffer nach eigenem Block in derselben Runde	Land your special after blocking in the same round
 Sperrfrist	Closure period
 Sperrliste voll. Raum neu eröffnen.	Block list full. Reopen room.
 Spesen	Expenses
@@ -6546,7 +6546,7 @@ Spurwechsel	Lane change
 Spätausgabe	Late edition
 Spätschicht	Late layer
 Spätstempel	Late stamp
-Spätstempel trifft 2 Gegner · ab 3 Plätzen	Late stamps will hit 2 opponents · from 3 places
+Spätstempel · Treffer gegen ein Ziel ab 75 % Stress	Land your special against a target at 75% stress or higher
 Stacheln	Spikes
 Stadion	Stadium
 Stadtaktion	City action
@@ -6720,7 +6720,7 @@ Stromspitze	Current peak
 Stromzange	Power pliers
 Stromzähler	Electricity meters
 Stromüberladung	Electricity overload
-Stromüberladung trifft 2 Gegner · ab 3 Plätzen	Power overload hits 2 opponents · from 3 places
+Stromüberladung · Treffer nach eigenem Block in derselben Runde	Land your special after blocking in the same round
 Stufe	Stage
 Stufe 150 erreichen	Reaching Level 150
 Stufe 50 erreichen	Reaching Level 50
@@ -6926,9 +6926,9 @@ Tarifvertrag	Collective agreement
 Tarne dich als Bürogegenstand.	Tarnish yourself as an office object.
 Tarnen	Tarnishes
 Taschenlampe	Flashlight
-Taschenlampe trifft 2 Gegner · ab 3 Plätzen	Flashlight hits 2 opponents · from 3 places
+Taschenlampe · Treffer nach eigenem Standardschlag in derselben Runde	Land your special after landing a punch in the same round
 Taschenrechner	Pocket calculator
-Taschenrechner trifft 2 Gegner · ab 3 Plätzen	Calculator meets 2 opponents · from 3 places
+Taschenrechner · Treffer gegen ein Ziel ab 90 % Stress	Land your special against a target at 90% stress or higher
 Tastatur	Keyboard
 Tastatur 1	Keyboard 1
 Tastatur 1 / Pad 1	Keyboard 1 / Pad 1
@@ -6992,7 +6992,7 @@ Terminal Dienstag	Terminal Tuesday
 Termindruck	Terminal pressure
 Terminkollision	Terminal Collision
 Terminserie	Date series
-Terminserie trifft 2 Gegner · ab 3 Plätzen	Series of dates meets 2 opponents · from 3 places
+Terminserie · Treffer ab 75 % eigenem Stress	Land your special at 75% own stress or higher
 Test beenden	End of test
 Test zurücksetzen	Reset test
 Testabdeckung	Test coverage
@@ -7008,7 +7008,7 @@ Textgröße	Text size
 The lights still glow	The Lights Still Glow
 Ticket auf Eis	Ticket on ice
 Ticketlawine	Ticket avalanches
-Ticketlawine trifft 2 Gegner · ab 3 Plätzen	Ticket avalanche meets 2 opponents · from 3 seats
+Ticketlawine · Treffer ab 90 % eigenem Stress	Land your special at 90% own stress or higher
 Ticketspender	Ticket dispensers
 Tiefdruck	Rotogravure
 Tiefdruck beschleunigt den Fall • Spur 1	Intaglio accelerates the case • Lane 1
@@ -7130,17 +7130,17 @@ Triff zehn Briefe in 45 Sekunden	Meet 10 letters in 45 seconds
 Trifft Freunde	Meeting friends
 Trikot abholen	Pick up the jersey
 Trillerpfeife	Trimmer pipe
-Trillerpfeife trifft 2 Gegner · ab 3 Plätzen	Trill pipe meets 2 opponents · from 3 places
+Trillerpfeife · Treffer gegen ein Ziel ab 90 % Stress	Land your special against a target at 90% stress or higher
 Tritanopie	Tritanopia
 Trocken	Dry dry
 Tropfende Rücksendung	Dripping return
 Tunnelwechsel	Tunnel changes
-Tunnelwechsel trifft 2 Gegner · ab 3 Plätzen	Tunnel change meets 2 opponents · from 3 places
+Tunnelwechsel · Treffer nach eigenem Standardschlag in derselben Runde	Land your special after landing a punch in the same round
 Turbinen ziehen dich mit	Turbines pull you along
 Turbo	Turbo turbo
 Turboansage	Turbo-announcement
 Turbolader	Turbochargers
-Turbolader trifft 2 Gegner · ab 3 Plätzen	Turbocharger meets 2 opponents · from 3 places
+Turbolader · Treffer gegen ein Ziel ab 90 % Stress	Land your special against a target at 90% stress or higher
 Turnhalle	Gymnastics
 Turnier	Tournament
 Turnier gewinnen	Win the tournament
@@ -7173,7 +7173,7 @@ Uhr stellen	Set time
 Umbenennen	Renaming
 Umgeleitet seit Montag	Redirected since Monday
 Umkehretikett	Reversal label
-Umkehretikett trifft 2 Gegner · ab 3 Plätzen	Reversal label hits 2 opponents · from 3 places
+Umkehretikett · Treffer gegen ein Ziel ab 90 % Stress	Land your special against a target at 90% stress or higher
 Umkehrporto	Reversal postage
 Umkleide	Changing rooms
 Umkämpfte Abteilung	Contested department
@@ -7302,7 +7302,7 @@ VORSTAND	PRESCRIPTION
 VORSTAND   •   18. ETAGE	PRESCRIPTION   •   18TH ETAGE
 Vanessa trennt Harrys Tunnel, damit er zum Mittagessen kommt.	Vanessa separates Harry's tunnel so he can come for lunch.
 Vektorexplosion	Vector explosion
-Vektorexplosion trifft 2 Gegner · ab 3 Plätzen	Vector explosion hits 2 opponents · from 3 places
+Vektorexplosion · Treffer nach eigenem Standardschlag in derselben Runde	Land your special after landing a punch in the same round
 Vektortapete	Vector wallpaper
 Ventilator • 1	Fan • 1
 Ventilator • 2	Fan • 2
@@ -7316,7 +7316,7 @@ Verbinden	Connections
 Verbindung beendet.	Connection terminated.
 Verbindung löschen	Delete the connection
 Verbindung unterbrochen	Interrupted connection
-Verbindung unterbrochen trifft 2 Gegner · ab 3 Plätzen	Connection interrupted meets 2 opponents · from 3 places
+Verbindung unterbrochen · Treffer gegen ein Ziel ab 90 % Stress	Land your special against a target at 90% stress or higher
 Verbindung unterbrochen. Neuer Versuch	Connection interrupted. New attempt
 Verbindung wird aufgebaut …	Connection is established ...
 Verbotenes Backup	Prohibited backup
@@ -7334,7 +7334,7 @@ Verhandlungsmasse	Negotiated mass
 Verhandlungspause	Negotiations pause
 Verhandlungsraum	Negotiating space
 Verhandlungsrunde	Negotiating round
-Verhandlungsrunde trifft 2 Gegner · ab 3 Plätzen	Negotiation round meets 2 opponents · from 3 places
+Verhandlungsrunde · Treffer nach eigenem Standardschlag in derselben Runde	Land your special after landing a punch in the same round
 Verhindert die endlose Nachtschicht!	Prevent the endless night shift!
 Verhör	Interrogation
 Verkleinerung	Reduction
@@ -7391,7 +7391,7 @@ Verweis ins Leere	Reference to the Void
 Verwirft sämtliche Teständerungen und holt eine frische Kopie. Zweimal bestätigen.	Discard test changes and load a fresh copy. Confirm twice.
 Verändert Sprunghöhe und Falltempo.	Changes jump height and drop speed.
 Videokachel	Video tile
-Videokachel trifft 2 Gegner · ab 3 Plätzen	Video tile meets 2 opponents · from 3 places
+Videokachel · Treffer nach eigenem Block in derselben Runde	Land your special after blocking in the same round
 Videokonferenz	Video conference
 Vielen Dank für Ihre Mitarbeit.	Thank you for your cooperation.
 Vier Editionen und ein Tauschschalter	Four Editions and a Exchange Switch
@@ -7412,7 +7412,7 @@ Violett	Violet
 Violetten Stern holen	Getting the Violet Star
 Violetten Stern retten	Saving the Violet Star
 Virtuelle Doppelgänger	Virtual doppelgängers
-Virtuelle Doppelgänger trifft 2 Gegner · ab 3 Plätzen	Virtual doppelgangers score 2 opponents · from 3 places
+Virtuelle Doppelgänger · Treffer nach eigenem Block in derselben Runde	Land your special after blocking in the same round
 Virtuelle Frühschicht	Virtual Early Stage
 Virtuelles Büro	Virtual office
 Visier	Sighting device
@@ -7449,7 +7449,7 @@ Vorrat	Stocks
 Vorratskammer	Store chamber
 Vorschau	Preview
 Vorschau 1.4.0	Preview 1.4.0
-Vorschau 1.5.2	Preview 1.5.2
+Vorschau 1.5.3	Preview 1.5.3
 Vorschlag	Proposal
 Vorschlag   /	Proposal   /
 Vorschuss	Advances
@@ -7661,7 +7661,7 @@ Wer steht bekommt Energie	Who stands gets energy
 Wer steht, springt	Who stands, jumps
 Wer sucht die Kollegen?	Who is looking for colleagues?
 Werbebanner	Advertising banner
-Werbebanner trifft 2 Gegner · ab 3 Plätzen	Advertising banner meets 2 opponents · from 3 seats
+Werbebanner · Treffer nach eigenem Block in derselben Runde	Land your special after blocking in the same round
 Werbepause	Advertising break
 Werkschutz	Workers’ protection
 Werkseinstellung	Plant closure
@@ -7695,7 +7695,7 @@ Wiederanlaufprämie	Start-up premium
 Wiederaufbau	Reconstruction
 Wiedergabe gestoppt	Reproduction stopped
 Wiederherstellung	Restoration
-Wiederherstellung trifft 2 Gegner · ab 3 Plätzen	Restoration meets 2 opponents · from 3 places
+Wiederherstellung · Treffer nach eigenem Standardschlag in derselben Runde	Land your special after landing a punch in the same round
 Wiederholen	Retry
 Wiederholung	Repeat
 Wiedervorlage	Re-introduction
@@ -7801,7 +7801,7 @@ ZWEI HINWEISE!	TWO HINTS!
 Zahltag!	Payday!
 Zahlungsabsturz	Cash inflows
 Zahlungsziel	Date of payment
-Zahlungsziel trifft 2 Gegner · ab 3 Plätzen	Payment term meets 2 opponents · from 3 places
+Zahlungsziel · Treffer nach eigenem Standardschlag in derselben Runde	Land your special after landing a punch in the same round
 Zange	Tensions
 Zehn Briefe. Die Zeit läuft!	Ten letters. Time is running!
 Zehn Disziplinen, eine Medaille.	Ten disciplines, one medal.
@@ -7855,7 +7855,7 @@ Zeitvertrag, Portojagd und Express-Check nutzen die Uhr.	Temporary contract, pos
 Zeitwächter	Timekeepers
 Zelle A1	Cell A1
 Zellensperre	Cell lock
-Zellensperre trifft 2 Gegner · ab 3 Plätzen	Cell lock hits 2 opponents · from 3 places
+Zellensperre · Treffer ab 100 % eigenem Stress	Land your special at 100% own stress or higher
 Zentralrechner	Central computers
 Zerlege den Bürostuhl!	Dismantle the office chair!
 Zerlegt die Umgebung in Pixel und sperrt Spezial kurzzeitig.	Decomposes the environment into pixels and locks Spezial for a short time.
@@ -7943,7 +7943,7 @@ Zustellung fehlgeschlagen	Delivery failed
 Zutritt gesperrt!	Entry blocked!
 Zutritt verweigert	Denied access
 Zwangserholung	Compulsory recovery
-Zwangserholung trifft 2 Gegner · ab 3 Plätzen	Forced recovery meets 2 opponents · from 3 places
+Zwangserholung · Treffer nach eigenem Block in derselben Runde	Land your special after blocking in the same round
 Zwangspause	Compulsory period
 Zwangsurlaub	Obligatory leave
 Zwei Briefkaskaden kreuzen die Spur • Spur 1	Two letter cascades cross the track • Track 1
@@ -8007,7 +8007,7 @@ Zwölf Türen und die ganze Belegschaft	Twelve doors and the entire workforce
 Zzz …	Zzz ...
 Zählbrett	Counting board
 Zählmarke	Count marker
-Zählmarke trifft 2 Gegner · ab 3 Plätzen	Count mark meets 2 opponents · from 3 places
+Zählmarke · Treffer gegen ein Ziel ab 100 % Stress	Land your special against a target at 100% stress or higher
 Zählt die Pakete, sortiert sie und sabotiert fremde Regale.	Count the packages, sort them and sabotage foreign shelves.
 [OK] Geschäftsführung entfernt	[OK] Management removed
 [OK] Kaffeereserven erhöht	[OK] Coffee reserves increased
@@ -8372,5 +8372,20 @@ zuvor	Previously
 ↑ ↓ Ziel	↑ Aim
 → EXE	→ EX
 ↓    Leiser	↓    Smooth
+1   Feierabend	1   Local match
+2   Kampagne	2   Campaign
+3   Rita testen	3   Try Rita
+Rita   /   Testkopie	Rita   /   Sandbox
+Ein Angriff aus 95 Pixeln Entfernung. Wie oft wählt Rita zusätzliche Deckung?	An attack from 95 pixels away. How often does Rita choose extra protection?
+Vor dem Streit	Before the dispute
+Nach dem Streit	After the dispute
+von 100 KI-Werten	out of 100 AI rolls
+Testkopie wird geladen …	Loading sandbox …
+Rita verarbeitet den Streit …	Rita is processing the dispute …
+Gleiche Situation, alle 100 Zufallswerte. Eine einzelne Aktion kann anders ausfallen.	Same situation, all 100 rolls. Individual decisions can vary.
+Enter   Streit auslösen    /    Esc   Überspringen	Enter   Start dispute    /    Esc   Skip
+Enter   Test beenden	Enter   End test
+Esc   Überspringen	Esc   Skip
+Tag              Briefe A / B                Hilfe A / B                 Punkte A / B                Puls B − A           Antriebswerte Δ	Day              Letters A / B                Help A / B                 Points A / B                Pulse B − A           Drives changed
 −7 Stress	-7 Stress)epc";
 }

@@ -122,7 +122,7 @@ string announcement(){
     int available=0;
     for(int i=1;i<4;i++)available+=(!mode[i]||mode[i]==3)&&claims[i].until<=SDL_GetTicks();
     if(large)for(int i=4;i<8;i++)available+=!fleetLive[i]&&claims[wireId(i)].until<=SDL_GetTicks();
-    string data="EP13";data+=char(opt.rule);data+=char(opt.stage);data+=char(available);data+=shortCode;data+=char(!phrase.empty());data+=char(region);data+=char((large?1:0)|((scene!=Lobby||gross::active())?2:0));
+    string data="EP14";data+=char(opt.rule);data+=char(opt.stage);data+=char(available);data+=shortCode;data+=char(!phrase.empty());data+=char(region);data+=char((large?1:0)|((scene!=Lobby||gross::active())?2:0));
     return data;
 }
 bool announceTo(SOCKET source,ULONG ip,unsigned short targetPort){
@@ -143,7 +143,7 @@ void sendListing(){
         message="LAN-Anzeige nicht möglich. Netzwerk prüfen.";
 }
 void directoryEntry(const string& ip,const char* packet,int count,Uint64 now,bool outside=false){
-    if(count!=15||std::memcmp(packet,"EP13",4)||!validAddress(ip))return;
+    if(count!=15||std::memcmp(packet,"EP14",4)||!validAddress(ip))return;
     string tag(packet+7,5);
     if(tag.find_first_not_of("0123456789")!=string::npos||(unsigned char)packet[12]>1)return;
     int kind=(unsigned char)packet[4],map=(unsigned char)packet[5],open=(unsigned char)packet[6];
@@ -246,11 +246,11 @@ bool admit(Link& x,const string& body){
         return false;
     }
     if(denied.size()>=5)return false;
-    bool watch=body.starts_with("WATCH13-");
+    bool watch=body.starts_with("WATCH14-");
     bool ongoing=scene!=Lobby||gross::active();
     if(!watch&&ongoing&&(!lateEntry||(!gross::active()&&(scene!=Round||solo(opt.rule)||opt.rule==Cup))))return false;
     string suffix=phrase.empty()?"":"|"+phrase;
-    if((!watch&&!body.starts_with("EPOST13-"))||(body.substr(8)!=code+suffix&&(!listed||body.substr(8)!="*"+suffix))){
+    if((!watch&&!body.starts_with("EPOST14-"))||(body.substr(8)!=code+suffix&&(!listed||body.substr(8)!="*"+suffix))){
         denied.push_back(now);return false;
     }
     if(watch){

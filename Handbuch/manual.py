@@ -14,7 +14,7 @@ for font,name in zip('TBHIMR',['impact','segoeuib','seguibl','segoeuiz','consola
  fm.registerFont(TTFont(font,'C:/Windows/Fonts/'+name+'.ttf'))
 W,H=480,679
 c=canvas.Canvas(str(out),pagesize=(W,H),pageCompression=1)
-c.setTitle('E-POST CHAOS | Spielanleitung 1.5.2')
+c.setTitle('E-POST CHAOS | Spielanleitung 1.5.3')
 c.setAuthor('Ralf Krümmel')
 c.setSubject('Feierabend oder Eskalation! • Windows x64')
 c.setViewerPreference('DisplayDocTitle','true')
@@ -85,7 +85,7 @@ def page(ch,title,tag='',dark=False):
  if 181<=n<=196 or 251<=n<=270:
   dest=441+(64+n-181 if n<=196 else 80+n-251)
   txt('PERSONALAKTE   /   '+str(dest)+' >',454,12,11,'H',D,None,'r');link(dest,280,8,178,24)
- elif n!=225:txt('E-POST CHAOS   /   1.5.2',454,13,10.5,'M',ink,None,'r')
+ elif n!=225:txt('E-POST CHAOS   /   1.5.3',454,13,10.5,'M',ink,None,'r')
  txt(title.upper(),25,43,38,'T',ink,428)
  if tag:txt(tag,27,84,11.2,'I',G if dark else D,428)
  box(24,640,432,1.3,ink)
@@ -100,7 +100,7 @@ def word(s,x,y,z,q):
   c.setFont('T',z);c.drawString(x,y+off,s)
 page('','Spielanleitung')
 box(0,0,480,679,Y);rays(244,357,'#FFB91B');dots(5,9,'#DC8512');dots(369,517,'#CD7416')
-sl(24,18,202,26,K);txt('WINDOWS   /   VERSION 1.5.2',128,25,11,'H',Y,None,'c')
+sl(24,18,202,26,K);txt('WINDOWS   /   VERSION 1.5.3',128,25,11,'H',Y,None,'c')
 sl(246,18,201,26,K);txt('SUCHEN & REGISTER   >',351,25,11,'H',P,None,'c')
 c.saveState();c.translate(21,H-142);c.rotate(3)
 z=423/fm.stringWidth('E-POST CHAOS','T',1)
@@ -118,12 +118,12 @@ for i,(num,name) in enumerate([(3,'Schnellstart'),(4,'Plätze & Figuren'),(5,'Ka
  x=25+(i//15)*219;y=113+(i%15)*29
  jump(name,num,x,y,207)
 
-jump('Firma',52,26,555,105);jump('Studio',74,141,555,94);jump('Nacht',116,242,555,99);jump('1.5.2',221,351,555,104)
+jump('Firma',52,26,555,105);jump('Studio',74,141,555,94);jump('Nacht',116,242,555,99);jump('1.5.3',221,351,555,104)
 body('Rot markiert P1. Die Beispiele verwenden die Standardtasten von Tastatur 1.',27,590,273,10.4,'R',K,3)
 jump('Suchen & Register',355,294,588,162)
 page('01   /   Schichtbeginn','Die erste Runde','In unter einer Minute vom Desktop ans Förderband.')
 shot('hud',y=115)
-row(1,379,'Alles auspacken','Entpacke das gesamte Archiv in einen Ordner. Lass die drei DLLs dort liegen und starte EPostChaos.exe.')
+row(1,379,'Alles auspacken','Entpacke das gesamte Archiv in einen Ordner. Lass alle DLLs dort liegen und starte EPostChaos.exe.')
 row(2,445,'Schnellspiel und Enter','Du spielst Kaffee-Klaus gegen Torsten. Beide haben drei Leben. Mit A und D läufst du, mit W springst du.')
 row(3,511,'Torsten rausbefördern','Triff ihn mit F. Je mehr Stress er hat, desto weiter fliegt er. Setze mit G zum Sprint an, sobald er nahe am Rand steht.')
 jump('Steuerung lernen',6,25,592,208);jump('Lieber zuschauen? F6',21,245,592,208)
@@ -259,7 +259,7 @@ for j,(a,b) in enumerate([('Papierstau','Weiche fallenden Papierstapeln aus.'),(
  y=451+44*j;txt(a,195,y,13,'H');txt(b,195,y+19,11.3,'R',K,258)
 page('05   /   Spielmodi','Alle an die Arbeit','Zu viert lost ihr bei Feierabend, Zeitvertrag und Portojagd die Startpunkte aus.')
 shot('team',27,118,204);shot('coins',249,118,204)
-for j,(a,b) in enumerate([('Feierabend','Wer zuletzt übrig ist, gewinnt. Zu viert kehrt ihr nach dem ersten endgültigen Aus schneller und mit kürzerem Schutz zurück.'),('Zeitvertrag','Ein K. o. bringt einen Punkt, ein eigener Absturz kostet einen. Bei Ablauf der Uhr zählt der höchste Punktestand.'),('Schichtduell','P1 und P3 bilden ein Team gegen P2 und P4. Eigene Treffer schaden den Kollegen im selben Team nicht.'),('Portojagd','Sammle bis zum Zeitende die meisten Marken. Pro Treffer verlierst du eine. Ein Absturz halbiert deinen Vorrat.'),('Chefvisite','Alle gegen den Produktionsleiter. Zerlegt gemeinsam den mechanischen Bürostuhl, bevor euch die Leben ausgehen.')]):
+for j,(a,b) in enumerate([('Feierabend','Wer zuletzt übrig ist, gewinnt. Nach deinem Aus zeigt dein Feld den K. o. und im Wechsel den Stress der übrigen Plätze.'),('Zeitvertrag','Ein K. o. bringt einen Punkt, ein eigener Absturz kostet einen. Bei Ablauf der Uhr zählt der höchste Punktestand.'),('Schichtduell','P1 und P3 bilden ein Team gegen P2 und P4. Eigene Treffer schaden den Kollegen im selben Team nicht.'),('Portojagd','Sammle bis zum Zeitende die meisten Marken. Pro Treffer verlierst du eine. Ein Absturz halbiert deinen Vorrat.'),('Chefvisite','Alle gegen den Produktionsleiter. Zerlegt gemeinsam den mechanischen Bürostuhl, bevor euch die Leben ausgehen.')]):
  row(j+1,258+j*66,a,b)
 jump('Die Angriffe des Chefs',23,234,597,219)
 page('05   /   Spielmodi','Allein oder nur KI','P1 übernimmt den Einsatz. Die übrigen Plätze pausieren in diesen vier Modi.')
@@ -289,7 +289,7 @@ txt('3   /   Speichern',231,517,16,'H')
 body('1–5 wählen den Platz. L lädt, N benennt um. Enter speichert. Überschreiben und Löschen mit Entf brauchen dein OK.',231,544,216,11.6,'R',K,5)
 page('07   /   Online','Einen Raum eröffnen','F5   /   Der Host leitet die Runde. Bis zu 24 Zuschauer können dabei sein.')
 shot('host',y=114)
-row(1,370,'Plätze freimachen','Alle brauchen Version 1.5.2. Stelle freie Plätze ab P2 im Schichtplan auf „Aus“ oder „Computer“.')
+row(1,370,'Plätze freimachen','Alle brauchen Version 1.5.3. Stelle freie Plätze ab P2 im Schichtplan auf „Aus“ oder „Computer“.')
 row(2,432,'F5 drücken, dann H','Der Host muss im gemeinsamen Netz über IPv4 und TCP-Port 47931 erreichbar sein. Ein privates Relay ist optional.')
 row(3,494,'Zugangsdaten privat teilen','Wähle die IPv4 mit Pfeil rechts. C kopiert die Einladung. Teile sie privat über einen vertrauten Kanal. Esc führt zurück.')
 note('TLS 1.3 schützt den Raum. Nutzt LAN oder VPN. Die Einladung öffnet keine Routerports. Die Abbildung zeigt eine Beispieladresse.',560,70,'NETZWERK')
@@ -391,7 +391,7 @@ def feature(title,tag,key,rows,tip):
  for j,(head,copy) in enumerate(rows):row(j+1,369+62*j,head,copy)
  note(tip,562,67)
 feature('Die Zentrale','Mit Pfeilen, Gamepad oder Maus durch die sieben Bereiche.','start100',[
- ('Spielen','Schnellspiel öffnet die Plätze. Für eine gemeinsame Geschichte wähle Operation Feierabend. F6 startet eine reine KI-Partie.'),
+ ('Spielen','Direkt im Startmenü öffnet 1 die lokale Runde, 2 die Kampagne und 3 Ritas Testkopie. F6 startet eine KI-Partie.'),
  ('Extras','Öffne Personalakten, Ausweis, Zeitung, Erfolge oder die Editoren. Hier findest du auch das Replay-Studio.'),
  ('Zentrale','Passe Audio, Tasten, Bild und Kommentar an. Die Jukebox spielt die Lieder der Schicht. Mit F11 wechselst du ins Vollbild.')],
  'Im lokalen Schichtplan führen Esc und F10 zurück ins Hauptmenü. Online ist F10 für die Sprachlautstärke reserviert.')
@@ -426,7 +426,7 @@ feature('Deine Figur','Extras   /   Figureneditor. Der Kampfstil legt die spiele
  ('Weitere Werkzeuge','Spezial und Schlag feuern Code. Mit Richtung bremst der Task-Manager das Ziel. Spezial und Ladeschlag lösen den Bluescreen aus.')],
  'Tab zeigt Ralfs Kombinationen. Ein anderes Werkzeug ändert die Optik. Kostüme schaltest du mit Runden und K. o. frei.')
 for start in (11,16):
- page('12   /   Version 1.5.2','Verstärkung '+('I' if start==11 else 'II'),'Jede Rolle bringt ein eigenes Spezial und ein eigenes Finale mit.')
+ page('12   /   Version 1.5.3','Verstärkung '+('I' if start==11 else 'II'),'Jede Rolle bringt ein eigenes Spezial und ein eigenes Finale mit.')
  for j,(name,job,move,end) in enumerate([
   ('Horst','Hausmeister','Rohrbruch','Land unter'),('Dagmar','Datenschutz','DSGVO-Tornado','Löschfrist'),('Bernd','Betriebsrat','Zwangspause','Streik'),('Karin','Kantine','Currywurst-Regen','Großküche'),('Pascal','Praktikum','Fehlerhafte Kopie','Kopierschwarm'),
   ('Siggi','Werkschutz','Zutritt verweigert','Sperrzone'),('Bodo','Buchhaltung','Kostenexplosion','Kassensturz'),('Petra','Personal','Abmahnungswelle','Kündigungswelle'),('Fred','Transport','Expresszustellung','Eilfracht'),('Kevin','Digitalisierung','Automatisierung','KI-Übernahme')][start-11:start-6]):
@@ -434,7 +434,7 @@ for start in (11,16):
   box(25,y,430,97,K if j%2==0 else B);image('f'+str(start+j),37,y+1,100)
   txt(name.upper(),153,y+12,23,'T',Y);txt(job,433,y+19,12,'H',G,153,'r')
   txt('Spezial   /   '+move,153,y+46,12,'B',P);txt('Finale    /   '+end,153,y+68,12,'B',P)
-page('12   /   Version 1.5.2','Zwölf Schauplätze','F3 für eigene Bühnen. Mit T testest du deinen Entwurf und mit Esc kehrst du zurück.')
+page('12   /   Version 1.5.3','Zwölf Schauplätze','F3 für eigene Bühnen. Mit T testest du deinen Entwurf und mit Esc kehrst du zurück.')
 for i,name in enumerate(['Großraumbüro','Kantine','Parkplatz','Dachterrasse','Personalabteilung','Aufzug','Förderbandzentrum','Weihnachtsfeier','Homeoffice','TATARUS-Labor','Serverfarm','Geschäftsführung']):
  x=26+146*(i%3);y=113+i//3*106
  shot('arena'+str(i+7),x,y,134);txt(name,x+67,y+80,10.6,'B',K,137,'c')
@@ -932,8 +932,8 @@ chapter('Lebensgeschichten','dienstag51','Die letzten 64 Einträge je Rolle geh�
 chapter('Ein Kaffee mehr','dienstag52','Zwei getrennte Firmen starten mit denselben Bedingungen.',[
  ('Versuchsaufbau','Wähle mit den Pfeilen die Person und den Startwert. Enter beginnt den Versuch.'),
  ('Einziger Eingriff','Am ersten Tag erhält nur die Person in Firma B zusätzlichen Zuspruch und einen Reiz.'),
- ('Auswertung','Die letzte Spalte zählt die Personen mit abweichendem Antrieb. E schreibt Zeitlinien.csv.')],
- 'Pro Tag und Person wird ein Messschritt simuliert. Puls und Initiative kommen aus TATARUS. Briefmengen und Punkte berechnet das Spiel.')
+ ('Auswertung','Rechts siehst du die Zahl geänderter Antriebswerte. Daneben steht die Pulsdifferenz B minus A.')],
+ 'Der Puls gehört nur zur gewählten Person. Die Anzeige rundet auf fünf Nachkommastellen. E exportiert beide Reihen in Zeitlinien.csv.')
 chapter('Die Sportabteilung','dienstag53','Vier Plätze im Kader, zwölf Wettkämpfe pro Saison.',[
  ('Transfer','Wähle den Kaderplatz und blättere mit Tab durch Kandidaten. T verpflichtet für fünf Credits.'),
  ('Training','G kostet zwei Credits. Jede Stufe gibt zusätzliche Startenergie und Schutz.'),
@@ -1036,7 +1036,7 @@ chapter('Ritas Reaktion beobachten','personal151','Öffne im Rundgang mit F9 das
  ('Auswählen','Tippe person rita und bestätige mit Enter. Mit Bild auf und Bild ab wechselst du zwischen allen 100 Personen.'),
  ('Beobachten','Gib lob ein. Warte einige Sekunden und beobachte Puls und Kontakte. Probiere danach streit und klaeren aus.'),
  ('Vergleichen','Mit folgen begleitest du Rita. F9 führt zurück. Unter Diagnose schreibt export Messwerte und Protokoll ins Profil.')],
- 'Die Reaktion hängt von Ritas vorherigem Zustand ab. Mit pause hältst du die Simulation an. schritt bewegt die Firmenuhr eine Minute weiter.')
+ 'Im Startmenü zeigt 3 die Deckungsneigung für denselben Angriff vor und nach Streit. Enter löst den Streit aus. Esc verwirft den Versuch.')
 chapter('Ein Testduell starten','kampf151','Beide Plätze werden vom Computer gespielt.',[
  ('Besetzen','Gib nacheinander person rita und gegner torsten ein. Bestätige jede Zeile einzeln mit Enter.'),
  ('Vorbereiten','Wähle arena 3 und ereignis 600. Die Pfeile neben den Werten ändern deine Auswahl.'),

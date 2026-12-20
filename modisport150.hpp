@@ -16,11 +16,14 @@ const string sportGoal[]={
 int sportId(){return clamp(run.shift.room.index,0,11);}
 int sportCycle(){return max(0,frame-1)/480;}
 bool hasBall(int id){return id==0||id==9||id==10;}
-float sportsGate(int i){return run.shift.room.tools[i]%2?965.f:315.f;}
+float sportsGate(int i){bool right=run.shift.room.tools[i]%2;
+    if((sportId()==1||sportId()==8)&&spawnPoint[i]%2)right=!right;
+    return right?965.f:315.f;}
 int aimError(){return int(100*sin(frame*.055f));}
 void sportReset(){
     auto& d=run.shift;auto& s=d.room;
     d.x=640;d.y=495;d.vx=d.vy=0;d.last=-1;d.lock=0;
+    std::fill_n(s.sector,12,0);
     for(int i=0;i<4;i++){s.level[i]=s.cash[i]=s.tools[i]=s.cool[i]=s.tail[i]=0;d.field.timer[i]=0;}
 }
 // Keep steering towards the next gate, but time a normal punch against a
@@ -73,13 +76,20 @@ void sportsInput(int i,Keys& k,bool mayTouch=true){
             if(id==5||id==7){
                 // Stable reaction offset per attempt, including online and replay.
                 unsigned attempt=id==5?(frame+40)/80:(frame*55+1571)/3142;
-                unsigned n=(attempt+1)*2654435761u+(f.k+1)*2246822519u+(i+1)*3266489917u;
+                unsigned n=(attempt+1)*2654435761u+(f.k+1)*2246822519u+unsigned(roundKey)*3266489917u;
                 n^=n>>16;n*=2246822519u;n^=n>>13;
                 int spread=2+(19-clamp(opt.difficulty,0,19))/7;
                 int offset=int(n%(2*spread+1))-spread;
                 k.hit=id==5?beat()==offset:abs(int(100*sin((frame-offset)*.055f)))<=3;
             }
-            else{k.hit=q<(id==4?70:id==6?90:97)-(i+sportCycle())%4;k.jump=!k.hit&&id!=3;}
+            else{
+                // A fixed release error per attempt, independent of the seat.
+                unsigned start=unsigned(frame-q/(id==6?1:2));
+                unsigned n=unsigned(roundKey)^((f.k+1)*2246822519u)^(start*3266489917u);
+                n^=n>>16;n*=2246822519u;n^=n>>13;
+                k.hit=q<(id==4?70:id==6?90:97)-int(n%4);
+                k.jump=!k.hit&&id!=3;
+            }
         }
     }
     if((id==5||id==7)&&!k.hit)q=0;
@@ -102,6 +112,7 @@ void sportsInput(int i,Keys& k,bool mayTouch=true){
         }
     }else if(id==1||id==2||id==8||id==11){
         if(arrived(i,gate)&&(id!=2||k.hit)&&(id!=8||!s.tools[i]||s.level[i])){
+            if(id==11)s.sector[4+i]=frame;
             s.level[i]=0;++s.tools[i];cd=10;score+=id==2?(s.tools[i]%2?1:4):id==1&&k.hit?3:2;
             if(id==1&&k.hit){f.vx=sign(640-f.x)*462.f;d.field.timer[i]=53;}
             if(id!=11)k.hit=false;
@@ -135,7 +146,7 @@ void sportsInput(int i,Keys& k,bool mayTouch=true){
 // so a held throw or a missed shot cannot turn into a combat attack.
 void sportControls(Keys* keys){
     auto& d=run.shift;int id=sportId();
-    int best=-1;float distance=1e9f;
+    int best=-1;float distance=1e9f;unsigned priority=0;
     if(hasBall(id)&&!d.lock){
         // Resolve competing touches by distance before any player changes the ball.
         for(int n=0;n<4;++n){
@@ -144,7 +155,10 @@ void sportControls(Keys* keys){
             if(p[i].mode!=3&&(!keys[i].hit||(id==9&&!keys[i].jump&&p[i].ground>=0)))continue;
             float dx=p[i].x-d.x,dy=p[i].y-45-d.y;
             float score=dx*dx+dy*dy;
-            if(abs(dx)<109&&abs(dy)<106&&score<distance){distance=score;best=i;}
+            if(abs(dx)>=109||abs(dy)>=106)continue;
+            unsigned rank=(unsigned(p[i].k+1)*2654435761u)^unsigned(roundKey+frame*7919u);
+            if(score<distance||(score==distance&&rank>priority)){distance=score;priority=rank;best=i;}
+            else if(score==distance&&rank==priority)best=-1;
         }
     }
     for(int i=0;i<4;i++)if(active(i)){
@@ -178,9 +192,6 @@ void sportsTick(){
                 burst(640,437,red,"PAPIERSTAU",6);
             }
         }
-        if(id==11&&run.stats[i].hits>s.tail[i]){
-            s.cash[i]+=run.stats[i].hits-s.tail[i];s.tail[i]=run.stats[i].hits;
-        }
     }
     if(hasBall(id)){
         d.x+=d.vx;d.y+=d.vy;
@@ -195,19 +206,32 @@ void sportsTick(){
             }else{d.x=clamp(d.x,228.f,1052.f);d.vx*=-.78f;}
         }
     }
+}
+// Commit the outgoing event only after input, motion and contacts. Tail stores
+// the last counted hit total, including the baseline on entry to the derby.
+void sportsCommit(){
+    auto& d=run.shift;auto& s=d.room;int id=sportId();
+    if(frame<=0||s.pace==frame)return;
+    s.pace=frame;
+    if(id==11)for(int i=0;i<4;i++)if(p[i].mode){
+        int hits=run.stats[i].hits;
+        if(hits>s.tail[i]){
+            s.cash[i]+=hits-s.tail[i];
+            s.sector[i]=frame;
+        }
+        s.tail[i]=hits;
+    }
     if(frame==limit||(s.outcome==1&&frame>0&&frame%480==0)){
         for(int i=0;i<4;i++)if(p[i].mode){
             if(!s.outcome){run.stats[i].points=s.cash[i];continue;}
-            int better=0;for(int j=0;j<4;j++)better+=s.cash[j]>s.cash[i];
+            int better=0;for(int j=0;j<4;j++)better+=p[j].mode&&s.cash[j]>s.cash[i];
             int pts=s.cash[i]?max(0,3-better):0;
             if(pts)scoreMonday(i,pts,pts==3?"GOLD":pts==2?"SILBER":"BRONZE");
         }
         if(frame<limit){
-            if(id==11){
-                shots.clear();
-                for(int i=0;i<4;i++)if(p[i].mode)spawn(i,true);
-            }
+            shots.clear();
             s.index=(s.index+1)%12;sportReset();
+            for(int i=0;i<4;i++)if(p[i].mode)spawn(i,true);
             for(int i=0;i<4;i++){d.field.npc[i]={};if(s.index==11)s.tail[i]=run.stats[i].hits;}
         }
     }

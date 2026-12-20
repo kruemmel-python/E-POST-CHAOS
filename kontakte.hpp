@@ -58,14 +58,18 @@ void resolveContacts(){
             if(f.block>=90){desk::contact(desk::make(-1,i,desk::Broken));if(opt.modern)f.fatigue=47;f.stun=32;f.guarding=false;burst(f.x,f.y-75,red,"PAUSE!");}
         }
         if(!damage)continue;
+        // Reset once per damaged target. An environmental hit must not
+        // discard the credited player event when both land in this tick.
+        desk::sheet.cause[i]={};
         bool guarded=blocked>0;
         f.lastLoss=damage;f.lastLossTick=frame;
         f.stress=min(999,f.stress+damage);
         int sx=0,up=0,peak=0,best=0,owner=-1,drag=-1;bool spike=false;
         for(auto c:contacts)if(c.victim==i&&(!guarded||c.grab)){
             int speed=knockback(f.stress,c.power*128/100,roles[f.k].weight);
-            sx+=c.dir*speed*(c.up?65:100);up=max(up,speed*(c.up?105:59));peak=max(peak,speed);
+            peak=max(peak,speed); // Keep stun and hit feedback independent of the passive.
             if(int rank=gift(f,6);rank&&f.stress>=140-rank*6)speed=speed*96/100;
+            sx+=c.dir*speed*(c.up?65:100);up=max(up,speed*(c.up?105:59));
             if(c.glitch)f.glitch=92-(gift(f,4)?6+gift(f,4)*4:0);
             if(c.pause)f.stun=max(f.stun,32);
             if(c.spike)spike=true;
@@ -74,7 +78,7 @@ void resolveContacts(){
                 if(j<0||physicalLess(i,j))j=i;
             }
             c.event.damage=c.damage;desk::contact(c.event);
-            if(c.owner<0){desk::sheet.cause[i]={};continue;}
+            if(c.owner<0)continue;
             if(speed>best){best=speed;owner=c.owner;desk::sheet.cause[i]=c.event;}
             else if(speed==best){if(owner!=c.owner)owner=-1;desk::sheet.cause[i]={};}
 #ifdef EPOST_LAB

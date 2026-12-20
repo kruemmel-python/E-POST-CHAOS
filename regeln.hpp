@@ -135,7 +135,7 @@ const string goals[]={
     "Haltet die goldene Beförderungsmappe!",
     "Balanciert die Ladung auf eurem Paketstapel.",
     "Schaltet zusammen die überhitzten Server ab.",
-    "60 Sekunden. Übertrefft die erste Schicht im zweiten Durchlauf.",
+    "Zwei Läufe à 60 Sekunden. Beide zählen.",
     "Führt alle Kollegen gemeinsam zum Ausgang.",
     "Duell mit individuellen Reaktionen der lokalen KI.",
     "Alle 15 Sekunden wechseln die Naturgesetze.",

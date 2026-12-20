@@ -36,12 +36,12 @@ vector<string> addresses;
 std::deque<Uint64> denied;
 string invitation(bool relay=false){
     if((!relay&&addresses.empty())||roomPin.empty())return {};
-    return "EPOST13|"+(relay?string("127.0.0.1"):addresses[chosenIP])+"|47931|"+code+"|"+roomPin;
+    return "EPOST14|"+(relay?string("127.0.0.1"):addresses[chosenIP])+"|47931|"+code+"|"+roomPin;
 }
 bool parseInvite(string value){
     std::replace(value.begin(),value.end(),'|',' ');
     std::istringstream input(value);string v,ip,target,number,pin,tail;in_addr test{};
-    if(!(input>>v>>ip>>target>>number>>pin)||input>>tail||v!="EPOST13"||target!="47931"||
+    if(!(input>>v>>ip>>target>>number>>pin)||input>>tail||v!="EPOST14"||target!="47931"||
        inet_pton(AF_INET,ip.c_str(),&test)!=1||number.size()!=8||number.find_first_not_of("0123456789")!=string::npos||
        pin.size()!=64||pin.find_first_not_of("0123456789ABCDEF")!=string::npos)return false;
     publicJoin=false;address=ip;code=number;expectedPin=pin;focus=3;message="Ziel prüfen und mit Enter verbinden";return true;
@@ -473,7 +473,7 @@ void poll(){
             }
             if(!n)return;
             if(verified&&!comparePin.empty())expectedPin=comparePin;
-            const string credentials=reconnects?"R"+resumeKey:string(watchOnly?"WATCH13-":"EPOST13-")+(publicJoin?"*":code)+(phrase.empty()?"":"|"+phrase);
+            const string credentials=reconnects?"R"+resumeKey:string(watchOnly?"WATCH14-":"EPOST14-")+(publicJoin?"*":code)+(phrase.empty()?"":"|"+phrase);
             if(!server.write(credentials)){lostLink();return;}
             comparePin.clear();state=Joining;
         }

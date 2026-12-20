@@ -29,7 +29,11 @@ int traceCount=0;
 std::uint64_t lastSample=0;
 int seasonId(){return data.elapsedDays/7%4;}
 const char* seasonTitle[]={"Frühling","Sommer","Herbst","Winter"};
+struct MoraleReport{
+    int target=-1,exhausted=0,resting=0,stock=0,price=0,salary=0,breaks=0,faults=0;
+} moraleReport;
 void resetDay(){
+    moraleReport={};
     world={};dance=holiday=beard=zeroG=false;
     loadDiary();leben::observed=record;
     actorId=card.pic;traceCount=0;lastSample=0;focus=-1;destination=-1;
@@ -93,7 +97,8 @@ void operations(){
             }
         }
         d.stock=max(0,d.stock-max(1,d.staff/10));
-        const int gap=moraleTarget(exhausted,resting)-d.morale;
+        moraleReport={moraleTarget(exhausted,resting),exhausted,resting,d.stock,d.coffeePrice,d.salary,d.breaks,d.faults};
+        const int gap=moraleReport.target-d.morale;
         // Approach by a quarter of the gap, rounding away from zero even for the last point.
         d.morale+=clamp((gap+(gap>0?3:-3))/4,-6,6);
         int lines=max(0,d.machines-d.faults);

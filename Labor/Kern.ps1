@@ -24,7 +24,7 @@ if($Job -eq 'originalinputs'){
     $cpp="$Out/originalinputs.cpp"
     $driver.Replace('#include "core.hpp"','#include "core.inc"') | Set-Content -LiteralPath $cpp -Encoding utf8NoBOM
 }
-$optimization=if($Job -in 'studio140','sicherung150','control151','moral151','modi150UI','studio150','betrieb110'){'-O0'}else{'-O3'}
+$optimization=if($Job -in 'Manager153','studio140','sicherung150','control151','moral151','modi150UI','studio150','betrieb110'){'-O0'}else{'-O3'}
 if($Job -in 'studio140','sicherung150','control151','moral151','modi150UI','studio150'){Copy-Item "$Root/KR_BUILD/EPostTatarus.dll" -Destination $Out -Force}
 & "$KR/toolchain/bin/g++.exe" -std=c++20 $optimization @flags "-I$Root" "-I$Out" "-I$Root/KR_BUILD" "-I$KR/toolchain/include" $cpp "$Root/KR_BUILD/rust_module/target/release/libkr_rust.a" "-L$KR/toolchain/lib" -lSDL3 -lgdi32 -luser32 -limm32 -lole32 -loleaut32 -lshell32 -lsetupapi -lversion -lwinmm -lws2_32 -luserenv -lbcrypt -lntdll -o "$Out/$Job.exe"
 if ($LASTEXITCODE) {throw 'Laborbuild'}

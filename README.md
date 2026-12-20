@@ -4,20 +4,20 @@
 
 <p align="center">
   <strong>Plattformkampf für vier Personen · Großkampf für bis zu acht PCs</strong><br>
-  Windows x64 · 1.5.2 · Deutsch &amp; Englisch · Lokal &amp; online
+  Windows x64 · 1.5.3 · Deutsch &amp; Englisch · Lokal &amp; online
 </p>
 
 <p align="center">
-  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.5.2/EPostChaos-1.5.2-Windows-x64.zip"><strong>Windows x64 · 1.5.2 herunterladen</strong></a> ·
-  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.5.2/EPostChaos-1.5.2-Developer.zip"><strong>Developer-ZIP · 1.5.2</strong></a> ·
-  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/tag/v1.5.2">Release 1.5.2</a> ·
-  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.5.2/Spielanleitung.pdf">Anleitung 1.5.2 (PDF)</a> ·
-  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.5.2/SHA256SUMS.txt">SHA-256</a> ·
+  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.5.3/EPostChaos-1.5.3-Windows-x64.zip"><strong>Windows x64 · 1.5.3 herunterladen</strong></a> ·
+  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.5.3/EPostChaos-1.5.3-Developer.zip"><strong>Developer-ZIP · 1.5.3</strong></a> ·
+  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/tag/v1.5.3">Release 1.5.3</a> ·
+  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.5.3/Spielanleitung.pdf">Anleitung 1.5.3 (PDF)</a> ·
+  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.5.3/SHA256SUMS.txt">SHA-256</a> ·
   <a href="./docs/Mehrspieler.md">Mehrspieler &amp; Headset</a> ·
   <a href="./Labor/README.md">Prüfstand</a>
 </p>
 
-[100 Figuren](docs/Figuren150.md) · [100 Spielmodi](docs/Modi150.md) · [Neurozentrum](docs/Leben150.md) · [Spielnetz](docs/Mehrspieler.md) · [Anleitung 1.5.2](Spielanleitung.pdf) · [Abnahme](docs/Abnahme152.md)
+[100 Figuren](docs/Figuren150.md) · [100 Spielmodi](docs/Modi150.md) · [Neurozentrum](docs/Leben150.md) · [Spielnetz](docs/Mehrspieler.md) · [Anleitung 1.5.3](Spielanleitung.pdf) · [Prüfbericht](docs/Abnahme153.md)
 
 Kaffee-Klaus setzt zum Koffein-Sprint an. Kerstins Brief trifft dich ein zweites Mal auf dem Rückweg. Und während du noch überlegst, wer den Papierstau behebt, wechselt das Förderband die Richtung.
 
@@ -26,6 +26,16 @@ In **E-POST CHAOS** treibst du mit jedem Treffer den Stress deiner Gegner hoch. 
 | Viererkampf in der Kuvertierhalle | Chefvisite in der Direktion |
 | :---: | :---: |
 | [![Vier Figuren kämpfen über dem Förderband. Unten stehen Stress und übrige Leben.](docs/images/kuvertierhalle.png)](docs/images/kuvertierhalle.png) | [![Zwei Spieler weichen dem Stempel des mechanischen Bürostuhls aus.](docs/images/chefvisite.png)](docs/images/chefvisite.png) |
+
+## Version 1.5.3 · Faire Würfe und zwei Montage
+
+Im Startmenü führen **1** zur lokalen Runde, **2** zur Kampagne und **3** zu Ritas Testkopie. In der Montagsschleife zählt die Summe beider Minuten. Die Wurf-KI berücksichtigt Figur und Versuch. Torfahrten und Treffer werden auch im letzten Schritt des Zehnkampfs gewertet.
+
+[Neuerungen](docs/Neuerungen153.md) · [Meisterziele](docs/Meister153.tsv) · [Abnahme und offene Prüfungen](docs/Abnahme153.md)
+
+**Online spielen** · Alle PCs brauchen Version 1.5.3 mit Protokoll 14. Erstellt nach dem Update eine neue Einladung.
+
+**Prüfstand** · Die Windows-Version bestand 847 integrierte Tests. Für die KI wurden 89.104 Duelle und 2.400 Viererrunden ausgewertet. Der vierstündige Mischbetrieb, die Balanceanalyse für Bernd und Lothar und einzelne Praxisprüfungen stehen noch aus.
 
 ## Version 1.5.2 · Büro-Olympiade und Firmenmoral
 
@@ -62,7 +72,7 @@ Im Firmenrundgang öffnet **C** die ausgewählte Abteilung. Auf dem Campus warte
 - **[Dienstag](docs/Leben150.md)** bringt 100 eigene TATARUS-Organismen, einen Stadtplan mit 100 Orten, Lebensgeschichten und ein kontrolliertes Simulationsexperiment.
 - **[Kampagne VI](docs/Modi150.md)** hat 60 Kapitel, zwölf Bosse und acht Enden. Alle sechs Geschichten umfassen 181 Kapitel. In der Büro-Olympiade warten zwölf Sportarten und ein Zehnkampf.
 - **[Personal](docs/Figuren150.md)** umfasst 100 Figuren mit je 40 Outfits, 200 besondere Paare und 20 KI-Stufen.
-- **[Netzwerk](docs/Netzabnahme150.md)** verwendet Protokoll 13 mit bis zu acht aktiven Plätzen und 24 Zuschauern. Im Großkampf und in drei Viererregeln korrigiert der Host verspätete Eingaben per Rollback.
+- **[Netzwerk](docs/Mehrspieler.md)** verwendet Protokoll 14 mit bis zu acht aktiven Plätzen und 24 Zuschauern. Im Großkampf und in drei Viererregeln korrigiert der Host verspätete Eingaben per Rollback.
 - **Sammlung** umfasst 1.500 Karten, 2.500 Erfolge, 250 Geheimnisse und 150 Musikarrangements. Für eigene Musik gibt es einen optionalen [Import mit FFmpeg](docs/Leben150.md#profil-und-eigene-musik).
 
 ## Rückblick auf 1.4.0 · Montag – Die Hölle hat wieder geöffnet!
@@ -227,11 +237,11 @@ Bei Solo-Einsätzen, Firmenpokal und reinen Computerpartien schauen die Gäste z
 
 ## Handbuch und Entwicklung
 
-**[Developer-ZIP 1.5.2 herunterladen](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.5.2/EPostChaos-1.5.2-Developer.zip)** · 8,06 MB
+**[Developer-ZIP 1.5.3 herunterladen](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.5.3/EPostChaos-1.5.3-Developer.zip)** · 8,06 MB
 
 Das bereinigte Quellpaket enthält das KR-Projekt, TATARUS, die Serverquellen, die Musikbank und den Handbuchgenerator. Entpacke die ZIP und öffne `EPostChaos/EPostChaos.krproject` in der KR Compiler IDE. Die beiliegende `README.md` erklärt die Voraussetzungen und den ersten Build.
 
-SHA-256 der Developer-ZIP · `ed7aaf185c74cd3e35d141d3e3c1ef43585e6e71a22d1a026809238db0a070e1`
+SHA-256 der Developer-ZIP · `58f36b1ff5d3db9a6523140604114d5802d32a042b65c68b32fc6ce8779d2a97`
 
 - **[Bebildertes Handbuch](Spielanleitung.pdf)** · 610 Seiten mit [Wegweiser](Spielanleitung.pdf#page=355), [Sportarten](Spielanleitung.pdf#page=356), [100 Personalakten](Spielanleitung.pdf#page=436) und Registern für alle Modi, Arenen und Campusorte. Im Spiel öffnest du es mit <kbd>F8</kbd>. Eine [Textfassung](Spielanleitung.txt) liegt ebenfalls bei.
 - **[Projekt bauen und testen](docs/Entwicklung.md)** · KR Compiler IDE, C++20, Rust und SDL3. Der Leitfaden beschreibt den Windows-Build, die Tests und die Erzeugung des Handbuchs.

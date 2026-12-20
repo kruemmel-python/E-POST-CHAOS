@@ -1,5 +1,11 @@
 # Windows-Abnahme
 
+## Abnahme 1.5.3
+
+[Prüfbericht und Aufrufe](../docs/Abnahme153.md) · [Messwerte](Ergebnisse153) · [Windows](Abnahme153.ps1) · [Linux und WSL](Abnahme153.sh)
+
+Die Linux-Prüfung benötigt zusätzlich den separat bereitgestellten Referenzordner. Die integrierten Windows-Tests lassen sich mit `./Bauen.ps1 -Test` ausführen.
+
 ## Büro-Olympiade
 
 [Derby](derby.cpp) prüft 32 Duelle mit der normalen Trefferwertung. [Sportprobe](sportprobe.cpp) prüft 24 Läufe je Disziplin und Zehnkampf sowie gezielte Eingaben für alle zwölf Sportarten. [Menüprobe](modi150UI.cpp) startet jede Auswahl über F6 im Sportmanager und im Disziplinenmenü. Die drei Prüfungen sind in Abnahme150.ps1 enthalten.
@@ -18,7 +24,13 @@ Die Spielversion erzeugt keine synthetische Sprache. Die optionale Sprachprobe [
 
 [Prüfergebnisse 1.5.1](../docs/Abnahme151.md) · [Vorherige Abnahme](../docs/Abnahme150.md)
 
-## Windows-Abnahme für 1.4.0
+## Windows-Abnahme
+
+## Abnahme 1.5.3
+
+[Prüfbericht und Aufrufe](../docs/Abnahme153.md) · [Messwerte](Ergebnisse153) · [Windows](Abnahme153.ps1) · [Linux und WSL](Abnahme153.sh)
+
+Die Linux-Prüfung benötigt zusätzlich den separat bereitgestellten Referenzordner. Die integrierten Windows-Tests lassen sich mit `./Bauen.ps1 -Test` ausführen. für 1.4.0
 
 Der Windows-Build erfordert die [KR-Toolchain](../docs/Entwicklung.md), PowerShell 7, Python und die [Serverkerne](../docs/Mehrspieler.md) für Windows und Linux aus demselben Quellstand. Die Grafikmessung verwendet VSync und benötigt eine Windows-Desktopsitzung.
 
@@ -30,7 +42,13 @@ Das Skript bündelt die einzeln ausführbaren Prüfungen für Spiel, Organismen,
 
 Der [Abnahmebericht](../docs/Abnahme140.md) beschreibt die tatsächlich durchgeführten Einzelläufe und ihre Grenzen. Die folgenden historischen Abläufe beziehen sich auf den jeweiligen Quellstand.
 
-## Windows-Abnahme für 1.3.0
+## Windows-Abnahme
+
+## Abnahme 1.5.3
+
+[Prüfbericht und Aufrufe](../docs/Abnahme153.md) · [Messwerte](Ergebnisse153) · [Windows](Abnahme153.ps1) · [Linux und WSL](Abnahme153.sh)
+
+Die Linux-Prüfung benötigt zusätzlich den separat bereitgestellten Referenzordner. Die integrierten Windows-Tests lassen sich mit `./Bauen.ps1 -Test` ausführen. für 1.3.0
 
 Der Windows-Build erfordert die [KR-Toolchain](../docs/Entwicklung.md), PowerShell 7 und Python. Die [Serverkerne](../docs/Mehrspieler.md) für Windows und Linux müssen zum gleichen Stand gehören. Für Grafik und VSync wird die lokale Windows-Sitzung benötigt.
 
@@ -42,7 +60,13 @@ Der Ablauf erstellt einen neuen Ordner, prüft das Spiel, ältere Profile, die M
 
 ## Archiv der Prüfungen
 
-### Windows-Abnahme für 1.2.0
+### Windows-Abnahme
+
+## Abnahme 1.5.3
+
+[Prüfbericht und Aufrufe](../docs/Abnahme153.md) · [Messwerte](Ergebnisse153) · [Windows](Abnahme153.ps1) · [Linux und WSL](Abnahme153.sh)
+
+Die Linux-Prüfung benötigt zusätzlich den separat bereitgestellten Referenzordner. Die integrierten Windows-Tests lassen sich mit `./Bauen.ps1 -Test` ausführen. für 1.2.0
 
 PowerShell 7, Python ab 3.11 und die in der [Entwicklungsanleitung](../docs/Entwicklung.md) genannten Werkzeuge verwenden.
 
@@ -58,7 +82,13 @@ Der Lauf legt ein neues Verzeichnis in `Ergebnis` an. Die Standardprüfung baut 
 
 Die Abschnitte ab hier dokumentieren die historischen Prüfungen der Vorgängerversion.
 
-## Windows-Abnahme für 0.9.0
+## Windows-Abnahme
+
+## Abnahme 1.5.3
+
+[Prüfbericht und Aufrufe](../docs/Abnahme153.md) · [Messwerte](Ergebnisse153) · [Windows](Abnahme153.ps1) · [Linux und WSL](Abnahme153.sh)
+
+Die Linux-Prüfung benötigt zusätzlich den separat bereitgestellten Referenzordner. Die integrierten Windows-Tests lassen sich mit `./Bauen.ps1 -Test` ausführen. für 0.9.0
 
 PowerShell 7 und Python ab 3.10 mit NumPy verwenden. Die PDF-Erstellung benötigt zusätzlich ReportLab. Für die Schnellprobe reicht das GitHub-Repository mit installierter Toolchain. Die vollständige Vergleichsprüfung benötigt zusätzlich das lokale Prüfmaterial aus dem Entwicklungspaket. Dort den Ordner Quellcode als eigenes Projekt öffnen. Die Archive in Prüfstand bleiben außerhalb dieser Wurzel. Die vollständige Basiskopie kommt aus dem Git-Archiv 082.zip zum Commit 282d159.
 

@@ -87,6 +87,91 @@ int main(){
         proof(!sheet.line[0].tech&&!sheet.line[0].master,"Verfehlt "+to_string(k));
         match(k);mode[2]=4;mode[3]=5;begin();frame=0;
         for(int j=0;j<4;j++){p[j].ground=0;p[j].y=535;p[j].x=600+j*27.f;p[j].face=j?-1:1;}
+        switch(k){
+            case 3:p[0].stress=100;break;
+            case 7:p[1].stress=100;break;
+            case 8:steps(4,guard,punch);steps(32);break;
+            case 11:p[0].stress=100;break;
+            case 12:steps(4,guard,punch);steps(32);break;
+            case 15:p[1].stress=100;break;
+            case 18:steps(4,guard,punch);steps(32);break;
+            case 19:p[0].stress=100;break;
+            case 21:p[1].stress=75;break;
+            case 23:p[0].stress=100;break;
+            case 25:steps(4,guard,punch);steps(32);break;
+            case 26:p[1].stress=90;break;
+            case 27:steps(4,punch);steps(32);break;
+            case 32:steps(4,guard,punch);steps(32);break;
+            case 33:p[0].stress=75;break;
+            case 34:p[1].stress=90;break;
+            case 35:steps(4,punch);steps(32);break;
+            case 36:steps(4,guard,punch);steps(32);break;
+            case 37:p[1].stress=75;break;
+            case 38:p[0].stress=90;break;
+            case 39:steps(4,guard,punch);steps(32);break;
+            case 40:steps(4,punch);steps(32);break;
+            case 41:steps(4,guard,punch);steps(32);break;
+            case 42:p[1].stress=90;break;
+            case 43:steps(4,punch);steps(32);break;
+            case 44:p[0].stress=60;break;
+            case 45:p[1].stress=75;break;
+            case 46:steps(4,guard,punch);steps(32);break;
+            case 47:p[0].stress=100;break;
+            case 48:steps(4,punch);steps(32);break;
+            case 49:steps(4,guard,punch);steps(32);break;
+            case 50:p[1].stress=90;break;
+            case 51:p[0].stress=100;break;
+            case 52:steps(4,punch);steps(32);break;
+            case 53:p[1].stress=75;break;
+            case 54:p[0].stress=90;break;
+            case 55:steps(4,punch);steps(32);break;
+            case 56:steps(4,guard,punch);steps(32);break;
+            case 57:steps(4,punch);steps(32);break;
+            case 58:p[1].stress=90;break;
+            case 59:steps(4,guard,punch);steps(32);break;
+            case 60:p[0].stress=60;break;
+            case 61:steps(4,guard,punch);steps(32);break;
+            case 62:p[1].stress=90;break;
+            case 63:steps(4,punch);steps(32);break;
+            case 64:p[0].stress=60;break;
+            case 65:steps(4,guard,punch);steps(32);break;
+            case 66:steps(4,punch);steps(32);break;
+            case 67:steps(4,guard,punch);steps(32);break;
+            case 68:p[1].stress=60;break;
+            case 69:steps(4,punch);steps(32);break;
+            case 70:p[0].stress=90;break;
+            case 71:steps(4,guard,punch);steps(32);break;
+            case 72:steps(4,punch);steps(32);break;
+            case 73:p[1].stress=75;break;
+            case 74:steps(4,punch);steps(32);break;
+            case 75:p[0].stress=100;break;
+            case 76:steps(4,guard,punch);steps(32);break;
+            case 77:steps(4,punch);steps(32);break;
+            case 78:p[1].stress=90;break;
+            case 79:p[0].stress=100;break;
+            case 80:p[0].stress=60;break;
+            case 81:steps(4,punch);steps(32);break;
+            case 82:p[1].stress=90;break;
+            case 83:steps(4,guard,punch);steps(32);break;
+            case 84:steps(4,punch);steps(32);break;
+            case 85:p[0].stress=75;break;
+            case 86:p[1].stress=90;break;
+            case 87:steps(4,guard,punch);steps(32);break;
+            case 88:steps(4,punch);steps(32);break;
+            case 89:steps(4,punch);steps(32);break;
+            case 90:steps(4,guard,punch);steps(32);break;
+            case 91:p[0].stress=100;break;
+            case 92:p[1].stress=60;break;
+            case 93:steps(4,punch);steps(32);break;
+            case 94:p[0].stress=90;break;
+            case 95:p[1].stress=100;break;
+            case 96:steps(4,punch);steps(32);break;
+            case 97:steps(4,punch);steps(32);break;
+            case 98:p[1].stress=90;break;
+            case 99:p[0].stress=100;break;
+            default:break;
+        }
+        for(int j=0;j<4;j++){p[j].ground=0;p[j].y=535;p[j].x=600+j*27.f;p[j].face=j?-1:1;p[j].vx=p[j].vy=0;}
         if(k==7)p[2].x=553;
         if(k==9||k==13||k==16||k==22||k==24||k==29){
             p[1].x=677;steps(4,guard,punch);
@@ -173,7 +258,7 @@ int main(){
     match();steps(18,punch);p[1].hp=0;evaluate();auto rounds=records.rounds;evaluate();startFilm();steps(99);stopFilm();
     proof(records.rounds==rounds&&sheet.frozen,"Replay ohne Buchung");
     // Controlled near misses: one fighter less, no return, no air contact or no previous block.
-    for(int k:{0,2,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63}){
+    for(int k:{0,2,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99}){
         match(k);
         if(k==0||k==5){mode[2]=4;begin();frame=0;}
         for(int i=0;i<3;i++){p[i].x=600+i*31.f;p[i].y=535;p[i].ground=0;p[i].face=i?-1:1;}

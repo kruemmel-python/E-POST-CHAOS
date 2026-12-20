@@ -22,7 +22,7 @@ Wählt im Schichtplan den Modus, die Bühne und die Plätze. **Enter** startet d
 | Die letzte Gehaltserhöhung | Die goldene Mappe automatisch aufnehmen und insgesamt 15 Sekunden halten. Bei einem Treffer fällt sie herunter. |
 | Paket-Stapelchaos | Die pendelnde Kiste mit einem einzelnen **Angriff** auf die goldene Auflage setzen. Die Last verschiebt den Schwerpunkt. Ein Fehlwurf kostet zwei Etagen. |
 | IT-Notdienst | Kühlt zwölf Server gemeinsam mit **Angriff**. Jeder verpasste Termin verbraucht eine Reserve. |
-| Montagsschleife | Haltet die Farbmarken eine Minute lang. In Minute zwei läuft eure erste Spur als Schatten mit. Die größte Punktverbesserung gewinnt. |
+| Montagsschleife | Haltet die Farbmarken eine Minute lang. In Minute zwei läuft eure erste Spur als Schatten mit. Die höchste Summe gewinnt. Die Differenz dient nur als persönlicher Vergleich. |
 | Die große Evakuierung | Holt links einen Kollegen mit **Angriff** ab und gebt ihn rechts ebenso ab. Sechs Rettungen schaffen die Gruppe gemeinsam. |
 | TATARUS-Arena | Ein Duell mit Leben. Wer den letzten Gegner von der Bühne stößt, gewinnt. |
 | Ralfs Experimente | Alle 15 Sekunden ändert sich das Experiment zwischen Mondschwerkraft, Schwerlast, Magnetfeld, Energieschub und Paketregen. |

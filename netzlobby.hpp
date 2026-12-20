@@ -73,7 +73,7 @@ void localReport(){
     auto file=saveFile.parent_path()/"Meldungen.txt";
     std::ofstream out(file,std::ios::app);
     out<<stamp.wYear<<'-'<<stamp.wMonth<<'-'<<stamp.wDay<<" UTC "<<stamp.wHour<<':'<<stamp.wMinute
-       <<"  EPC13  "<<channelName(member)<<"  "<<roles[slot[member]].name<<"  "
+       <<"  EPC14  "<<channelName(member)<<"  "<<roles[slot[member]].name<<"  "
        <<rules[opt.rule]<<"  "<<stages[opt.stage]<<"  Szene "<<scene<<"  Frame "<<frame<<'\n';
     out.close();
     message=out?"Meldung lokal in Meldungen.txt gespeichert. Zum Teilen selbst ergänzen.":"Meldung konnte nicht gespeichert werden.";

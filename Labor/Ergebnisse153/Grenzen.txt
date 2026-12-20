@@ -1,0 +1,23 @@
+Derby delta 0 gate 0 OK
+Derby delta 0 gate 1 OK
+Derby delta 1 gate 0 OK
+Derby delta 1 gate 1 OK
+Start 1 10 x 480 OK
+Start 2 10 x 480 OK
+Start 6 10 x 480 OK
+Start 5 10 x 480 OK
+Start 3 10 x 480 OK
+Start 8 10 x 480 OK
+Start 0 10 x 480 OK
+Start 4 10 x 480 OK
+Start 9 10 x 480 OK
+Start 7 10 x 480 OK
+Start 10 10 x 480 OK
+Start 11 10 x 480 OK
+Permutation 3 x 3 OK
+Permutation 4 x 3 OK
+Permutation 6 x 3 OK
+Permutation 3 x 4 OK
+Permutation 4 x 4 OK
+Permutation 6 x 4 OK
+Montag 2-4 OK

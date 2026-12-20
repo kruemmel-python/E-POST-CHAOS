@@ -66,7 +66,12 @@ void extraDraw(){
                 label(string(names[j])+"   "+to_string(population),u+40,v+17,14,j==e.room?ink:milk,1,0,76);
             }
             label("Sortiert   "+to_string(d.output)+"    /    Moral   "+to_string(d.morale)+" %    /    Budget   "+to_string(d.budget),805,514,18,mint,1);
-            label("Kaffee   "+to_string(d.stock)+"    /    Nächste Moralwertung in "+to_string(30-d.minutes%30)+" Firmenmin.",805,539,15,d.stock?pale:gold,1,0,800);
+            const auto& m=moraleReport;
+            if(m.target>=0){
+                string trend=m.target>d.morale?" ↑ ":m.target<d.morale?" ↓ ":" = ";
+                label("Ziel"+trend+to_string(m.target)+" %   Vorrat "+to_string(m.stock)+"   + Pausen "+to_string(m.breaks)+"   + Lohn "+to_string(m.salary)
+                    +"   − Preis "+to_string(m.price)+"   − Erschöpft "+to_string(m.exhausted)+"   + Ruhe "+to_string(m.resting)+"   − Störungen "+to_string(m.faults),805,539,15,pale,1,0,800);
+            }else label("Kaffee   "+to_string(d.stock)+"    /    Nächste Moralwertung in "+to_string(30-d.minutes%30)+" Firmenmin.",805,539,15,d.stock?pale:gold,1,0,800);
             label(bulletins?history[(bulletins-1)%10]:"Die Schicht beginnt",808,565,17,milk,1,0,804);
             caption("Pfeile   Beobachten    /    Leertaste   Übernehmen    /    F6   Tempo    /    M   Leitung    /    G   Wetter");
         }

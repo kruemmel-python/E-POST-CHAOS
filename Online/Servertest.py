@@ -21,7 +21,7 @@ async def directory_probe():
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
         try:
             sock.setblocking(False)
-            tag = b"EP13" + bytes([99, 99, 8]) + b"45678\x01\x02\x03"
+            tag = b"EP14" + bytes([99, 99, 8]) + b"45678\x01\x02\x03"
             await loop.sock_sendto(sock, tag, endpoint)
             await loop.sock_sendto(sock, b"QA" + bytes(30), endpoint)
             data, _ = await asyncio.wait_for(loop.sock_recvfrom(sock, 32), 2)
@@ -49,7 +49,7 @@ def core_probe(args):
             phase = core.lib.epc_step(2 if t % 100 < 15 else 1, 1, 1, 0)
             if t % 60 == 0:
                 packet = core.snapshot(1)
-                if packet[:5] != bytes([83, 13, phase, i, args.arena]):
+                if packet[:5] != bytes([83, 14, phase, i, args.arena]):
                     raise RuntimeError(f"Falsches Netzbild bei Modus {i}")
                 count += 1
             if phase == 3:
@@ -139,7 +139,7 @@ async def network_probe(tmp, args, cert, pin, test):
     try:
         if test.spiel:
             path = tmp/"Server.tmp"
-            Server.write_invite(path, f"EPOST13|127.0.0.1|47931|{room.code}|{pin}")
+            Server.write_invite(path, f"EPOST14|127.0.0.1|47931|{room.code}|{pin}")
             job = "Dediziert8" if args.acht else "Dediziert"
             env = dict(os.environ, EPOST_NET_TEST=job, APPDATA=str(tmp))
             env.pop("EPOST_TEST", None)
@@ -158,12 +158,12 @@ async def network_probe(tmp, args, cert, pin, test):
             path.unlink()
             return
         r, w = await connect(port, pin)
-        send(w, b"EPOST13-" + room.code.encode())
+        send(w, b"EPOST14-" + room.code.encode())
         if await asyncio.wait_for(r.read(1), 3):
             raise RuntimeError("Passwort fehlt und Zugang wurde trotzdem gewährt")
         w.close()
         r, w = await connect(port, pin)
-        send(w, b"EPOST13-" + room.code.encode() + room.suffix)
+        send(w, b"EPOST14-" + room.code.encode() + room.suffix)
         ack = await receive(r, b"P")
         if len(ack)!=18 or ack[:2]!=b"P1":
             raise RuntimeError("Kein Spielplatz")
@@ -239,7 +239,7 @@ async def mass_probe(root, args, cert, pin):
         for i in (*Server.MASS,*Server.WATCHERS):
             r,w = await connect(port,pin)
             clients[i] = r,w
-            send(w, (b"EPOST13-" if i in Server.MASS else b"WATCH13-")+room.code.encode()+room.suffix)
+            send(w, (b"EPOST14-" if i in Server.MASS else b"WATCH14-")+room.code.encode()+room.suffix)
             if (await receive(r,b"P"))[1] != i+48:
                 raise RuntimeError(f"Platz {i} nicht zugewiesen")
             if i in Server.MASS:
@@ -268,7 +268,7 @@ async def mass_probe(root, args, cert, pin):
         else:
             raise RuntimeError("Flüstern in 350 Pixel Entfernung mitgehört")
         print("Flüstern mit Entfernungstest OK")
-        for prefix in (b"WATCH13-",b"EPOST13-"):
+        for prefix in (b"WATCH14-",b"EPOST14-"):
             r,w = await connect(port,pin)
             send(w,prefix+room.code.encode()+room.suffix)
             if await asyncio.wait_for(r.read(1),2):

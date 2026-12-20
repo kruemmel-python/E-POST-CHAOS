@@ -91,7 +91,20 @@ void openConsole(int from=0){
     inputLine.clear();confirm=-1;historyIndex=0;panel=56;selection=0;
     leben::watched=who;keyboard(true);
 }
+int ritaPhase=0,ritaA=0,ritaB=0;
+std::uint64_t ritaInteractions=0;
+void ritaStart(){
+    if(!backup)return;
+    who=5;leben::watched=who;ritaPhase=1;
+}
+int ritaDefense(){
+    auto& m=leben::view.values[5];int guards=0;
+    for(unsigned roll=0;roll<100;roll++)
+        guards+=academy::protectiveResponse({float(m.caution),float(m.initiative)},roll,95,true,0,false);
+    return guards;
+}
 void closeConsole(bool again=false){
+    ritaPhase=0;
     if(!backup)return;
     keyboard(false);leben::endTrial();backup->restore();backup.reset();firm::testing=false;
     int target=origin;panel=origin;note="Test beendet   •   Original wieder aktiv";
@@ -108,6 +121,14 @@ void refresh(){
         if(status==2)logLine("Testkopie aktiv. Wähle eine Aktion oder tippe einen Befehl.");
         if(status<0)logLine("TATARUS nicht bereit. Modul und Profilzugriff prüfen ("+to_string(leben::view.state)+").",true);
         seenState=status;
+    }
+    if(ritaPhase&&status<0){closeConsole();return;}
+    if(ritaPhase&&status==2){
+        const auto& m=leben::view.values[5];
+        if(ritaPhase==1&&m.steps){ritaA=ritaDefense();ritaPhase=2;}
+        if(ritaPhase==3&&m.interactions>ritaInteractions&&m.lastSignal==epclife::Dispute){
+            ritaB=ritaDefense();ritaPhase=4;
+        }
     }
     if(confirm>=0&&t>expiry)confirm=-1;
 }
@@ -294,6 +315,17 @@ void adjust(int id,int delta){
     execute(id,v);
 }
 void key(SDL_Keycode k,int h,int v){
+    if(ritaPhase){
+        if(k==SDLK_ESCAPE||k==SDLK_BACKSPACE){closeConsole();return;}
+        if(k==SDLK_RETURN||k==SDLK_SPACE){
+            if(ritaPhase==4){closeConsole();return;}
+            if(ritaPhase==2&&ready()){
+                ritaInteractions=leben::view.values[5].interactions;
+                execute(16);ritaPhase=3;
+            }
+        }
+        return;
+    }
     if(k==SDLK_ESCAPE){
         if(!inputLine.empty()){inputLine.clear();confirm=-1;return;}
         if(logging||showHelp){logging=showHelp=false;return;}
@@ -330,6 +362,7 @@ void key(SDL_Keycode k,int h,int v){
     if(k==SDLK_TAB){index=(index+6)%30;logging=showHelp=false;}
 }
 void click(float u,float v){
+    if(ritaPhase){key(v<100?SDLK_ESCAPE:SDLK_RETURN,0,0);return;}
     if(v<81&&u>=1040){closeConsole();return;}
     if(v<81&&u>=835&&ready()){goCampus(data.roomId);return;}
     if(v>=88&&v<135&&u>=37&&u<1242){
@@ -424,5 +457,14 @@ void draw(){
     text(feedback,531,648,18,warning?orange:milk,979);
     text(matchesLine.empty()?"F1 Hilfe    /    "+statusText()+"    /    Esc verwirft die Testkopie":matchesLine,531,683,16,teal,983);
     button(1043,643,198,48,confirm==29?"Wirklich zurücksetzen?":"Zurücksetzen",0x8c3649,milk);
+    if(ritaPhase){
+        box(80,115,1120,505,ink);
+        text("Rita   /   Testkopie",640,169,32,teal,990);
+        text("Ein Angriff aus 95 Pixeln Entfernung. Wie oft wählt Rita zusätzliche Deckung?",640,237,22,milk,1010);
+        text(ritaPhase==1?"Testkopie wird geladen …":"Vor dem Streit   "+to_string(ritaA)+" von 100 KI-Werten",640,308,25,gold,995);
+        if(ritaPhase>=3)text(ritaPhase==3?"Rita verarbeitet den Streit …":"Nach dem Streit   "+to_string(ritaB)+" von 100 KI-Werten",640,369,25,teal,995);
+        text("Gleiche Situation, alle 100 Zufallswerte. Eine einzelne Aktion kann anders ausfallen.",640,446,19,milk,1030);
+        text(ritaPhase==2?"Enter   Streit auslösen    /    Esc   Überspringen":ritaPhase==4?"Enter   Test beenden":"Esc   Überspringen",640,549,22,gold,960);
+    }
 }
 }

@@ -224,13 +224,16 @@ void pressure(int i,int target,float dx,float dy,bool ledge,int level){
 }
 // The game installs the snapshot provider. No expensive simulation runs here.
 // Do not let a local organism affect replay, online play or league measurements.
+bool protectiveResponse(talent::Appraisal state,unsigned pick,float gap,bool incoming,int block,bool fatigue){
+    return state.caution>state.initiative&&pick<state.caution*79&&gap<142&&incoming&&block<48&&!fatigue;
+}
 void respond(int i,int target,float dx,float dy,bool ledge,unsigned pick){
     if(!talent::organism||!local||competition||testBench||scene!=Round)return;
     auto& a=p[i];const auto& b=p[target];
     if(ledge||a.ground<0||a.stun||a.attack||a.charge||a.roll||a.ai.jump||a.super>=100||abs(dy)>72)return;
     const auto state=talent::organism(a.k);
     float gap=abs(dx);
-    if(state.caution>state.initiative&&pick<state.caution*79&&gap<142&&(b.charge||b.attack)&&a.block<48&&!a.fatigue){
+    if(protectiveResponse(state,pick,gap,b.charge||b.attack,a.block,a.fatigue)){
         a.ai={};a.ai.guard=true;
     }else if(state.initiative>state.caution&&pick<state.initiative*68&&!b.attack&&!a.cd&&!a.ai.guard&&!a.ai.special&&!a.ai.heavy&&!a.ai.hit&&gap<194){
         a.ai.move=sign(dx);

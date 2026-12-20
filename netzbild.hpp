@@ -1,8 +1,8 @@
 #pragma once
-// Protocol 13: length-prefixed messages, bounded integers, positions in quarter pixels.
+// Protocol 14: length-prefixed messages, bounded integers, positions in quarter pixels.
 // Only fields used for drawing are received. The host owns the entire simulation.
 namespace online {
-constexpr int remote=8, version=13, endpointCount=32;
+constexpr int remote=8, version=14, endpointCount=32;
 int seat=-1, replayPercent=0;
 struct Writer {
     string data;
@@ -92,7 +92,7 @@ bool decodeView(const string& data,bool archive){
     Reader in{data};
     if(in.byte()!='S')return false;
     int rev=in.byte();
-    if(rev!=version&&(!archive||(rev!=8&&rev!=9&&rev!=10&&rev!=11&&rev!=12)))return false;
+    if(rev!=version&&(!archive||(rev!=8&&rev!=9&&rev!=10&&rev!=11&&rev!=12&&rev!=13)))return false;
     bool legacy=rev==8,old=rev<10,prior=rev==10,previous=rev==11;
     int maxRole=legacy?20:old?32:prior?47:previous?63:rev==12?79:castSize-1,maxRule=legacy?18:old?28:prior?43:previous?63:rev==12?79:RuleCount-1,maxStage=legacy?18:old?28:prior?40:previous?55:rev==12?79:arenaCount-1;
     State next=State(in.byte(Replay));

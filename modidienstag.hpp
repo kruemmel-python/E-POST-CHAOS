@@ -238,8 +238,8 @@ bool tuesdayEnd(){
         if(frame<limit)return false;
         int best=-10000;winner=-1;
         for(int i=0;i<4;i++)if(p[i].mode){
-            int diff=run.stats[i].points-d.room.cash[i];
-            if(diff>best){best=diff;winner=i;}else if(diff==best)winner=-1;
+            int total=run.stats[i].points+d.room.cash[i];
+            if(total>best){best=total;winner=i;}else if(total==best)winner=-1;
         }
         return true;
     }

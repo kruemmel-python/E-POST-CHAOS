@@ -6,7 +6,7 @@ Das Projekt kombiniert KR Unified Language, C++20 und Rust. Die KR Compiler IDE 
 
 ## Voraussetzungen
 
-- [KR Compiler IDE](https://github.com/kruemmel-python/KR-Compiler-IDE) für Windows. Für Version 1.5.2 kam das Windows-Paket 4.3.2 zum Einsatz.
+- [KR Compiler IDE](https://github.com/kruemmel-python/KR-Compiler-IDE) für Windows. Für Version 1.5.3 kam das Windows-Paket 4.3.2 zum Einsatz.
 - Die vollständige Toolchain mit JDK, Cargo, C++20-Compiler und SDL3. Das Buildskript erwartet die Unterordner `dist`, `runtime` und `toolchain` im KR-Installationsverzeichnis.
 - Für [TLS.ps1](../TLS.ps1) den MSYS2-MinGW64-GCC mit OpenSSL 3.6 und statischen Bibliotheken bereitstellen. Standardpfad ist C:/msys64/mingw64, überschreibbar mit `-OpenSSL`. Die portable DLL enthält OpenSSL und wird nur für Online-Spiele benötigt. Vor dem IDE-Start einmal das PowerShell-Skript Bauen.ps1 ausführen.
 - Die Windows-Schriften Impact und Segoe UI. Für die Erzeugung des Handbuchs zusätzlich Consolas, Python 3, ReportLab und pypdf.
@@ -28,7 +28,7 @@ $KR = 'C:\Tools\KR-Compiler-Windows-x64-v4.3.2'
 .\Bauen.ps1 -KR $KR -Test
 ```
 
-[Bauen.ps1](../Bauen.ps1) ruft den KR-Compiler auf und führt mit `-Test` die Spielprüfungen aus. Der Parameter `-KR` überschreibt den lokalen Standardpfad des Skripts. Die spielbare Fassung entsteht im Ordner `EPostChaos-1.5.2`. Das Skript kopiert die EXE und die Laufzeitdateien außerdem in den Projektstamm.
+[Bauen.ps1](../Bauen.ps1) ruft den KR-Compiler auf und führt mit `-Test` die Spielprüfungen aus. Der Parameter `-KR` überschreibt den lokalen Standardpfad des Skripts. Die spielbare Fassung entsteht im Ordner `EPostChaos-1.5.3`. Das Skript kopiert die EXE und die Laufzeitdateien außerdem in den Projektstamm.
 
 | Datei im Windows-Paket | Zweck |
 | --- | --- |
@@ -56,7 +56,7 @@ Der Parameter `-ServerBin` von Bauen.ps1 benennt das Verzeichnis mit den zwei se
 
 ## Tests
 
-Die [Abnahme von 1.5.2](Abnahme152.md) umfasst die Korrekturen und das Windows-Paket. Der [Prüfbericht für Version 1.5.1](Abnahme151.md) enthält Paketprüfung, Netzwerkmessungen, Bildzeiten und Testgrenzen. Der [Prüfstand](../Labor/README.md) beschreibt den Wiederholungsablauf.
+Die [Abnahme von 1.5.3](Abnahme152.md) umfasst die Korrekturen und das Windows-Paket. Der [Prüfbericht für Version 1.5.1](Abnahme151.md) enthält Paketprüfung, Netzwerkmessungen, Bildzeiten und Testgrenzen. Der [Prüfstand](../Labor/README.md) beschreibt den Wiederholungsablauf.
 
 Nach einem erfolgreichen Build prüft dieser Befehl die direkte Netzwerkverbindung.
 
@@ -109,7 +109,7 @@ Version 1.3.0 bestand 514 Einzelprüfungen im Windows-Build und erneut im entpac
 
 Das Spiel berechnet 60 Simulationsschritte pro Sekunde. Die Rust-Funktion `launch_speed` in [main.kr](../main.kr) berechnet den Rückstoß aus Stress, Angriffskraft und Gewicht. Für die schnelle Wiederholung bleiben bis zu acht Sekunden an Momentaufnahmen im Arbeitsspeicher. Separat speichert das Studio in lokalen und selbst gehosteten Partien bis zu 54.000 Bilddatensätze für maximal 30 Minuten bei 30 Bildern pro Sekunde. Nachladen und Videoexport laufen lokal.
 
-Der Host simuliert die Spielwelt. Die Gäste senden Eingaben und empfangen Momentaufnahmen. Version 1.5.2 verwendet Protokoll 13 über TCP-Port `47931`. Der Host leitet Stimmen über dieselbe Verbindung an die übrigen PCs weiter. Alle Kanäle laufen über TLS 1.3 mit einem neuen selbstsignierten Zertifikat pro Raum und SHA-256-Pinning. Der Host stellt die Raumidentität bereit. Die Sitzung hat keinen Klartextmodus.
+Der Host simuliert die Spielwelt. Die Gäste senden Eingaben und empfangen Momentaufnahmen. Version 1.5.3 verwendet Protokoll 14 über TCP-Port `47931`. Der Host leitet Stimmen über dieselbe Verbindung an die übrigen PCs weiter. Alle Kanäle laufen über TLS 1.3 mit einem neuen selbstsignierten Zertifikat pro Raum und SHA-256-Pinning. Der Host stellt die Raumidentität bereit. Die Sitzung hat keinen Klartextmodus.
 
 ### Sprachverarbeitung
 
@@ -182,7 +182,7 @@ Die Gesamtsummen enthalten auch die für die Entwicklung verwendeten Startwerte.
 
 [Die Zeitsteuerung](../bildtakt.hpp) wartet bei aktivem VSync und Anzeigeperioden von 12 bis 18 ms vor der Eingabeabfrage. Für Simulation und Ausgabe reserviert sie mindestens 9 ms. Liegt die letzte Rechenzeit plus 3 ms darüber, steigt die Reserve sofort und sinkt schrittweise. Nach einer verspäteten Ausgabe korrigiert die Steuerung die Phase. Bei 120 oder 144 Hz entfällt die zusätzliche Wartezeit. Das bisherige Schutzlimit in der Hauptschleife bleibt bestehen. [Messverfahren](../Labor/README.md)
 
-Der separate [Prüfstand](../Labor/README.md) beschreibt den Wiederholungsbefehl, die Kennzahlen und den vollständigen Abgleich mit den sechs Originaldateien. Die aktuellen Prüfzahlen stehen im [Abnahmebericht](Abnahme130.md). Die Prozesse für den tragbaren Test sehen im Suchpfad ausschließlich Windows-Systemordner. SDL3 benötigt die mitgelieferte libiconv-2.dll. Die Bibliothek stammt aus der KR-Toolchain und stimmt byteweise mit dem installierten [MSYS2-Paket für GNU libiconv](https://packages.msys2.org/package/mingw-w64-x86_64-libiconv) 1.19-1 überein.
+Der separate [Prüfstand](../Labor/README.md) beschreibt den Wiederholungsbefehl, die Kennzahlen und den vollständigen Abgleich mit den sechs Originaldateien. Die aktuellen Prüfzahlen stehen im [Abnahmebericht](Abnahme153.md). Die Prozesse für den tragbaren Test sehen im Suchpfad ausschließlich Windows-Systemordner. SDL3 benötigt die mitgelieferte libiconv-2.dll. Die Bibliothek stammt aus der KR-Toolchain und stimmt byteweise mit dem installierten [MSYS2-Paket für GNU libiconv](https://packages.msys2.org/package/mingw-w64-x86_64-libiconv) 1.19-1 überein.
 
 Die Kampfschritte stehen in [simulation.hpp](../simulation.hpp), die Kontaktauflösung in [kontakte.hpp](../kontakte.hpp), die Markierungen in [marken.hpp](../marken.hpp) und die Profilverwaltung in [profil.hpp](../profil.hpp). Die [TLS-Anbindung](../tls.cpp) verwendet OpenSSL 3.6.3, das über TLS.ps1 statisch in EPostTLS.dll gelinkt wird. Der Quellstand verwendet keine externen Dienste für die lokale Runde.
 

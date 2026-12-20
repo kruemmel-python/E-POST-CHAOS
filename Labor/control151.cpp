@@ -51,6 +51,16 @@ int main(){
     check(firm::store(),"Startprofil");
     auto before=readAll("Firma.txt");auto old=d;
     check(!before.empty(),"Profil vorhanden");
+    command(SDLK_3);
+    check(waitFor([]{return cc::ritaPhase==2;}),"Rita Startkopie");
+    shot("RitaVorher");
+    command(SDLK_RETURN);
+    check(waitFor([]{return cc::ritaPhase==4;}),"Rita Streit verarbeitet");
+    shot("RitaNachher");
+    std::cout<<"Rita A/B "<<cc::ritaA<<" "<<cc::ritaB<<std::endl;
+    command(SDLK_ESCAPE);
+    check(!firm::testing&&!cc::backup&&readAll("Firma.txt")==before,"Rita Originalprofil");
+    portal::enter();
     for(auto key:{SDLK_A,SDLK_D,SDLK_M,SDLK_I,SDLK_N})command(key);
     check(panel==56&&firm::testing,"ADMIN");
     if(panel!=56||!waitFor(cc::ready)){std::cout<<"Fehler beim Start "<<panel<<" / "<<leben::view.state<<std::endl;leben::close();return 6;}

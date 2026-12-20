@@ -18,7 +18,7 @@ constexpr int decor[]={48,42,31,44,41,34,32,34,19,41,24,38,45,43,49,33,39,26,52,
     45, 41, 24, 24, 52, 41, 42, 54, 38, 45,
     41, 49, 51, 45, 42, 41, 49, 41, 52, 34};
 const string research[]={"KR IDE","Compiler","Multicore","TATARUS","AURELIS","MYCELIA","Robotik","Hardware","Automatisierung","KR-Architekt","Developer Mode"};
-const string secrets[]={"404 Sprünge","Git Merge Apocalypse","Berufserfahrung","Unkündbar","Lichtgeschwindigkeit","Geisterstunde","Freitag 15:59","Abmahnung","Buchhaltung","Unbehandelte Ausnahme","Chat-Bert tröstet","Geheime Etage 11","Hacker-Legende","Vorschau 1.5.2","Paketbote","Dienstwagen","Leerer Akku","Chefvisite","Beste Freunde","Hausverbot","Stammgast","Krach im Labor","Spindschlüssel","Nachtschichtzulage","Retro-Konsole","Drucker in Rente","Fehler 404","Doppelte Buchführung","Kaffeegott","Hundert Schichten","Trefferquote","Bühnenarbeiter",
+const string secrets[]={"404 Sprünge","Git Merge Apocalypse","Berufserfahrung","Unkündbar","Lichtgeschwindigkeit","Geisterstunde","Freitag 15:59","Abmahnung","Buchhaltung","Unbehandelte Ausnahme","Chat-Bert tröstet","Geheime Etage 11","Hacker-Legende","Vorschau 1.5.3","Paketbote","Dienstwagen","Leerer Akku","Chefvisite","Beste Freunde","Hausverbot","Stammgast","Krach im Labor","Spindschlüssel","Nachtschichtzulage","Retro-Konsole","Drucker in Rente","Fehler 404","Doppelte Buchführung","Kaffeegott","Hundert Schichten","Trefferquote","Bühnenarbeiter",
     "Besucherausweis","Fließbandarbeit","Tagesgericht","Ersatzuniform","Luft holen","Goldener Füller","Unbefristet","Streikrecht","Parkticket","Hubschrauberpilot","Kabelsalat","Geheimhaltungsstufe","Zweite Maus","Rohrpost","Wichtelgeschenk","Rückenschule","Zollfrei","Altlasten","Automatisiert","Zeitreise",
     "Doppio","Eigene vier Wände","Großeinkauf","Stammtisch","Krankschreibung","Versuchsperson","Kreditwürdig","Fahrschein","Sonnenbrand","Staubschicht",
     "Andere Seite","Lichtblick","Pilzgeflecht","Warnungsfrei","Servomotor","Alle Kerne","Rückwärtsgang","Bahnsteigkante","Auf Sendung","Grüner Daumen",
@@ -91,7 +91,7 @@ void room(int j,bool transit=false){
     if(!online::inRoom()){flags(j)|=1<<(j%20);dirty=true;}
     if(explored()==100)find(245);
     note=names[j];focus=-1;travel=0;
-    if(j==12&&data.minutes/60==3){find(13);note="1.5.2   /   Der Build von morgen läuft schon.";}
+    if(j==12&&data.minutes/60==3){find(13);note="1.5.3   /   Der Build von morgen läuft schon.";}
     if(!online::inRoom()&&j==parcel){data.packages++;data.errands++;parcel=-1;find(14);note="Zugestellt!   "+firm::drawCard(data.packages+data.day);}
 }
 int job(int k){

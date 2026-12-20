@@ -65,8 +65,8 @@ class Core:
         self.lib = ctypes.CDLL(str(path.resolve()))
         self.buf = ctypes.create_string_buffer(LIMIT)
         self.version, self.cast, self.arenas, self.rules = (self.lib.epc_count(i) for i in range(4))
-        if self.version != 13:
-            raise RuntimeError("Serverkern benötigt Protokoll 13.")
+        if self.version != 14:
+            raise RuntimeError("Serverkern benötigt Protokoll 14.")
         self.lib.epc_mass_view.argtypes = [ctypes.c_void_p, ctypes.c_int]
         self.lib.epc_view.argtypes = [ctypes.c_int, ctypes.c_void_p, ctypes.c_int]
         self.lib.epc_cup.argtypes = [ctypes.c_void_p, ctypes.c_int]
@@ -207,11 +207,11 @@ class Room:
             if peer.id in self.peers:
                 return False
         else:
-            watch = data.startswith(b"WATCH13-")
+            watch = data.startswith(b"WATCH14-")
             self.attempts = [at for at in self.attempts if now-at < 30]
             if len(self.attempts) >= 5 or (self.phase and not watch and not self.args.nachruecken):
                 return False
-            if not ((watch or data.startswith(b"EPOST13-")) and (
+            if not ((watch or data.startswith(b"EPOST14-")) and (
                     secrets.compare_digest(data[8:], self.code.encode() + self.suffix)
                     or self.public and secrets.compare_digest(data[8:], b"*"+self.suffix))):
                 self.attempts.append(now)
@@ -399,7 +399,7 @@ class Room:
                 p.seq, p.sent = p.seq % 255 + 1, now
                 p.send(b"Q"+bytes([p.seq]))
         if self.udp and (not self.phase or self.args.nachruecken):
-            advert = b"EP13"+bytes([self.args.modus, self.args.arena, len(self.players)-sum(i in self.players for i in self.peers)])
+            advert = b"EP14"+bytes([self.args.modus, self.args.arena, len(self.players)-sum(i in self.players for i in self.peers)])
             advert += self.tag.encode() + bytes([bool(self.suffix), self.args.region, int(self.args.acht)+(2 if self.phase else 0)])
             if self.args.verzeichnis:
                 self.udp.sendto(advert, (str(self.args.verzeichnis), LISTING))
@@ -579,7 +579,7 @@ async def serve(args, ready=None):
         ctx, pin = context(*certificate(Path(folder), args.openssl))
     server = await asyncio.start_server(room.accept, str(args.bind), PORT, ssl=ctx, ssl_handshake_timeout=6)
     async with server:
-        write_invite(args.einladung, f"EPOST13|{address}|47931|{room.code}|{pin}")
+        write_invite(args.einladung, f"EPOST14|{address}|47931|{room.code}|{pin}")
         try:
             if ready is not None:
                 ready(room)

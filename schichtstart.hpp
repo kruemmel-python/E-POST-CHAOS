@@ -51,6 +51,7 @@ bool special(SDL_Keycode k){
 void point(float x,float y,bool press){
     if(press){
         entered=t;
+        if(x>=610&&x<1240&&y>=575&&y<628){dispatch(56+int(x-610)/210);return;}
         if(x>1070&&x<1240&&y>=268&&y<403){printer();if(++prints%10==0&&prints!=100)reveal("Drucker im Urlaub. Vertretung ebenfalls.");return;}
         if(x>=935&&x<1210&&y>=404&&y<=545){reveal("Ralf programmiert gerade den nächsten Bug.");return;}
         if(x>802&&x<1010&&y>=660){dispatch(21);return;}
@@ -70,6 +71,7 @@ void key(SDL_Keycode k){
         return;
     }
     secret=k==code[0];
+    if(k>=SDLK_1&&k<=SDLK_3){dispatch(56+int(k-SDLK_1));return;}
     if(k==SDLK_UP||k==SDLK_W)pick=(pick+count-1)%count;
     else if(k==SDLK_DOWN||k==SDLK_S)pick=(pick+1)%count;
     else if(k==SDLK_TAB||k==SDLK_RIGHT||k==SDLK_LEFT||k==SDLK_A||k==SDLK_D){
@@ -164,6 +166,11 @@ void draw(){
         label(entries[tab][i],330,y+23,hot?27:23,milk,1,0,375);
         if(hot)label("›",535,y+20,40,milk);
     }
+    const string paths[]={"1   Feierabend","2   Kampagne","3   Rita testen"};
+    for(int j=0;j<3;j++){
+        box(610+j*210,575,204,53,ink);
+        label(paths[j],712+j*210,601,20,j==2?mint:gold,1,0,191);
+    }
     label(tips[tab][pick],299,637,18,gold,1,0,506);
     box(0,659,1280,61,0x0b1021);box(0,659,1280,2,0x3e4563);
     label("← →   Bereich        ↑ ↓   Auswahl        ENTER   Öffnen        F6   KI-Partie",395,690,18,milk,1);
@@ -171,6 +178,6 @@ void draw(){
         stripe(625,266,605,91,ink);label(caption,927,310,24,gold,1,0,551);
     }
     label("F10   Rundgang",904,690,18,gold,1);
-    label("E-POST   /   1.5.2",1167,690,18,mint,1);
+    label("E-POST   /   1.5.3",1167,690,18,mint,1);
 }
 }

@@ -26,7 +26,7 @@ Für ein gemeinsames Spiel gegen den Chef wählt ihr **Chefvisite**. Beim **Schi
 > [!IMPORTANT]
 > TLS 1.3 schützt den Verbindungsaufbau und die Übertragung von Raumcode, Spiel und Sprache. Der Host verarbeitet alle Stimmen. Verwendet ein vertrauenswürdiges LAN oder ein gemeinsames privates VPN. Teilt Adresse und Raumcode nur mit euren Mitspielern.
 
-Alle PCs müssen Spielversion 1.5.2 mit Protokoll 13 verwenden. Lokale Filmdateien aus 1.0.0, 1.1.0, 1.2.0, 1.3.0 und 1.4.0 bleiben im Replay-Studio lesbar. Der Host benötigt eine für die Gäste erreichbare IPv4-Adresse und TCP-Port `47931`. Das Spiel öffnet keine Routerfreigaben und ändert keine Firewallregeln.
+Alle PCs müssen Spielversion 1.5.3 mit Protokoll 14 verwenden. Lokale Filmdateien aus 1.0.0, 1.1.0, 1.2.0, 1.3.0 und 1.4.0 bleiben im Replay-Studio lesbar. Der Host benötigt eine für die Gäste erreichbare IPv4-Adresse und TCP-Port `47931`. Das Spiel öffnet keine Routerfreigaben und ändert keine Firewallregeln.
 
 ### Als Host
 
@@ -219,7 +219,7 @@ Jeder Spieler-PC hat eine gemeinsame Sprechtaste. In der Pause bleibt der Raumka
 
 ## Betriebsrat
 
-Alle PCs brauchen Protokoll 13 und eine neue Einladung. Die TLS- und Fingerabdruckprüfung bleibt bestehen.
+Alle PCs brauchen Protokoll 14 und eine neue Einladung. Die TLS- und Fingerabdruckprüfung bleibt bestehen.
 Wer im Feierabend, Schichtduell oder der Chefvisite sein letztes Leben verliert, darf mit den eigenen Tasten reagieren.
 Angriff applaudiert. Spezial, Sprung, Ladeschlag und Block wählen vier feste Sprüche. Links oder rechts ändert die Stimme für die nächste Standardarena.
 Es gilt eine Reaktion pro Person in 180 Spielschritten und insgesamt eine in 65 Schritten. Der Host prüft Platz, Runde und Aktionsnummer.

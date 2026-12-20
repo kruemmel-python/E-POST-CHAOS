@@ -417,6 +417,7 @@ void tick(Keys* input){
     gathering=false;modi::modifyContacts();shiftFX::contactsTick();
     if(opt.modern&&!modi::onWheels())technique::clashes();
     resolveContacts();
+    if(rule==DeskGames)modi::sportsCommit();
     if(bossDamage)applyBossHit(bossDamage);
     if(targetClaimed)finishTarget();
     desk::sample();academy::sample();capture();evaluate();course::after();

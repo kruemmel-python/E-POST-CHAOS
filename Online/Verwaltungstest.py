@@ -33,7 +33,7 @@ async def run(root, folder):
             path = ui.room.args.einladung
             pin = path.read_text("ascii").split("|")[-1]
             reader, writer = await connect(Server.PORT,pin)
-            send(writer, b"EPOST13-" + ui.room.code.encode())
+            send(writer, b"EPOST14-" + ui.room.code.encode())
             ticket = await receive(reader,b"P")
             ui.refresh()
             ui.table.selection_set(str(ticket[1]-48))
