@@ -10,6 +10,9 @@ Keys read(int channel,Keys raw,const Keys& previous){
     Keys out=raw;
     out.hit&=!previous.hit;out.jump&=!previous.jump;out.special&=!previous.special;
     if(scene!=Round){h={};return out;}
+#ifndef EPC_DEDICATED
+    if(gross::active()){h={};return out;}
+#endif
     if(out.special){
         // A modifier can already be down when the last key is pressed.
         out.hit=raw.hit;out.jump=raw.jump;

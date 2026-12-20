@@ -163,6 +163,13 @@ void drawLeague(){
             label(b.afk?"KI aktiv":to_string(members.rtt[id])+" ms",910,y+20,17,fg,1);
             label(id==myVoiceId()?"Du":v.silenced?"Stumm":to_string(v.gain)+" %",1098,y+20,17,fg,1);
         }
+        if(large){
+            bool en=language::english;
+            label((host()||modernAuthority)?
+                (en?"Buffer 5  •  Block 42, break 30 + release  •  Block + attack throws  •  Special costs 50, otherwise punch":
+                    "Puffer 5  •  Block 42, Bruch 30 + loslassen  •  Block + Angriff wirft  •  Spezial kostet 50, sonst Schlag"):
+                (en?"Basic network view  •  Special costs 50, otherwise punch":"Einfache Netzansicht  •  Spezial kostet 50, sonst Schlag"),640,568,16,gold,1,0,1150);
+        }
         label("↑ ↓   Platz     /     Q E   Figur     /     G   Gruppe     /     S   Stumm     /     + −   Pegel     /     B   IP sperren     /     0   Vier Plätze",640,591,17,pale,1,0,1160);
     }
     label(message.empty()?(tableOpen?"Sieg 3 Punkte    •    Remis 1 Punkt    •    Nur aktive Saisonprofile zählen":"1–4   Soundboard lokal   •   X   Untertitel   •   Y   Sprachbefehle   •   F   Firmenfunk   /   "+clipLabels[clipIndex]):message,640,637,19,gold,1,0,1140);

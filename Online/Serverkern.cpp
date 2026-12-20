@@ -70,7 +70,7 @@ SERVER_API int epc_controllers(int original){
 SERVER_API int epc_lobby(int kind,int map,int difficulty,int lives,int seconds){
     if(kind<0||kind>=RuleCount||map<0||map>=arenaCount||difficulty<0||difficulty>=int(std::size(difficultyName))||
        lives<1||lives>9||seconds<30||seconds>180)return 0;
-    gross::stop();reserved=0;scene=Lobby;opt={};opt.rule=kind;opt.stage=map;opt.lives=lives;opt.seconds=seconds;
+    combatAuthority=true;gross::stop();reserved=0;scene=Lobby;opt={};opt.rule=kind;opt.stage=map;opt.lives=lives;opt.seconds=seconds;
     opt.difficulty=difficulty;opt.expanded=true;opt.modern=true;chapter=0;cpuShow=false;modi::preview=false;
     for(int i=0;i<4;i++){slot[i]=i;mode[i]=i?0:3;assignedSquad[i]=-1;}
     return 1;
@@ -81,15 +81,19 @@ SERVER_API int epc_seat(int id,int hero,int side){
         if(hero>=0)slot[id]=hero;
         mode[id]=hero>=0?online::remote:0;assignedSquad[id]=side;
     }else if((reserved&(1<<id))&&p[id].mode){
+        if(mode[id]!=(hero>=0?online::remote:3)){edge::cancel(id);online::rollback::valid=0;}
         mode[id]=hero>=0?online::remote:3;
         p[id].mode=mode[id];
     }
     return 1;
 }
+SERVER_API void epc_cancel(int i){
+    if(i>0&&i<4){edge::cancel(i);online::rollback::valid=0;}
+}
 SERVER_API int epc_winner(){return scene==Result?winner:-2;}
 SERVER_API int epc_live_seat(int i,int replace){
     if(i<1||i>3||scene!=Round||solo(opt.rule)||opt.rule==Cup||p[i].mode!=3||p[i].hp<=0)return -1;
-    if(replace){reserved|=1<<i;p[i].mode=mode[i]=online::remote;}
+    if(replace){epc_cancel(i);reserved|=1<<i;p[i].mode=mode[i]=online::remote;}
     return p[i].k;
 }
 SERVER_API int epc_prepare(int size,int substitutes){
@@ -130,13 +134,15 @@ SERVER_API int epc_vote(int i,int round,int key,int action){
     if(i<1||i>3||p[i].mode!=online::remote||key<=0||action<1||action>7)return 0;
     council::accept(i,round,key,action);return 1;
 }
-SERVER_API int epc_view(int recipient,char* buffer,int capacity){
+static int emitView(int recipient,char* buffer,int capacity,bool extended){
     if(recipient<1||recipient>=online::endpointCount||!buffer||capacity<1)return 0;
-    auto view=online::makeView(recipient);
+    auto view=online::makeView(recipient,extended);
     if(view.size()>size_t(capacity))return 0;
     std::memcpy(buffer,view.data(),view.size());return int(view.size());
 }
 
+SERVER_API int epc_view(int recipient,char* buffer,int capacity){return emitView(recipient,buffer,capacity,false);}
+SERVER_API int epc_view_ex(int recipient,char* buffer,int capacity){return emitView(recipient,buffer,capacity,true);}
 SERVER_API int epc_cup(char* data,int capacity){
     auto& cup=modi::file().cup;
     if(opt.rule!=Cup||!cup.size||cup.size>64||capacity<257||!data)return 0;
@@ -147,6 +153,7 @@ SERVER_API int epc_cup(char* data,int capacity){
 }
 
 SERVER_API int epc_mass_ok(int kind){return gross::supports(kind);}
+SERVER_API void epc_mass_cancel(int i){gross::cancel(i);}
 SERVER_API int epc_mass_begin(const int* heroes,const int* teams,int mask){
     if(!heroes||!teams||!gross::supports(opt.rule))return 0;
     bool humans[8]{};
@@ -175,7 +182,13 @@ SERVER_API int epc_mass_seat(int i,int query){
 }
 SERVER_API int epc_mass_view(char* dst,int capacity){
     if(!gross::active()||!dst)return 0;
-    online::Writer out;gross::write(out);
+    online::Writer out;gross::write(out,false,false);
+    if(out.data.size()>size_t(capacity))return 0;
+    std::memcpy(dst,out.data.data(),out.data.size());return int(out.data.size());
+}
+SERVER_API int epc_mass_view_ex(char* dst,int capacity){
+    if(!gross::active()||!dst)return 0;
+    online::Writer out;gross::write(out,true,false);
     if(out.data.size()>size_t(capacity))return 0;
     std::memcpy(dst,out.data.data(),out.data.size());return int(out.data.size());
 }

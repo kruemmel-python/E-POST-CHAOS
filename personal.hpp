@@ -292,12 +292,15 @@ int outfit(int i){
 }
 string actionName(int m,int j){
     int id=bindings::index(m>=4?2:m==2?1:0,j);
-    return id<0?(j?"Stick / Kreuz rechts":"Stick / Kreuz links"):bindings::caption(id);
+    if(id<0)return language::english?(j?"Stick / D-pad right":"Stick / D-pad left"):(j?"Stick / Kreuz rechts":"Stick / Kreuz links");
+    return language::translate(bindings::caption(id));
 }
+#include "kursanzeige.hpp"
 void trainingHint(){
     using namespace course;
     auto key=[](int j){return actionName(mode[0],j);};
     string jump=key(2),hitKey=key(3),special=key(4),guard=key(6);
+    if(advanced()){advancedHint();return;}
     if(intro()){
         bool pad=mode[0]>=4;
         string instruction;
@@ -315,14 +318,30 @@ void trainingHint(){
             case 5:instruction="Bei LOS sofort "+special+" drücken und mit "+key(1)+" zurück auf die Bühne steuern.";break;
             case 7:instruction="Ein Leben pro Kopf! Mit "+hitKey+" und "+special+" Torsten von der Bühne befördern.";break;
         }
+        bool en=language::english;
+        if(en)switch(step){
+            case 8:case 9:instruction="Hold "+key(step-8)+" to reach the yellow line.";break;
+            case 10:instruction="Press "+jump+" once to jump.";break;
+            case 11:instruction=jumps?"Press "+jump+" again in midair!":"Press "+jump+", release and press again in midair.";break;
+            case 2:instruction="Hit Torsten with "+hitKey+". More stress means more knockback.";break;
+            case 12:instruction=p[0].charge>=20?"Release "+key(5)+" now!":"Hold "+key(5)+" to charge, then release to hit.";break;
+            case 3:instruction="Stand still and hold "+guard+" to block Torsten.";break;
+            case 13:instruction="Hold "+guard+" and press "+key(1)+" to dodge.";break;
+            case 4:instruction="Hold "+guard+", then press "+hitKey+" to throw Torsten through his guard.";break;
+            case 6:instruction=first&&p[0].super==100?"Full yellow bar! Hit with "+special+" again for your final.":"Hit Torsten with "+special+".";break;
+            case 5:instruction="At GO press "+special+" and steer back with "+key(1)+".";break;
+            case 7:instruction="One life each! Knock Torsten off with "+hitKey+" and "+special+".";break;
+        }
         box(0,0,1280,103,ink);
-        label(to_string(lesson+1)+" / "+to_string(lessons)+"     "+title[step],237,24,23,gold,1,0,444);
-        label((pad?"Controller ":"Tastatur ")+to_string(pad?mode[0]-3:mode[0]),635,24,18,0x56ebce,1);
-        label(pad?"Back   Weiter     Start   Pause":"Tab   Weiter     R   Neu     Esc   Pause",1012,24,17,pale,1,0,475);
+        label(to_string(lesson+1)+" / "+to_string(lessons)+"     "+courseName(step),237,24,23,gold,1,0,444);
+        label((pad?"Controller ":en?"Keyboard ":"Tastatur ")+to_string(pad?mode[0]-3:mode[0]),635,24,18,0x56ebce,1);
+        label(en?(pad?"Back   Skip     Start   Pause":"Tab   Skip     R   Retry     Esc   Pause"):pad?"Back   Weiter     Start   Pause":"Tab   Weiter     R   Neu     Esc   Pause",1012,24,17,pale,1,0,475);
         if(delay)instruction=passed?(step==7?"Probezeit bestanden! Weiter zum Schichtplan.":"Geschafft! Gleich geht’s weiter."):
             step==5?"Versuche es direkt bei LOS. Halte die Richtung zur Bühne.":"Noch ein Versuch! Lass die Tasten kurz los.";
+        if(en&&delay)instruction=passed?(step==7?"Passed! Returning to the lobby.":"Well done! Next exercise coming up."):
+            step==5?"Press Special at GO and steer toward the stage.":"Try again! Release your buttons first.";
         label(instruction,640,65,25,passed?gold:milk,1,0,1220);
-        for(int i=0;i<lessons;++i)box(16+i*104,94,98,5,i<lesson?0x56ebce:i==lesson?gold:0x303653);
+        for(int i=0;i<lessons;++i)box(16+i*104,94,98,5,i==lesson?gold:history.result[i]==2?0x56ebce:history.result[i]==1?pale:0x303653);
         if(step==8||step==9)box(step==8?528:708,461,5,74,gold);
         if(step==12)box(16,100,1248.f*min(20,p[0].charge)/20,5,0x56ebce);
         return;

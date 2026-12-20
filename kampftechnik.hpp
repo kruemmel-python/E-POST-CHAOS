@@ -90,7 +90,7 @@ void special(int i,int k){
         case 86:fire(45,-51);fire(31,-190,.95f);break;
         case 87:fire(50,0);break;
         case 88:fire(29,-97,.91f);break;
-        case 89:for(float h:{29.f,77.f})fire(h,-49,.84f);break;
+        case 89:for(float h:{29.f,77.f})fire(h,-49,shelfSpeedScale);break;
         case 90:fire(37,13,1.08f);break;
         case 91:fire(51,-96);break;
         case 92:fire(54,0,1.12f);break;

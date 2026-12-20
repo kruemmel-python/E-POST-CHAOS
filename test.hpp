@@ -1,6 +1,8 @@
 #pragma once
 #include <psapi.h>
 #include "produkttest.hpp"
+#include "kursprobe.hpp"
+#include "navigationstest.hpp"
 // Headless integration check with actual SDL rendering and fixed-step matches.
 int testGame(){
     SDL_Init(0);
@@ -370,6 +372,7 @@ int testGame(){
     }
     productTests(check,snap);
     scene=Lobby;page=0;online::leave();opt={};mode[0]=1;mode[1]=3;mode[2]=mode[3]=0;cpuShow=false;book={};
+    finder::verify(check,snap);
     command(SDLK_F9);check(course::step==0&&rule==Practice,"Erster Arbeitstag");
     snap("Arbeitstag.png");command(SDLK_TAB);command(SDLK_ESCAPE);command(SDLK_Q);
     check(scene==Lobby&&course::step<0&&opt.rule==Classic,"Kurs abgebrochen, Regeln erhalten");
@@ -436,6 +439,25 @@ int testGame(){
         if(course::step>=0)course::stop();
         check(scene==Lobby&&book.station==savedStation&&opt.rule==Classic,"Tutorial Fortschritt getrennt");
     }
+    kursprobe(check);
+    {
+        auto path=saveFile;auto last=course::history;int prior=book.station;
+        auto destination=course::destination;auto written=course::written;
+        std::filesystem::create_directories("KursTest");
+        saveFile="KursTest/Stempelpass.txt";course::loadStatus();course::history={};
+        portal::tab=portal::pick=0;portal::enter();command(SDLK_RETURN);command(SDLK_F6);
+        check(course::lesson==12&&course::advanced(),"Aufbaukurs Start");
+        command(SDLK_TAB);command(SDLK_R);command(SDLK_ESCAPE);command(SDLK_Q);
+        course::flushStatus();course::history={};course::loadStatus();
+        check(course::history.last==13&&course::history.result[12]==1&&!course::history.result[13],"Kurs Lernstand und Ueberspringen");
+        portal::enter();command(SDLK_RETURN);command(SDLK_F4);
+        check(course::lesson==13&&course::step==15,"Kurs Fortsetzen nach Neuladen");
+        command(SDLK_ESCAPE);command(SDLK_Q);
+        portal::enter();command(SDLK_RETURN);command(SDLK_F5);snap("Kursauswahl.png");command(SDLK_DOWN);command(SDLK_RETURN);
+        check(course::lesson==14&&course::step==16&&book.station==prior,"Kurs Station direkt");
+        command(SDLK_ESCAPE);command(SDLK_Q);
+        saveFile=path;course::history=last;course::destination=destination;course::written=written;
+    }
     command(SDLK_F4);command(SDLK_SPACE);check(personnel::opened,"Personalakte");
     snap("Akte.png");command(SDLK_ESCAPE);command(SDLK_ESCAPE);
     command(SDLK_O);command(SDLK_TAB);command(SDLK_TAB);snap("Effekte.png");command(SDLK_ESCAPE);
@@ -464,6 +486,63 @@ int testGame(){
     frame+=30;check(online::hostMessage(guestProbe,probe.data)&&council::panel.votes[2]==1,"Doppelte Stimme verworfen");
     check(!online::hostMessage(guestProbe,probe.data.substr(0,8)),"Unvollständige Stimme abgelehnt");
     command(SDLK_ESCAPE);command(SDLK_Q);command(SDLK_ESCAPE);check(quit,"Geordnetes Beenden");
+    {
+        int heroes[8]={0,1,2,3,4,5,80,89};
+        bool humans[8];std::fill_n(humans,8,true);
+        auto prefs=viewOptions;int scale=typeScale;bool contrast=hub::contrast;
+        hub::contrast=true;hub::palette();typeScale=3;viewOptions.value[2]=1;
+        gross::begin(heroes,humans);
+        Keys party[8]{};
+        for(int i=0;i<8;i++)party[i].guard=true;
+        for(int j=0;j<89+42;j++)gross::tick(party);
+        check(std::all_of(std::begin(gross::state.seats),std::end(gross::state.seats),
+              [](const auto& a){return a.shield==42;}),"Grosskampf Grenze an allen acht Plaetzen");
+        snap("Grosskampf-Schild.png");
+        gross::tick(party);
+        check(!gross::state.seats[0].shield&&gross::state.seats[0].broken==29,"Grosskampf Bruch");
+        gross::state.seats[2].x=gross::state.seats[1].x;gross::state.seats[2].y=gross::state.seats[1].y;
+        online::Writer before,after;gross::write(before);
+        snap("Grosskampf-Bruch.png");gross::write(after);
+        check(before.data==after.data,"Grosskampf Anzeige veraendert keinen Kampfzustand");
+        gross::stop();viewOptions=prefs;typeScale=scale;hub::contrast=contrast;hub::palette();
+    }
+    {
+        auto profileBefore=saveFile,keysBefore=bindings::file;
+        auto settingsBefore=viewOptions;int scale=typeScale;bool contrast=hub::contrast;
+        auto dir=std::filesystem::current_path()/"Kampfhilfe-Test";
+        std::filesystem::create_directories(dir);
+        saveFile=dir/"Stempelpass.txt";bindings::file=dir/"Tasten.txt";
+        combatBuffer=5;combatHints=true;bindings::practiceInfo=false;
+        bindings::open();bindings::key(SDLK_F4);bindings::key(SDLK_F5);bindings::key(SDLK_F6);
+        check(bindings::save(),"Kampfhilfen speichern");
+        combatBuffer=0;combatHints=true;bindings::practiceInfo=false;bindings::loadCombat();
+        check(combatBuffer==6&&!combatHints&&bindings::practiceInfo,"Kampfhilfen Profil laden");
+        bindings::open();bindings::key(SDLK_F4);bindings::key(SDLK_ESCAPE);
+        check(combatBuffer==6,"Pufferentwurf verworfen");
+        bindings::open();bindings::key(SDLK_DELETE);check(bindings::save()&&combatBuffer==5,"Puffer Standard");
+        saveFile=profileBefore;bindings::file=keysBefore;
+        scene=Lobby;opt={};opt.stage=5;mode[0]=1;mode[1]=2;mode[2]=mode[3]=0;cpuShow=false;begin();frame=70;
+        p[0].cd=2;Keys cmd[4]{};cmd[0].hit=true;tick(cmd);
+        check(p[0].intent.remaining==5,"Aktionsfenster offen");
+        command(SDLK_ESCAPE);command(SDLK_ESCAPE);cmd[0]={};tick(cmd);
+        check(!p[0].intent.kind&&!p[0].attack,"Pause verwirft gepufferten Angriff");
+        p[0].block=81;p[0].guarding=true;p[0].parry=15;p[1].inv=12;
+        auto stable=online::makeView(-1,true);
+        snap("Kampfhilfe.png");check(stable==online::makeView(-1,true),"Kampf-HUD nur lesend");
+        p[0].fatigue=47;auto net=online::makeView(-1,true),old=online::makeView();
+        check(online::receiveView(net)&&p[0].fatigue==47,"Schildtimer neu");
+        check(online::receiveView(old)&&!p[0].fatigue,"Schildtimer Altformat");
+        check(!online::receiveView(net.substr(0,net.size()-1)),"Unvollstaendiger Schildtimer");
+        check(online::loadReplayView(net)&&p[0].fatigue==47,"Replay mit Schildtimer");
+        hub::contrast=true;hub::palette();typeScale=3;viewOptions.value[2]=1;
+        mode[2]=4;mode[3]=5;begin();frame=100;
+        for(int i=0;i<4;i++){p[i].x=640;p[i].y=535;p[i].inv=i==3?0:i==2?1:i==1?12:13;}
+        p[0].fatigue=47;p[0].block=90;p[0].stun=32;p[1].roll=12;
+        p[2].guarding=true;p[2].block=83;p[3].parry=12;
+        language::english=true;snap("Kampf-Vier.png");language::english=false;
+        combatHints=false;snap("Kampf-Kompakt.png");combatHints=true;
+        viewOptions=settingsBefore;typeScale=scale;hub::contrast=contrast;hub::palette();
+    }
     clearText();SDL_DestroyRenderer(r);SDL_DestroySurface(surface);SDL_Quit();
     return errors?3:0;
 }

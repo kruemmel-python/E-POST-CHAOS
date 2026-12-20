@@ -17,7 +17,7 @@
   <a href="./Labor/README.md">Prüfstand</a>
 </p>
 
-[100 Figuren](docs/Figuren150.md) · [100 Spielmodi](docs/Modi150.md) · [Neurozentrum](docs/Leben150.md) · [Spielnetz](docs/Mehrspieler.md) · [Anleitung 1.6.0](Spielanleitung.pdf) · [Prüfbericht](docs/Abnahme160.md)
+[100 Figuren](docs/Figuren150.md) · [100 Spielmodi](docs/Modi150.md) · [Neurozentrum](docs/Leben150.md) · [Spielnetz](docs/Mehrspieler.md) · [Anleitung 1.6.0](Spielanleitung.pdf) · [Prüfbericht](docs/Kampf-und-Zugaenglichkeit.md)
 
 Kaffee-Klaus setzt zum Koffein-Sprint an. Kerstins Brief trifft dich ein zweites Mal auf dem Rückweg. Und während du noch überlegst, wer den Papierstau behebt, wechselt das Förderband die Richtung.
 
@@ -41,9 +41,21 @@ Zwei Millionen Euro auf dem Konto und keine Bohne im Automaten? Drücke in **Fir
 
 **Vor dem ersten Start** die Windows-ZIP vollständig entpacken und `EPostChaos.exe` öffnen. Das Handbuch erklärt die Zentrale ab [Seite 611](Spielanleitung.pdf#page=611). Für die gemeinsame Geschäftsführung gibt es einen [separaten Browserdienst](docs/Vorstand160.md). Für lokale Partien genügt das Spiel.
 
-### Neu im aktualisierten Release 1.6.0 · Kampftutorial
+### Update für 1.6.0 · Kampf und Zugänglichkeit
 
-Öffne **Spielen → Kampftutorial** direkt über **Schnellspiel**. Wähle eine Tastatur oder einen angeschlossenen Controller. Passe die Belegung vor dem Start an und prüfe, ob Block und Angriff gleichzeitig ankommen. In zwölf Stationen übst du vom ersten Schritt bis zum Finale und zum Duell gegen Torsten. Die Hinweise zeigen deine eigenen Tasten.
+**Spielen → Kampftutorial** bietet 24 Stationen. Mit **F5 / RB** wählst du eine Übung, **F4 / LB** setzt deinen Kurs fort und **F6 / LS** startet den Aufbaukurs. Unter **F12 / Y** stellst du das Eingabefenster von 0 bis 8 Schritten ein. Online gelten mit neuer Spielleitung 5 Schritte. Im Großkampf kostet ein Treffer 7 zusätzliche Schildpunkte. Nach einem Bruch gelten 30 Schritte Sperre und einmaliges Loslassen.
+
+**F1 / rechter Stick** öffnet im Hauptmenü die Spielzentrale. Suche nach „Kaffee“, markiere einen Treffer mit **F2 / Y** und öffne deine Favoriten mit **F3 / RS**. Im Kampf bleibt F1 die Hilfe.
+
+[Training](docs/Tutorial-Kampf.md) · [Großkampf](docs/Grosskampf-Kampf.md) · [Suche](docs/Navigation-Kampf.md) · [Prüfbericht](docs/Kampf-und-Zugaenglichkeit.md) · [Aufbaukurs ab Seite 658](Spielanleitung.pdf#page=658)
+
+| Spielzentrale mit Suche | Übungen direkt auswählen |
+| :---: | :---: |
+| [![Spielzentrale](docs/images/spielzentrale160.png)](docs/images/spielzentrale160.png) | [![24 Stationen mit Lernstand](docs/images/kurswahl160.png)](docs/images/kurswahl160.png) |
+
+### Dein erster Kampf
+
+Öffne **Spielen → Kampftutorial** direkt über **Schnellspiel**. Wähle eine Tastatur oder einen angeschlossenen Controller. Prüfe vor dem Start, ob Block und Angriff gleichzeitig ankommen. Der Grundkurs führt dich in zwölf Schritten zum Duell gegen Torsten. Im Aufbaukurs übst du unter anderem den perfekten Block, den Konter und das Teamfinale. Die Hinweise zeigen deine eigenen Tasten.
 
 | Gerät auswählen und Tasten ändern | Erste Übung mit Tastatur 1 |
 | :---: | :---: |
@@ -55,11 +67,14 @@ Zwei Millionen Euro auf dem Konto und keine Bohne im Automaten? Drücke in **Fir
 | Für das gesamte Spiel speichern | F2 | Start |
 | Eingaben in der Gerätewahl testen | F3 | X |
 | Test verlassen | Esc | Back |
-| Kurs starten | Enter | A |
+| Kurs neu beginnen | Enter | A |
+| Fortsetzen | F4 | LB |
+| Übung auswählen | F5 | RB |
+| Aufbaukurs starten | F6 | Linken Stick drücken |
 
 [Zum bebilderten Kampftutorial ab Seite 643](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.6.0/Spielanleitung.pdf#page=643) · [Textfassung](Spielanleitung.txt)
 
-**Prüfstand 1.6.0** · Das aktualisierte Windows-Paket und der Build aus dem Entwicklerprojekt bestanden jeweils 874 integrierte Prüfungen. Die 1.927 Konzernprüfungen stammen aus der ursprünglichen Abnahme. Umfang und Grenzen stehen im [Prüfbericht](docs/Abnahme160.md).
+**Prüfstand 1.6.0** · Das aktualisierte Windows-Paket und der Build aus dem Entwicklerprojekt bestanden jeweils 965 integrierte Prüfungen. Dazu kamen 538 Tests der Kampfmechanik und 3.711 Großkampfprüfungen. Umfang und Grenzen stehen im [Prüfbericht](docs/Kampf-und-Zugaenglichkeit.md).
 
 ## Version 1.5.3 · Faire Würfe und zwei Montage
 
@@ -148,7 +163,7 @@ Sobald jemand bei Feierabend zu viert endgültig ausscheidet, kommen die übrige
 
 1. Entpacke das Windows-x64-Paket vollständig in einen eigenen Ordner. Alternativ öffnet `Setup.ps1` einen Installationsdialog. Das Skript `Installieren.ps1` kopiert die Dateien ins Benutzerverzeichnis und erstellt eine Startmenü-Verknüpfung.
 2. Starte `EPostChaos.exe`. Lass den Ordner `assets`, `SDL3.dll`, `libiconv-2.dll`, `EPostTLS.dll` und `Spielanleitung.pdf` im selben Ordner wie die EXE.
-3. Unter **Spielen → Kampftutorial** findest du zwölf praktische Übungen. Wähle mit **← →** eine Tastaturbelegung oder einen angeschlossenen Controller. **F12 / Y** öffnet die Tastenbelegung, **F2 / Start** speichert sie für das gesamte Spiel. Mit **F3 / X** kannst du die sieben Kampfaktionen vorab ausprobieren. **Esc / Back** führt aus dem Test zur Auswahl zurück. **Enter / A** startet den Kurs. Mit **Tab / Back** überspringst du eine Station. Zum Wiederholen drückst du **R** oder im Pausenmenü **X**. Der Fortschritt von **Erster Arbeitstag** bleibt erhalten.
+3. Unter **Spielen → Kampftutorial** findest du 24 praktische Übungen. Wähle mit **← →** eine Tastaturbelegung oder einen angeschlossenen Controller. **F12 / Y** öffnet die Tastenbelegung, **F2 / Start** speichert sie für das gesamte Spiel. Mit **F3 / X** kannst du die sieben Kampfaktionen vorab ausprobieren. **Esc / Back** führt aus dem Test zur Auswahl zurück. **Enter / A** startet den Kurs. Mit **Tab / Back** überspringst du eine Station. Zum Wiederholen drückst du **R** oder im Pausenmenü **X**. Der Fortschritt von **Erster Arbeitstag** bleibt erhalten.
 4. Wähle **Schnellspiel** und drücke im Schichtplan <kbd>Enter</kbd>. Du spielst Kaffee-Klaus gegen Techniker Torsten. Beide starten mit drei Leben.
 
 **Zu zweit an einem PC** wechselt ihr mit **→** zu P2 und wählt mit der Leertaste **Tastatur 2**. Für drei oder vier Personen aktiviert ihr weitere Plätze und weist Gamepads zu. [So sieht der Schichtplan aus.](docs/images/schichtplan110.png)
@@ -168,7 +183,7 @@ Sobald jemand bei Feierabend zu viert endgültig ausscheidet, kommen die übrige
 
 T1 und T2 sind die beiden Tastaturbelegungen. Die Gamepad-Tasten folgen der Xbox-Anordnung. Mit <kbd>F12</kbd> änderst du die Belegung. <kbd>F1</kbd> zeigt deine aktuellen Kampftasten.
 
-> **Rettung am Rand**  
+> **Rettung am Rand**
 > Drücke in der Luft ein zweites Mal die Sprungtaste. Reicht das nicht, drücke neben der Bühne die Spezialtaste. Die Rettung hat Vorrang vor deinem Finale und steht nach der Landung wieder bereit.
 
 ## 100 Spielmodi
@@ -272,13 +287,13 @@ Bei Solo-Einsätzen, Firmenpokal und reinen Computerpartien schauen die Gäste z
 
 ## Handbuch und Entwicklung
 
-**[Developer-ZIP 1.6.0 herunterladen](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.6.0/EPostChaos-1.6.0-Developer.zip)** · 8,12 MB
+**[Developer-ZIP 1.6.0 herunterladen](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.6.0/EPostChaos-1.6.0-Developer.zip)** · 8,19 MB
 
-Das bereinigte Quellpaket enthält das KR-Projekt, TATARUS, die Serverquellen, die Musikbank und den Handbuchgenerator. Entpacke die ZIP und öffne `EPostChaos/EPostChaos.krproject` in der KR Compiler IDE. Die beiliegende `README.md` erklärt die Voraussetzungen und den ersten Build.
+Nutze für dieses Update die Developer-ZIP. Die automatisch erzeugten Quellarchive des ursprünglichen Tags v1.6.0 enthalten den älteren Stand. Das bereinigte Quellpaket enthält das KR-Projekt, TATARUS, die Serverquellen, die Musikbank und den Handbuchgenerator. Entpacke die ZIP und öffne `EPostChaos/EPostChaos.krproject` in der KR Compiler IDE. Die beiliegende `README.md` erklärt die Voraussetzungen und den ersten Build.
 
-SHA-256 der Developer-ZIP · `a25f80e8d1a41511798427984bad2e984df0297599732c8762a9340bc28f96cb`
+SHA-256 der Developer-ZIP · `e85f4fb43fffef5f863984284f89b7361bdabd8dacdcf602e2fd29e24af49fb1`
 
-- **[Bebildertes Handbuch](Spielanleitung.pdf)** · 657 Seiten mit [Kampftutorial](Spielanleitung.pdf#page=643), [Wegweiser](Spielanleitung.pdf#page=355), [Sportarten](Spielanleitung.pdf#page=356), [100 Personalakten](Spielanleitung.pdf#page=436) und Registern für alle Modi, Arenen und Campusorte. Im Spiel öffnest du es mit <kbd>F8</kbd>. Eine [Textfassung](Spielanleitung.txt) liegt ebenfalls bei.
+- **[Bebildertes Handbuch](Spielanleitung.pdf)** · 675 Seiten mit [Kampftutorial](Spielanleitung.pdf#page=643), [Wegweiser](Spielanleitung.pdf#page=355), [Sportarten](Spielanleitung.pdf#page=356), [100 Personalakten](Spielanleitung.pdf#page=436) und Registern für alle Modi, Arenen und Campusorte. Im Spiel öffnest du es mit <kbd>F8</kbd>. Eine [Textfassung](Spielanleitung.txt) liegt ebenfalls bei.
 - **[Projekt bauen und testen](docs/Entwicklung.md)** · KR Compiler IDE, C++20, Rust und SDL3. Der Leitfaden beschreibt den Windows-Build, die Tests und die Erzeugung des Handbuchs.
 
 ## Entwickler

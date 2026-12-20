@@ -146,9 +146,9 @@ string translate(const string& s){
 }
 }
 int typeScale=0;
-void label(string s,float x,float y,int size,C color=milk,int face=0,float angle=0,float maxWidth=1280){
+void label(string s,float x,float y,int size,C color=milk,int face=0,float angle=0,float maxWidth=1280,bool translateText=true){
     if(s.empty()) return;
-    if(language::english)s=language::translate(s);
+    if(translateText&&language::english)s=language::translate(s);
     if(size<25)size+=typeScale;
     flush();
     auto key=to_string(size)+":"+to_string(face)+s;

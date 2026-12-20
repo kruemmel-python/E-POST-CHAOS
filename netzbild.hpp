@@ -38,7 +38,7 @@ struct Reader {
     bool done()const{return ok&&off==data.size();}
 };
 #endif
-string makeView(int recipient=-1){
+string makeView(int recipient=-1,bool extension=false){
     Writer w;w.byte('S');w.byte(version);w.byte(scene);w.byte(opt.rule);w.byte(opt.stage);w.byte(opt.hazards);w.byte(opt.expanded);w.byte(opt.modern);
     for(int i=0;i<4;i++){w.byte(slot[i]);w.byte(mode[i]);}
     if(scene==Lobby)return w.data;
@@ -83,6 +83,10 @@ string makeView(int recipient=-1){
     n=min(90,int(fx.size()));w.byte(n);
     for(int i=int(fx.size())-n;i<int(fx.size());i++){
         auto& e=fx[i];w.point(e.x);w.point(e.y);w.number(e.color);w.text(e.msg);
+    }
+    if(extension){
+        w.byte(0xec);w.byte(1);
+        for(const auto& f:p)w.byte(f.fatigue);
     }
     return w.data;
 }
@@ -164,6 +168,10 @@ bool decodeView(const string& data,bool archive){
         for(auto& s:view.projectiles){s.x=in.point();s.y=in.point();s.vx=in.point();s.vy=in.point();s.kind=in.byte(legacy?19:old?39:prior?65:previous?81:rev==12?97:117);s.owner=in.byte(4)-1;s.life=in.byte(150);if(!old)s.mask=in.number();if(s.kind>=8&&s.owner<0)return false;}
         view.effects.resize(in.byte(90));
         for(auto& e:view.effects){e.x=in.point();e.y=in.point();e.color=in.number();e.msg=in.text();}
+        if(rev==version&&in.ok&&in.off<data.size()){
+            if(in.byte()!=0xec||in.byte()!=1)return false;
+            for(auto& actor:view.actors)actor.fatigue=in.byte(47);
+        }
         if(!in.done()||view.evTime>450||view.frame< -150||end<0||end>10800||(view.ev<0&&view.evTime)||
            (kind==Chief&&(!b.maximum||b.health>b.maximum)))return false;
         if(next==Result){

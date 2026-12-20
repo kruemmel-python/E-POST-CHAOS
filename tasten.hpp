@@ -73,6 +73,27 @@ bool valid(const Layout& keys){
     }
     return true;
 }
+bool practiceInfo=false,showHints=true,showInputs=false;
+int ticks=5;
+void loadCombat(){
+    combatBuffer=5;combatHints=true;practiceInfo=false;
+    if(saveFile.empty())return;
+    std::ifstream in(saveFile.parent_path()/"Kampfhilfe.txt");
+    int n,h,v;string tag,tail;
+    if(in>>tag>>n>>h>>v&&tag=="EPC_INPUT_1"&&n>=0&&n<=8&&h>=0&&h<=1&&v>=0&&v<=1&&!(in>>tail)){
+        combatBuffer=n;combatHints=h;practiceInfo=v;
+    }
+}
+bool saveCombat(){
+    if(!file.empty()&&!saveFile.empty()&&(ticks!=combatBuffer||showHints!=combatHints||showInputs!=practiceInfo)){
+        auto path=saveFile.parent_path()/"Kampfhilfe.txt";auto temp=path;temp+=".tmp";
+        std::ofstream out(temp);out<<"EPC_INPUT_1 "<<ticks<<" "<<showHints<<" "<<showInputs<<std::endl;out.close();
+        if(!out||!MoveFileExW(temp.c_str(),path.c_str(),MOVEFILE_REPLACE_EXISTING))return false;
+        preferencesBackup::remember(path);
+    }
+    combatBuffer=ticks;combatHints=showHints;practiceInfo=showInputs;
+    edge::reset();return true;
+}
 void load(){
     auto decode=[](){
         std::ifstream in(file);Layout keys{};string header;
@@ -95,10 +116,12 @@ bool save(){
         }
     }
     if(!file.empty())preferencesBackup::remember(file);
+    if(!saveCombat()){hint=language::english?"Cannot save combat options":"Kampfhilfen konnten nicht gespeichert werden";return false;}
     current=draft;visible=waiting=false;
     info(file.empty()?"Tasten für diese Sitzung übernommen":"Tasten gespeichert");return true;
 }
 void open(){
+    ticks=combatBuffer;showHints=combatHints;showInputs=practiceInfo;
     visible=true;waiting=false;draft=current;row=col=0;hint.clear();until=0;
 }
 void assign(int key,bool gamepad){
@@ -127,8 +150,11 @@ void key(SDL_Keycode k,SDL_Scancode sc=SDL_SCANCODE_UNKNOWN){
         return;
     }
     if(waiting){if(sc!=SDL_SCANCODE_UNKNOWN)assign(int(sc),false);return;}
+    if(k==SDLK_F4){ticks=(ticks+1)%9;return;}
+    if(k==SDLK_F5){showHints=!showHints;return;}
+    if(k==SDLK_F6){showInputs=!showInputs;return;}
     if(k==SDLK_F2){save();return;}
-    if(k==SDLK_DELETE){draft=standard;hint="Standard geladen. F2 übernimmt die Änderung.";return;}
+    if(k==SDLK_DELETE){draft=standard;ticks=5;showHints=true;showInputs=false;hint="Standard geladen. F2 übernimmt die Änderung.";return;}
     if(k==SDLK_UP||k==SDLK_DOWN)row=(row+(k==SDLK_UP?7:1))%8;
     if(k==SDLK_LEFT||k==SDLK_RIGHT)col=(col+(k==SDLK_LEFT?2:1))%3;
     if(k==SDLK_RETURN||k==SDLK_KP_ENTER){
@@ -136,6 +162,7 @@ void key(SDL_Keycode k,SDL_Scancode sc=SDL_SCANCODE_UNKNOWN){
     }
 }
 void click(float x,float y){
+    if(!waiting&&y>=542&&y<579&&x>=88&&x<1192){key(x<456?SDLK_F4:x<824?SDLK_F5:SDLK_F6);return;}
     if(y>=616&&y<=682){
         if(x>=92&&x<420)key(SDLK_ESCAPE);
         else if(x>=469&&x<811){waiting=false;key(SDLK_DELETE);}
@@ -177,7 +204,16 @@ void draw(){
         }
     }
     string note=hint.empty()?(waiting?"Esc / Back bricht die Eingabe ab.":"Pfeile + Enter / A oder Mausklick   •   Esc / B verwirft Änderungen."):hint;
-    label(note,640,575,21,0x45efcb,1,0,1120);
+    bool en=language::english;
+    string options[]={
+        string(en?"F4 / LB   Buffer ":"F4 / LB   Puffer ")+to_string(ticks)+(en?"   Online 5":"   Online 5"),
+        string(en?"F5 / RB   HUD ":"F5 / RB   Kampfhilfe ")+(showHints?(en?"on":"an"):(en?"off":"aus")),
+        string(en?"F6 / X   Practice input ":"F6 / X   Trainingseingabe ")+(showInputs?(en?"on":"an"):(en?"off":"aus"))};
+    for(int j=0;j<3;j++){
+        box(88+368*j,542,364,36,0x303451);
+        label(options[j],270+368*j,560,18,gold,1,0,345);
+    }
+    label(note,640,596,18,0x45efcb,1,0,1120);
     for(int i=0;i<3;i++){
         stripe(88+i*383,620,322,56,i==2?gold:0x393e60);
         label(i==0?(waiting?"Esc / Back   Abbrechen":"Esc / B   Zurück"):i==1?"Entf / Y   Standard":"F2 / Start   Speichern",254+i*383,647,21,i==2?ink:milk,1);

@@ -1,0 +1,565 @@
+E-POST CHAOS – Feierabend oder Eskalation!
+Windows x64 · Version 1.6.0
+
+SCHNELL FINDEN   /   F8 öffnet die bebilderte Ausgabe
+Suche in dieser Datei mit Strg + F nach Namen, Spielmodus oder Ort.
+Das Praxishandbuch am Ende enthält alle Disziplinen und 100 Personalakten.
+PDF ab Seite 355   Wegweiser und praktische Anleitungen
+PDF ab Seite 436   Personen A bis Z, danach Einzelprofile ab Seite 441
+PDF ab Seite 541   Spielmodi, Arenen ab 551 und Campusorte ab 561
+
+PDF ab Seite 643   Tasten belegen, Eingaben testen und Grundkurs
+PDF ab Seite 658   Aufbaukurs, Übungsauswahl und Fortschritt
+PDF ab Seite 671   Eingabepuffer, Kampfzeichen und Großkampf
+PDF ab Seite 674   Spielzentrale, Volltextsuche und Favoriten
+
+SPIELZENTRALE   /   F1 im Hauptmenü oder rechter Stick
+Tippe einen Begriff oder öffne mit F5 oder X die Bildschirmtastatur.
+F2 oder Y setzt den Stern. F3 oder der rechte Stick öffnet die Favoriten.
+Mit F4 oder Start wählst du die Startansicht für dein Profil.
+
+KAMPFTUTORIAL   /   Spielen → Kampftutorial
+Wähle mit Links und Rechts Tastatur 1, Tastatur 2 oder einen verbundenen
+Controller. Enter oder A startet. Die Vorauswahl entspricht der verfügbaren
+Steuerung von P1. Die Geräteauswahl gilt nur im Kurs.
+
+Vor dem Start öffnet F12 oder Y die Tastenbelegung. Wähle eine Aktion
+per Mausklick oder mit dem Steuerkreuz und A. Drücke die neue Taste
+oder den neuen Button. Bei Doppelbelegung tauschen die Aktionen ihre
+Tasten. F2 oder Start speichert die Belegung für das gesamte Spiel.
+Die Controller teilen sich eine Belegung. Esc oder Back bricht eine
+laufende Eingabe ab. Esc oder B verwirft den ungespeicherten Entwurf.
+
+F3 oder X öffnet in der Geräteauswahl den Eingabetest. Drücke einzelne
+Tasten oder Kombinationen und beobachte die sieben Aktionsfelder.
+Esc oder Back führt zurück. Enter oder A startet jetzt den Kurs.
+
+F4 oder LB setzt fort. F5 oder RB öffnet die Übungsauswahl. F6 oder ein
+Druck auf den linken Stick beginnt den Aufbaukurs. Der Kurs ist freiwillig.
+Unter F12 stellt F4 den lokalen Puffer von 0 bis 8 ein. F5 schaltet die
+Kampfhilfe um. F6 zeigt im freien Training die Eingabe an. Mit F2 speichern.
+
+Laufe erst links, dann rechts zur Linie. Springe, lass los und drücke in der
+Luft erneut für den Doppelsprung. Triff Torsten mit einem Schlag. Halte den
+Ladeschlag bis zum Signal und lass los. Blocke im Stand, rolle mit Block
+und Richtung und wirf den blockenden Torsten mit Block und Angriff.
+Triff mit Spezial, dann mit voller gelber Leiste erneut für das Finale.
+Rette dich am Rand mit Spezial und steuere zur Bühne. Im Abschlusskampf
+hat jeder ein Leben. Je höher der Stress, desto weiter fliegt die Figur.
+
+Tab oder Back überspringt eine Station. R wiederholt sie. Esc oder Start
+pausiert. In der Pause wiederholt X die Station und Q oder B beendet
+den Kurs. Dein Fortschritt in Erster Arbeitstag bleibt erhalten.
+
+KONZERNZENTRALE 1.6.0
+In der Firmenleitung oder im Beobachtermodus öffnet B die Konzernzentrale.
+Die neuen Bereiche stehen ab Seite 611. Mehr unter docs/Konzern160.md.
+
+NEU IN 1.5.3
+1 führt zur lokalen Runde, 2 zur Kampagne und 3 zu Ritas Testkopie.
+In der Montagsschleife zählt die Summe beider Läufe.
+Im Derby bedeutet +1 Treffer und +2 Torfahrt. Die Wertung umfasst
+den letzten Schritt jedes Abschnitts. Die neuen Meisterziele findest
+du bei den Personalakten. Für Online-Partien benötigen alle Version 1.6.0.
+
+NEU IN 1.5.2   /   BÜRO-OLYMPIADE UND FIRMENMORAL
+
+Die Sportarten findest du im PDF auf Seite 356. Im Derby greift die KI
+vor dem Kontakt an. Beim Druckerlauf springst du vor der Maschine ab.
+In der Firmenübersicht siehst du die Zeit bis zur nächsten Moralwertung.
+Mit M wechselst du zur Leitung. Bei leerem Kaffeevorrat kann sich die
+Moral unter normalen Arbeitsbedingungen wieder erholen.
+
+NEU IN 1.5.1   /   KR DEVELOPER CONTROL CENTER
+
+Unter Dienstag oder mit ADMIN öffnest du das Control Center. Im Rundgang
+bringt dich F9 dorthin. Warte auf TESTKOPIE. Klicke eine Aktion an oder
+tippe person rita, drücke Enter und probiere lob, streit und klaeren.
+F1 erklärt die Bedienung. Tab ergänzt einen Befehl. Mit folgen siehst
+du Ritas Weg. F9 wechselt zurück. Esc im leeren Control Center beendet
+den Test. Nur die bewusst exportierten Dateien bleiben erhalten.
+
+Im Firmenrundgang betrittst du mit C die ausgewählte Abteilung.
+Auf dem Campus wählst du mit Tab ein Ziel. R holt einen Auftrag,
+erneut R startet die Route. Enter schließt den Botengang vor Ort ab.
+Klicke Kollegen an. F oder Rechtsklick folgt ihnen, WASD löst die Kamera.
+L zeigt Livewerte. Enter oder ein Klick auf die mittlere Station
+benutzt sie. Die Übungen stehen auf Seite 351 bis 354 im Handbuch.
+Alle 30 Befehle erklärt docs/Control151.md.
+
+Dialoge und Kommentare erscheinen als Text. Die Windows-Stimme entfällt.
+Eigene Aufnahmen und der Sprachchat bleiben getrennt steuerbar.
+
+NEU IN 1.5.0   /   ENDLICH DIENSTAG
+
+Im Hauptmenü führt Dienstag zum Neurozentrum und zur Biografie.
+Links und rechts wählen eine Person. Oben und unten wechseln die
+Station oder Seite. C merkt eine Vergleichsperson. E exportiert CSV.
+V pausiert die Organismen. Enter wechselt zum Live-Monitor.
+
+Im Schmetterlingseffekt wählen die Pfeile Startwert und Empfänger.
+Enter simuliert zehn Schichten. In Firma B gibt es einmal mehr Kaffee.
+Die persönlichen Organismen werden dabei nicht verändert.
+
+Im Sportmanager wechseln die Pfeile zwischen Disziplinen und Spielern.
+Tab wählt Kandidaten, T verpflichtet, G trainiert. Enter spielt selbst,
+F6 übernimmt. Das Tagesprogramm zeigt mit Tab die aktuelle Sendung.
+In der Stadtwerkstatt wählen die Pfeile Person und Ziel, Tab die Stunde.
+Enter bestätigt den eingegebenen Text. ADMIN öffnet die Campusbefehle.
+
+In Operation Feierabend führt Tab zu Buch VI. T erstellt eine zweite
+Zeitlinie und schaltet später zwischen beiden um. F zeigt die Enden.
+Die neue Anleitung beginnt auf Seite 221. Weitere Hilfen stehen in
+docs/Leben150.md, docs/Figuren150.md und docs/Modi150.md.
+
+In der Jukebox schaltet I eigene Musik ein oder aus. Z wählt zufällig.
+Musikimport.ps1 verwendet FFmpeg für WAV, OGG und MP3.
+
+MONITOR UND FIRMA   /   MONTAG – DIE HÖLLE HAT WIEDER GEÖFFNET!
+
+Leben öffnet Ralfs Live-Monitor. Jeder der 100 Mitarbeiter hat einen
+eigenen TATARUS-Organismus mit eigenem Nervensystem und Gedächtnis.
+Links und rechts wechseln die Person. G hilft, X beginnt Streit, C klärt
+die Situation. Tab zeigt Beziehungen, Enter führt zum Arbeitsplatz.
+S sichert die Organismen. Ein Profilwechsel speichert automatisch.
+
+Firma leiten zeigt Budget und Produktion. Oben und unten wählen die
+Investition, rechts und links ändern sie. Enter kauft. F6 steuert den
+Zeitraffer der Firma. Bei Firma sich selbst überlassen übernimmt die
+Leertaste die gewählte Person. G ändert das Wetter. Auf dem Campus
+öffnet M die Firmenleitung und L den Monitor.
+
+Wähle für den Montag des Grauens in Operation Feierabend mit Tab die
+fünfte Geschichte. 40 neue Kapitel, zehn Bosse und vier Enden warten.
+Das Handbuch führt ab Seite 157 durch alle Neuheiten. Weitere Hinweise
+stehen in docs/Leben140.md, docs/Figuren140.md und docs/Modi140.md.
+
+EPostTatarus.dll gehört neben die EXE. Für einen PC-Wechsel das Spiel
+beenden und den vollständigen Profilordner einschließlich TATARUS-150
+und eigener Musik kopieren. Die frühere Generation TATARUS-140 bleibt
+bei der ersten Übernahme erhalten.
+
+DIE NACHTSCHICHT SCHLÄGT ZURÜCK
+
+Im Hauptmenü Nacht öffnest du den Campus. WASD bewegt dich, Tab zeigt
+den Plan, Enter nutzt eine Station. G hilft, X beginnt Streit und die
+Leertaste startet ein Gespräch. Am Empfang holst du ein Paket ab.
+
+Mit Tab im Kampagnenmenü erreichst du Projekt Nachtschicht. F6 startet
+jede Geschichte und jeden Modus mit Computern. Der ganz normale Arbeitstag
+ist im Menü Nacht ein eigener Eintrag. Neue Spielziele, Bossgegner und
+Tasten stehen in docs/Modi130.md. Alle Teamangriffe und die KI beschreibt
+docs/Figuren130.md. Nach dem Kampf öffnet F4 deinen KI-Trainer.
+
+Lass den Ordner assets für die Musik im Spielordner. In der Jukebox
+aktiviert G beim ersten Titel den Liedtext zum Mitlesen. Strg + F9
+zeigt Bildrate, Arbeitsspeicher und Netzwerk. Zur Bühnenregie, zu Ralfs
+Labor und zur Liga siehe docs/Studio130.md und im Handbuch ab Seite 116.
+
+SCHICHTBEGINN
+
+Entpacke das ganze Archiv in einen Ordner. Lass SDL3.dll, libiconv-2.dll,
+EPostTLS.dll und Spielanleitung.pdf neben EPostChaos.exe liegen.
+Starte EPostChaos.exe und drücke zweimal Enter. Du spielst Kaffee-Klaus gegen
+Techniker Torsten. Beide haben drei Leben. Jeder Treffer erhöht den
+Stress und damit den Rückstoß beim nächsten Treffer. Erst wenn du aus
+der Arena fliegst, verlierst du ein Leben. 100 % Stress sind kein Limit.
+
+Im freien Viererkampf bei Feierabend, Zeitvertrag und Portojagd werden
+die Startpunkte ausgelost. Die Nummer über deiner Figur bleibt gleich.
+Scheidet bei Feierabend zu viert jemand endgültig aus, verkürzt sich
+für die übrigen Figuren die Wartezeit auf höchstens 0,5 Sekunden und
+der Schutz nach der Rückkehr auf höchstens 0,8 Sekunden.
+Die vier klassischen Ereignisse können als erstes auftreten. Anschließend
+wechselt die Art bei jeder Auslösung. In der Chefvisite fährt der Stuhl
+weiter nach außen. Warte kurz, bis er nach einem Treffer nicht mehr
+aufblitzt, und setze dann den nächsten Schlag an.
+
+F7   INFO UND FORSCHUNG   /   F8   HANDBUCH
+
+Klicke im Schichtplan auf Info oder drücke F7. Dort stellt sich Ralf Krümmel
+als Entwickler des Spiels und der KR Compiler IDE vor. Klicke auf Forschung
+oder drücke rechts, um TATARUS, KR Mycelia Memory, AURELIS und Sub Quanten
+Gravitation kennenzulernen. Esc führt zurück zum Schichtplan. F8 öffnet die
+bebilderte Spielanleitung.pdf neben der EXE.
+
+RALF SPIELEN
+
+Wähle für P1 Ralf (Nummer 11). Mit G schleudert Ralf zwei PC-Mäuse
+gleichzeitig nach links und rechts. Beim Zurückfliegen können beide erneut
+treffen. Bei voller Leiste löst G das Finale „TATARUS!“ aus.
+
+F6   NUR COMPUTER
+
+Wähle mit F2 und den Pfeilen einen der 100 Modi. Drücke F6 direkt in den
+Regeln oder im Schichtplan. Die KI spielt alle aktiven Plätze. Fehlen
+Plätze, ergänzt das Spiel sie für die Runde. Die normale Belegung bleibt
+im Schichtplan erhalten. Für einen Viererkampf aktiviere vorher auch P3
+und P4. Du kannst alle gewünschten Plätze auch auf Computer stellen und
+mit Enter starten. In den Solo-Modi übernimmt der Computer auf P1.
+
+Die Einarbeitung läuft unbegrenzt. Im KI-Betrieb kämpft der Trainingspartner
+von Anfang an mit. Mit T kann er zum Dummy werden. In der Karriere startet
+nach vier Sekunden der nächste Einsatz oder ein neuer Versuch. Esc und Q
+beenden eine laufende Partie. Auf dem Ergebnisbildschirm bringt Esc dich
+direkt zurück. KI-Partien sammeln keine Stempel.
+
+F5   ONLINE MIT BIS ZU ACHT SPIELPLÄTZEN UND 24 ZUSCHAUERN
+
+Alle verwenden Version 1.6.0. Der Host braucht eine erreichbare IPv4-Adresse
+und TCP-Port 47931. Die Verbindung ist direkt mit TLS 1.3 geschützt. Verwende
+ein vertrauenswürdiges lokales Netz oder für Spiele über das Internet ein
+gemeinsames privates VPN. Es gibt keinen zentralen Server, keine Konten
+und keine automatische Routerfreigabe. Der Code gilt für diesen Raum.
+
+1. Als Host P2 bis P4 für Gäste auf Aus oder Computer stellen. Im Schichtplan
+   F5 drücken und mit H den Raum eröffnen. Mit → die IPv4 wählen und mit C
+   die Einladung kopieren. Vertraulich weitergeben. Alternativ Adresse und
+   den achtstelligen Raumcode privat an die Mitspieler geben. Bei mehreren
+   Adressen die Adresse des gemeinsamen Netzes oder VPNs wählen. Mit Esc
+   zum Schichtplan zurückkehren. Der Raum bleibt geöffnet.
+2. Als Gast F5, dann Strg + V. Ziel prüfen und Enter drücken.
+   Für den manuellen Beitritt B drücken. IPv4-Adresse des Hosts eingeben. Enter drücken,
+   Raumcode eingeben und mit Enter verbinden. Einfügen mit Strg + V ist
+   möglich. Entf leert das Feld. Den kompletten SHA-256-Fingerabdruck
+   unabhängig mit dem Host vergleichen. Nur bei Gleichheit J drücken.
+3. Der Host vergibt freie Plätze ab P2. Gäste wählen ihre Figur mit ↑ / ↓
+   oder per Porträt. Sie steuern immer mit Tastatur 1 oder ihrem ersten
+   Gamepad, unabhängig von der angezeigten Spielernummer.
+4. Der Host wählt mit F2 die Regeln und startet im Schichtplan mit Enter.
+   Feierabend, Zeitvertrag, Schichtduell, Portojagd und Chefvisite sind
+   Mehrspielermodi. Bei Einarbeitung, Express-Check, Karriere, Dauerschicht
+   und bei F6 schauen Gäste zu. Der Host steuert Pause, Revanche und Replay.
+5. Als Gast mit F5 den Raum öffnen und Verlassen wählen. Die KI übernimmt
+   im laufenden Kampf. Für den Wiedereinstieg bis zum Schichtplan warten.
+   Der Host beendet den Raum dort mit F5 und Raum schließen.
+
+Bei Problemen die Version, IPv4, Code, freien Plätze, Erreichbarkeit über
+TCP 47931 und den Schichtplan des Hosts prüfen. TLS schützt die Daten.
+Der Raumcode regelt den Zutritt. 127.0.0.1 funktioniert nur zwischen Instanzen auf demselben PC.
+
+EINSTELLUNGEN   /   O
+
+Klicke im Schichtplan, in der Pause oder im Online-Menü auf Einstellungen.
+Im Bereich Headset wählst du die Ausgabe und das Mikrofon getrennt.
+Öffne die Liste per Klick oder mit Enter. Mit den Pfeilen wechselst du
+das Gerät. F5 aktualisiert die Liste. „Windows-Standard“ folgt Windows.
+Musik, Effekte, Stimmen und eigene Ansagen nutzen die gewählte Ausgabe.
+
+T     Bis zu sechs Sekunden lang lokal die Sprachaktivierung testen.
+      Grün bedeutet erkannte Sprache. T beendet den Test vorzeitig.
+P     Nur die erkannten Abschnitte auf dem gewählten Headset anhören.
+K     Testtöne zur Kontrolle der Ausgabe abspielen.
+Tab   Zwischen Headset, Spiel, Effekten und Studio wechseln.
+F2    Im Windows-Profil unter %APPDATA%\KR\EPostChaos\Optionen.txt speichern.
+Esc   Auswahl schließen oder Änderungen verwerfen.
+
+Der eigene Sprachchat pausiert in den Einstellungen. Der Test funktioniert
+auch offline. Die Probe bleibt im Arbeitsspeicher und wird beim Schließen
+des Menüs gelöscht. Wenn die Anzeige beim Sprechen nicht grün wird, wähle
+eine höhere Empfindlichkeit. Wähle bei Störgeräuschen eine niedrigere.
+Die Automatik gilt für den aktuellen oder nächsten Raum bis zum Verlassen.
+
+TASTENBELEGUNG   /   F12
+
+Öffne im Schichtplan oder in der Pause mit F12 die Tastenbelegung.
+Klicke auf eine Aktion unter Tastatur 1, Tastatur 2 oder Gamepad.
+Alternativ wählst du mit den Pfeiltasten ein Feld und drückst Enter.
+Drücke die gewünschte Taste oder den Gamepad-Knopf. Bereits belegte
+Tasten werden getauscht. Menü- und Trainingskürzel bleiben reserviert.
+Die Spielhilfe unter F1 zeigt die aktuellen Kampftasten.
+
+F2     Speichern im Windows-Profil unter %APPDATA%\KR\EPostChaos\Tasten.txt
+Esc    Eingabe abbrechen oder den Entwurf verwerfen
+Entf   Standard laden, mit F2 bestätigen
+
+Die Sprechtaste gilt für beide Tastaturplätze. Alle Gamepads teilen sich
+eine Belegung. Stick und Steuerkreuz sind fest für Bewegung vorgesehen.
+Als Sprechtaste am Pad sind LT, RT, LS und RS möglich. In dieser Anleitung
+stehen die Standardtasten.
+
+SPRACHCHAT   /   ONLINE MIT HEADSET
+
+Wähle in den Einstellungen dein Headset und das Mikrofon aus.
+Erlaube dem Spiel bei Bedarf den Mikrofonzugriff für Desktop-Apps.
+Jeder PC hat eine Stimme. Die Tribüne hat einen eigenen Sprachkanal.
+Im Großkampf können bis zu acht aktive PCs teilnehmen.
+
+C oder LT halten   Standard für die Sprechtaste. Loslassen schließt das
+                   Mikrofon. F12 ändert die Belegung.
+5 im F5-Raum       Wechselt zwischen Sprechtaste und Automatik. Im Modus
+                   Automatik kannst du einfach sprechen. Er gilt für den
+                   aktuellen Raum und startet erst mit einem Gesprächspartner.
+6 im F5-Raum       Empfindlichkeit niedrig, mittel oder hoch. Wähle niedrig
+                   bei Störgeräuschen und hoch bei einer leisen Stimme.
+
+„AUTO / Mikrofon bereit“ bedeutet, dass dein PC den Ton lokal prüft.
+„DU SENDEST“ zeigt die Übertragung an. Kurze Pausen werden überbrückt.
+Andere Stimmen oder laute Geräusche können die Automatik auslösen.
+Beim Fensterwechsel pausiert sie und läuft bei Rückkehr weiter.
+F9                 Sprachchat für dich ein- oder ausschalten. Das betrifft
+                   dein Mikrofon und die Wiedergabe der anderen Stimmen.
+F10                Stimmen auf 25, 50, 75 oder 100 Prozent stellen.
+F5 im Schichtplan  Klicke im Raum auf einen fremden Platz oder drücke
+                   1 (Host), 2, 3 oder 4. Damit schaltest du eine Stimme
+                   lokal stumm. Nochmal drücken hebt die Sperre auf.
+
+M schaltet Musik und Effekte, V die Durchsagen. Beide sind vom Sprachchat
+unabhängig. Das Spiel speichert keine Gespräche. Der Host leitet Stimmen
+an die übrigen PCs weiter. Der Sprachchat ist wie das Spiel mit TLS geschützt.
+Spielt nur mit vertrauten Personen im lokalen Netz oder im privaten VPN.
+
+DREI TIPPS ZUM EINSTIEG
+
+• Mit F2 und den Pfeilen wählst du Modus und Arena. Enter bringt dich
+  zum Schichtplan. Ein zweites Enter startet die Runde.
+• Spiele „Chefvisite“ in der „Direktion“. Aktiviere P2 als Tastatur 2,
+  damit ihr gemeinsam den mechanischen Bürostuhl zerlegen könnt.
+• Wähle „Karriere“ für sechs Einsätze mit deiner Figur auf Platz 1.
+
+SCHICHTPLAN
+
+Links und rechts wählen einen Platz. Oben und unten wechseln die Figur.
+Die Leertaste wechselt zwischen den verfügbaren Eingabegeräten, Computer
+und Aus. Alternativ klickst du auf die Figur oder das Feld darunter.
+Wähle per Klick in der kleinen Porträtleiste direkt eine der 100 Figuren.
+Mit den Pfeilen im Feld kannst du vor- und zurückschalten.
+
+Für zwei Personen an einer Tastatur drücke im Startmenü einmal rechts,
+dann die Leertaste so oft, bis unter Torsten „Tastatur 2“ steht.
+Oder klicke einmal auf den linken Pfeil neben „Computer“.
+Für weitere Spieler aktiviere P3 und P4. Schließe bei Bedarf Gamepads an.
+Jedes Eingabegerät außer der geteilten Tastatur kann nur einen Platz belegen.
+Am Gamepad navigierst du mit dem Steuerkreuz. X wechselt die Belegung,
+A startet. Die Angaben beziehen sich auf die Xbox-Tastenpositionen.
+
+SPIELMODI UND REGELN   /   F2
+
+Feierabend      Letzte Person mit Leben gewinnt.
+Zeitvertrag     Ein K. o. bringt einen Punkt, ein Absturz kostet einen.
+Schichtduell    P1 + P3 gegen P2 + P4, ohne Treffer im eigenen Team.
+Portojagd       Sammle goldene Marken. Wer getroffen wird, lässt eine
+                fallen. Ein Absturz halbiert das Guthaben.
+Einarbeitung    P1 übt ohne Zeitlimit. T wechselt zwischen Dummy und KI.
+                I aktiviert den nächsten Gegenstand, R startet neu.
+Express-Check   Triff als P1 zehn rote Zielbriefe vor Ablauf der Zeit.
+Chefvisite      Alle aktiven Plätze gegen den Produktionsleiter. Der rote
+                Streifen warnt vor dem Stempel. Weiche dem Papier aus und
+                überspringe die Bodenwellen. Bei halber Energie wird der
+                Chef schneller. Greife ihn in der Luft oder am Boden an.
+Karriere        Sechs Einsätze für P1 mit festen Arenen und Gegnern. Nach
+                einem Sieg geht es mit Enter weiter. Bei einer Niederlage
+                kannst du denselben Einsatz wiederholen. Nach einem Sieg
+                speichert das Spiel den Stand. Enter setzt fort, R wiederholt,
+                N bestätigt den Neustart. Unter F2 bietet die Arenazeile
+                optional nur ein Leben gegen Stefan.
+Dauerschicht    P1 gegen immer neue Gegner. Jeder Rauswurf zählt.
+
+Bei Zeitvertrag und Portojagd gewinnt die höchste Punktzahl nach Zeit.
+Für die vier Solo-Modi Einarbeitung, Express-Check, Karriere und Dauerschicht
+kann P1 mit Tastatur, Gamepad oder Computer spielen. Die anderen Belegungen ruhen.
+Im Regelmenü bestimmst du Leben (1–5), Zeit (30–180 Sekunden), KI-Stärke,
+Gegenstandshäufigkeit, Ereignisse, Schwerkraft und Musik. Je nach Modus
+gelten einzelne Vorgaben wie das Zeitlimit der Karriereaufgabe fest.
+
+IM KAMPF
+
+Aktion                 Tastatur 1    Tastatur 2    Gamepad
+Laufen                 A und D       Links/Rechts  Stick oder Kreuz
+Sprung                 W             Oben          A
+Angriff                F             K             X
+Spezial                G             L             Y
+Ladeschlag             H             J             RB
+Blocken                S             Unten         B
+
+Drücke die Sprungtaste in der Luft erneut für einen Doppelsprung.
+Halte Blocken und laufe für eine Rolle. Dauerblocken erschöpft dich.
+Blocken + Sprung lässt dich durch die oberen Plattformen fallen.
+Neben der Bühne rettet dich die Spezialtaste einmal bis zur Landung.
+Halte den Ladeschlag, dann lass los. Bei voller Ladung schlägst du automatisch.
+Blocken + Angriff am Boden wirft nahe Gegner hinter dich, auch bei Block.
+Der farbige Punkt neben dem Stresswert zeigt die Angriffsbereitschaft an.
+Die gelbe Leiste wächst durch Treffer. Ist sie voll, drücke Spezial für
+dein Finale. Neben der Bühne hat deine Rettung Vorrang.
+
+Klaus prescht vorwärts. Torsten wirbelt Gegner nach oben. Kerstins Brief
+trifft auch auf dem Rückweg. Stefans Überstunden-Welle breitet sich aus.
+Ingo verschickt einen 404-Fehler, der kurz bremst und Spezial blockiert.
+Rita wirbelt mit dem Mopp nach oben. Lutz wirft ein Paket im Bogen.
+Birgit verschickt eine Rundmail in beide Richtungen. Dieter feuert drei
+Tonerbälle. Alex taucht ab, wechselt die Position und schlägt rückwärts zu.
+
+In Kuvertierhalle und Drucksaal wechselt das Förderband alle sechs
+Sekunden seine Richtung. Achte auf
+Papierstau, Schichtwechsel, Überstunden und den Feierabendsprint.
+
+GEGENSTÄNDE
+
+Berühre die Symbole zum Einsammeln.
+Kaffee macht schneller, der Energy-Drink gibt einen dritten Sprung.
+Pausenbrot senkt den Stress um 20 Punkte, der Krankenschein um 40.
+Die Warnweste schützt vor Treffern. Der Hubwagen schiebt dich vorwärts.
+Das Megafon stößt Gegner weg. Der Papierstapel feuert in beide Richtungen.
+Der Feuerlöscher hebt dich hoch. Mit der goldenen Stempelkarte löst dein
+nächstes offensives Spezial eine starke Druckwelle aus.
+
+WERKSTATT UND STEMPELPASS
+
+Mit F3 entwirfst du eine eigene Arena. Die Leertaste wählt eine von drei
+Plattformen aus. Mit den Pfeiltasten verschiebst du sie, Q und E ändern
+ihre Breite. R stellt den Grundriss wieder her. Enter speichert die Arena
+und wählt sie für die nächste Partie aus. Die untere Ebene bleibt fest.
+Die Tasten 1 bis 5 wählen einen Platz. L lädt, N benennt ihn um. Enter
+bestätigt das Überschreiben oder das Löschen nach Entf. Esc bricht ab.
+Unter F4 siehst du neun Abzeichen und deine lokalen Rekorde. Nur Runden
+mit menschlicher Beteiligung zählen. Das Spiel speichert deine Bühne und
+den Stempelpass unter %APPDATA%\KR\EPostChaos\Stempelpass.txt.
+
+WEITERE TASTEN
+
+Tab blättert im Menü durch die Seiten. F1 öffnet im Schichtplan die Hilfe.
+V schaltet die Wiedergabe eigener Ansagen um.
+R zeigt nach der Runde bis zu acht Sekunden des Kampfes in Zeitlupe.
+Esc beendet die Wiederholung. Am Gamepad dienen die Schultertasten zum
+Blättern, in der Werkstatt zur Breitenwahl und RB im Ergebnis zum Wiederholen.
+M schaltet den Ton um. F11 wechselt zum Vollbild.
+Esc pausiert, Q führt aus der Pause in den Schichtplan. Nach der Runde
+startet Enter eine Revanche. Esc führt zurück in den Schichtplan.
+Esc im lokalen Schichtplan führt ins Hauptmenü. Beenden unter Zentrale.
+
+NEU IN 0.9.0
+
+F9 oder Back startet lokal den Ersten Arbeitstag im Schichtplan.
+P1 übt als Klaus. Tab oder Back überspringt eine Station. R wiederholt sie.
+Esc, dann Q bricht ab. Auf dem Pad Start, dann X für Neustart oder B für Ende.
+F9 setzt nach der letzten bestandenen Station fort. Nach acht Stationen
+beginnt ein neuer Kurs. Das freie Training bleibt unter F2 > Einarbeitung.
+
+F4 und Leertaste / X öffnen die Personalakten. Links und rechts blättern,
+oben und unten wechseln das Ziel, Enter / A legt ein Extra an oder ab.
+Je Figur zählen ein wirksamer Schlag, ein Spezialtreffer und eine eigene
+Meisteraufgabe. Alle drei ergeben ein geheimes Abzeichen. Die lokale
+PC-Akte gehört den hier spielenden Menschen. Training, Kurs, F6, Abbruch,
+Computer und Gäste schreiben keine Leistungen in die Akte des Hosts.
+Nur der Host wertet Online-Runden aus. Auf Gast-PCs gibt es keine Buchung.
+
+Im Feierabend, Schichtduell und der Chefvisite kannst du nach deinem Aus
+applaudieren (Angriff), kommentieren (Spezial, Sprung, Block, Ladeschlag)
+oder die nächste Arena wählen (links oder rechts). Die Leitung übernimmt
+einen Vorschlag am Ende mit F3 / Y. Bei Gleichstand wird in Bühnenfolge
+ab der nächsten Arena durchgeschaltet. Enter startet sofort die Revanche.
+Tab / X zeigt die Schichtabrechnung. Gleichstände teilen den Titel.
+
+O oder linker Stick, zweimal Tab oder RB, dann Effekte. Dort regelst du
+Witze, Untertitel, Bewegung, Blitze, Partikel, drei Lautstärken und den
+Betriebsrat. F2 / Y speichert. V schaltet eigene Ansagen um.
+
+Vor dem ersten Start bei Bedarf %APPDATA%\KR\EPostChaos sichern.
+Die erste Speicherung aktualisiert Stempelpass.txt auf EPOST_BOOK_3.
+Ältere Versionen lesen dieses Format nicht. Eine beschädigte Datei bleibt
+unverändert. Der Spielstand enthält keine Gesprächsaufnahmen.
+
+VERSION 1.1.0   /   HAUPTMENÜ UND EXTRAS
+
+Links und rechts wechseln zwischen Spielen, Extras, Zentrale und Firma.
+Oben und unten wählen einen Eintrag, Enter öffnet ihn. Esc führt zurück.
+F10 führt offline direkt aus dem Schichtplan ins Hauptmenü.
+
+Operation Feierabend führt durch zehn Kapitel mit Entscheidungen und
+drei Ausgängen. Nach dem Finale wartet Ralf im TATARUS-Labor.
+Der Firmenpokal bietet 4, 8, 16, 32 oder 64 Plätze. Tab zeigt den Turnierbaum.
+In der Nachtschicht wählt ihr nach jeder Welle eine Verstärkung.
+Zum Neustart N und danach Enter drücken. F6 bleibt eine eigene Vorführung.
+
+Chef für einen Tag belohnt die längste Amtszeit. Im Paket-Raubzug bringt
+ihr die Sendung ins eigene Tor, im Büro-Fußball den Ball ins gegnerische.
+Block und Ladeschlag melden beim Saboteur einen Verdacht aus der Nähe.
+In Kollegen-Kombo löst dieselbe Kombination den geladenen Teamangriff aus.
+Das Schichtroulette wechselt alle 30 Sekunden die Figur und die Regeln.
+In der Chaos-Sandbox lassen sich Tempo, Größe und Ereignis festlegen.
+Die vollständigen Ziele stehen in docs/Modi100.md und im PDF ab Seite 41.
+
+F2 bietet zehn KI-Stufen, 28 feste Arenen sowie die eigene Werkstatt.
+G schaltet Bühnengefahren um. Das Ereignismenü bietet Aus, Klassisch und
+Alle 150. In der Werkstatt wechselt B die Kulisse, P die Bewegung, G die
+Falle und J den Song. T startet eine Probe. Esc kehrt zum Entwurf zurück.
+X exportiert Arena.epc ins Profil. F öffnet den Ordner. I lädt die Datei.
+Enter speichert den Entwurf auf dem gewählten Platz.
+
+Extras enthält vier lokale Ausweise. Name, Titel und Porträt lassen sich
+anpassen. Ein gewertetes Spiel zählt für den ersten lokalen Menschen am
+Host-PC. Reine KI-Partien, Training, Werkstatttest und Sandbox zählen
+nicht für den Ausweis. Die Firmenzeitung zeigt die letzte Schicht, die
+Rangliste und eine erfundene Abrechnung. Die 1000 Erfolge zeigen ihre Ziele.
+Der Figureneditor erklärt mit Tab Ralfs weitere Kombinationen. Details
+zu den Werkzeugen und Kostümen findest du in docs/Figuren110.md.
+
+Das Replay-Studio merkt sich die letzte lokal simulierte Partie bis zu
+30 Minuten. Vor einem neuen Spiel oder Profilwechsel mit S sichern.
+Tab wählt einen der fünf Plätze, L lädt. F öffnet den Profilordner.
+Leertaste startet und pausiert. Links und rechts gehen ein Bild weiter,
+oben und unten verändern das Tempo. A spielt Höhepunkte, N springt.
+J und I verschieben die Kamera seitlich, U und K in der Höhe, Q und E
+zoomen, R zentriert. H blendet Anzeigen aus. P speichert ein PNG.
+V exportiert bis zu acht Sekunden stummes AVI mit 640 × 360 und 30 Bildern
+pro Sekunde. Dafür werden bis zu 166 MB frei benötigt. Esc bricht ab.
+
+F5 und L öffnen den LAN-Browser oder die Raumübersicht. Z wählt vor dem
+Beitritt die Tribüne. R regelt Bereitschaft, Q und E die Abstimmung
+über die Arena. T wechselt in Teamspielen den Sprachkanal. Bei ungewolltem
+Abbruch ist der Platz bis zu 20 Sekunden für eine Rückkehr reserviert.
+Details zu Favoriten, Sperren, LAN-Freigabe und optionalem privatem Relay
+stehen in docs/Mehrspieler.md. Für eine private Runde genügt eine Einladung.
+
+Unter Zentrale findest du Musik, Fenstergröße, Farben, Textgröße,
+Bewegungsspur, Kamera und Kommentar. Die Update-Schaltfläche öffnet
+die GitHub-Releases im Browser. Es gibt keine automatische Installation.
+
+VERSION 1.1.0   /   NEUE SCHICHTEN
+
+F10 öffnet im Hauptmenü den Firmenrundgang. WASD oder der linke Stick
+bewegen deine Figur. Pfeiltasten wählen Türen direkt. Enter öffnet einen
+Raum, Leertaste spricht eine Person an. Tab führt zur Bürosimulation.
+Nach acht Entscheidungen erscheint das Schichtblatt.
+
+B im Schichtplan bei Operation Feierabend oder Tab auf der Kapitelkarte
+wechselt zu Operation Betriebsstillstand. 15 Kapitel und sechs geheime
+Archive warten. F2 bietet zehn weitere Modi von Zombie-Nachtschicht bis
+Bürostuhl-Battle-Royale. F6 startet mit KI. Siehe docs/Modi110.md.
+
+Unter Extras im Figureneditor zeigt Tab die Kampftechniken. F2 öffnet
+das lokale KI-Training. Die Liga und das Lernen sind optional.
+Das Sprachstudio öffnest du mit O im Schichtplan und dreimal Tab.
+A kalibriert, T startet die lokale Sprachprobe, P spielt sie ab. F2 speichert.
+
+Unter Firma findest du Statistik, Karriereziel, Album und Mods. Das
+Statistikbüro bietet vier Ansichten. Enter exportiert eine CSV-Datei.
+Tab wechselt unter Technik & Sicherung zwischen Ausgabe, Effekten und
+Profilverwaltung. Bestätige Export und Import jeweils zweimal.
+Die Versionsabfrage kontaktiert GitHub nur, wenn du sie aktivierst.
+
+Die Abbildungen zur zweiten Kampagne findest du im PDF ab Seite 52.
+
+VERSION 1.2.0   /   DIE RETOUREN-REBELLION
+
+Mit Tab auf der Kapitelkarte gelangst du zu Kampagne III. Wähle eine
+Entscheidung mit Links oder Rechts und bestätige mit Enter. F zeigt die
+acht Enden. Die KI-Vorführung mit F6 verwendet einen eigenen Fortschritt.
+
+In den Regeln wechselst du mit C zwischen klassischen und modernen
+Techniken. Die Auswahl bietet 100 Modi und 100 Bühnen samt Werkstatt.
+Detaillierte Spielregeln stehen in docs/Modi120.md. Die neuen Figuren und
+die weiteren Kampftechniken findest du in docs/Figuren120.md.
+
+F10 öffnet den Rundgang. Q und E bedienen den Aufzug. Mit M übernimmst du
+eine Lieferung. Im Studio gibt es die Meisterschule, das eigene Büro, das
+Labor, acht Ligen, TV und den lokalen Großkampf. Chaos Studio speichert
+eigene Kampagnen mit X und testet sie mit T oder F6. Siehe docs/Studio120.md.
+
+Für acht Personen an acht PCs startet der Host mit F5 und H einen Raum.
+D und dann 8 aktivieren den Großkampf. Nach dem Beitritt startet der Host
+mit 8. Freie Plätze spielen automatisch. D und V öffnen das Spielnetz.
+W führt zum gemeinsamen Rundgang vor der Partie. Über die Verbindung,
+eigene Sprachansagen und Server informiert docs/Mehrspieler.md.
+
+Das neue Kapitel im bebilderten Handbuch beginnt auf Seite 74.

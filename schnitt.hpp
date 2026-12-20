@@ -24,7 +24,7 @@ void record(){
         tape.cuts.push_back(n);tape.hits=hits;
     }
     tape.falls=falls;
-    tape.frames.push_back(online::makeView());
+    tape.frames.push_back(online::makeView(-1,true));
 }
 bool save(){
     if(saveFile.empty()||tape.frames.empty())return false;

@@ -1,7 +1,7 @@
 #pragma once
 namespace gross {
 void draw(){
-    const C band[]={red,0x6bbaff,0x84f795,gold,0xf38bdb,0x6bece8,0xff9858,0xb995ff};
+    const C band[]={tags[0],tags[1],tags[2],tags[3],0xf38bdb,0x6bece8,0xff9858,0xb995ff};
     box(0,0,1280,720,0x1b2440);skyline(true);
     for(int i=0;i<8;i++){
         float x=82+160*i;box(x-71,98,142,498,band[i],13);
@@ -29,7 +29,7 @@ void draw(){
         }else{box(x-13,y-12,26,24,c);box(x-3,y-12,6,24,0xd18c52);}
     }
     for(int i=0;i<8;i++){
-        auto& f=state.seats[i];C c=!f.hp?0x87909e:sided()?(state.team[i]?0x6bbaff:red):band[i];
+        auto& f=state.seats[i];C c=!f.hp?0x87909e:sided()?tags[state.team[i]]:band[i];
         int x=5+159*i;box(x,607,152,105,ink);box(x,607,152,6,c);
         label("P"+to_string(i+1)+"  "+roles[f.k].name,x+76,632,19,c,1,0,140);
         label(f.hp?to_string(f.stress)+" %":"AUS",x+76,661,29,milk);
@@ -38,8 +38,34 @@ void draw(){
         box(x,705,f.charge*1.52f,5,f.charge>=50?gold:c);
         if(!f.hp)continue;
         oval(f.x,f.y,36,6,ink,96);
-        actor(f.k,f.x,f.y,.82f,f.face,f.vx?sin(state.clock*.2f):0,f.attack>0,f.vy!=0,f.stun>0);
+        actor(f.k,f.x,f.y,.82f,f.face,f.vx&&!viewOptions.calm()?sin(state.clock*.2f):0,f.attack>0||f.throwTime>0,f.vy!=0,f.stun>0);
         if(f.shield)oval(f.x,f.y-39,46,53,c,94);
+        if(f.inv){
+            for(int d:{-1,1}){
+                int side=f.x+d*43;
+                line(side,f.y-78,side,f.y-6,f.inv>12?5:2,milk);
+                for(int top:{f.y-6,f.y-78})line(side,top,side-11*d,top,3,milk);
+            }
+        }
+        if(f.load||f.broken||f.release||f.stun||f.throwTime){
+            box(x+3,584,146,23,ink);
+            string txt;
+            bool en=language::english;
+            if(f.stun)txt=(en?"STUN ":"TREFFER ")+to_string(f.stun);
+            else if(f.throwTime)txt=en?"THROW":"WURF";
+            else if(f.broken)txt=(en?"X BREAK ":"X BRUCH ")+to_string(f.broken);
+            else if(f.release)txt=en?"RELEASE":"LOSLASSEN";
+            else txt=string(f.shield?"":"+")+(f.load>=35?"! ":"")+"BLOCK "+to_string(capacity-f.load);
+            label(txt,x+76,595,15,milk,1,0,139);
+            if(!f.broken&&!f.release&&f.load){
+                box(f.x-37,f.y-117,74,10,ink);
+                for(int j=0;j<7;j++)box(f.x-35+10*j,f.y-115,8,6,capacity-f.load>j*6?gold:0x44495c);
+            }
+        }
+        if(combatHints){
+            for(int j=0;j<f.jumps;++j)box(x+8+j*10,653,6,14,milk);
+            if(!f.cd&&!f.stun&&!f.shield&&!f.attack)oval(x+135,660,5,5,gold);
+        }
         if(uprising()&&!i&&f.attack>=20){
             bool impact=f.attack<=23;
             oval(f.x,f.y-39,232,166,impact?red:gold,impact?85:46);
@@ -52,6 +78,14 @@ void draw(){
         string s=state.winner==255?"UNENTSCHIEDEN":state.winner?"SIEG  ":uprising()?"RALF GEGEN ALLE":"ACHTUNG!";
         for(int i=0;i<8;i++)if(state.winner!=255&&(state.winner&(1u<<i)))s+=" P"+to_string(i+1);
         stripe(240,226,800,102,ink);label(s,640,277,49,gold,0,0,718);
+        if(!state.winner){
+            box(156,338,968,68,ink);
+            bool en=language::english;
+            label(state.extended?(en?"Block 42 ticks  •  Break 30 + release  •  Block + attack throws":"Block 42 Schritte  •  Bruch 30 + loslassen  •  Block + Angriff wirft"):
+                (en?"Basic network view":"Einfache Netzansicht"),640,355,19,milk,1,0,930);
+            label(string(en?"Special costs 50 energy, otherwise punch":"Spezial kostet 50 Energie, sonst Schlag")+
+                (state.extended?(en?"   •   Buffer ":"   •   Puffer ")+to_string(state.buffer):""),640,386,19,gold,1,0,935);
+        }
     }
 }
 }

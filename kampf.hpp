@@ -16,6 +16,14 @@ int sign(float n){return n<0?-1:1;}
 enum State{Lobby,Round,Pause,Result,Replay};
 State scene=Lobby;
 struct Keys { int move=0; bool jump=false,hit=false,special=false,guard=false,heavy=false; };
+// User preference is local. Online combat is simulated only on the authority.
+int combatBuffer=5;
+bool combatHints=true,combatAuthority=false;
+struct PendingAction {
+    Keys command{};
+    int remaining=0,mode=0,role=0,kind=0;
+    bool air=false,ultimate=false,counter=false,skipped=false;
+};
 struct Platform {float x,w,y;};
 Platform decks[]={{172,936,535},{300,227,409},{753,227,409},{531,218,292}};
 C tags[]={0xff5241,0x46c5ff,0x6de67b,0xffbb39};
@@ -1235,6 +1243,9 @@ struct Fighter {
     int tandem=0,rebuild=0,captured=0,precharge=0,bluescreen=0,branchTime=0,branchX=0,branchY=0;
     int flinch=0,fatigue=0,phasing=0,wriggle=0,drainedBy=-1,catchTime=0,burstCharge=0;
     Keys ai;
+    PendingAction intent{};
+    int inputNote=0,inputFrame=-1000,inputAction=0;
+
 };
 struct Missile {float x,y,vx,vy;int owner,life,kind,mask=0;unsigned serial=0;int origin=0;};
 struct FX {float x,y,vx,vy;C color;int life;string msg;};
@@ -1373,15 +1384,15 @@ void begin(){
     desk::reset();academy::start();
     if(rule==Practice&&onlyBots())run.dummy=false;
 }
-#include "lehrgang.hpp"
-#include "lernstand.hpp"
-#include "figurenki.hpp"
 namespace technique {
 constexpr int Drag=26,Right=27,Undo=28,Manager=29,Blue=30,Compile=31;
 enum SkillId {Copy=44,Close,Git,Firewall,Stack,Leak,Debug,Merge,Build,IDE,
               Upper,Dive,Side,AirFront,AirUp,AirDown,Riposte,Held,Grip,Pair,
               ArtA=79,ArtB,ArtC,Encore,Tool=83,God=93,Ground,WallRun,Ledge,Free,Save,Smash,Clash,AirCombo, NewRole=102, RollCut=118, Rebuild, DoubleMouse, Relocate, Clone, Rewind, Interrupt, FreezeScreen, Branch, Beard};
 }
+#include "lehrgang.hpp"
+#include "lernstand.hpp"
+#include "figurenki.hpp"
 #include "kontakte.hpp"
 void wave(int i,float radius,int damage,int power,bool up=false,bool grab=false){
     if(preparing){zones.push_back({i,radius,damage,power,up,grab});return;}
@@ -1439,6 +1450,7 @@ constexpr SpinAttack keySpin{105,19,113}, mopFlip{118,16,124};
 
 // Projectile travel uses the same launch speeds and lifetimes as the move itself.
 struct PathSpec{float speed;int life;};
+constexpr float shelfSpeedScale=.84f;
 constexpr PathSpec pathSpec[]={{680,15},{0,21},{630,72},{0,21},{742,55},{410,21},{460,114},{571,57},{566,39},{0,21},{735,46},
     {645,39},{0,21},{0,21},{480,54},{565,38},{0,21},{525,42},{480,36},{640,21},{615,37},
     {615,40},{0,21},{0,21},{638,47},{585,32},{630,40},{575,37},{456,45},{0,21},{643,41},{0,21},{620,43},
@@ -1449,6 +1461,9 @@ constexpr PathSpec pathSpec[]={{680,15},{0,21},{630,72},{0,21},{742,55},{410,21}
 static_assert(std::size(pathSpec)==castSize);
 bool canSpecial(const Fighter& f,float dx,float dy,float vx){
     float gap=abs(dx);auto q=pathSpec[f.k];
+    // Both shelf projectiles use a reduced speed. Keep the existing lead
+    // heuristic, but reject targets out of reach even at the last tick.
+    if(f.k==89&&gap>=42.f+max(0.f,q.speed*shelfSpeedScale-sign(dx)*vx)*q.life*dt)return false;
     switch(f.k){
         case 0:return gap<73+q.speed*q.life*dt&&f.x+sign(dx)*160>170&&f.x+sign(dx)*160<1110;
         case 1:return gap<keySpin.radius;

@@ -31,13 +31,14 @@ void switchTo(int n){
     std::error_code ec;fs::create_directories(path,ec);
     if(ec){note="Profilordner nicht verfügbar";return;}
     campus::control::closeConsole();leben::close();campus::save();campus::dirty=false;flushBook();modi::flushSeason();
-    saveFile=path/"Stempelpass.txt";profile=n;
+    course::flushStatus();saveFile=path/"Stempelpass.txt";profile=n;bindings::loadCombat();course::loadStatus();
     firm::level=firm::door=0;firm::parcelAt=-1;firm::outage=false;
     firm::clockedIn=firm::chase=firm::worldTime=0;
     broadcast::pick=-1;broadcast::report.clear();
     book={};records={};progress={};selectedPlan=0;plans={};workshop=presets[0];workshopTools={};
     readBook();read();firm::load();atelier::load();modi::readSeason();archive::automatic();
     campus::resetDay();
+    finder::load(path);
     if(win&&portal::enabled&&!firm::bad)leben::open(path);
     studio::tape={};studio::loaded=false;announcements.clear();untilToast=0;
     note=!archive::sound()?"Profil beschädigt   /   Sicherung prüfen":"Profil "+to_string(n+1)+" aktiv";
@@ -65,6 +66,8 @@ void open(int n){
 int playable(){return min(150,2+card.a[Games]/2);}
 void text(string s){if(panel==56){campus::control::type(s);return;}if(panel==32){editor::writeText(s);return;}if(editing&&validName(draft+s))draft+=s;}
 void key(SDL_Keycode k){
+    if(panel==49&&k==SDLK_BACKSPACE){campus::searchText("",true);return;}
+    if(panel==49&&k==SDLK_ESCAPE)finder::focus(false);
     if(panel==56){firm::key(k);return;}
     if(firm::testing&&panel==36&&(k==SDLK_ESCAPE||k==SDLK_BACKSPACE)){campus::control::openConsole(36);return;}
     if(panel==32&&editor::writing){editor::key(k);return;}

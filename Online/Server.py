@@ -68,15 +68,21 @@ class Core:
         if self.version != 14:
             raise RuntimeError("Serverkern benötigt Protokoll 14.")
         self.lib.epc_mass_view.argtypes = [ctypes.c_void_p, ctypes.c_int]
+        self.lib.epc_mass_view_ex.argtypes = [ctypes.c_void_p, ctypes.c_int]
+        for cancel in (self.lib.epc_mass_cancel, self.lib.epc_cancel):
+            cancel.argtypes = [ctypes.c_int]
+            cancel.restype = None
         self.lib.epc_view.argtypes = [ctypes.c_int, ctypes.c_void_p, ctypes.c_int]
+        self.lib.epc_view_ex.argtypes = self.lib.epc_view.argtypes
         self.lib.epc_cup.argtypes = [ctypes.c_void_p, ctypes.c_int]
 
     def lobby(self, args):
         if not self.lib.epc_lobby(args.modus, args.arena, args.ki, args.leben, args.sekunden):
             raise ValueError("Ungültige Spielregeln.")
 
-    def snapshot(self, slot):
-        n = self.lib.epc_view(slot, self.buf, LIMIT)
+    def snapshot(self, slot, extended=False):
+        export = self.lib.epc_view_ex if extended else self.lib.epc_view
+        n = export(slot, self.buf, LIMIT)
         if not 0 < n <= LIMIT:
             raise RuntimeError("Netzbild außerhalb des Protokolls.")
         return self.buf.raw[:n]
@@ -98,6 +104,7 @@ class Peer:
     hero: int = 1
     keys: int = 1
     latest: int = 1
+    combat: bool = False
     ping: int = 0
     jitter: int = 0
     sent: float = 0
@@ -331,9 +338,21 @@ class Room:
                 n &= ~28
             if len(msg)==8 and self.core.lib.epc_rewind(p.id,*struct.unpack("<Hi",msg[2:]),n):
                 n &= ~28
-            p.keys = n | (p.keys & 28)
+            if not self.args.acht:
+                p.keys = n | (p.keys & 28)
+            elif n & 28 or not p.keys & 28:
+                p.keys = n
+        elif msg == b"q\x08" and p.combat:
+            p.keys = p.latest = 1
+            if self.args.acht and p.id in MASS:
+                self.core.lib.epc_mass_cancel(MASS.index(p.id))
+            elif not self.args.acht:
+                self.core.lib.epc_cancel(p.id)
         elif len(msg) != 2:
             return False
+        elif op == b"Q" and not n:
+            p.combat = True
+            p.send(msg)
         elif op == b"Q" and p.seq == n:
             value = max(1, min(65535, round((now-p.sent)*1000)))
             p.jitter = (p.jitter*3 + abs(value-p.ping))//4 if p.ping else 0
@@ -406,7 +425,7 @@ class Room:
             if self.args.lan:
                 self.udp.sendto(advert, ("255.255.255.255", 47932))
 
-    def large_packet(self, afk):
+    def large_packet(self, afk, extended=False):
         data = bytearray(b"J"+bytes((1, bool(self.phase), 0, 1, self.args.modus, self.args.arena, self.args.nachruecken)))
         for j, i in enumerate(MASS):
             p = self.peers.get(i)
@@ -415,7 +434,8 @@ class Room:
                 data.extend(sized(p.nick if p else b""))
                 data.extend(struct.pack("<BHH", int(self.groups[j]), p.ping if p else 0, p.jitter if p else 0))
         if self.phase:
-            size = self.core.lib.epc_mass_view(self.core.buf, LIMIT)
+            export = self.core.lib.epc_mass_view_ex if extended else self.core.lib.epc_mass_view
+            size = export(self.core.buf, LIMIT)
             if not size:
                 raise RuntimeError("Fehlendes Netzbild im Großkampf")
             data.extend(self.core.buf.raw[:size])
@@ -514,8 +534,9 @@ class Room:
             self.status(now, afk)
         if self.phase or status:
             image = self.large_packet(afk) if self.args.acht else None
+            full = self.large_packet(afk, True) if self.args.acht else None
             for p in self.peers.values():
-                p.send(image or self.core.snapshot(p.id), True)
+                p.send((full if p.id in MASS and p.combat else image) or self.core.snapshot(p.id, p.combat), True)
 
     async def run(self):
         if self.public:

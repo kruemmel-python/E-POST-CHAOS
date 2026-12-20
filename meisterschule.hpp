@@ -2,6 +2,7 @@
 namespace firm {
 int trainee=devId;
 int seats[8]={0,1,2,3,4,5,6,devId};
+int largeRule=Classic;
 const string office[]={"Wandfarbe","Teppich","Schreibtisch","Pflanzen","Monitor","Pokale"};
 const string tracks[]={"Entwickler","Forscher","Techniker"};
 const string skills[][3]={{"Debugger","Compiler","Multicore"},{"TATARUS","AURELIS","MYCELIA"},{"Reparatur","Hardware","Robotik"}};
@@ -55,7 +56,8 @@ void lifeKey(SDL_Keycode k,int h,int v,bool ok,bool tab){
     }
     if(panel==35){
         selection=(selection+8+v+tab)%8;int& n=seats[selection];n=(n+castSize+h)%castSize;
-        if(ok||bots){bool humans[8]={!bots};gross::begin(seats,humans);panel=0;portal::visible=false;}
+        if(k==SDLK_R)largeRule=gross::nextKind(largeRule);
+        if(ok||bots){bool humans[8]={!bots};gross::begin(seats,humans,largeRule,0,3,120,nullptr,combatBuffer);panel=0;portal::visible=false;}
     }
 }
 void lifeDraw(){
@@ -113,6 +115,9 @@ void lifeDraw(){
             box(x-121,y+8,242,179,ink);actor(k,x,y+142,1.27f,1,0,0,0);
             label((j?"KI ":"P1 ")+roles[k].name,x,y+164,20,milk,1,0,221);
         }
+        label("R   "+rules[largeRule]+"   •   "+(language::english?"Input buffer ":"Puffer ")+to_string(combatBuffer),640,558,18,gold,1,0,1120);
+        label(language::english?"Block 42 ticks, break 30 + release  •  Block + attack throws  •  Special costs 50, otherwise punch":
+            "Block 42 Schritte, Bruch 30 + loslassen  •  Block + Angriff wirft  •  Spezial kostet 50, sonst Schlag",640,586,17,milk,1,0,1130);
         label("↑ ↓   Platz     /     ← →   Figur     /     Enter   Solo     /     F6   KI     /     Online unter F5",640,620,20,gold,1);
     }
 }

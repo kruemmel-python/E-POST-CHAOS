@@ -170,6 +170,8 @@ void drawDirectory(){
 }
 void drawRoster(){
     label(viewer?"TRIBÜNE":"RAUM & TEAM",640,106,46,milk);
+    if(!viewer)label((host()||modernAuthority)?(language::english?"Input buffer 5 ticks":"Puffer 5 Schritte"):
+        (language::english?"Legacy host / no confirmation":"Altmodus / ohne Bestätigung"),1015,108,17,pale,1,0,320);
     label(rules[opt.rule]+"   /   "+stages[opt.stage]+"       •       "+(listed?"OFFEN":"PRIVAT")+"       •       Tribüne   "+to_string(observerCount())+" / 24",640,156,20,gold,1,0,1100);
     for(int i=0;i<4;i++){
         bool here=connected(i),me=i==myVoiceId()&&!viewer;

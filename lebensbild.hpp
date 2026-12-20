@@ -121,7 +121,7 @@ void extraDraw(){
     }
     if(panel==49){
         string categories[]={"Modus","Person","Arena"};
-        label(categories[searchTab]+"   /   "+(query.empty()?"Tippen zum Suchen":query),649,141,25,mint,1);
+        label(language::translate(categories[searchTab])+"   /   "+(query.empty()?language::translate("Tippen zum Suchen"):query),649,141,25,mint,1,0,1100,false);
         int row=0;
         for(int k=0;k<100;k++){
             int j=(selection+k)%100;if(!matches(j))continue;
@@ -129,6 +129,7 @@ void extraDraw(){
             label((fav[searchTab]==j?"★   ":"")+itemName(j),393,v+21,21,row?milk:ink,1,0,598);
             if(++row==8)break;
         }
+        if(!row)label(language::english?"No matches • Backspace to edit":"Keine Treffer • Rücktaste korrigiert",393,220,21,gold,1);
         stripe(738,181,450,368,navy);
         actor(searchTab==1?selection:slot[0],962,383,1.46f,1,.2f,0,0);
         label(rules[searchTab?opt.rule:selection],964,433,24,gold,1,0,421);

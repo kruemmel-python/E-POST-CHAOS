@@ -228,6 +228,11 @@ async def mass_probe(root, args, cert, pin):
             raise RuntimeError("Ralf gegen sieben mit falscher Teamverteilung")
         if not lib.epc_mass_view(room.core.buf, Server.LIMIT):
             raise RuntimeError("Fehlendes Acht-Spieler-Bild")
+        base = lib.epc_mass_view(room.core.buf, Server.LIMIT)
+        legacy = room.core.buf.raw[:base]
+        extended = lib.epc_mass_view_ex(room.core.buf, Server.LIMIT)
+        if extended != base+35 or room.core.buf.raw[:base] != legacy or room.core.buf.raw[base:base+3] != bytes((168,2,5)):
+            raise RuntimeError("Versionskennung oder Altformat im Großkampf")
     args.modus = 2
     room.core.lobby(args)
     print("Alle acht Varianten im Großkampf mit acht Plätzen und Eingabe-Rollback simuliert")
@@ -243,6 +248,11 @@ async def mass_probe(root, args, cert, pin):
             if (await receive(r,b"P"))[1] != i+48:
                 raise RuntimeError(f"Platz {i} nicht zugewiesen")
             if i in Server.MASS:
+                if i == 0:
+                    send(w, b"Q\0")
+                    if await receive(r, b"Q") != b"Q\0":
+                        raise RuntimeError("Erweiterung nicht bestaetigt")
+                    send(w, b"q\x08")
                 send(w,b"C"+bytes([92+Server.MASS.index(i)]))
                 send(w,b"A\x01")
             else:
@@ -280,8 +290,10 @@ async def mass_probe(root, args, cert, pin):
                 if data[2]:
                     if data[1:7]!=bytes((1,1,0,1,2,args.arena)) or len(data)<240:
                         raise RuntimeError("Ungültiges Großkampf-Netzbild")
-                    break
-        await asyncio.gather(*(watch(r) for r,w in clients.values()))
+                    return len(data)
+        lengths = await asyncio.gather(*(watch(r) for r,w in clients.values()))
+        if lengths[0] != lengths[1]+35 or len(set(lengths[1:])) != 1:
+            raise RuntimeError("Unterschiedliche Formate bei aktiven Teilnehmern und Zuschauern")
         send(clients[4][1], b"V"+bytes(320))
         if (await receive(clients[31][0],b"V")) != b"V"+bytes(320)+bytes([4]):
             raise RuntimeError("Zuschauerkanal fehlerhaft")

@@ -1,0 +1,90 @@
+#pragma once
+namespace finder {
+template<class Check,class Snap>
+void verify(Check check,Snap snap){
+    fs::path dir="Navigation-Probe";
+    std::error_code ec;
+    fs::create_directories(dir,ec);
+    fs::remove(dir/"Spielzentrale.txt",ec);
+    auto previous=user;auto priorPath=location;
+    auto oldOptions=opt;
+    auto oldPacks=hub::mods::packs;
+    auto savedPortal=portal::visible;
+    auto oldProfile=saveFile;
+    int oldFav[3];std::copy_n(hub::campus::fav,3,oldFav);
+    saveFile=dir/"Stempelpass.txt";
+    std::ofstream(dir/"Favoriten.txt")<<"29 1 98";
+    load(dir);
+    check(user.stars.size()==3&&!user.use,"Navigation Migration und klassischer Start");
+    portal::enter();command(SDLK_F1);
+    check(shown&&!hits.empty()&&catalog[hits[0]].route==portal::tutorial,"Navigation F1 Kampftutorial zuerst");
+    bool complete=true;
+    for(int i=0;i<100;i++){
+        for(Type k:{Mode,Character,Arena})complete&=findKey(keyFor(k,i))>=0;
+        if(i<56&&i!=20)complete&=findKey(keyFor(Menu,i))>=0;
+    }
+    check(complete&&findKey(keyFor(Menu,20))<0,"Navigation 300 Ziele und 55 sichere Menüpunkte");
+    snap("Spielzentrale.png");
+    auto search=[](string s){key(SDLK_DELETE);text(s);};
+    auto contains=[](Type kind,int n){return std::find(hits.begin(),hits.end(),findKey(keyFor(kind,n)))!=hits.end();};
+    search("Kaffee");snap("Suche-Kaffee.png");
+    bool priorLanguage=language::english;
+    auto priorFont=typeScale;
+    language::english=true;typeScale=3;build();filter();
+    snap("Navigation-English.png");
+    key(SDLK_F5);snap("Navigation-Keyboard.png");key(SDLK_ESCAPE);
+    typeScale=priorFont;language::english=priorLanguage;build();filter();
+    check(contains(Character,0)&&contains(Mode,34)&&contains(Mode,81)&&contains(Company,8)&&contains(Company,4),"Navigation Kaffee über Bereiche");
+    search("Büro");auto ids=hits;search("Buero");bool same=ids==hits;search("Buro");
+    check(!ids.empty()&&same&&hits==ids&&fold("GROß")=="gross","Navigation Umlaute und Eszett");
+    search("100");check(hits.size()==3&&contains(Character,99)&&contains(Mode,99)&&contains(Arena,99),"Navigation Nummer 100");
+    search("Arena");check(contains(Arena,0)&&contains(Arena,99),"Navigation Arena");
+    search("Mod");check(contains(Menu,26),"Navigation Mod");
+    search("Feierabend-Royale");
+    check(contains(Mode,29)&&contains(Mode,80)&&catalog[findKey(keyFor(Mode,29))].detail!=catalog[findKey(keyFor(Mode,80))].detail,"Navigation doppelte Namen");
+    search("UnfindbarXYZä");command(SDLK_BACKSPACE);command(SDLK_RETURN);
+    check(shown&&hits.empty()&&query=="UnfindbarXYZ","Navigation leere Trefferliste und UTF-8-Korrektur");
+    key(SDLK_DELETE);command(SDLK_M);command(SDLK_V);text("ADMIN");check(shown&&!hub::panel&&query=="ADMIN","Navigation keine Kürzel im Text");
+    key(SDLK_DELETE);key(button(SDL_GAMEPAD_BUTTON_WEST));cell=0;key(button(SDL_GAMEPAD_BUTTON_SOUTH));key(button(SDL_GAMEPAD_BUTTON_EAST));
+    check(query=="A"&&!keyboard&&shown,"Navigation Bildschirmtastatur");
+    search("Firma leiten");check(!hits.empty()&&catalog[hits.front()].route==43,"Navigation Firma leiten");
+    int priorSelection=hub::selection;
+    int priorSide=hub::firm::side;
+    key(SDLK_RETURN);
+    check(hub::panel==44&&scene==Lobby,"Navigation Firmenleitung direkt");
+    hub::panel=0;portal::enter();resume();
+    hub::selection=priorSelection;hub::firm::side=priorSide;
+    search("sportmanager");check(!hits.empty()&&catalog[hits.front()].route==52,"Navigation Sportmanager");
+    search("Arena");key(SDLK_PAGEDOWN);key(SDLK_PAGEDOWN);
+    int prior=pos,scroll=top;auto selected=catalog[hits[pos]];
+    key(SDLK_F2);key(SDLK_RETURN);
+    check(!shown&&opt.stage==selected.route,"Navigation Arena ohne Matchstart");
+    portal::enter();resume();
+    check(shown&&pos==prior&&top==scroll&&query=="Arena","Navigation Suchkontext nach Rückkehr");
+    key(SDLK_F3);key(SDLK_F8);key(SDLK_F4);close(false);
+    load(dir);
+    check(user.stars.size()==4&&user.use&&user.stars[1]==keyFor(Mode,29)&&has(user.recent,selected.id),"Navigation Favoriten sortiert und Neustart");
+    std::ifstream in(dir/"Favoriten.txt");string line;std::getline(in,line);
+    check(line=="29 1 98","Navigation Ursprungsdatei unverändert");
+    std::ofstream(dir/"Spielzentrale.txt",std::ios::app)<<"F 1.29\nF invalid\nF 1.999\nF mod:3:KRXmissing\n";
+    load(dir);tab(Stars);
+    check(user.stars.size()==5&&hits.size()==4,"Navigation fehlerhafte IDs und fehlender Mod");
+    load(dir/"Profil2");check(user.stars.empty()&&!user.use,"Navigation getrennte Profile");
+    load(dir);
+    user.setup.rules=oldOptions;user.setup.rules.stage=71;user.setup.seats[0]=1;user.setup.seats[1]=3;
+    save();load(dir);
+    check(user.setup.valid()&&user.setup.rules.stage==71&&user.setup.seats[1]==3,"Navigation letzte lokale Konfiguration");
+    portal::enter();::click(802,636,SDL_BUTTON_LEFT);
+    check(shown,"Navigation Mausklick im Hauptmenü");
+    command(SDLK_RETURN);
+    check(portal::device&&!shown&&!portal::testing,"Navigation Grundkurs Gerätewahl");
+    command(SDLK_ESCAPE);resume();
+    check(shown&&portal::device==0,"Navigation Rückkehr nach Gerätewahl");
+    command(SDLK_ESCAPE);portal::dispatch(48);
+    hub::campus::searchText("Büroä");command(SDLK_BACKSPACE);
+    check(hub::panel==49&&hub::campus::query=="Büro","Navigation alte Suche Rücktaste vor Menüaktion");
+    finder::focus(false);hub::panel=0;hub::selection=priorSelection;hub::firm::side=priorSide;
+    opt=oldOptions;user=previous;location=priorPath;saveFile=oldProfile;portal::visible=savedPortal;hub::mods::packs=oldPacks;
+    std::copy_n(oldFav,3,hub::campus::fav);hits.clear();catalog.clear();
+}
+}

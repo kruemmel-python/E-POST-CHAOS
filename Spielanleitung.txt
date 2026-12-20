@@ -8,7 +8,15 @@ PDF ab Seite 355   Wegweiser und praktische Anleitungen
 PDF ab Seite 436   Personen A bis Z, danach Einzelprofile ab Seite 441
 PDF ab Seite 541   Spielmodi, Arenen ab 551 und Campusorte ab 561
 
-PDF ab Seite 643   Tasten belegen, Eingaben testen und alle 12 Stationen
+PDF ab Seite 643   Tasten belegen, Eingaben testen und Grundkurs
+PDF ab Seite 658   Aufbaukurs, Übungsauswahl und Fortschritt
+PDF ab Seite 671   Eingabepuffer, Kampfzeichen und Großkampf
+PDF ab Seite 674   Spielzentrale, Volltextsuche und Favoriten
+
+SPIELZENTRALE   /   F1 im Hauptmenü oder rechter Stick
+Tippe einen Begriff oder öffne mit F5 oder X die Bildschirmtastatur.
+F2 oder Y setzt den Stern. F3 oder der rechte Stick öffnet die Favoriten.
+Mit F4 oder Start wählst du die Startansicht für dein Profil.
 
 KAMPFTUTORIAL   /   Spielen → Kampftutorial
 Wähle mit Links und Rechts Tastatur 1, Tastatur 2 oder einen verbundenen
@@ -25,6 +33,11 @@ laufende Eingabe ab. Esc oder B verwirft den ungespeicherten Entwurf.
 F3 oder X öffnet in der Geräteauswahl den Eingabetest. Drücke einzelne
 Tasten oder Kombinationen und beobachte die sieben Aktionsfelder.
 Esc oder Back führt zurück. Enter oder A startet jetzt den Kurs.
+
+F4 oder LB setzt fort. F5 oder RB öffnet die Übungsauswahl. F6 oder ein
+Druck auf den linken Stick beginnt den Aufbaukurs. Der Kurs ist freiwillig.
+Unter F12 stellt F4 den lokalen Puffer von 0 bis 8 ein. F5 schaltet die
+Kampfhilfe um. F6 zeigt im freien Training die Eingabe an. Mit F2 speichern.
 
 Laufe erst links, dann rechts zur Linie. Springe, lass los und drücke in der
 Luft erneut für den Doppelsprung. Triff Torsten mit einem Schlag. Halte den
@@ -570,6 +583,10 @@ Die Zahlen verweisen auf die Seiten der bebilderten Ausgabe.
 416   Warum zählt der Sieg nicht?
 432   Wie spiele ich zu acht?
 435   Wo ist mein Spielstand?
+658   Aufbaukurs
+671   Eingabepuffer
+673   Schild im Großkampf
+674   Spielzentrale
 
 SPORT
 
@@ -1366,8 +1383,8 @@ lösen dich. Deine Belegung findest du unter F12.
 419   KONTER UND RETTUNG
 Moderne Steuerung  /  Angriff, Block und Ladeschlag kombinieren
 
-1. Blocke unmittelbar vor dem Treffer und drücke Angriff für den Konter.
-Block und Ladeschlag können Geschosse reflektieren.
+1. Blocke kurz vor dem Treffer, löse den Block und drücke Angriff für den
+Konter. Halte Block und Ladeschlag zum Reflektieren.
 2. Bei Betäubung drücke Block, Ladeschlag und Angriff. Das verbraucht 30
 Energie und braucht fünf Sekunden Erholung.
 3. Für eine Partnerrettung drücke Block, Ladeschlag und Spezial. Ralf und
@@ -3231,7 +3248,7 @@ aktuellen Firma. Eine vorherige Profilsicherung ist sinnvoll.
 Das Ziel steht unter der Liste. Bei einem Wechsel bleiben Käufe und Schulden
 erhalten. Der Sanierer übernimmt 100.000 € zusätzliche Schulden.
 Gemeinsame Geschäftsführung benötigt Online/Vorstand.py. Hinweise stehen in
-docs/Vorstand.md.
+docs/Vorstand160.md.
 629   Mini-Spiele
 Wähle ein Spiel und starte mit Enter oder delegiere mit F6. Die nächsten
 Übungsseiten erklären alle zehn Aufgaben.
@@ -3438,3 +3455,149 @@ Treibe Torsten mit kurzen Treffern zum Rand. Blocke seinen Gegenschlag und nutze
 Dein erster Feierabend
 Befördere Torsten aus dem Feld und bleib selbst im Spiel. Bei einer Niederlage kannst du es erneut versuchen. Nach dem Sieg geht es zum Schichtplan.
 Tab oder Back überspringt eine Station. Erster Arbeitstag bleibt als eigener Kurs mit getrenntem Fortschritt erhalten.
+
+AUFBAUKURS, KAMPFHILFEN UND SPIELZENTRALE   /   658–675
+
+658   Dein Trainingsplan
+Spielen / Kampftutorial / Übung wählen
+Direkt einsteigen
+Enter oder A beginnt bei Station 1. F4 oder LB setzt den Kurs fort. F5 oder RB öffnet die Liste. Wähle eine Station mit den Pfeilen und bestätige mit Enter oder A.
+Üben ohne Zeitdruck
+F6 oder ein Druck auf den linken Stick startet den Aufbaukurs. Offen, übersprungen und bestanden werden pro Profil getrennt gespeichert. Tab oder Back zählt nie als Erfolg.
+Du behältst deine Abzeichen beim Neustart des Kurses. Der Erste Arbeitstag mit acht Stationen hat seinen eigenen Lernstand.
+
+659   Perfekter Block
+13 / 24    •    Block im letzten Moment    /    Standard S oder B
+Den Schlag lesen
+Torsten steht schon vor dir. Bleib stehen und lass ihn ausholen. Drücke erst direkt vor dem Treffer Block.
+Das Zeitfenster treffen
+Die ersten drei Blockschritte können einen perfekten Block auslösen. Hast du schon früher geschützt, fängst du den Schlag zwar ab, bestehst diese Übung aber noch nicht.
+Der Zähler zeigt das kurze Konterfenster. Lass die Taste danach wieder los. Der Betriebsrat zählt keine Dauerpausen.
+
+660   Konter
+14 / 24    •    Block lösen, dann Angriff    /    S lösen und F drücken
+Erst abwehren
+Fange den angekündigten Schlag mit einem perfekten Block ab. Lass den Block sofort los. Bleib in Reichweite und schau Torsten an.
+Riposte treffen
+Drücke Angriff, solange das Konterfenster offen ist. Auf dem Controller lässt du B los und drückst X. Erst ein Treffer mit der Riposte zählt.
+Hältst du den Block weiter und drückst Angriff, wirfst du den Gegner. Das ist eine eigene Technik.
+
+661   Perfekt ausweichen
+15 / 24    •    Block und Richtung    /    S und D oder B und rechts
+Den Moment abpassen
+Beginne die Rolle erst unmittelbar vor dem Treffer. Blocke am Boden und drücke die Richtung zum Gegner, während er zuschlägt.
+Durch den Schlag rollen
+Torstens Treffer muss in die erste Phase deiner Rolle fallen. Eine Rolle ohne Kontakt genügt nicht. Trifft er dich am Ende der Rolle, warst du zu früh.
+Halte den Stick zunächst in der Mitte. Starte die Rolle erst mit dem Signal der Übung.
+
+662   Angriff aus der Rolle
+16 / 24    •    Rollen, dann Angriff    /    S und D, anschließend F
+Anlauf nehmen
+Starte eine Rolle nach rechts. Lass den Block los und drücke erst nach Beginn der Rolle Angriff.
+Den Abstand nutzen
+Der Angriff ist in der späten Rollphase möglich. Drücke ihn, bevor Klaus wieder steht. Der Rollangriff muss Torsten treffen.
+Gleichzeitig Block und Angriff kann einen Wurf ergeben. Trenne den Beginn der Rolle und den Angriff.
+
+663   Richtung in der Luft
+17 / 24    •    Drei Treffer in drei vorbereiteten Flugsituationen
+Vorwärts und aufwärts
+Treffe in der ersten Situation mit Rechts und Angriff. Beim nächsten Versuch fordert das Spiel Sprung und Angriff gleichzeitig für den Aufwärtsschlag.
+Nach unten
+Drücke in der dritten Situation Block und Angriff, solange du noch in der Luft bist. Am Boden hätte diese Kombination eine andere Wirkung.
+Drücke die Kombinationen jeweils beim Flugbeginn. Die obere Anzeige nennt die nächste Richtung mit deinen eigenen Tasten.
+
+664   Luftkombination
+18 / 24    •    Rechts halten, Angriff zweimal einzeln drücken
+In der Luft treffen
+Lenke direkt nach rechts und drücke Angriff. Lass die Angriffstaste wieder los und folge Torsten weiter nach rechts.
+Den Treffer anschließen
+Drücke nach ungefähr einer Viertelsekunde erneut Angriff. Der Folgetreffer muss noch vor der Landung gelingen. Eine gehaltene Taste löst keinen zweiten Schlag aus.
+Der erste Treffer gelingt, der zweite geht daneben? Halte die Richtung beim Loslassen der Angriffstaste weiter fest.
+
+665   Griff lösen
+19 / 24    •    Sprung und Angriff    /    W und F oder A und X
+Auf den Griff warten
+Bleibe bei Torsten, bis er tatsächlich zugepackt hat. Ein Sprung vor dem Griff würde nur ausweichen.
+Vor dem Abwurf handeln
+Drücke Sprung und Angriff zusammen, während Torsten dich festhält. Dein Gegner lässt dich los und ist kurz benommen.
+Drücke beide Tasten neu. Wenn du bereits fliegst, kam die Eingabe zu spät.
+
+666   Geschoss zurückwerfen
+20 / 24    •    Block und Ladeschlag    /    S und H oder B und RB
+Flugbahn beobachten
+Bleibe stehen und warte, bis das Geschoss kurz vor Klaus ist. Halte Block und Ladeschlag gleichzeitig.
+Absender prüfen
+Das Geschoss muss die Richtung wechseln und zu deinem eigenen Geschoss werden. Nur abwehren reicht nicht. Die Übung verwendet ein reflektierbares Projektil.
+Öffnet sich kein Reflexionsfenster, versuche es näher am Einschlag und ohne Richtung.
+
+667   Kombobrecher
+21 / 24    •    Während der Betäubung    /    S, H und F oder B, RB und X
+Den Treffer zulassen
+Warte auf den Schlag. Sobald Klaus betäubt ist, drücke Block, Ladeschlag und Angriff gleichzeitig. Die Übung stellt die benötigte Energie bereit.
+Den Preis einplanen
+Die Befreiung verbraucht 30 Energie. Danach dauert es bei 60 aktiven Schritten pro Sekunde fünf Sekunden, bis die Technik wieder verfügbar ist.
+Die Befreiung ist für den Moment nach dem Treffer gedacht. Vorher blockierst du womöglich genau den Schlag, den du hier brauchst.
+
+668   Partner retten
+22 / 24    •    Teamrunde    /    Block, Ladeschlag und Spezial
+Hilfe am Rand
+Ein Teammitglied fällt links von der Plattform. Drücke bei LOS sofort S, H und G oder am Controller B, RB und Y. Die Rettung braucht einen erreichbaren Partner.
+Eigene Berufstricks beachten
+Torsten kann beschädigte Objekte reparieren. Ralf kann einen Compilerbefehl auslösen. Für ihre Partnerhilfe hältst du zusätzlich Angriff gedrückt.
+Warte nicht, bis der Partner unter dem Bildschirm verschwindet. Die Reichweite ist begrenzt.
+
+669   Teamfinale
+23 / 24    •    Teamrunde    /    Spezial bei zwei vollen Leisten
+Beim Partner bleiben
+Beide Teammitglieder beginnen mit voller Energie. Bleibe neben deinem Partner und drücke Spezial. Auf Tastatur 1 ist das G, am Controller Y.
+Gemeinsam auslösen
+Der vorbereitete Computerpartner zieht mit. Außerhalb der Reichweite oder mit nur einer vollen Leiste gelingt höchstens ein einzelnes Finale.
+In einer Runde mit zwei Menschen müssen beide im selben Spielschritt Spezial auslösen. Verabredet ein gemeinsames Signal.
+
+670   Abschlussprüfung
+24 / 24    •    Zwei verschiedene Techniken und ein Sieg
+Zwei Nachweise sammeln
+Treffe zum Beispiel mit einem geladenen Schlag und danach mit einem gerichteten Luftangriff. Die Anzeige zählt unterschiedliche Techniken. Zweimal dieselbe genügt nicht.
+Das Duell gewinnen
+Behalte die Prozentwerte im Blick und befördere Torsten von der Bühne. Erst der Sieg mit zwei nachgewiesenen Techniken bringt das Abzeichen.
+Du kannst jede Übung einzeln wiederholen. Wer erst einmal nur spielen will, kann sofort ins Schnellspiel wechseln.
+
+671   Eingabepuffer
+F12 / Tastenbelegung / F4 oder LB
+Das Fenster einstellen
+F4 oder LB schaltet durch 0 bis 8. Mit F2 oder Start speicherst du. Bei 0 bleibt der Puffer aus. Die Vorgabe 5 entspricht bei 60 aktiven Schritten pro Sekunde rund 83 Millisekunden.
+Etwas früher drücken
+Eine sofort erlaubte Aktion startet direkt. Ist der Schlag noch kurz gesperrt, darf er bis einschließlich des fünften Folgeschritts starten. Ein neuer Befehl ersetzt den alten.
+Online entscheidet der Host. Neue Hosts verwenden fünf Schritte. Ein älterer Host bestätigt diese Funktion nicht.
+
+672   Die Kampfzeichen
+F12 / F5 oder RB für die Kampfhilfe / F6 oder X für Trainingseingaben
+Schutz einschätzen
+Neun Segmente zeigen deine Schildreserve. Ein Ausrufezeichen warnt vor dem Bruch. BRUCH mit Zahl zeigt die Sperre. Eine helle Kontur kennzeichnet den kurzen Trefferschutz.
+Bereit für die nächste Aktion
+Die Anzeige zeigt die verfügbaren Sprünge. Ein Plus steht für die Rettung am Rand. Im freien Training kannst du die letzte Eingabe und den Grund eines Fehlschlags einblenden.
+Schalte die Kampfhilfe mit F5 oder RB aus, wenn du die kompakte Ansicht bevorzugst. F2 oder Start übernimmt deine Wahl.
+
+673   Großkampf zu acht
+Studio / Großkampf / R wechselt die Regel
+Schutz einteilen
+Der Schild hält höchstens 42 aktive Schritte. Ein Treffer kostet sieben weitere Einheiten. Nach dem Bruch bleiben 30 Schritte ohne Schutz. Lass Block mindestens einmal los. Du kannst dich weiter bewegen.
+Block mit Wurf knacken
+Stelle dich direkt vor einen Gegner, sieh ihn an und drücke Block und Angriff. Verbündete und geschützte Figuren sind keine Ziele. Ohne Ziel bleibt der Block bestehen.
+Spezial benötigt 50 Energie. Reicht die Energie nicht, löst die sofort mögliche Aktion einen normalen Schlag aus.
+
+674   Spielzentrale
+Hauptmenü / F1 oder rechter Stick / Im Kampf bleibt F1 die Hilfe
+Acht Bereiche
+Wechsle mit Links und Rechts die Bereiche. Unter Firma und Wirtschaft findest du die Firmenleitung. Unter Party und Sport erreichst du den Sportmanager. F4 oder Start wählt die Startansicht für dein Profil.
+Deine Favoriten
+F2 oder Y setzt und entfernt den Stern. F3 oder der rechte Stick öffnet die Liste. Mit F7 und F8 oder den Schultertasten änderst du die Reihenfolge.
+Der Verlauf zeigt die letzten Ziele. Prüfe bei der letzten Konfiguration im Schichtplan, ob deine Geräte angeschlossen sind.
+
+675   Suche und Treffer
+Tippen oder F5 / X für die Bildschirmtastatur
+Finde den Kaffee
+Tippe Kaffee für Klaus, Spielmodi und Firmenfunktionen. Büro, Buero und Buro liefern dieselben Treffer. Bei gleichnamigen Modi helfen die Nummer und die Beschreibung.
+Korrigieren und öffnen
+Rücktaste löscht ein Zeichen. Entf leert das Feld. Auf der Bildschirmtastatur löscht der linke Stick ein Zeichen. Mit B schließt du die Tastatur. Enter oder A öffnet das Ziel.
+Beim Zurückkehren bleibt deine Suche erhalten. Mit Esc oder B verlässt du die Spielzentrale.

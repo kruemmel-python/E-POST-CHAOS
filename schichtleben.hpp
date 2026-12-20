@@ -192,11 +192,19 @@ void senses(float delta){
 int& picked(){return searchTab==0?opt.rule:searchTab==1?slot[0]:opt.stage;}
 string itemName(int k){return searchTab==0?rules[k]:searchTab==1?roles[k].name:stages[k];}
 bool matches(int k){
-    auto lower=[](string s){for(char& c:s)if(c>='A'&&c<='Z')c+='a'-'A';return s;};
-    return lower(itemName(k)).find(lower(query))!=string::npos;
+    return finder::fold(itemName(k)+" "+language::translate(itemName(k))).find(finder::fold(query))!=string::npos||query==to_string(k+1);
 }
 void choose(int dir){
     for(int i=0;i<100;i++){selection=(selection+100+dir)%100;if(matches(selection))return;}
+}
+void searchText(string s,bool erase=false){
+    if(erase){
+        if(query.empty())return;
+        size_t i=query.size()-1;
+        while(i&&(query[i]&192)==128)--i;
+        query.resize(i);
+    }else if(query.size()+s.size()<=80)query+=s;
+    if(!matches(selection))choose(1);
 }
 void extraOpen(int n){
     board::close();
@@ -204,7 +212,7 @@ void extraOpen(int n){
     if(n==43||n==47)selection=card.pic;
     if(n==45)speed=10;
     if(n==48){channel=0;find(100);}
-    if(n==49){searchTab=0;query.clear();selection=picked();}
+    if(n==49){searchTab=0;query.clear();selection=picked();finder::focus(true);}
 }
 void extraKey(SDL_Keycode k,int h,int v){
     if(board::open){board::key(k,h,v);return;}
@@ -245,24 +253,28 @@ void extraKey(SDL_Keycode k,int h,int v){
         if(v)choose(v);
         if(k==SDLK_DELETE){query.clear();return;}
         if(k==SDLK_F2){
-            fav[searchTab]=selection;std::ofstream f(saveFile.parent_path()/"Favoriten.txt");
-            for(int j:fav)f<<j<<" ";
+            if(!matches(selection))return;
+            fav[searchTab]=selection;finder::legacy(searchTab,selection);
             note="Favorit gespeichert";return;
         }
         if(k==SDLK_F3&&fav[searchTab]>=0){selection=fav[searchTab];query.clear();return;}
-        if(k>=SDLK_A&&k<=SDLK_Z&&query.size()<20){
-            string prior=query;query+=char('A'+k-SDLK_A);
-            if(!matches(selection))choose(1);
-            if(!matches(selection)){query=prior;note="Kein weiterer Treffer";}
-        }
         if(k==SDLK_RETURN||k==SDLK_F6){
+            if(!matches(selection))return;
             picked()=selection;query.clear();
-            if(k==SDLK_F6){panel=0;startMatch(false,true);}
+            if(k==SDLK_F6){finder::focus(false);panel=0;startMatch(false,true);}
             else{searchTab=(searchTab+1)%3;selection=picked();}
         }
     }
 }
 void extraClick(float u,float v,int b){
+    if(panel==49&&u>=86&&u<706&&v>=180&&v<556){
+        int requested=int(v-180)/47;
+        for(int i=0;i<100;i++){
+            int j=(selection+i)%100;
+            if(matches(j)&&!requested--){selection=j;extraKey(b==SDL_BUTTON_RIGHT?SDLK_F2:SDLK_RETURN,0,0);break;}
+        }
+        return;
+    }
     if(board::open){board::click(u,v,b);return;}
     if((panel==44||panel==45||panel==48)&&v>657&&u<400){board::show();return;}
     if(panel==44&&v>=147&&v<557){selection=int((v-147)/41);manage(selection,b==SDL_BUTTON_RIGHT?-1:1);return;}

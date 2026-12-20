@@ -85,6 +85,8 @@ def page(ch,title,tag='',dark=False):
  if 181<=n<=196 or 251<=n<=270:
   dest=441+(64+n-181 if n<=196 else 80+n-251)
   txt('PERSONALAKTE   /   '+str(dest)+' >',454,12,11,'H',D,None,'r');link(dest,280,8,178,24)
+ elif n>658:
+  txt('AUFBAUKURS   /   658  >',454,13,10,'H',D,None,'r');link(658,282,8,178,24)
  elif n in (33,35,36,39) or n>643:
   txt('KAMPFTUTORIAL   /   643  >',454,13,10,'H',D,None,'r');link(643,282,8,178,24)
  elif n!=225:txt('E-POST CHAOS   /   1.6.0',454,13,10.5,'M',ink,None,'r')
@@ -93,7 +95,7 @@ def page(ch,title,tag='',dark=False):
  box(24,640,432,1.3,ink)
  txt('INHALT',26,651,10,'H',ink);link(2,20,643,70,30)
  if n>2:txt('<  ZURÜCK',130,651,10,'B',ink);link(n-1,116,643,90,30)
- if n<657:txt('WEITER  >',266,651,10,'B',ink);link(n+1,254,643,90,30)
+ if n<675:txt('WEITER  >',266,651,10,'B',ink);link(n+1,254,643,90,30)
  sl(396,642,52,37,Y);txt('%02d'%n,425,648,19,'T',K,None,'c')
 def word(s,x,y,z,q):
  for off,col in ((-5,K),(0,q)):
@@ -121,8 +123,9 @@ for i,(num,name) in enumerate([(3,'Schnellstart'),(4,'Plätze & Figuren'),(5,'Ka
  jump(name,num,x,y,207)
 
 jump('Firma',52,26,555,105);jump('Studio',74,141,555,94);jump('Nacht',116,242,555,99);jump('Konzern',611,351,555,104)
-jump('Kampftutorial und Eingabetest',643,26,588,259)
-jump('Suchen & Register',355,294,588,162)
+jump('Grundkurs',643,26,588,135)
+jump('Aufbaukurs',658,170,588,135)
+jump('Register',355,314,588,142)
 page('01   /   Schichtbeginn','Die erste Runde','In unter einer Minute vom Desktop ans Förderband.')
 shot('hud',y=115)
 row(1,379,'Alles auspacken','Entpacke das gesamte Archiv in einen Ordner. Lass alle DLLs dort liegen und starte EPostChaos.exe.')
@@ -1099,9 +1102,13 @@ directory=[
  ('Wie teste ich die KI?',414,'Zwei Testduelle im Control Center'),
  ('Warum zählt der Sieg nicht?',416,'Voraussetzungen für Personalaufgaben'),
  ('Wie spiele ich zu acht?',432,'Großkampf einrichten'),
- ('Wo ist mein Spielstand?',435,'Profil und Wiederverbindung')]
+ ('Wo ist mein Spielstand?',435,'Profil und Wiederverbindung'),
+ ('Aufbaukurs',658,'Stationen 13 bis 24'),
+ ('Eingabepuffer',671,'Timing und Kampfzeichen'),
+ ('Schild im Großkampf',673,'Block, Wurf und Energie'),
+ ('Spielzentrale',674,'Suche, Verlauf und Favoriten')]
 for j,(title,num,sub) in enumerate(directory):
- entry(title,num,25+219*(j%2),109+60*(j//2),211,sub,53)
+ entry(title,num,25+219*(j%2),105+49*(j//2),211,sub,45)
 nav()
 plain=['PRAXISHANDBUCH UND REGISTER','Die Zahlen verweisen auf die Seiten der bebilderten Ausgabe.','']
 plain.extend(f'{num:3}   {title}' for title,num,_ in directory)
@@ -1312,7 +1319,18 @@ for title,keyname,tag,h1,s1,h2,s2,tip in course_pages:
  note(tip,549,78)
  plain.extend(['',str(n)+'   '+title,tag,h1,s1,h2,s2,tip])
 assert n==657,n
+more=[line.split('|') for line in (root/'Handbuch/kampf.txt').read_text('utf-8-sig').splitlines() if line]
+assert len(more)==18
+plain.extend(['','AUFBAUKURS, KAMPFHILFEN UND SPIELZENTRALE   /   658–675'])
+for title,keyname,tag,h1,s1,h2,s2,tip in more:
+ page('Aufbaukurs' if n<670 else 'Kampfhilfen' if n<673 else 'Spielzentrale',title,tag)
+ shot(keyname,y=111)
+ row(1,367,h1,s1,4)
+ row(2,458,h2,s2,4)
+ note(tip,549,78)
+ plain.extend(['',str(n)+'   '+title,tag,h1,s1,h2,s2,tip])
+assert n==675,n
 
-prefix=(root/'Spielanleitung.txt').read_text('utf8').split('\nPRAXISHANDBUCH UND REGISTER\n',1)[0].rstrip()
+prefix=(root/'Handbuch/Einstieg.txt').read_text('utf8').split('\nPRAXISHANDBUCH UND REGISTER\n',1)[0].rstrip()
 (out.parent/'Spielanleitung.txt').write_bytes((prefix+'\n\n'+'\n'.join(plain)+'\n').encode('utf8'))
 c.save()

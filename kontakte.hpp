@@ -62,6 +62,7 @@ void resolveContacts(){
         // discard the credited player event when both land in this tick.
         desk::sheet.cause[i]={};
         bool guarded=blocked>0;
+        f.intent={};
         f.lastLoss=damage;f.lastLossTick=frame;
         f.stress=min(999,f.stress+damage);
         int sx=0,up=0,peak=0,best=0,owner=-1,drag=-1;bool spike=false;

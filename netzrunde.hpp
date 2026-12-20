@@ -134,14 +134,14 @@ void syncFleet(){
     fleetLive[hostIndex]=true;
     for(auto& x:peers)if(x.id>0&&!audience(x.id))fleetLive[indexOf(x.id)]=true;
 }
-string largeView(){
+string largeView(bool extended=true){
     Writer w;w.byte('J');w.byte(large);w.byte(gross::active());w.byte(hostIndex);w.byte(dedicated);w.byte(opt.rule);w.byte(opt.stage);w.byte(lateEntry);
     for(int i=0;i<8;i++){
         int id=networkId(i);
         w.byte(fleetLive[i]);w.byte(fleetRole[i]);w.byte(badge[id].afk);w.byte(fleetTeam[i]+1);
         if(i>=4){w.text(badge[id].name);w.byte(badge[id].group);w.word(members.rtt[id]);w.word(badge[id].jitter);}
     }
-    if(gross::active())gross::write(w);
+    if(gross::active())gross::write(w,extended,false);
     return w.data;
 }
 bool receiveLarge(const string& packet){
@@ -172,8 +172,8 @@ bool receiveLarge(const string& packet){
     return true;
 }
 void sendFleet(){
-    auto view=largeView();
-    for(auto& x:peers)if(x.id>0&&x.output.empty())x.write(view);
+    const auto view=largeView(),legacy=largeView(false);
+    for(auto& x:peers)if(x.id>0&&x.output.empty())x.write(x.combat&&!audience(x.id)?view:legacy);
 }
 void stopLarge(){
     if(host()){
@@ -192,6 +192,7 @@ void startLarge(){
 void runLarge(Keys local){
     const auto now=SDL_GetTicks();Keys actions[8]{};
     actions[hostIndex]=panel?Keys{}:local;
+    if(panel)gross::cancel(hostIndex);
     syncFleet();
     if(humanAction(actions[hostIndex]))newMatchAt=now;
     badge[0].afk=afkEnabled&&now-newMatchAt>=idleTime;

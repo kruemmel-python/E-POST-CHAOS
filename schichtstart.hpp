@@ -1,4 +1,5 @@
 #pragma once
+#include "kursprofil.hpp"
 Keys readControls(int m);
 namespace portal {
 bool visible=false,enabled=false,retro=false;
@@ -11,14 +12,15 @@ int rows(){return count+(tab==0);}
 int pitch(){return tab?54:48;}
 int selection(){return tab?tab*count+pick:pick?pick-1:tutorial;}
 int device=0;
-bool testing=false;
+bool testing=false,choosing=false;
+int station=0;
 void editControls(){
     bindings::open();
     bindings::col=device>=4?2:device-1;
     bindings::row=device>=4?2:0;
 }
 bool available(int m){return m==1||m==2||(m>=4&&m<=7&&pads[m-4]);}
-string deviceName(int m){return (m>=4?"Controller ":"Tastatur ")+to_string(m>=4?m-3:m);}
+string deviceName(int m){return (m>=4?"Controller ":language::english?"Keyboard ":"Tastatur ")+to_string(m>=4?m-3:m);}
 void cycleDevice(int dir){
     do{device=(device+dir+8)%8;}while(!available(device));
 }
@@ -70,12 +72,18 @@ void point(float x,float y,bool press){
     if(device){
         if(press){
             if(testing){if(y>=539&&y<600&&x>=430&&x<850)testing=false;return;}
-            if(y>=448&&y<510&&x>=465&&x<815)dispatch(tutorial);
+            if(choosing){
+                if(y>=108&&y<636&&x>=76&&x<1204){station=int(y-108)/44+12*(x>=640);dispatch(tutorial);}
+                else if(y>=637)choosing=false;
+                return;
+            }
+            if(y>=448&&y<501&&x>=292&&x<=988){station=x<640?0:course::history.last;dispatch(tutorial);}
+            else if(y>=510&&y<563&&x>=292&&x<=988){if(x<640){choosing=true;station=course::history.last;}else{station=12;dispatch(tutorial);}}
             else if(y>=223&&y<290&&x>=292&&x<988)cycleDevice(x<640?-1:1);
             else if(y>=328&&y<391&&x>=292&&x<988){
                 if(x<640)editControls();else testing=true;
             }
-            else if(y>=539&&y<600&&x>=430&&x<850)device=0;
+            else if(y>=563&&y<610&&x>=430&&x<850)device=0;
         }
         return;
     }
@@ -96,12 +104,21 @@ void point(float x,float y,bool press){
 void key(SDL_Keycode k){
     if(device){
         if(testing){if(k==SDLK_ESCAPE)testing=false;return;}
-        if(k==SDLK_F12)editControls();
+        if(choosing){
+            if(k==SDLK_ESCAPE||k==SDLK_BACKSPACE)choosing=false;
+            if(k==SDLK_UP||k==SDLK_DOWN)station=(station+(k==SDLK_UP?23:1))%24;
+            if(k==SDLK_LEFT||k==SDLK_RIGHT)station=(station+12)%24;
+            if(k==SDLK_RETURN||k==SDLK_SPACE)dispatch(tutorial);
+            return;
+        }
+        if(k==SDLK_F5){choosing=true;station=course::history.last;}
+        else if(k==SDLK_F4||k==SDLK_F6){station=k==SDLK_F4?course::history.last:12;dispatch(tutorial);}
+        else if(k==SDLK_F12)editControls();
         else if(k==SDLK_F3)testing=true;
         else if(k==SDLK_ESCAPE||k==SDLK_BACKSPACE)device=0;
         else if(k==SDLK_LEFT||k==SDLK_UP)cycleDevice(-1);
         else if(k==SDLK_RIGHT||k==SDLK_DOWN)cycleDevice(1);
-        else if(k==SDLK_RETURN||k==SDLK_SPACE)dispatch(tutorial);
+        else if(k==SDLK_RETURN||k==SDLK_SPACE){station=0;dispatch(tutorial);}
         return;
     }
     entered=t;if(special(k))return;
@@ -218,12 +235,32 @@ void draw(){
         stripe(625,266,605,91,ink);label(caption,927,310,24,gold,1,0,551);
     }
     label("F10   Rundgang",904,690,18,gold,1);
+    box(610,628,630,31,0x263850);
+    label(language::english?"F1 / RS   Game hub and search":"F1 / RS   Spielzentrale & Suche",925,643,18,gold,1);
     label("E-POST   /   1.6.0",1167,690,18,mint,1);
     if(device){
         box(0,0,1280,720,ink,205);
+        bool en=language::english;
+        if(choosing){
+            box(52,30,1176,662,sky);
+            for(int col=0;col<2;++col){
+                int left=76+col*564;
+                label(col?(en?"Advanced":"Aufbaukurs"):(en?"Basics":"Grundkurs"),left+276,69,28,gold,1);
+                for(int j=0;j<12;++j){
+                    int id=col*12+j,status=course::history.result[id],y=108+44*j;
+                    bool hot=station==id;
+                    box(left,y,552,39,hot?gold:ink);
+                    label(to_string(id+1),left+25,y+19,18,hot?ink:gold,1);
+                    label(courseName(course::path[id]),left+207,y+19,20,hot?ink:milk,1,0,305);
+                    label(status==2?(en?"Passed":"Bestanden"):status==1?(en?"Skipped":"Übersprungen"):(en?"Open":"Offen"),left+455,y+19,17,hot?ink:status==2?mint:pale,1,0,170);
+                }
+            }
+            label(en?"Enter / A   Play     Esc / B   Back":"Enter / A   Üben     Esc / B   Zurück",640,662,22,milk,1);
+            return;
+        }
         stripe(250,91,780,528,sky);
-        label(testing?"Steuerung testen":"Kampftutorial",640,138,40,gold,1);
-        label(testing?"Drücke deine Tasten. Aktive Aktionen leuchten auf.":"Wähle deine Steuerung für die Übungen",640,190,22,milk,1);
+        label(en?(testing?"Test controls":"Combat tutorial"):testing?"Steuerung testen":"Kampftutorial",640,138,40,gold,1);
+        label(en?(testing?"Press your buttons to highlight the actions.":"Choose a device for the course."):testing?"Drücke deine Tasten. Aktive Aktionen leuchten auf.":"Wähle deine Steuerung für die Übungen",640,190,22,milk,1);
         stripe(292,223,696,67,ink);
         string name=deviceName(device)+(available(device)?"":" (getrennt)");
         label(testing?name:"‹      "+name+"      ›",640,256,29,mint,1);
@@ -236,15 +273,20 @@ void draw(){
                 label(bindings::actions[j],x+84,y+24,18,pressed[j]?ink:pale,1,0,156);
                 label(actionName(device,j),x+84,y+63,24,pressed[j]?ink:gold,1,0,156);
             }
-            label("Esc / Back   Zurück zur Auswahl",640,569,21,milk,1);
+            label(en?"Esc / Back   Back to selection":"Esc / Back   Zurück zur Auswahl",640,569,21,milk,1);
         }else{
             stripe(292,328,338,63,ink);stripe(650,328,338,63,ink);
-            label("F12 / Y   Tastenbelegung",461,359,22,gold,1);
-            label("F3 / X   Steuerung testen",819,359,22,gold,1);
+            label(en?"F12 / Y   Bindings":"F12 / Y   Tastenbelegung",461,359,22,gold,1);
+            label(en?"F3 / X   Test controls":"F3 / X   Steuerung testen",819,359,22,gold,1);
             if(t<until)label(notice,640,418,18,mint,1,0,670);
-            stripe(465,448,350,62,red);
-            label("Enter / A   Los geht’s",640,478,25,milk,1);
-            label("Esc / B   Zurück",640,569,20,pale,1);
+            else label((en?"Last station  ":"Zuletzt  ")+to_string(course::history.last+1)+"   "+courseName(course::path[course::history.last]),640,418,18,pale,1,0,660);
+            stripe(292,448,338,53,red);stripe(650,448,338,53,ink);
+            stripe(292,510,338,53,ink);stripe(650,510,338,53,ink);
+            label(en?"Enter / A   Start over":"Enter / A   Neu beginnen",461,474,21,milk,1,0,315);
+            label(en?"F4 / LB   Resume":"F4 / LB   Fortsetzen",819,474,21,milk,1,0,315);
+            label(en?"F5 / RB   Choose lesson":"F5 / RB   Übung wählen",461,536,21,milk,1,0,315);
+            label(en?"F6 / LS   Advanced":"F6 / LS   Aufbaukurs",819,536,21,mint,1,0,315);
+            label(en?"Esc / B   Back":"Esc / B   Zurück",640,588,20,pale,1);
         }
     }
 }

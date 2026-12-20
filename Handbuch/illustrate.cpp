@@ -55,6 +55,22 @@ int main(){
             screen("kurs"+to_string(j+1));
             course::next();
         }
+        course::stop();
+        portal::enter();command(SDLK_RETURN);command(SDLK_F5);screen("kursListe");
+        command(SDLK_ESCAPE);portal::enter();command(SDLK_F1);screen("spielzentrale");
+        finder::text("Kaffee");screen("suche");command(SDLK_ESCAPE);portal::visible=false;
+        for(int lesson=12;lesson<24;lesson++){
+            course::enter(1,true,lesson);
+            Keys input[4]{};
+            for(int j=0;j<240&&frame<1;j++)tick(input);
+            if(course::step==15||course::step==14){
+                while(frame<51&&!course::delay){input[0].guard=frame==50;tick(input);}
+            }
+            screen("kurs"+to_string(lesson+1));course::stop();
+        }
+        setRound(5,Classic,0,1);p[0].block=73;p[0].guarding=true;p[1].inv=12;
+        screen("kampfhilfe");
+        scene=Lobby;mode[1]=3;mode[2]=mode[3]=0;opt={};
         rng=savedRng;
     }
     for(int id:{8,10,16,17}){hub::open(id);screen("hub"+to_string(id));hub::panel=0;}
@@ -182,6 +198,7 @@ int main(){
     }
     hub::open(22);for(int j=0;j<6;j++){hub::firm::level=j;screen("tour"+to_string(j));}
     hub::open(35);command(SDLK_F6);
+    screen("achtStart");
     Keys field[8]{};for(int j=0;j<230;j++)gross::tick(field);
     screen("acht");gross::stop();hub::panel=0;
 

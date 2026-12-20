@@ -8,7 +8,7 @@ root = Path(__file__).resolve().parents[1]
 pdf = Path(sys.argv[1]) if len(sys.argv)>1 else root/'output/pdf/Spielanleitung.pdf'
 book = PdfReader(pdf, strict=True)
 plain = pdf.with_suffix('.txt').read_text('utf8')
-assert len(book.pages)==len(book.outline)==657
+assert len(book.pages)==len(book.outline)==675
 ids = {p.indirect_reference.idnum:i for i,p in enumerate(book.pages,1)}
 def values(file, symbol):
     body = (root/file).read_text('utf8').split(symbol+'[]={',1)[1].split('};',1)[0]
@@ -27,11 +27,11 @@ for i,p in enumerate(book.pages,1):
         assert 0<=x<u<=480 and 0<=y<v<=679,(i,a)
         links[i].append(ids[a['/Dest'][0].idnum])
     assert 355 in links[i] and 2 in links[i],i
-    if 1<i<657:
+    if 1<i<675:
         assert i+1 in links[i],i
     if 360<=i<=540 or i>=571:
         assert p['/Resources'].get('/XObject'),i
-assert set(range(1,658))-{1} <= set(sum(links.values(),[]))
+assert set(range(1,676))-{1} <= set(sum(links.values(),[]))
 roles = values('figuren.hpp','roles')
 gear = values('atelier.hpp','tools')
 finals = values('figuren.hpp','finals')
@@ -64,4 +64,9 @@ for i in range(643,658):
     assert 'KAMPFTUTORIAL' in pages[i] and str(i)+'   ' in plain,i
     if i>=646: assert f'{i-645:02}/12' in pages[i],i
 assert 'TASTENBELEGUNG' in pages[644] and 'STEUERUNGTESTEN' in pages[645]
+assert {658,671,673,674}<=set(links[355]) and 658 in links[2]
+for i,line in enumerate((root/'Handbuch/kampf.txt').read_text('utf-8-sig').splitlines(),658):
+    title=line.split('|')[0]
+    assert clean(title) in pages[i] and str(i)+'   '+title in plain,i
+    if 659<=i<=670: assert f'{i-646}/24' in pages[i],i
 print(len(pages),'Seiten,',sum(map(len,links.values())),'interne Links, 100 Personalakten, 300 Registereinträge und 76 Praxisanleitungen geprüft.')

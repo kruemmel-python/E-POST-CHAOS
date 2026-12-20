@@ -3,6 +3,7 @@
 #include "kampftechnik.hpp"
 #include "forschung.hpp"
 #include "kampfkunst.hpp"
+#include "kampfpuffer.hpp"
 // All supers telegraph for 18 steps. The mask is shared for the entire melee move.
 void finisher(int i){
     auto& f=p[i];int age=24-f.attack;
@@ -310,7 +311,10 @@ void tick(Keys* input){
         return;
     }
     if(scene!=Round||course::hold())return;
-    if(slow && --slow%2)return;
+    if(slow && --slow%2){
+        for(int i=0;i<4;i++)edge::skip(i,input[i]);
+        return;
+    }
     frame++;
     if(frame<=0){if(frame%50==0)tone(frame?350:780,frame?350:950,.14f);return;}
     if(shake)shake--;
@@ -348,10 +352,14 @@ void tick(Keys* input){
 #endif
     course::before(decisions);
     modi::inputs(decisions);
+    for(int i=0;i<4;i++)edge::prepare(i,decisions[i]);
     if(!modi::onWheels())technique::prepare(decisions);
     for(int i:order){
         size_t first=shots.size();int ground=p[i].ground;
+        unsigned serial=desk::sheet.line[i].serial;int jumps=p[i].jumps;
+        bool charged=p[i].charge||p[i].held;
         movePlayer(i,decisions[i]);
+        edge::finish(i,serial,jumps,charged);
         if(ground<0&&p[i].ground>=0&&active(i))desk::observe(desk::make(i,i,desk::Land));
         for(;first<shots.size();first++){
             // Automatic nodes are independent of the last manual action.
@@ -421,6 +429,6 @@ void tick(Keys* input){
     if(bossDamage)applyBossHit(bossDamage);
     if(targetClaimed)finishTarget();
     desk::sample();academy::sample();capture();evaluate();course::after();
-    if(scene==Result)academy::finish();
+    if(scene==Result){edge::reset();academy::finish();}
 }
 

@@ -30,6 +30,13 @@ void changeMode(int i,int dir){
     tone(360,510,.06f);
 }
 bool restartAsk=false;
+namespace finder {
+    void remember();
+    void load(std::filesystem::path dir);
+    string fold(const string&);
+    void legacy(int category,int id);
+    void focus(bool);
+}
 namespace modi{bool prepare(bool,bool);}
 void startMatch(bool again=false,bool automatic=false,bool resume=false){
     if(online::client())return;
@@ -55,18 +62,24 @@ void startMatch(bool again=false,bool automatic=false,bool resume=false){
         if(!again)chapter=0;
         else if(run.passed&&opt.rule==Tour)chapter=(chapter+1)%6;
     }
-    until=0;begin();
+    until=0;begin();finder::remember();
 }
 #include "modusmenue.hpp"
 #include "schichtstart.hpp"
 #include "atelier.hpp"
 #include "zentrale.hpp"
 #include "achtkampf.hpp"
+#include "navigator.hpp"
 namespace online { void largeHUD(); bool playAnnouncement(int); }
 void choice(int d){
     slot[cursor]=(slot[cursor]+castSize+d)%castSize;tone(530,720,.055f);
 }
 void command(SDL_Keycode k){
+    finder::resume();
+    if(finder::shown){finder::key(k);return;}
+    if(portal::visible&&!portal::device&&k==SDLK_F1){finder::open();return;}
+    if(hub::panel==49){hub::key(k);return;}
+    if(scene==Round&&!online::inRoom()&&(k==SDLK_ESCAPE||k==SDLK_P||k==SDLK_F1))edge::reset();
     if(bindings::visible){bindings::key(k);return;}
     if(portal::visible&&portal::testing){portal::key(k);return;}
     if(gross::active()&&!online::panel){
@@ -202,9 +215,9 @@ void portal::printer(){auto& n=hub::firm::data.press;if(n<100){if(++n==100)revea
 void portal::reward(){wardrobe::hacker=true;hub::firm::data.hacker=1;hub::firm::store();}
 void portal::dispatch(int n){
     if(n==tutorial){
-        if(!device){device=available(mode[0])?mode[0]:1;return;}
+        if(!device){device=available(mode[0])?mode[0]:1;choosing=false;station=0;return;}
         if(!available(device)){device=1;return;}
-        visible=false;openPage(0);course::enter(device,true);device=0;return;
+        visible=false;openPage(0);course::enter(device,true,station);choosing=false;device=0;return;
     }
     visible=false;openPage(0);
     switch(n){
@@ -230,6 +243,9 @@ void portal::dispatch(int n){
 }
 void click(float x,float y,int button){
     SDL_RenderCoordinatesFromWindow(r,x,y,&x,&y);
+    finder::resume();
+    if(finder::shown){finder::click(x,y,button);return;}
+    if(portal::visible&&!portal::device&&x>=610&&x<1240&&y>=628&&y<660){finder::open();return;}
     if(gross::active()&&!online::panel){if(y<100&&x>950)command(SDLK_ESCAPE);return;}
     if(hub::broadcast::active()){command(y<80?SDLK_ESCAPE:scene==Result?SDLK_RETURN:x<640?SDLK_1:SDLK_2);return;}
     if(testBench){if(scene==Result||scene==Pause||y<55)command(SDLK_ESCAPE);return;}
@@ -427,6 +443,7 @@ void overlay(){
             }
         }
         label("Zweimal springen. Block + Sprung fällt durch. Spezial rettet am Rand.",640,548,19,gold,1);
+        label(language::english?"Perfect block: release guard, then attack. F12 opens combat options in pause.":"Perfekter Block • Block lösen, dann Angriff. F12 öffnet in der Pause die Kampfhilfen.",640,574,17,pale,1,0,825);
         label("Volle gelbe Leiste + Spezial = Finale       /       ESC   Zurück",640,600,22,milk,1);
     }else if(scene==Result){
         if(personnel::detail==desk::sheet.id)personnel::awards();
@@ -450,6 +467,7 @@ void render(){
     if(atelier::visible){atelier::draw();flush();return;}
     if(hub::panel){hub::draw();flush();return;}
     if(bindings::visible){bindings::draw();flush();return;}
+    if(finder::shown){finder::draw();flush();return;}
     if(portal::visible){portal::draw();flush();return;}
     if(settings::visible){settings::draw();flush();return;}
     if(personnel::opened){personnel::draw();flush();return;}

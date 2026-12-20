@@ -28,6 +28,7 @@ struct Members {
 struct Claim {string key; Uint64 until=0; int round=0,mode=0,role=0,group=0,path=0;};
 Claim claims[endpointCount];
 string resumeKey;
+bool modernAuthority=false;
 int reconnects=0;
 uint64_t retryAt=0;
 vector<ULONG> blocked;
@@ -65,7 +66,7 @@ struct Link {
     SOCKET s=INVALID_SOCKET;
     int id=-1,oldMode=0;
     bool player()const{return id>0&&id<4;}
-    bool useTeam=false;
+    bool useTeam=false,combat=false;
     string session,future;
     ULONG ip=0;
     Uint64 lastPing=0,lastRoster=0;
@@ -215,7 +216,7 @@ void leave(string reason="",bool preserve=false){
     teamOnly=requireReady=false;viewers=0;members={};blocked.clear();resumeKey.clear();
     reconnects=0;retryAt=0;pane=Pane::Connection;
     for(auto& c:claims)c={};
-    state=Off;seat=-1;code.clear();message=reason;focus=0;lastUpdate=0;
+    combatAuthority=modernAuthority=false;state=Off;seat=-1;code.clear();message=reason;focus=0;lastUpdate=0;
 }
 bool init(){
     if(!ready){WSADATA wsa{};ready=WSAStartup(MAKEWORD(2,2),&wsa)==0;}
@@ -260,7 +261,7 @@ bool startHost(bool loopback=false,string promotedPin=""){
         closeFd(listener);message="Kurzcode fehlt";return false;
     }
     shortCode=to_string(10000+publicNumber%90000);
-    code=to_string(10000000+(r%90000000));state=Hosting;localIPs=loopback?"127.0.0.1":interfaces();
+    code=to_string(10000000+(r%90000000));combatAuthority=true;state=Hosting;localIPs=loopback?"127.0.0.1":interfaces();
     message="Raum geöffnet. Teile IPv4 und Code mit deinen Gästen.";return true;
 }
 bool join(bool again=false){
@@ -312,7 +313,14 @@ bool hostMessage(Link& x,const string& body){
     if(audience(x.id))return body=="W";
     if(body.size()==2){
         int value=(unsigned char)body[1];
+        if(body[0]=='q'&&value==8&&x.combat){
+            x.keys={};x.latest=1;
+            if(gross::active())gross::cancel(indexOf(x.id));
+            else if(x.player()){edge::cancel(x.id);rollback::valid=0;}
+            return true;
+        }
         if(body[0]=='Q'){
+            if(!value){x.combat=true;return x.write(body);}
             if(value==x.pingSeq&&x.awaiting){notePing(x.id,int(clamp<Uint64>(SDL_GetTicks()-x.lastPing,1,65535)));x.awaiting=false;}
             return true;
         }
@@ -354,7 +362,9 @@ bool hostMessage(Link& x,const string& body){
             k.jump=k.hit=k.special=false;x.lastActivity=x.lastControls;
         }
     }
-    if(gross::active()||(x.player()&&scene==Round&&(p[x.id].mode==remote||badge[x.id].afk))){
+    if(gross::active()){
+        if(gross::pulse(k)||!gross::pulse(x.keys))x.keys=k;
+    }else if(x.player()&&scene==Round&&(p[x.id].mode==remote||badge[x.id].afk)){
         k.hit|=x.keys.hit;k.jump|=x.keys.jump;k.special|=x.keys.special;x.keys=k;
     }else x.keys={};
     return true;
@@ -366,6 +376,10 @@ bool clientMessage(const string& body){
         resumeKey=body.substr(2);reconnects=0;retryAt=0;cursor=seat;state=Guest;panel=false;page=0;
         transfer={};migrating=Standby{};if(transport::changeRoom)transport::changeRoom(0);
         loadAlias();if(!server.write("U"+alias))return false;
+        modernAuthority=false;
+        // Quality probes use 1..255. A new player requests capability 0 once.
+        // Legacy authorities ignore this reserved pong and never echo it.
+        if(!viewer&&!server.write(string("Q\0",2)))return false;
         if(restoreRole>=0&&!viewer&&!server.write(string("C")+char(restoreRole)))return false;
         restoreRole=-1;
         if(channel!=RoomVoice&&!server.write(string("T")+char(channel)))return false;
@@ -385,7 +399,10 @@ bool clientMessage(const string& body){
     if(body.size()==2&&body[0]=='F'&&(unsigned char)body[1]<4){
         announcementRadio((unsigned char)body[1]);return true;
     }
-    if(body.size()==2&&body[0]=='Q')return !viewer&&server.write(body);
+    if(body.size()==2&&body[0]=='Q'){
+        if(!body[1]&&!viewer){modernAuthority=true;return true;}
+        return !viewer&&server.write(body);
+    }
     if(!body.empty()&&body[0]=='L')return receiveRoster(body);
     if(body.size()==2+voice::samples&&body[0]=='V'){
         int id=(unsigned char)body.back();
@@ -488,10 +505,16 @@ void selectRole(int id){
         server.write(string("C")+char(id));
     }
 }
+void cancelRemoteInput(){
+    if(state==Guest&&modernAuthority&&!viewer&&!server.write(string("q")+char(8)))lostLink();
+}
 void advance(Keys* keys,Keys guestInput){
+    static bool wasPanel=false;
+    if(panel&&!wasPanel)cancelRemoteInput();
+    wasPanel=panel;
     if(host()&&waitForGuests&&SDL_GetTicks()<waitForGuests){
         if(gross::active())sendFleet();
-        else for(auto& peer:peers)if(peer.id>0&&peer.output.empty())peer.write(makeView(peer.id));
+        else for(auto& peer:peers)if(peer.id>0&&peer.output.empty())peer.write(makeView(peer.id,peer.combat));
         return;
     }
     if(host()&&scene==Lobby&&hostDriver){
@@ -548,7 +571,10 @@ void advance(Keys* keys,Keys guestInput){
         }
         return;
     }
-    if(host()&&panel)std::fill_n(keys,4,Keys{});
+    if(host()&&panel){
+        std::fill_n(keys,4,Keys{});
+        for(int i=0;i<4;i++)if(mode[i]!=remote)edge::cancel(i);
+    }
     if(host())for(int i=0;i<4;i++)if(mode[i]!=remote){
         bool activePlayer=mode[i]&&mode[i]!=3&&!cpuShow&&(p[i].mode==mode[i]||badge[i].afk);
         inactivity(i,keys[i],localActivity[i],activePlayer);
@@ -568,8 +594,9 @@ void advance(Keys* keys,Keys guestInput){
         bool hidden=scene!=Lobby&&modi::hiddenRole(rule);
         string packet=hidden?string{}:makeView();
         for(auto& x:peers)if(x.id>0&&x.output.empty()){
-            if(hidden)packet=makeView(x.id);
-            if(!x.write(packet))dropPeer(x);
+            if(hidden||x.combat){
+                if(!x.write(makeView(x.id,x.combat)))dropPeer(x);
+            }else if(!x.write(packet))dropPeer(x);
         }
     }
 }

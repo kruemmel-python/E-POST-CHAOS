@@ -1,4 +1,5 @@
 #pragma once
+#include "kampfanzeige.hpp"
 namespace hub::cinema{extern int last404[4];}
 #include "welten.hpp"
 void hall(){
@@ -167,6 +168,7 @@ void drawRound(){
             }
         }
         if(f.move==2||f.roll)for(int j=0;j<6;j++)line(x,y-17-j*10,x-sign(f.vx)*(54+j%3*13),y-17-j*10,5,tags[i]);
+        combatDisplay::contour(f);
         if(f.inv>12){
             bool flash=viewOptions.value[5]&&!viewOptions.calm();
             star(x,y-48,67,flash&&(frame/5)%2?milk:gold,12,flash?t*3:0);
@@ -253,6 +255,7 @@ void drawRound(){
             if(rule==Teams)label(team(i)?"B":"A",x+22,642,19,team(i)?0x52cff5:red);
             if(f.super==100&&f.buff<0)poster("FINALE!",x+147,602,21,gold,-3,2);
         }
+        combatDisplay::bar(i,x,c);
         if(f.move==6&&f.attack>24)label(warning[f.k],x+141,600,17,gold,1,0,274);
         else if(f.buff>=0)poster(items[f.buff],x+150,601,18,gold,0,2);
     }

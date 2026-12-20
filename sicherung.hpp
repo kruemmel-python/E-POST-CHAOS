@@ -6,11 +6,11 @@ void loadClub();
 extern bool diaryBad,sportBad;
 }
 namespace archive {
-const char* parts[]={"Stempelpass.txt","Ausweis.txt","Schichtfolge100.txt","Stempelpass.txt.Figuren","Firma.txt","KI-Training.txt","Favoriten.txt","Biografie.txt","Sport.txt","Konzern160.bin"};
+const char* parts[]={"Stempelpass.txt","Ausweis.txt","Schichtfolge100.txt","Stempelpass.txt.Figuren","Firma.txt","KI-Training.txt","Favoriten.txt","Biografie.txt","Sport.txt","Konzern160.bin","Spielzentrale.txt","Kampfhilfe.txt","Kampftutorial.txt"};
 bool sound(){return !(corrupt||immutable||firm::bad||academy::damaged||atelier::damaged||modi::loadError);}
 void reload(fs::path path){
     saveFile=path/parts[0];book={};records={};progress={};selectedPlan=0;plans={};workshop=presets[0];workshopTools={};
-    readBook();read();firm::load();atelier::load();modi::loaded.clear();modi::readSeason();campus::loadDiary();campus::loadClub();
+    readBook();finder::load(path);bindings::loadCombat();course::loadStatus();read();firm::load();atelier::load();modi::loaded.clear();modi::readSeason();campus::loadDiary();campus::loadClub();
 }
 bool regular(const fs::path& dir){
     std::error_code ec;

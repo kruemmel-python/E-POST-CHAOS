@@ -127,6 +127,7 @@ void headset(){
     online::voiceCommands(room&&focus&&online::canTalk());
 }
 void padChange(SDL_JoystickID id,bool add){
+    if(!add)edge::reset();
     for(auto& pad:pads)if(pad && SDL_GetGamepadID(pad)==id){
         if(!add){
             SDL_CloseGamepad(pad);pad=nullptr;
@@ -140,11 +141,21 @@ void padChange(SDL_JoystickID id,bool add){
     if(add)for(auto& pad:pads)if(!pad){pad=SDL_OpenGamepad(id);return;}
 }
 SDL_Keycode mapped(int id){
+    if(finder::shown)return finder::button(id);
+    if(portal::visible&&!portal::device&&id==SDL_GAMEPAD_BUTTON_RIGHT_STICK)return SDLK_F1;
     if(bindings::visible){
+        if(id==SDL_GAMEPAD_BUTTON_LEFT_SHOULDER)return SDLK_F4;
+        if(id==SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER)return SDLK_F5;
+        if(id==SDL_GAMEPAD_BUTTON_WEST)return SDLK_F6;
         if(id==SDL_GAMEPAD_BUTTON_START)return SDLK_F2;
         if(id==SDL_GAMEPAD_BUTTON_BACK||id==SDL_GAMEPAD_BUTTON_EAST)return SDLK_ESCAPE;
         if(id==SDL_GAMEPAD_BUTTON_NORTH)return SDLK_DELETE;
     }else if(portal::visible&&portal::device){
+        if(!portal::testing){
+            if(id==SDL_GAMEPAD_BUTTON_LEFT_SHOULDER)return SDLK_F4;
+            if(id==SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER)return SDLK_F5;
+            if(id==SDL_GAMEPAD_BUTTON_LEFT_STICK)return SDLK_F6;
+        }
         if(portal::testing)return id==SDL_GAMEPAD_BUTTON_BACK?SDLK_ESCAPE:0;
         if(id==SDL_GAMEPAD_BUTTON_NORTH)return SDLK_F12;
         if(id==SDL_GAMEPAD_BUTTON_WEST)return SDLK_F3;
@@ -225,7 +236,7 @@ int play(){
     if(!smoke&&!endurance::duration){
         if(char* dir=SDL_GetPrefPath("KR","EPostChaos")){
             saveFile=std::filesystem::path(reinterpret_cast<const char8_t*>(dir))/"Stempelpass.txt";SDL_free(dir);readBook();
-            bindings::file=saveFile.parent_path()/"Tasten.txt";bindings::load();
+            bindings::file=saveFile.parent_path()/"Tasten.txt";bindings::load();bindings::loadCombat();
             settings::file=saveFile.parent_path()/"Optionen.txt";settings::loadProfile();
         }else saveFailed=true;
     }
@@ -253,6 +264,7 @@ int play(){
         portal::enabled=true;opt.expanded=true;
         if(!smoke)hub::init();
         hub::resize();portal::enter();
+        if(!smoke&&finder::user.use)finder::open();
     }
     FrameClock clock;
     if(!clock.open())info("Bildausgabe prüfen");
@@ -270,12 +282,15 @@ int play(){
     while(!quit){
         clock.beforeInput();endurance::update();
         if(smoke&&step==0){
-            for(auto key:{SDLK_RETURN,SDLK_F12,SDLK_RETURN,SDLK_X,SDLK_F2}){
+            if(portal::selection()!=portal::tutorial)return 10;
+            // Tutorial is first. Select Quick Play before exercising bindings and pause.
+            for(auto key:{SDLK_DOWN,SDLK_RETURN,SDLK_F12,SDLK_RETURN,SDLK_X,SDLK_F2}){
                 SDL_Event e{};e.type=SDL_EVENT_KEY_DOWN;e.key.key=key;
                 e.key.scancode=key==SDLK_X?SDL_SCANCODE_X:SDL_SCANCODE_UNKNOWN;SDL_PushEvent(&e);
             }
         }
         if(smoke&&step==1){
+            if(portal::visible||scene!=Lobby)return 10;
             for(auto key:{SDLK_O,SDLK_TAB,SDLK_TAB,SDLK_ESCAPE}){
                 SDL_Event e{};e.type=SDL_EVENT_KEY_DOWN;e.key.key=key;SDL_PushEvent(&e);
             }
@@ -306,20 +321,30 @@ int play(){
                 case SDL_EVENT_RENDER_TARGETS_RESET:discardSkyline();clock.refresh();break;
                 case SDL_EVENT_RENDER_DEVICE_RESET:hub::discard();clearText();clock.refresh();break;
                 case SDL_EVENT_AUDIO_DEVICE_ADDED:case SDL_EVENT_AUDIO_DEVICE_REMOVED:settings::refresh();break;
-                case SDL_EVENT_WINDOW_FOCUS_LOST:settings::preview::stop(true);voice::stop();if(scene==Round&&online::state==online::Off&&!onlyBots())scene=Pause;break;
+                case SDL_EVENT_WINDOW_FOCUS_LOST:
+                    online::cancelRemoteInput();
+                    if(!online::client()){
+                        for(int i=0;i<4;i++)if(p[i].mode!=online::remote)edge::cancel(i);
+                        if(gross::active())gross::cancel(online::inRoom()?online::hostIndex:0);
+                    }
+                    settings::preview::stop(true);voice::stop();if(scene==Round&&online::state==online::Off&&!onlyBots())scene=Pause;break;
                 case SDL_EVENT_TEXT_INPUT:
+                    if(finder::shown){if(e.text.text)finder::text(e.text.text);break;}
+                    if(hub::panel==49){if(e.text.text)hub::campus::searchText(e.text.text);break;}
                     if(atelier::visible&&e.text.text)atelier::text(e.text.text);
                     else if(hub::panel&&e.text.text)hub::text(e.text.text);
                     else if(naming&&e.text.text&&validName(draftName+e.text.text))draftName+=e.text.text;
                     break;
                 case SDL_EVENT_KEY_DOWN:
                     if(!e.key.repeat){
-                        if(e.key.key==SDLK_F9&&(e.key.mod&SDL_KMOD_CTRL)&&!bindings::visible)hub::tech::telemetry=!hub::tech::telemetry;
+                        if(finder::shown||hub::panel==49)command(e.key.key);
+                        else if(e.key.key==SDLK_F9&&(e.key.mod&SDL_KMOD_CTRL)&&!bindings::visible)hub::tech::telemetry=!hub::tech::telemetry;
                         else if(bindings::visible)bindings::key(e.key.key,e.key.scancode);
                         else command(e.key.key);
                     }
                     break;
                 case SDL_EVENT_MOUSE_WHEEL:
+                    if(finder::shown){if(e.wheel.y)finder::key(e.wheel.y>0?SDLK_UP:SDLK_DOWN);break;}
                     if(settings::visible&&settings::choice>=0&&e.wheel.y!=0)
                         settings::key(e.wheel.y>0?SDLK_UP:SDLK_DOWN);
                     else if(scene==Lobby&&hub::campus::board::open&&!settings::visible&&e.wheel.y!=0)
@@ -329,11 +354,16 @@ int play(){
                 case SDL_EVENT_MOUSE_MOTION:
                     if(hub::panel==41&&hub::director::drag){float x,y;SDL_RenderCoordinatesFromWindow(r,e.motion.x,e.motion.y,&x,&y);hub::director::motion(x,y);}
                     if(hub::panel==32&&hub::editor::drag){float x,y;SDL_RenderCoordinatesFromWindow(r,e.motion.x,e.motion.y,&x,&y);hub::editor::motion(x,y);}
-                    if(portal::visible){float x,y;SDL_RenderCoordinatesFromWindow(r,e.motion.x,e.motion.y,&x,&y);portal::point(x,y,false);}
+                    if(portal::visible&&!finder::shown){float x,y;SDL_RenderCoordinatesFromWindow(r,e.motion.x,e.motion.y,&x,&y);portal::point(x,y,false);}
                     break;
                 case SDL_EVENT_MOUSE_BUTTON_DOWN:click(e.button.x,e.button.y,e.button.button);break;
                 case SDL_EVENT_GAMEPAD_ADDED:padChange(e.gdevice.which,true);break;
-                case SDL_EVENT_GAMEPAD_REMOVED:padChange(e.gdevice.which,false);break;
+                case SDL_EVENT_GAMEPAD_REMOVED:
+                    if(pads[0]&&SDL_GetGamepadID(pads[0])==e.gdevice.which){
+                        online::cancelRemoteInput();
+                        if(gross::active()&&!online::client())gross::cancel(online::inRoom()?online::hostIndex:0);
+                    }
+                    padChange(e.gdevice.which,false);break;
                 case SDL_EVENT_GAMEPAD_AXIS_MOTION:
                     if(scene==Lobby&&hub::panel!=22&&!bindings::visible&&
                         (e.gaxis.axis==SDL_GAMEPAD_AXIS_LEFTX||e.gaxis.axis==SDL_GAMEPAD_AXIS_LEFTY)){
@@ -368,6 +398,7 @@ int play(){
                     break;
             }
         }
+        finder::resume();
         if(!endurance::duration)headset();
         while(lag>=dt){
             Keys keys[4]{};
@@ -390,7 +421,7 @@ int play(){
             }else online::advance(keys,guest);
             hub::mods::advance();hub::cinema::tickFX();if(!customSession)studio::record();hub::finish();hub::broadcast::tick();lag-=dt;
         }
-        flushBook();modi::update();hub::update(elapsed);updateCaptions();playMusic();hub::renderFrame(lag/dt);
+        course::flushStatus();flushBook();modi::update();hub::update(elapsed);updateCaptions();playMusic();hub::renderFrame(lag/dt);
         if(smoke){
             if(step==0&&(bindings::visible||bindings::current[0]!=SDL_SCANCODE_X))return 7;
             if(step==4)frame=10;
@@ -421,7 +452,7 @@ int play(){
         leben::close();
         if(!good||leben::out.saved!=1)return 11;
     }
-    online::syncTour(true);hub::shutdown();flushBook();settings::close();online::shutdownNet();
+    online::syncTour(true);hub::shutdown();course::flushStatus();flushBook();settings::close();online::shutdownNet();
     if(!smoke&&!settings::file.empty())settings::saveProfile();
     if(music)SDL_DestroyAudioStream(music);
     if(sound)SDL_DestroyAudioStream(sound);
