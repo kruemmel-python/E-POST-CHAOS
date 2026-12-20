@@ -9,6 +9,7 @@
 
 <p align="center">
   <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.5.2/EPostChaos-1.5.2-Windows-x64.zip"><strong>Windows x64 · 1.5.2 herunterladen</strong></a> ·
+  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.5.2/EPostChaos-1.5.2-Developer.zip"><strong>Developer-ZIP · 1.5.2</strong></a> ·
   <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/tag/v1.5.2">Release 1.5.2</a> ·
   <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.5.2/Spielanleitung.pdf">Anleitung 1.5.2 (PDF)</a> ·
   <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.5.2/SHA256SUMS.txt">SHA-256</a> ·
@@ -225,6 +226,12 @@ Ein Host und bis zu drei Gäste spielen ohne Konto. Für den Großkampf öffnet 
 Bei Solo-Einsätzen, Firmenpokal und reinen Computerpartien schauen die Gäste zu. Der [Mehrspieler-Leitfaden](docs/Mehrspieler.md) erklärt Platzvergabe, Sprachaktivierung und Verbindungsprobleme.
 
 ## Handbuch und Entwicklung
+
+**[Developer-ZIP 1.5.2 herunterladen](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.5.2/EPostChaos-1.5.2-Developer.zip)** · 8,06 MB
+
+Das bereinigte Quellpaket enthält das KR-Projekt, TATARUS, die Serverquellen, die Musikbank und den Handbuchgenerator. Entpacke die ZIP und öffne `EPostChaos/EPostChaos.krproject` in der KR Compiler IDE. Die beiliegende `README.md` erklärt die Voraussetzungen und den ersten Build.
+
+SHA-256 der Developer-ZIP · `ed7aaf185c74cd3e35d141d3e3c1ef43585e6e71a22d1a026809238db0a070e1`
 
 - **[Bebildertes Handbuch](Spielanleitung.pdf)** · 610 Seiten mit [Wegweiser](Spielanleitung.pdf#page=355), [Sportarten](Spielanleitung.pdf#page=356), [100 Personalakten](Spielanleitung.pdf#page=436) und Registern für alle Modi, Arenen und Campusorte. Im Spiel öffnest du es mit <kbd>F8</kbd>. Eine [Textfassung](Spielanleitung.txt) liegt ebenfalls bei.
 - **[Projekt bauen und testen](docs/Entwicklung.md)** · KR Compiler IDE, C++20, Rust und SDL3. Der Leitfaden beschreibt den Windows-Build, die Tests und die Erzeugung des Handbuchs.
