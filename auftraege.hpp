@@ -129,11 +129,11 @@ void evaluate(){
         auto& l=desk::sheet.line[i];
         book.earned[p[i].k]|=int(l.entry)|2*int(l.tech)|4*int(l.master);
         human=true;records.kos+=run.stats[i].kos;
-        if(p[i].k<64)records.heroes|=uint64_t(1)<<p[i].k;else records.heroesHigh|=1u<<(p[i].k-64);
+        if(p[i].k<64)records.heroes|=uint64_t(1)<<p[i].k;else records.heroesHigh|=1ULL<<(p[i].k-64);
         if(rule==Collect)records.stamps=max(records.stamps,run.stats[i].points);
     }
     if(human){
-        records.rounds++;if(stage<64)records.arenas|=uint64_t(1)<<stage;else records.arenasHigh|=1u<<(stage-64);
+        records.rounds++;if(stage<64)records.arenas|=uint64_t(1)<<stage;else records.arenasHigh|=1ULL<<(stage-64);
         if(rule==Chief&&winner>=0)records.chiefs++;
         if(rule==Targets&&winner==0&&(!records.targetTime||frame<records.targetTime))records.targetTime=frame;
         if(rule==Survival)records.wave=max(records.wave,run.count);

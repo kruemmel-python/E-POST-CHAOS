@@ -133,7 +133,7 @@ int main(){
         for(int j=0;j<305&&scene==Round;j++)tick(idle);
         screen("neu"+to_string(id));scene=Lobby;
     }
-    cpuShow=false;opt.rule=Story;modi::secondStory=modi::thirdStory=false;startMatch();command(SDLK_TAB);screen("story110");command(SDLK_TAB);if(!modi::thirdStory)return 15;screen("story120");command(SDLK_TAB);if(!modi::fourthStory)return 16;screen("story130");command(SDLK_TAB);if(!modi::fifthStory)return 17;screen("story140");command(SDLK_ESCAPE);
+    cpuShow=false;opt.rule=Story;modi::secondStory=modi::thirdStory=false;startMatch();command(SDLK_TAB);screen("story110");command(SDLK_TAB);if(!modi::thirdStory)return 15;screen("story120");command(SDLK_TAB);if(!modi::fourthStory)return 16;screen("story130");command(SDLK_TAB);if(!modi::fifthStory)return 17;screen("story140");command(SDLK_TAB);if(!modi::sixthStory)return 20;screen("story150");command(SDLK_ESCAPE);
     scene=Lobby;modi::visible=false;atelier::enter();atelier::key(SDLK_F2);screen("ki110");atelier::visible=false;
     settings::open();settings::switchTab(3);screen("voice110");settings::close();
     page=0;scene=Lobby;portal::visible=false;modi::visible=false;
@@ -176,6 +176,35 @@ int main(){
         if(id==43||id==47)hub::selection=devId;
         if(id==49){command(SDLK_TAB);command(SDLK_V);command(SDLK_A);}
         screen("leben"+to_string(id));
+    }
+    for(int id=50;id<=56;id++){
+        hub::open(id);
+        if(id==50||id==52){
+            if(id==52)command(SDLK_RETURN);
+            for(int i=0;i<6000;i++){
+                SDL_Delay(20);hub::campus::senses(.02f);
+                if(id==50?leben::view.net.nodes>0:hub::campus::trialState==2)break;
+            }
+            if(id==50?!leben::view.net.nodes:hub::campus::trialState!=2){leben::close();return 19;}
+        }
+        if(id==51){hub::campus::record(hub::selection,epclife::Help,1,51);hub::campus::record(hub::selection,epclife::Praise,5,72);}
+        if(id==55){command(SDLK_TAB);command(SDLK_DOWN);}
+        if(id==56){
+            for(int i=0;i<1500&&!hub::campus::control::ready();++i){SDL_Delay(20);hub::update(.02f);}
+            if(!hub::campus::control::ready()){hub::campus::control::closeConsole();leben::close();return 21;}
+            hub::campus::control::execute(12,6);hub::campus::control::index=0;
+        }
+        screen("dienstag"+to_string(id));
+        if(id==56){
+            hub::campus::control::index=12;screen("personal151");
+            hub::campus::control::index=18;screen("kampf151");
+        }
+    }
+    hub::open(36);
+    for(int place:{6,7}){hub::campus::room(place);hub::campus::tick(.02f);screen("firma151-"+to_string(place));}
+    for(int place=40;place<100;++place){
+        hub::campus::room(place);hub::campus::actorId=(place+40)%100;
+        screen("stadt"+to_string(place));
     }
     leben::close();
     clearText();SDL_DestroyRenderer(r);SDL_DestroySurface(paper);SDL_Quit();

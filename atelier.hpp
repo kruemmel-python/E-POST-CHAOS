@@ -9,22 +9,24 @@ string draft;
 std::array<Look,castSize> working{};
 constexpr int Look::* fields[]={&Look::costume,&Look::head,&Look::hair,&Look::beard,&Look::glasses,&Look::body,
                                 &Look::skin,&Look::weapon,&Look::voice,&Look::victory,&Look::emote};
-constexpr int choices[]={30,5,7,4,4,4,7,castSize+1,4,5,int(std::size(reactions))};
+constexpr int choices[]={40,8,7,6,6,6,7,castSize+1,4,5,int(std::size(reactions))};
 static_assert(std::size(choices)==std::size(fields));
 const string captions[]={"Kampfstil","Rufname","Kostüm","Frisur","Haarfarbe","Bart","Brille","Statur",
-                         "Hautton","Werkzeug","Stimme","Jubel","Emote","Spruch","Übernehmen"};
+                         "Hautton","Werkzeug","Siegeston","Jubel","Emote","Spruch","Übernehmen"};
 constexpr int count=int(std::size(captions));
 const string costumes[]={"Original","Nachtschicht","Wikinger","TATARUS","Gold","Homeoffice","KR Master","Freitag 15:59","Neon","Postheld","Winterdienst","AURELIS","Hacker","Labor","Kupfer","Galaxie","Eiszeit","Punk","Roboter","Papierflieger","Tiefsee","Rennteam","Mondbasis","Varieté","Forstdienst",
-    "Tiefenstrom","MYCELIA","Premiere","Frostlabor","Schmied"};
+    "Tiefenstrom","MYCELIA","Premiere","Frostlabor","Schmied",
+    "Mitternacht","Biolab","Vulkan","Hologramm","Safari","Satellit","Detektiv","Bergwacht","Radteam","Zeitsprung"};
 const string tools[]={"Kaffeebecher","Schraubenschlüssel","Briefe","Klemmbrett","Tastatur","Wischmopp","Paket","Telefon",
                       "Toner","Notizblock","Zwei PC-Mäuse","Rohrzange","Schredder","Gesetzbuch","Pfanne","Kopierer",
                       "Absperrung","Taschenrechner","Personalakte","Sackkarre","Tablet","Kalender","Schranke",
                       "Zange","Lupe","Feuerlöscher","Reifen","Glocke","Leitkegel","Schichtbuch","Router","Stock","Chatfenster",
  "Riesenspritze","Taschenrechner","Inventurscanner","Werbebanner","Radkreuz","Headset","Lötkolben","Taschenlampe","Gesetzbuch","Grafiktablett","Excel-Tabelle","Feuerwehrschlauch","Motivationskarten","Präsentationskoffer","Fehlerfenster",
  "Pfadfeder","Schutzschild","Turbolader","Wolkenstab","Bandlaufwerk","Messschieber","Ticketspender","Buchungsschere","Spiegelwürfel","Lasermodul","Funkrouter","Wecker","Reißwolf","Stromzange","Java-Tasse","Streikschild",
-    "Hubwagen","Gehaltsstreifen","Patchkabel","Löschpistole","Schlüsselring","Handscanner","Schwarzmarker","Abmahnungsmappe","Stechkarte","Zeitstempel","Mondlaterne","Rechenblatt","Walzenkassette","WLAN-Antenne","Megafon","Glitchkolben"};
+    "Hubwagen","Gehaltsstreifen","Patchkabel","Löschpistole","Schlüsselring","Handscanner","Schwarzmarker","Abmahnungsmappe","Stechkarte","Zeitstempel","Mondlaterne","Rechenblatt","Walzenkassette","WLAN-Antenne","Megafon","Glitchkolben",
+    "Prüflupe","Säumnisuhr","Kleberolle","Gong","Werkzeugkasten","Mailserver","Sprechrohr","Webcam","Kochkelle","Kistenstapel","Vorhängeschloss","Fieberthermometer","Telefonhörer","Umleitungsschild","Stempeluhr","Zählbrett","Projektor","Tariffahne","Sonnenschirm","Ein-Aus-Schalter"};
 static_assert(std::size(costumes)==choices[0]&&std::size(tools)==castSize);
-int voiceChoice(){return scene==Result&&winner>=0&&winner<4?looks[p[winner].k].voice:0;}
+int victoryTone(){return scene==Result&&winner>=0&&winner<4?looks[p[winner].k].voice:0;}
 bool available(int n){
     switch(n){
         case 0:case 1:case 5:return true;
@@ -55,6 +57,16 @@ bool available(int n){
         case 27:return records.rounds>=16;
         case 28:return records.kos>=30;
         case 29:return records.rounds>=25;
+        case 30:return true;
+        case 31:return records.rounds>=4;
+        case 32:return records.kos>=7;
+        case 33:return records.rounds>=13;
+        case 34:return records.kos>=17;
+        case 35:return records.rounds>=19;
+        case 36:return records.kos>=24;
+        case 37:return records.rounds>=23;
+        case 38:return records.kos>=33;
+        case 39:return records.rounds>=30;
         default:return false;
     }
 }
@@ -62,7 +74,7 @@ string requirement(int n){
     if(available(n))return "Freigeschaltet";
     if(n==12)return "Geheimcode im Hauptmenü";
     if(n>=14){
-        const int need[]={4,8,12,12,25,15,0,6,18,20,35,0,10,16,30,25};
+        const int need[]={4,8,12,12,25,15,0,6,18,20,35,0,10,16,30,25,0,4,7,13,17,19,24,23,33,30};
         return to_string(n%2?records.rounds:records.kos)+" / "+to_string(need[n-14])+(n%2?" Runden":" K. o.");
     }
     if(n==8||n==11)return to_string(records.kos)+" / "+(n==8?"8":"30")+" K. o.";
@@ -86,14 +98,18 @@ void load(){
     if(std::filesystem::file_size(path,ec)>32768||ec)return;
     auto loaded=looks;
     std::ifstream in(path);string tag;
-    if(!(in>>tag)||(tag!="EPOST_ATELIER_1"&&tag!="EPOST_ATELIER_2"&&tag!="EPOST_ATELIER_3"&&tag!="EPOST_ATELIER_4"&&tag!="EPOST_ATELIER_5"))return;
-    int size=tag=="EPOST_ATELIER_1"?21:tag=="EPOST_ATELIER_2"?33:tag=="EPOST_ATELIER_3"?48:tag=="EPOST_ATELIER_4"?64:castSize;
+    if(!(in>>tag)||(tag!="EPOST_ATELIER_1"&&tag!="EPOST_ATELIER_2"&&tag!="EPOST_ATELIER_3"&&tag!="EPOST_ATELIER_4"&&tag!="EPOST_ATELIER_5"&&tag!="EPOST_ATELIER_6"))return;
+    int size=tag=="EPOST_ATELIER_1"?21:tag=="EPOST_ATELIER_2"?33:tag=="EPOST_ATELIER_3"?48:tag=="EPOST_ATELIER_4"?64:tag=="EPOST_ATELIER_5"?80:castSize;
     for(int k=0;k<size;k++){
         Look& l=loaded[k];
         if(!(in>>std::quoted(tag))||tag!=roles[k].name)return;
         for(size_t j=0;j<std::size(fields);j++){
             int& v=l.*fields[j];
-            int end=j==0&&size<castSize?(size==21?8:size==33?13:size==48?20:25):j==7?size+1:choices[j];
+            int end=j==0&&size<castSize?(size==21?8:size==33?13:size==48?20:size==64?25:30):j==7?size+1:choices[j];
+            if(size<castSize){
+                if(j==1)end=5;
+                if(j>=3&&j<=5)end=4;
+            }
             if(!(in>>v)||v<0||v>=end)return;
         }
         if(!(in>>std::quoted(l.name)>>std::quoted(l.line))||!validText(l.name,20)||!validText(l.line,40))return;
@@ -113,7 +129,7 @@ void save(){
     auto path=file(),tmp=path;tmp+=".tmp";
     std::ofstream out(tmp,std::ios::trunc);
     if(!out)return;
-    out<<"EPOST_ATELIER_5\n";
+    out<<"EPOST_ATELIER_6\n";
     for(int k=0;k<castSize;k++){
         auto& l=looks[k];out<<std::quoted(roles[k].name);
         for(auto field:fields)out<<" "<<l.*field;
@@ -197,13 +213,13 @@ void click(float x,float y,int button){
 string value(int row){
     const auto& l=working[hero];
     if(editing&&focus==row)return draft+"|";
-    const string head[]={"Original","Glatze","Locken","Stacheln","Zopf"};
+    const string head[]={"Original","Glatze","Locken","Stacheln","Zopf","Dutt","Irokese","Seitenscheitel"};
     const string hair[]={"Original","Schwarz","Kastanie","Blond","Kupfer","Silber","Violett"};
-    const string beard[]={"Original","Schnauzer","Vollbart","Langbart"};
-    const string glasses[]={"Original","Ohne","Lesebrille","Sonnenbrille"};
-    const string body[]={"Original","Sportlich","Gemütlich","Schulterpanzer"};
+    const string beard[]={"Original","Schnauzer","Vollbart","Langbart","Ziegenbart","Doppelzopf"};
+    const string glasses[]={"Original","Ohne","Lesebrille","Sonnenbrille","Visier","Monokel"};
+    const string body[]={"Original","Sportlich","Gemütlich","Schulterpanzer","Exoskelett","Westentaschen"};
     const string skin[]={"Original","Sand","Aprikose","Ocker","Kastanie","Espresso","Türkis"};
-    const string voice[]={"Original","Gemächlich","Eilig","Turbo"};
+    const string voice[]={"Publikum","Tief","Hell","Hoch"};
     const string victory[]={"Original","Luftsprung","Tanz","Verbeugung","Sternstunde"};
     switch(row){
         case 0:return roles[hero].name+"  /  "+roles[hero].job;
@@ -238,7 +254,7 @@ void controls(){
         label(j==0?"DOPPELKLICK":j==7?"TATARUS":technique::names[j-1],563,y,20,0x52ead5,1,0,289);
         label(effects[j],951,y,20,milk,0,0,508);
     }
-    label("Tab   /   Weitere Techniken und KI-Training",640,610,19,gold,1);
+    label("BART & DROP    /    Spezial + Block + Sprung + Schlag zieht Gegner hinter Ralf.",640,610,19,gold,1);
 }
 void draw(){
     if(guide){if(tab==1)controls();else if(tab==4)drawLeague();else if(tab==5)powerCard();else if(tab>=6)knowledge();else helpPage(tab);guideTabs();return;}

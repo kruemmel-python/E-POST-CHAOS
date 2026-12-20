@@ -42,10 +42,12 @@ void powerCard(){
         label(story.substr(0,split),938,259,18,milk,1,0,550);
         if(split!=string::npos)label(story.substr(split+1),938,287,18,milk,1,0,550);
         label("TEAM-FINALES   /   BEIDE SPEZIAL BEI 100 %",938,341,18,gold,1);
-        int row=0;
+        int row=0,total=0;
+        for(auto& d:duo::list)if(d.left==hero||d.right==hero)total++;
+        float pitch=min(29.f,134.f/max(1,total-1));
         for(auto& d:duo::list)if(d.left==hero||d.right==hero){
             int mate=d.left==hero?d.right:d.left;
-            label(roles[mate].name+"    ·    "+d.title,938,379+29*row++,18,roles[mate].color,1,0,546);
+            label(roles[mate].name+"    ·    "+d.title,938,379+pitch*row++,int(min(18.f,pitch-1)),roles[mate].color,1,0,546);
         }
         return;
     }
@@ -87,7 +89,7 @@ void knowledge(){
     const string notes[]={"Schaltet den aktiven Berufstrick für dieses Spiel weiter.","Wechselt zwischen den beiden Finales.",
         "Bodenangriff. Ab 50 Energie gegen Ziele ab 140 Stress ein Finisher.","Nach Lufttreffer erneut schlagen, bis zu vier Treffer.",
         "Festhalten. Mit Sprung zurück oder mit Schlag befreien.","An der Plattform hinauflaufen.",
-        "Links, rechts, mit Sprung hoch oder mit Block abwärts.","Zeitgleich im Nahkampf gewinnt der stärker geladene Schlag.",
+        "Schlag loslassen. Richtung, Sprung hoch oder Block abwärts.","Zeitgleich im Nahkampf gewinnt der stärker geladene Schlag.",
         "Betäubung für 30 Energie brechen. Fünf Sekunden Abklingzeit.",
         "Teamrettung. Ralf und Torsten drücken dazu zusätzlich Schlag.","Gleich starke Geschosse neutralisieren sich.",
         "Rolle mit einem schnellen Schlag beenden.","Geschoss fangen. Mit Schlag zurückwerfen.",

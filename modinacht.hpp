@@ -89,7 +89,7 @@ void projectSetup(){
     w.signs=r.votes&old;w.jobs=r.tasks&old;w.secrets=r.secrets&old;
     const auto& ep=nightBook[d.mission];stage=ep.stage;d.boss=ep.boss;limit=6900;
     d.room.pace=1;
-    if(preview)speakStory(ep.script+(d.mission?"":" "+systemNotice));
+    if(preview)setStoryText(ep.script+(d.mission?"":" "+systemNotice));
 }
 void projectSaved(){
     auto& d=run.shift;auto& w=d.field;auto& s=file();
@@ -99,7 +99,7 @@ void projectSaved(){
     s.fourth={d.mission+1,w.signs,w.jobs,w.secrets,0};
     if(d.mission==29){
         int ending=midnightEnding(w.signs);s.endings4|=1<<ending;
-        speakStory(midnightNames[ending]+". "+midnightLines[ending]);
+        setStoryText(midnightNames[ending]+". "+midnightLines[ending]);
     }
 }
 int nightPower(){
@@ -207,7 +207,7 @@ const string dayText[]={
 void startDay(){
     auto& d=run.shift;d.day=true;launchDay=false;d.room.index=0;
     stage=7;limit=10800;
-    speakStory(dayText[0]);
+    setStoryText(dayText[0]);
 }
 void dayBoss(int boss,int hp){
     auto& d=run.shift;d.boss=boss;auto& b=run.chief;b=Manager{};
@@ -219,7 +219,7 @@ void dayStep(){
     auto& d=run.shift;int& id=d.room.index;
     constexpr int minute[]={0,1,3,7,12,15,16,17,18};
     if(id<8&&frame>=minute[id+1]*60){
-        ++id;speakStory(dayText[id]);radio::add(dayText[id],2,60);
+        ++id;setStoryText(dayText[id]);radio::add(dayText[id],2,60);
         if(id==1){drop={};for(auto& f:p)f.super=0;}
         if(id==4)for(auto& f:p)if(f.hp)f.stress=min(999,f.stress+19);
         if(id==5)for(auto& f:p)if(f.hp)f.glitch=105;
@@ -228,13 +228,13 @@ void dayStep(){
     if(id>=2&&id<=5&&frame%66==0)for(int j=0;j<4;j++)shots.push_back({240.f+j*255,-35,0,499,-1,125,2});
     if(id>=3&&id<=7)for(auto& f:p)if(f.hp&&f.x>868&&f.y>=505)f.vx-=50;
     if(id==8&&!run.chief.health){
-        id=9;d.boss=0;d.lock=0;run.count=0;d.room.pace=frame;shots.clear();speakStory(dayText[9]);
+        id=9;d.boss=0;d.lock=0;run.count=0;d.room.pace=frame;shots.clear();setStoryText(dayText[9]);
     }
     if(id==9&&run.count>=6&&frame-d.room.pace>=600){
-        id=10;speakStory(dayText[id]);run.count=0;
+        id=10;setStoryText(dayText[id]);run.count=0;
     }
     if(id==10&&claimant(1020,487,75,66)>=0){
-        id=11;d.room.pace=frame;speakStory(dayText[id]);tone(553,61,.38f);
+        id=11;d.room.pace=frame;setStoryText(dayText[id]);tone(553,61,.38f);
     }
-    if(id==11&&frame-d.room.pace>=207){id=12;dayBoss(33,259);speakStory(dayText[id]);}
+    if(id==11&&frame-d.room.pace>=207){id=12;dayBoss(33,259);setStoryText(dayText[id]);}
 }

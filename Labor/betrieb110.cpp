@@ -52,6 +52,11 @@ int main(){
     for(int i=0;i<192;i++)firm::data.count[i]=1;
     for(int i=300;i<364;i++)firm::data.count[i]=1;
     for(int i=500;i<564;i++)firm::data.count[i]=1;
+    for(int i=800;i<880;i++)firm::data.count[i]=1;
+    for(int i=80;i<100;i++){
+        check(firm::subject(800+4*(i-80))==i&&firm::subject(880+2*(i-80))==i,"Album 1.5");
+        check(firm::subject(920+i-80)==i,"Dienstagsakte");
+    }
     for(int i=64;i<80;i++){
         check(firm::subject(500+4*(i-64))==i&&firm::subject(564+2*(i-64))==i,"Album 1.4");
         check(firm::subject(620+i)==i&&firm::subject(700+i)==i,"Montagsakte und Duodruck");
@@ -120,6 +125,15 @@ int main(){
         saveBook();check(!saveFailed&&hub::save()&&firm::store(),"Profil 1.3 migrieren");
         archive::reload(root/"Alt130");
         check(archive::sound()&&book.wear[79]==7&&card.pic==79&&firm::data.need[79]==96&&firm::data.workplaceId[79]==40&&firm::data.headlines[0]==score&&records.heroesHigh==(1ULL<<15)&&records.arenasHigh==(1ULL<<15),"Profil 1.4 wiederherstellen");
+    }
+    if(fs::exists(root/"Alt140"/"Firma.txt")){
+        archive::reload(root/"Alt140");
+        check(archive::sound()&&card.pic==47&&firm::data.tree==2047&&firm::data.favors[10],"Übernahme 1.4");
+        book.wear[99]=book.earned[99]=7;card.pic=99;firm::data.eggs[249]=1;firm::data.workplaceId[99]=100;
+        records.heroesHigh=1ULL<<35;records.arenasHigh=1ULL<<35;
+        saveBook();check(!saveFailed&&hub::save()&&firm::store(),"Profil 1.4 migrieren");
+        archive::reload(root/"Alt140");
+        check(archive::sound()&&book.wear[99]==7&&card.pic==99&&firm::data.eggs[249]&&firm::data.workplaceId[99]==100&&records.heroesHigh==(1ULL<<35)&&records.arenasHigh==(1ULL<<35),"Profil 1.5 wiederherstellen");
     }
     clearText();SDL_DestroyRenderer(r);SDL_DestroySurface(canvas);SDL_Quit();
     std::cout<<count<<" Pruefungen, "<<errors<<" Fehler\n";return errors?1:0;

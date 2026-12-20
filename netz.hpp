@@ -4,6 +4,7 @@
 #include "netzbild.hpp"
 #include "sprache.hpp"
 #include "gross.hpp"
+#include "netzrollback.hpp"
 #include "sprachclips.hpp"
 namespace online {
 constexpr unsigned short port=47931;
@@ -35,12 +36,12 @@ vector<string> addresses;
 std::deque<Uint64> denied;
 string invitation(bool relay=false){
     if((!relay&&addresses.empty())||roomPin.empty())return {};
-    return "EPOST12|"+(relay?string("127.0.0.1"):addresses[chosenIP])+"|47931|"+code+"|"+roomPin;
+    return "EPOST13|"+(relay?string("127.0.0.1"):addresses[chosenIP])+"|47931|"+code+"|"+roomPin;
 }
 bool parseInvite(string value){
     std::replace(value.begin(),value.end(),'|',' ');
     std::istringstream input(value);string v,ip,target,number,pin,tail;in_addr test{};
-    if(!(input>>v>>ip>>target>>number>>pin)||input>>tail||v!="EPOST12"||target!="47931"||
+    if(!(input>>v>>ip>>target>>number>>pin)||input>>tail||v!="EPOST13"||target!="47931"||
        inet_pton(AF_INET,ip.c_str(),&test)!=1||number.size()!=8||number.find_first_not_of("0123456789")!=string::npos||
        pin.size()!=64||pin.find_first_not_of("0123456789ABCDEF")!=string::npos)return false;
     publicJoin=false;address=ip;code=number;expectedPin=pin;focus=3;message="Ziel prüfen und mit Enter verbinden";return true;
@@ -193,7 +194,7 @@ void dropPeer(Link& x){
 }
 void cleanupTransfer(bool);
 void leave(string reason="",bool preserve=false){
-    cleanupTransfer(preserve);clearClip();
+    rememberQuality();cleanupTransfer(preserve);clearClip();
     if(host())for(auto& peer:peers)if(peer.id>0)peer.write("!");
     if(!preserve){
         transfer={};restoreRole=-1;
@@ -325,7 +326,7 @@ bool hostMessage(Link& x,const string& body){
         if(p[x.id].mode==remote)council::accept(x.id,round,id,what);
         return true;
     }
-    bool stamped=body.size()==4&&body[0]=='K';
+    bool stamped=(body.size()==4||body.size()==8)&&body[0]=='K';
     if(body.size()!=2&&!stamped)return false;
     unsigned arg=(unsigned char)body[1];
     if(body[0]=='C'&&arg<castSize){
@@ -340,8 +341,16 @@ bool hostMessage(Link& x,const string& body){
     Keys k=unpack(arg);x.latest=arg;
     if(stamped){
         int target=(unsigned char)body[2]+256*(unsigned char)body[3];
-        if(!gross::active())return true;
-        if(gross::rewindAction(indexOf(x.id),target,k)){
+        bool corrected=false;
+        if(body.size()==4){
+            if(!gross::active())return true;
+            corrected=gross::rewindAction(indexOf(x.id),target,k);
+        }else{
+            Reader r{body};r.off=4;int round=r.number();
+            if(gross::active()||!x.player()||round!=desk::sheet.id)return true;
+            corrected=rollback::change(x.id,target,round,k);
+        }
+        if(corrected){
             k.jump=k.hit=k.special=false;x.lastActivity=x.lastControls;
         }
     }
@@ -464,7 +473,7 @@ void poll(){
             }
             if(!n)return;
             if(verified&&!comparePin.empty())expectedPin=comparePin;
-            const string credentials=reconnects?"R"+resumeKey:string(watchOnly?"WATCH12-":"EPOST12-")+(publicJoin?"*":code)+(phrase.empty()?"":"|"+phrase);
+            const string credentials=reconnects?"R"+resumeKey:string(watchOnly?"WATCH13-":"EPOST13-")+(publicJoin?"*":code)+(phrase.empty()?"":"|"+phrase);
             if(!server.write(credentials)){lostLink();return;}
             comparePin.clear();state=Joining;
         }
@@ -493,10 +502,12 @@ void advance(Keys* keys,Keys guestInput){
     if(state==Guest&&(gross::active()||extended(server.id))){
         if(panel||!gross::active())guestInput={};
         string input=viewer?"W":string("K")+char(pack(guestInput));
-        if(!viewer&&gross::active()&&(guestInput.hit||guestInput.jump||guestInput.special)){
+        static unsigned lastMass=1;
+        if(!viewer&&gross::active()&&pack(guestInput)!=lastMass){
             int target=gross::state.clock+1;
             input+=char(target&255);input+=char(target>>8);
         }
+        lastMass=pack(guestInput);
         if(!server.write(input))lostLink();
         return;
     }
@@ -524,7 +535,16 @@ void advance(Keys* keys,Keys guestInput){
     if(client()){
         if(state==Guest){
             if(panel||scene!=Round||watching())guestInput={};
-            if(!server.write(viewer?"W":string("K")+char(pack(guestInput))))lostLink();
+            Writer packet;packet.byte(viewer?'W':'K');
+            static unsigned last=1;
+            if(!viewer){
+                unsigned bits=pack(guestInput);packet.byte(bits);
+                if(last!=bits&&rollback::supported()&&frame<65535){
+                    packet.word(frame+1);packet.number(desk::sheet.id);
+                }
+                last=bits;
+            }
+            if(!server.write(packet.data))lostLink();
         }
         return;
     }
@@ -540,7 +560,7 @@ void advance(Keys* keys,Keys guestInput){
         keys[x.id]=bridgeHold(x.keys,SDL_GetTicks()-x.lastControls<inputGrace(x.id)?x.latest:1,f.held,f.grip);
         x.keys.hit=x.keys.jump=x.keys.special=false;
     }
-    tick(keys);
+    if(host()&&people())rollback::step(keys);else tick(keys);
     if(host()&&people()){
         uint64_t now=SDL_GetTicks();
         if(scene!=Round&&scene!=Replay&&now-lastUpdate<75)return;

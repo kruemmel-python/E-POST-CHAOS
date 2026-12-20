@@ -47,12 +47,12 @@ void changeMode(){
     stop();automatic=!automatic;errorUntil=0;
 }
 void reset(){
-    automatic=false;subtitles::track.forget();subtitles::track.enabled=false;
+    automatic=false;subtitles::mic.forget();subtitles::mic.enabled=false;subtitles::track.forget();subtitles::track.enabled=false;
     stop();for(auto& channel:players)channel.reset();
     errorUntil=0;failure.clear();
 }
 void toggle(){
-    enabled=!enabled;stop();subtitles::track.forget();
+    enabled=!enabled;stop();subtitles::mic.forget();subtitles::track.forget();
     for(auto& channel:players)channel.close();
     errorUntil=0;
 }
@@ -144,7 +144,11 @@ void capture(bool room,bool focused,bool held,Send sendFrame){
         lastInput=now;
         if(automatic&&mixer.denoise&&!gate.talking())processor.ambient(pcm,mixer);
         processor.clean(pcm,mixer,true);
-        auto send=[&](const Frame& f){sendFrame(encode(processor.colour(f,mixer)));};
+        auto send=[&](const Frame& f){
+            // Only already transmitted local speech reaches the command recognizer.
+            subtitles::mic.push(0,f);
+            sendFrame(encode(processor.colour(f,mixer)));
+        };
         if(automatic)gate.process(pcm,sensitivity,send);
         else send(pcm);
     }

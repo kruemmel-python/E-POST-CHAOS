@@ -39,6 +39,7 @@ int knockback(int stress,int power,int weight){
 #include "simulation.hpp"
 #include "netzbild.hpp"
 #include "gross.hpp"
+#include "netzrollback.hpp"
 // No local playback devices on a dedicated host.
 void tone(float,float,float,float){}
 #ifdef _WIN32
@@ -46,6 +47,13 @@ void tone(float,float,float,float){}
 #else
 #define SERVER_API extern "C" __attribute__((visibility("default")))
 #endif
+SERVER_API const char* epc_label(int group,int index){
+    if(index<0)return nullptr;
+    if(group==0&&index<RuleCount)return rules[index].c_str();
+    if(group==1&&index<arenaCount)return stages[index].c_str();
+    if(group==2&&index<int(std::size(difficultyName)))return difficultyName[index].c_str();
+    return nullptr;
+}
 SERVER_API int epc_count(int n){
     constexpr int sizes[]={online::version,castSize,arenaCount,RuleCount};
     return n>=0&&n<4?sizes[n]:-1;
@@ -104,7 +112,11 @@ SERVER_API int epc_step(int a,int b,int c,int afk){
         unsigned(packet[i])>>7,p[i].held,p[i].grip);
     for(int i=1;i<4;i++)if((reserved&(1<<i))&&mode[i]==online::remote&&p[i].mode)
         p[i].mode=(afk&(1<<i))?3:online::remote;
-    t+=dt;tick(input);return scene;
+    t+=dt;online::rollback::step(input);return scene;
+}
+SERVER_API int epc_rewind(int i,int target,int round,int bits){
+    if(bits<0||bits>127||(bits&3)==3)return 0;
+    return online::rollback::change(i,target,round,online::unpack(bits));
 }
 SERVER_API int epc_near(int i,int j){
     if(i<0||j<0||i>7||j>7||i==j)return 0;
@@ -119,7 +131,7 @@ SERVER_API int epc_vote(int i,int round,int key,int action){
     council::accept(i,round,key,action);return 1;
 }
 SERVER_API int epc_view(int recipient,char* buffer,int capacity){
-    if(recipient<1||recipient>23||!buffer||capacity<1)return 0;
+    if(recipient<1||recipient>=online::endpointCount||!buffer||capacity<1)return 0;
     auto view=online::makeView(recipient);
     if(view.size()>size_t(capacity))return 0;
     std::memcpy(buffer,view.data(),view.size());return int(view.size());

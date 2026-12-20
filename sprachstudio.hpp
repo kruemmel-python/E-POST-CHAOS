@@ -36,6 +36,43 @@ struct Reference {
             float score=c*c/(a*b);
             if(score>best){best=score;ratio=c/b;which=n;}
         }
+        // The headset callback and recording clock are independent. Compare
+        // unaligned 20 ms windows too. Screen with 32 samples, then verify all.
+        if(used>1&&best<.992f){
+            float shortPower=0;
+            for(int j=0;j<samples;j+=10)shortPower+=float(input[j])*input[j];
+            if(shortPower>32000){
+                std::array<Sint16,2*samples> pair{};
+                int offset=0;
+                for(int n=1;n<min(used,13);n++){
+                    int first=(pos+int(history.size())-1-n)%history.size();
+                    std::copy_n(history[first].begin(),samples,pair.begin());
+                    std::copy_n(history[(first+1)%history.size()].begin(),samples,pair.begin()+samples);
+                    for(int lag=1;lag<samples;lag++){
+                        float b=0,c=0;
+                        for(int j=0;j<samples;j+=10){
+                            float out=pair[lag+j];b+=out*out;c+=out*input[j];
+                        }
+                        if(b<18000||c*c<.48f*shortPower*b)continue;
+                        b=c=0;
+                        for(int j=0;j<samples;j+=2){
+                            float out=pair[lag+j];b+=out*out;c+=out*input[j];
+                        }
+                        if(b>=100000&&std::abs(c)<=b*1.35f&&c*c>best*a*b){
+                            which=first;offset=lag;best=c*c/(a*b);ratio=c/b;
+                        }
+                    }
+                }
+                if(offset){
+                    for(int j=0;j<samples;j++){
+                        int k=j+offset;
+                        float out=history[(which+k/samples)%history.size()][k%samples];
+                        input[j]=sample16(input[j]-ratio*out);
+                    }
+                    return;
+                }
+            }
+        }
         if(which>=0)for(int j=0;j<samples;j++)input[j]=sample16(input[j]-ratio*history[which][j]);
     }
 } reference;
@@ -44,7 +81,9 @@ struct Processor {
     int observations=0;
     void ambient(const Frame& pcm,const Mixer& fx){
         float power=rms(pcm);
-        if(power>max(240,fx.noise*2))return;
+        // Freeze the estimate for speech onsets. Let a slowly changing noise
+        // floor track a fan even after its level exceeds the original calibration.
+        if(power>max({240.f,float(fx.noise*2),observations>=40?bed*1.4f:0.f}))return;
         if(!observations)bed=power;
         bed+=(power-bed)*(power<bed?.15f:.026f);
         observations=min(1000,observations+1);

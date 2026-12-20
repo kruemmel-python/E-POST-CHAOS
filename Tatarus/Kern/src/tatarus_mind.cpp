@@ -1800,6 +1800,10 @@ public:
 RobotMind::RobotMind(RobotMindConfig config)
     : impl_(std::make_unique<Impl>(std::move(config))) {}
 RobotMind::~RobotMind() = default;
+neuro::RepresentationState RobotMind::inspectGameNetwork() const {
+    const std::scoped_lock lock(impl_->mutex);
+    return impl_->core->inspect();
+}
 RobotMind::RobotMind(RobotMind&&) noexcept = default;
 RobotMind& RobotMind::operator=(RobotMind&&) noexcept = default;
 

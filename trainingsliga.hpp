@@ -181,12 +181,12 @@ void helpPage(int id){
        "Bremst Geschosse in deiner Nähe.","Zwei Zeiger ziehen Ziele in deine Richtung.","Verwandelt das Extra in der Nähe in ein Geschoss."};
     const string keys[]={"Richtung + Spezial","Sprung + Spezial","Block + Spezial","Spezial + Ladeschlag halten",
         "Schlag in der Luft","Block + Schlag + Richtung","Block / Rolle im Trefferfenster",
-        "Sprung + Richtung von der Wand weg","Spezial zu zweit bei 100 %"};
+        "Sprung + Richtung von der Wand weg","Spezial im Team bei 100 %"};
     const string moves[]={"SEITLICH","NACH OBEN","NACH UNTEN","AUFLADEN","LUFTANGRIFF","GREIFEN","KONTER","WANDSPRUNG","TEAM-FINALE"};
     const string details[]={"Kurzer Vorstoß. Vorsicht an der Kante.","Schleudert nach oben. Ralf braucht zusätzlich Richtung.",
         "Sturz und Druckwelle. Ralf nutzt Sprung + Schlag + Richtung.","Zum Feuern loslassen. Ralf braucht zusätzlich Richtung.",
-        "Mit Richtung nach vorn, Sprung hoch oder Block nach unten.","Schlag halten, dann mit Wurfrichtung loslassen.",
-        "Direkt danach Schlag drücken.","Seitlich an der Plattform erneut abspringen.","Neben dem Teamkollegen gleichzeitig auslösen."};
+        "Mit Richtung nach vorn, Sprung hoch oder Block nach unten.","Wirf das Ziel für einen Domino-Treffer auf einen Gegner.",
+        "Direkt danach Schlag drücken.","Seitlich an der Plattform erneut abspringen.","Zu zweit, zu dritt oder zu viert nah beieinander auslösen."};
     for(int j=0;j<9;j++){
         int y=134+j*44;box(48,y-20,1184,41,j%2?0x252c47:0x303856);
         label(first?hot[j]:keys[j],239,y,19,milk,1,0,357);
@@ -196,7 +196,8 @@ void helpPage(int id){
     if(first){
         label("Ralf   /   Sprung + Block + Schlag wechselt die Forschungsform für 15 Sekunden.",640,543,20,gold,1);
         label("TATARUS   /   STRG + Z setzt bei 35 % Compiler auch den gestiegenen Stress zurück.",640,575,18,milk,1,0,1166);
-        label("Voller Balken in der goldenen Form   /   Geheimfinale KR-IDE",640,611,20,pale,1);
+        label("Gold    /    KR-IDE     •     Multicore    /    Kürzere Pausen     •     Robotik    /    Zielsuchdrohne",640,601,18,pale,1,0,1166);
+        label("Developer Mode    /    Trefferbereiche, Compilerenergie und Reality Rebuild als Standardfinale",640,626,18,pale,1,0,1166);
     }else{
         label("Die Rettung am Rand und das geladene Finale haben Vorrang.",640,551,20,gold,1);
         label("Block + Schlag ohne Richtung wirft sofort. Spezial ohne Richtung löst den Rollenangriff aus.",640,590,19,pale,1);

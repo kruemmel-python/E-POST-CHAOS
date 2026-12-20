@@ -85,6 +85,18 @@ void researchLight(const Fighter& f,float phase){
             line(x+226*cos(a),y+149*sin(a),x+226*cos(a+.19f),y+149*sin(a+.19f),3,0x7dbcf7);
         }
     }
+    if(f.move==technique::Beard&&f.attack){
+        float reach=min(1.f,min((21-f.attack)*.2f,f.attack*.095f))*166;
+        for(int s:{-1,0,1}){
+            float a=x,b=y-8.f+s*6;
+            for(int j=1;j<=15;j++){
+                float u=j/15.f,h=x+u*reach*f.face,k=y+s*7+sin(11*u+phase*12+s)*8;
+                line(a,b,h,k,7-4*u,0x603825);
+                line(a,b-2,h,k-2,3-u,s?0xbca99a:0xebaf62);
+                a=h;b=k;
+            }
+        }
+    }
     if(f.form){
         C c=technique::tint[f.form];
         oval(x,y+43,51,9,c,110);
@@ -104,6 +116,19 @@ void researchLight(const Fighter& f,float phase){
         if(f.form==4)for(int j=0;j<16;j++){
             float a=j*tau/16+phase;
             line(x+202*cos(a),y+86*sin(a),x+197*cos(a+.1f),y+89*sin(a+.1f),4,c);
+        }
+        if(f.form==6)for(int j=0;j<4;j++){
+            float a=phase*5+j*tau/4;
+            float px=x+49*cos(a),py=y+21*sin(a);
+            box(px-7,py-7,14,14,ink);box(px-5,py-5,10,10,c);box(px-2,py-2,4,4,milk);
+        }
+        if(f.form==7){
+            float px=x+f.face*31,py=y-30+sin(phase*6)*4;
+            line(x,y+21,x+f.face*51,y+5,7,ink);line(x+f.face*51,y+5,px,py,6,pale);
+            disc(px,py,13,9,c,2);disc(px+f.face*5,py,5,5,red,2);
+        }
+        if(f.form==8)for(int d:{-1,1}){
+            line(x+d*63,y,x+d*47,y-19,4,c);line(x+d*63,y,x+d*47,y+19,4,c);
         }
         if(f.form==5){
             for(int d:{-1,1}){

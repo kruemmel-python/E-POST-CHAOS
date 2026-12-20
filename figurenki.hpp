@@ -43,7 +43,27 @@ constexpr Nature traits[]={
     {70,55,64,51,81,67,63,96,53,75},
     {60,13,71,64,86,74,74,24,60,83},
     {50,20,78,77,91,81,85,37,67,98},
-    {95,15,88,67,78,81,31,66,21,69}, {56,44,55,33,64,27,83,43,91,81}, {76,24,55,84,55,93,26,32,89,61}, {95,21,49,22,99,42,76,45,91,99}, {65,26,53,62,69,32,80,54,71,79}, {63,42,72,48,60,55,70,23,86,59}, {53,38,47,25,82,19,84,76,77,81}, {77,21,72,12,58,33,81,94,69,50}, {71,54,62,99,53,95,11,45,53,70}, {82,13,70,21,93,58,83,62,60,81}, {67,11,51,55,80,41,95,34,72,96}, {56,40,47,34,72,28,95,57,99,79}, {61,38,71,43,78,43,61,68,84,92}, {74,29,59,84,49,77,50,59,96,44}, {97,13,48,55,99,75,93,46,87,99}, {92,19,86,90,25,96,10,87,89,24}};
+    {95,15,88,67,78,81,31,66,21,69}, {56,44,55,33,64,27,83,43,91,81}, {76,24,55,84,55,93,26,32,89,61}, {95,21,49,22,99,42,76,45,91,99}, {65,26,53,62,69,32,80,54,71,79}, {63,42,72,48,60,55,70,23,86,59}, {53,38,47,25,82,19,84,76,77,81}, {77,21,72,12,58,33,81,94,69,50}, {71,54,62,99,53,95,11,45,53,70}, {82,13,70,21,93,58,83,62,60,81}, {67,11,51,55,80,41,95,34,72,96}, {56,40,47,34,72,28,95,57,99,79}, {61,38,71,43,78,43,61,68,84,92}, {74,29,59,84,49,77,50,59,96,44}, {97,13,48,55,99,75,93,46,87,99}, {92,19,86,90,25,96,10,87,89,24},
+    {33,52,71,90,43,62,81,34,53,72},
+    {62,92,56,86,50,80,44,74,38,68},
+    {91,66,41,82,57,98,73,48,89,64},
+    {54,40,92,78,64,50,36,88,74,60},
+    {83,80,77,74,71,68,65,62,59,56},
+    {46,54,62,70,78,86,94,36,44,52},
+    {75,94,47,66,85,38,57,76,95,48},
+    {38,68,98,62,92,56,86,50,80,44},
+    {67,42,83,58,33,74,49,90,65,40},
+    {96,82,68,54,40,92,78,64,50,36},
+    {59,56,53,50,47,44,41,38,35,98},
+    {88,96,38,46,54,62,70,78,86,94},
+    {51,70,89,42,61,80,33,52,71,90},
+    {80,44,74,38,68,98,62,92,56,86},
+    {43,84,59,34,75,50,91,66,41,82},
+    {72,58,44,96,82,68,54,40,92,78},
+    {35,98,95,92,89,86,83,80,77,74},
+    {64,72,80,88,96,38,46,54,62,70},
+    {93,46,65,84,37,56,75,94,47,66},
+    {56,86,50,80,44,74,38,68,98,62}};
 static_assert(std::size(traits)==castSize);
 float preference(int i,int j){
     if(!opt.modern||opt.difficulty<10)return 0;
@@ -172,6 +192,34 @@ void readStyle(int i,int target,float dx,float dy,bool ledge,unsigned pick){
         a.ai={};a.ai.guard=a.ai.hit=true;a.ai.move=sign(dx);
     }else if(!b.attack&&b.cd>16&&gap<style[a.k].reach&&a.face*dx>0&&!a.cd&&pick<72){
         a.ai={};a.ai.hit=true;
+    }
+}
+// New levels build only on visible motion, cooldowns and hit confirms.
+// Neither upcoming inputs nor the opponent's next random choice are available.
+void pressure(int i,int target,float dx,float dy,bool ledge,int level){
+    auto& a=p[i];const auto& b=p[target];
+    if(ledge||a.stun||a.attack||a.charge||a.roll||a.held||a.super>=100||a.ai.jump||abs(dy)>89)return;
+    const float gap=abs(dx);
+    if(a.ground>=0&&!a.fatigue&&a.block<44){
+        for(const auto& m:shots)if(m.owner>=0&&enemy(i,m.owner)&&abs(m.vx)>80&&!(m.mask&(1<<i))){
+            float eta=(a.x-m.x)/m.vx;
+            if(eta>0&&eta<.085f&&eta<m.life*dt&&abs(m.y+eta*m.vy-a.y+46)<50){
+                a.ai={};a.ai.guard=true;return;
+            }
+        }
+    }
+    if(level<17||a.ai.guard)return;
+    if(a.airChain>0&&a.airChain<4&&a.airClock&&a.ground<0&&a.cd<=12&&gap<89){
+        a.ai={};a.ai.hit=true;a.ai.move=sign(dx);return;
+    }
+    if(level<18||a.cd||a.ground<0)return;
+    if(b.stun&&gap<112&&b.stress>=140&&a.super>=50){
+        a.ai={};a.ai.hit=a.ai.heavy=true;a.ai.move=sign(dx);return;
+    }
+    if(level>=19&&a.block<45&&!a.fatigue&&b.attack>6&&b.face*dx<0&&gap<101){
+        a.ai={};a.ai.guard=true;
+        if(b.attack>=14&&a.x+sign(dx)*122>decks[0].x+73&&a.x+sign(dx)*122<decks[0].x+decks[0].w-73)
+            a.ai.move=sign(dx);
     }
 }
 // The game installs the snapshot provider. No expensive simulation runs here.

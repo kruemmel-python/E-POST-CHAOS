@@ -1,9 +1,54 @@
 E-POST CHAOS – Feierabend oder Eskalation!
-Windows x64 · Version 1.4.0
+Windows x64 · Version 1.5.1
 
-NEU IN 1.4.0   /   MONTAG – DIE HÖLLE HAT WIEDER GEÖFFNET!
+NEU IN 1.5.1   /   KR DEVELOPER CONTROL CENTER
 
-Leben öffnet Ralfs Live-Monitor. Jeder der 80 Mitarbeiter hat einen
+Unter Dienstag oder mit ADMIN öffnest du das Control Center. Im Rundgang
+bringt dich F9 dorthin. Warte auf TESTKOPIE. Klicke eine Aktion an oder
+tippe person rita, drücke Enter und probiere lob, streit und klaeren.
+F1 erklärt die Bedienung. Tab ergänzt einen Befehl. Mit folgen siehst
+du Ritas Weg. F9 wechselt zurück. Esc im leeren Control Center beendet
+den Test. Nur die bewusst exportierten Dateien bleiben erhalten.
+
+Im Firmenrundgang betrittst du mit C die ausgewählte Abteilung.
+Auf dem Campus wählst du mit Tab ein Ziel. R holt einen Auftrag,
+erneut R startet die Route. Enter schließt den Botengang vor Ort ab.
+Klicke Kollegen an. F oder Rechtsklick folgt ihnen, WASD löst die Kamera.
+L zeigt Livewerte. Enter oder ein Klick auf die mittlere Station
+benutzt sie. Die Übungen stehen auf Seite 351 bis 354 im Handbuch.
+Alle 30 Befehle erklärt docs/Control151.md.
+
+Dialoge und Kommentare erscheinen als Text. Die Windows-Stimme entfällt.
+Eigene Aufnahmen und der Sprachchat bleiben getrennt steuerbar.
+
+NEU IN 1.5.0   /   ENDLICH DIENSTAG
+
+Im Hauptmenü führt Dienstag zum Neurozentrum und zur Biografie.
+Links und rechts wählen eine Person. Oben und unten wechseln die
+Station oder Seite. C merkt eine Vergleichsperson. E exportiert CSV.
+V pausiert die Organismen. Enter wechselt zum Live-Monitor.
+
+Im Schmetterlingseffekt wählen die Pfeile Startwert und Empfänger.
+Enter simuliert zehn Schichten. In Firma B gibt es einmal mehr Kaffee.
+Die persönlichen Organismen werden dabei nicht verändert.
+
+Im Sportmanager wechseln die Pfeile zwischen Disziplinen und Spielern.
+Tab wählt Kandidaten, T verpflichtet, G trainiert. Enter spielt selbst,
+F6 übernimmt. Das Tagesprogramm zeigt mit Tab die aktuelle Sendung.
+In der Stadtwerkstatt wählen die Pfeile Person und Ziel, Tab die Stunde.
+Enter bestätigt den eingegebenen Text. ADMIN öffnet die Campusbefehle.
+
+In Operation Feierabend führt Tab zu Buch VI. T erstellt eine zweite
+Zeitlinie und schaltet später zwischen beiden um. F zeigt die Enden.
+Die neue Anleitung beginnt auf Seite 221. Weitere Hilfen stehen in
+docs/Leben150.md, docs/Figuren150.md und docs/Modi150.md.
+
+In der Jukebox schaltet I eigene Musik ein oder aus. Z wählt zufällig.
+Musikimport.ps1 verwendet FFmpeg für WAV, OGG und MP3.
+
+MONITOR UND FIRMA   /   MONTAG – DIE HÖLLE HAT WIEDER GEÖFFNET!
+
+Leben öffnet Ralfs Live-Monitor. Jeder der 100 Mitarbeiter hat einen
 eigenen TATARUS-Organismus mit eigenem Nervensystem und Gedächtnis.
 Links und rechts wechseln die Person. G hilft, X beginnt Streit, C klärt
 die Situation. Tab zeigt Beziehungen, Enter führt zum Arbeitsplatz.
@@ -21,9 +66,9 @@ Das Handbuch führt ab Seite 157 durch alle Neuheiten. Weitere Hinweise
 stehen in docs/Leben140.md, docs/Figuren140.md und docs/Modi140.md.
 
 EPostTatarus.dll gehört neben die EXE. Für einen PC-Wechsel das Spiel
-beenden und den vollständigen Profilordner einschließlich TATARUS-140
-kopieren. Der kompakte Profilexport lässt diese großen Dateien
-aus. Zwei Generationen benötigen anfangs rund 135 MiB.
+beenden und den vollständigen Profilordner einschließlich TATARUS-150
+und eigener Musik kopieren. Die frühere Generation TATARUS-140 bleibt
+bei der ersten Übernahme erhalten.
 
 DIE NACHTSCHICHT SCHLÄGT ZURÜCK
 
@@ -38,7 +83,7 @@ Tasten stehen in docs/Modi130.md. Alle Teamangriffe und die KI beschreibt
 docs/Figuren130.md. Nach dem Kampf öffnet F4 deinen KI-Trainer.
 
 Lass den Ordner assets für die Musik im Spielordner. In der Jukebox
-aktiviert G beim ersten Titel den optionalen Sprechgesang. Strg + F9
+aktiviert G beim ersten Titel den Liedtext zum Mitlesen. Strg + F9
 zeigt Bildrate, Arbeitsspeicher und Netzwerk. Zur Bühnenregie, zu Ralfs
 Labor und zur Liga siehe docs/Studio130.md und im Handbuch ab Seite 116.
 
@@ -92,7 +137,7 @@ direkt zurück. KI-Partien sammeln keine Stempel.
 
 F5   ONLINE MIT VIER SPIELPLÄTZEN UND ZWEI ZUSCHAUERN
 
-Alle verwenden Version 1.4.0. Der Host braucht eine erreichbare IPv4-Adresse
+Alle verwenden Version 1.5.1. Der Host braucht eine erreichbare IPv4-Adresse
 und TCP-Port 47931. Die Verbindung ist direkt mit TLS 1.3 geschützt. Verwende
 ein vertrauenswürdiges lokales Netz oder für Spiele über das Internet ein
 gemeinsames privates VPN. Es gibt keinen zentralen Server, keine Konten
@@ -131,7 +176,7 @@ Im Bereich Headset wählst du die Ausgabe und das Mikrofon getrennt.
 Öffne die Liste per Klick oder mit Enter. Mit den Pfeilen wechselst du
 das Gerät. F5 aktualisiert die Liste. „Windows-Standard“ folgt Windows.
 Musik, Effekte und Stimmen nutzen die gewählte Ausgabe. Die Windows-
-Durchsagen bleiben auf dem Windows-Standardgerät.
+Eigene Ansagen laufen über das gewählte Ausgabegerät.
 
 T     Bis zu sechs Sekunden lang lokal die Sprachaktivierung testen.
       Grün bedeutet erkannte Sprache. T beendet den Test vorzeitig.
@@ -209,7 +254,7 @@ SCHICHTPLAN
 Links und rechts wählen einen Platz. Oben und unten wechseln die Figur.
 Die Leertaste wechselt zwischen den verfügbaren Eingabegeräten, Computer
 und Aus. Alternativ klickst du auf die Figur oder das Feld darunter.
-Wähle per Klick in der kleinen Porträtleiste direkt eine der 80 Figuren.
+Wähle per Klick in der kleinen Porträtleiste direkt eine der 100 Figuren.
 Mit den Pfeilen im Feld kannst du vor- und zurückschalten.
 
 Für zwei Personen an einer Tastatur drücke im Startmenü einmal rechts,
@@ -305,7 +350,7 @@ den Stempelpass unter %APPDATA%\KR\EPostChaos\Stempelpass.txt.
 WEITERE TASTEN
 
 Tab blättert im Menü durch die Seiten. F1 öffnet im Schichtplan die Hilfe.
-V schaltet die Ansagen der lokalen Windows-Sprachausgabe um, falls vorhanden.
+V schaltet die Wiedergabe eigener Ansagen um.
 R zeigt nach der Runde bis zu acht Sekunden des Kampfes in Zeitlupe.
 Esc beendet die Wiederholung. Am Gamepad dienen die Schultertasten zum
 Blättern, in der Werkstatt zur Breitenwahl und RB im Ergebnis zum Wiederholen.
@@ -339,7 +384,7 @@ Tab / X zeigt die Schichtabrechnung. Gleichstände teilen den Titel.
 
 O oder linker Stick, zweimal Tab oder RB, dann Effekte. Dort regelst du
 Witze, Untertitel, Bewegung, Blitze, Partikel, drei Lautstärken und den
-Betriebsrat. F2 / Y speichert. V schaltet die Windows-Stimme um.
+Betriebsrat. F2 / Y speichert. V schaltet eigene Ansagen um.
 
 Vor dem ersten Start bei Bedarf %APPDATA%\KR\EPostChaos sichern.
 Die erste Speicherung aktualisiert Stempelpass.txt auf EPOST_BOOK_3.
@@ -434,7 +479,7 @@ Entscheidung mit Links oder Rechts und bestätige mit Enter. F zeigt die
 acht Enden. Die KI-Vorführung mit F6 verwendet einen eigenen Fortschritt.
 
 In den Regeln wechselst du mit C zwischen klassischen und modernen
-Techniken. Die Auswahl bietet 80 Modi und 80 Bühnen samt Werkstatt.
+Techniken. Die Auswahl bietet 100 Modi und 100 Bühnen samt Werkstatt.
 Detaillierte Spielregeln stehen in docs/Modi120.md. Die neuen Figuren und
 die weiteren Kampftechniken findest du in docs/Figuren120.md.
 

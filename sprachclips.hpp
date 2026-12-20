@@ -54,7 +54,7 @@ bool localSound(const vector<voice::Frame>& pcm){
 }
 
 bool playAnnouncement(int id){
-    if(id<0||id>=4||clipExists(id,true))return false;
+    if(!ownClips||id<0||id>=4||clipExists(id,true))return false;
     return localSound(loadClip(id));
 }
 const string deskSounds[]={"Pausengong","Druckerstau","Rückruf","Feierabend"};

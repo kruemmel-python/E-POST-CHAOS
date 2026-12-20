@@ -1,0 +1,4 @@
+100 Mitarbeiter in zwei Generationen exportiert und entpackt, Dienst neu gestartet.
+Gesperrte Sportakte beim Einspielen rollt Biografie und Profil zurueck.
+Manipuliertes Archiv, fehlendes ready und konkurrierender Prozess abgewiesen.
+Sport, Biografie und beide Generationen importiert. VorImport und echter TATARUS-Neustart OK.

@@ -103,8 +103,9 @@ const string songs[]={"Feierabend oder Eskalation","Kaffee vor der Arbeit","Papi
     "Lichter von Leipzig",
     "Freier Fall",
     "Rohrpost-Express",
-    "Ein letzter Build"};
-static_assert(std::size(songs)==120);
+    "Ein letzter Build",
+    "Ausstempeln!", "Milchschaum auf Parkett", "Verdeckte Zustellung", "Mehrfachstecker", "Gelb blinkt leer", "Die letzte Frikadelle", "Fach ohne Boden", "Wachwechsel", "Blinker links", "Vier Schläger", "Netto vom Brutto", "Treppe nach oben", "Zwischen den Stapeln", "Hotline in Moll", "Noch ein Morgen", "Alle raus", "Synapsenfeuer", "Zwei Mäuse im Takt", "Hundert Startnummern", "Der letzte Brief", "Klaus vor Sonnenaufgang", "U-Bahn ins Labor", "Ritas Regenwalzer", "Die Nachtlinie", "Nebenwirkung", "Zwillingsfirma", "Abseits im Büro", "Die Stadtuhr", "Dienstag um drei", "Abspann am Fluss"};
+static_assert(std::size(songs)==150);
 enum Metric {XP,Wins,Losses,KO,Coffee,Crates,Hits,Goods,Games,Clean,Short,Long,Perfect,Crash,Support,Debug,Coding,Party,Oops,Printer,Falls,Meeting,Recover,Overtime,Champ,Final,Online,Team,Shift,Raise,Count};
 struct Card {
     string name="Neue Fachkraft";
@@ -126,7 +127,7 @@ bool save(){
     if(saveFile.empty()||immutable)return false;
     auto path=file(),tmp=path;tmp+=".tmp";
     std::ofstream out(tmp);
-    out<<"EPC_CARD_5 "<<std::quoted(card.name)<<' '<<card.pic<<' '<<card.title<<' '<<card.last<<' '<<card.place<<' '<<card.hero<<' '<<card.top<<' '<<card.score<<' '<<card.month<<"\n";
+    out<<"EPC_CARD_6 "<<std::quoted(card.name)<<' '<<card.pic<<' '<<card.title<<' '<<card.last<<' '<<card.place<<' '<<card.hero<<' '<<card.top<<' '<<card.score<<' '<<card.month<<"\n";
     card.fields([&](int& n){out<<n<<" ";});out<<"END\n";out.close();
     if(!out)return false;
     std::error_code ec;
@@ -141,7 +142,7 @@ void read(){
     if(fs::file_size(file(),ec)>16384||ec)return;
     std::ifstream in(file());
     Card c;string h;
-    if(!(in>>h>>std::quoted(c.name)>>c.pic>>c.title>>c.last>>c.place>>c.hero>>c.top>>c.score>>c.month)||(h!="EPC_CARD_1"&&h!="EPC_CARD_2"&&h!="EPC_CARD_3"&&h!="EPC_CARD_4"&&h!="EPC_CARD_5")||!validName(c.name)||c.name.empty())return;
+    if(!(in>>h>>std::quoted(c.name)>>c.pic>>c.title>>c.last>>c.place>>c.hero>>c.top>>c.score>>c.month)||(h!="EPC_CARD_1"&&h!="EPC_CARD_2"&&h!="EPC_CARD_3"&&h!="EPC_CARD_4"&&h!="EPC_CARD_5"&&h!="EPC_CARD_6")||!validName(c.name)||c.name.empty())return;
     if(c.pic<0||c.pic>=castSize||c.title<0||c.title>16||c.last<0||c.last>=RuleCount||c.place<0||c.place>=arenaCount||c.hero<0||c.hero>=castSize||c.top< -1||c.top>=castSize||c.score<0||c.score>100000||c.month<0||c.month>100000)return;
     bool ok=true;
     auto number=[&](int& n){if(!(in>>n)||n<0||n>50000000)ok=false;};
@@ -168,6 +169,9 @@ void read(){
         for(auto row:{c.played,c.won,c.outs,c.rivals,c.chart,c.leader})for(int j=0;j<64;j++)number(row[j]);
         for(int j=0;j<56;j++)number(c.visits[j]);
         for(int j=0;j<64;j++)number(c.jobs[j]);
+    }else if(h=="EPC_CARD_5"){
+        for(auto& n:c.a)number(n);
+        for(auto row:{c.played,c.won,c.outs,c.rivals,c.chart,c.leader,c.visits,c.jobs})for(int j=0;j<80;j++)number(row[j]);
     }else c.fields(number);
     if(!ok||!(in>>h)||h!="END"||in>>h)return;
     card=c;immutable=false;
@@ -237,6 +241,20 @@ vector<Prize> prizes(){
         v.push_back({n+" in der Frühschicht","20 Dienste im laufenden Betrieb",firm::data.shifts[k],20});
     }
     for(int z:{525,550,575,600,625,650,675,700,725,750,775,800})v.push_back({"Sammlung "+to_string(z),"Verschiedene Karten",total,z});
+    for(int i=0;i<100;i++){
+        auto n=roles[i].name;
+        v.push_back({n+" in der Stadt","Schließe eine Stadtroute ab",firm::data.cityDay[i],1});
+        v.push_back({n+" auf Tour","Fünf Stadtrouten abschließen",firm::data.cityDay[i],5});
+        v.push_back({n+" wird Stammgast","25 Gespräche führen",firm::data.meetings[i],25});
+        v.push_back({n+" ist verlässlich","100 Dienste übernehmen",firm::data.shifts[i],100});
+        v.push_back({stages[i]+" • Heimspiel","Zehn Einsätze auf dieser Bühne",card.visits[i],10});
+        v.push_back({n+" im Rampenlicht","Drei Siege in einem Monat",card.leader[i],3});
+    }
+    for(int i=1;i<=20;i++){
+        int goal=i*35+800;
+        v.push_back({"Sammlung "+to_string(goal),"Verschiedene Karten",total,goal});
+        v.push_back({"Poststelle "+to_string(i),"Briefe im Betrieb sortieren",firm::data.output,5000*i});
+    }
     return v;
 }
 std::deque<string> announcements;
@@ -276,7 +294,7 @@ void finish(){
     a[Support]+=won&&(stage==2||stage==17);a[Debug]+=run.shift.boss==6&&run.passed;
     a[Coding]+=k==devId&&s.hits>=10;a[Party]+=participants==4;a[Oops]+=won&&!s.kos;
     a[Online]+=online::host();a[Team]+=rule==Teams&&won;a[Meeting]+=shiftFX::meetings;
-    a[Champ]+=rule==Cup&&won&&run.shift.charge==1;a[Final]+=rule==Story&&run.passed&&run.shift.mission==9&&!run.shift.nextGen&&!run.shift.third&&!run.shift.fourth&&!run.shift.fifth;
+    a[Champ]+=rule==Cup&&won&&run.shift.charge==1;a[Final]+=rule==Story&&run.passed&&run.shift.mission==9&&!run.shift.nextGen&&!run.shift.third&&!run.shift.fourth&&!run.shift.fifth&&!run.shift.sixth;
     if(rule==Night&&run.passed)a[Shift]=max(a[Shift],run.shift.wave);
     if(stage==4&&scramble(roundKey)%13==0)a[Printer]++;
     if(scramble(roundKey+42)%47==0){a[Raise]++;announcements.push_back("Gehalt +50 % … Buchung storniert!");}

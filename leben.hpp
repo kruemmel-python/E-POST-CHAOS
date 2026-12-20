@@ -1,5 +1,6 @@
 #pragma once
 #include "Tatarus/Schnittstelle.hpp"
+#include "Tatarus/Speicher.hpp"
 #include <thread>
 #include <cstring>
 #include <mutex>
@@ -12,7 +13,12 @@ using namespace std::chrono;
 static_assert(castSize==capacity);
 using Senses=std::array<Stimulus,capacity>;
 using Readings=std::array<Reading,capacity>;
-struct Snapshot {Readings values{};int state=-10;bool saving=false;int saved=0;double spent=0;};
+std::atomic<int> watched{-1};
+bool competitive=false,freezeTrial=false;
+std::atomic<int> preview{0}; // 0 original, 1 copying, 2 trial, 3 discard, -1 failure
+bool trialMode=false;
+void (*observed)(int,int,int,int)=nullptr;
+struct Snapshot {Neural net{};Readings values{};int state=-10;bool saving=false;int saved=0;double spent=0;};
 Snapshot view,out;
 std::mutex guard;
 std::condition_variable changed;
@@ -31,8 +37,25 @@ template<typename Fn> Fn resolve(HMODULE h,const char* key){
     static_assert(sizeof fn==sizeof address);std::memcpy(&fn,&address,sizeof fn);
     return fn;
 }
+void startTrial(){
+    if(trialMode)return;
+    trialMode=true;
+    std::lock_guard lock(guard);
+    preview=service.joinable()?1:-1;changed.notify_one();
+}
+void endTrial(){
+    if(!trialMode)return;
+    trialMode=freezeTrial=false;
+    std::unique_lock lock(guard);
+    if(preview>0&&service.joinable()){
+        if(preview==2)events.clear();
+        preview=3;changed.notify_one();
+        changed.wait(lock,[]{return preview==0||(out.state<0&&out.state!=-10);});
+    }
+    preview=0;view=out;watched=-1;
+}
 void run(Path folder,Path library){
-    auto fail=[](int code){std::lock_guard lock(guard);out.state=code;};
+    auto fail=[](int code){std::lock_guard lock(guard);out.state=code;changed.notify_all();};
     std::error_code ec;
     std::filesystem::create_directories(folder,ec);
     if(ec){fail(-3);return;}
@@ -44,32 +67,49 @@ void run(Path folder,Path library){
     auto start=resolve<Start>(h,"epcStart");
     auto tickLife=resolve<Tick>(h,"epcTick");
     auto save=resolve<Finish>(h,"epcSave"),finish=resolve<Finish>(h,"epcFinish");
-    if(!start||!tickLife||!save||!finish){fail(-2);FreeLibrary(h);return;}
+    auto branch=resolve<Preview>(h,"epcPreview");
+    auto inspect=resolve<Inspect>(h,"epcInspect");
+    if(!branch||!inspect||!start||!tickLife||!save||!finish){fail(-2);FreeLibrary(h);return;}
     int status=start(epclife::version,folder.c_str(),capacity);
     if(status<0){fail(-3);FreeLibrary(h);return;}
     Snapshot next;
     next.state=status;
     auto due=steady_clock::now(),lastWrite=due;
-    bool modified=false;
+    bool modified=false,trial=false;
+    Snapshot original;
+    Senses originalInputs{};
     for(;;){
         Senses senses;
         std::vector<Signal> signals;
-        bool stop=false,flush=false;
+        bool stop=false,flush=false;int action=0;
         {
             std::unique_lock lock(guard);
-            changed.wait_until(lock,due,[]{return ending||requested;});
+            changed.wait_until(lock,due,[]{return ending||requested||preview==1||preview==3;});
             senses=pending;stop=ending;flush=requested;requested=false;
-            if(paused&&!stop&&!flush){due=steady_clock::now()+milliseconds(100);continue;}
+            action=preview.load();
+            if(stop||action==3){
+                if(trial){branch(0);trial=false;next=original;out=next;pending=originalInputs;paused=false;events.clear();}
+                if(action==3){preview=0;changed.notify_all();if(!stop){due=steady_clock::now()+milliseconds(100);continue;}}
+            }
+            if(paused&&!stop&&!flush&&action!=1){due=steady_clock::now()+milliseconds(100);continue;}
             signals.swap(events);
         }
         auto begin=steady_clock::now();
         if((!stop&&!flush)||!signals.empty()||!next.values[0].steps){
             if(tickLife(senses.data(),signals.data(),int(signals.size()),next.values.data())!=capacity){fail(-4);break;}
+            int id=watched.load();if(id<0||inspect(id,&next.net)<=0)next.net={};
             next.spent=duration<double,std::milli>(steady_clock::now()-begin).count();
-            modified=true;
+            if(!trial)modified=true;
             {std::lock_guard lock(guard);out=next;}
         }
-        if(status!=3&&modified&&(stop||flush||begin-lastWrite>=minutes(5))){
+        if(!stop&&action==1){
+            original=next;originalInputs=senses;
+            trial=branch(1)==capacity;
+            std::lock_guard lock(guard);
+            if(preview==1)preview=trial?2:-1;
+            changed.notify_all();
+        }
+        if(!trial&&status!=3&&modified&&(stop||flush||begin-lastWrite>=minutes(5))){
             {std::lock_guard lock(guard);out.saving=true;}
             next.saved=save()==0?1:-1;lastWrite=steady_clock::now();modified=next.saved<0;
             {std::lock_guard lock(guard);out=next;}
@@ -80,6 +120,7 @@ void run(Path folder,Path library){
     finish();FreeLibrary(h);
 }
 void close(){
+    endTrial();
     talent::organism=nullptr;
     if(service.joinable()){
         {std::lock_guard lock(guard);ending=true;}
@@ -92,10 +133,11 @@ void open(const Path& profile){
     out=view={};pending={};events.clear();ending=requested=paused=false;
     auto base=SDL_GetBasePath();
     if(profile.empty()||!base)return;
-    service=std::jthread(run,profile/"TATARUS-140",Path(reinterpret_cast<const char8_t*>(base))/"EPostTatarus.dll");
+    service=std::jthread(run,profile/"TATARUS-150",Path(reinterpret_cast<const char8_t*>(base))/"EPostTatarus.dll");
     talent::organism=[](int role)->talent::Appraisal{
-        if(role<0||role>=capacity||view.state<0||online::inRoom()||testBench||scene!=Round)return {};
+        if(competitive||(rule==Story&&::run.shift.sixth)||role<0||role>=capacity||view.state<0||online::inRoom()||testBench||scene!=Round)return {};
         auto& m=view.values[role];
+        if(rule==LivingArena)return {float(std::clamp(m.caution+.16*m.threat+.12*(1-m.forecast),0.,1.)),float(std::clamp(m.initiative+.19*m.forecast+.11*m.safety,0.,1.))};
         return {float(m.caution),float(m.initiative)};
     };
 }
@@ -104,9 +146,9 @@ void commit(){
     changed.notify_one();
 }
 void signal(int k,int what,int other,int where){
-    if(k<0||k>=capacity||online::inRoom()||testBench||customSession||scene==Replay||!service.joinable())return;
+    if((trialMode&&(preview!=2||freezeTrial))||competitive||(scene==Round&&rule==Story&&::run.shift.sixth)||k<0||k>=capacity||online::inRoom()||testBench||customSession||scene==Replay||!service.joinable())return;
     std::lock_guard lock(guard);
-    if(events.size()<1024)events.push_back({k,what,other,where});
+    if(events.size()<1024){events.push_back({k,what,other,where});if(observed)observed(k,what,other,where);}
 }
 void results(bool eight){
     std::array<int,capacity> status{};
@@ -126,17 +168,21 @@ void results(bool eight){
     }
     // A role that played on both sides gets no contradictory result.
     for(int id=0;id<capacity;id++)if(status[id]==1||status[id]==2)
-        signal(id,status[id]==1?Success:Defeat,-1,40+(eight?gross::state.stage:stage));
+        {
+        int rival=-1;
+        for(int j=0;j<capacity;j++)if(status[j]==3-status[id]){rival=j;break;}
+        signal(id,status[id]==1?Success:Defeat,rival,100+(eight?gross::state.stage:stage));
+    }
 }
 void feed(Senses& senses){
     if(!service.joinable())return;
-    bool hold=online::inRoom()||testBench||scene==Replay||scene==Pause||customSession;
+    bool hold=freezeTrial||(trialMode&&preview!=2)||competitive||((scene==Round||scene==Result)&&rule==Story&&::run.shift.sixth)||online::inRoom()||testBench||scene==Replay||scene==Pause||customSession;
     if(!hold&&gross::active()){
         auto& game=gross::state;
         if(game.clock<bigFrame)bigEnd=false;
         for(int i=0;i<8;i++){
             const auto& f=game.seats[i];if(f.k<0||f.k>=capacity)continue;
-            auto& in=senses[f.k];in.place=40+game.stage;
+            auto& in=senses[f.k];in.place=100+game.stage;
             in.movement=std::min(1.f,(std::abs(f.vx)+std::abs(f.vy))/18.f);
             in.position=std::clamp(f.x/1280.f,0.f,1.f);
             in.impact=f.stun?1.f:0.f;in.noise=f.attack?.9f:.24f;
@@ -151,7 +197,7 @@ void feed(Senses& senses){
         for(int i=0;i<4;i++){
             const auto& f=p[i];if(!f.mode||f.k<0||f.k>=castSize)continue;
             auto& in=senses[f.k];
-            in.place=40+stage;
+            in.place=100+stage;
             in.movement=std::min(1.f,(std::abs(f.vx)+std::abs(f.vy))/550.f);
             in.position=std::clamp(f.x/1280.f,0.f,1.f);
             in.impact=f.stun>0?1.f:0.f;
@@ -166,6 +212,6 @@ void feed(Senses& senses){
         if(ended){results(false);seen=desk::sheet.id;}
         lastFrame=frame;
     }else{lastFrame=bigFrame=-1;bigEnd=false;}
-    std::lock_guard lock(guard);paused=hold;pending=senses;view=out;
+    std::lock_guard lock(guard);paused=hold;if(!trialMode||preview==2)pending=senses;view=out;
 }
 }

@@ -27,7 +27,7 @@ if ($Test) {
         if ($process.ExitCode -ne 0) { throw "Test fehlgeschlagen ($($process.ExitCode))" }
     } finally { Remove-Item Env:EPOST_TEST }
 }
-$release = New-Item -ItemType Directory -Force -Path (Join-Path $PSScriptRoot 'EPostChaos-1.4.0')
+$release = New-Item -ItemType Directory -Force -Path (Join-Path $PSScriptRoot 'EPostChaos-1.5.1')
 $manual = Join-Path $PSScriptRoot 'output\pdf\Spielanleitung.pdf'
 if (!(Test-Path -LiteralPath $manual)) { $manual = Join-Path $PSScriptRoot 'Spielanleitung.pdf' }
 if (Test-Path -LiteralPath $manual) {
@@ -50,7 +50,7 @@ foreach ($file in @('libiconv-2.dll','EPostTLS.dll','EPostTatarus.dll','OpenSSL-
 }
 
 Compress-Archive -LiteralPath "$PSScriptRoot/Tatarus" -DestinationPath "$($release.FullName)/TATARUS-Quellen.zip" -Force
-foreach($relative in 'Installieren.ps1','Online/Relay.py','Online/Relaytest.py','docs/Mehrspieler.md','docs/Modi100.md','docs/Figuren100.md','docs/images/schichtplan.png','docs/images/headset.png','Mods/Nachtschalter.epmod','docs/Mods.md','docs/Modi110.md','docs/Figuren110.md','Online/Verzeichnis.py','Online/Server.py','Online/Saison.py','docs/Modi120.md','docs/Figuren120.md','docs/Studio120.md','docs/images/modi140-montag.png','docs/images/modi140-kaffee.png','docs/images/modi140-dark-ralf.png','docs/Modi140.md','docs/Figuren140.md','docs/images/figuren140.png','docs/images/drbug140.png','docs/images/merge140.png','docs/Netzabnahme140.md','docs/Leben140.md','docs/images/leben140.png','docs/Modi130.md','docs/Figuren130.md','docs/Studio130.md','docs/images/modi130-arbeitstag.png','docs/images/modi130-kuendigungsroyale.png','docs/images/modi130-pokal64.png','docs/images/modi130-projekt-nachtschicht.png','assets/Orchester.epc','assets/Orchester.json','Setup.ps1','Online/Servertest.py','Online/Serverbau.py','Online/Serverkern.cpp'){
+foreach($relative in 'Installieren.ps1','Online/Relay.py','Online/Relaytest.py','docs/Mehrspieler.md','docs/Modi100.md','docs/Figuren100.md','docs/images/schichtplan.png','docs/images/headset.png','Mods/Nachtschalter.epmod','docs/Mods.md','docs/Modi110.md','docs/Figuren110.md','Online/Verzeichnis.py','Online/Server.py','Online/Saison.py','docs/Modi120.md','docs/Figuren120.md','docs/Studio120.md','docs/images/modi140-montag.png','docs/images/modi140-kaffee.png','docs/images/modi140-dark-ralf.png','docs/Modi140.md','docs/Figuren140.md','docs/images/figuren140.png','docs/images/drbug140.png','docs/images/merge140.png','docs/Netzabnahme140.md','docs/Leben140.md','docs/images/leben140.png','docs/Modi130.md','docs/Figuren130.md','docs/Studio130.md','docs/images/modi130-arbeitstag.png','docs/images/modi130-kuendigungsroyale.png','docs/images/modi130-pokal64.png','docs/images/modi130-projekt-nachtschicht.png','assets/Orchester.epc','assets/Orchester.json','Setup.ps1','Online/Servertest.py','Online/Serverbau.py','Online/Serverkern.cpp','Online/Serververwaltung.py','Musikimport.ps1','docs/Leben150.md','docs/Control151.md','docs/Modi150.md','docs/Figuren150.md','docs/Netzabnahme150.md'){
     $target=Join-Path $release.FullName $relative
     New-Item -ItemType Directory -Force -Path (Split-Path -Parent $target) | Out-Null
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $relative) -Destination $target

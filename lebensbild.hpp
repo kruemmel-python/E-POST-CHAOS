@@ -17,7 +17,7 @@ void extraDraw(){
         int a=selection;
         auto& m=leben::view.values[a];auto& e=employees[a];
         stripe(60,130,300,442,navy);
-        label("PERSONAL    /    "+two(a+1)+"   •   80",210,161,17,pale,1);
+        label("PERSONAL    /    "+two(a+1)+"   •   100",210,161,17,pale,1);
         oval(212,386,98,19,ink);actor(a,208,386,1.67f,1,e.moving,0,0);
         label(roles[a].name,210,432,27,gold,1,0,272);
         label(names[e.room],210,474,20,milk,1,0,273);
@@ -45,12 +45,12 @@ void extraDraw(){
                     int u=402+i/6*272,v=277+i%6*42;box(u,v,265,38,i%2?navy:blue);
                     label(values[i],u+132,v+19,18,i%6?milk:mint,1,0,249);
                 }
-                label("80 Organismen    •    letzter Rechenschritt   "+unit(svc.spent," ms")+"    /    S   Speichern",810,555,18,pale,1);
+                label("100 Organismen    •    letzter Rechenschritt   "+unit(svc.spent," ms")+"    /    S   Speichern",810,555,18,pale,1);
             }
             caption("Pfeile   Person    /    Tab   Beziehungen    /    G   Hilfe    /    X   Streit    /    C   Klären    /    Enter   Besuchen");
         }else if(panel==47){
-            for(int j=0;j<10;j++){
-                int u=400+(j/5)*415,v=141+(j%5)*62,value=d.temperament[a][j];
+            for(int j=0;j<12;j++){
+                int u=400+(j/6)*415,v=141+(j%6)*55,value=d.temperament[a][j];
                 label(string(traits[j])+"   /   "+to_string(value),u+194,v+14,19,milk,1);
                 box(u+17,v+35,350,8,blue);box(u+17,v+35,3.5f*value,8,j%2?mint:gold);
             }
@@ -59,11 +59,11 @@ void extraDraw(){
             label(to_string(d.meetings[a])+" Gespräche    •    "+to_string(d.favors[a])+" Gefallen    •    "+to_string(d.disputes[a])+" Konflikte",810,545,18,pale,1);
             caption("Pfeile   Person    /    Tab   Live-Monitor    /    Enter   Auf dem Campus besuchen");
         }else{
-            for(int j=0;j<40;j++){
-                int u=395+j%5*165,v=132+j/5*46,population=0;
+            for(int j=0;j<100;j++){
+                int u=395+j%10*82,v=132+j/10*37,population=0;
                 for(auto& colleague:employees)population+=colleague.room==j;
-                box(u,v,160,40,j==e.room?gold:population?0x196159:blue);
-                label(string(names[j])+"   "+to_string(population),u+80,v+20,16,j==e.room?ink:milk,1,0,149);
+                box(u,v,79,34,j==e.room?gold:population?0x196159:blue);
+                label(string(names[j])+"   "+to_string(population),u+40,v+17,14,j==e.room?ink:milk,1,0,76);
             }
             label("Sortiert   "+to_string(d.output)+"    /    Moral   "+to_string(d.morale)+" %    /    Budget   "+to_string(d.budget),805,519,18,mint,1);
             label(bulletins?history[(bulletins-1)%10]:"Die Schicht beginnt",808,559,17,milk,1,0,804);
@@ -115,8 +115,8 @@ void extraDraw(){
         string categories[]={"Modus","Person","Arena"};
         label(categories[searchTab]+"   /   "+(query.empty()?"Tippen zum Suchen":query),649,141,25,mint,1);
         int row=0;
-        for(int k=0;k<80;k++){
-            int j=(selection+k)%80;if(!matches(j))continue;
+        for(int k=0;k<100;k++){
+            int j=(selection+k)%100;if(!matches(j))continue;
             int v=180+row*47;stripe(86,v,620,42,row?navy:gold);
             label((fav[searchTab]==j?"★   ":"")+itemName(j),393,v+21,21,row?milk:ink,1,0,598);
             if(++row==8)break;

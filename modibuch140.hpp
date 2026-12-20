@@ -57,7 +57,7 @@ void mondayStart(){
     auto& ep=mondayBook[d.mission];stage=ep.place;d.boss=ep.chief;
     // At 40 the saved counters still describe the first 39 decisions. This makes replaying the finale reversible.
     d.field.signs=r.votes;d.field.jobs=r.tasks;limit=6900;
-    if(preview)speakStory(ep.line);
+    if(preview)setStoryText(ep.line);
 }
 void mondaySave(){
     auto& d=run.shift;auto& s=file();auto& w=d.field;
@@ -65,14 +65,14 @@ void mondaySave(){
     if(!d.choice)++w.signs;
     if(w.task)++w.jobs;
     if(d.mission==39){
-        int ending=mondayEnding(w.signs,w.jobs);s.endings5|=1<<ending;speakStory(mondayEndings[ending]);
+        int ending=mondayEnding(w.signs,w.jobs);s.endings5|=1<<ending;setStoryText(mondayEndings[ending]);
     }else{
         s.fifth.votes=w.signs;s.fifth.tasks=w.jobs;
     }
 }
 void mondayStoryTick(){
     auto& d=run.shift;auto& w=d.field;
-    if(frame==1)speakStory(mondayBook[d.mission].line);
+    if(frame==1)setStoryText(mondayBook[d.mission].line);
     for(auto& f:p)if(f.hp){
         if(frame==1){f.inv=max(f.inv,65+int(!d.choice)*88);f.super=min(100,f.super+2*w.jobs);}
         if(frame%240==0)f.stress=max(0,f.stress-(d.choice?0:4)-w.signs/4);

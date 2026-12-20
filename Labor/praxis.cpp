@@ -83,7 +83,7 @@ int main(){
         scene=Round;padChange(id,false);SDL_DetachVirtualJoystick(id);
         expect(present&&!pads[0]&&scene==Pause,"Virtuelles Pad an, ab und Pause");
     }
-    Speaker singer;
+
     // Start from the actual lobby. No fight, sound or replay frame is pre-rendered.
     scene=Lobby;
     portal::enabled=true;hub::resize();portal::enter();
@@ -115,7 +115,7 @@ int main(){
 #ifndef BASIS
         hub::campus::senses(dt);
 #endif
-        playMusic(singer);hub::renderFrame(.5f);
+        playMusic();hub::renderFrame(.5f);
         auto c=SDL_GetTicksNS();if(!SDL_RenderPresent(r))return 7;auto d=SDL_GetTicksNS();
         clock.presented(input,c,d);
         intervals<<k<<','<<d-previousPresent<<','<<input-start<<','<<a-input<<','<<d-a<<','<<d-c<<'\n';

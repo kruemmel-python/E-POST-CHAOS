@@ -1,4 +1,5 @@
 #pragma once
+namespace campus {string finishSport(int);}
 namespace broadcast {
 using firm::data;
 int a=0,b=1,pick=-1,returnTo=0,oldRole[4],oldMode[4],lastMatch=-1;
@@ -107,7 +108,8 @@ void tick(){
         if(live()){
             int diff=run.stats[0].hits-run.stats[1].hits;
             settle(winner,diff);startFilm();
-        }else if(returnTo==31&&!cpuShow&&winner==0&&selection==3&&data.experience[a]>=9900){
+        }else if(returnTo==53){report=campus::finishSport(winner);}
+        else if(returnTo==31&&!cpuShow&&winner==0&&selection==3&&data.experience[a]>=9900){
             data.exam[a]=1;report="Meisterprüfung bestanden";firm::store();
         }else report=winner==0?"Auftrag geschafft":"Noch einmal?";
     }else if(live()&&continuous&&t-at>11){leave();start(true);}

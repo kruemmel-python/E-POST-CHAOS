@@ -2,7 +2,7 @@ int trainerRound=-1;
 #pragma once
 int cursor=0,page=0;
 bool help=false,muted=false,quit=false,full=false;
-bool speech=true;
+bool ownClips=true;
 SDL_Window* win;
 SDL_Gamepad* pads[4]{};
 string notice;
@@ -84,6 +84,7 @@ void command(SDL_Keycode k){
     if(modi::visible){modi::key(k);return;}
     if(atelier::visible){atelier::key(k);return;}
     if(hub::panel){hub::key(k);return;}
+    if(portal::visible&&k==SDLK_M&&portal::keys.ends_with("AD")){portal::key(k);return;}
     if(portal::visible&&k!=SDLK_F11&&k!=SDLK_M&&k!=SDLK_V){portal::key(k);return;}
     if(scene==Lobby&&page==2&&naming){planKey(k);return;}
     if(restartAsk){
@@ -139,7 +140,7 @@ void command(SDL_Keycode k){
     }
     if(online::panel){online::key(k);return;}
     if(online::cameraKey(k))return;
-    if(k==SDLK_V){speech=!speech;info(speech?"Durchsagen an":"Durchsagen aus");return;}
+    if(k==SDLK_V){ownClips=!ownClips;info(ownClips?"Eigene Ansagen an":"Eigene Ansagen aus");return;}
     if(k==SDLK_M){muted=!muted;info(muted?"Ton aus":"Ton an");return;}
     if(k==SDLK_F11){full=!full;SDL_SetWindowFullscreen(win,full);return;}
     if(help){help=false;return;}

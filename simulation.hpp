@@ -132,6 +132,26 @@ void finisher(int i){
         case 77:if(!age)for(int d:{-1,1})for(int n:{0,1})fire(x+201*d,y-48*n,-d*733,n*68,52,95);break;
         case 78:if(age>=4&&age<15)wave(i,80+age*16,24,141,true);break;
         case 79:if(!age)for(int d:{-1,1})for(int n:{-1,0,1})fire(x,y+36*n,d*761,93*n,50,97);break;
+        case 80:if(!age)for(int d:{-1,1})fire(x+d*21,y,d*840,0,38,98);break;
+        case 81:if(age==5||age==12)wave(i,age==5?169:257,26,145,true);break;
+        case 82:if(!age)for(int d:{-1,1})for(int n:{0,1})fire(x+d*n*207,y+n*22,d*(n?-713:715),-48*n,44,100);break;
+        case 83:if(age<16)wave(i,87+age*14,25,141,true);break;
+        case 84:if(!age)for(int n=-2;n<=2;n++)fire(x+n*91,y-132,0,661,45,102);break;
+        case 85:if(!age)for(int n=-3;n<=3;n++)fire(x,y+n*22,821*f.face,n*57,40,103);break;
+        case 86:if(age==3||age==9||age==15)wave(i,115+age*12,27,145,true);break;
+        case 87:if(age==6){burst(x,y,pale);wave(i,262,27,142);}break;
+        case 88:if(!age)for(int d:{-1,1})for(int n:{0,1,2})fire(x,y+20-37*n,d*791,-102*n,41,106);break;
+        case 89:if(!age)for(int n=-2;n<=2;n++)fire(x+84*n,y-161-abs(n)*29,0,720,43,107);break;
+        case 90:if(!age)for(int d:{-1,1})for(int n:{-1,0,1})fire(x+d*231,y+n*37,-d*778,0,39,108);break;
+        case 91:if(age<13)wave(i,189+4*age,26,141);break;
+        case 92:if(!age)for(int d:{-1,1})for(int n:{-1,1})fire(x,y+19*n,d*738,0,54,110);break;
+        case 93:if(age==4)wave(i,252,28,149);break;
+        case 94:if(age<10){f.vx=f.face*573;wave(i,119,24,142,true);}break;
+        case 95:if(!age)for(int n=-2;n<=2;n++)fire(x,y,765*f.face,129*n,44,113);break;
+        case 96:if(!age)for(int n=-2;n<=2;n++)fire(x,y+n*47,f.face*880,0,38,114);break;
+        case 97:if(age==2||age==13)wave(i,age==2?159:282,26,144,true);break;
+        case 98:if(!age)for(int n=-3;n<=3;n++)fire(x+72*n,y-131,29*n,640,42,116);break;
+        case 99:if(age==1||age==11)wave(i,age==1?112:261,28,146);break;
         case 32:
             if(!age)for(int d:{-1,1})for(int j=-1;j<=1;j++)fire(x,y+j*64,d*705.f,-j*70.f,44,31);
             break;
@@ -221,7 +241,10 @@ void movePlayer(int i,Keys key){
                     if(opt.modern&&!f.joined&&f.finishMode)technique::alternate(i,true);
                     if(f.move==technique::IDE)f.ideTime=240;
                     f.attack=42;f.cd=68;f.inv=max(f.inv,18);
-                    if(f.move!=technique::Encore)burst(f.x,f.y-75,gold,f.joined?duo::name(f.tandem):f.move==technique::IDE?"KR-IDE":finals[f.k],34);
+                    if(opt.modern&&f.k==devId&&f.form==8&&f.move==6){
+                        f.move=technique::Rebuild;f.attack=93;f.cd=126;f.rebuild=240;
+                    }
+                    if(f.move!=technique::Encore)burst(f.x,f.y-75,gold,f.joined>=3?(f.joined==4?"VIER GEWINNT!":"DREIFACHSCHICHT!"):f.joined?duo::name(f.tandem):f.move==technique::IDE?"KR-IDE":f.move==technique::Rebuild?"REALITY REBUILD":finals[f.k],34);
                     if(f.k==devId&&f.move==6)for(int d:{-1,1})shots.push_back({f.x+d*34,f.y-45,1120.f*d,0,i,65,d<0?8:9});
                 }
                 else if(opt.modern&&f.skillMode)technique::alternate(i,false);

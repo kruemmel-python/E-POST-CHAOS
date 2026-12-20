@@ -16,6 +16,34 @@ void changeRoute(int path){
     if(!host()&&!server.write(string("T")+char(path))){lostLink();return;}
     message=viewer&&!audienceOn()?"Tribünenchat aus":routes[channel]+"   /   "+(canTalk()?"Kanal bereit":"Kanal pausiert");
 }
+void voiceCommands(bool listening){
+    using namespace voice::subtitles;
+    if(!mic.enabled)return;
+    if(!listening||!voice::enabled||settings::visible){mic.forget();return;}
+    mic.pump();
+    if(!mic.enabled){info("Lokale Windows-Spracherkennung nicht verfügbar");return;}
+    if(mic.who<0)return;
+    auto cmd=parse(mic.text);mic.who=-1;mic.text.clear();
+    if(SDL_GetTicks()>=mic.until)return;
+    switch(cmd){
+    case Instruction::Ready:case Instruction::Wait:
+        if(state==Guest&&scene==Lobby&&!viewer&&!gross::active()){
+            bool yes=cmd==Instruction::Ready;
+            if(!server.write(string("A")+char(yes)))lostLink();
+            else info(yes?"Bereit":"Noch nicht bereit");
+        }
+        break;
+    case Instruction::Louder:case Instruction::Quieter:
+        voice::volume=clamp(voice::volume+(cmd==Instruction::Louder?10:-10),0,100);
+        for(auto& ch:voice::players)ch.adjust(0);
+        info("Stimmen   "+to_string(voice::volume)+" %");break;
+    case Instruction::Mute:voice::toggle();info("Sprachchat aus   •   F9 schaltet ihn ein");break;
+    case Instruction::Titles:
+        track.forget();track.enabled=!track.enabled;
+        info(track.enabled?"Untertitel an":"Untertitel aus");break;
+    default:break;
+    }
+}
 void liveText(){
     auto& sub=voice::subtitles::track;
     if(SDL_GetTicks()>=sub.until||sub.text.empty())return;

@@ -26,9 +26,9 @@ int roomProof(const string& job,std::ostream& out){
         mode[0]=1;mode[1]=0;mode[2]=2;mode[3]=3;
         if(!startHost(true))return 41;
         Link intruder;
-        if(hostMessage(intruder,"EPOST12-*")||intruder.id!=-1)return 42;
+        if(hostMessage(intruder,"EPOST13-*")||intruder.id!=-1)return 42;
         blocked.push_back(intruder.ip);
-        if(hostMessage(intruder,"EPOST12-"+code)||intruder.id!=-1)return 78;
+        if(hostMessage(intruder,"EPOST13-"+code)||intruder.id!=-1)return 78;
         blocked.clear();
         intruder.id=4;
         if(hostMessage(intruder,"K1")||hostMessage(intruder,"M1")||hostMessage(intruder,"A1"))return 43;

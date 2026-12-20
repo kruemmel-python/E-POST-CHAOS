@@ -24,10 +24,10 @@ void campaign(int n){
     if(n==3){cpuShow=false;mode[0]=1;mode[3]=3;}
     unsigned machines=0;int entered=0;
     for(int chapter=0;chapter<25;chapter++){
-        int serial=storySerial;
+        int serial=storyTextSerial;
         decision=chapter%2;begin();
         verify(rebellion()&&run.shift.mission==chapter&&stage==returns[chapter].room,"Kapitelstart");
-        verify(storySerial==serial+1&&!storySpeech.empty(),"Sprechertext");
+        verify(storyTextSerial==serial+1&&!storyText.empty(),"Dialogtext");
         auto& d=run.shift;auto& w=d.field;
         if(d.boss)machines|=1u<<(d.boss-15);
         shift();

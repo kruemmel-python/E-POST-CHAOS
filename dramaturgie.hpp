@@ -11,7 +11,11 @@ bool peak(){return scene==Round&&!viewOptions.calm()&&display::activeFX(display:
 float speed(){return peak()&&!online::inRoom()&&!testBench&&course::step<0?.48f:1.f;}
 void tickFX(){
     if(scene==Result&&decided!=desk::sheet.id){decided=desk::sheet.id;
-        if(!muted&&!online::voiceActive()&&!online::playAnnouncement(3))crowdSound(winner>=0);
+        if(!muted&&!online::voiceActive()&&!online::playAnnouncement(3)){
+            int preset=atelier::victoryTone();
+            if(preset)tone(230,320+155*preset,.15f);
+            else crowdSound(winner>=0);
+        }
     }
     if(scene!=Round)return;
     if(lastId!=desk::sheet.id){

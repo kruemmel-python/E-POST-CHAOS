@@ -27,7 +27,9 @@ void trophy(float x,float y){
 #include "modimaschinen.hpp"
 #include "modinachtbild.hpp"
 #include "modibild140.hpp"
+#include "modibild150.hpp"
 void machineSprite(int type,float x,float y,bool hurt=false){
+    if(type>=45){chronoBoss(type,x,y,hurt);return;}
     if(type>=35&&type<=44){mondayBoss(type,x,y,hurt);return;}
     if(type>=23&&type<=34){digitalBoss(type,x,y,hurt);return;}
     if(type>=15&&type<=22){rebelBoss(type,x,y,hurt);return;}
@@ -100,6 +102,7 @@ string moveName(){
     };
     auto& d=run.shift;
     if(!d.boss)return d.wave%4==1?"Papierregen":d.wave%4==3?"Bodenstempel":"Stoßwelle";
+    if(d.boss>=45)return loopThreat[clamp(d.boss-45,0,11)];
     if(d.boss>=35)return mondayThreat[clamp(d.boss-35,0,9)];
     if(d.boss>=23)return nightWarning();
     return hints[d.boss][clamp(run.chief.action,0,2)];
@@ -123,7 +126,8 @@ void backdrop(){
         float x=centerOf(sideDeck()),y=decks[sideDeck()].y-45;
         disc(x,y,28,28,gold);envelope(x,y,37);
     }
-    if(rule>=MailAll)officeScene();else if(rule>=Outing)arcArt();else if(thirdShift())shiftArt();
+    if(tuesday()&&!d.field.task&&frame<1500)timeDial(centerOf(sideDeck()),decks[sideDeck()].y-45,27,gold);
+    if(rule>=PunchOut)tuesdayScene();else if(rule>=MailAll)officeScene();else if(rule>=Outing)arcArt();else if(thirdShift())shiftArt();
     if(d.day)dayArt();
     if(battle()){
         auto& b=run.chief;
@@ -154,6 +158,10 @@ void hud(){
         if(d.day){
             left="Arbeitstag    •    "+workClock();
             center=d.room.index==12?"ENDBOSS FREIGESCHALTET!":"Der ganz normale Arbeitstag";
+        }else if(tuesday()){
+            left=string(d.field.found?"Kopie":"Original")+"   "+to_string(d.mission+1)+" / 60";
+            center=tuesdayBook[d.mission].title;hint=loopGoal(d.mission)+(d.field.task?"   •   Minute gerettet":"");
+            if(!d.boss)right=to_string(run.count)+" / "+to_string(storyTargets())+"   "+right;
         }else if(monday()){
             left="Montag   "+to_string(d.mission+1)+" / 40";
             center=mondayBook[d.mission].title;hint=mondayGoal(d.mission)+(d.field.task?"   •   Post gesichert":"");
@@ -213,6 +221,11 @@ void hud(){
     }
     if(rule==Sandbox)center=d.custom.infinite?"Unbegrenzte Leben   /   K. o. minus Stürze":"Bis zum letzten Leben";
     if(d.day||d.fourth)nightHUD(center,right,hint);
+    else if(rule>=PunchOut){
+        tuesdayHud(center,hint);
+        if(rule==SpyCouncil&&online::client()&&online::seat>0&&online::seat<4)
+            left=online::seat==d.hidden?"Du bist der Maulwurf!":"Du schützt das Archiv";
+    }
     else if(rule>=MailAll)officeHud(center,hint);
     else if(rule>=Outing)shiftHUD130(center,right,hint);
     else if(thirdShift())dutyHUD(center,right,hint);
@@ -263,7 +276,7 @@ bool result(){
         else if(winner>=0){sub=roundName(d.roundSize)+" geschafft!";next="Zum Turnierbaum";}
         else sub="Leben, Stress und Treffer gleich. Das Duell wird wiederholt.";
     }
-    if(rule==Story&&!stories()&&!d.day&&!d.fifth){
+    if(rule==Story&&!stories()&&!d.day&&!d.fifth&&!d.sixth){
         title=run.passed?(d.mission==9?"FEIERABEND!":"Einsatz geschafft!"):"Frist verpasst!";
         sub=chapters[d.mission]+"    /    "+to_string(d.signatures)+" Unterschriften";
         if(run.passed&&d.mission==9)sub=ending(d.signatures);
@@ -279,11 +292,20 @@ bool result(){
         title=winner==d.hidden?"Sabotage geglückt!":"Das Team gewinnt!";
         sub=d.hidden<4?"Der Saboteur war P"+to_string(d.hidden+1)+"   "+wardrobe::nameFor(p[d.hidden].k):"Die Rolle bleibt geheim.";
     }
-    if(d.fifth){
+    if(d.sixth){
+        title=run.passed?(d.mission==59?"ENDLICH DIENSTAG!":"Einsatz geschafft!"):"Frist verpasst!";
+        sub=tuesdayBook[d.mission].title;
+        if(d.mission==59&&run.passed)sub=loopEndings[loopEnding(d.field.signs,d.field.jobs,d.choice)];
+        next=run.passed?(d.mission==59?"Zur Kapitelübersicht":"Nächstes Kapitel"):"Neuer Versuch";
+    }else if(d.fifth){
         title=run.passed?(d.mission==39?"MONTAG GESCHAFFT!":"Einsatz geschafft!"):"Frist verpasst!";
         sub=mondayBook[d.mission].title;
         if(d.mission==39&&run.passed)sub=mondayEndings[mondayEnding(d.field.signs,d.field.jobs)];
         next=run.passed?(d.mission==39?"Zur Kapitelübersicht":"Nächstes Kapitel"):"Neuer Versuch";
+    }else if(rule>=PunchOut){
+        if(coop(rule))title=run.passed?"SCHICHT GESCHAFFT!":"SCHICHT GESCHEITERT!";
+        if(rule==MassCup)sub="Turniersieg für "+roles[d.field.token%castSize].name+" aus Team P"+to_string(d.leader+1);
+        if(rule==SpyCouncil)sub="Der Maulwurf war P"+to_string(d.hidden+1);
     }else if(rule>=MailAll){
         if(rule==MailAll)title=run.passed?"POSTEINGANG LEER!":"POSTFACH VOLL!";
         if(rule==DeveloperWar&&winner>=0)title=winner==d.leader?"RALF GEWINNT!":"DAS BÜRO GEWINNT!";
@@ -304,7 +326,7 @@ bool result(){
             data=rule==Precision?to_string(a.points)+" / 10 Ziele":rule==Canteen?timeStamp(a.points):rule==Forklift?to_string(a.points)+" / 3 Runden":to_string(a.points)+" Punkte";
         if(rule==Detective)data=to_string(d.field.marker[i])+" / 2 Hinweise";
         if(rule==Royale)data=p[i].hp?"Im Kreis":"Ausgeschieden";
-        if(rule>=MailAll)data=officeStatus(i);else if(rule>=Outing)data=status130(i);else if(thirdShift())data=performance(i);
+        if(rule>=PunchOut)data=tuesdayStatus(i);else if(rule>=MailAll)data=officeStatus(i);else if(rule>=Outing)data=status130(i);else if(thirdShift())data=performance(i);
         label(data,x,491,21,gold,1,0,246);
     }
     if(!preview&&!online::client()&&(loadError||writeError))label("Schichtfolge nicht gespeichert",640,533,18,red,1);

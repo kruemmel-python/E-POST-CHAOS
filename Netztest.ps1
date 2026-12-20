@@ -72,7 +72,7 @@ try {
         Wait-EPostSignal ($prefix+'Start.tmp')
         $crew=foreach($n in 1..($size-2)){Start-EPostTestPeer ($prefix+$n)}
         if($size -eq 8){
-            $crew+=@(foreach($n in 1..16){Start-EPostTestPeer ("Rang"+$n)})
+            $crew+=@(foreach($n in 1..24){Start-EPostTestPeer ("Rang"+$n)})
         }
         Wait-EPostSignal ($prefix+'Eintritt.tmp')
         $late=Start-EPostTestPeer ($prefix+($size-1))

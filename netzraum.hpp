@@ -11,15 +11,36 @@ vector<Place> found,saved;
 Uint64 advertised=0;
 int selected=0,member=1;
 bool inBook=false,autoMatch=false,strictMode=false;
-int groupSize=1;
+int groupSize=1,matchPhase=0;
+bool matchEight=false,matchStage=false,friendsOnly=false;
+struct LinkSample { string ip;int ping=0,jitter=0;Uint64 when=0; };
+vector<LinkSample> recent;
+void rememberQuality(){
+    if(state!=Guest||viewer||server.id<0||server.id>=endpointCount||!members.rtt[server.id])return;
+    std::erase_if(recent,[&](const auto& q){return q.ip==address;});
+    if(recent.size()>=32)recent.erase(recent.begin());
+    recent.push_back({address,members.rtt[server.id],badge[server.id].jitter,SDL_GetTicks()});
+}
+int latency(const string& ip,Uint64 now){
+    for(auto& q:recent)if(q.ip==ip&&now-q.when<900000)return q.ping+2*q.jitter;
+    return -1;
+}
+bool favorite(const string& ip){
+    return std::any_of(saved.begin(),saved.end(),[&](const Place& e){return e.address==ip;});
+}
 int seekMatch(Uint64 now){
     int pick=-1,high=-1;
     for(int i=0;i<int(found.size());i++){
         auto& candidate=found[i];
         if(candidate.locked||(!watchOnly&&candidate.free<groupSize)||candidate.until<=now||
-           (strictMode&&candidate.rule!=opt.rule))continue;
+           (strictMode&&candidate.rule!=opt.rule)||(matchStage&&candidate.arena!=opt.stage)||
+           (matchEight&&!candidate.big)||(friendsOnly&&!favorite(candidate.address))||
+           (matchPhase&&candidate.live!=(matchPhase==2)))continue;
+        int delay=latency(candidate.address,now);
+        int quality=delay<0?12:clamp(28-delay/6,0,28);
         int value=(candidate.rule==opt.rule?100:0)+(candidate.arena==opt.stage?10:0)+
-                  (candidate.big?8:4)-candidate.free+(candidate.live==watchOnly?20:0);
+                  (candidate.big?8:4)-candidate.free+(candidate.live==watchOnly?20:0)+quality+
+                  (favorite(candidate.address)?12:0);
         if(value>high){pick=i;high=value;}
     }
     return pick;
@@ -29,7 +50,9 @@ void matching(Uint64 now){
     int pick=seekMatch(now);
     if(pick<0){message="Suche läuft   /   M stoppt";return;}
     selected=pick;autoMatch=false;
-    message="Treffer   /   "+rules[found[pick].rule]+"   •   Adresse prüfen und mit Enter bestätigen";
+    int delay=latency(found[pick].address,now);
+    message="Treffer   /   "+rules[found[pick].rule]+(delay<0?"":"   •   zuletzt RTT + 2× Jitter "+to_string(delay)+" ms")+
+            "   •   Adresse prüfen und mit Enter bestätigen";
 }
 bool validAddress(const string& ip){
     in_addr value{};
@@ -99,7 +122,7 @@ string announcement(){
     int available=0;
     for(int i=1;i<4;i++)available+=(!mode[i]||mode[i]==3)&&claims[i].until<=SDL_GetTicks();
     if(large)for(int i=4;i<8;i++)available+=!fleetLive[i]&&claims[wireId(i)].until<=SDL_GetTicks();
-    string data="EP12";data+=char(opt.rule);data+=char(opt.stage);data+=char(available);data+=shortCode;data+=char(!phrase.empty());data+=char(region);data+=char((large?1:0)|((scene!=Lobby||gross::active())?2:0));
+    string data="EP13";data+=char(opt.rule);data+=char(opt.stage);data+=char(available);data+=shortCode;data+=char(!phrase.empty());data+=char(region);data+=char((large?1:0)|((scene!=Lobby||gross::active())?2:0));
     return data;
 }
 bool announceTo(SOCKET source,ULONG ip,unsigned short targetPort){
@@ -120,7 +143,7 @@ void sendListing(){
         message="LAN-Anzeige nicht möglich. Netzwerk prüfen.";
 }
 void directoryEntry(const string& ip,const char* packet,int count,Uint64 now,bool outside=false){
-    if(count!=15||std::memcmp(packet,"EP12",4)||!validAddress(ip))return;
+    if(count!=15||std::memcmp(packet,"EP13",4)||!validAddress(ip))return;
     string tag(packet+7,5);
     if(tag.find_first_not_of("0123456789")!=string::npos||(unsigned char)packet[12]>1)return;
     int kind=(unsigned char)packet[4],map=(unsigned char)packet[5],open=(unsigned char)packet[6];
@@ -186,7 +209,7 @@ string roster(){
     return w.data;
 }
 bool receiveRoster(const string& packet){
-    Reader in{packet};in.byte();int visible=in.byte(1),lock=in.byte(1),n=in.byte(16);Members temp;
+    Reader in{packet};in.byte();int visible=in.byte(1),lock=in.byte(1),n=in.byte(24);Members temp;
     for(int i=0;i<4;i++){
         temp.prepared[i]=in.byte(1);temp.votes[i]=in.byte(arenaCount)-1;temp.rtt[i]=in.word();
     }
@@ -223,15 +246,15 @@ bool admit(Link& x,const string& body){
         return false;
     }
     if(denied.size()>=5)return false;
-    bool watch=body.starts_with("WATCH12-");
+    bool watch=body.starts_with("WATCH13-");
     bool ongoing=scene!=Lobby||gross::active();
     if(!watch&&ongoing&&(!lateEntry||(!gross::active()&&(scene!=Round||solo(opt.rule)||opt.rule==Cup))))return false;
     string suffix=phrase.empty()?"":"|"+phrase;
-    if((!watch&&!body.starts_with("EPOST12-"))||(body.substr(8)!=code+suffix&&(!listed||body.substr(8)!="*"+suffix))){
+    if((!watch&&!body.starts_with("EPOST13-"))||(body.substr(8)!=code+suffix&&(!listed||body.substr(8)!="*"+suffix))){
         denied.push_back(now);return false;
     }
     if(watch){
-        for(int pos=0;pos<16;pos++){
+        for(int pos=0;pos<24;pos++){
             int i=gallery(pos);
             bool taken=false;
             for(auto& peer:peers)taken|=peer.id==i;

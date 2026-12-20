@@ -92,7 +92,7 @@ void career(){
     auto& d=data;
     label(season.empty()?ranks[rank()]:season,834,60,23,gold,1,0,372);
     for(int j=0;j<8;j++){
-        int n=min(needs[j],j==6?std::popcount(unsigned(d.tasks[j]))+std::popcount(unsigned(d.high))+std::popcount(unsigned(d.high2)):d.tasks[j]);
+        int n=min(needs[j],j==6?std::popcount(unsigned(d.tasks[j]))+std::popcount(unsigned(d.high))+std::popcount(unsigned(d.high2))+std::popcount(unsigned(d.high3)):d.tasks[j]);
         float v=125+j*58;
         stripe(65,v,614,51,n==needs[j]?0x1d6260:0x303855);
         label(j<4?"TAG":"WOCHE",133,v+25,15,gold,1);

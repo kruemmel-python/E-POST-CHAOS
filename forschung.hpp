@@ -27,8 +27,9 @@ void launch(int i,int k){
         default:if(k>=11)special(i,k);break;
     }
 }
-const string forms[]={"Original","TATARUS","AURELIS","KR Mycelia Memory","Sub-Quanten-Gravitation","KR Compiler Master"};
-constexpr C tint[]={0x36efda,0xff3f57,0x569bff,0x59fc86,0xc283ff,0xffcf26};
+const string forms[]={"Original","TATARUS","AURELIS","KR Mycelia Memory","Sub-Quanten-Gravitation","KR Compiler Master","Multicore","Robotik","Developer Mode"};
+constexpr C tint[]={0x36efda,0xff3f57,0x569bff,0x59fc86,0xc283ff,0xffcf26,0xff924c,0xace2f7,0x5dffc8};
+static_assert(std::size(forms)==std::size(tint));
 const string tools[]={"COPY & PASTE","ALT + F4","GIT RESET","FIREWALL","STACK OVERFLOW","MEMORY LEAK",
                       "DEBUGGER","MERGE CONFLICT","KR COMPILER"};
 int nearestRole(int i){
@@ -73,9 +74,9 @@ void prepare(Keys* keys){
                 else if(d==minDistance)compilerOwner=-1;
             }
         }
-        f.joined=0;if(!f.attack||f.move!=Pair)f.tandem=0;
+        if(!f.attack||f.move!=Pair)f.joined=f.tandem=0;
     }
-    if(opt.modern&&rule==Teams)for(int i=0;i<4;i++)if(active(i)&&p[i].mode==3&&p[i].super==100&&p[i].cd<=1&&!p[i].stun&&!outside(p[i]))
+    if(opt.modern&&(rule==Teams||rule==Chief||rule>=Cup))for(int i=0;i<4;i++)if(active(i)&&p[i].mode==3&&p[i].super==100&&p[i].cd<=1&&!p[i].stun&&!outside(p[i]))
         for(int j=0;j<4;j++)if(j!=i&&active(j)&&!enemy(i,j)&&p[j].super==100&&abs(p[i].x-p[j].x)<280&&
             abs(p[i].y-p[j].y)<130&&(p[j].mode==3||keys[j].special)){
             keys[i]={};keys[i].special=true;
@@ -84,6 +85,19 @@ void prepare(Keys* keys){
         const auto& f=p[i];return active(i)&&keys[i].special&&f.super>=100&&f.buff!=7&&!outside(f)&&
             f.cd<=1&&f.attack<=1&&f.stun<=1&&f.roll<=1&&f.glitch<=1&&!f.charge;
     };
+    // A group must fit in one rectangle. A line of widely dispersed allies
+    // cannot relay the attack from one end of the arena to the other.
+    if(opt.modern)for(int i=0;i<4;i++)if(ready(i)){
+        int group=0,count=0;
+        float l=p[i].x,r=l,t=p[i].y,b=t;
+        for(int j=0;j<4;j++)if(ready(j)&&!enemy(i,j)){
+            ++count;group|=1<<j;
+            l=min(l,p[j].x);r=max(r,p[j].x);t=min(t,p[j].y);b=max(b,p[j].y);
+        }
+        if(count>=3&&r-l<280&&b-t<130)for(int j=0;j<4;j++)if(group&(1<<j)){
+            p[j].joined=count;p[j].tandem=0;
+        }
+    }
     for(int i=0;i<4;i++)if(ready(i))for(int j=i+1;j<4;j++)if(ready(j)&&!enemy(i,j)&&
         abs(p[i].x-p[j].x)<280&&abs(p[i].y-p[j].y)<130&&!p[i].joined&&!p[j].joined){
         p[i].joined=p[j].joined=1;
@@ -91,7 +105,7 @@ void prepare(Keys* keys){
     }
 }
 void activateForm(int i,Keys& k){
-    auto& f=p[i];f.form=(f.form%5)+1;f.formTime=900;f.cd=18;f.charge=0;k={};
+    auto& f=p[i];f.form=(f.form%8)+1;f.formTime=900;f.cd=18;f.charge=0;k={};
     burst(f.x,f.y-80,tint[f.form],forms[f.form],15);tone(300,830,.13f);
 }
 void refresh(int i){
@@ -99,6 +113,13 @@ void refresh(int i){
     for(int* timer:{&f.ideTime,&f.parry,&f.dodge,&f.wall,&f.debugTime,&f.shieldTime,&f.styleTime})if(*timer)--*timer;
     if(f.k!=devId){f.form=f.formTime=f.debugTime=0;return;}
     if(f.formTime&&!--f.formTime)f.form=0;
+    if(f.form==6&&f.cd>1&&f.cd>f.attack&&f.formTime%4==0)--f.cd;
+    if(f.form==7&&f.formTime%150==0&&!f.stun&&!f.roll&&f.borrowed>=0)
+        shots.push_back({f.x+f.face*31,f.y-78,f.face*555.f,0,i,39,19});
+    if(f.form==8){
+        if(f.formTime%30==0)f.compiler=min(100,f.compiler+2);
+        f.debugBoxes=max(2,f.debugBoxes);
+    }
     if(f.form==3&&f.formTime%120==0&&f.ground>=0)
         shots.push_back({f.x,f.y-14,0,0,i,144,35});
 }
@@ -165,6 +186,12 @@ bool start(int i,Keys& key){
         key={};return true;
     }
     if(f.cd)return false;
+    if(f.k==devId&&key.hit&&key.guard&&key.jump&&key.special&&!key.heavy&&opt.modern){
+        if(key.move)f.face=key.move;
+        desk::start(i,desk::Skill);++skillsUsed[i];
+        f.move=Beard;f.attack=21;f.cd=56;f.mask=f.charge=0;key={};
+        burst(f.x,f.y-85,0xfec17e,"BART & DROP!",9);return true;
+    }
     if(f.k==devId&&key.hit&&key.guard&&key.jump&&!key.special){
         activateForm(i,key);return true;
     }
@@ -216,6 +243,7 @@ void step(int i){
         case AirDown:if(age>=10&&age<=16)wave(i,89,13,106);break;
         case Riposte:if(age>=11&&age<=16)wave(i,107,14+(f.flinch?3:0),108+(f.flinch?6:0));break;
         case Held:if(age>=4&&age<11)wave(i,93+f.strength*1.65f,10+f.strength/3,88+f.strength,true);break;
+        case Beard:if(age>=5&&age<=9)wave(i,169,12,83);break;
         case Pair:duo::perform(i);break;
         case IDE:
             if(f.attack==24){
@@ -240,6 +268,19 @@ bool wallJump(Fighter& f,const Keys& key){
 // Determine every claim in the same post-motion world. Two equally close
 // hands cancel. Fighters cannot drag each other outside the stage in a cycle.
 void grabs(const Keys* keys){
+    // One collateral hit per opponent while an actual throw is airborne.
+    // The impact has its own move type and cannot generate another throw.
+    if(opt.modern)for(int i=0;i<4;i++)if(active(i)){
+        auto& f=p[i];int source=f.last;
+        if(source<0||!f.credit||f.ground>=0||!f.stun||frame-f.lastLossTick>11||
+           desk::sheet.cause[i].move!=desk::Throw||abs(f.vx)<155)continue;
+        for(int j=0;j<4;j++)if(j!=i&&active(j)&&enemy(source,j)&&!p[j].inv&&
+            abs(f.x-p[j].x)<44&&abs(f.y-p[j].y)<64&&(p[j].x-f.x)*f.vx>=0){
+            hit(j,sign(f.vx),9,91,false,source);
+            contacts.back().event.move=desk::Object;
+            burst(p[j].x,p[j].y-43,gold,"DOMINO!",6);
+        }
+    }
     int claim[4]={-1,-1,-1,-1};
     float dist[4]={1000,1000,1000,1000};
     for(int i=0;i<4;i++)if(active(i)&&p[i].move==Grip&&p[i].attack==21){

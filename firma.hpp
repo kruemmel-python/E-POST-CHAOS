@@ -9,11 +9,15 @@
 #include "regie.hpp"
 #include "schichtleben.hpp"
 #include "lebensbild.hpp"
+#include "dienstag.hpp"
+#include "kontrollzentrum.hpp"
 #include "nachtdienst.hpp"
 namespace firm {
 void enter(int n){
     selection=side=tech::tab=0;autoShift=false;tech::confirm=-1;note.clear();date();
-    if(n>=43)campus::extraOpen(n);
+    if(n==56)campus::control::openConsole();
+    else if(n>=50)campus::futureOpen(n);
+    else if(n>=43)campus::extraOpen(n);
     if(n==41)director::enter();
     if(n==36)campus::start();
     if(n==42){campus::autoWalk=false;campus::points=0;campus::until=t+1.44f;}
@@ -27,12 +31,20 @@ void key(SDL_Keycode k){
     bool ok=k==SDLK_RETURN,special=k==SDLK_SPACE,tab=k==SDLK_TAB;
     auto move=[&](int count,int delta){if(count)selection=(selection+count+delta)%count;};
     note.clear();
+    if(panel==56){campus::control::key(k,h,v);return;}
+    if((panel==22||panel==36)&&k==SDLK_F9){campus::control::openConsole(panel);return;}
+    if(panel>=50){campus::futureKey(k,h,v);return;}
     if(panel>=43){campus::extraKey(k,h,v);return;}
     if(panel==41){director::input(k,h,v);return;}
     if(panel>=36){campus::input(k,h,v);return;}
     if(panel==32){editor::key(k);return;}
     if(panel>=29){lifeKey(k,h,v,ok,tab);return;}
     if(panel==22){
+        if(k==SDLK_C){
+            int target=campusSite(level,door);
+            panel=36;campus::start();campus::room(target);
+            return;
+        }
         if(k==SDLK_Q||k==SDLK_E){elevator(k==SDLK_Q?-1:1);return;}
         if(k==SDLK_M){delivery();return;}
         if(h||v)door=(door+12+h+6*v)%12;
@@ -87,6 +99,8 @@ void key(SDL_Keycode k){
 void click(float u,float v,int b){
     SDL_Keycode pick=b==SDL_BUTTON_RIGHT?SDLK_LEFT:SDLK_RETURN;
     if(panel==41){director::click(u,v,b);return;}
+    if(panel==56){campus::control::click(u,v);return;}
+    if(panel>=50){campus::futureClick(u,v,b);return;}
     if(panel>=43){campus::extraClick(u,v,b);return;}
     if(panel>=36){campus::click(u,v,b);return;}
     if(panel==32){editor::click(u,v,b);return;}
@@ -97,6 +111,7 @@ void click(float u,float v,int b){
         if(v>=138&&v<548){selection=clamp(int((v-138)/67),0,panel==33?5:panel==31?4:3);if(u>591&&panel==31){key(SDLK_RIGHT);return;}}
         key(pick);return;
     }
+    if(panel==22&&v>=665){key(u<640?SDLK_C:SDLK_F9);return;}
     if(panel==22&&v>108&&v<574){
         door=clamp(int((u-25)/205),0,5)+(v>349?6:0);
         x=dx(door)-38;y=dy(door);
@@ -118,6 +133,9 @@ void click(float u,float v,int b){
     }
 }
 void draw(){
+    if(panel==56){campus::control::draw();return;}
+    if(panel==36){campus::drawWorld();return;}
+    if(panel>=50){campus::futureDraw();return;}
     if(panel>=43){campus::extraDraw();return;}
     label(portal::entries[panel>=36?5:panel>=29?4:3][(panel-22)%7],335,60,44,gold,0,-2,610);
     stripe(1045,36,180,51,red);label("ESC   Zurück",1135,60,20,milk,1);
@@ -133,7 +151,7 @@ void draw(){
         if(side){
             stripe(63,103,1145,469,0x0d2534);
             label("KR COMPILER IDE    /    MOD INSPECTOR",640,146,29,0x6affcd,1);
-            label("1.4.0    •    WINDOWS x64    •    KR + C++20 + RUST",640,192,19,pale,1);
+            label("1.5.1    •    WINDOWS x64    •    KR + C++20 + RUST",640,192,19,pale,1);
             if(!mods::packs.empty()){
                 auto& pack=mods::packs[selection];
                 label(pack.name,640,255,36,gold);
@@ -163,6 +181,6 @@ void draw(){
     }
     if(panel==28)tech::draw();
     if(panel==41)director::draw();else if(panel>=36)campus::draw();else if(panel==32)editor::draw();else if(panel>=29)lifeDraw();
-    label(!note.empty()?note:panel==22?"F6   KI-Partie     /     X   Alternativer Eingang":panel==23?"Daten ab 1.1.0, Archivwerte für Einsätze und Siege":"ESC   Hauptmenü",640,683,20,accents[1],1,0,1164);
+    label(!note.empty()?note:panel==22?"C   Abteilung betreten    /    F6   KI-Partie    /    X   Alternative    /    F9   Control Center":panel==23?"Daten ab 1.1.0, Archivwerte für Einsätze und Siege":"ESC   Hauptmenü",640,683,20,accents[1],1,0,1164);
 }
 }

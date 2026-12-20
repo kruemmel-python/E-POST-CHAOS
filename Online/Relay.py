@@ -10,7 +10,7 @@ import ssl
 GAME = ("127.0.0.1", 47931)
 LOCAL = GAME
 PORT = 47933
-SLOTS = 23
+SLOTS = 31
 ERRORS = (OSError, EOFError, TimeoutError)
 
 

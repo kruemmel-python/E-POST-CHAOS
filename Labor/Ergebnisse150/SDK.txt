@@ -1,0 +1,32 @@
+modules/tatarus_neurobiology/tatarus_neural_network.cpp
+modules/tatarus_neurobiology/tatarus_tissue.cpp
+modules/tatarus_neurobiology/tatarus_physiology.cpp
+modules/tatarus_neurobiology/tatarus_prospection.cpp
+modules/tatarus_neurobiology/tatarus_cognition.cpp
+modules/tatarus_neurobiology/tatarus_identity.cpp
+modules/tatarus_neurobiology/tatarus_visual_pathway.cpp
+modules/tatarus_neurobiology/tatarus_ocular_system.cpp
+modules/tatarus_neurobiology/tatarus_vestibular_system.cpp
+modules/tatarus_nervus/nervus.cpp
+modules/tatarus_organism/tatarus_conservation.cpp
+modules/tatarus_organism/tatarus_circulation.cpp
+modules/tatarus_organism/tatarus_heart.cpp
+modules/tatarus_organism/tatarus_lung.cpp
+modules/tatarus_organism/tatarus_kidney.cpp
+modules/tatarus_organism/tatarus_social.cpp
+modules/tatarus_organism/tatarus_organism.cpp
+src/tatarus_cognitive_cue.cpp
+src/tatarus_mind.cpp
+src/tatarus_cartography.cpp
+src/tatarus_imaginatio.cpp
+modules/tatarus_cortex/contextual_memory.cpp
+MAP 65 / 125: sympathetic 1.09631 / 0.0798054, vagal 0.117512 / 1.26955
+Intact / blocked: HR 47.7063 / 75.4421, ventilation 11.1953 / 1.4
+External stimulus: dendritic spikes 12 / 136, chemical 0.231236 / 0.383571, respiratory drive 1.23823 / 0.121713, ventilation 11.549 / 4.31411, spinal reflex 0.124853 / 0.00915705
+[PASS] 1. Neutral & disabled baseline invariant (diff < 1e-9)
+[PASS] 2. Joy vs Reproach (same arousal 0.82): HR joy=49.7071 vs rep=53.0418 | DA joy=0.0384375 vs rep=0.02 | Symp joy=0.46845 vs rep=0.477192
+[PASS] 3. Threat -> Clarification recovery: threat 0.375095 -> 0.098375, hypo 0.0772773 -> 0.0174576
+[PASS] 4. Duplicate vs Repeat, 2-Stage Precursor, Self-Voice, Reset Isolation & Speaker Fear
+[PASS] 5. Social reassurance does NOT suppress hypoxia or spinal reflex: safety=0.63047 ntsChem=0.392233/0.392251 normoxicReflex=1/1
+[PASS] 6. Silent output measurable effect (no TTS/reply): dHypo=0.107223 dSymp=0.0146218 dHR=1.77436 dNora=6.89993e-05
+ALL 6 PART-A C++20 SOCIAL APPRAISAL & ORGANISM TESTS PASSED.

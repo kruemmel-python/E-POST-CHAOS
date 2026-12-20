@@ -85,13 +85,13 @@ int main(){
         check(!academy::competition&&academy::data.played==(round+1)*academy::perRound,"Spieltag "+to_string(round+1));
         if(academy::competition){command(SDLK_ESCAPE);break;}
     }
-    check(academy::data.played==3160,"3160 echte Ligaduelle");
+    check(academy::data.played==4950,"4950 echte Ligaduelle");
     check(records.rounds==0&&records.kos==0&&academy::data.learned==academy::Counts{},"Keine fiktiven Spielerleistungen in der KI-Liga");
     a::load();
-    for(auto& row:academy::data.board)check(row.played==79,"79 echte Gegner pro Teilnehmer");
+    for(auto& row:academy::data.board)check(row.played==99,"99 echte Gegner pro Teilnehmer");
     snap("Abschlusstabelle");
     command(SDLK_DOWN);command(SDLK_DOWN);command(SDLK_RETURN);
-    check(academy::data.played==3160,"Rückfrage vor Saisonreset");
+    check(academy::data.played==4950,"Rückfrage vor Saisonreset");
     command(SDLK_RETURN);check(academy::data.played==0,"Liga zurückgesetzt");
     command(SDLK_ESCAPE);fs::remove(academy::file());a::load();
     command(SDLK_DOWN);command(SDLK_RETURN);a::text("Ralf ä");command(SDLK_BACKSPACE);a::text("K.");
@@ -110,6 +110,8 @@ int main(){
     check(!a::available(29),"Schmied noch gesperrt");
     records.rounds=25;
     check(a::available(29),"Schmied am Grenzwert");
+    check(a::available(30)&&a::available(38)&&!a::available(39),"Neue Kostüme und Sperre");
+    records.rounds=30;check(a::available(39),"Zeitsprung am Grenzwert");
     portal::dispatch(11);
     for(int k=0;k<castSize;k++){
         a::hero=k;
@@ -125,7 +127,7 @@ int main(){
     a::focus=13;command(SDLK_RETURN);a::text("Nächste Runde!");command(SDLK_RETURN);snap("Individuell");
     command(SDLK_DOWN);check(a::focus==a::count-1,"Übernehmen ausgewählt");
     command(SDLK_RETURN);check(!a::visible&&!a::failed,"Auf dem neuen Platz angelegt");a::load();
-    check(looks[castSize-1].line=="Nächste Runde!"&&looks[castSize-1].costume==29&&looks[castSize-1].weapon==castSize,"Berufe und alle Werte speichern");
+    check(looks[castSize-1].line=="Nächste Runde!"&&looks[castSize-1].costume==39&&looks[castSize-1].weapon==castSize,"Berufe und alle Werte speichern");
     auto original=a::file();
     saveFile=dir/"Profil2";a::load();check(looks[10].name.empty()&&!looks[castSize-1].weapon,"Profiltrennung");
     portal::dispatch(11);a::click(1140,154,SDL_BUTTON_LEFT);
@@ -138,7 +140,7 @@ int main(){
         legacy<<"END\n";
     }
     a::load();check(!a::damaged&&looks[20].weapon==21&&looks[20].name=="Alt 20"&&looks[21].name.empty(),"Alte 21 Rollen lesen");
-    a::save();a::load();check(!a::damaged&&looks[20].line=="Test"&&looks[32].line.empty(),"Migration der 21 Rollen auf 80");
+    a::save();a::load();check(!a::damaged&&looks[20].line=="Test"&&looks[32].line.empty(),"Migration der 21 Rollen auf 100");
     {
         std::ofstream legacy(a::file());
         legacy<<"EPOST_ATELIER_2\n";
@@ -146,7 +148,7 @@ int main(){
         legacy<<"END\n";
     }
     a::load();check(!a::damaged&&looks[32].weapon==33&&looks[32].name=="Eins 32"&&looks[33].name.empty(),"Alte 33 Rollen lesen");
-    a::save();a::load();check(!a::damaged&&looks[32].costume==12&&looks[47].line.empty(),"Migration der 33 Rollen auf 80");
+    a::save();a::load();check(!a::damaged&&looks[32].costume==12&&looks[47].line.empty(),"Migration der 33 Rollen auf 100");
     {
         std::ofstream legacy(a::file());
         legacy<<"EPOST_ATELIER_3\n";
@@ -156,7 +158,7 @@ int main(){
     a::load();check(!a::damaged&&looks[47].weapon==48&&looks[47].skillMode==3&&looks[47].passiveId==47&&
         looks[47].personality==-1&&looks[48].name.empty(),"Alte 48 Rollen lesen");
     looks[63].personality=9;looks[55].name="Mit Leerzeichen";
-    a::save();a::load();check(!a::damaged&&looks[47].costume==19&&looks[63].personality==9&&looks[55].name=="Mit Leerzeichen","Migration auf 80");
+    a::save();a::load();check(!a::damaged&&looks[47].costume==19&&looks[63].personality==9&&looks[55].name=="Mit Leerzeichen","Migration auf 100");
     {
         std::ofstream legacy(a::file());
         legacy<<"EPOST_ATELIER_4\n";
@@ -164,7 +166,15 @@ int main(){
         legacy<<"END\n";
     }
     a::load();check(!a::damaged&&looks[63].personality==9&&looks[63].passiveId==63&&looks[63].name=="Eins 63"&&looks[64].name.empty(),"Alte 64 Rollen lesen");
-    a::save();a::load();check(!a::damaged&&looks[63].weapon==64&&looks[79].line.empty(),"Migration 64 auf 80");
+    a::save();a::load();check(!a::damaged&&looks[63].weapon==64&&looks[79].line.empty(),"Migration 64 auf 100");
+    {
+        std::ofstream legacy(a::file());
+        legacy<<"EPOST_ATELIER_5\n";
+        for(int i=0;i<80;i++)legacy<<std::quoted(roles[i].name)<<" 29 0 0 0 0 0 0 80 3 2 0 \"Eins "<<i<<"\" \"Akte\" 3 1 79 9\n";
+        legacy<<"END\n";
+    }
+    a::load();check(!a::damaged&&looks[79].personality==9&&looks[79].passiveId==79&&looks[79].name=="Eins 79"&&looks[80].name.empty(),"Alte 80 Rollen lesen");
+    a::save();a::load();check(!a::damaged&&looks[79].weapon==80&&looks[99].line.empty(),"Migration 80 auf 100");
     {std::ofstream broken(a::file());broken<<"EPOST_ATELIER_1\nKLAUS 2147483647\n";}
     auto bytes=fs::file_size(a::file());
     a::load();a::save();check(a::damaged&&a::failed&&fs::file_size(a::file())==bytes,"Beschädigter Stand bleibt erhalten");
@@ -187,11 +197,11 @@ int main(){
     }
     box(0,0,1280,720,ink);
     for(int k=0;k<castSize;k++){
-        int x=40+k%16*80,y=98+k/16*143;
-        actor(k,x,y,.817f,1,0,0,0);
+        int x=40+k%16*80,y=67+k/16*102;
+        actor(k,x,y,.58f,1,0,0,0);
         auto split=roles[k].name.find(' ');
-        label(roles[k].name.substr(0,split),x,y+21,15,roles[k].color,1,0,73);
-        if(split!=string::npos)label(roles[k].name.substr(split+1),x,y+38,14,milk,1,0,73);
+        label(roles[k].name.substr(0,split),x,y+11,15,roles[k].color,1,0,73);
+        if(split!=string::npos)label(roles[k].name.substr(split+1),x,y+26,14,milk,1,0,73);
     }
     flush();SDL_RenderPresent(r);check(SDL_SavePNG(surface,"Figuren.png"),"Vorschau aller Figuren");
     portal::visible=false;mode[0]=1;mode[1]=2;slot[0]=devId;slot[1]=13;
@@ -216,6 +226,15 @@ int main(){
     snap("Projektile120");
     shots.clear();for(int q=66;q<98;q++)shots.push_back({109.f+(q-66)%8*148,163.f+((q-66)/8)*89,310,0,0,31,q});
     snap("Projektile140");
+    shots.clear();for(int q=98;q<118;q++)shots.push_back({109.f+(q-98)%5*229,163.f+((q-98)/5)*99,310,0,0,31,q});
+    snap("Projektile150");
+    begin();frame=97;p[0].form=5;p[0].formTime=300;
+    for(int n=6;n<=8;n++){
+        k[0]={0,true,true,false,true};tick(k);k[0]={};for(int m=0;m<21;m++)tick(k);
+        check(p[0].form==n,"Neue Forschungsform "+to_string(n));snap("Form"+to_string(n));
+    }
+    k[0]={0,true,true,true,true};tick(k);k[0]={};for(int m=0;m<6;m++)tick(k);
+    check(p[0].move==technique::Beard,"Bart & Drop");snap("Bart");
     begin();frame=97;p[0].x=545;p[1].x=1010;
     k[0]={1,false,true,true,false,true};tick(k);k[0]={};
     for(int j=0;j<5;j++)tick(k);

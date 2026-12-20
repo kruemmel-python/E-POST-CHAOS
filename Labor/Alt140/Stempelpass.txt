@@ -1,0 +1,275 @@
+EPOST_BOOK_8
+8 1 1 600 0 1 0 9223372036854775808 36028797018963968 0 0
+6 9 1 1 1 1 0 1
+172 936 535
+315 247 409
+753 227 409
+531 218 292
+"Bühne 1"
+172 936 535
+315 247 409
+753 227 409
+531 218 292
+"Bühne 2"
+172 936 535
+315 247 409
+753 227 409
+531 218 292
+""
+172 936 535
+300 227 409
+753 227 409
+531 218 292
+""
+172 936 535
+300 227 409
+753 227 409
+531 218 292
+""
+172 936 535
+300 227 409
+753 227 409
+531 218 292
+KURS 0
+"KLAUS.stempel" 0 0
+"KLAUS.technik" 0 0
+"KLAUS.meister" 0 0
+"TORSTEN.stempel" 0 0
+"TORSTEN.technik" 0 0
+"TORSTEN.meister" 0 0
+"KERSTIN.stempel" 0 0
+"KERSTIN.technik" 0 0
+"KERSTIN.meister" 0 0
+"STEFAN.stempel" 0 0
+"STEFAN.technik" 0 0
+"STEFAN.meister" 0 0
+"INGO.stempel" 0 0
+"INGO.technik" 0 0
+"INGO.meister" 0 0
+"RITA.stempel" 0 0
+"RITA.technik" 0 0
+"RITA.meister" 0 0
+"LUTZ.stempel" 0 0
+"LUTZ.technik" 0 0
+"LUTZ.meister" 0 0
+"BIRGIT.stempel" 0 0
+"BIRGIT.technik" 0 0
+"BIRGIT.meister" 0 0
+"DIETER.stempel" 0 0
+"DIETER.technik" 0 0
+"DIETER.meister" 0 0
+"ALEX.stempel" 0 0
+"ALEX.technik" 0 0
+"ALEX.meister" 0 0
+"RALF.stempel" 0 0
+"RALF.technik" 0 0
+"RALF.meister" 0 0
+"HORST.stempel" 0 0
+"HORST.technik" 0 0
+"HORST.meister" 0 0
+"DAGMAR.stempel" 0 0
+"DAGMAR.technik" 0 0
+"DAGMAR.meister" 0 0
+"BERND.stempel" 0 0
+"BERND.technik" 0 0
+"BERND.meister" 0 0
+"KARIN.stempel" 0 0
+"KARIN.technik" 0 0
+"KARIN.meister" 0 0
+"PASCAL.stempel" 0 0
+"PASCAL.technik" 0 0
+"PASCAL.meister" 0 0
+"SIGGI.stempel" 0 0
+"SIGGI.technik" 0 0
+"SIGGI.meister" 0 0
+"BODO.stempel" 0 0
+"BODO.technik" 0 0
+"BODO.meister" 0 0
+"PETRA.stempel" 0 0
+"PETRA.technik" 0 0
+"PETRA.meister" 0 0
+"FRED.stempel" 0 0
+"FRED.technik" 0 0
+"FRED.meister" 0 0
+"KEVIN.stempel" 1 1
+"KEVIN.technik" 1 0
+"KEVIN.meister" 1 1
+"MONIKA.stempel" 0 0
+"MONIKA.technik" 0 0
+"MONIKA.meister" 0 0
+"UWE.stempel" 0 0
+"UWE.technik" 0 0
+"UWE.meister" 0 0
+"HEINZ.stempel" 0 0
+"HEINZ.technik" 0 0
+"HEINZ.meister" 0 0
+"SABINE.stempel" 0 0
+"SABINE.technik" 0 0
+"SABINE.meister" 0 0
+"GÜNTHER.stempel" 0 0
+"GÜNTHER.technik" 0 0
+"GÜNTHER.meister" 0 0
+"OLAF.stempel" 0 0
+"OLAF.technik" 0 0
+"OLAF.meister" 0 0
+"MANDY.stempel" 0 0
+"MANDY.technik" 0 0
+"MANDY.meister" 0 0
+"WOLFGANG.stempel" 0 0
+"WOLFGANG.technik" 0 0
+"WOLFGANG.meister" 0 0
+"RENATE.stempel" 0 0
+"RENATE.technik" 0 0
+"RENATE.meister" 0 0
+"JENS.stempel" 0 0
+"JENS.technik" 0 0
+"JENS.meister" 0 0
+"HERBERT.stempel" 0 0
+"HERBERT.technik" 0 0
+"HERBERT.meister" 0 0
+"CHAT-BERT.stempel" 1 0
+"CHAT-BERT.technik" 1 0
+"CHAT-BERT.meister" 1 0
+"HOLGER.stempel" 0 0
+"HOLGER.technik" 0 0
+"HOLGER.meister" 0 0
+"GABI.stempel" 0 0
+"GABI.technik" 0 0
+"GABI.meister" 0 0
+"NORBERT.stempel" 0 0
+"NORBERT.technik" 0 0
+"NORBERT.meister" 0 0
+"SANDRA.stempel" 0 0
+"SANDRA.technik" 0 0
+"SANDRA.meister" 0 0
+"JÜRGEN.stempel" 0 0
+"JÜRGEN.technik" 0 0
+"JÜRGEN.meister" 0 0
+"NICOLE.stempel" 0 0
+"NICOLE.technik" 0 0
+"NICOLE.meister" 0 0
+"MANFRED.stempel" 0 0
+"MANFRED.technik" 0 0
+"MANFRED.meister" 0 0
+"WALTER.stempel" 0 0
+"WALTER.technik" 0 0
+"WALTER.meister" 0 0
+"ANKE.stempel" 0 0
+"ANKE.technik" 0 0
+"ANKE.meister" 0 0
+"MARCEL.stempel" 0 0
+"MARCEL.technik" 0 0
+"MARCEL.meister" 0 0
+"SILKE.stempel" 0 0
+"SILKE.technik" 0 0
+"SILKE.meister" 0 0
+"DETLEF.stempel" 0 0
+"DETLEF.technik" 0 0
+"DETLEF.meister" 0 0
+"YVONNE.stempel" 0 0
+"YVONNE.technik" 0 0
+"YVONNE.meister" 0 0
+"FRANK.stempel" 0 0
+"FRANK.technik" 0 0
+"FRANK.meister" 0 0
+"BUG-404.stempel" 0 0
+"BUG-404.technik" 0 0
+"BUG-404.meister" 0 0
+"GÜNTER GRAFIK.stempel" 0 0
+"GÜNTER GRAFIK.technik" 0 0
+"GÜNTER GRAFIK.meister" 0 0
+"SANDRA SICHERHEIT.stempel" 0 0
+"SANDRA SICHERHEIT.technik" 0 0
+"SANDRA SICHERHEIT.meister" 0 0
+"MEHMET MOTOR.stempel" 0 0
+"MEHMET MOTOR.technik" 0 0
+"MEHMET MOTOR.meister" 0 0
+"CLAUDIA CLOUD.stempel" 0 0
+"CLAUDIA CLOUD.technik" 0 0
+"CLAUDIA CLOUD.meister" 0 0
+"BENNY BACKUP.stempel" 0 0
+"BENNY BACKUP.technik" 0 0
+"BENNY BACKUP.meister" 0 0
+"OLGA ORDNUNG.stempel" 0 0
+"OLGA ORDNUNG.technik" 0 0
+"OLGA ORDNUNG.meister" 0 0
+"TIM TICKET.stempel" 0 0
+"TIM TICKET.technik" 0 0
+"TIM TICKET.meister" 0 0
+"FRANZI FINANCE.stempel" 0 0
+"FRANZI FINANCE.technik" 0 0
+"FRANZI FINANCE.meister" 0 0
+"VIKTOR VIRTUAL.stempel" 0 0
+"VIKTOR VIRTUAL.technik" 0 0
+"VIKTOR VIRTUAL.meister" 0 0
+"LISA LASER.stempel" 0 0
+"LISA LASER.technik" 0 0
+"LISA LASER.meister" 0 0
+"RONNY ROUTER.stempel" 0 0
+"RONNY ROUTER.technik" 0 0
+"RONNY ROUTER.meister" 0 0
+"PAULA PAUSE.stempel" 0 0
+"PAULA PAUSE.technik" 0 0
+"PAULA PAUSE.meister" 0 0
+"SVEN SCHREDDER.stempel" 0 0
+"SVEN SCHREDDER.technik" 0 0
+"SVEN SCHREDDER.meister" 0 0
+"ERWIN ENERGIE.stempel" 0 0
+"ERWIN ENERGIE.technik" 0 0
+"ERWIN ENERGIE.meister" 0 0
+"JENNY JAVA.stempel" 0 0
+"JENNY JAVA.technik" 0 0
+"JENNY JAVA.meister" 0 0
+"GÜNNI GEWERKSCHAFT.stempel" 1 1
+"GÜNNI GEWERKSCHAFT.technik" 1 1
+"GÜNNI GEWERKSCHAFT.meister" 1 1
+"HERBERT HUBWAGEN.stempel" 0 0
+"HERBERT HUBWAGEN.technik" 0 0
+"HERBERT HUBWAGEN.meister" 0 0
+"GISELA GEHALTSABRECHNUNG.stempel" 0 0
+"GISELA GEHALTSABRECHNUNG.technik" 0 0
+"GISELA GEHALTSABRECHNUNG.meister" 0 0
+"KEVIN KABELSALAT.stempel" 0 0
+"KEVIN KABELSALAT.technik" 0 0
+"KEVIN KABELSALAT.meister" 0 0
+"BIANCA BRANDSCHUTZ.stempel" 0 0
+"BIANCA BRANDSCHUTZ.technik" 0 0
+"BIANCA BRANDSCHUTZ.meister" 0 0
+"HORST HAUSORDNUNG.stempel" 0 0
+"HORST HAUSORDNUNG.technik" 0 0
+"HORST HAUSORDNUNG.meister" 0 0
+"SANDRA SCANNER.stempel" 0 0
+"SANDRA SCANNER.technik" 0 0
+"SANDRA SCANNER.meister" 0 0
+"DETLEF DATENSCHUTZ.stempel" 0 0
+"DETLEF DATENSCHUTZ.technik" 0 0
+"DETLEF DATENSCHUTZ.meister" 0 0
+"ANDREA ABMAHNUNG.stempel" 0 0
+"ANDREA ABMAHNUNG.technik" 0 0
+"ANDREA ABMAHNUNG.meister" 0 0
+"FRANK FEIERABEND.stempel" 0 0
+"FRANK FEIERABEND.technik" 0 0
+"FRANK FEIERABEND.meister" 0 0
+"UDO ÜBERSTUNDEN.stempel" 0 0
+"UDO ÜBERSTUNDEN.technik" 0 0
+"UDO ÜBERSTUNDEN.meister" 0 0
+"NICOLE NACHTSCHICHT.stempel" 0 0
+"NICOLE NACHTSCHICHT.technik" 0 0
+"NICOLE NACHTSCHICHT.meister" 0 0
+"EDGAR EXCEL.stempel" 0 0
+"EDGAR EXCEL.technik" 0 0
+"EDGAR EXCEL.meister" 0 0
+"PETER PAPIERSTAU.stempel" 0 0
+"PETER PAPIERSTAU.technik" 0 0
+"PETER PAPIERSTAU.meister" 0 0
+"VANESSA VPN.stempel" 0 0
+"VANESSA VPN.technik" 0 0
+"VANESSA VPN.meister" 0 0
+"GINA GEWERKSCHAFT.stempel" 0 0
+"GINA GEWERKSCHAFT.technik" 0 0
+"GINA GEWERKSCHAFT.meister" 0 0
+"DR. BUG.stempel" 0 0
+"DR. BUG.technik" 0 0
+"DR. BUG.meister" 0 0
+TOOLS 49 3 3 99 0 0 0 0 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0
+END

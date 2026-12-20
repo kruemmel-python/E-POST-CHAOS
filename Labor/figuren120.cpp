@@ -30,7 +30,7 @@ void castle(){
     p[2].jumps=0;p[2].rescue=false;
 }
 int main(){
-    static_assert(castSize==80&&std::size(decisionPeriod)==16&&std::size(shieldOdds)==16);
+    static_assert(castSize==100&&std::size(decisionPeriod)==20&&std::size(shieldOdds)==20);
     std::set<string> names,gifts,finishes;
     for(int k=0;k<castSize;k++){
         check(gifts.insert(talent::passive(k)).second&&!talent::effect(k).empty(),"Passive "+roles[k].name);

@@ -1,9 +1,11 @@
 #pragma once
 #include "modiraeder.hpp"
 namespace modi {
+bool tuesday(){return rule==Story&&run.shift.sixth;}
 bool monday(){return rule==Story&&run.shift.fifth;}
 bool nightProject(){return rule==Story&&run.shift.fourth;}
 int arcadeSide(int i){
+    if(rule==SpyCouncil)return i==run.shift.hidden;
     if(coop(rule))return 0;
     if(sides(rule)||rule==Virus)return run.shift.team[i];
     if(rule==DeveloperWar||rule==Council)return i!=run.shift.leader;
@@ -53,7 +55,7 @@ constexpr int goalCount[]={5,6,0,7,3,0,0,0,8,0,0};
 void chase(int i,Keys& k,float x,float y,bool attack);
 #include "modikrise.hpp"
 bool deliveryRoom(){return (rule==Marathon&&run.shift.room.index==0)||(rule==Outing&&run.shift.room.index==2);}
-bool escort(){return deliveryRoom()||(rule==Story&&(monday()?mondayBook[run.shift.mission].cargo:nightProject()?nightBook[run.shift.mission].parcel:rebellion()?returningParcel():blackout()?run.shift.mission==2||run.shift.mission==9:run.shift.mission==4));}
+bool escort(){return deliveryRoom()||(rule==Story&&(tuesday()?tuesdayBook[run.shift.mission].cargo:monday()?mondayBook[run.shift.mission].cargo:nightProject()?nightBook[run.shift.mission].parcel:rebellion()?returningParcel():blackout()?run.shift.mission==2||run.shift.mission==9:run.shift.mission==4));}
 bool terminals(){if(rule==Outing||rule==Marathon)return run.shift.room.index==(rule==Outing?0:1);if(run.shift.day)return run.shift.room.index==9&&run.count<6;return rule==Mole||(rule==Story&&!run.shift.boss&&!escort());}
 bool battle(){return rule==Night||rule==Rush||(rule==Marathon&&run.shift.room.index==3)||(rule==Story&&run.shift.boss);}
 void target(){
@@ -69,6 +71,7 @@ int compareTeams();
 void pass();
 #include "modibetrieb.hpp"
 #include "modimontag.hpp"
+#include "modidienstag.hpp"
 void seedCup(Bracket& b,int n){
     b={};b.size=n;b.stageId=opt.stage;
     // Local controllers occupy separate initial pairings where possible.
@@ -113,10 +116,11 @@ void setup(){
         limit=5400;
     }
     if(rule==Chair)d.leader=leader>=0&&leader<4&&lineup(leader)?leader:ids[roundKey%n];
-    if(rule==Mole){
+    if(rule==Mole||rule==SpyCouncil){
         d.hidden=secret>=0&&secret<4&&(d.activeSeats&(1<<secret))?secret:ids[roundKey%n];
         secret=-1;limit=max(2700,limit);
     }
+    if(rule>=PunchOut){tuesdaySetup(ids,n);return;}
     if(rule>=MailAll){mondaySetup(ids);return;}
     if(rule>=Outing){arcadeSetup(ids,n);return;}
     if(thirdShift()){beginShift(ids,n);return;}
@@ -139,6 +143,8 @@ void setup(){
         limit=10800;d.boss=gauntlet[0];d.wave=1;
     }else if(rule==Story&&launchDay){
         startDay();
+    }else if(rule==Story&&sixthStory){
+        tuesdayStart();
     }else if(rule==Story&&fifthStory){
         mondayStart();
     }else if(rule==Story&&fourthStory){
@@ -157,9 +163,9 @@ void setup(){
         limit=4500;
     }
     if(battle()){
-        int diff=std::array<int,16>{1,2,4,0,2,3,5,4,5,5,6,6,7,7,8,9}[clamp(opt.difficulty,0,15)];
+        int diff=std::array<int,20>{1,2,4,0,2,3,5,4,5,5,6,6,7,7,8,9,10,11,12,13}[clamp(opt.difficulty,0,19)];
         auto& b=run.chief;
-        int base=monday()?235+24*(d.boss-35):nightProject()?240+23*(d.boss-23):rebellion()?252+22*(d.boss-15):d.boss?152+19*d.boss:52+7*(d.wave%5);
+        int base=tuesday()?262+19*(d.boss-45):monday()?235+24*(d.boss-35):nightProject()?240+23*(d.boss-23):rebellion()?252+22*(d.boss-15):d.boss?152+19*d.boss:52+7*(d.wave%5);
         b.health=b.maximum=(rule==Rush?90+diff*6:base+diff*13+min(400,d.wave*5))*(1+n)/2;
         b.x=640;b.y=455;b.action=(d.boss+d.wave)%3;
     }
@@ -195,6 +201,12 @@ void spawnSeat(int i,int& m,int& k,int& hp){
 }
 float speed(int i){
     auto& d=run.shift;
+    if(rule==TrafficRush)return 1.56f;
+    if(rule==DeskGames){
+        if(sportId()==1)return d.field.timer[i]?1.94f:1.55f;
+        if(sportId()==2)return d.room.tools[i]%2?.87f:1.3f;
+        if(sportId()==11)return 1.68f;
+    }
     if(rule==Marathon)return 1.f+.05f*min(8,d.room.level[0]);
     if(nightProject()&&escort()&&d.owner==i)return .91f+.08f*alliesAtNight(1);
     if((rule==Heist||escort())&&d.owner==i)return escort()&&d.choice?1.f:.75f;
@@ -283,6 +295,7 @@ void strike(int i,float x,float y,float reach,float height,int damage,int& mask)
         mask|=16;
         int power=damage+(rule==Night||rule==Rush?min(20,d.ability[2])*2:d.choice?3:0);
         if(rule==Marathon)power+=min(26,d.room.level[2]*2);
+        if(tuesday())power+=d.choice*7+d.field.jobs/4;
         if(monday())power+=d.choice*6+(d.mission-d.field.signs)/4;
         if(nightProject())power=damage+nightPower();
         if(rebellion()&&returnHit(i,power))return;
@@ -339,7 +352,8 @@ void machine(){
     auto surge=[&](float x,float floor,float speed){
         for(int j:{-1,1})shots.push_back({x,floor,speed*j,0,-1,144,6});
     };
-    if(d.boss>=35)mondayAttack(d.boss,b.action);
+    if(d.boss>=45)tuesdayAttack(d.boss,b.action);
+    else if(d.boss>=35)mondayAttack(d.boss,b.action);
     else if(d.boss>=23)projectAttack(d.boss,b.action);
     else if(d.boss>=15)returnAttack(d.boss,b.action);
     else if(d.boss>=7)techAttack(d.boss,b.action);
@@ -421,7 +435,7 @@ void inShift(){
     }
     if(battle()){if(d.boss==14)managerAction();else machine();}
     if(rule==Story){
-        if(d.day||nightProject()||monday())return;
+        if(d.day||nightProject()||monday()||tuesday())return;
         if(d.choice==0&&frame==1)for(auto& f:p)if(f.hp)f.inv=max(f.inv,125);
         if(d.mission==0){
             if(frame%151==1)drop={300.f+int(roundKey%590),495,0,145};
@@ -437,6 +451,7 @@ void inShift(){
 }
 void advance(){
     auto& d=run.shift;
+    if(rule>=PunchOut){tuesdayTick();return;}
     if(rule>=MailAll){officeTick();return;}
     if(rule>=Outing){arcadeStep();if(rule!=Marathon&&rule!=Outing)return;}
     else if(thirdShift()){shiftFrame();return;}
@@ -444,6 +459,7 @@ void advance(){
     if(stories())sideQuest();
     if(secretRoom())return;
     if(rebellion())returnTick();
+    if(tuesday())loopTick();
     if(monday())mondayStoryTick();
     if(nightProject())nightPulse();
     if(d.day)dayStep();
@@ -512,6 +528,7 @@ void inputs(Keys* keys){
     auto& d=run.shift;
     for(int i=0;i<4;i++)if(active(i)){
         auto& k=keys[i];auto& f=p[i];
+        if(rule>=PunchOut){tuesdayInput(i,k);continue;}
         if(rule>=MailAll){officeInput(i,k);continue;}
         if(rule>=Outing){arcadeInput(i,k);if(rule!=Outing&&rule!=Marathon)continue;}
         else if(thirdShift()){modernInput(i,k);continue;}
@@ -589,6 +606,7 @@ int topScorer(){
 }
 // Returns true once, before desk::finish seals the result.
 bool done(){
+    if(rule>=PunchOut)return tuesdayEnd();
     if(rule>=MailAll)return officeEnd();
     if(rule>=Outing)return arcadeDone();
     if(thirdShift())return shiftDone();
@@ -608,6 +626,7 @@ bool done(){
         if(won){
             auto& s=file();s.dirty=true;
             if(rule==Night)s.wave=min(9999,d.wave+1);
+            else if(tuesday())tuesdaySave();
             else if(monday())mondaySave();
             else if(nightProject())projectSaved();
             else if(rebellion())saveThird();
@@ -672,8 +691,8 @@ template<class Writer> void write(Writer& w,const Progress& a,int recipient=-1){
     w.point(d.x);w.point(d.y);
     auto& v=d.custom;
     w.byte(v.scale);w.byte(v.tempo);w.byte(v.damage);w.byte(v.infinite);w.byte(v.finals);
-    w.number(d.invoice);w.byte(d.nextGen);w.byte(d.third);w.byte(d.fifth?2:d.fourth);w.byte(d.day);
-    bool modern=rule>=Outing||d.fourth||d.fifth||d.day;w.byte(modern);
+    w.number(d.invoice);w.byte(d.nextGen);w.byte(d.third);w.byte(d.sixth?3:d.fifth?2:d.fourth);w.byte(d.day);
+    bool modern=rule>=Outing||d.fourth||d.fifth||d.sixth||d.day;w.byte(modern);
     if(modern){
         const auto& s=d.room;
         for(auto ptr:{s.cash,s.level,s.tools,s.disabled,s.cool,s.tail})for(int j=0;j<4;j++)w.word(ptr[j]);
@@ -707,7 +726,7 @@ template<class Reader> bool read(Reader& in,Progress& a,bool legacy=false,bool e
     bool old=legacy||epc10;
     auto& d=a.shift;
     for(int& q:d.team)q=in.byte(1);
-    d.leader=in.byte(3);d.hidden=in.byte(4);d.wave=in.word();d.mission=in.byte(legacy?14:epc10?24:39);d.boss=in.byte(legacy?14:epc10?22:44);
+    d.leader=in.byte(3);d.hidden=in.byte(4);d.wave=in.word();d.mission=in.byte(legacy?14:epc10?24:59);d.boss=in.byte(legacy?14:epc10?22:56);
     for(int& q:d.score)q=in.word();
     for(int& q:d.meter)q=in.byte(100);
     d.owner=in.byte(4)-1;d.lock=in.byte();d.windup=in.byte();d.charge=in.byte();d.fuse=in.byte();d.roundSize=in.byte(old?32:64);
@@ -717,8 +736,8 @@ template<class Reader> bool read(Reader& in,Progress& a,bool legacy=false,bool e
     v.scale=in.byte(2);v.tempo=in.byte(2);v.damage=in.byte(2);v.infinite=in.byte(1);v.finals=in.byte(1);
     d.invoice=in.number();if(d.invoice<0)return false;
     d.nextGen=in.byte(1);d.third=!legacy&&in.byte(1);
-    int book=old?0:in.byte(2);d.fifth=book==2;d.fourth=book==1;d.day=!old&&in.byte(1);
-    if(d.third+d.nextGen+d.fourth+d.fifth+d.day>1||(d.boss>34&&!d.fifth)||d.mission>(d.fifth?39:d.fourth?29:d.third?24:d.nextGen?14:10))return false;
+    int book=old?0:in.byte(3);d.sixth=book==3;d.fifth=book==2;d.fourth=book==1;d.day=!old&&in.byte(1);
+    if(d.third+d.nextGen+d.fourth+d.fifth+d.sixth+d.day>1||(d.boss>44&&!d.sixth)||(d.boss>34&&!d.fifth&&!d.sixth)||d.mission>(d.sixth?59:d.fifth?39:d.fourth?29:d.third?24:d.nextGen?14:10))return false;
     bool modern=!old&&in.byte(1);
     if(modern){
         auto& s=d.room;

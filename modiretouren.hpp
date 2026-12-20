@@ -108,8 +108,8 @@ const string finalLines[]={
     "Drei Archive beweisen es. Die KI wollte nur Urlaub! Diesmal nehmen wir sie mit."
 };
 bool returningParcel(){return rebellion()&&returns[run.shift.mission].parcel;}
-void speakStory(const string& line){
-    storySpeech=line;++storySerial;
+void setStoryText(const string& line){
+    storyText=line;++storyTextSerial;
 }
 void thirdSetup(){
     auto& d=run.shift;auto& w=d.field;auto& s=file().third;
@@ -118,7 +118,7 @@ void thirdSetup(){
     int mask=(1<<d.mission)-1;
     w.signs=s.votes&mask;w.jobs=s.tasks&mask;w.secrets=s.secrets&mask;
     w.value=d.boss==20?1:0;
-    if(preview)speakStory(ep.opening+" "+ep.voice);
+    if(preview)setStoryText(ep.opening+" "+ep.voice);
 }
 void saveThird(){
     auto& d=run.shift;auto& w=d.field;auto& s=file();
@@ -128,7 +128,7 @@ void saveThird(){
     s.third={d.mission+1,w.signs,w.jobs,w.secrets,0};
     if(d.mission==24){
         int ending=finale(w);s.seen|=1<<ending;
-        speakStory(finalNames[ending]+". "+finalLines[ending]);
+        setStoryText(finalNames[ending]+". "+finalLines[ending]);
     }
 }
 int bond(int id){

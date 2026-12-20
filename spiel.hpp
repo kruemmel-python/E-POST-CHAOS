@@ -20,7 +20,7 @@ void settings::reopenGameAudio(){
     if(music)SDL_ResumeAudioStreamDevice(music);
 }
 // Eighth-note sequencer, separate stream so effects don't interrupt the music.
-void playMusic(Speaker& singer){
+void playMusic(){
     if(!music)return;
     if(tatarusBoot()){SDL_ClearAudioStream(music);return;}
     band::open();if(!band::loaded)return;
@@ -28,40 +28,60 @@ void playMusic(Speaker& singer){
     bool listen=hub::panel==16;
     if(settings::visible||(!opt.music&&!listen)||muted||scene==Pause){SDL_ClearAudioStream(music);return;}
     const int playlist[]={0,1,4,3,2,5,0,0,1,7,3,5,2,2,9,7,6,4,8,10,11,12,13,14,15,16,17,18,19,
-        25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35,36,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,100,101,102,103};
+        25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35,36,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,100,101,102,103,
+    120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139};
     static_assert(std::size(playlist)==arenaCount);
-    int key=listen?hub::track:gross::active()?58:hub::panel==36?72+hub::firm::data.roomId:hub::panel==38?69:hub::panel==40?96:hub::panel==42?93:hub::panel==22?37:hub::panel==29?56:hub::panel==34?38:scene==Lobby?(hub::firm::season=="Weihnachtspost"?59:0):
+    int key=listen?hub::track:gross::active()?58:hub::panel==36?72+hub::firm::data.roomId%78:hub::panel==38?69:hub::panel==40?96:hub::panel==42?93:hub::panel==22?37:hub::panel==29?56:hub::panel==34?38:scene==Lobby?(hub::firm::season=="Weihnachtspost"?59:0):
         scene==Result?(winner>=0&&p[winner].mode!=3?53:54):rule==Chief?60:modi::nightProject()?65:rule==Cup?57:
         p[0].k==devId&&frame<0?32:
         frame<0?20+p[0].k%5:
-        stage==6?clamp(run.custom[3],0,119):playlist[stage];
-    if(key!=lastTrack){step=0;band::mix.reset();lastTrack=key;SDL_ClearAudioStream(music);}
+        stage==6?clamp(run.custom[3],0,149):playlist[stage];
+    static std::ifstream own;
+    static std::filesystem::path prior;
+    static unsigned revision=0;
+    if(key!=lastTrack||prior!=saveFile||revision!=hub::musicRevision){
+        revision=hub::musicRevision;prior=saveFile;own={};
+        if(hub::customMusic&&!saveFile.empty()){
+            auto file=saveFile.parent_path()/"Musik"/(to_string(key+1)+".pcm");
+            std::error_code ec;
+            if(std::filesystem::is_regular_file(file,ec)){
+                auto bytes=std::filesystem::file_size(file,ec);
+                if(!ec&&bytes>=17640&&bytes<=105840000&&bytes%4==0)own.open(file,std::ios::binary);
+            }
+        }
+        step=0;band::mix.reset();lastTrack=key;SDL_ClearAudioStream(music);}
     if(SDL_GetAudioStreamQueued(music)>37000)return;
     using band::tempo;using band::bass;using band::lead;
     bool intense=scene==Round&&(desk::sheet.peak||(limit>frame&&limit-frame<900));
     int n=int(44100*30/((hub::firm::modded?hub::mods::activePack().bpm:tempo[key])+intense*22));
     int root=bass[key][step/8%4]+key%5-3;
     int motif=hub::firm::modded?hub::mods::activePack().lead[step%8]:lead[key][step%8];
-    if(listen&&key==0&&hub::vocals&&step%8==0&&speech&&!muted&&singer.voice&&!online::voiceActive()){
-        const wchar_t* words[]={L"Fünf vor sechs",L"Der Kaffee ist weg",L"Rita macht sauber",L"Wir machen Dreck",
-            L"Schicht für Schicht",L"Das Licht geht nicht aus",L"Feierabend",L"Wir wollen nach Haus"};
-        const wchar_t* english[]={L"Five to six",L"The coffee is gone",L"Rita is cleaning",L"We carry on",
-            L"Night by night",L"The lights still glow",L"Time to clock out",L"Time to go home"};
-        std::wstring phrase=L"<pitch absmiddle=\""+std::to_wstring(root)+L"\">"+(language::english?english:words)[step/8]+L"</pitch>";
-        singer.voice->SetRate(1);singer.voice->SetVolume(WORD(viewOptions.value[7]*7));
-        singer.voice->Speak(phrase.c_str(),SPF_ASYNC|SPF_PURGEBEFORESPEAK|SPF_IS_XML,nullptr);
-    }
+    hub::lyricLine=step/8;
     band::mix.arrange(key,step,n,root,motif,intense,!listen&&scene==Round&&frame<90);
     float gain=viewOptions.value[7]*.047f;
     if(scene==Round&&(slow>0||desk::sheet.peak))gain*=.28f;
     if(hub::cinema::peak())gain=0;
     if(online::voiceActive())gain*=.55f;
+    if(own.is_open()){
+        std::array<int16_t,8192> pcm{};
+        own.read(reinterpret_cast<char*>(pcm.data()),sizeof pcm);
+        int samples=int(own.gcount())/2;
+        if(samples==0&&own.eof()){own.clear();own.seekg(0);return;}
+        if(!own){own.clear();own.seekg(0);if(!own||!samples)own.close();}
+        if(samples){
+            std::array<float,8192> stereo{};
+            for(int i=0;i<samples;++i)stereo[i]=pcm[i]*gain/32768.f;
+            SDL_PutAudioStreamData(music,stereo.data(),int(samples*sizeof(float)));
+            if(samples<int(pcm.size())){own.clear();own.seekg(0);}
+            return;
+        }
+    }
     auto data=band::mix.render(n,gain);
     SDL_PutAudioStreamData(music,data.data(),int(data.size()*sizeof(float)));
     step=(step+1)%64;
 }
 void tone(float from,float end,float sec,float gain){
-    if(settings::visible||!sound||muted||!viewOptions.value[6]||SDL_GetAudioStreamQueued(sound)>24000)return;
+    if(online::rollback::replaying||settings::visible||!sound||muted||!viewOptions.value[6]||SDL_GetAudioStreamQueued(sound)>24000)return;
     if(gain==.18f&&SDL_GetAudioStreamQueued(sound)>5500)SDL_ClearAudioStream(sound);
     int n=int(sec*44100);
     vector<float> data(n);
@@ -93,6 +113,7 @@ void hub::crowdSound(bool cheer){
 }
 void headset(){
     if(settings::visible){
+        voice::subtitles::mic.forget();
         settings::preview::update(SDL_GetKeyboardFocus()==win&&!quit);
         return;
     }
@@ -103,6 +124,7 @@ void headset(){
     bool focus=SDL_GetKeyboardFocus()==win&&!shortcut&&!quit&&!bindings::visible;
     bool room=online::state==online::Guest||(online::host()&&online::people()>0);
     voice::capture(room&&online::canTalk(),focus,pressed||padHeld,online::sendAudio);
+    online::voiceCommands(room&&focus&&online::canTalk());
 }
 void padChange(SDL_JoystickID id,bool add){
     for(auto& pad:pads)if(pad && SDL_GetGamepadID(pad)==id){
@@ -210,12 +232,7 @@ int play(){
         if(!sound||!music)info("Audioausgabe prüfen   /   O   Einstellungen");
     }
     Keys previous[4]{},previousGuest{};
-    Speaker speaker;
-    speaker.open();
-    if(smoke){
-        speech=false;
-        std::ofstream("Audiotest.txt")<<"SAPI "<<(speaker.voice?"OK":"fehlt")<<"  SDL "<<(music&&sound?"OK":"fehlt");
-    }
+    if(smoke)std::ofstream("Audiotest.txt")<<"SDL "<<(music&&sound?"OK":"fehlt");
     if(!endurance::duration){
         portal::enabled=true;opt.expanded=true;
         if(!smoke)hub::init();
@@ -351,7 +368,7 @@ int play(){
             }else online::advance(keys,guest);
             hub::mods::advance();hub::cinema::tickFX();if(!customSession)studio::record();hub::finish();hub::broadcast::tick();lag-=dt;
         }
-        flushBook();modi::update();hub::update(elapsed);speaker.update();playMusic(speaker);hub::renderFrame(lag/dt);
+        flushBook();modi::update();hub::update(elapsed);updateCaptions();playMusic();hub::renderFrame(lag/dt);
         if(smoke){
             if(step==0&&(bindings::visible||bindings::current[0]!=SDL_SCANCODE_X))return 7;
             if(step==4)frame=10;

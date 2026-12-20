@@ -89,7 +89,7 @@ void resolveContacts(){
                 if(a.ground<0&&c.event.move==desk::Punch){
                     a.airChain=a.airClock?min(4,a.airChain+1):1;a.airClock=34;
                 }
-                if(c.source==technique::Relocate)drag=c.owner;
+                if(c.source==technique::Relocate||c.source==technique::Beard)drag=c.owner;
                 if(c.source==technique::Blue||c.source==technique::Interrupt)f.bluescreen=103;
                 if(c.source==technique::Interrupt){f.cd=max(f.cd,51);f.stun=max(f.stun,24);}
                 if(c.source==technique::Rebuild)f.pixelTime=129;
@@ -134,7 +134,8 @@ void resolveContacts(){
     }
     if(best){
         const int pitch[]={171,288,740,112,525,305,94,435,208,670,860,147,592,162,326,804,119,481,386,136,905,677,139,560,470,211,134,813,285,386,754,106,923,378,615,442,740,379,574,922,549,110,310,709,789,887,733,144,714,434,145,621,334,814,713,717,444,945,757,354,257,153,789,236,
-    155,474,319,557,206,921,101,797,661,143,368,499,435,667,245,874};
+    155,474,319,557,206,921,101,797,661,143,368,499,435,667,245,874,
+    519,874,309,491,230,701,611,890,319,117,675,348,873,334,515,698,237,507,731,183};
         static_assert(std::size(pitch)==castSize);
         const int weight[]={0,100,150,55,80,190,43,130};
         float base=pitch[role]*weight[best]*.01f;
@@ -147,7 +148,7 @@ void hit(int i,int dir,int damage,int power,bool rising=false,int attacker=-1,bo
     // Freeze special properties now. Simultaneous hits may clear a fighter's
     // animation before this contact is resolved.
     int move=attacker>=0&&!m?p[attacker].move:0;
-    if(move==technique::Drag)dir=-dir;
+    if(move==technique::Drag||move==technique::Beard)dir=-dir;
     if(m&&m->kind==34&&attacker>=0)dir=sign(p[attacker].x-p[i].x);
     if(move==technique::Manager||move==technique::Interrupt||move==34||move==70)glitch=true;
     contacts.push_back({i,dir,damage,power,rising,attacker,grab,glitch,desk::make(attacker,i,desk::Landed,m),move==18||move==42,move==40,move==technique::AirDown,move});

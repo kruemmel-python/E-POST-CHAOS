@@ -17,8 +17,8 @@ struct Match {
     unsigned winner=0;
 } state;
 // Only the authority stores these frames. No external RNG, sounds or stats in tick().
-constexpr int rewindTicks=8;
-struct SavedTick { Match before{}; Keys input[8]{}; };
+constexpr int rewindTicks=12;
+struct SavedTick { Match before{}; Keys input[8]{}; unsigned corrected=0; };
 SavedTick history[rewindTicks];
 int validHistory=0;
 
@@ -197,22 +197,27 @@ void tick(const Keys input[8]){
 }
 void rememberTick(const Keys input[8]){
     if(!active()||state.winner)return;
-    auto& saved=history[state.clock%rewindTicks];saved.before=state;
+    auto& saved=history[state.clock%rewindTicks];saved.before=state;saved.corrected=0;
     for(int i=0;i<8;i++)saved.input[i]=input[i];
     validHistory=min(rewindTicks,validHistory+1);
     gross::tick(input);
 }
 // A repeated button press, stale timestamp, reconnect or match result falls
-// through to the normal input path. Continuous movement is never backdated.
+// through to the normal input path. A direction change also corrects the subsequent predicted holds.
 bool rewindAction(int seat,int target,Keys action){
     if(!active()||state.winner||seat<0||seat>=8||!state.seats[seat].human||
-       target<90||target>state.clock||target<=state.clock-validHistory||
-       !(action.jump||action.hit||action.special))return false;
+       target<90||target>state.clock||target<=state.clock-validHistory)return false;
     auto& start=history[(target-1)%rewindTicks];
     auto& key=start.input[seat];
-    if(start.before.clock!=target-1||!start.before.seats[seat].hp||key.jump||key.hit||key.special)return false;
+    if(start.before.clock!=target-1||!start.before.seats[seat].hp||(start.corrected&(1u<<seat))||key.jump||key.hit||key.special||online::pack(key)==online::pack(action))return false;
     int end=state.clock;
-    key.jump=action.jump;key.hit=action.hit;key.special=action.special;
+    start.corrected|=1u<<seat;
+    Keys held=key;key=action;
+    for(int t=target+1;t<=end;t++){
+        auto& next=history[(t-1)%rewindTicks];auto& k=next.input[seat];
+        if((next.corrected&(1u<<seat))||online::pack(k)!=online::pack(held))break;
+        k.move=action.move;k.guard=action.guard;k.heavy=action.heavy;
+    }
     state=start.before;
     for(int t=target;t<=end&&!state.winner;t++){
         auto& step=history[(t-1)%rewindTicks];step.before=state;

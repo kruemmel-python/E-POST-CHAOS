@@ -1,11 +1,12 @@
 #pragma once
 // Persistent schedules are independent of match snapshots and replay playback.
 namespace shiftFX { extern int damage; void reset(); }
-string storySpeech;
-int storySerial=0;
+string storyText;
+int storyTextSerial=0;
 int assignedSquad[4]{-1,-1,-1,-1};
 namespace modi {
 bool arcadeTimed(int id){
+    if(id>=PunchOut)return id!=LivingArena&&id!=RalfLab&&id!=TechCall&&id!=Evacuate&&id!=LastDay;
     return (id>=MailAll&&id<=FakeSick&&id!=Twins&&id!=MailAll)||id==Outing||id==CaptureCoffee||id==Express||id==Empire||id==Bean||id==Inventory||id==OfficeKart||
         id==Virus||id==Golf||id==Invisible||id==SlowChaos||id==CompanyWar;
 }
@@ -15,6 +16,9 @@ void guideGhost(int i,Keys k);
 void workdayStart(bool automatic=false);
 bool nightProject();
 bool monday();
+bool tuesday();
+int sportPick=-1;
+const string sportNames[]={"Firmenfußball","Bürostuhlrennen","Gabelstapler-Rennen","Paketweitwurf","Papierflieger-Weltmeisterschaft","Kaffee-Synchrontrinken","Aktenschrank-Weitwurf","Büroklammer-Bogenschießen","Drucker-Hindernislauf","Firmen-Basketball","Hallenhockey mit Wischmopp","Dienstwagen-Derby"};
 bool onWheels(){return rule==Forklift||rule==Royale||rule==Weekend||rule==Pong||rule==Contract||rule==OfficeKart||rule==Golf||rule==Pilot;}
 bool drive(int i,Keys& key);
 bool invisible(int i);
@@ -58,7 +62,10 @@ struct Session{
     Board map;
 };
 struct Season {
-    StrikeRecord second,third,fourth,fifth;
+    StrikeRecord second,third,fourth,fifth,sixth,fork;
+    int endings6=0;
+    bool branch=false,forked=false;
+    StrikeRecord& timeline(){return branch?fork:sixth;}
     int endings5=0;
     int endings4=0;
     Board map;DeepShift deep;
@@ -83,7 +90,7 @@ struct State {
     SandboxOptions custom;
     Field field;
     int invoice=0;
-    bool nextGen=false,third=false,fourth=false,fifth=false,day=false;
+    bool nextGen=false,third=false,fourth=false,fifth=false,sixth=false,day=false;
     Session room;
 };
 constexpr int rooms[]={1,0,4,2,3,11,8,5,17,18,16};
@@ -101,20 +108,21 @@ const string bosses[]={"Sortierdrohne","Drucker des Grauens","Personalchef","Kaf
     "CHAT-BERT ULTRA",
     "Excel-Monster",
     "Fehler ohne Fehlercode",
-    "DARK RALF"};
+    "DARK RALF",
+    "Der unsterbliche Montag", "Die Stechuhr der Verdammnis", "Microsoft-Update um 15:59 Uhr", "Der hundertköpfige Betriebsrat", "Der allwissende Kaffeeautomat", "Ralf aus einer anderen Zeitlinie", "Die fehlerhafte Sicherungskopie", "Der Compiler ohne Fehlermeldung", "Die Geschäftsleitung aus der Zukunft", "Der personifizierte Dienstag", "Die ewige Überstunde", "RALF PRIME"};
 const string perks[]={"Schnelle Hände","Dritter Sprung","Sprengpost","Pausenkaffee","Schutzschild"};
 const string modifiers[]={"Doppelte Wucht","Federgewicht","Voller Balken","Eilzustellung","Doppeltes Porto"};
 int decision=0,secret=-1,leader=-1;
 constexpr int gauntlet[]={14,1,2,3,4,5,6,7,8,9,10,11,12,13};
 const string dieFaces[]={"Riesen","Schwerelos","Teleport-Treffer","Schlag und Spezial vertauscht","Unsichtbar","Finale ohne Ende"};
-bool prepared=false,secondStory=false,thirdStory=false,fourthStory=false,fifthStory=false,launchDay=false;
+bool prepared=false,secondStory=false,thirdStory=false,fourthStory=false,fifthStory=false,sixthStory=false,launchDay=false;
 int vehicle[4]{0,1,2,0},mapTarget=-1,roomPerk=-1;
-string bookTitle(){return fifthStory?"Der Montag des Grauens":fourthStory?"Projekt Nachtschicht":thirdStory?"Operation Retouren-Rebellion":secondStory?"Operation Betriebsstillstand":"Operation Feierabend";}
+string bookTitle(){return sixthStory?"Die Zeitschleife":fifthStory?"Der Montag des Grauens":fourthStory?"Projekt Nachtschicht":thirdStory?"Operation Retouren-Rebellion":secondStory?"Operation Betriebsstillstand":"Operation Feierabend";}
 bool rebellion();
-bool hiddenRole(int r){return r==Mole||r==Undercover;}
+bool hiddenRole(int r){return r==SpyCouncil||r==Mole||r==Undercover;}
 bool asymmetry(int r){return r==Council||r==Executive||r==Trainee||r==Hide;}
-bool coop(int value){return value==MailAll||value==Night||value==Story||value==Zombie||value==Defense||value==Rush||value==Horror||value==Uprising||value==Endurance||value==Timeline||value==Outing||value==Marathon||value==DebugTeam;}
-bool sides(int value){return value==Negotiate||value==Football||value==Heist||value==Combo||value==Pong||value==CaptureCoffee||value==Cable||value==CompanyWar;}
+bool coop(int value){return value==Evacuate||value==TechCall||value==LastDay||value==MailAll||value==Night||value==Story||value==Zombie||value==Defense||value==Rush||value==Horror||value==Uprising||value==Endurance||value==Timeline||value==Outing||value==Marathon||value==DebugTeam;}
+bool sides(int value){return value==SocketWar||value==Negotiate||value==Football||value==Heist||value==Combo||value==Pong||value==CaptureCoffee||value==Cable||value==CompanyWar;}
 int side(int i);
 void setup();
 void spawnSeat(int i,int& m,int& k,int& hp);

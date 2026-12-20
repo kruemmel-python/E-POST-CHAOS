@@ -8,7 +8,8 @@ int temper(int k);
 int rival(int k){
     constexpr int rivals[]={5,4,6,59,54,0,2,3,57,18,47,44,32,3,0,52,22,34,9,37,62,29,16,61,53,44,37,21,50,3,58,32,10,5,17,6,42,50,54,23,11,13,48,55,25,18,63,49,
         42,47,37,53,60,51,4,43,10,8,30,3,52,23,32,46,
-    6,17,30,25,22,35,7,18,3,72,40,43,8,58,63,10};
+    6,17,30,25,22,35,7,18,3,72,40,43,8,58,63,10,
+    24,65,19,59,1,7,3,77,14,35,49,33,38,26,73,89,46,78,29,4};
     static_assert(std::size(rivals)==castSize);
     return rivals[k];
 }
@@ -93,7 +94,27 @@ string story(int k){
     "Dieter bestellt einen größeren Drucker. Peter bestellt eine kleinere Bedienungsanleitung.",
     "Ronny sucht den Router. Vanessa ist längst über den Toaster eingewählt.",
     "Günni ruft zur Aussprache. Seine Stellvertreterin Gina bringt ein zweites Megafon.",
-    "Ralf startet den Debugger. Dr. Bug fragt freundlich nach dem Passwort."};
+    "Ralf startet den Debugger. Dr. Bug fragt freundlich nach dem Passwort.",
+    "Sabine findet den Fehler. Bernd findet das beanstandenswert.",
+    "Gisela kürzt die Mahngebühren um die Lohnsteuer.",
+    "Fred liefert sogar Rüdigers Retouren wieder aus.",
+    "Paula fragt, ob Susi heute noch eine Pause von der Pause nimmt.",
+    "Torsten schraubt vor Werners Abnahme den Deckel ab.",
+    "Birgit setzt Olaf in Blindkopie seiner eigenen Einladung.",
+    "Stefan verweist Erika konsequent an sich selbst.",
+    "Vanessa trennt Harrys Tunnel, damit er zum Mittagessen kommt.",
+    "Karin hält Currywurst für ein Gemüse. Katja verlangt Beweise.",
+    "Norbert hat Lothar beim Zählen doppelt erfasst.",
+    "Sandra hält Petras Sicherheitsfrage für zu persönlich.",
+    "Holger bestellt Bodo zur Untersuchung vor der Frühschicht.",
+    "Nicole verabschiedet die Anrufer vor Heikes Begrüßung.",
+    "Olaf parkt im einzigen offenen Fahrstreifen.",
+    "Udo bucht alle gesparten Minuten als Überstunden.",
+    "Lothar hält nach jeder Zählung eine weitere Kiste hoch.",
+    "Frank möchte Manfreds Tagesordnung als Jahresplan kaufen.",
+    "Gina fordert eine Abstimmung über Tinas Abstimmung.",
+    "Renate schickt den Schichtplan an den Strand.",
+    "Ingo startet den Server genau während Norberts Update neu."};
     static_assert(std::size(stories)==castSize);
     return stories[k];
 }
@@ -182,7 +203,27 @@ constexpr Kit kits[]={
     {{"Tonerfach","Einzug","Schräglage"},"Duplexstau","Papierreserve",3,5},
     {{"Fernumleitung","Funkloch","Fernzugang"},"Doppeltunnel","Roaming",2,4},
     {{"Solidaritätsmarsch","Gegenantrag","Urwahl"},"Warnstreik","Rückhalt",7,6},
-    {{"Haltepunkt","Bitfehler","Rücksprung"},"Endlosrekursion","Speicherschutz",10,5}};
+    {{"Haltepunkt","Bitfehler","Rücksprung"},"Endlosrekursion","Speicherschutz",10,5},
+    {{"Nacharbeit","Nullmuster","Nadelstich"},"Schlussprüfung","Gütesiegel",4,4},
+    {{"Nachfrist","Inkasso","Sofortzahlung"},"Vollstreckung","Skonto",9,4},
+    {{"Packstation","Umkehrporto","Rückporto"},"Annahme verweigert","Freimarke",2,4},
+    {{"Pausenhof","Zeitkonto","Stechpause"},"Zeitgutschrift","Schichtfrei",7,4},
+    {{"Anfahrt","Servicefenster","Nachbesserung"},"Ersatzteillager","Kulanz",0,4},
+    {{"Kalendereinladung","Abwesenheitsagent","Postfachlimit"},"Postfach voll","Spamfilter",5,4},
+    {{"Dringlichkeitsstufe","Vorzimmer","Causa"},"Eine Ebene höher","Weisungsrecht",10,4},
+    {{"Mikro aus","Pixelwand","Wartebereich"},"Kein Signal","Offlinezeit",3,4},
+    {{"Aufschlag","Küchenmagie","Hausgemacht"},"Buffet eröffnet","Tagesgericht",8,4},
+    {{"Umlagerung","Schwund","Einlagerung"},"Lager geräumt","Reservefach",1,4},
+    {{"Codewort","Zweiter Faktor","PIN-Brief"},"Drei Fehlversuche","Notfallcode",6,4},
+    {{"Wärmflasche","Bettruhe","Schüttelfrost"},"Sechs Wochen Ruhe","Schonzeit",11,4},
+    {{"Rückruf aus dem Jenseits","Weiterleiten","Besetztton"},"Bandansage","Rufbereitschaft",4,5},
+    {{"Gegenverkehr","Sackgasse","Schleichweg"},"Kreisverkehr","Grüne Welle",9,5},
+    {{"Minusminute","Ausgleichstag","Zeitfenster"},"Brückenschlag","Vorschuss",2,5},
+    {{"Stichprobe","Wiegeschein","Korrekturposten"},"Abschreibung","Fundstück",7,5},
+    {{"Beamer","Handzeichen","Sitzkreis"},"Fragestunde","Protokoll",0,5},
+    {{"Mindestlohn","Schlichtung","Verhandlungspause"},"Tarifsieg","Beistand",5,5},
+    {{"Gepäckband","Liegestuhl","Frühbucher"},"Sommerferien","Reisebonus",10,5},
+    {{"Bootmenü","Kaltstart","Wiederanlauf"},"Haben Sie es schon einmal aus- und eingeschaltet?","Startguthaben",3,5}};
 static_assert(std::size(kits)==castSize);
 string skill(int k,int n){return n>0&&n<=3?string(kits[k].arts[n-1]):roles[k].special;}
 string ultimate(int k,int n){return n?string(kits[k].finale):finals[k];}

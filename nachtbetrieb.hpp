@@ -6,6 +6,13 @@ float waterline(){return 469+103*cos(frame*.019f);}
 void nightShift(int n){
     for(auto& f:p)if(f.mode&&f.hp&&!f.wait){
         switch(stage){
+        case 81:if(n>211&&abs(f.x-640)<94&&f.y>=392){f.ground=-1;f.vy=-540;}break;
+        case 85:if(n==239&&abs(f.x-431)<145&&f.ground==0){f.ground=-1;f.vy=-691;}break;
+        case 87:if(n==263&&abs(f.x-845)<125&&!f.guarding)f.stun=max(f.stun,28);break;
+        case 91:if(n%27==0&&abs(f.x-640)<111)f.super=min(100,f.super+6);break;
+        case 93:if(n<125&&f.ground<0&&abs(f.x-640)<331)f.vy=min(730.f,f.vy+22);break;
+        case 95:if(n==277&&!f.guarding){f.ground=-1;f.vx=sign(f.x-640)*480;f.vy=-248;}break;
+        case 97:if(f.y<299&&f.ground<0&&n%15==0)f.super=min(100,f.super+3);break;
         case 58:if(n>231&&!f.guarding)f.x+=1.55f*sign(f.x-640);break;
         case 59:if(n>141&&abs(f.x-640)<138&&f.ground<0)f.vy=max(-380.f,f.vy-32);break;
         case 61:if(n==251&&!f.guarding){f.ground=-1;f.vx=sign(640-f.x)*450;f.vy=-520;}break;
@@ -24,6 +31,13 @@ void nightShift(int n){
         case 55:if(f.ground<0)f.vx+=8*sin(frame*.031f);break;
         }
     }
+    if(stage==80&&n>=242&&n%8==0)zone(640+351*sin((n-242)*.047f),511,52,10);
+    if(stage==83&&n>=243&&n%18==0)zone(321,530,93,9);
+    if(stage==84&&n%90==0)fly(120,325+n/3,442,41);
+    if(stage==88&&n>=222&&n%7==0)zone(1270-(n-222)*10,513,81,12);
+    if(stage==89&&n%108==0)drop={307.f+227*(n/108),226,0,168};
+    if(stage==96&&n%148==0)for(int j:{-1,1})fly(640+j*520,447,-j*514,-95);
+    if(stage==99&&n>=261&&n%13==0)fly(275+107*((n-260)/13),0,0,530);
     if(stage==56&&n%70==0)fly(249+152*(n/70),537,0,-453);
     if(stage==62&&n%120==0)for(int j=0;j<4;j++)fly(262+251*j,0,0,366);
     if(stage==65&&n>=277&&n%12==0)zone(bolt(),535,72,8);
@@ -44,6 +58,31 @@ void nightShift(int n){
 void nightEvent(){
     int q=(ev-150)/5,v=ev%5,n=330-evTime,j=std::array<int,5>{1,3,2,1,2}[v];
     float x=232+204*v,h=93+13*v;
+    if(q>=50){
+        switch(q){
+        case 50:if(n%45==0)fly(x+81*sin(n*.04f),273,cos(n*.04f)*143,401);break;
+        case 52:if(n%72==0)for(int dir:{-1,1})fly(x+dir*h,354,-dir*365,98);break;
+        case 53:if(n%43==0)fly(x+cos(n*.1f)*h,329+sin(n*.1f)*h,-sin(n*.1f)*435,cos(n*.1f)*435);break;
+        case 55:if(n%73==0)drop={x,327,1+v,130};break;
+        case 57:if(n%90==12)zone(x,530,h,12+v);break;
+        case 58:for(auto& u:shots)if(abs(u.x-x)<h&&n%73==0)u.vx=-u.vx;break;
+        case 59:if(n%78==0)drop={x,91,0,177};break;
+        case 62:if(n%42==0)fly(x-h,0,122+17*v,426);break;
+        case 64:{
+            auto& ledge=decks[3];float y=layout(stage)[3].y+(36+6*v)*sin(tau*n*(v+1)/329.f);
+            for(auto& f:p)if(f.ground==3)f.y+=y-ledge.y;
+            ledge.y=y;break;
+        }
+        case 68:if(n%121==0)drop={decks[j].x+decks[j].w*.5f,decks[j].y-42,2+v,138};break;
+        case 69:if(n%96==0)for(int dir=-2;dir<=2;dir++)fly(x,518,dir*138,-395-v*35);break;
+        case 73:if(n%67==0)zone(942,527,h,9+v);break;
+        case 77:if(n%58==0)fly(x,0,0,555+42*v);break;
+        case 81:if(n%83==0)fly(decks[j].x+decks[j].w*.5f,75,0,484+40*v);break;
+        case 82:if(n%51==0)zone(x,524,h,8+v);break;
+        case 84:if(n%94==0)for(int dir:{-1,1})fly(x+dir*58,531,dir*81,-524-v*14);break;
+        case 88:if(n%46==0)fly(x+sin(n*.03f)*h,27,84*cos(n*.03f),487);break;
+        }
+    }
     if(q==20&&n%37==0)for(int dir:{-1,1})fly(x+dir*141,62,-dir*148,433);
     if(q==27&&n%99==0){drop={x,148,0,170};fly(x,540,0,-511);}
     if(q==36&&n%51==0)for(int dir:{-1,1})fly(640+dir*521,469,-dir*(342+30*v),-108);
@@ -69,6 +108,29 @@ void nightEvent(){
     for(auto& f:p)if(f.hp&&f.mode&&!f.wait){
         bool insideZone=abs(f.x-x)<h;
         switch(q){
+        case 51:if(insideZone&&f.ground<0)f.vy=min(755.f,f.vy+6+v*4);break;
+        case 54:if(insideZone&&f.guarding&&n%12==0)f.super=min(100,f.super+3);break;
+        case 56:if(insideZone&&f.ground==0&&n%43==0){f.vy=-390;f.ground=-1;}break;
+        case 60:if(insideZone&&f.inv>0)--f.inv;break;
+        case 61:if(abs(f.x-640)<h&&f.ground==0&&n%61==0){f.vy=-435-48*v;f.ground=-1;}break;
+        case 63:if(!f.guarding)f.x+=(1+v*.45f)*sign(sin(n*.04f));break;
+        case 65:if(insideZone&&f.ground<0&&f.vy>92)f.vy*=.78f;break;
+        case 66:if(insideZone&&abs(f.vx)>80&&n%15==0)f.stress=max(0,f.stress-3);break;
+        case 67:if(insideZone&&f.ground<0&&n%55==0)f.vx=-f.vx;break;
+        case 70:if(insideZone&&f.ground==0)f.pixelTime=45;break;
+        case 71:if(insideZone&&abs(f.vx)<13&&n%14==0)f.stress=max(0,f.stress-2);break;
+        case 72:if(!f.guarding)f.x-=1+v*.5f;break;
+        case 74:if((f.x<301||f.x>979)&&f.ground<0)f.vy=max(-470.f,f.vy-25-v*4);break;
+        case 75:if(!f.guarding&&n%57==0)f.vx=sign(640-f.x)*(308+53*v);break;
+        case 76:if(insideZone&&abs(f.vx)>120&&n%4==0)f.cd=max(0,f.cd-3);break;
+        case 78:if(f.ground==0)f.x+=sign(sin(n*.036f))*f.face*(1.35f+.36f*v);break;
+        case 79:if(f.ground==3&&n%19==0)f.super=min(100,f.super+3+v);break;
+        case 80:if(f.guarding&&insideZone&&n%13==0)f.stress=max(0,f.stress-4);break;
+        case 83:if(insideZone&&abs(f.vx)>160)f.inv=max(f.inv,9);break;
+        case 85:if(f.ground>0)f.x+=.7f*(v+1);break;
+        case 86:if(f.ground==0&&insideZone){f.x=1280-x;f.y=310;f.ground=-1;f.vy=0;}break;
+        case 87:if(f.ground==0&&n%65==0){f.ground=-1;f.vy=-362-v*57;}break;
+        case 89:if(f.x<248+v*51&&n%16==0)f.stress=max(0,f.stress-3);break;
         case 2:if(insideZone&&f.y>396){f.vx*=.71f;f.vy=min(f.vy,76.f);}break;
         case 3:if(abs(f.x-x)>22)f.x+=sign(x-f.x)*1.8f;break;
         case 4:if(f.ground==j){f.ground=-1;f.vy=-575-v*40;}break;

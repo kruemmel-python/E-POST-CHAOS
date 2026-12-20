@@ -10,22 +10,24 @@ string failure;
 float beganAt=0;
 #include "modusplan.hpp"
 #include "modusplan140.hpp"
+#include "modusplan150.hpp"
 void narrate(){
     if(!visible||opt.rule!=Story)return;
-    if(fifthStory){speakStory(mondayBook[resetting?0:min(file().fifth.chapter,39)].line);return;}
+    if(sixthStory){setStoryText(tuesdayBook[resetting?0:min(file().timeline().chapter,59)].line);return;}
+    if(fifthStory){setStoryText(mondayBook[resetting?0:min(file().fifth.chapter,39)].line);return;}
     if(fourthStory){
         int id=resetting?0:min(file().fourth.chapter,29);
-        speakStory(nightBook[id].script+(id?"":" "+systemNotice));return;
+        setStoryText(nightBook[id].script+(id?"":" "+systemNotice));return;
     }
     if(!thirdStory)return;
     auto& ep=returns[resetting?0:min(file().third.chapter,24)];
-    speakStory(ep.opening+" "+ep.voice);
+    setStoryText(ep.opening+" "+ep.voice);
 }
 void switchBook(){
-    readSeason();int index=fifthStory?0:fourthStory?4:thirdStory?3:secondStory?2:1;
-    fifthStory=index==4;fourthStory=index==3;thirdStory=index==2;secondStory=index==1;
+    readSeason();int index=sixthStory?0:fifthStory?5:fourthStory?4:thirdStory?3:secondStory?2:1;
+    sixthStory=index==5;fifthStory=index==4;fourthStory=index==3;thirdStory=index==2;secondStory=index==1;
     endingShelf=resetting=false;focus=0;beganAt=t;
-    info((fifthStory?"V    ":fourthStory?"IV   ":thirdStory?"III   ":secondStory?"II   ":"I   ")+bookTitle());narrate();
+    info((sixthStory?"VI    ":fifthStory?"V    ":fourthStory?"IV   ":thirdStory?"III   ":secondStory?"II   ":"I   ")+bookTitle());narrate();
     tone(340,710,.115f);
 }
 void restore(){
@@ -61,6 +63,10 @@ bool prepare(bool again,bool automatic){
     leader=secret=-1;decision=0;
     if(opt.rule==Story&&(launchDay||(again&&run.shift.day))){launchDay=true;return false;}
     if(preview){
+        if(opt.rule==Story&&sixthStory){
+            if(demo.timeline().chapter==60&&again)demo.timeline()={};
+            decision=(demo.timeline().chapter+demo.timeline().chapter/10)%2;
+        }
         if(opt.rule==Story&&fifthStory){
             if(demo.fifth.chapter==40&&again)demo.fifth={};
             decision=(demo.fifth.chapter+demo.fifth.chapter/8)%2;
@@ -81,7 +87,7 @@ bool prepare(bool again,bool automatic){
         return false;
     }
     if(opt.rule==Precision)readSeason();
-    if(opt.rule!=Story&&opt.rule!=Cup&&opt.rule!=Night&&!hiddenRole(opt.rule)&&opt.rule!=Sandbox&&opt.rule!=Chair&&!asymmetry(opt.rule)&&!planning(opt.rule))return false;
+    if(opt.rule!=Story&&opt.rule!=Cup&&opt.rule!=Night&&!hiddenRole(opt.rule)&&opt.rule!=Sandbox&&opt.rule!=DeskGames&&opt.rule!=Chair&&!asymmetry(opt.rule)&&!planning(opt.rule))return false;
     readSeason();
     beganAt=t;againFlag=again;revealed=resetting=chart=false;failure.clear();
     focus=0;localSeat=nextLocal(-1);
@@ -94,6 +100,7 @@ bool prepare(bool again,bool automatic){
         secret=candidates[scramble(unsigned(SDL_GetTicks())^roundKey)%candidates.size()];
         if(localSeat<0)return false;
     }
+    if(opt.rule==DeskGames)focus=clamp(sportPick+1,0,12);
     if(opt.rule==Sandbox)draft=lab;
     if(opt.rule==Cup){
         if(file().cup.size)cupSize=file().cup.size;
@@ -131,7 +138,9 @@ void enter(){
         roomPerk=focus;
     }
     if(opt.rule==Story){
-        if(fifthStory){
+        if(sixthStory){
+            if(resetting){s.timeline()={};s.dirty=true;}
+        }else if(fifthStory){
             if(resetting){s.fifth={};s.dirty=true;}
         }else if(fourthStory){
             if(resetting){s.fourth={};s.dirty=true;}
@@ -143,10 +152,11 @@ void enter(){
                 s.second={};s.second.precision=best;s.dirty=true;
             }
         }else if(resetting){s.mission=s.signatures=0;s.dirty=true;}
-        int book=fifthStory?4:fourthStory?3:thirdStory?2:int(secondStory);
+        int book=sixthStory?5:fifthStory?4:fourthStory?3:thirdStory?2:int(secondStory);
         if(s.lastStory!=book){s.lastStory=book;s.dirty=true;}
         decision=focus;
     }
+    if(opt.rule==DeskGames)sportPick=focus-1;
     if(opt.rule==Sandbox){lab=draft;activateLab();}
     if((opt.rule==Chair||asymmetry(opt.rule)))leader=focus-1;
     flushSeason();
@@ -155,7 +165,7 @@ void enter(){
     prepared=false;
 }
 bool resettable(){
-    return (opt.rule==CompanyWar&&file().map.rounds)||(opt.rule==Marathon&&file().deep.room>1)||(opt.rule==Story&&(fifthStory?file().fifth.chapter:fourthStory?file().fourth.chapter:thirdStory?file().third.chapter:secondStory?file().second.chapter:file().mission))||(opt.rule==Cup&&file().cup.size)||(opt.rule==Night&&file().wave>1);
+    return (opt.rule==CompanyWar&&file().map.rounds)||(opt.rule==Marathon&&file().deep.room>1)||(opt.rule==Story&&(sixthStory?file().timeline().chapter:fifthStory?file().fifth.chapter:fourthStory?file().fourth.chapter:thirdStory?file().third.chapter:secondStory?file().second.chapter:file().mission))||(opt.rule==Cup&&file().cup.size)||(opt.rule==Night&&file().wave>1);
 }
 void adjustLab(int n,int dir){
     int* entries[]={&draft.scale,&draft.tempo,&draft.damage,&draft.gravity,&draft.frequency,&draft.event};
@@ -164,7 +174,13 @@ void adjustLab(int n,int dir){
     if(n==7)draft.finals=!draft.finals;
 }
 void key(SDL_Keycode k){
-    if(opt.rule==Story&&(thirdStory||fourthStory||fifthStory)&&k==SDLK_F){
+    if(!endingShelf&&opt.rule==Story&&sixthStory&&k==SDLK_T&&!online::client()){
+        auto& s=file();
+        if(!s.forked){s.fork=s.sixth;s.forked=true;}
+        s.branch=!s.branch;s.dirty=true;s.lastStory=5;resetting=false;
+        flushSeason();narrate();return;
+    }
+    if(opt.rule==Story&&(thirdStory||fourthStory||fifthStory||sixthStory)&&k==SDLK_F){
         endingShelf=!endingShelf;tone(465,739,.08f);return;
     }
     if(endingShelf&&(k==SDLK_RETURN||k==SDLK_ESCAPE)){endingShelf=false;return;}
@@ -176,6 +192,7 @@ void key(SDL_Keycode k){
     }
     if(opt.rule==Story&&(k==SDLK_TAB||k==SDLK_B||k==SDLK_F1||k==SDLK_F3)){switchBook();return;}
     if(k==SDLK_F6&&!online::client()){
+        if(opt.rule==DeskGames)sportPick=focus-1;
         visible=false;startMatch(false,true);return;
     }
     if(k==SDLK_RETURN){enter();return;}
@@ -198,6 +215,7 @@ void key(SDL_Keycode k){
     if(!d)return;
     bool vertical=k==SDLK_UP||k==SDLK_DOWN;
     if(opt.rule==Story)focus=1-focus;
+    if(opt.rule==DeskGames)focus=(focus+d+13)%13;
     if(opt.rule==Marathon&&owesPerk(file().deep))focus=(focus+d+4)%4;
     if(opt.rule==CompanyWar)mapFocus(focus+(vertical?3*d:d),d);
     if(garage(opt.rule)){
@@ -223,8 +241,13 @@ void key(SDL_Keycode k){
     tone(370,490,.04f,.05f);
 }
 void click(float x,float y){
-    if(opt.rule==Story&&(thirdStory||fourthStory||fifthStory)&&((x>=709&&x<=935&&y>15&&y<93)||(endingShelf&&y>=616))){key(SDLK_F);return;}
+    if(opt.rule==Story&&(thirdStory||fourthStory||fifthStory||sixthStory)&&((x>=709&&x<=935&&y>15&&y<93)||(endingShelf&&y>=616))){key(SDLK_F);return;}
     if(endingShelf)return;
+    if(opt.rule==Story&&sixthStory&&y>=577&&y<616){key(SDLK_T);return;}
+    if(opt.rule==DeskGames&&y>=114&&y<545&&x>=110&&x<1170){
+        if(y<168)focus=0;else focus=1+int((y-168)/63)+6*(x>=640);
+        return;
+    }
     if(y>=616){
         if(x<311)key(SDLK_ESCAPE);
         else if(x<687)key(SDLK_N);
@@ -265,7 +288,7 @@ void update(){
     if(scene!=Result||online::client()||visible||personnel::detail==desk::sheet.id||playback>=0)return;
     if(!preview||!onlyBots()||(rule!=Story&&rule!=Cup&&rule!=Night&&rule!=Marathon&&rule!=CompanyWar))return;
     if(rule==CompanyWar&&captured(demo.map))return;
-    if(rule==Story&&(run.shift.day||(run.shift.mission==(monday()?39:nightProject()?29:rebellion()?24:blackout()?14:10)&&run.passed)))return;
+    if(rule==Story&&(run.shift.day||(run.shift.mission==(tuesday()?59:monday()?39:nightProject()?29:rebellion()?24:blackout()?14:10)&&run.passed)))return;
     if(rule==Cup&&demo.cup.complete())return;
     if(last!=desk::sheet.id){last=desk::sheet.id;untilNext=now+4100;}
     if(now>=untilNext){untilNext=now+4100;startMatch(true);}
@@ -356,6 +379,12 @@ void roleCard(){
     stripe(202,244,869,280,0x304364,20);
     C color=!revealed?gold:localSeat==secret?red:0x73ffd3;
     actor(slot[localSeat],378,468,1.75f,1,0,0,0);
+    if(opt.rule==SpyCouncil&&revealed){
+        label(localSeat==secret?"Du bist der Maulwurf!":"Du schützt das Archiv!",763,308,34,color);
+        label(localSeat==secret?"Zerstöre vier Akten oder spiele auf Zeit.":"Sichert gemeinsam acht Akten.",763,377,20,milk,1,0,554);
+        label("Benutze Angriff an der markierten Akte.",763,424,19,pale,1,0,553);
+        return;
+    }
     if(opt.rule==Undercover&&revealed){
         label(localSeat==secret?"Du bist der Maulwurf!":"Du bist im Team!",763,308,34,color);
         label(localSeat==secret?"Block + Spezial beschädigt eine Station.":"Block + Schlag sortiert und repariert.",763,377,20,milk,1,0,554);
@@ -467,19 +496,28 @@ void draw(){
     for(int j=0;j<20;j++)stripe(j*93-398,0,47,720,0x192442,336);
     box(0,0,1280,107,0x263855);box(0,101,1280,6,gold);
     if(opt.rule==Story){
-        label((fifthStory?"V    ":fourthStory?"IV    ":thirdStory?"III    ":secondStory?"II    ":"I    ")+bookTitle(),(thirdStory||fourthStory||fifthStory)?370:502,52,42,milk,0,0,(thirdStory||fourthStory||fifthStory)?628:874);
-        if(thirdStory||fourthStory||fifthStory){stripe(709,22,217,58,0x563e7d);label("F    Enden",822,50,21,milk,1);}
+        label((sixthStory?"VI    ":fifthStory?"V    ":fourthStory?"IV    ":thirdStory?"III    ":secondStory?"II    ":"I    ")+bookTitle(),(thirdStory||fourthStory||fifthStory||sixthStory)?370:502,52,42,milk,0,0,(thirdStory||fourthStory||fifthStory||sixthStory)?628:874);
+        if(thirdStory||fourthStory||fifthStory||sixthStory){stripe(709,22,217,58,0x563e7d);label("F    Enden",822,50,21,milk,1);}
         stripe(965,22,263,58,gold);label("TAB    Kampagne",1102,50,21,ink,1);
     }else label(rules[opt.rule],640,52,47,milk);
-    if(endingShelf&&opt.rule==Story&&(thirdStory||fourthStory||fifthStory)){if(fifthStory)fifthGallery();else if(fourthStory)fourthGallery();else endGallery();return;}
+    if(endingShelf&&opt.rule==Story&&(thirdStory||fourthStory||fifthStory||sixthStory)){if(sixthStory)sixthGallery();else if(fifthStory)fifthGallery();else if(fourthStory)fourthGallery();else endGallery();return;}
     string message="Start";
     if(opt.rule==Cup){cupPage();message=tree.complete()?"Neuer Pokal":"Zum Duell";}
     if(opt.rule==Story){
-        if(fifthStory)fifthPage();else if(fourthStory)fourthPage();else if(thirdStory)thirdPage();else if(secondStory)secondPage();else storyPage();
-        message=((fifthStory&&file().fifth.chapter==40)||(fourthStory&&file().fourth.chapter==30)||(thirdStory&&file().third.chapter==25)||(secondStory&&file().second.chapter==15))&&!resetting?"Finale wiederholen":"Kapitel starten";
+        if(sixthStory)sixthPage();else if(fifthStory)fifthPage();else if(fourthStory)fourthPage();else if(thirdStory)thirdPage();else if(secondStory)secondPage();else storyPage();
+        message=((sixthStory&&file().timeline().chapter==60)||(fifthStory&&file().fifth.chapter==40)||(fourthStory&&file().fourth.chapter==30)||(thirdStory&&file().third.chapter==25)||(secondStory&&file().second.chapter==15))&&!resetting?"Finale wiederholen":"Kapitel starten";
     }
     if((opt.rule==Chair||asymmetry(opt.rule))||opt.rule==Night)cards();
     if(hiddenRole(opt.rule)&&localSeat>=0){roleCard();message=revealed?"Verdecken":"Karte ansehen";}
+    if(opt.rule==DeskGames){
+        for(int j=0;j<=12;j++){
+            float x=j?j>6?908:372:640,y=j?199+((j-1)%6)*63:140;
+            stripe(x-253,y-24,506,49,j==focus?gold:0x324764,9);
+            label(j?sportNames[j-1]:"Zehnkampf   •   10 von 12",x,y,21,j==focus?ink:milk,0,0,492);
+        }
+        label(focus?sportGoal[focus-1]:"Wechsel alle acht Sekunden. Gold zählt drei, Silber zwei und Bronze einen Punkt.",640,579,19,pale,1,0,1120);
+        message=focus?"Einzelwettkampf":"Zehnkampf";
+    }
     if(opt.rule==Sandbox)labPage();
     if(opt.rule==Marathon)deepPage();
     if(garage(opt.rule))garagePage();

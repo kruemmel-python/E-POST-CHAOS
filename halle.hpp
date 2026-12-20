@@ -251,7 +251,7 @@ void drawRound(){
         stripe(205,580,870,31,ink);
         label("Schlag   /   Block + Schlag wirft   /   Zweimal springen   /   Spezial am Rand rettet   /   F1 Hilfe",640,595,17,gold,1,0,821);
     }
-    if(frame<0&&course::step<0)poster(opt.rule==Tour?orders[chapter]:modi::monday()?"Beendet den Montag des Grauens!":modi::nightProject()?"Verhindert die endlose Nachtschicht!":modi::rebellion()?"Rettet die Belegschaft vor der Retouren-KI!":modi::blackout()?"Befreit die Firma aus den Fängen von PLUS 300!":goals[rule],640,553,24,milk,-2,3);
+    if(frame<0&&course::step<0)poster(opt.rule==Tour?orders[chapter]:modi::tuesday()?"Brecht die Zeitschleife!":modi::monday()?"Beendet den Montag des Grauens!":modi::nightProject()?"Verhindert die endlose Nachtschicht!":modi::rebellion()?"Rettet die Belegschaft vor der Retouren-KI!":modi::blackout()?"Befreit die Firma aus den Fängen von PLUS 300!":goals[rule],640,553,24,milk,-2,3);
     for(int i=0;i<4;i++)if(active(i)&&!modi::onWheels()&&!modi::invisible(i)){
         float xx=marks[i].x,yy=marks[i].y;
         if(abs(xx-p[i].x)>5||abs(yy-p[i].y+126)>5)

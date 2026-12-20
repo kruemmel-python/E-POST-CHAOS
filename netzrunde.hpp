@@ -1,11 +1,11 @@
 #pragma once
 // Wire ids 4 and 5 stay reserved for the gallery. No extended slot indexes p[].
 struct Position {int area=-1,x=0,y=0,role=0;Uint64 seen=0;};
-constexpr int worldPlaces=16,worldRooms=46;
+constexpr int worldPlaces=endpointCount,worldRooms=106;
 Position positions[worldPlaces];
 int worldSlot(int id){
     if(id<0||id>=endpointCount)return -1;
-    if(audience(id))return galleryIndex(id)<8?8+galleryIndex(id):-1;
+    if(audience(id))return 8+galleryIndex(id);
     return indexOf(id);
 }
 

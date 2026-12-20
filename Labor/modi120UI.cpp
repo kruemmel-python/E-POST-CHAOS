@@ -48,7 +48,7 @@ void thirdCampaign(){
     for(int id=0;id<25;id++){
         if(id)command(SDLK_RETURN);
         expect(modi::visible&&modi::career.third.chapter==id,"Kapitel "+to_string(id));
-        expect(storySpeech.find(modi::returns[id].voice)!=string::npos,"Sprechertext");
+        expect(storyText.find(modi::returns[id].voice)!=string::npos,"Dialogtext");
         if(id%2)command(SDLK_RIGHT);
         t+=2.05f;snap("Retouren"+to_string(id+1));
         command(SDLK_RETURN);

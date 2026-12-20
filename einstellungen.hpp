@@ -3,7 +3,7 @@ namespace settings {
 struct Config {
     Endpoint out,in;
     int sensitivity=1,volume=75;
-    bool automatic=false,chat=true,game=true,music=true,speechOn=true,fullscreen=false;
+    bool automatic=false,chat=true,game=true,music=true,clipsOn=true,fullscreen=false;
     Presentation extra{};
     voice::Mixer studio;
 };
@@ -14,7 +14,7 @@ bool inSession=false;
 string message;
 Config live(){
     return {headset,mic,voice::sensitivity,voice::volume,voice::automatic,voice::enabled,
-            !muted,opt.music,speech,full,viewOptions,voice::mixer};
+            !muted,opt.music,ownClips,full,viewOptions,voice::mixer};
 }
 bool writeProfile(const Config& x){
     if(file.empty())return true;
@@ -23,7 +23,7 @@ bool writeProfile(const Config& x){
     // Auto activation is an explicit choice per room, never a startup default.
     out<<"EPOST_AUDIO_3\n"<<std::quoted(x.out.name)<<" "<<x.out.ordinal<<"\n"
        <<std::quoted(x.in.name)<<" "<<x.in.ordinal<<"\n"<<x.sensitivity<<" "<<x.volume
-       <<" "<<x.chat<<" "<<x.game<<" "<<x.music<<" "<<x.speechOn<<" "<<x.fullscreen<<"\n";
+       <<" "<<x.chat<<" "<<x.game<<" "<<x.music<<" "<<x.clipsOn<<" "<<x.fullscreen<<"\n";
     for(int v:x.extra.value)out<<v<<" ";
     const auto& f=x.studio;
     out<<f.denoise<<" "<<f.echo<<" "<<f.level<<" "<<f.spatial<<" "<<f.bubbles<<" "<<f.effect<<" "<<f.noise<<"\n";
@@ -35,14 +35,14 @@ void saveProfile(){if(!writeProfile(live()))info("Einstellungen konnten nicht ge
 void setValues(const Config& x){
     headset=x.out;mic=x.in;voice::sensitivity=x.sensitivity;voice::volume=x.volume;
     voice::mixer=x.studio;voice::automatic=x.automatic;voice::enabled=x.chat;
-    viewOptions=x.extra;muted=!x.game;opt.music=x.music;speech=x.speechOn;full=x.fullscreen;
+    viewOptions=x.extra;muted=!x.game;opt.music=x.music;ownClips=x.clipsOn;full=x.fullscreen;
 }
 bool decodeProfile(){
     std::error_code ec;
     if(file.empty()||std::filesystem::file_size(file,ec)>8192||ec)return false;
     std::ifstream in(file);string stamp;Config x;
     if(!(in>>stamp>>std::quoted(x.out.name)>>x.out.ordinal>>std::quoted(x.in.name)>>x.in.ordinal
-         >>x.sensitivity>>x.volume>>x.chat>>x.game>>x.music>>x.speechOn>>x.fullscreen))return false;
+         >>x.sensitivity>>x.volume>>x.chat>>x.game>>x.music>>x.clipsOn>>x.fullscreen))return false;
     if(stamp=="EPOST_AUDIO_2"||stamp=="EPOST_AUDIO_3"){
         for(int i=0;i<10;i++){
             int& v=x.extra.value[i];if(!(in>>v)||v<0||v>limitsView[i])return false;
@@ -217,7 +217,7 @@ void change(int dir){
         int n=limitsView[row]+1;auto& v=draft.extra.value[row];v=(v+n+(dir?dir:1))%n;return;
     }
     if(tab==1){
-        bool* values[]={&draft.game,&draft.music,&draft.speechOn,&draft.fullscreen,&draft.chat};
+        bool* values[]={&draft.game,&draft.music,&draft.clipsOn,&draft.fullscreen,&draft.chat};
         if(row<5)*values[row]=!*values[row];
         return;
     }
@@ -370,9 +370,9 @@ void draw(){
         }
     }else{
     const string titles[][5]={{"Headset  /  Ausgabe","Mikrofon  /  Eingabe","Sprachmodus","Empfindlichkeit","Stimmenlautstärke"},
-        {"Spielton","Musik","Windows-Durchsagen","Vollbild","Sprachchat"}};
+        {"Spielton","Musik","Eigene Ansagen","Vollbild","Sprachchat"}};
     const string levels[]={"Niedrig","Mittel","Hoch"};
-    bool states[]={draft.game,draft.music,draft.speechOn,draft.fullscreen,draft.chat};
+    bool states[]={draft.game,draft.music,draft.clipsOn,draft.fullscreen,draft.chat};
     for(int j=0;j<5;j++){
         float y=144+j*82;
         string value;
@@ -399,7 +399,7 @@ void draw(){
     if(!tab)drawPreview();
     else{
         label("SPIEL & TON",966,193,35,gold);
-        const string tips[]={"Musik und Effekte folgen dem Headset.","Durchsagen nutzen die Windows-Ausgabe.","M   Spielton     /     V   Durchsagen","F11   Vollbild     /     F9   Sprachchat","F12   Tasten im Schichtplan ändern"};
+        const string tips[]={"Musik und Effekte folgen dem Headset.","Nur eigene Aufnahmen werden abgespielt.","M   Spielton     /     V   Eigene Ansagen","F11   Vollbild     /     F9   Sprachchat","F12   Tasten im Schichtplan ändern"};
         for(int i=0;i<5;i++)label(tips[i],966,263+52*i,20,i<2?milk:mint,1,0,474);
     }
     }

@@ -99,6 +99,10 @@ void advancedStep(int i){
         }else if(f.attack==24){
             // A single pulse can be avoided by rolling, blocking or leaving its range.
             wave(i,372,31,161,true);
+            if(f.form==8){
+                run.props.fill(0);modi::repair();lastBreaker=-1;
+                ev=-1;evTime=0;
+            }
             burst(x,y,0x75edc1,"FEIERABEND.EXE",35);tone(191,963,.26f);
         }
     }

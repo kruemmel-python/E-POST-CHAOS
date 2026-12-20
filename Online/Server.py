@@ -23,9 +23,9 @@ NAME = "EPostServer.dll" if os.name == "nt" else "libepostserver.so"
 HERE = Path(__file__).resolve().parent
 PORT, LISTING = 47931, 47934
 PLAYERS = (1, 2, 3)
-WATCHERS = (4, 5, *range(10,24))
+WATCHERS = (4, 5, *range(10,32))
 MASS = (0,1,2,3,6,7,8,9)
-WORLD = MASS + WATCHERS[:8]
+WORLD = MASS + WATCHERS
 VECTOR = ctypes.c_int * 8
 LIMIT = 16384
 
@@ -65,8 +65,8 @@ class Core:
         self.lib = ctypes.CDLL(str(path.resolve()))
         self.buf = ctypes.create_string_buffer(LIMIT)
         self.version, self.cast, self.arenas, self.rules = (self.lib.epc_count(i) for i in range(4))
-        if self.version != 12:
-            raise RuntimeError("Serverkern benötigt Protokoll 12.")
+        if self.version != 13:
+            raise RuntimeError("Serverkern benötigt Protokoll 13.")
         self.lib.epc_mass_view.argtypes = [ctypes.c_void_p, ctypes.c_int]
         self.lib.epc_view.argtypes = [ctypes.c_int, ctypes.c_void_p, ctypes.c_int]
         self.lib.epc_cup.argtypes = [ctypes.c_void_p, ctypes.c_int]
@@ -207,11 +207,11 @@ class Room:
             if peer.id in self.peers:
                 return False
         else:
-            watch = data.startswith(b"WATCH12-")
+            watch = data.startswith(b"WATCH13-")
             self.attempts = [at for at in self.attempts if now-at < 30]
             if len(self.attempts) >= 5 or (self.phase and not watch and not self.args.nachruecken):
                 return False
-            if not ((watch or data.startswith(b"EPOST12-")) and (
+            if not ((watch or data.startswith(b"EPOST13-")) and (
                     secrets.compare_digest(data[8:], self.code.encode() + self.suffix)
                     or self.public and secrets.compare_digest(data[8:], b"*"+self.suffix))):
                 self.attempts.append(now)
@@ -298,7 +298,7 @@ class Room:
             p.route = n
         elif op == b"Z" and len(msg) == 7:
             area, x, y, role = struct.unpack("<BHHB", msg[1:])
-            if p.id not in WORLD or area > 46 or x >= 1280 or y >= 720 or role >= self.core.cast:
+            if p.id not in WORLD or area > 106 or x >= 1280 or y >= 720 or role >= self.core.cast:
                 return False
             if not self.phase and (not area or now-p.pos_at >= .032):
                 p.pos, p.pos_at = msg[1:], now
@@ -315,17 +315,21 @@ class Room:
             if self.args.acht:
                 return False
             self.core.lib.epc_vote(p.id, *struct.unpack("<iiB", msg[1:]))
-        elif op == b"K" and len(msg) in (2,4):
+        elif op == b"K" and len(msg) in (2,4,8):
             n = msg[1]
             if n > 127 or n & 3 == 3 or len(msg)==4 and not self.args.acht:
                 return False
-            if len(msg)==4 and not self.phase:
+            if len(msg)==8 and self.args.acht:
+                return False
+            if len(msg)>2 and not self.phase:
                 return True
             p.input_at = now
             if n != 1:
                 p.activity = now
             p.latest = n
             if len(msg)==4 and self.core.lib.epc_mass_rewind(MASS.index(p.id),int.from_bytes(msg[2:],"little"),n):
+                n &= ~28
+            if len(msg)==8 and self.core.lib.epc_rewind(p.id,*struct.unpack("<Hi",msg[2:]),n):
                 n &= ~28
             p.keys = n | (p.keys & 28)
         elif len(msg) != 2:
@@ -376,7 +380,7 @@ class Room:
     def status(self, now, afk):
         aux = b"D" + bytes([self.args.tribuene, 1, 0, bool(self.suffix)]) + sized(self.tag.encode())
         roster = b"L"+bytes([self.public, self.args.bereit, sum(i in WATCHERS for i in self.peers)])
-        for i in range(24):
+        for i in range(32):
             p = self.peers.get(i)
             if i < 4:
                 roster += (struct.pack("<BBH", p.ready, p.vote, p.ping) if p else bytes([int(i == 0), 0, 0, 0]))
@@ -395,7 +399,7 @@ class Room:
                 p.seq, p.sent = p.seq % 255 + 1, now
                 p.send(b"Q"+bytes([p.seq]))
         if self.udp and (not self.phase or self.args.nachruecken):
-            advert = b"EP12"+bytes([self.args.modus, self.args.arena, len(self.players)-sum(i in self.players for i in self.peers)])
+            advert = b"EP13"+bytes([self.args.modus, self.args.arena, len(self.players)-sum(i in self.players for i in self.peers)])
             advert += self.tag.encode() + bytes([bool(self.suffix), self.args.region, int(self.args.acht)+(2 if self.phase else 0)])
             if self.args.verzeichnis:
                 self.udp.sendto(advert, (str(self.args.verzeichnis), LISTING))
@@ -547,7 +551,7 @@ def options():
     p.add_argument("--nachruecken", action="store_true")
     p.add_argument("--turnier", type=int, choices=(4, 8, 16, 32, 64), default=0)
     p.add_argument("--acht", action="store_true")
-    p.add_argument("--zuschauer", type=int, choices=range(17), default=16)
+    p.add_argument("--zuschauer", type=int, choices=range(25), default=24)
     p.add_argument("--moderation", type=Path)
     p.add_argument("--rangliste", type=Path)
     p.add_argument("--saison", default=time.strftime("%Y-%m"))
@@ -563,8 +567,7 @@ def options():
     return p
 
 
-async def main():
-    args = options().parse_args()
+async def serve(args, ready=None):
     size = 8 if args.acht else 3
     if len(args.teams)>size or set(args.teams)-set("AB-") or len(args.gruppen)>size or set(args.gruppen)-set("0123"):
         raise ValueError("Teams aus AB- und Gruppennummern aus 0123 angeben.")
@@ -576,9 +579,12 @@ async def main():
         ctx, pin = context(*certificate(Path(folder), args.openssl))
     server = await asyncio.start_server(room.accept, str(args.bind), PORT, ssl=ctx, ssl_handshake_timeout=6)
     async with server:
-        write_invite(args.einladung, f"EPOST12|{address}|47931|{room.code}|{pin}")
-        print(f"Spielserver bereit. Einladung privat teilen. Strg+C beendet den Server.", flush=True)
+        write_invite(args.einladung, f"EPOST13|{address}|47931|{room.code}|{pin}")
         try:
+            if ready is not None:
+                ready(room)
+            else:
+                print("Spielserver bereit. Einladung privat teilen. Strg+C beendet den Server.", flush=True)
             await room.run()
         finally:
             args.einladung.unlink(missing_ok=True)
@@ -586,7 +592,7 @@ async def main():
 
 if __name__ == "__main__":
     try:
-        asyncio.run(main())
+        asyncio.run(serve(options().parse_args()))
     except KeyboardInterrupt:
         pass
     except (ValueError, OSError, subprocess.CalledProcessError) as err:

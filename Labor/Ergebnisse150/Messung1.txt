@@ -1,0 +1,10 @@
+gesamt 2160 max FX 111 Working Set MiB Anfang/Ende [84.0, 218.3]
+ohne 780 max FX 111 Working Set MiB Anfang/Ende [84.0, 214.0]
+mit 780 max FX 106 Working Set MiB Anfang/Ende [214.0, 218.3]
+replay 600 max FX 104 Working Set MiB Anfang/Ende [218.3, 218.3]
+active_ns 2160 8.9482 9.047705 10.455728 49.7322 5
+present_ns 2160 7.3974 7.740095 8.523864 28.2154 1
+pace_ns 2160 7.6269 7.6432 7.700656 8.5604 0
+input_ns 2160 0.0676 0.10431 0.129392 0.3593 0
+interval_ns 2160 16.66755 16.757905 17.341984 57.6742 1094
+Present-Rückgaben pro Sekunde 59.9035

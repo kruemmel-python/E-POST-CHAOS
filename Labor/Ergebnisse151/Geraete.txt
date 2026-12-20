@@ -1,0 +1,60 @@
+OK Pad 0 isoliert von Platz 0
+OK Pad 0 isoliert von Platz 1
+OK Pad 0 isoliert von Platz 2
+OK Pad 0 isoliert von Platz 3
+OK Pad 1 isoliert von Platz 0
+OK Pad 1 isoliert von Platz 1
+OK Pad 1 isoliert von Platz 2
+OK Pad 1 isoliert von Platz 3
+OK Pad 2 isoliert von Platz 0
+OK Pad 2 isoliert von Platz 1
+OK Pad 2 isoliert von Platz 2
+OK Pad 2 isoliert von Platz 3
+OK Pad 3 isoliert von Platz 0
+OK Pad 3 isoliert von Platz 1
+OK Pad 3 isoliert von Platz 2
+OK Pad 3 isoliert von Platz 3
+OK Kurs am Pad
+OK Getrennt im Kurs
+OK Fehlendes Pad abgewiesen
+OK Platztausch und Wiederbeitritt
+OK Trennung eines Zuschauers ohne Pause
+OK Neubelegtes Spezial am Zuschauerplatz
+OK Warnung0
+OK Kontakt0
+OK Trefferbild Arena 0
+OK Danach0
+OK Warnung1
+OK Kontakt1
+OK Trefferbild Arena 1
+OK Danach1
+OK Warnung2
+OK Kontakt2
+OK Trefferbild Arena 2
+OK Danach2
+OK Warnung3
+OK Kontakt3
+OK Trefferbild Arena 3
+OK Danach3
+OK Warnung4
+OK Kontakt4
+OK Trefferbild Arena 4
+OK Danach4
+OK Warnung5
+OK Kontakt5
+OK Trefferbild Arena 5
+OK Danach5
+OK Warnung6
+OK Kontakt6
+OK Trefferbild Arena 6
+OK Danach6
+OK Volle Akte mit Umlaut und Station
+OK V9-Zusatzfelder im Testprofil
+OK Falsche V2-Kennung mit V9-Feldern abgelehnt
+OK V2 migriert
+OK Unbekannt bleibt erhalten
+OK Größe begrenzt
+OK Effektprofil geladen
+OK Untertitel ohne Stimme
+OK Pause blockiert
+OK Replay leert Text

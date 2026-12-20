@@ -51,7 +51,7 @@ void fifthCampaign(){
     for(int id=0;id<40;id++){
         if(id)command(SDLK_RETURN);
         expect(modi::visible&&modi::career.fifth.chapter==id,"Kapitel "+to_string(id));
-        expect(storySpeech.find(modi::mondayBook[id].line)!=string::npos,"Sprechertext");
+        expect(storyText.find(modi::mondayBook[id].line)!=string::npos,"Dialogtext");
         if(id%2)command(SDLK_RIGHT);
         t+=2.05f;snap("Montag"+to_string(id+1));
         command(SDLK_RETURN);

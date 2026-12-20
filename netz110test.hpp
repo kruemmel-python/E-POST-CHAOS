@@ -15,6 +15,25 @@ int studioProof(std::ostream& out){
     reference.append(sample);auto echo=sample;fx.denoise=false;
     for(auto& a:echo)a/=2;
     rec.clean(echo,fx,true);if(rms(echo)>3)return 84;
+    reference={};
+    std::mt19937 speechTest(9876);Frame first{},second{},other{};
+    for(auto* audio:{&first,&second,&other})for(auto& x:*audio)x=Sint16(int(speechTest()%8201)-4100);
+    reference.append(first);reference.append(second);
+    for(int offset:{1,53,113,319}){
+        for(int i=0;i<samples;i++)echo[i]=(i+offset<samples?first[i+offset]:second[i+offset-samples])/2;
+        rec.clean(echo,fx,true);if(rms(echo)>3)return 182;
+    }
+    auto independent=other;rec.clean(other,fx,true);if(other!=independent)return 183;
+    reference={};
+    for(int i=0;i<120;i++){
+        for(auto& x:hum)x=Sint16(x<0?-174-i:174+i);
+        rec.ambient(hum,fx);
+    }
+    if(rec.observations!=120||rec.bed<240)return 184;
+    if(subtitles::parse("Post Bereit")!=subtitles::Instruction::Ready||
+       subtitles::parse("Post warten")!=subtitles::Instruction::Wait||
+       subtitles::parse("bitte Post stumm")!=subtitles::Instruction::None)return 185;
+    out<<"Zeitversetztes Echo, unabhaengige Stimme, ansteigendes Rauschen und Befehlsgrenzen OK"<<std::endl;
     auto leveled=rec.colour(sample,fx);
     if(rms(leveled)<=rms(sample))return 85;
     fx.level=false;fx.effect=1;
@@ -41,10 +60,10 @@ int studioProof(std::ostream& out){
         auto sound=rec.colour(sample,fx);
         if(sound==sample||rms(sound)<100)return 158;
     }
-    subtitles::track.enabled=true;subtitles::track.push(23,sample);
-    players[23].mute();
+    subtitles::track.enabled=true;subtitles::track.push(31,sample);
+    players[31].mute();
     if(!subtitles::track.pending.empty()||subtitles::track.collecting!=-1)return 159;
-    players[23].reset();subtitles::track.enabled=false;
+    players[31].reset();subtitles::track.enabled=false;
     for(int i=0;i<4;i++){
         auto tune=online::jingle(i);
         if(tune.size()!=36||rms(tune.front())<250||!online::localSound(tune))return 160;
@@ -114,7 +133,7 @@ int switchProof(const string& job,std::ostream& out){
         assignedSquad[0]=0;assignedSquad[1]=0;assignedSquad[2]=1;
         opt.rule=Teams;opt.stage=9;
         Link invalid;
-        if(admit(invalid,"EPOST12-"+code)||invalid.id!=-1)return 94;
+        if(admit(invalid,"EPOST13-"+code)||invalid.id!=-1)return 94;
         std::ofstream("Tausch.tmp")<<invitation();
     }else{
         string s;std::ifstream("Tausch.tmp")>>s;phrase=pw;

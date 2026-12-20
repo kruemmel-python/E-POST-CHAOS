@@ -13,6 +13,7 @@
 #include <vector>
 
 namespace tatarus {
+namespace neuro {struct RepresentationState;}
 
 struct SleepTimingConfig {
     double circadianCycleMs = 86'400'000.0;
@@ -74,6 +75,7 @@ public:
     std::vector<Prediction> predictHorizon(std::size_t depth) const;
     CognitiveContext context() const;
     RuntimeMetrics metrics() const;
+    [[nodiscard]] neuro::RepresentationState inspectGameNetwork() const;
     BiologicalTelemetry biology() const;
     PhysiologyTelemetry physiology() const;
     ProspectiveTelemetry prospection() const;

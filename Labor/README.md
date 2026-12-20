@@ -1,4 +1,16 @@
-# Windows-Abnahme für 1.4.0
+# Windows-Abnahme
+
+## Abnahme 1.5.1
+
+    ./Labor/Abnahme150.ps1 -ServerBin ./Online -Balance -Vermittlung
+
+Für Windows x64 führt [Abnahme150.ps1](Abnahme150.ps1) den Build, die Kern-, Profil-, Sicherungs- und Paketprüfungen, die Netzverzögerungen und die Bildmessung aus. Als -ServerBin ist ein Ordner mit EPostServer.dll und libepostserver.so aus demselben Quellstand erforderlich. -Balance ergänzt Pilot, Rita-Vergleich und gezielte Reichweitenprüfung. -Vermittlung testet das lokale Relay. Für die Netzwerkprüfungen Port 47931 freihalten und die Durchläufe nacheinander starten.
+
+Die Spielversion erzeugt keine synthetische Sprache. Die optionale Sprachprobe [Sprachtest150.ps1](Sprachtest150.ps1) benötigt die deutsche Windows-Stimme Hedda und einen lokalen Erkenner. Die Migrationsprobe [zeitlinien150.cpp](zeitlinien150.cpp) benötigt eine Kopie eines gültigen TATARUS-140-Teststands mit 80 Personen im Arbeitsverzeichnis. Das Verzeichnis TATARUS-150 darf dort noch nicht existieren. Wie bei organismen150.cpp gegen die native DLL linken. Die Probe wertet zwei Experimente aus, überprüft die getrennten Profile und lädt die neue Generation mit allen 100 Personen.
+
+[Prüfergebnisse 1.5.1](../docs/Abnahme151.md) · [Vorherige Abnahme](../docs/Abnahme150.md)
+
+## Windows-Abnahme für 1.4.0
 
 Der Windows-Build erfordert die [KR-Toolchain](../docs/Entwicklung.md), PowerShell 7, Python und die [Serverkerne](../docs/Mehrspieler.md) für Windows und Linux aus demselben Quellstand. Die Grafikmessung verwendet VSync und benötigt eine Windows-Desktopsitzung.
 

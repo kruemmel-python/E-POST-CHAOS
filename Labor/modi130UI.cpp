@@ -50,7 +50,7 @@ void fourthCampaign(){
     for(int id=0;id<30;id++){
         if(id)command(SDLK_RETURN);
         expect(modi::visible&&modi::career.fourth.chapter==id,"Kapitel "+to_string(id));
-        expect(storySpeech.find(modi::nightBook[id].script)!=string::npos,"Sprechertext");
+        expect(storyText.find(modi::nightBook[id].script)!=string::npos,"Dialogtext");
         if(id%2)command(SDLK_RIGHT);
         t+=2.05f;snap("Nachtschicht"+to_string(id+1));
         command(SDLK_RETURN);

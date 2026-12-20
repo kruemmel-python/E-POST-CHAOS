@@ -127,6 +127,14 @@ void approach(float elapsed){
         x+=(dx(door)-38-x)*speed;y+=(dy(door)-y)*speed;
     }
 }
+int campusSite(int floor,int id){
+    constexpr int target[6][12]={
+        {0,2,6,3,10,7,15,7,5,87,11,8},{1,99,16,1,42,36,2,16,1,88,10,37},
+        {36,36,0,65,46,8,47,8,26,49,41,99},{86,86,98,65,10,0,85,86,83,98,12,8},
+        {13,13,16,26,13,17,87,13,48,98,13,27},{11,25,31,32,25,34,88,12,88,82,12,5}
+    };
+    return target[floor][id];
+}
 void hall(){
     bool night=hourOfDay()>=19||hourOfDay()<6;
     const C walls[]={0x263855,0x433849,0x233d42,0x3c4651,0x1d2340,0x13444e};
@@ -145,7 +153,16 @@ void hall(){
         C c=i==door?gold:0x91c5cd;
         stripe(a-92,top,181,38,c,5);label(roomLabel(level,i),a,top+18,19,ink,1,0,164);
         box(a-56,top+38,112,113,ink);box(a-49,top+45,98,106,i==door?0xff7c51:0x566589);
-        box(a-37,top+56,74,45,0x1d324a);box(a+30,top+111,10,6,milk);
+        box(a-37,top+56,74,45,0x1d324a);
+        box(a-45,top+47,90,5,c);box(a-50,top+146,100,5,0x21394a);
+        if(i==door){
+            box(a-95,top+39,5,116,gold);box(a+87,top+39,5,116,gold);
+            stripe(a-65,b+19,124,18,gold,6);
+        }
+        if(!level&&i==1)for(int n=0;n<3;n++)oval(a+38,top+103-9*n+sin(walk*4+n)*3,4,8,milk,152);
+        if(!level&&i==4)for(int n=0;n<6;n++)box(a-48,top+65+n*12,6,4,(n+int(walk*4))%3?0x4bddac:red);
+        if(!level&&i==10)for(int n=0;n<3;n++)disc(a-34+n*22,top+115,6,6,n==1?gold:0x5ce8d8);
+        box(a+30,top+111,10,6,milk);
         label((i<9?"0":"")+to_string(i+1),a,top+79,18,c,1);
         box(a-87,b-43,21,18,ink);
         for(int n=-1;n<=1;n++)oval(a-77+n*7,b-51+n*3,6,13,n?0x47cf98:0x98ec7e);
@@ -160,7 +177,7 @@ void hall(){
         oval(u,b-8,32,5,ink,95);
         actor(npc(i),u,b-9,.74f,i==door?-1:cos(walk*(.6f+.03f*i)+i)>0?1:-1,sin(walk*7),0,0);
     }
-    if(night)box(0,98,1280,479,ink,94);
+    if(night)box(0,98,1280,479,ink,35);
     if(display::activeFX(display::Weather)){
         if(weather()==2)box(0,98,1280,479,milk,42);
         if(weather()==3||weather()==1||weather()==4)for(int j=0;j<91;j++){
@@ -185,6 +202,7 @@ void delivery(){
 void speak(){
     if((!level&&door==10)||(level==3&&door==10)){outage=true;note="Ralf   /   Update läuft … Aufzug bitte NICHT benutzen!";return;}
     int k=npc(door);bond(k,1);
+    leben::signal(k,epclife::Help,card.pic,campusSite(level,door));
     note=roles[k].name+"   /   "+(card.top==5&&card.hero!=5?"Schon wieder gegen Rita verloren?":data.loss[k]>data.wins[k]?"Noch eine Revanche?":data.bonds[k]>=14?"Ich halte dir in der Pause einen Platz frei.":wardrobe::lineFor(k));
     if(!store())note="Firmenakte konnte nicht gesichert werden";
 }

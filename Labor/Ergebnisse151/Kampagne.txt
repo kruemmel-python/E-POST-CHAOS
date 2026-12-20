@@ -1,0 +1,14 @@
+Sport -1 Punkte 78
+Sport 0 Punkte 12
+Sport 1 Punkte 399
+Sport 2 Punkte 153
+Sport 3 Punkte 6656
+Sport 4 Punkte 7476
+Sport 5 Punkte 1296
+Sport 6 Punkte 5454
+Sport 7 Punkte 1065
+Sport 8 Punkte 111
+Sport 9 Punkte 48
+Sport 10 Punkte 20
+Sport 11 Punkte 189
+923 UI-Prüfungen / 0 Fehler

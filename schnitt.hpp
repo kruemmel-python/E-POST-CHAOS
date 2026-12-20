@@ -30,7 +30,7 @@ bool save(){
     if(saveFile.empty()||tape.frames.empty())return false;
     auto path=location(),tmp=path;tmp+=".tmp";
     std::ofstream out(tmp,std::ios::binary);
-    out<<"EPC12 "<<tape.frames.size()<<" "<<tape.cuts.size()<<"\n";
+    out<<"EPC13 "<<tape.frames.size()<<" "<<tape.cuts.size()<<"\n";
     for(auto n:tape.cuts)out<<n<<"\n";
     for(auto& line:tape.frames){
         out<<line.size()<<"\n";out.write(line.data(),line.size());
@@ -64,7 +64,7 @@ bool load(){
     Restore guard;
     std::ifstream in(path,std::ios::binary);Sequence next;int n,h;string magic;
     string tag;
-    if(!(in>>tag)||(tag!="EPC8"&&tag!="EPC9"&&tag!="EPC10"&&tag!="EPC11"&&tag!="EPC12")||!(in>>n>>h)||n<=0||n>54000||h<0||h>n)return false;
+    if(!(in>>tag)||(tag!="EPC8"&&tag!="EPC9"&&tag!="EPC10"&&tag!="EPC11"&&tag!="EPC12"&&tag!="EPC13")||!(in>>n>>h)||n<=0||n>54000||h<0||h>n)return false;
     for(int j=0;j<h;j++){int pos;if(!(in>>pos)||pos<0||pos>=n||(!next.cuts.empty()&&pos<=next.cuts.back()))return false;next.cuts.push_back(pos);}
     for(int j=0;j<n;j++){
         int len;

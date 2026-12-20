@@ -108,12 +108,24 @@ void history(){
     check(a::save(),"Migration speichern");a::load();
     check(!a::damaged&&a::seasonGames()==2016&&a::data.played==1&&a::data.memory[63].wins==63&&
         a::data.memory[79].counters==86,"Fortschritt und neue Erinnerungen in laufender Saison");
-    a::data={};check(a::save(),"Neue Saison speichern");a::load();
+    {
+        std::ofstream out(a::file());out<<"EPC_ACADEMY_4 1 1 80\n";
+        for(int j=0;j<a::End;j++)out<<(j?0:1)<<" ";
+        for(int j=0;j<80;j++)out<<(j==0?"1 1 0 1 0":j==79?"1 0 0 0 1":"0 0 0 0 0")<<"\n";
+        for(int j=0;j<80;j++)out<<j<<" 1 1 0 0 0 1 1 1 0 0 0 1 0 0 1 "<<(10+j)<<"\n";
+        out<<"END\n";
+    }
+    a::load();
     check(!a::damaged&&a::seasonGames()==3160&&a::data.roster==80,"80er-Saison laden");
+    check(a::data.memory[79].counters==89&&a::data.memory[80].counters==0,"80 Erinnerungen und frischer Start");
+    a::data.memory[99].counters=58;check(a::save(),"Migration von 80 speichern");a::load();
+    check(!a::damaged&&a::data.memory[99].counters==58&&a::data.roster==80,"Neue Teilnehmer in laufender 80er-Saison");
+    a::data={};check(a::save(),"Neue Saison speichern");a::load();
+    check(!a::damaged&&a::seasonGames()==4950&&a::data.roster==100,"100er-Saison laden");
     fs::remove(a::file());fs::remove(dir);saveFile.clear();
 }
 int main(){
-    static_assert(castSize==80&&std::size(duo::list)==100&&std::size(shieldOdds)==16);
+    static_assert(castSize==100&&std::size(duo::list)==200&&std::size(shieldOdds)==20);
     std::set<string> names,moves,titles;
     for(int k=0;k<castSize;k++){
         check(names.insert(roles[k].name).second,"Figurenname "+roles[k].name);

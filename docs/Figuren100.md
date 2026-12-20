@@ -9,7 +9,7 @@ Mit **↑ ↓** wählst du ein Feld und mit **← →** änderst du es. Ein Klic
 **Enter** außerhalb der Textfelder oder ein Klick auf **Übernehmen** speichert alle bearbeiteten Varianten und wählt die aktuelle Figur für den markierten Platz. **Entf** setzt die Vorschau der aktuellen Figur zurück. **Esc** verlässt den Editor ohne Speichern. **Tab** öffnet die Hilfe zu Ralfs Tastenkombinationen.
 
 - Frisur, Haarfarbe, Bart, Brille, Statur, Hautton und Werkzeug lassen sich einzeln wählen.
-- **Stimme** regelt das Tempo der lokalen Windows-Sprachausgabe bei einem Sieg. Die Stimme des Headset-Chats bleibt unverändert.
+- **Siegeston** wählt Publikum, tiefen, hellen oder hohen Ton. Die Stimme des Headset-Chats bleibt unverändert.
 - **Jubel** wählt die Animation auf dem Siegerpodest. **Emote** zeigt beim Blocken eine kurze Sprechblase.
 - Die Auswahl wird neben dem Stempelpass in `Stempelpass.txt.Figuren` abgelegt. Beim Laden prüft das Spiel die Dateigröße, die Reihenfolge der Rollen, alle Wertebereiche sowie die Texte. Eine beschädigte Datei bleibt erhalten.
 

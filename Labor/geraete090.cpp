@@ -70,20 +70,31 @@ int main(){
     verify(!corrupt&&book.station==6&&plans[2].name=="Frühschicht"&&book.wear[10]==7,"Volle Akte mit Umlaut und Station");
     string line,data;
     {std::ifstream in(saveFile);while(std::getline(in,line)&&!line.starts_with("KURS "))data+=line+"\n";}
+    // V2 used nine fields. The two high bitsets first appeared in V8.
+    auto start=data.find('\n')+1,end=data.find('\n',start);
+    std::istringstream record(data.substr(start,end-start));
+    std::array<unsigned long long,11> fields{};
+    for(auto& v:fields)record>>v;
+    verify(bool(record)&&fields[9]==0&&fields[10]==0,"V9-Zusatzfelder im Testprofil");
     data.replace(0,12,"EPOST_BOOK_2");
     std::ofstream(saveFile)<<data<<"END\n";readBook();
+    verify(corrupt,"Falsche V2-Kennung mit V9-Feldern abgelehnt");
+    std::ostringstream v2;
+    for(int j=0;j<9;j++)v2<<(j?" ":"")<<fields[j];
+    data.replace(start,end-start,v2.str());
+    std::ofstream(saveFile)<<data<<"END\n";readBook();
     verify(!corrupt&&plans[2].name=="Frühschicht"&&!book.earned[10],"V2 migriert");
-    std::ofstream(saveFile)<<"EPOST_BOOK_9\n";readBook();saveBook();
-    {std::ifstream in(saveFile);in>>line;verify(corrupt&&line=="EPOST_BOOK_9","Unbekannt bleibt erhalten");}
+    std::ofstream(saveFile)<<"EPOST_BOOK_99\n";readBook();saveBook();
+    {std::ifstream in(saveFile);in>>line;verify(corrupt&&line=="EPOST_BOOK_99","Unbekannt bleibt erhalten");}
     std::ofstream(saveFile)<<string(16385,'x');readBook();saveBook();
     verify(corrupt&&std::filesystem::file_size(saveFile)==16385,"Größe begrenzt");
     settings::file="Effektprofil.txt";viewOptions.value[6]=3;viewOptions.value[8]=0;viewOptions.value[0]=0;
     settings::saveProfile();viewOptions={};settings::loadProfile();
     verify(viewOptions.value[6]==3&&!viewOptions.value[8]&&!viewOptions.value[0],"Effektprofil geladen");
-    Speaker silent;scene=Round;speech=false;radio::reset();radio::add("Post",3,100);silent.update();
+    scene=Round;radio::reset();radio::add("Post",3,100);updateCaptions();
     verify(radio::caption=="Post","Untertitel ohne Stimme");
-    scene=Pause;radio::add("Neu",3,120);silent.update();verify(radio::caption=="Post","Pause blockiert");
-    scene=Replay;silent.update();verify(radio::caption.empty(),"Replay leert Text");
+    scene=Pause;radio::add("Neu",3,120);updateCaptions();verify(radio::caption=="Post","Pause blockiert");
+    scene=Replay;updateCaptions();verify(radio::caption.empty(),"Replay leert Text");
     for(int j=0;j<4;j++){padChange(ids[j],false);SDL_DetachVirtualJoystick(ids[j]);}
     clearText();SDL_DestroyRenderer(r);SDL_DestroyWindow(win);SDL_Quit();
     return errors?7:0;

@@ -1,0 +1,5 @@
+0    240 vollständige TLS-Antworten, nominal 0.0 ms je Richtung, Jitter False lokaler Test
+40    240 vollständige TLS-Antworten, nominal 20.0 ms je Richtung, Jitter False lokaler Test
+80    240 vollständige TLS-Antworten, nominal 40.0 ms je Richtung, Jitter False lokaler Test
+150    240 vollständige TLS-Antworten, nominal 75.0 ms je Richtung, Jitter False lokaler Test
+81    240 vollständige TLS-Antworten, nominal 40.0 ms je Richtung, Jitter True lokaler Test

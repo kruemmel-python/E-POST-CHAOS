@@ -82,10 +82,17 @@ void floorWarnings(){
     if(ev>=150&&evTime>0&&evTime<=450){
         int q=(ev-150)/5,v=ev%5;
         bool global=q==1||q==4||q==9||q==10||q==11||q==14||q==16||q==19||q==29||q==31||
-            q==35||q==36||q==44||q==47||q==49;
+            q==35||q==36||q==44||q==47||q==49||q==63||q==72||q==74||q==75||q==78||q==85||q==87;
         if(!global){
             float width=93+13*v,x=232+204*v;
-            bool useful=q==7||q==17||q==22||q==23||q==24||q==33||q==38||q==39||q==41;
+            if(q==61)x=640;
+            if(q==73)x=942;
+            if(q==89){x=(248+v*51)*.5f;width=x;}
+            if(q==64||q==68||q==79||q==81){
+                int j=q==64||q==79?3:std::array<int,5>{1,3,2,1,2}[v];
+                x=decks[j].x+decks[j].w*.5f;width=decks[j].w*.5f;
+            }
+            bool useful=q==54||q==55||q==59||q==65||q==66||q==68||q==71||q==76||q==79||q==80||q==83||q==89||q==7||q==17||q==22||q==23||q==24||q==33||q==38||q==39||q==41;
             C c=evTime>330?gold:useful?0x55dfaf:red;
             if(q==37){
                 box(0,166,x,368,0x68ddea,42);box(x,166,1280-x,368,0x55dfaf,42);

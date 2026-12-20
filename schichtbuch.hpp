@@ -53,10 +53,10 @@ void planKey(SDL_Keycode k){
         return;
     }
     planMessage.clear();
-    if(k==SDLK_B)workshopTools[0]=(workshopTools[0]+1)%74;
+    if(k==SDLK_B)workshopTools[0]=(workshopTools[0]+1)%94;
     if(k==SDLK_P)workshopTools[1]=(workshopTools[1]+1)%4;
     if(k==SDLK_G)workshopTools[2]=(workshopTools[2]+1)%4;
-    if(k==SDLK_J)workshopTools[3]=(workshopTools[3]+1)%120;
+    if(k==SDLK_J)workshopTools[3]=(workshopTools[3]+1)%150;
     if(k==SDLK_X||k==SDLK_I)transferPlan(k==SDLK_I);
     if(k==SDLK_F&&!saveFile.empty())ShellExecuteW(nullptr,L"open",saveFile.parent_path().c_str(),nullptr,nullptr,SW_SHOW);
     if(k==SDLK_T&&usable(workshop)&&!online::inRoom()){
@@ -99,9 +99,9 @@ void adjust(int d){
     if(row==2)opt.lives=1+(opt.lives+4+d)%5;
     if(row==3)opt.seconds=30+(opt.seconds-30+180+d*30)%180;
     if(row==4){
-        constexpr int levels[]={3,0,4,1,5,2,6,7,8,9,10,11,12,13,14,15};
-        int pos=0;while(pos<15&&levels[pos]!=opt.difficulty)++pos;
-        opt.difficulty=levels[(pos+16+d)%16];
+        constexpr int levels[]={3,0,4,1,5,2,6,7,8,9,10,11,12,13,14,15,16,17,18,19};
+        int pos=0;while(pos<19&&levels[pos]!=opt.difficulty)++pos;
+        opt.difficulty=levels[(pos+20+d)%20];
     }
     if(row==5)opt.frequency=(opt.frequency+3+d)%3;
     if(row==6){
@@ -154,7 +154,7 @@ void optionsPage(){
     const string freq[]={"Aus","Normal","Häufig"},grav[]={"Mond","Normal","Schwer"};
     const string names[]={"Modus","Arena","Leben","Zeitlimit","Computer","Gegenstände","Ereignisse","Schwerkraft","Musik"};
     const string values[]={rules[opt.rule],opt.rule==Tour?(opt.hardTour?"1 Leben":"Standard"):stages[opt.stage],to_string(opt.lives),durationText(opt.seconds*60),
-        difficultyName[opt.difficulty],freq[opt.frequency],opt.chaos?(opt.expanded?"Alle 400":"Klassisch"):"Aus",grav[opt.gravity],opt.music?"An":"Aus"};
+        difficultyName[opt.difficulty],freq[opt.frequency],opt.chaos?(opt.expanded?"Alle 600":"Klassisch"):"Aus",grav[opt.gravity],opt.music?"An":"Aus"};
     const string hints[]={"Wähle einen Modus mit den Pfeiltasten.",opt.rule==Tour?"Einsatz 5 gegen Stefan mit drei Leben oder als Ein-Leben-Challenge.":taglines[opt.stage],
         "Gilt im Einzel-, Team-, Boss- und Endloskampf.","Zeitvertrag, Portojagd und Express-Check nutzen die Uhr.",
         "Bestimmt Reaktion, Blocken und Stärke des Chefs.","Häufigkeit der zufälligen Lieferungen.",

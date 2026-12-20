@@ -37,7 +37,7 @@ Der [grafische Editor](Studio120.md) exportiert `EPC_MOD_2`. Die erste Formatver
 | --- | --- |
 | Szene | Wetter 0–3, Licht 0–2, Kisten 0–1, Fahrzeug 0–2, Gegnerprofil 0–3 |
 | Figur | Kopf 0–4, Haarfarbe 0–6, Bart 0–3, Körper 0–3, Haut 0–6, Brille 0–3 |
-| Verhalten | Spezial 0–3, Finale 0–1, Passive −1 für den Standard oder 0–47, Jubel 0–4, Stimme 0–3 |
+| Verhalten | Spezial 0–3, Finale 0–1, Passive −1 für den Standard oder 0–47, Jubel 0–4, Siegeston 0–3 |
 
 Jede RUNDE erhält nach dem Dialog vier weitere Zahlen. Die ersten beiden sind die Kapitelnummern bei Sieg und Niederlage. Null verwendet das normale Verhalten. Positive Werte zählen ab eins und dürfen nur auf spätere, vorhandene Kapitel zeigen. Die dritte Zahl wählt Sieg, Sieg ohne Sturz, Sieg mit fünf Treffern oder Sieg innerhalb einer Minute (0–3). Die vierte Zahl wählt die Einleitung (0–3).
 

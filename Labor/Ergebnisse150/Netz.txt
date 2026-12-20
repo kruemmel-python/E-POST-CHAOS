@@ -1,0 +1,5 @@
+96 Rollbacks bei 1 bis 12 Ticks Verspaetung bitgleich. Alte, doppelte und KI-Eingaben zurueckgewiesen.
+108 Vierer-Rollbacks bitgleich in Klassik, Zeit und Teams. Sprung, Richtungswechsel, Schild.
+92442 Bilder mit acht Plaetzen, 8 Varianten in 100 Arenen, 300 Teams, Enden und Teilpakete geprueft.
+Geheimrolle nur auf zugewiesenem Platz sichtbar.
+23564 native Netzwerkbilder fuer alle 100 Modi, 100 Figuren, 100 Arenen und 20 KI-Stufen, groesstes Paket 1912 Bytes. Alle 600 IDs geprueft.

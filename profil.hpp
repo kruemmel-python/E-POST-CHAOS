@@ -33,7 +33,7 @@ bool usable(const Layout& l){
     return connected[1]&&connected[2]&&connected[3];
 }
 bool toolsOK(std::array<int,4> a){
-    return std::all_of(a.begin(),a.end(),[](int v){return v>=0;})&&a[0]<=73&&a[1]<=3&&a[2]<=3&&a[3]<=119;
+    return std::all_of(a.begin(),a.end(),[](int v){return v>=0;})&&a[0]<=93&&a[1]<=3&&a[2]<=3&&a[3]<=149;
 }
 #ifndef EPC_DEDICATED
 void saveBook(){
@@ -44,7 +44,7 @@ void saveBook(){
     std::ofstream out(tmp,std::ios::trunc);
     if(!out)return;
     auto a=records;auto& o=progress.rules;
-    out<<std::setprecision(9)<<"EPOST_BOOK_8\n";
+    out<<std::setprecision(9)<<"EPOST_BOOK_9\n";
     out<<a.rounds<<" "<<a.kos<<" "<<a.chiefs<<" "<<a.targetTime<<" "<<a.wave<<" "<<a.cups<<" "<<a.stamps<<" "<<a.heroes<<" "<<a.arenas<<" "<<a.heroesHigh<<" "<<a.arenasHigh<<"\n";
     out<<progress.next<<" "<<progress.hero<<" "<<o.difficulty<<" "<<o.frequency<<" "<<o.gravity<<" "<<o.chaos<<" "<<o.hardTour<<" "<<selectedPlan<<"\n";
     auto emit=[&](const Layout& l){for(auto d:l)out<<d.x<<" "<<d.w<<" "<<d.y<<"\n";};
@@ -78,22 +78,22 @@ void readBook(){
     std::ifstream in(saveFile);
     bool legacy=in.peek()!='E';
     string header;
-    if(!legacy&&(!(in>>header)||(header!="EPOST_BOOK_2"&&header!="EPOST_BOOK_3"&&header!="EPOST_BOOK_4"&&header!="EPOST_BOOK_5"&&header!="EPOST_BOOK_6"&&header!="EPOST_BOOK_7"&&header!="EPOST_BOOK_8")))return;
+    if(!legacy&&(!(in>>header)||(header!="EPOST_BOOK_2"&&header!="EPOST_BOOK_3"&&header!="EPOST_BOOK_4"&&header!="EPOST_BOOK_5"&&header!="EPOST_BOOK_6"&&header!="EPOST_BOOK_7"&&header!="EPOST_BOOK_8"&&header!="EPOST_BOOK_9")))return;
     const bool v3=header=="EPOST_BOOK_3";
-    bool v4=header=="EPOST_BOOK_4";bool v5=header=="EPOST_BOOK_5";bool v6=header=="EPOST_BOOK_6";bool v7=header=="EPOST_BOOK_7",v8=header=="EPOST_BOOK_8";bool modern=v8||v3||v4||v5||v6||header=="EPOST_BOOK_7";
+    bool v4=header=="EPOST_BOOK_4";bool v5=header=="EPOST_BOOK_5";bool v6=header=="EPOST_BOOK_6";bool v7=header=="EPOST_BOOK_7",v8=header=="EPOST_BOOK_8";bool v9=header=="EPOST_BOOK_9";bool modern=v9||v8||v3||v4||v5||v6||header=="EPOST_BOOK_7";
     Personnel dossier;
     Records a;Checkpoint cp;int index=0;
     std::array<Plan,5> slots;
     if(!(in>>a.rounds>>a.kos>>a.chiefs>>a.targetTime>>a.wave>>a.cups>>a.stamps>>a.heroes>>a.arenas))return;
     for(int v:{a.rounds,a.kos,a.chiefs,a.targetTime,a.wave,a.cups,a.stamps})if(v<0||v>1000000000)return;
-    if(v8){
-        if(!(in>>a.heroesHigh>>a.arenasHigh)||a.heroesHigh>65535||a.arenasHigh>65535)return;
+    if(v8||v9){
+        if(!(in>>a.heroesHigh>>a.arenasHigh)||a.heroesHigh>=(1ULL<<(v8?16:36))||a.arenasHigh>=(1ULL<<(v8?16:36)))return;
     }else if((!v7&&a.heroes>>48)||a.arenas>>56)return;
     auto& o=cp.rules;o.rule=Tour;
     if(!legacy){
         if(!(in>>cp.next>>cp.hero>>o.difficulty>>o.frequency>>o.gravity>>o.chaos>>o.hardTour>>index))return;
         if(cp.next<0||cp.next>6||cp.hero<0||cp.hero>=castSize||index<0||index>=5)return;
-        if(o.difficulty<0||o.difficulty>15)return;
+        if(o.difficulty<0||o.difficulty>(v9?19:15))return;
         for(int v:{o.frequency,o.gravity})if(v<0||v>2)return;
     }
     auto load=[&](Layout& l){for(auto& d:l)if(!(in>>d.x>>d.w>>d.y))return false;return true;};
@@ -105,7 +105,7 @@ void readBook(){
         for(auto& q:slots)if(!(in>>std::quoted(q.name))||!validName(q.name)||!load(q.platforms))return;
         if(modern){
             if(!(in>>header>>dossier.station)||header!="KURS"||dossier.station<0||dossier.station>8)return;
-            for(int k=0;k<(v3?11:v4?21:v5?33:v6?48:v7?64:castSize);k++)for(int j=0;j<3;j++){
+            for(int k=0;k<(v3?11:v4?21:v5?33:v6?48:v7?64:v8?80:castSize);k++)for(int j=0;j<3;j++){
                 int earned,worn;
                 if(!(in>>std::quoted(header)>>earned>>worn)||header!=roles[k].name+"."+badgeId[j]||
                    worn<0||earned<worn||earned>1)return;

@@ -70,7 +70,7 @@ void apply(){
 void init(bool retry=true){
     if(home.empty())return;
     auto marker=home/"Lauf.txt";std::ifstream previous(marker);string token;
-    if(retry&&previous>>token&&token=="EPC110")std::ofstream(home/"Absturz.log",std::ios::app)<<"1.4.0   Letzter Lauf ohne regulären Abschluss\n";
+    if(retry&&previous>>token&&token=="EPC110")std::ofstream(home/"Absturz.log",std::ios::app)<<"1.5.1   Letzter Lauf ohne regulären Abschluss\n";
     previous.close();std::ofstream(marker)<<"EPC110";
     std::ifstream in(home/"Technik.txt");string key;bool flags[display::Total]{};
     bool ok=bool(in>>key>>monitor>>cap>>color>>rumble>>updates>>language::english)&&key=="TECH_1";
@@ -84,7 +84,7 @@ void init(bool retry=true){
 }
 const string effects[]={"Schatten","Lichtschein","Spiegelungen","Wetter","Hintergrundbewegung","Publikum","Kamerazoom","Kampfeinzug","Siegerehrung","Splitter","Treffer & Zeitlupe"};
 const string fields[]={"Monitor","FPS-Limit mit VSync","Farbprofil","Vibration","Sprache","GitHub beim Start prüfen","Release-Seite öffnen"};
-const string backup[]={"Profil exportieren","Export importieren","Sicherung 1 laden","Sicherung 2 laden","Sicherung 3 laden","Profilordner öffnen","Jetzt sichern"};
+const string backup[]={"Profil und TATARUS exportieren","Komplettsicherung importieren","Sicherung 1 laden","Sicherung 2 laden","Sicherung 3 laden","Profilordner öffnen","Jetzt sichern"};
 void change(int d,bool accept){
     int i=selection;
     if(tab==2){
@@ -92,11 +92,11 @@ void change(int d,bool accept){
         auto dir=saveFile.parent_path();
         if(i==5){auto path=dir.generic_u8string();SDL_OpenURL(("file:///"+string(path.begin(),path.end())).c_str());return;}
         if(confirm!=i){confirm=i;note="Noch einmal Enter bestätigt das Überschreiben";return;}
-        confirm=-1;flushBook();modi::flushSeason();
-        if(i==0){if(!immutable)save();if(!corrupt)saveBook();firm::store();}
+        confirm=-1;campus::save();flushBook();modi::flushSeason();
+        if(i==0||i==6){if(!immutable)save();if(!corrupt)saveBook();firm::store();}
         bool ok=i==0?archive::snapshot(dir/"Export"):i==6?archive::snapshot(dir/"Sicherung"/"1"):
             archive::restore(i==1?dir/"Export":dir/"Sicherung"/to_string(i-1));
-        if(ok&&i>=1&&i<=4)campus::resetDay();
+        if(ok&&i>=1&&i<=4){campus::resetDay();campus::loadClub();}
         note=ok?"Profilaktion erfolgreich":"Abbruch   /   Dateien, Version oder Schreibrechte prüfen";
         if(!ok)log("Profilaktion "+to_string(i)+" fehlgeschlagen");
         return;

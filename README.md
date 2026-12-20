@@ -4,18 +4,19 @@
 
 <p align="center">
   <strong>Plattformkampf für vier Personen · Großkampf für bis zu acht PCs</strong><br>
-  Windows x64 · 1.4.0 · Deutsch &amp; Englisch · Lokal &amp; online
+  Windows x64 · 1.5.1 · Deutsch &amp; Englisch · Lokal &amp; online
 </p>
 
 <p align="center">
-  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.4.0/EPostChaos-1.4.0-Windows-x64.zip"><strong>Windows x64 herunterladen</strong></a> ·
-  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/tag/v1.4.0">Release 1.4.0</a> ·
-  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.4.0/Spielanleitung.pdf">Spielanleitung (PDF)</a> ·
+  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.5.1/EPostChaos-1.5.1-Windows-x64.zip"><strong>Windows x64 · 1.5.1 herunterladen</strong></a> ·
+  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/tag/v1.5.1">Release 1.5.1</a> ·
+  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.5.1/Spielanleitung.pdf">Anleitung 1.5.1 (PDF)</a> ·
+  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.5.1/SHA256SUMS.txt">SHA-256</a> ·
   <a href="./docs/Mehrspieler.md">Mehrspieler &amp; Headset</a> ·
   <a href="./Labor/README.md">Prüfstand</a>
 </p>
 
-[80 Figuren](docs/Figuren140.md) · [80 Spielmodi](docs/Modi140.md) · [TATARUS](docs/Leben140.md) · [Online-Räume](docs/Mehrspieler.md) · [Abnahme 1.4.0](docs/Abnahme140.md)
+[100 Figuren](docs/Figuren150.md) · [100 Spielmodi](docs/Modi150.md) · [Neurozentrum](docs/Leben150.md) · [Spielnetz](docs/Mehrspieler.md) · [Anleitung 1.5.1](Spielanleitung.pdf) · [Abnahme](docs/Abnahme151.md)
 
 Kaffee-Klaus setzt zum Koffein-Sprint an. Kerstins Brief trifft dich ein zweites Mal auf dem Rückweg. Und während du noch überlegst, wer den Papierstau behebt, wechselt das Förderband die Richtung.
 
@@ -25,7 +26,33 @@ In **E-POST CHAOS** treibst du mit jedem Treffer den Stress deiner Gegner hoch. 
 | :---: | :---: |
 | [![Vier Figuren kämpfen über dem Förderband. Unten stehen Stress und übrige Leben.](docs/images/kuvertierhalle.png)](docs/images/kuvertierhalle.png) | [![Zwei Spieler weichen dem Stempel des mechanischen Bürostuhls aus.](docs/images/chefvisite.png)](docs/images/chefvisite.png) |
 
-## Version 1.4.0 · Montag – Die Hölle hat wieder geöffnet!
+## Version 1.5.1 · KR Developer Control Center
+
+Unter **Dienstag** oder mit **ADMIN** öffnest du das [Control Center](docs/Control151.md). Experimentiere in einer Kopie der 100 TATARUS-Organismen. Mit `person rita`, `lob` und `folgen` erlebst du die Reaktion direkt auf dem Campus. **F9** wechselt zwischen Testcampus und Steuerung. **Esc** im leeren Control Center verwirft den Versuch.
+
+Im Firmenrundgang öffnet **C** die ausgewählte Abteilung. Auf dem Campus warten 100 neu gestaltete Orte, Arbeitsstationen, Schichtpläne und Botengänge. **R** holt einen Auftrag. Ein Rechtsklick begleitet einen Kollegen. Die automatische Windows-Stimme entfällt. Dialoge, eigene Aufnahmen und Headset-Chat bleiben erhalten.
+
+![Control Center mit Ritas Messwerten](docs/images/control151.png)
+
+| Personalabteilung | Betriebsrat |
+| :---: | :---: |
+| ![Urlaub beantragen](docs/images/personal151.png) | ![Pause durchsetzen](docs/images/betriebsrat151.png) |
+
+## Version 1.5.0 · Endlich Dienstag
+
+**Montag, 15:59 Uhr.** Der Feierabend ist noch eine Minute entfernt. Zum sechzigsten Mal. Im sechsten Buch kämpft ihr gegen die Zeitschleife. Rettet die goldene Uhr, entscheidet zwischen Tempo und Teamschutz und verfolgt die Auswirkungen in zwei getrennten Spielständen.
+
+| 100 Menschen im Betrieb | Zwei Firmen, ein zusätzlicher Kaffee |
+| :---: | :---: |
+| ![Neuronennetz einer Rolle](docs/images/neuro150.png) | ![Zehn Schichten im Vergleich](docs/images/kaffee150.png) |
+
+- **[Dienstag](docs/Leben150.md)** bringt 100 eigene TATARUS-Organismen, einen Stadtplan mit 100 Orten, Lebensgeschichten und ein kontrolliertes Simulationsexperiment.
+- **[Kampagne VI](docs/Modi150.md)** hat 60 Kapitel, zwölf Bosse und acht Enden. Alle sechs Geschichten umfassen 181 Kapitel. In der Büro-Olympiade warten zwölf Sportarten und ein Zehnkampf.
+- **[Personal](docs/Figuren150.md)** umfasst 100 Figuren mit je 40 Outfits, 200 besondere Paare und 20 KI-Stufen.
+- **[Netzwerk](docs/Netzabnahme150.md)** verwendet Protokoll 13 mit bis zu acht aktiven Plätzen und 24 Zuschauern. Im Großkampf und in drei Viererregeln korrigiert der Host verspätete Eingaben per Rollback.
+- **Sammlung** umfasst 1.500 Karten, 2.500 Erfolge, 250 Geheimnisse und 150 Musikarrangements. Für eigene Musik gibt es einen optionalen [Import mit FFmpeg](docs/Leben150.md#profil-und-eigene-musik).
+
+## Rückblick auf 1.4.0 · Montag – Die Hölle hat wieder geöffnet!
 
 **Montag, 08:01 Uhr.** Eine Rundmail an die ganze Firma. Ingo klickt auf „Allen antworten“. Bis zum Frühstück sind es 17.842.391 ungelesene Nachrichten.
 
@@ -52,7 +79,7 @@ In **E-POST CHAOS** treibst du mit jedem Treffer den Stress deiner Gegner hoch. 
 - **[64 Figuren](docs/Figuren130.md)** haben jeweils 25 Outfits. Entdeckt 50 gemeinsame Angriffe, rettet eure Partner von der Kante und ruft nach dem Kampf mit F4 den KI-Trainer auf.
 - **[Nacht](docs/Studio130.md)** führt in 20 Räume. Liefert Pakete, forscht in Ralfs Büro und baut eigene Kampagnen mit Bühnenobjekten und verzweigten Kapitelplänen.
 - **[Spielnetz](docs/Mehrspieler.md)** unterstützt sieben Varianten für acht aktive Plätze und 16 Zuschauer. Sprachchat, lokale Untertitel und ein dedizierter Server sind optional.
-- **[Soundtrack](assets/Orchester.json)** spielt 100 Arrangements aus 55 frei verfügbaren Aufnahmen. Die Musikbank läuft offline. In der Jukebox schaltet G beim Titelstück den Sprechgesang ein.
+- **[Soundtrack](assets/Orchester.json)** spielte in 1.3.0 bereits 100 Arrangements aus 55 frei verfügbaren Aufnahmen. Die Musikbank läuft offline.
 
 ## Kampf und Bildtakt
 
@@ -68,7 +95,7 @@ Sobald jemand bei Feierabend zu viert endgültig ausscheidet, kommen die übrige
 
 **Zu zweit an einem PC** wechselt ihr mit **→** zu P2 und wählt mit der Leertaste **Tastatur 2**. Für drei oder vier Personen aktiviert ihr weitere Plätze und weist Gamepads zu. [So sieht der Schichtplan aus.](docs/images/schichtplan110.png)
 
-**Nur zuschauen?** Wähle mit <kbd>F2</kbd> einen der 80 Modi und starte mit <kbd>F6</kbd>. Der Computer übernimmt alle Plätze für diese Runde. Eure Gerätebelegung bleibt erhalten.
+**Nur zuschauen?** Wähle mit <kbd>F2</kbd> einen der 100 Modi und starte mit <kbd>F6</kbd>. Der Computer übernimmt alle Plätze für diese Runde. Eure Gerätebelegung bleibt erhalten.
 
 ## Steuerung
 
@@ -86,9 +113,9 @@ T1 und T2 sind die beiden Tastaturbelegungen. Die Gamepad-Tasten folgen der Xbox
 > **Rettung am Rand**  
 > Drücke in der Luft ein zweites Mal die Sprungtaste. Reicht das nicht, drücke neben der Bühne die Spezialtaste. Die Rettung hat Vorrang vor deinem Finale und steht nach der Landung wieder bereit.
 
-## 80 Spielmodi
+## 100 Spielmodi
 
-Die [16 neuen Modi](docs/Modi140.md) reichen von „Allen antworten“ bis „Ralf gegen den Rest der Welt“. Wähle aus **80 Figuren** und **79 festen Arenen** oder baue in der **Werkstatt** mit <kbd>F3</kbd> deine eigene Bühne. In der Karriere sind die Schauplätze festgelegt.
+Die [20 neuen Modi](docs/Modi150.md) reichen von „Feierabend-Royale“ bis „Der letzte Arbeitstag“. Wähle aus **100 Figuren** und **99 festen Arenen** oder baue in der **Werkstatt** mit <kbd>F3</kbd> deine eigene Bühne. In der Karriere sind die Schauplätze festgelegt.
 
 | Gemeinsam oder gegeneinander | Ziel |
 | --- | --- |
@@ -109,7 +136,7 @@ Die [16 neuen Modi](docs/Modi140.md) reichen von „Allen antworten“ bis „Ra
 | **Büro-Fußball** | Befördert den Papierball ins gegnerische Tor. |
 | **Schichtroulette** | Passt euch alle 30 Sekunden an neue Figuren und Regeln an. |
 | **Kollegen-Kombo** | Ladet die Teamleiste und schlagt gemeinsam zu. |
-| **Chaos-Sandbox** | Experimentiert mit 400 Ereignissen, Schwerkraft, Größe, Tempo und Schaden. |
+| **Chaos-Sandbox** | Experimentiert mit 600 Ereignissen, Schwerkraft, Größe, Tempo und Schaden. |
 | **Zombie-Nachtschicht** | Haltet gemeinsam sechs Wellen vom Ausgang fern. |
 | **Wer hat den Kaffee geklaut?** | Sammelt Indizien und stellt den Dieb. |
 | **König der Kantine** | Kontrolliert allein die wandernde Zone. |
@@ -136,7 +163,7 @@ Die [16 neuen Modi](docs/Modi140.md) reichen von „Allen antworten“ bis „Ra
 | **Weltraumschicht** | Kämpfe in Schwerelosigkeit. |
 | **Der letzte Azubi** | Überlebe als Azubi gegen alle! |
 
-[Kampagne V](docs/Modi140.md) · [Kampagne IV](docs/Modi130.md) · [Kampagne III](docs/Modi120.md) · [Grundregeln und Kampagne I](docs/Modi100.md) · [Neue Modi und Kampagne II](docs/Modi110.md)
+[Kampagne VI](docs/Modi150.md) · [Kampagne V](docs/Modi140.md) · [Kampagne IV](docs/Modi130.md) · [Kampagne III](docs/Modi120.md) · [Grundregeln und Kampagne I](docs/Modi100.md) · [Neue Modi und Kampagne II](docs/Modi110.md)
 
 | Neue Modi | Spielziel und Eingaben |
 | --- | --- |
@@ -187,7 +214,7 @@ Bei Solo-Einsätzen, Firmenpokal und reinen Computerpartien schauen die Gäste z
 
 ## Handbuch und Entwicklung
 
-- **[Bebildertes Handbuch](Spielanleitung.pdf)** · 220 Seiten mit Figurenprofilen, Arenen, Kampftechniken und Übungen. Im Spiel öffnest du es mit <kbd>F8</kbd>. Eine [Textfassung](Spielanleitung.txt) liegt ebenfalls bei.
+- **[Bebildertes Handbuch](Spielanleitung.pdf)** · 354 Seiten mit Figurenprofilen, Arenen, Kampftechniken und Übungen. Im Spiel öffnest du es mit <kbd>F8</kbd>. Eine [Textfassung](Spielanleitung.txt) liegt ebenfalls bei.
 - **[Projekt bauen und testen](docs/Entwicklung.md)** · KR Compiler IDE, C++20, Rust und SDL3. Der Leitfaden beschreibt den Windows-Build, die Tests und die Erzeugung des Handbuchs.
 
 ## Entwickler

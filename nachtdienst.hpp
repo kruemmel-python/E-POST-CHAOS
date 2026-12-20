@@ -1,74 +1,6 @@
 #pragma once
 namespace campus {
-void drawWorld(){
-    int j=data.roomId;
-    if(decor[j]>=41)nightScene(decor[j]);else workplace(decor[j]);
-    box(0,0,1280,98,ink);
-    box(0,280,1280,311,0x151f36,224);
-    for(int k=0;k<8;k++)line(0,277+43*k,1280,277+43*k,2,0x273953);
-    for(int k=0;k<13;k++)line(k*105,280,k*105,591,2,0x273953);
-    if(j==0)for(int k=0;k<3;k++)actor(20+k,80+std::fmod(clock*121+414*k,1110.f),364,.7f,1,1,0,0);
-    if(j==2||j==3||j==10||j==16||j==18)for(int i=0;i<5;i++){
-        float u=156+i*208;stripe(u,152,146,111,ink);
-        if(j==16)::parcel(u+66,214,44);
-        else if(j==2){oval(u+66,211,45,20,milk);oval(u+66,206,34,11,0xab6531);}
-        else if(j==18){disc(u+72,198,44,34,pale);box(u+46,184,52,15,ink);box(u+56,188,28,5,red);}
-        else for(int l=0;l<6;l++)box(u+16,164+l*14,115,8,(l+int(t))%3?0x344c65:0x34e6be);
-    }
-    if(j==8){stripe(95,285,267,108,0x29354a);label("AUFZUG",222,336,19,gold,1);}
-    if(j==14)for(int i=0;i<11;i++){oval(129+100*i,190+25*sin(i),10,10,i%2?red:gold);}
-    if(j==15)for(int i=0;i<4;i++){float u=145+300*i;line(u,214,u+128,214,11,pale);for(int a:{0,107})box(u+a,176,22,77,ink);}
-    if(j==9){oval(642,379,137,63,milk);oval(642,379,128,55,ink);label("H",640,375,84,gold);}
-    if(j==12){
-        for(int i:{0,1}){
-            float u=396+471*i;oval(u,373,26,38,ink);oval(u,373,21,32,pale);
-            line(u,341,u,317,4,ink);line(u,317,u+91,284,4,ink);box(u-4,350,8,17,ink);
-        }
-        stripe(798,302,59,48,0xb45337);oval(825,305,28,8,ink);
-        for(int i=0;i<3;i++)oval(810+i*12,282+9*sin(i+t),4,11,milk,97);
-        stripe(162,186,956,61,ink);label("Bitte nicht stören. Ich behebe gerade einen Fehler, den ich gestern eingebaut habe.",640,216,21,gold,1);}
-    if(j==8||car){
-        float u=car?x:442,v=car?y:417;stripe(u-102,v-66,205,61,gold);box(u-57,v-97,107,39,red);
-        for(int i:{-61,61})disc(u+i,v-9,24,24,ink);
-    }
-    for(int i=0;i<castSize;i++){
-        auto& e=employees[i];if(i==actorId||e.room!=j)continue;
-        float u=e.u,v=e.v;oval(u,v,31,9,ink,133);
-        actor(i,u,v,.89f,u<x?1:-1,.6f,0,0);
-        label(roles[i].name,u,v+16,15,focus==i?gold:milk,1,0,115);
-    }
-    if(!data.minutes||data.merges)actor(47,240+73*cos(clock),344+22*sin(clock),1.2f,1,0,0,1);
-    actor(actorId,x,y-(car?27:0),1.14f,1,1,pose==1,pose==2);
-    if(online::inRoom())online::drawVisitors(6+j);
-    if(data.weather&&(j==0||j==9||j==14||j==20||j==28||j==39))for(int n=0;n<75;n++){
-        float a=std::fmod(117*n+24*clock,1280.f),b=std::fmod(53*n+clock*(data.weather==2?72:420),580.f);
-        if(data.weather==2)oval(a,b,3,3,milk,179);else line(a,b,a+5,b+11,2,pale);
-    }
-    stripe(33,26,929,54,0x263953);
-    label(names[j],305,52,31,gold,1,0,505);
-    label(to_string(data.minutes/60)+":"+(data.minutes%60<10?"0":"")+to_string(data.minutes%60)+"   /   "+to_string(explored())+" von 40",791,52,23,milk,1);
-    stripe(1045,36,180,51,red);label("ESC   Zurück",1135,60,20,milk,1);
-    if(j%5)label("‹",48,420,65,gold);
-    if(j%5<4)label("›",1233,420,65,gold);
-    if(j>4)label("↑",640,279,25,gold);
-    if(j<35)label("↓",640,559,25,gold);
-    if(parcel>=0){stripe(23,102,389,45,ink);label("Ziel   /   "+string(names[parcel]),216,124,17,gold,1,0,365);}
-    box(0,585,1280,135,ink);
-    if(focus>=0){
-        int k=focus;string last=data.memories[k]?names[data.memories[k]-1]:"Erstkontakt";
-        label(roles[k].name+"    /    "+last+"     •     "+to_string(data.meetings[k])+" Gespräche     +"+to_string(data.favors[k])+" Gefallen     −"+to_string(data.disputes[k])+" Streit",640,607,18,gold,1);
-    }else label("Enter   /   "+string(tasks[j]),640,607,19,gold,1);
-    label("WASD   Gehen    •    Tab   Plan    •    Leertaste   Reden    •    G / X   Helfen / Streit    •    Enter   Aktion    •    F6   Rundgang",640,640,18,milk,1,0,1203);
-    if(map){
-        stripe(65,118,1150,428,ink);
-        for(int k=0;k<40;k++){
-            float u=88+k%5*222,v=149+k/5*45;
-            stripe(u,v,213,40,k==j?gold:visited(k)?0x226457:0x283550);
-            label(names[k],u+107,v+20,19,k==j?ink:milk,1,0,194);
-        }
-        label("Ziel anklicken zum automatischen Gehen",640,526,15,pale,1);
-    }
-}
+#include "abteilungen.hpp"
 void office(){
     for(int j=0;j<11;j++){
         int u=j<9?82+302*(j/3):1009,v=j<9?178+111*(j%3):259+(j-9)*121;
@@ -83,7 +15,7 @@ void office(){
 }
 void archiveView(){
     int a=selection;
-    for(int j=a/52*52;j<min(102,a/52*52+52);j++){
+    for(int j=a/52*52;j<min(250,a/52*52+52);j++){
         float u=72+88*(j%13),v=130+89*((j%52)/13);
         stripe(u,v,79,80,j==a?gold:data.eggs[j]?0x176659:0x283658);
         if(data.eggs[j])star(u+40,v+33,21,j==a?ink:gold,5);
@@ -91,7 +23,7 @@ void archiveView(){
     }
     label(secrets[a],640,522,31,gold,1);
     label(data.eggs[a]?"Gefunden   •   "+string((a<32||a>=72)?"Personalakte":names[a-32]):(a<32||a>=72)?"Noch gesperrt":"Benutze die Station im Raum "+string(names[a-32]),640,569,20,milk,1);
-    label("Pfeile   Blättern   /   "+to_string(std::count(std::begin(data.eggs),std::end(data.eggs),1))+" von 102   /   Enter   Zum Campus",640,625,20,pale,1);
+    label("Pfeile   Blättern   /   "+to_string(std::count(std::begin(data.eggs),std::end(data.eggs),1))+" von 250   /   Enter   Zum Campus",640,625,20,pale,1);
 }
 int selectionPlayer=0,transferTarget=8;
 void newsroom(){
@@ -134,7 +66,7 @@ void draw(){
     if(f)f();
 }
 void update(float dt){
-    check();senses(dt);
+    control::refresh();check();senses(dt);
     if(panel==36)tick(dt);
     if(panel==42&&until<=t){
         bool ok=arcadeMode==2?column==lineId%3:(column==lineId)!=(arcadeMode==1);
@@ -146,7 +78,21 @@ void update(float dt){
 }
 void input(SDL_Keycode k,int h,int v){
     if(panel==36){
-        if(!online::inRoom()&&(k==SDLK_L||k==SDLK_M)){extraOpen(k==SDLK_L?43:44);return;}
+        world.feedback=4;
+        if(!online::inRoom()&&k==SDLK_L){
+            int id=focus>=0?focus:world.pinned>=0?world.pinned:actorId;
+            if(firm::testing){control::openConsole(36);control::execute(12,id+1);return;}
+            extraOpen(43);selection=id;return;
+        }
+        if(!online::inRoom()&&!firm::testing&&k==SDLK_M){extraOpen(44);return;}
+        if(k==SDLK_R){askDelivery();return;}
+        if(k==SDLK_F&&!online::inRoom()){
+            int k2=focus>=0?focus:world.pinned;
+            if(world.following>=0){world.following=-1;note="Kamera frei";return;}
+            if(k2<0||k2==actorId){note="Erst einen Kollegen anklicken.";return;}
+            pinPerson(k2);world.following=k2;destination=-1;autoWalk=false;world.walkToX=-1;return;
+        }
+        if(h||v||k==SDLK_F6){world.following=-1;world.walkToX=-1;destination=-1;if(h||v)autoWalk=false;}
         if(k==SDLK_TAB)map=!map;
         if(k==SDLK_F6)autoWalk=!autoWalk;
         if(k==SDLK_RETURN)interact();
@@ -166,7 +112,7 @@ void input(SDL_Keycode k,int h,int v){
             }
         }
     }else if(panel==39){
-        selection=(selection+102+h+13*v)%102;
+        selection=(selection+250+h+13*v)%250;
         if(k==SDLK_RETURN){panel=36;start();}
     }else if(panel==40){
         selection=(selection+8+v)%8;selectionPlayer=(selectionPlayer+castSize+h)%castSize;
@@ -182,17 +128,38 @@ void input(SDL_Keycode k,int h,int v){
     }
 }
 void click(float u,float v,int b){
+    if(panel==36&&v<=76&&u>=819&&u<1023){control::openConsole(36);return;}
+    if(panel==36&&v>=590&&v<635){input(u<360?SDLK_R:u<920?SDLK_RETURN:SDLK_TAB,0,0);return;}
     if(panel==36&&map){
-        if(u>=88&&u<1198&&v>=149&&v<509)destination=int(u-88)/222+5*(int(v-149)/45);
+        autoWalk=false;world.following=-1;world.walkToX=-1;
+        if(u>=49&&u<1239&&v>=112&&v<512)destination=int(u-49)/119+10*(int(v-112)/40);
         map=false;return;
     }
-    if(panel==36&&v<575){destination=-1;move(u-x,v-y);return;}
+    if(panel==36&&v>=79&&v<578){
+        world.following=-1;destination=-1;autoWalk=false;world.useAfter=false;
+        if(v<277){
+            if(u<316){input(SDLK_R,0,0);return;}
+            if(u>964){map=true;return;}
+            world.walkToX=640;world.walkToY=349;world.useAfter=true;
+        }else{
+            world.walkToX=clamp(u,75.f,1205.f);world.walkToY=clamp(v,273.f,565.f);
+            if(u<76||u>1204||v<275||v>563)return;
+            for(int i=0;i<castSize;++i){
+                auto& e=employees[i];if(i==actorId||e.room!=data.roomId||abs(e.u-u)>54||e.v-v>88||v-e.v>41)continue;
+                pinPerson(i);world.feedback=3;
+                world.walkToX=clamp(e.u+(e.u<x?99:-99),102.f,1170.f);world.walkToY=clamp(e.v,300.f,534.f);
+                if(b==SDL_BUTTON_RIGHT&&!online::inRoom()){world.following=i;world.walkToX=-1;}
+                return;
+            }
+        }
+        return;
+    }
     if(panel==38){
         if(u>=82&&u<988&&v>=178&&v<511)selection=int(u-82)/302*3+int(v-178)/111;
         else if(u>=1009&&v>=259&&v<501)selection=9+int(v-259)/121;
         else{input(SDLK_TAB,0,0);return;}
     }
-    if(panel==39&&u>=72&&u<1216&&v>=130&&v<486){selection=min(101,selection/52*52+int(u-72)/88+13*(int(v-130)/89));return;}
+    if(panel==39&&u>=72&&u<1216&&v>=130&&v<486){selection=min(249,selection/52*52+int(u-72)/88+13*(int(v-130)/89));return;}
     if(panel==40){input(SDLK_DOWN,0,1);return;}
     if(panel==42){column=clamp(int(u-320)/130,0,4);return;}
     input(b==SDL_BUTTON_RIGHT?SDLK_SPACE:SDLK_RETURN,0,0);

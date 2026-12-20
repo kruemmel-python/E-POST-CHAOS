@@ -32,7 +32,7 @@ In **Mein Büro** richtet ihr sechs Bereiche ein. Alle vier gewerteten Spiele od
 
 1. Stelle unter **Arena** das Bühnenbild ein. Ziehe die drei oberen Plattformen mit der Maus und ändere die Breite mit **Q und E**. Ein gültiger Aufbau braucht ausreichend Abstand und erreichbare Wege.
 2. Wähle unter **Figur** zuerst eine Vorlage. Ein Wechsel übernimmt die persönlichen Einstellungen der neuen Vorlage. Enter öffnet und bestätigt Textfelder, Esc verwirft den Text.
-3. Lege unter **Talente** Spezial, Finale, Passive, Jubel, Stimme und gegnerische Schwierigkeit fest.
+3. Lege unter **Talente** Spezial, Finale, Passive, Jubel, Siegeston und gegnerische Schwierigkeit fest.
 4. Mit **N** fügst du ein Kapitel hinzu. **Entf** entfernt das letzte. Wähle Ziel und Dialog. Eine Verzweigung kann nur auf ein existierendes späteres Kapitel zeigen. So bleibt jede Geschichte endlich. Ohne Verzweigung geht es nach einem Sieg weiter. Eine Niederlage wiederholt das Kapitel, im Zuschauermodus geht es weiter.
 5. Bestimme das Ereignis und die Lieferung. Unter **Musik** kannst du acht Noten setzen. Null bedeutet Pause.
 6. **X** schreibt die Datei `%APPDATA%\KR\EPostChaos\Mods\MeinStudio.epmod`. **I** lädt dieses Projekt, **T** speichert und startet den Test, **F6** die KI-Vorschau. Kopiere eigene Varianten vorher unter einem anderen Dateinamen. Weitere Projekte spielt ihr über **Firma → Mod-Verwaltung**.

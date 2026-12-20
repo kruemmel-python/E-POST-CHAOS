@@ -203,6 +203,94 @@ void profession(int k,float u,float v){
         box(-6,-36,12,22,pale);box(-4,-32,8,17,c);disc(0,-9,16,16,c,2);
         for(int j=0;j<5;j++)box(j*6-13,-15+sin(t*5+j)*5,5,5,j%2?ink:milk);
         box(-9,-36,18,4,ink);break;
+    case 80:
+        line(0,0,18*u,18*v,9,ink);line(0,0,18*u,18*v,4,gold);
+        disc(u*29,v*29,13,13,0x68cfea,3);oval(u*29-4,v*29-5,4,2,milk);break;
+    case 81:
+        disc(3,-12,16,16,gold,2);disc(3,-12,12,12,milk,1);
+        line(3,-12,3+9*sin(t*4),-12-9*cos(t*4),2,red);line(3,-12,-4,-10,3,ink);
+        for(int d:{-1,1})disc(3+d*12,-27,6,4,red,2);
+        break;
+    case 82:
+        disc(0,-14,16,16,milk,2);disc(0,-14,8,8,0x70462c,2);
+        box(10,-16,9,28,milk);line(13,-15,14,1,3,red);
+        line(14,1,9,-4,3,red);line(14,1,18,-4,3,red);break;
+    case 83:
+        disc(8,-16,18,18,gold,3);disc(8,-16,12,12,0xdb7e28,1);disc(8,-16,5,5,gold,1);
+        line(-5,5,15,-18,4,ink);disc(15,-18,6,6,red,1);break;
+    case 84:
+        box(-8,-16,16,9,ink);box(-5,-14,10,7,milk);box(-18,-10,36,23,ink);
+        box(-16,-8,32,19,red);box(-16,-3,32,4,ink);box(-4,-5,8,9,gold);break;
+    case 85:
+        for(int n=0;n<3;n++){
+            box(-13,-28+n*11,29,12,ink);box(-11,-26+n*11,25,8,0x546783);
+            disc(-7,-22+n*11,2,2,sin(t*6+n)>0?gold:0x61ffa3,1);
+        }
+        box(-1,-18,20,12,milk);for(int d:{-1,1})line(9,-10,9+d*10,-18,2,c);
+        break;
+    case 86:
+        line(1,7,5,-14,10,ink);poly(red,{{-5,-19},{29,-34},{29,0},{-5,-9}});
+        line(26,-32,26,-2,6,gold);for(int d:{-1,0,1})line(33,-17+7*d,41,-17+11*d,3,c);
+        break;
+    case 87:
+        box(-10,-5,21,9,ink);line(0,0,4,-18,6,pale);disc(4,-20,17,11,ink,2);
+        disc(7,-20,9,9,0x506ef4);disc(8,-21,5,5,ink);oval(10,-23,2,2,milk);
+        disc(-7,-20,2,2,red);break;
+    case 88:
+        line(-5*u,-5*v,32*u,32*v,7,ink);line(0,0,31*u,31*v,4,pale);
+        disc(35*u,35*v,12,10,pale,2);oval(35*u,35*v-3,10,4,0xba5128);
+        oval(35*u-2,35*v-4,4,2,gold);break;
+    case 89:
+        for(int n=0;n<3;n++){
+            float y=3-12*n,x=-11+sin(t*3)*n*3;
+            box(x,y,25,13,ink);box(x+2,y+2,21,9,0xb46a32);box(x+10,y+2,5,9,gold);
+        }
+        break;
+    case 90:
+        disc(0,-17,11,13,pale,2);disc(0,-17,6,9,ink);
+        box(-15,-16,30,24,ink);box(-13,-14,26,20,gold);disc(0,-7,4,4,ink);box(-2,-7,4,10,ink);break;
+    case 91:
+        line(0,0,35*u,35*v,11,ink);line(0,0,35*u,35*v,8,milk);
+        line(0,0,(25+7*sin(t*6))*u,(25+7*sin(t*6))*v,3,red);disc(0,0,7,7,red);
+        for(int n=0;n<4;n++)line(5,1,7+n*5,4+n*4,2,pale);
+        break;
+    case 92:
+        line(-5,5,12,-27,10,ink);line(-5,5,12,-27,6,red);
+        for(int n=0;n<2;n++)disc(-2+n*17,6-n*32,10,8,red,2);
+        for(int n=0;n<6;n++)disc(-6-n*4,10+sin(t*3+n)*3,3,3,ink,1);
+        break;
+    case 93:
+        line(0,6,0,-29,6,ink);box(-18,-33,41,20,ink);box(-16,-31,37,16,gold);
+        line(-10,-23,14,-23,4,ink);for(int d:{-1,1})line(14,-23,7,-23+6*d,3,ink);
+        break;
+    case 94:
+        box(-13,-31,26,39,ink);box(-11,-28,22,33,c);disc(0,-17,9,9,milk,1);
+        line(0,-17,1,-23,2,ink);line(0,-17,6,-13,2,ink);box(-9,-5,18,4,ink);
+        box(-7,-3,14,13+4*sin(t*4),milk);break;
+    case 95:
+        box(-14,-28,32,37,ink);box(-11,-25,26,31,0xb17548);
+        for(int n=0;n<4;n++){
+            line(-11,-21+n*7,15,-21+n*7,2,milk);
+            for(int j=0;j<3;j++)disc(-6+j*6+4*sin(n+t*3),-21+n*7,3,3,n%2?red:gold,1);
+        }
+        break;
+    case 96:
+        box(-14,-19,34,22,ink);box(-12,-17,30,18,pale);disc(12,-8,10,10,0x6399d9,3);
+        disc(15,-10,4,4,milk);for(int j=0;j<4;j++)box(-10+3*j,-13,2,9,ink);
+        break;
+    case 97:
+        line(0,8,2,-44,5,ink);
+        for(int n=0;n<11;n++){
+            float y=-42+3*sin(t*6+n*.49f);box(3+n*3,y,4,21,red);box(3+n*3,y+10,4,4,milk);
+        }
+        break;
+    case 98:
+        line(0,6,2,-42,5,ink);disc(2,-28,24,12,gold,2);
+        for(int n:{-1,0,1})disc(2+16*n,-22,8,6,n?red:milk,1);
+        line(2,-39,-9,-24,2,milk);line(2,-39,13,-24,2,milk);break;
+    case 99:
+        disc(3,-12,17,17,ink,3);disc(3,-12,13,13,c,1);disc(3,-12,9,9,ink,1);
+        box(-1,-28,8,14,ink);line(3,-29,3,-12,4,milk);break;
     case 63:
         line(-2,10,5,-39,6,ink);box(-15,-41,45,24,ink);box(-12,-38,39,18,milk);
         for(int j=-1;j<2;j++)line(j*10+8,-35,j*10+5,-23,5,red);
@@ -214,10 +302,10 @@ void uniform(int k,C c){
     if(k>=48){
         // Sleeves and lanyards sway independently of the face and tool.
         float flutter=sin(t*5+.41f*k)*3;
-        if(k==48||k==53||k==55||k==58||k==63){
+        if(k==48||k==53||k==55||k==58||k==63||k==81||k==85||k==90||k==94||k==96){
             poly(milk,{{-13,-47},{12,-47},{2,-30}});
             poly(k==63?red:ink,{{-3,-45},{5,-46},{4+flutter,-27},{flutter,-24}});
-        }else if(k==49||k==50||k==52||k==60||k==61){
+        }else if(k==49||k==50||k==52||k==60||k==61||k==84||k==89||k==93||k==99){
             box(-14,-43,28,16,ink);box(-13,-39,26,3,c);box(-13,-31,26,2,milk);
             for(int d:{-1,1})line(10*d,-46,6*d,-26,4,k==50||k==61?gold:pale);
         }else{
@@ -342,6 +430,44 @@ void headgear(int k,C hair,C skin,C c){
     case 62:
         for(int d:{-1,1}){disc(16*d,-89,12,10,hair);disc(24*d+drift,-82,10,11,hair);disc(21*d,-86,4,4,c);}
         line(-17,-86,14,-81,6,hair);break;
+    case 80:case 87:case 96:
+        for(int d:{-1,1})disc(d*20,-79,6,13,hair,2);
+        if(k==80){line(-23,-75,7,-73,3,ink);disc(13,-71,9,9,pale,2);oval(15,-70,3,4,ink);}
+        if(k==87){disc(-21,-71,9,12,ink);line(-21,-66,-8,-57,3,c);disc(-7,-57,5,4,c);}
+        if(k==96){line(9,-91,-20,-87,5,hair);oval(7,-58,11,3,hair);}
+        break;
+    case 81:case 90:case 95:case 97:
+        for(int j=-2;j<=2;j++)disc(j*9,-88+abs(j)*3,9,10,hair);
+        disc(-17,-95,11,11,hair,2);box(-24,-95,14,4,c);
+        if(k==81)disc(-21,-61,4,6,gold);
+        if(k==90){disc(-25,-80,10,14,hair);box(-31,-85,12,5,gold);}
+        if(k==95)line(3,-86,23,-100,4,gold);
+        if(k==97)line(-23,-91,21,-85,6,red);
+        break;
+    case 82:case 84:case 89:case 93:
+        disc(-1,-86,23,14,k==93?gold:c,2);box(-25,-88,54,8,ink);box(-23,-86,49,4,milk);
+        if(k==82){box(-12,-98,21,10,milk);line(-7,-94,4,-94,3,red);}
+        if(k==84){disc(4,-96,8,8,gold,2);oval(7,-97,3,3,milk);}
+        if(k==89)for(int j=-2;j<=2;j++)oval(5+j*5,-57,5,4+abs(j),hair);
+        if(k==93)for(int d:{-1,1})line(9*d,-99,9*d,-87,4,red);
+        break;
+    case 83:case 86:case 92:case 98:
+        disc(-19,-76,11,18,hair);disc(-27+drift,-66,10,12,hair);disc(0,-88,22,10,hair);
+        if(k==83){disc(-9,-91,7,7,milk);disc(-9,-91,3,3,red);}
+        if(k==86){disc(0,-94,23,11,red);star(4,-97,7,gold,5);}
+        if(k==92){disc(-20,-73,8,12,ink);line(-20,-66,-3,-56,3,c);disc(-3,-56,4,4,ink);}
+        if(k==98){disc(-1,-88,32,7,gold);disc(-4,-97,17,8,gold);line(-21,-93,13,-93,4,red);}
+        break;
+    case 88:
+        for(int n=-1;n<=1;n++)disc(13*n,-97+abs(n)*4,13,12,milk,1);
+        box(-21,-95,43,12,milk);box(-21,-87,43,4,red);break;
+    case 85:case 91:case 94:case 99:
+        for(int j=-2;j<=2;j++)poly(hair,{{-7.f+j*9,-83},{j*10.f+drift,-102.f+abs(j)*6},{7.f+j*9,-83}});
+        if(k==85){box(-13,-93,23,9,milk);line(-13,-93,0,-86,2,c);line(0,-86,10,-93,2,c);}
+        if(k==91){box(-23,-89,46,6,milk);box(-9,-92,16,12,pale);}
+        if(k==94)for(int d:{-1,1})oval(5+d*7,-58,11,4,hair);
+        if(k==99)for(int d:{-1,1}){disc(d*22,-75,7,11,ink,2);disc(d*23,-75,5,5,c,1);}
+        break;
     case 64:case 67:case 76:
         disc(-1,-86,23,14,k==67?red:c,2);box(-27,-88,54,8,ink);box(-25,-86,49,4,gold);
         if(k==64)oval(6,-56,12,4,hair);

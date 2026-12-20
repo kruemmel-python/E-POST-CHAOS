@@ -81,6 +81,26 @@ void special(int i,int k){
         }
         case 78:f.vx=0;break;
         case 79:fire(53,0);break;
+        case 80:fire(46,0,.93f);break;
+        case 81:fire(36,-21,.79f);break;
+        case 82:fire(48,-45,1.14f);break;
+        case 83:for(int d:{-1,1})fire(49,0,d*.83f);break;
+        case 84:fire(70,-159);break;
+        case 85:fire(39,-45);fire(83,75,.88f);break;
+        case 86:fire(45,-51);fire(31,-190,.95f);break;
+        case 87:fire(50,0);break;
+        case 88:fire(29,-97,.91f);break;
+        case 89:for(float h:{29.f,77.f})fire(h,-49,.84f);break;
+        case 90:fire(37,13,1.08f);break;
+        case 91:fire(51,-96);break;
+        case 92:fire(54,0,1.12f);break;
+        case 93:fire(48,-14);break;
+        case 94:fire(39,-17,.94f);break;
+        case 95:fire(65,-51);fire(27,39);break;
+        case 96:fire(51,0);fire(34,63,.85f);break;
+        case 97:fire(41,0);fire(59,0,-.8f);break;
+        case 98:fire(71,-134,.89f);break;
+        case 99:fire(42,0,.91f);break;
     }
 }
 void animate(int i){
@@ -163,6 +183,26 @@ void advance(Missile& s){
         case 94:s.vy+=65*sin(s.life*.67f);break;
         case 95:if(s.life==18)s.x+=sign(s.vx)*34;break;
         case 97:if(s.life%6==0)s.y+=s.life%12?-17:17;break;
+        case 98:if(s.life==23)s.x+=sign(s.vx)*43;break;
+        case 99:if(s.life==24)s.vx*=1.53f;break;
+        case 100:if(s.life==18&&s.origin!=desk::Ultimate)s.vx=-s.vx;break;
+        case 101:s.vy=160*sin(s.life*.36f);break;
+        case 102:if(s.origin!=desk::Ultimate)s.vy+=877*dt;break;
+        case 103:if(s.life%10==0)s.vy=-s.vy;break;
+        case 104:if(s.life==20)s.vy-=150;break;
+        case 105:if(s.life%9==5)s.x+=sign(s.vx)*15;break;
+        case 106:s.vy+=375*dt;break;
+        case 107:if(s.life==16)s.vy+=242;break;
+        case 108:if(s.life==13&&s.origin!=desk::Ultimate)s.vx=0;break;
+        case 109:s.vy+=480*dt;break;
+        case 110:s.vy=193*sin(s.life*.52f);if(s.life==14&&s.origin!=desk::Ultimate)s.vx=-s.vx;break;
+        case 111:if(s.life==18)s.vy=-217;break;
+        case 112:if(s.life%8==4)s.vx*=1.09f;break;
+        case 113:if(s.life==25)s.vy=-s.vy*2;break;
+        case 114:s.vy=72*sin(s.life*.41f);break;
+        case 115:if(s.life==24)s.vy=-75;break;
+        case 116:if(s.origin!=desk::Ultimate)s.vy+=559*dt;break;
+        case 117:if(s.life==26)s.vx*=.29f;else if(s.life==20)s.vx*=4;break;
         case 19:{
             // Adjust pitch only. Once the target passes, the drone cannot turn around.
             float dy=0,dist=600;

@@ -2,7 +2,7 @@
 void futureShot(const Missile& s){
     float x=s.x,y=s.y;
     float phase=viewOptions.calm()?0:t;
-    if(s.kind>=66&&s.kind<=97){
+    if(s.kind>=66&&s.kind<=117){
         int k=s.kind-18;auto c=roles[k].color;
         line(x,y,x-s.vx*.052f,y-s.vy*.052f,7,c);
         if(k==48||k==53||k==57||k==61){
@@ -81,7 +81,7 @@ void rebuildLight(const Fighter& f,float phase){
     }
     box(left,61,528,287,0x081a27,224);box(left,61,528,32,0x225d6f);
     label("KR COMPILER IDE    /    REALITY REBUILD",left+264,77,21,milk,1);
-    const char* log[]={"Analysiere Spielwelt ...","80 Mitarbeiter erkannt.","Überstunden gefunden.","Entferne Überstunden ...",
+    const char* log[]={"Analysiere Spielwelt ...","100 Mitarbeiter erkannt.","Überstunden gefunden.","Entferne Überstunden ...",
         "Warnung!","Geschäftsführung reagiert nicht.","Starte vollständige Neukompilierung ...","BUILD SUCCESSFUL!","FEIERABEND.EXE gestartet."};
     for(int j=0;j<9;j++)if(step>=(j<7?j*9:69+(j-7)*9))
         label(log[j],left+264,111+j*27,18,j==4||j==5?gold:j<7?pale:0x78ffd4,1,0,499);

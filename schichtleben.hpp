@@ -1,6 +1,6 @@
 #pragma once
 namespace campus {
-int speed=1,channel=0,searchTab=0,revision=0;
+int channel=0,searchTab=0,revision=0;
 float worldAccumulator=0,bulletinAt=0;
 std::array<string,10> history{};
 int bulletins=0;
@@ -9,7 +9,7 @@ string query;
 const char* weatherNames[]={"Heiter","Regen","Schnee","Gewitter"};
 const char* weekNames[]={"Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"};
 const char* topics[]={"Schichtschau","Die Kaffeekrise","Rita meldet","Die Werkstatt","Die Firmenliga","Der Wetterdienst","Das Labor","Die Personalakte","Montagsbilanz","Die Kantine"};
-const char* traits[]={"Verständnis","Angriffslust","Hilfsbereitschaft","Treue","Humor","Ehrgeiz","Bequemlichkeit","Gelassenheit","Kaffeedurst","Nachtragend"};
+const char* traits[]={"Verständnis","Angriffslust","Hilfsbereitschaft","Treue","Humor","Ehrgeiz","Bequemlichkeit","Gelassenheit","Kaffeedurst","Nachtragend","Neugier","Teamgeist"};
 const char* projects[]={"TATARUS","AURELIS","MYCELIA","KR Compiler IDE","Robotik","Multicore"};
 const char* projectsInfo[]={"Duelle in einer digitalen Parallelwelt","Ein Wettlauf durch Lichtschranken","Halte die wachsende Zone","Weiche der endlosen Rundmail aus","Überstehe den Maschinenaufstand","Gegen die eigenen Doppelgänger"};
 constexpr int destinations[]={25,31,32,33,34,35};
@@ -24,22 +24,25 @@ void report(string s){
     history[bulletins++%10]=timeText()+"   /   "+s;
     bulletinAt=t+4;
 }
-float trace[80][80]{};
+float trace[castSize][80]{};
 int traceCount=0;
 std::uint64_t lastSample=0;
 int seasonId(){return data.elapsedDays/7%4;}
 const char* seasonTitle[]={"Frühling","Sommer","Herbst","Winter"};
 void resetDay(){
+    world={};dance=holiday=beard=zeroG=false;
+    loadDiary();leben::observed=record;
     actorId=card.pic;traceCount=0;lastSample=0;focus=-1;destination=-1;
     dirty=false;clock=minute=worldAccumulator=0;speed=1;bulletins=0;bulletinAt=0;
     for(int k=0;k<castSize;k++){
         employees[k]={float(170+k*103%895),float(326+k*71%215),data.workplaceId[k]?data.workplaceId[k]-1:job(k),data.workplaceId[k]?data.need[k]:k%48};
-        for(int v=0;v<10;v++)if(!data.temperament[k][v])data.temperament[k][v]=15+scramble(k*19+v+483)%81;
+        for(int v=0;v<12;v++)if(!data.temperament[k][v])data.temperament[k][v]=15+scramble(k*19+v+483)%81;
     }
+    for(int k=0;k<castSize;k++)planShift(k);
     data.temperament[0][8]=100;data.temperament[5][9]=95;
     for(int& v:fav)v=-1;
     std::ifstream in(saveFile.parent_path()/"Favoriten.txt");
-    for(int& v:fav)if(!(in>>v)||v<0||v>=80)v=-1;
+    for(int& v:fav)if(!(in>>v)||v<0||v>=100)v=-1;
 }
 void operations(){
     auto& d=data;
@@ -54,7 +57,7 @@ void operations(){
             int b=(a+offset)%castSize;
             if(employees[a].room!=employees[b].room)continue;
             auto& m=leben::view.values[a];auto* q=d.temperament[a];
-            int affinity=q[2]+q[4]/4+q[3]/5-q[1]/3-q[9]/6+int(35*m.initiative-18*m.caution);
+            int affinity=q[11]/8+q[10]/12+q[2]+q[4]/4+q[3]/5-q[1]/3-q[9]/6+int(35*m.initiative-18*m.caution);
             if(m.memory==0)affinity+=int((m.forecast-.5)*36);
             affinity-=q[8]/(d.stock?16:4);
             bool helps=int(scramble(a*83+b*1029+d.minutes+d.elapsedDays*983u)%100)<affinity;
@@ -89,13 +92,13 @@ void operations(){
             d.accidents++;d.faults=min(100,d.faults+1);report("Torsten sucht die Anleitung für Maschine "+to_string(d.faults));
         }else report(to_string(goods)+" Briefe in der letzten halben Stunde.");
     }
-    bool unlocked[]={d.staff>20,d.staff==80,d.salary>=25,!d.coffeePrice,d.machines>=10,d.kitchen>=5,d.science>=5,d.budget>=50000,d.output>=10000,d.output>=1000000,d.breaks>=5,d.budget>=100000,d.weather==3,d.weather==2,d.minutes<60,d.minutes==360,d.friends[actorId]>0,d.enemies[actorId]>0,speed>1,d.accidents>0,d.experiments>0,d.experiments>=6,d.house>0,d.loans>0,d.cash>=1000};
+    bool unlocked[]={d.staff>20,d.staff==100,d.salary>=25,!d.coffeePrice,d.machines>=10,d.kitchen>=5,d.science>=5,d.budget>=50000,d.output>=10000,d.output>=1000000,d.breaks>=5,d.budget>=100000,d.weather==3,d.weather==2,d.minutes<60,d.minutes==360,d.friends[actorId]>0,d.enemies[actorId]>0,speed>1,d.accidents>0,d.experiments>0,d.experiments>=6,d.house>0,d.loans>0,d.cash>=1000};
     for(int i=0;i<25;i++)if(unlocked[i])find(i+72);
 }
 void manage(int i,int delta){
     auto& d=data;
     int* attr[]={&d.staff,&d.salary,&d.breaks,&d.coffeePrice,&d.machines,&d.kitchen,&d.science};
-    const int maximum[]={80,40,6,9,20,10,10};
+    const int maximum[]={100,40,6,9,20,10,10};
     const int minimum[]={1,8,0,0,1,1,0};
     if(i<7&&(*attr[i]+delta>maximum[i]||*attr[i]+delta<minimum[i])){note="Grenze erreicht";return;}
     int price=delta<0?0:managerCost[i];
@@ -109,8 +112,8 @@ void manage(int i,int delta){
     note=significance[i];report(string(investments[i])+" geändert");dirty=true;save();
 }
 void senses(float delta){
-    const bool running=panel==44||panel==45||panel==48;
-    if(!online::inRoom()&&running){
+    const bool running=panel==44||panel==45||panel==48||panel==54||(panel==56&&leben::preview==2);
+    if(!online::inRoom()&&running&&!leben::freezeTrial){
         worldAccumulator+=min(.2f,delta)*speed;
         while(worldAccumulator>=1){elapse();worldAccumulator-=1;}
         if(dirty&&int(t)%20==0&&data.minutes%30==0)save();
@@ -122,12 +125,25 @@ void senses(float delta){
         auto& s=inputs[k];
         const bool self=panel==36&&actorId==k;
         s.place=self?data.roomId:e.room;
-        s.movement=self?(destination>=0?.85f:.11f):running||panel==36?e.moving:.03f;
-        s.noise=s.place==1?.85f:s.place==23?.65f:.15f;
+        s.movement=self?(world.wasWalking?.85f:.11f):running||panel==36?e.moving:.03f;
+        s.noise=s.place>=40?(.09f+.07f*(s.place%6)+data.weather*.09f):s.place==1?.85f:s.place==23?.65f:.15f;
         s.position=clamp((self?x:e.u)/1280.f,0.f,1.f);
-        s.light=data.minutes>=360&&data.minutes<1140?.83f:.34f;
+        s.light=(data.minutes>=360&&data.minutes<1140?.88f:.43f)-data.weather*.055f;
+        s.noise=clamp(s.noise+min(.19f,data.faults*.02f)+(s.place==data.roomId&&world.effect>0?.16f:0),0.f,1.f);
+        s.impact=data.injury[k]?.26f:0.f;
+        world.crew[k].contact=-1;
+        if(panel==36||running){
+            for(int offset=1;offset<castSize;++offset){
+                int j=(k+offset)%castSize;
+                if((j==actorId&&panel==36?data.roomId:employees[j].room)!=s.place)continue;
+                float distance=abs((self?x:e.u)-employees[j].u)+abs((self?y:e.v)-employees[j].v);
+                float proximity=clamp(1.f-distance/880,.05f,1.f);
+                if(proximity>s.nearby){s.partner=j;s.nearby=proximity;}
+            }
+        }
         if(panel==36&&focus==k){s.nearby=1;s.partner=actorId;}
         else if(data.friends[k]&&employees[data.friends[k]-1].room==s.place){s.nearby=.65f;s.partner=data.friends[k]-1;}
+        world.crew[k].contact=s.partner;
     }
     leben::feed(inputs);
     auto step=leben::view.values[0].steps;
@@ -144,7 +160,7 @@ bool matches(int k){
     return lower(itemName(k)).find(lower(query))!=string::npos;
 }
 void choose(int dir){
-    for(int i=0;i<80;i++){selection=(selection+80+dir)%80;if(matches(selection))return;}
+    for(int i=0;i<100;i++){selection=(selection+100+dir)%100;if(matches(selection))return;}
 }
 void extraOpen(int n){
     panel=n;selection=0;
@@ -181,7 +197,7 @@ void extraKey(SDL_Keycode k,int h,int v){
         if(k==SDLK_H&&studio::length()){panel=13;studio::supercut=true;studio::index=0;studio::playing=true;}
     }
     if(panel==44||panel==45||panel==48){
-        if(k==SDLK_F6)speed=speed==1?10:speed==10?60:1;
+        if(k==SDLK_F6)speed=speed==1?10:speed==10?60:speed==60?100:1;
         if(k==SDLK_G){data.weather=(data.weather+1)%4;dirty=true;find(99);}
         if(k==SDLK_M){panel=44;selection=0;}
     }

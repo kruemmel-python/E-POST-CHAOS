@@ -12,7 +12,7 @@
 
 Wählt auf der Kapitelkarte mit **Links** und **Rechts** einen Vorschlag. **Enter** startet den Einsatz. Nach einem Sieg bleiben die Wahl und die erfolgreich abgeschlossenen Nebenaufträge gespeichert. **N** und anschließend **Enter** starten die gewählte Geschichte von vorn. **Esc** bricht die Auswahl ab. Entdeckte Enden bleiben bei einem Neustart freigeschaltet. Mit **F** öffnet ihr die Endengalerie.
 
-Die Kapitelkarten zeigen den Dialog, eine animierte Vorschau und den Auftrag. Für die Sprachausgabe gelten die Einstellungen des Spiels und die Verfügbarkeit einer Windows-Stimme. Während eines aktiven Sprachchats bleibt die Ansage stumm.
+Die Kapitelkarten zeigen den Dialog, eine animierte Vorschau und den Auftrag. Die Dialoge erscheinen als Text.
 
 **F6** startet eine Vorführung mit Computern. Die KI kann auch Entscheidungen treffen, Kapitel wiederholen und bis zum Ende spielen. Die Vorführung führt einen getrennten, temporären Fortschritt. Bei ausschließlich mit Computern besetzten Plätzen reicht **Enter**.
 
@@ -164,7 +164,7 @@ Bei der Übertragung der letzten vier Kampagnenkapitel lehnte die Zahlenprüfung
 
 Im Wiederholungslauf bestand `Labor/modi130UI.cpp` **514 Prüfungen**. Der Test erzeugte 106 Bildschirmaufnahmen mit dem SDL-Softwarerenderer. Vier davon illustrieren diese Anleitung. Er durchlief alle 30 Kapitel mit einem unbetätigten lokalen Platz und drei KI-Helfern. Die Dialogwahl wechselte in jedem Kapitel. Nach dem Abschluss folgten Speichern und Laden, Galerie, Abbruch des Zurücksetzens und eine getrennte KI-Vorführung. Hinzu kamen Starts der 20 neuen Modi per F6 und des Arbeitstags über beide Menüwege.
 
-Der Test kontrolliert die Texte für die Sprachausgabe und die lokale Kodierung und Dekodierung der Spielzustände. Klang, Mikrofon und reale Netzverbindungen erfordern separate Tests. Es fand kein vierstündiger Dauerlauf statt.
+Der Test kontrolliert die Dialogtexte und die lokale Kodierung und Dekodierung der Spielzustände. Klang, Mikrofon und reale Netzverbindungen erfordern separate Tests. Es fand kein vierstündiger Dauerlauf statt.
 
 ### Rückwärtsprüfung
 
