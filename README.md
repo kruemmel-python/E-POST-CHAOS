@@ -4,19 +4,19 @@
 
 <p align="center">
   <strong>Plattformkampf für vier Personen · Großkampf für bis zu acht PCs</strong><br>
-  Windows x64 · 1.5.1 · Deutsch &amp; Englisch · Lokal &amp; online
+  Windows x64 · 1.5.2 · Deutsch &amp; Englisch · Lokal &amp; online
 </p>
 
 <p align="center">
-  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.5.1/EPostChaos-1.5.1-Windows-x64.zip"><strong>Windows x64 · 1.5.1 herunterladen</strong></a> ·
-  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/tag/v1.5.1">Release 1.5.1</a> ·
-  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.5.1/Spielanleitung.pdf">Anleitung 1.5.1 (PDF)</a> ·
-  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.5.1/SHA256SUMS.txt">SHA-256</a> ·
+  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.5.2/EPostChaos-1.5.2-Windows-x64.zip"><strong>Windows x64 · 1.5.2 herunterladen</strong></a> ·
+  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/tag/v1.5.2">Release 1.5.2</a> ·
+  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.5.2/Spielanleitung.pdf">Anleitung 1.5.2 (PDF)</a> ·
+  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.5.2/SHA256SUMS.txt">SHA-256</a> ·
   <a href="./docs/Mehrspieler.md">Mehrspieler &amp; Headset</a> ·
   <a href="./Labor/README.md">Prüfstand</a>
 </p>
 
-[100 Figuren](docs/Figuren150.md) · [100 Spielmodi](docs/Modi150.md) · [Neurozentrum](docs/Leben150.md) · [Spielnetz](docs/Mehrspieler.md) · [Anleitung 1.5.1](Spielanleitung.pdf) · [Abnahme](docs/Abnahme151.md)
+[100 Figuren](docs/Figuren150.md) · [100 Spielmodi](docs/Modi150.md) · [Neurozentrum](docs/Leben150.md) · [Spielnetz](docs/Mehrspieler.md) · [Anleitung 1.5.2](Spielanleitung.pdf) · [Abnahme](docs/Abnahme152.md)
 
 Kaffee-Klaus setzt zum Koffein-Sprint an. Kerstins Brief trifft dich ein zweites Mal auf dem Rückweg. Und während du noch überlegst, wer den Papierstau behebt, wechselt das Förderband die Richtung.
 
@@ -25,6 +25,18 @@ In **E-POST CHAOS** treibst du mit jedem Treffer den Stress deiner Gegner hoch. 
 | Viererkampf in der Kuvertierhalle | Chefvisite in der Direktion |
 | :---: | :---: |
 | [![Vier Figuren kämpfen über dem Förderband. Unten stehen Stress und übrige Leben.](docs/images/kuvertierhalle.png)](docs/images/kuvertierhalle.png) | [![Zwei Spieler weichen dem Stempel des mechanischen Bürostuhls aus.](docs/images/chefvisite.png)](docs/images/chefvisite.png) |
+
+## Version 1.5.2 · Büro-Olympiade und Firmenmoral
+
+Im **Dienstwagen-Derby** setzt die KI zum Schlag an, bevor die Wagen aneinander vorbeifahren. Beim **Drucker-Hindernislauf** zeigt die Platznummer die nächste Fahne an. Springe vor dem Drucker ab und achte auf „FREI!“. Alle zwölf Disziplinen und der Zehnkampf sind über den [Sportwegweiser](Spielanleitung.pdf#page=356) erreichbar.
+
+Unter **Firma sich selbst überlassen** kann sich die Moral auch bei leerem Kaffeevorrat erholen. Die Anzeige nennt den Vorrat und die Zeit bis zur nächsten Bewertung. Mit **M** änderst du in der Firmenleitung die Arbeitsbedingungen.
+
+| Dienstwagen-Derby | Firma im Beobachtermodus |
+| --- | --- |
+| ![Beide Fahrer treffen sich im Derby](docs/images/derby152.png) | ![Moral und Kaffeevorrat nach der ersten Abrechnung](docs/images/moral152.png) |
+
+Mit **F8** öffnest du das Handbuch. **FINDEN** führt zum [Wegweiser](Spielanleitung.pdf#page=355). Für alle 100 Figuren gibt es eigene Personalakten, für alle Campusorte eine bebilderte Anleitung.
 
 ## Version 1.5.1 · KR Developer Control Center
 
@@ -214,7 +226,7 @@ Bei Solo-Einsätzen, Firmenpokal und reinen Computerpartien schauen die Gäste z
 
 ## Handbuch und Entwicklung
 
-- **[Bebildertes Handbuch](Spielanleitung.pdf)** · 354 Seiten mit Figurenprofilen, Arenen, Kampftechniken und Übungen. Im Spiel öffnest du es mit <kbd>F8</kbd>. Eine [Textfassung](Spielanleitung.txt) liegt ebenfalls bei.
+- **[Bebildertes Handbuch](Spielanleitung.pdf)** · 610 Seiten mit [Wegweiser](Spielanleitung.pdf#page=355), [Sportarten](Spielanleitung.pdf#page=356), [100 Personalakten](Spielanleitung.pdf#page=436) und Registern für alle Modi, Arenen und Campusorte. Im Spiel öffnest du es mit <kbd>F8</kbd>. Eine [Textfassung](Spielanleitung.txt) liegt ebenfalls bei.
 - **[Projekt bauen und testen](docs/Entwicklung.md)** · KR Compiler IDE, C++20, Rust und SDL3. Der Leitfaden beschreibt den Windows-Build, die Tests und die Erzeugung des Handbuchs.
 
 ## Entwickler

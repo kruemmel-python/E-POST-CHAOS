@@ -44,6 +44,15 @@ void resetDay(){
     std::ifstream in(saveFile.parent_path()/"Favoriten.txt");
     for(int& v:fav)if(!(in>>v)||v<0||v>=100)v=-1;
 }
+// Conditions define a sustainable level, not a permanent loss every half hour.
+// Use the active shift only. A depleted pantry should hurt, but not lock out recovery.
+int moraleTarget(int exhausted,int resting){
+    const auto& d=data;
+    int conditions=65+4*(d.kitchen-1)+5*(d.breaks-2)+2*(d.salary-15)
+                   -3*(d.coffeePrice-1)-(d.stock?0:22);
+    int strain=(18*exhausted-10*resting)/max(1,d.staff);
+    return clamp(conditions-strain-2*min(5,d.faults),0,100);
+}
 void operations(){
     auto& d=data;
     if(!d.minutes){d.elapsedDays++;d.cash=min(999999,d.cash+d.salary*8);report("Zahltag!");}
@@ -69,22 +78,27 @@ void operations(){
         }
     }
     if(d.minutes%30==0){
-        int workforce=0;
+        int workforce=0,exhausted=0,resting=0;
         for(int j=0;j<d.staff;j++){
             int k=(d.elapsedDays*13+j)%castSize;
             auto& mind=leben::view.values[k];
             auto q=d.temperament[k];
             bool idle=mind.distress>.72||mind.caution>q[7]*.01+.35||employees[k].need>80;
+            exhausted+=idle;
+            const auto& role=world.crew[k];
+            if(employees[k].room==role.aim&&(role.task==DutyRest||role.task==DutyCare||role.task==DutyCoffee))++resting;
             if(!idle){
                 ++d.shifts[k];
                 workforce+=1+(q[0]+q[5]-q[6]>90);
             }
         }
         d.stock=max(0,d.stock-max(1,d.staff/10));
-        d.morale=clamp(d.morale+d.kitchen+d.breaks+(d.salary-15)/2-(d.stock?2:6)-d.coffeePrice,0,100);
+        const int gap=moraleTarget(exhausted,resting)-d.morale;
+        // Approach by a quarter of the gap, rounding away from zero even for the last point.
+        d.morale+=clamp((gap+(gap>0?3:-3))/4,-6,6);
         int lines=max(0,d.machines-d.faults);
         int goods=min(lines*5,workforce)*(24-d.breaks)*(100+d.science*5)/100;
-        if(!d.morale){goods=0;find(97);report("Streik! Der Kaffee war der letzte Tropfen.");}
+        if(!d.morale){goods=0;find(97);report("Streik! Prüfe Lohn, Pausen und Kaffeepreis.");}
         if(d.weather==3)goods=goods*3/4;
         d.output=min(1000000000,d.output+goods);
         d.budget=clamp(d.budget+goods*3+d.coffeePrice*d.staff/5-d.staff*d.salary/2,0,99999999);

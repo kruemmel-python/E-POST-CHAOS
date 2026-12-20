@@ -133,6 +133,23 @@ int main(){
         for(int j=0;j<305&&scene==Round;j++)tick(idle);
         screen("neu"+to_string(id));scene=Lobby;
     }
+    for(int id=-1;id<12;id++){
+        scene=Lobby;opt={};opt.stage=89;opt.rule=DeskGames;
+        slot[0]=id==8?devId:0;slot[1]=19;mode[0]=1;mode[1]=3;mode[2]=mode[3]=0;
+        modi::sportPick=id;cpuShow=false;startMatch();
+        if(id==-1)screen("sportwahl");
+        command(SDLK_F6);
+        if(scene!=Round||rule!=DeskGames||modi::sportPick!=id)return 22;
+        for(int j=0;j<520&&scene==Round;j++){
+            tick(idle);
+            if(frame<1)continue;
+            if(id==8?abs(p[0].x-640)<45&&p[0].y<490:
+               id==11?run.stats[0].hits+run.stats[1].hits>0:
+               id==9?run.shift.y<380:id==3||id==4||id==6?run.shift.room.tail[0]>=62:frame>=120)break;
+        }
+        screen("sport"+to_string(id));
+    }
+    modi::sportPick=-1;scene=Lobby;
     cpuShow=false;opt.rule=Story;modi::secondStory=modi::thirdStory=false;startMatch();command(SDLK_TAB);screen("story110");command(SDLK_TAB);if(!modi::thirdStory)return 15;screen("story120");command(SDLK_TAB);if(!modi::fourthStory)return 16;screen("story130");command(SDLK_TAB);if(!modi::fifthStory)return 17;screen("story140");command(SDLK_TAB);if(!modi::sixthStory)return 20;screen("story150");command(SDLK_ESCAPE);
     scene=Lobby;modi::visible=false;atelier::enter();atelier::key(SDLK_F2);screen("ki110");atelier::visible=false;
     settings::open();settings::switchTab(3);screen("voice110");settings::close();
@@ -195,6 +212,8 @@ int main(){
             hub::campus::control::execute(12,6);hub::campus::control::index=0;
         }
         screen("dienstag"+to_string(id));
+        if(id==50)for(int j=1;j<10;j++){hub::campus::station=j;screen("neuro"+to_string(j));}
+        if(id==56)for(int j:{6,23}){hub::campus::control::index=j;screen("konsole"+to_string(j));}
         if(id==56){
             hub::campus::control::index=12;screen("personal151");
             hub::campus::control::index=18;screen("kampf151");
@@ -202,7 +221,7 @@ int main(){
     }
     hub::open(36);
     for(int place:{6,7}){hub::campus::room(place);hub::campus::tick(.02f);screen("firma151-"+to_string(place));}
-    for(int place=40;place<100;++place){
+    for(int place=0;place<100;++place){
         hub::campus::room(place);hub::campus::actorId=(place+40)%100;
         screen("stadt"+to_string(place));
     }

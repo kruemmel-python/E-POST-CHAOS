@@ -121,7 +121,7 @@ void drawRound(){
             box(x-8,y-9,16,4,c);
         }
     }
-    stageObjects();modi::backdrop();floorWarnings();
+    stageObjects();modi::backdrop();if(rule!=DeskGames)floorWarnings();
     if(drop.id>=0)drawItem();
     for(auto& s:shots){
         if(s.kind>=10){newShot(s);continue;}
@@ -147,7 +147,7 @@ void drawRound(){
         auto& f=p[i];float x=f.x,y=f.y;
         if(display::activeFX(display::Shadows)){
             float floor=535;
-            for(auto d:decks)if(x>=d.x&&x<=d.x+d.w&&d.y>=y-1)floor=min(floor,d.y);
+            for(auto& d:decks)if((rule!=DeskGames||&d==&decks[0])&&x>=d.x&&x<=d.x+d.w&&d.y>=y-1)floor=min(floor,d.y);
             oval(x,floor,clamp(39-(floor-y)/10,12.f,39.f),6,ink,119);
         }
         if(display::activeFX(display::Reflections)&&f.ground==0){
@@ -206,6 +206,11 @@ void drawRound(){
             if(clear){shown[messages++]={x,y};label(e.msg,x,y,23,e.color,2,0,270);}
         }
     }
+    if(rule==DeskGames&&modi::hasBall(modi::sportId())){
+        auto& d=run.shift;bool puck=modi::sportId()==10;
+        disc(d.x,d.y,23,puck?11:23,ink);disc(d.x,d.y,19,puck?7:19,modi::sportId()==9?0xff8222:milk);
+        disc(d.x,d.y,9,puck?4:9,ink);
+    }
     box(0,615,1280,105,ink);box(0,615,1280,4,0x465675);
     int n=0,j=0;for(auto& f:p)n+=f.mode!=0;
     for(int i=0;i<4;i++)if(p[i].mode){
@@ -214,7 +219,16 @@ void drawRound(){
         C c=f.hp?tags[i]:0x737585;
         stripe(x,628,282,78,c,14); stripe(x+7,633,270,68,ink,12);
         actor(f.k,x+41,699,.64f,1,0,0,0,!f.hp);
-        label(ev==80&&evTime>0?"██████":"P"+to_string(i+1)+"  "+wardrobe::nameFor(f.k),x+124,650,21,c,0,0,158);
+        if(rule==DeskGames&&modi::sportId()!=11){
+            label("P"+to_string(i+1)+"  "+wardrobe::nameFor(f.k),x+164,651,20,c,1,0,196);
+            int sport=modi::sportId();
+            bool race=sport==1||sport==2||sport==8;
+            string detail=race?(modi::sportsGate(i)<640?"←  A":"B  →"):modi::hasBall(sport)?(run.shift.last==i?"AM BALL":"ANGRIFF"):sport==5?"GONG":sport==7?"ZIEL":"WURF";
+            if(sport==2)detail=modi::sportsGate(i)<640?"←  PALETTE":"ABGABE  →";
+            label(detail,x+164,680,16,milk,1,0,190);
+            continue;
+        }
+        label(ev==80&&evTime>0?"██████":"P"+to_string(i+1)+"  "+wardrobe::nameFor(f.k),x+(rule==DeskGames?119:124),650,21,c,0,0,rule==DeskGames?105:158);
         if(rule==Clocked||rule==Collect)label(to_string(run.stats[i].points)+(rule==Clocked?" Pkt.":" Porto"),x+124,677,18,milk,1);
         else if(rule==Practice||rule==Targets)label(to_string(run.stats[i].hits)+" Treffer",x+124,677,15,pale,1);
         else if(f.hp)for(int h=0;h<f.hp;h++)envelope(x+91+min(31,83/max(1,f.hp-1))*h,678,f.hp>3?15:22,c);

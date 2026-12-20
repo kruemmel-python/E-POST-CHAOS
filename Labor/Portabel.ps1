@@ -21,16 +21,16 @@ function Start-PortableTest([string]$exe,[string]$where,[string]$key,[string]$fl
 try{
     $env:APPDATA=$cache
     foreach($key in 'EPOST_TEST','EPOST_NET_TEST','EPOST_WINDOW_TEST'){Remove-Item -LiteralPath "Env:$key" -ErrorAction SilentlyContinue}
-    $package="$run/EPostChaos-1.5.1-Windows-x64.zip"
+    $package="$run/EPostChaos-1.5.2-Windows-x64.zip"
     $deliver=@('EPostChaos.exe','libiconv-2.dll','libiconv-Lizenz.txt','EPostTLS.dll','EPostTatarus.dll','TATARUS-Quellen.zip','OpenSSL-Lizenz.txt','SDL3-Lizenz.txt','SDL3.dll','Spielanleitung.pdf','Spielanleitung.txt')
     $deliver+=@('Installieren.ps1','Online/Relay.py','Online/Relaytest.py','docs/Mehrspieler.md','docs/Modi100.md','docs/Figuren100.md','docs/images/schichtplan.png','docs/images/headset.png','Mods/Nachtschalter.epmod','docs/Mods.md','docs/Modi110.md','docs/Figuren110.md','Online/Verzeichnis.py','Online/Server.py','Online/Saison.py','docs/Modi120.md','docs/Figuren120.md','docs/Studio120.md','docs/images/modi140-montag.png','docs/images/modi140-kaffee.png','docs/images/modi140-dark-ralf.png','docs/Modi140.md','docs/Figuren140.md','docs/images/figuren140.png','docs/images/drbug140.png','docs/images/merge140.png','docs/Netzabnahme140.md','docs/Leben140.md','docs/images/leben140.png','docs/Modi130.md','docs/Figuren130.md','docs/Studio130.md','docs/images/modi130-arbeitstag.png','docs/images/modi130-kuendigungsroyale.png','docs/images/modi130-pokal64.png','docs/images/modi130-projekt-nachtschicht.png','assets/Orchester.epc','assets/Orchester.json','Setup.ps1','Online/Servertest.py','Online/Serverbau.py','Online/Serverkern.cpp','Online/Serververwaltung.py','Musikimport.ps1','docs/Leben150.md','docs/Control151.md','docs/Modi150.md','docs/Figuren150.md','docs/Netzabnahme150.md','Online/EPostServer.dll','Online/libepostserver.so')
-    $components=$deliver | ForEach-Object {Join-Path "$root/EPostChaos-1.5.1" $_}
+    $components=$deliver | ForEach-Object {Join-Path "$root/EPostChaos-1.5.2" $_}
     foreach($part in $components){if(!(Test-Path -LiteralPath $part -PathType Leaf)){throw "Fehlende Datei $part"}}
-    $components=$deliver | ForEach-Object {($_ -split '/')[0]} | Sort-Object -Unique | ForEach-Object {Join-Path "$root/EPostChaos-1.5.1" $_}
+    $components=$deliver | ForEach-Object {($_ -split '/')[0]} | Sort-Object -Unique | ForEach-Object {Join-Path "$root/EPostChaos-1.5.2" $_}
     Compress-Archive -LiteralPath $components -DestinationPath $package
     Expand-Archive $package -DestinationPath "$cache/Portable"
     foreach($file in $deliver){
-        if((Get-FileHash "$root/EPostChaos-1.5.1/$file").Hash -ne (Get-FileHash "$cache/Portable/$file").Hash){throw "Paketinhalt $file abweichend"}
+        if((Get-FileHash "$root/EPostChaos-1.5.2/$file").Hash -ne (Get-FileHash "$cache/Portable/$file").Hash){throw "Paketinhalt $file abweichend"}
     }
     $soundbank="$cache/Portable/assets/Orchester.epc"
     $writer=[System.IO.File]::OpenWrite($soundbank)
@@ -39,7 +39,7 @@ try{
     try{& "$cache/Portable/Installieren.ps1" -Ziel "$cache/Testinstallation" -OhneVerknuepfung}
     catch{if($_.Exception.Message -like 'Musikbank*'){$rejected=$true}else{throw}}
     if(!$rejected){throw 'Defekte Musikbank akzeptiert'}
-    Copy-Item -LiteralPath "$root/EPostChaos-1.5.1/assets/Orchester.epc" -Destination $soundbank -Force
+    Copy-Item -LiteralPath "$root/EPostChaos-1.5.2/assets/Orchester.epc" -Destination $soundbank -Force
     & "$cache/Portable/Installieren.ps1" -Ziel "$cache/Testinstallation" -OhneVerknuepfung
     if((Get-FileHash "$cache/Testinstallation/EPostChaos.exe").Hash -ne (Get-FileHash "$cache/Portable/EPostChaos.exe").Hash){throw 'Installation'}
     & "$cache/Portable/Setup.ps1" -Pruefen

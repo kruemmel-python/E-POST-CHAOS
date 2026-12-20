@@ -65,8 +65,9 @@ void extraDraw(){
                 box(u,v,79,34,j==e.room?gold:population?0x196159:blue);
                 label(string(names[j])+"   "+to_string(population),u+40,v+17,14,j==e.room?ink:milk,1,0,76);
             }
-            label("Sortiert   "+to_string(d.output)+"    /    Moral   "+to_string(d.morale)+" %    /    Budget   "+to_string(d.budget),805,519,18,mint,1);
-            label(bulletins?history[(bulletins-1)%10]:"Die Schicht beginnt",808,559,17,milk,1,0,804);
+            label("Sortiert   "+to_string(d.output)+"    /    Moral   "+to_string(d.morale)+" %    /    Budget   "+to_string(d.budget),805,514,18,mint,1);
+            label("Kaffee   "+to_string(d.stock)+"    /    Nächste Moralwertung in "+to_string(30-d.minutes%30)+" Firmenmin.",805,539,15,d.stock?pale:gold,1,0,800);
+            label(bulletins?history[(bulletins-1)%10]:"Die Schicht beginnt",808,565,17,milk,1,0,804);
             caption("Pfeile   Beobachten    /    Leertaste   Übernehmen    /    F6   Tempo    /    M   Leitung    /    G   Wetter");
         }
     }

@@ -48,6 +48,12 @@ Wählt nach **Enter** die Disziplin per Maus oder Pfeiltasten. **Enter** spielt 
 | Hallenhockey mit Wischmopp | Schiebt den Puck am Boden mit Angriff ins Außentor. |
 | Dienstwagen-Derby | Fahrt durch die Tore. Rammt mit Angriff und sammelt Treffer. |
 
+### Sportregeln ab 1.5.2
+
+Auf dem Sportfeld entfallen die oberen Kampfplattformen, zufällige Gegenstände und Chaosereignisse. Beim Dienstwagen-Derby gelten die üblichen Treffer, Rückstöße und Erholungszeiten. Eine Tordurchfahrt zählt zwei Punkte. Jeder registrierte Treffer bringt einen weiteren Punkt. Im Zehnkampf endet die Derbywirkung mit dem Wechsel der Disziplin.
+
+In den elf übrigen Wettbewerben dient Angriff der jeweiligen Sportaktion. Bei gleichzeitigem Ballkontakt entscheidet die Entfernung zum Ball. Beim Basketball springt ihr zum Wurf oder drückt Sprung und Angriff zusammen. Die goldenen Markierungen zeigen die Ziele der drei Wurfwettbewerbe. Beim Hindernislauf müsst ihr vor dem Drucker abspringen. Ein Zusammenstoß kostet bis zu einen Punkt und setzt euch auf die Anlaufseite zurück. Die Zahlen an den Fahnen zeigen, wer welches Ziel ansteuert.
+
 ## Kampagne VI • Die Zeitschleife
 
 Im Story-Menü führt **Tab** von Buch zu Buch. Im sechsten Buch entscheidet ihr vor jeder Mission mit Links oder Rechts zwischen Teamschutz und Tempo. **Team** verlängert den Startschutz und baut Stress ab. **Tempo** beschleunigt die Arbeit an Schaltern und verstärkt den Bossangriff. Fangt in den ersten 25 Sekunden die goldene Uhr auf einer Plattform. Jede gerettete Minute gibt in späteren Kapiteln mehr Startenergie.

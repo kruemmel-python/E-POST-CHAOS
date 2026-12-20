@@ -125,6 +125,14 @@ int main(){
     portal::visible=false;hub::open(22);firm::level=0;firm::door=2;shot("Flur");int site=firm::campusSite(0,2);
     command(SDLK_C);check(panel==36&&d.roomId==site,"Flur zu Station");
     command(SDLK_F9);check(panel==56,"F9");command(SDLK_ESCAPE);check(!firm::testing&&panel==36&&d.roomId==site,"Abbruch während Kopieren");
+    hub::open(45);command(SDLK_F6);
+    check(panel==45&&ca::speed==60,"Beobachter mit 60-fachem Tempo");
+    d.minutes=1254;d.elapsedDays=2;d.weather=1;d.morale=0;d.stock=0;
+    d.salary=15;d.breaks=2;d.kitchen=1;d.coffeePrice=1;
+    ca::worldAccumulator=0;shot("MoralVorher");
+    for(int j=0;j<20;j++)hub::update(.02f);
+    check(d.morale>0&&d.minutes>=1260,"Erholung trotz leerem Vorrat");
+    shot("MoralNachher");
     leben::close();
     scene=Round;frame=0;radio::reset();radio::add("Erste Zeile",3,300);updateCaptions();
     radio::add("Nächste Zeile",4,300);frame=80;updateCaptions();check(radio::caption=="Erste Zeile","Zeile bleibt lesbar");

@@ -1,0 +1,40 @@
+Du erhältst Eilpost. Lies den Zielnamen und betrete den Raum für eine Karte und eine abgeschlossene Zustellung.
+Du erhöhst den Vorrat um eine Einheit. Bei 100 ist das Lager voll.
+Das Menü hebt die Moral um zwei Punkte. Nach 42 Kaffees aktivierst du Lichtgeschwindigkeit.
+Du übernimmst die nächste Figur. Prüfe deinen Namen, bevor du jemanden ansprichst.
+Eine kurze Pause lässt die Firmenuhr um 15 Minuten vorrücken.
+Die Unterschrift verschiebt die Firmenzeit um eine Stunde. Prüfe danach deine Termine.
+Der Urlaubsantrag füllt die Moral auf 100. Für eine Pause von 15 Minuten geht es nebenan zum Betriebsrat.
+Die Pause lässt 15 Firmenminuten verstreichen. Besuche die Personalabteilung für volle Moral.
+Steig in den Dienstwagen oder mit derselben Aktion wieder aus. Vor einem Büro bleibt der Wagen draußen.
+Der Rundflug bringt dich direkt zum Empfang. Dort kannst du eine Eilpost übernehmen.
+Ein Neustart beseitigt die aktuellen Störungen. Die Station hilft bei mehreren gleichzeitigen Defekten.
+Du aktivierst das Labor. Der Zugang über die Rohrpost im Untergrund führt ebenfalls hierher.
+Du wechselst zu Ralf und öffnest sein Forschungslabor. Die Forschungswege findest du auf Seite 119.
+Die Rohrpost bringt dich direkt ins Geheimlabor. Benutze dort die Station, um eine Probe zu sichern.
+Beim ersten Auspacken erhältst du eine Sammelkarte. Die Aktion lässt sich nicht für weitere Karten wiederholen.
+Mit jedem Training wechselst du zur nächsten von drei Posen. Beobachte die Haltung deiner Figur.
+Du erhältst Eilpost für einen der ersten 40 Orte. Öffne die Karte und wähle den angezeigten Zielnamen.
+Du setzt den Schmutzwert auf null. Nutze das nach einem besonders chaotischen Tag.
+Die Roboter starten oder stoppen den automatischen Rundgang. F6 schaltet ebenfalls zwischen beiden Zuständen um.
+Das Geheimarchiv öffnet sich. Prüfe deine Funde und kehre danach auf den Campus zurück.
+Der Vorrat steigt um sechs Einheiten bis höchstens 100. Dies ist die Rösterei in der dritten Kartenreihe.
+Für 100 Euro wechselst du zur nächsten Einrichtung. Insgesamt stehen sechs Varianten zur Wahl.
+Fünf Euro bringen zehn Vorratseinheiten. Kaufe bei höchstens 90 Vorräten ein, damit alles ins Lager passt.
+Die Pausen-Arcade startet mit Dart und null Punkten. Dein automatischer Rundgang hält an.
+Eine Verletzung der aktuellen Figur heilt. Die Moral steigt um bis zu 15 Punkte.
+Der bisherige Monitor öffnet sich für deine Figur. Zum Vergleich zweier Personen dient das Neurozentrum unter Dienstag.
+Ohne laufenden Kredit bekommst du 500 Euro. Die nächste Aktion tilgt den gesamten Kredit, sobald genug Geld da ist.
+Die U-Bahn fährt direkt zum Paketbahnhof. Von dort kannst du Fracht für das Logistikzentrum mitnehmen.
+Der Urlaub setzt die Moral auf 100 und die Firmenuhr auf 10 Uhr. Beachte den Zeitsprung bei Verabredungen.
+Vor sechs Uhr bringt der Tresor 50 Euro Nachtschichtzulage. Danach steht die Firmenuhr auf 06:01 Uhr.
+Der Weltwechsel bringt dich zur Empfangshalle. Dort beginnt auf Wunsch die nächste Eilpost.
+Du öffnest die Forschungswelten mit der Auswahl AURELIS. Die Bedienung findest du auf Seite 161.
+Du öffnest die Forschungswelten mit der Auswahl MYCELIA. Die Bedienung findest du auf Seite 161.
+Du öffnest die Forschungswelten für den Compiler. Die Bedienung findest du auf Seite 161.
+Du öffnest die Forschungswelten für Robotik. Die Bedienung findest du auf Seite 161.
+Du öffnest die Forschungswelten für Multicore. Die Bedienung findest du auf Seite 161.
+Wechsle der Reihe nach zwischen Fußweg, Dienstwagen, Gabelstapler und Paket-LKW.
+Nimm die Eilpost für das Logistikzentrum mit. Dein Ziel liegt in Reihe zwei, Spalte sieben.
+Die Schichtschau öffnet sich. Lies die jüngsten Nachrichten aus dem Betrieb. Weitere Hinweise stehen auf Seite 163.
+Die Ernte bringt bis zu drei Punkte Moral und zwei Vorratseinheiten. Beide Werte sind auf 100 begrenzt.

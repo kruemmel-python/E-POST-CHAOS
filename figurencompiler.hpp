@@ -178,6 +178,7 @@ void compilerLight(int i,float phase){
         actor(devId,x+d*81,y+45,.69f,f.face,sin(phase*13),f.attack?1:0,0);
         line(x+d*63,y+47,x+d*100,y+47,4,0x6eedff);
     }
+    if(rule==DeskGames&&run.shift.room.index!=11)return;
     float xx=clamp(x,117.f,1163.f),top=f.y<190?f.y+26:f.y-188;
     box(xx-98,top,196,32,ink,215);
     label(technique::tasks[f.cmd]+"   "+to_string(f.compiler)+"%",xx,top+12,15,

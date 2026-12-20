@@ -1253,7 +1253,7 @@ bool onlyBots(){
 int frame=0,winner=-1,shake=0,ev=-1,evTime=0,nextEvent=0,slow=0;
 #include "regeln.hpp"
 bool chaosActive(int id){return ev==id&&evTime>0&&evTime<=330;}
-int belt(){if(!opt.hazards)return 0;if(stage==20)return run.props[2]?0:2;if(chaosActive(22))return 3;return stage==0||stage==4?((frame/360)%2?-1:1)*(stage==4?2:1):0;}
+int belt(){if(rule==DeskGames||!opt.hazards)return 0;if(stage==20)return run.props[2]?0:2;if(chaosActive(22))return 3;return stage==0||stage==4?((frame/360)%2?-1:1)*(stage==4?2:1):0;}
 bool active(int i){return p[i].hp>0 && !p[i].wait;}
 int gift(const Fighter& f,int trait){
     if(!opt.modern||f.passiveId<0||f.passiveId>=castSize)return 0;
@@ -1337,10 +1337,14 @@ void spawn(int i,bool first){
     f.x=first?(point<2?start[point]:decks[3].x+decks[3].w*(point==2?.25f:.75f)):600+point*26;
     if(first&&stage==6&&point>=2)f.x=clamp(f.x,decks[3].x+15,decks[3].x+decks[3].w-15);
     f.y=first?(point<2?535:decks[3].y):115;
+    if(first&&rule==DeskGames){
+        constexpr float lanes[]={384,896,510,770};
+        f.x=lanes[point];f.y=535;
+    }
     f.mind=scramble(roundKey^unsigned(f.x*32+f.y*1024+k*72331)^unsigned(frame));
     f.nextThink=max(frame,0)+1+int(f.mind%unsigned(decisionPeriod[opt.difficulty]));
     f.face=f.x>640?-1:1;f.inv=first?0:84;f.respawnGuard=!first;
-    f.ground=first?(point<2?0:3):-1;
+    f.ground=first?(point<2||rule==DeskGames?0:3):-1;
 }
 bool testBench=false;
 namespace academy {void start();}

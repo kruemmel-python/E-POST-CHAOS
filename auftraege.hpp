@@ -85,7 +85,7 @@ void objectives(){
         std::erase_if(run.coins,[](auto c){return c.life<=0;});
     }
 }
-int wind(){return opt.hazards&&stage==3&&frame>0&&frame%510>332?((frame/510)%2?-1:1):0;}
+int wind(){return rule!=DeskGames&&opt.hazards&&stage==3&&frame>0&&frame%510>332?((frame/510)%2?-1:1):0;}
 int bestScore(){
     int best=-100000,idx=-1;
     for(int i=0;i<4;i++)if(p[i].mode){

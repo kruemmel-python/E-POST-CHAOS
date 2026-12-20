@@ -1,0 +1,8 @@
+60x first=1260 range=29..43 final=38 output=57532 time=1254
+1x first=1260 range=29..43 final=38 output=57532 time=1254
+10x first=1260 range=29..43 final=38 output=57532 time=1254
+100x first=1260 range=29..43 final=38 output=57532 time=1254
+After first poor half hour 3
+Strike 0
+After policy change 6
+Errors 0

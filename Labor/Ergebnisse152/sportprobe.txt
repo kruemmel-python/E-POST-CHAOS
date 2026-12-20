@@ -1,0 +1,14 @@
+-1 scored=24 sum=1506 noJump=0 damage=0 wrong=0
+0 scored=24 sum=598 noJump=0 damage=0 wrong=0
+1 scored=24 sum=7314 noJump=0 damage=0 wrong=0
+2 scored=24 sum=2863 noJump=0 damage=0 wrong=0
+3 scored=24 sum=124432 noJump=0 damage=0 wrong=0
+4 scored=24 sum=134560 noJump=0 damage=0 wrong=0
+5 scored=24 sum=21658 noJump=0 damage=0 wrong=0
+6 scored=24 sum=101544 noJump=0 damage=0 wrong=0
+7 scored=24 sum=19162 noJump=0 damage=0 wrong=0
+8 scored=24 sum=2290 noJump=0 damage=0 wrong=0
+9 scored=24 sum=1515 noJump=0 damage=0 wrong=0
+10 scored=24 sum=709 noJump=0 damage=0 wrong=0
+11 scored=24 sum=2598 noJump=0 damage=0 wrong=0
+Errors 0

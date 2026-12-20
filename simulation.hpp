@@ -318,7 +318,7 @@ void tick(Keys* input){
     std::erase_if(fx,[](auto& e){return e.life<=0;});
     gathering=preparing=true;bossDamage=0;targetClaimed=false;zones.clear();contacts.clear();
     objectives();
-    if(frame==nextEvent&&opt.chaos&&!modi::onWheels()&&rule!=Practice&&rule!=Chief&&rule!=Targets){
+    if(rule!=DeskGames&&frame==nextEvent&&opt.chaos&&!modi::onWheels()&&rule!=Practice&&rule!=Chief&&rule!=Targets){
         const int count=opt.expanded?int(std::size(events)):4;
         ev=opt.eventPick>=0?min(int(std::size(events))-1,opt.eventPick):ev<0?rnd(count):(ev+1+rnd(count-1))%count;
         evTime=450;nextEvent+=opt.expanded?840:1500;
@@ -333,7 +333,7 @@ void tick(Keys* input){
     }
     if(!modi::onWheels())shiftFX::world();
     if(drop.id>=0 && --drop.life<=0)drop.id=-1;
-    if(opt.frequency>0&&!modi::onWheels()&&rule!=Practice&&rule!=Targets&&frame%(opt.frequency==1?385:185)==142){
+    if(rule!=DeskGames&&opt.frequency>0&&!modi::onWheels()&&rule!=Practice&&rule!=Targets&&frame%(opt.frequency==1?385:185)==142){
         auto d=decks[rnd(4)];
         drop={d.x+45+rnd(int(d.w)-90),d.y-36,rnd(10),355};
     }

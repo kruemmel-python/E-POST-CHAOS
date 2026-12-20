@@ -26,7 +26,7 @@ Für ein gemeinsames Spiel gegen den Chef wählt ihr **Chefvisite**. Beim **Schi
 > [!IMPORTANT]
 > TLS 1.3 schützt den Verbindungsaufbau und die Übertragung von Raumcode, Spiel und Sprache. Der Host verarbeitet alle Stimmen. Verwendet ein vertrauenswürdiges LAN oder ein gemeinsames privates VPN. Teilt Adresse und Raumcode nur mit euren Mitspielern.
 
-Alle PCs müssen Spielversion 1.5.1 mit Protokoll 13 verwenden. Lokale Filmdateien aus 1.0.0, 1.1.0, 1.2.0, 1.3.0 und 1.4.0 bleiben im Replay-Studio lesbar. Der Host benötigt eine für die Gäste erreichbare IPv4-Adresse und TCP-Port `47931`. Das Spiel öffnet keine Routerfreigaben und ändert keine Firewallregeln.
+Alle PCs müssen Spielversion 1.5.2 mit Protokoll 13 verwenden. Lokale Filmdateien aus 1.0.0, 1.1.0, 1.2.0, 1.3.0 und 1.4.0 bleiben im Replay-Studio lesbar. Der Host benötigt eine für die Gäste erreichbare IPv4-Adresse und TCP-Port `47931`. Das Spiel öffnet keine Routerfreigaben und ändert keine Firewallregeln.
 
 ### Als Host
 

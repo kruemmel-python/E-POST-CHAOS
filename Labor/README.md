@@ -1,5 +1,13 @@
 # Windows-Abnahme
 
+## Büro-Olympiade
+
+[Derby](derby.cpp) prüft 32 Duelle mit der normalen Trefferwertung. [Sportprobe](sportprobe.cpp) prüft 24 Läufe je Disziplin und Zehnkampf sowie gezielte Eingaben für alle zwölf Sportarten. [Menüprobe](modi150UI.cpp) startet jede Auswahl über F6 im Sportmanager und im Disziplinenmenü. Die drei Prüfungen sind in Abnahme150.ps1 enthalten.
+
+## Abnahme 1.5.2
+
+[Moralprüfung](moral151.cpp) startet mit leerem Vorrat und null Moral. Sie prüft drei Firmentage in vier Geschwindigkeiten, Arbeitsbedingungen, Streik und Erholung. [Control Center](control151.cpp) zeichnet den Zustand vor und nach der ersten Abrechnung auf. Die [PDF-Prüfung](../Handbuch/pruefen.py) benötigt pypdf und läuft nach dem Erstellen der Anleitung. Die [Abnahme](../docs/Abnahme152.md) dokumentiert den geprüften Umfang.
+
 ## Abnahme 1.5.1
 
     ./Labor/Abnahme150.ps1 -ServerBin ./Online -Balance -Vermittlung

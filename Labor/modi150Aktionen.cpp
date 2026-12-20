@@ -74,7 +74,8 @@ void competitions(){
             draws+=winner<0;empty+=!points;score+=points;
         }
         std::cout<<"Sport "<<sportPick<<" Wertungen "<<score<<" Remis "<<draws<<" ohne Punkte "<<empty<<std::endl;
-        verify(score>0&&empty<6,"Sportwertung mit CPU");
+        verify(score>0&&empty==0,"Sportwertung mit CPU");
+        verify(draws<24,"CPU-Wettbewerb mit mindestens einer Entscheidung");
     }
 }
 }

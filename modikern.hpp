@@ -26,6 +26,7 @@ void repair(){
 }
 int floorTile(float x){return clamp(int((x-decks[0].x)*12.f/max(1.f,decks[0].w)),0,11);}
 bool floorReady(int j,float x){
+    if(rule==DeskGames&&j!=0)return false;
     if(j<0||j>=4||run.shift.room.disabled[j]>0)return false;
     return rule!=Crumble||j||x<0||run.shift.room.sector[floorTile(x)]>=0;
 }
@@ -525,6 +526,7 @@ void chase(int i,Keys& k,float x,float y,bool attack){
 }
 void inputs(Keys* keys){
     if(rule<Cup)return;
+    if(rule==DeskGames){sportControls(keys);return;}
     auto& d=run.shift;
     for(int i=0;i<4;i++)if(active(i)){
         auto& k=keys[i];auto& f=p[i];

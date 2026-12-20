@@ -136,6 +136,7 @@ void room(){
     }
     box(-18,523,1320,136,ink);
     for(int i=0;i<4;i++){
+        if(rule==DeskGames&&i)continue;
         auto d=decks[i];float h=i?27:51;
         box(d.x-4,d.y-3,d.w+8,h+7,ink);box(d.x,d.y,d.w,h,0x37475d);
         box(d.x,d.y,d.w,10,c);box(d.x,d.y,d.w,3,milk);

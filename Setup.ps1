@@ -2,9 +2,9 @@
 param([switch]$Pruefen)
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Windows.Forms
-$ziel=Join-Path $env:LOCALAPPDATA 'Programs\EPostChaos\1.5.1'
+$ziel=Join-Path $env:LOCALAPPDATA 'Programs\EPostChaos\1.5.2'
 if($Pruefen){Write-Output $ziel;return}
-$caption='E-POST CHAOS 1.5.1'
+$caption='E-POST CHAOS 1.5.2'
 $dialog=[System.Windows.Forms.MessageBox]
 try {
     $msg="Installation und Startmenü-Verknüpfung für dieses Windows-Konto anlegen?`n`n$ziel`n`nFrühere Versionen und Spielstände bleiben erhalten."

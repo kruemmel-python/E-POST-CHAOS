@@ -148,6 +148,32 @@ int main(){
     saveFile=dir/"Testprofil";
     portal::enabled=true;portal::visible=false;
     sixthCampaign();showcase();sports();
+    prepareLocal();hub::open(53);
+    hub::campus::club={};hub::campus::club.games=1;
+    for(int id=-1;id<11;id++){
+        hub::campus::discipline=id;command(SDLK_F6);
+        expect(scene==Round&&rule==DeskGames&&onlyBots()&&modi::sportPick==id,"Sportmanager F6 "+to_string(id));
+        for(int n=0;n<5300&&scene==Round;n++)step();
+        expect(scene==Result&&run.stats[0].points+run.stats[1].points>0,"Wertung im Sportmanager "+to_string(id));
+        command(SDLK_ESCAPE);
+        expect(scene==Lobby&&hub::panel==53,"Sportmanager Rückkehr");
+    }
+    hub::campus::club={};hub::campus::club.games=1;
+    hub::campus::discipline=11;
+    command(SDLK_F6);
+    expect(scene==Round&&rule==DeskGames&&modi::sportId()==11&&onlyBots()&&p[0].k==0&&p[1].k==19,"Sportmanager F6 Klaus gegen Fred");
+    int first=-1;
+    for(int j=0;j<620&&scene==Round;j++){
+        step();
+        if(first<0&&(run.stats[0].hits||run.stats[1].hits)){
+            first=frame;snap("DerbyKontakt");
+            expect(p[0].stress+p[1].stress>0,"Derby: echter Kampfschaden");
+        }
+    }
+    expect(first>0&&first<=120&&run.stats[0].hits&&run.stats[1].hits,"Derby: früher Kontakt und beidseitige Treffer");
+    std::cout<<"Derby erster Treffer "<<first<<" / Treffer "<<run.stats[0].hits<<" + "<<run.stats[1].hits<<std::endl;
+    command(SDLK_ESCAPE);
+    expect(hub::panel==53&&scene==Lobby,"Derby zum Sportmanager zurück");
     fs::remove(dir/"Schichtfolge100.txt");if(fs::is_empty(dir))fs::remove(dir);
     SDL_DestroyRenderer(r);SDL_DestroySurface(surface);SDL_Quit();
     std::cout<<tests<<" UI-Prüfungen / "<<errors<<" Fehler\n";

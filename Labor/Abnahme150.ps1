@@ -16,11 +16,11 @@ try{
     $env:PATH="$KR/toolchain/bin;$before"
     & "$root/Bauen.ps1" -KR $KR -OpenSSL $OpenSSL -TestsDir "$target/Spiel" -Test -ServerBin $ServerBin
     & "$root/Tatarus/Bauen.ps1" -KR $KR -Out $target -Tests
-    & "$KR/toolchain/bin/g++.exe" -std=c++20 -Wall -Wextra -Werror -O2 -static "$PSScriptRoot/organismen150.cpp" "$root/EPostChaos-1.5.1/EPostTatarus.dll" -o "$target/organismen.exe"
+    & "$KR/toolchain/bin/g++.exe" -std=c++20 -Wall -Wextra -Werror -O2 -static "$PSScriptRoot/organismen150.cpp" "$root/EPostChaos-1.5.2/EPostTatarus.dll" -o "$target/organismen.exe"
     if($LASTEXITCODE){throw 'Organismen-Build'}
     & "$target/organismen.exe" 1250 *> "$target/Organismen.log"
     if($LASTEXITCODE){throw 'Organismen'}
-    foreach($task in 'sicherung150','control151','spielwelt100','modi150','modi150Aktionen','modi150Effekte','modi150Matrix','modi150UI','netz150','figuren150','figuren130','figuren120','figuren110','figurenprobe','atelierprobe','matrix'){
+    foreach($task in 'sicherung150','control151','moral151','derby','sportprobe','spielwelt100','modi150','modi150Aktionen','modi150Effekte','modi150Matrix','modi150UI','netz150','figuren150','figuren130','figuren120','figuren110','figurenprobe','atelierprobe','matrix'){
         $job=(New-Item -ItemType Directory -Force "$target/$task").FullName
         & "$PSScriptRoot/Kern.ps1" -Root $root -Out $job -KR $KR -Job $task
         Push-Location $job
@@ -58,7 +58,7 @@ try{
     & "$target/musik.exe" "$root/assets/Orchester.epc" > "$target/Musik.csv"
     if($LASTEXITCODE){throw 'Sampler'}
     & "$PSScriptRoot/Portabel.ps1" -Run $target
-    $exe="$root/EPostChaos-1.5.1/EPostChaos.exe"
+    $exe="$root/EPostChaos-1.5.2/EPostChaos.exe"
     if($Vermittlung){
         & $Python "$root/Online/Relaytest.py" --spiel $exe
         if($LASTEXITCODE){throw 'Relay'}
@@ -79,7 +79,7 @@ try{
         & $Python "$PSScriptRoot/$script.py" "$target/Praxis"
         if($LASTEXITCODE){throw "Bildmessung $script"}
     }
-    Get-FileHash "$target/EPostChaos-1.5.1-Windows-x64.zip"
+    Get-FileHash "$target/EPostChaos-1.5.2-Windows-x64.zip"
 }finally{
     Pop-Location
     $env:PATH=$before

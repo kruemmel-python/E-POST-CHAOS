@@ -28,6 +28,10 @@ Auf dem Campus entspricht eine Sekunde einer Firmenminute. In der Firmenleitung,
 
 Alle fünf Firmenminuten kann eine Begegnung entstehen. Alle 30 Minuten rechnet die Firma ab. Jede funktionierende Produktionslinie bietet Platz für fünf Arbeitseinheiten. Wartung behebt Ausfälle. Ein Gewitter kostet ein Viertel der Produktion. Bei null Moral wird gestreikt. Kaffee, Pausen, Lohn und Kantine beeinflussen die Stimmung. Ein Betriebsausflug bringt die Moral sofort auf 100.
 
+Unter **Firma sich selbst überlassen** zeigt die Zeile unter der Moral den Kaffeevorrat und die Firmenminuten bis zur nächsten Bewertung. Bei 60-fachem Tempo entspricht eine halbe Firmenstunde einer halben Sekunde. Mit **M** öffnest du die Leitung.
+
+Ab Version 1.5.2 nähert sich die Moral bei jeder Abrechnung dem Wert an, der zu den aktuellen Arbeitsbedingungen passt. Sie verändert sich um höchstens sechs Prozentpunkte pro Abrechnung. Neben Lohn, Pausen, Kantine und Kaffee zählen Störungen, Erschöpfung und tatsächlich genutzte Erholungszeiten der eingeteilten Schicht. Ein leerer Vorrat belastet die Stimmung, schließt eine Erholung bei üblichen Arbeitsbedingungen aber nicht aus. Bei anhaltendem Streik prüfe zuerst Pausen, Kaffeepreis und Lohn.
+
 ## Was TATARUS berechnet
 
 Das native Modul verwendet für jede der 80 festen Rollen eine eigene Instanz von [SyntheticOrganism aus TATARUS Research](https://github.com/KR-Research-Labs/TATARUS-Research/tree/399f7ceae98c94a5b98337b4cf2cf74923813c36) und einen eigenen kontextabhängigen Lernspeicher. Die Simulation arbeitet mit 96 Neuronen und sechs Mikroschritten pro Beobachtung. Weitere Bestandteile sind NERVUS, Herz, Lunge, Kreislauf, Nieren, Stoffwechsel und soziale Bewertung. Die Messwerte beschreiben die Simulation.

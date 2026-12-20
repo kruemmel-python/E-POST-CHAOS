@@ -108,19 +108,54 @@ void tuesdayScene(){
                 if(id==9){box(x-38,329,76,7,gold);for(int j=0;j<5;j++)line(x-36+18*j,337,x-26+13*j,384,2,milk);}
                 else box(x-6,401,12,129,gold);
             }
-            disc(d.x,d.y,23,id==10?11:23,ink);disc(d.x,d.y,19,id==10?7:19,id==9?0xff8222:milk);disc(d.x,d.y,9,id==10?4:9,ink);
+            if(d.last>=0&&d.last<4)label("P"+to_string(d.last+1),640,253,23,tags[d.last],1);
+            for(float x:{228.f,1052.f}){
+                if(id==9){
+                    box(x-8,292,16,36,ink);box(x-42,280,84,38,milk);box(x-29,285,58,27,red);
+                    box(x-24,288,48,21,milk);
+                }else{
+                    int dir=x<640?-1:1;
+                    for(int j=0;j<5;j++)line(x,406+30*j,x+dir*46,421+26*j,2,pale);
+                    line(x,403,x+dir*46,419,5,milk);line(x+dir*46,419,x+dir*46,530,5,gold);
+                }
+            }
         }else if(id==7||id==5){
-            stripe(479,231,322,25,ink);box(623,235,34,17,gold);
-            disc(640+(id==7?aimError()*1.4f:beat()*3.5f),243,8,8,red);
+            bool now=id==7?abs(aimError())<=13:abs(beat())<=3;
+            stripe(456,220,368,58,ink);
+            int half=id==7?19:12;
+            box(494,244,292,5,pale);box(640-half,233,half*2,27,now?0x4fe9b6:gold);
+            disc(640+(id==7?aimError()*1.4f:beat()*3.5f),246,9,9,red);
+            label(now?"JETZT!":id==7?"ZIELEN":"GONG",640,300,23,now?gold:milk,1);
         }else if(id==3||id==4||id==6){
             for(int i=0;i<4;i++){
+                if(!p[i].mode)continue;
+                int goal=id==3?100:id==4?70:90;
+                int left=172+i*240;
+                box(left,215,214,56,ink);
+                label("P"+to_string(i+1)+"   "+to_string(s.tail[i])+" %   /   "+to_string(goal)+" %",left+107,232,17,tags[i],1);
+                box(left+7,251,200,9,0x354062);box(left+7,251,2*s.tail[i],9,tags[i]);
+                box(left+5+2*goal,246,4,19,gold);
                 auto& u=w.npc[i];if(!u.hp)continue;
                 if(id==4)envelope(u.x,u.y,33);
                 else{box(u.x-17,u.y-17,34,id==3?31:53,0xaf622c);box(u.x-2,u.y-15,4,29,gold);}
             }
         }else{
             desk(315,id==2?"PALETTE":"A",gold);desk(965,id==2?"ABGABE":"B",gold);
-            if(id==8)desk(640,"DRUCKER",red);
+            for(int j=0;j<2;j++){
+                int x=j?965:315;
+                box(x-3,318,6,162,ink);stripe(x-50,286,100,35,gold,5);
+                label(id==2?(j?"ABGABE":"PALETTE"):(j?"B":"A"),x,303,18,ink,1,0,89);
+                for(int i=0;i<4;i++)if(p[i].mode&&s.tools[i]%2==j){
+                    box(x-48+24*i,325,23,22,tags[i]);label(to_string(i+1),x-37+24*i,336,15,ink);
+                }
+            }
+            if(id==8){
+                box(600,490,80,45,ink);box(605,494,70,26,0x839bb5);box(614,498,52,5,ink);
+                box(618,505,44,22,milk);box(624,510,32,3,ink);box(624,517,24,2,ink);
+                disc(669,510,4,4,red);box(596,531,88,5,red);
+                stripe(566,315,148,34,ink,7);label("DRUCKER",640,332,20,gold,1);
+                for(int j=0;j<6;j++)box(639,363+18*j,3,9,gold);
+            }
         }
     }else if(rule!=LivingArena&&rule!=RalfLab&&rule!=LunchFight){
         if(rule==TrafficRush)desk(spotlight(),"STOPP",red);

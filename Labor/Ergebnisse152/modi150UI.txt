@@ -1,0 +1,15 @@
+Sport -1 Punkte 73
+Sport 0 Punkte 25
+Sport 1 Punkte 405
+Sport 2 Punkte 157
+Sport 3 Punkte 6912
+Sport 4 Punkte 7476
+Sport 5 Punkte 1324
+Sport 6 Punkte 5642
+Sport 7 Punkte 1014
+Sport 8 Punkte 126
+Sport 9 Punkte 66
+Sport 10 Punkte 30
+Sport 11 Punkte 146
+Derby erster Treffer 39 / Treffer 6 + 6
+964 UI-Prüfungen / 0 Fehler

@@ -1,8 +1,9 @@
 param(
     [string]$KR = 'H:\KR-Compiler\release-stage-v4.3.2\KR-Compiler-Windows-x64-v4.3.2',
-    [string]$Python = 'python'
+    [string]$Python = 'python',
+    [switch]$NurBilder
 )
-# After Bauen.ps1, with ReportLab installed in the given interpreter.
+# After Bauen.ps1, with ReportLab and pypdf installed in the given interpreter.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $work = Join-Path $root 'tmp\pdfs'
@@ -17,12 +18,15 @@ try {
     Copy-Item "$root/KR_BUILD/EPostTatarus.dll" -Destination $work -Force
     $process = Start-Process -FilePath $binary -WorkingDirectory $work -PassThru -Wait -WindowStyle Hidden
     if ($process.ExitCode) { throw 'Illustrationen konnten nicht erstellt werden.' }
+    if ($NurBilder) { return }
     & $Python Handbuch/manual.py
     if ($LASTEXITCODE) { throw 'Handbuch konnte nicht erstellt werden.' }
+    & $Python Handbuch/pruefen.py
+    if ($LASTEXITCODE) { throw 'Handbuchprüfung fehlgeschlagen.' }
     $version = (Select-String -Path EPostChaos.krproject -Pattern '^version = "([^"]+)"').Matches[0].Groups[1].Value
     foreach ($target in @($root, "$root\KR_BUILD", "$root\EPostChaos-$version")) {
         if (Test-Path -LiteralPath $target -PathType Container) {
-            Copy-Item -LiteralPath output/pdf/Spielanleitung.pdf -Destination $target
+            Copy-Item -LiteralPath output/pdf/Spielanleitung.pdf,output/pdf/Spielanleitung.txt -Destination $target
         }
     }
 } finally {

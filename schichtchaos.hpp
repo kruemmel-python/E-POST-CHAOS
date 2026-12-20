@@ -6,7 +6,7 @@ void reset(){crates=coffee=meetings=healed=drops=0;}
 float crateX(int i){return 380.f+i*260;}
 float hazardX(){return 1170.f-(frame%360)*4.5f;}
 float bolt(){return 305.f+((frame/360)*7%5)*162;}
-bool live(){return opt.hazards&&stage>=6&&course::step<0&&rule!=Practice;}
+bool live(){return opt.hazards&&stage>=6&&course::step<0&&rule!=Practice&&rule!=DeskGames;}
 void zone(float x,float y,float width,int power=9){
     for(int i=0;i<4;i++)if(active(i)&&abs(p[i].x-x)<width&&abs(p[i].y-y)<66)
         hit(i,sign(p[i].x-x),power,84,true);

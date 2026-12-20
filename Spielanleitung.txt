@@ -1,5 +1,20 @@
 E-POST CHAOS – Feierabend oder Eskalation!
-Windows x64 · Version 1.5.1
+Windows x64 · Version 1.5.2
+
+SCHNELL FINDEN   /   F8 öffnet die bebilderte Ausgabe
+Suche in dieser Datei mit Strg + F nach Namen, Spielmodus oder Ort.
+Das Praxishandbuch am Ende enthält alle Disziplinen und 100 Personalakten.
+PDF ab Seite 355   Wegweiser und praktische Anleitungen
+PDF ab Seite 436   Personen A bis Z, danach Einzelprofile ab Seite 441
+PDF ab Seite 541   Spielmodi, Arenen ab 551 und Campusorte ab 561
+
+NEU IN 1.5.2   /   BÜRO-OLYMPIADE UND FIRMENMORAL
+
+Die Sportarten findest du im PDF auf Seite 356. Im Derby greift die KI
+vor dem Kontakt an. Beim Druckerlauf springst du vor der Maschine ab.
+In der Firmenübersicht siehst du die Zeit bis zur nächsten Moralwertung.
+Mit M wechselst du zur Leitung. Bei leerem Kaffeevorrat kann sich die
+Moral unter normalen Arbeitsbedingungen wieder erholen.
 
 NEU IN 1.5.1   /   KR DEVELOPER CONTROL CENTER
 
@@ -116,13 +131,13 @@ bebilderte Spielanleitung.pdf neben der EXE.
 
 RALF SPIELEN
 
-Wähle für P1 das Porträt in der Mitte. Mit G schleudert Ralf zwei PC-Mäuse
+Wähle für P1 Ralf (Nummer 11). Mit G schleudert Ralf zwei PC-Mäuse
 gleichzeitig nach links und rechts. Beim Zurückfliegen können beide erneut
 treffen. Bei voller Leiste löst G das Finale „TATARUS!“ aus.
 
 F6   NUR COMPUTER
 
-Wähle mit F2 und den Pfeilen einen der 19 Modi. Drücke F6 direkt in den
+Wähle mit F2 und den Pfeilen einen der 100 Modi. Drücke F6 direkt in den
 Regeln oder im Schichtplan. Die KI spielt alle aktiven Plätze. Fehlen
 Plätze, ergänzt das Spiel sie für die Runde. Die normale Belegung bleibt
 im Schichtplan erhalten. Für einen Viererkampf aktiviere vorher auch P3
@@ -135,9 +150,9 @@ nach vier Sekunden der nächste Einsatz oder ein neuer Versuch. Esc und Q
 beenden eine laufende Partie. Auf dem Ergebnisbildschirm bringt Esc dich
 direkt zurück. KI-Partien sammeln keine Stempel.
 
-F5   ONLINE MIT VIER SPIELPLÄTZEN UND ZWEI ZUSCHAUERN
+F5   ONLINE MIT BIS ZU ACHT SPIELPLÄTZEN UND 24 ZUSCHAUERN
 
-Alle verwenden Version 1.5.1. Der Host braucht eine erreichbare IPv4-Adresse
+Alle verwenden Version 1.5.2. Der Host braucht eine erreichbare IPv4-Adresse
 und TCP-Port 47931. Die Verbindung ist direkt mit TLS 1.3 geschützt. Verwende
 ein vertrauenswürdiges lokales Netz oder für Spiele über das Internet ein
 gemeinsames privates VPN. Es gibt keinen zentralen Server, keine Konten
@@ -175,14 +190,13 @@ Klicke im Schichtplan, in der Pause oder im Online-Menü auf Einstellungen.
 Im Bereich Headset wählst du die Ausgabe und das Mikrofon getrennt.
 Öffne die Liste per Klick oder mit Enter. Mit den Pfeilen wechselst du
 das Gerät. F5 aktualisiert die Liste. „Windows-Standard“ folgt Windows.
-Musik, Effekte und Stimmen nutzen die gewählte Ausgabe. Die Windows-
-Eigene Ansagen laufen über das gewählte Ausgabegerät.
+Musik, Effekte, Stimmen und eigene Ansagen nutzen die gewählte Ausgabe.
 
 T     Bis zu sechs Sekunden lang lokal die Sprachaktivierung testen.
       Grün bedeutet erkannte Sprache. T beendet den Test vorzeitig.
 P     Nur die erkannten Abschnitte auf dem gewählten Headset anhören.
 K     Testtöne zur Kontrolle der Ausgabe abspielen.
-Tab   Zwischen Headset und Spiel wechseln.
+Tab   Zwischen Headset, Spiel, Effekten und Studio wechseln.
 F2    Im Windows-Profil unter %APPDATA%\KR\EPostChaos\Optionen.txt speichern.
 Esc   Auswahl schließen oder Änderungen verwerfen.
 
@@ -214,8 +228,8 @@ SPRACHCHAT   /   ONLINE MIT HEADSET
 
 Wähle in den Einstellungen dein Headset und das Mikrofon aus.
 Erlaube dem Spiel bei Bedarf den Mikrofonzugriff für Desktop-Apps.
-Die Stimmen aller verbundenen PCs sind im Raum hörbar, auch beim Zuschauen.
-Jeder PC hat eine Stimme. Die Anzeige nennt den Host oder P2 bis P4.
+Jeder PC hat eine Stimme. Die Tribüne hat einen eigenen Sprachkanal.
+Im Großkampf können bis zu acht aktive PCs teilnehmen.
 
 C oder LT halten   Standard für die Sprechtaste. Loslassen schließt das
                    Mikrofon. F12 ändert die Belegung.
@@ -437,9 +451,9 @@ V exportiert bis zu acht Sekunden stummes AVI mit 640 × 360 und 30 Bildern
 pro Sekunde. Dafür werden bis zu 166 MB frei benötigt. Esc bricht ab.
 
 F5 und L öffnen den LAN-Browser oder die Raumübersicht. Z wählt vor dem
-Beitritt die stumme Tribüne. R regelt Bereitschaft, Q und E die Abstimmung
+Beitritt die Tribüne. R regelt Bereitschaft, Q und E die Abstimmung
 über die Arena. T wechselt in Teamspielen den Sprachkanal. Bei ungewolltem
-Abbruch ist der Platz bis zu zwölf Sekunden für eine Rückkehr reserviert.
+Abbruch ist der Platz bis zu 20 Sekunden für eine Rückkehr reserviert.
 Details zu Favoriten, Sperren, LAN-Freigabe und optionalem privatem Relay
 stehen in docs/Mehrspieler.md. Für eine private Runde genügt eine Einladung.
 
@@ -495,3 +509,2533 @@ W führt zum gemeinsamen Rundgang vor der Partie. Über die Verbindung,
 eigene Sprachansagen und Server informiert docs/Mehrspieler.md.
 
 Das neue Kapitel im bebilderten Handbuch beginnt auf Seite 74.
+
+PRAXISHANDBUCH UND REGISTER
+Die Zahlen verweisen auf die Seiten der bebilderten Ausgabe.
+
+436   Alle 100 Personen
+541   Alle 100 Spielmodi
+551   Alle 100 Arenen
+561   Alle 100 Campusorte
+356   Sportmanager
+357   Die 20 neuen Modi
+358   Dienstag und TATARUS
+359   Kampf, Studio und Online
+  3   Wie fange ich an?
+ 39   Welche Taste war das?
+ 33   Wie ändere ich Tasten?
+421   Wie geht es mit Ralf weiter?
+414   Wie teste ich die KI?
+416   Warum zählt der Sieg nicht?
+432   Wie spiele ich zu acht?
+435   Wo ist mein Spielstand?
+
+SPORT
+
+360   Sportmanager starten
+361   Der erste Pokal
+362   Büro-Olympiade starten
+363   Zehnkampf
+364   Firmenfußball
+365   Bürostuhlrennen
+366   Gabelstapler-Rennen
+367   Paketweitwurf
+368   Papierflieger-Weltmeisterschaft
+369   Kaffee-Synchrontrinken
+370   Aktenschrank-Weitwurf
+371   Büroklammer-Bogenschießen
+372   Drucker-Hindernislauf
+373   Firmen-Basketball
+374   Hallenhockey mit Wischmopp
+375   Dienstwagen-Derby
+
+MODI
+
+376   Feierabend-Royale
+377   Der Boden ist Kaffee
+378   Betriebsrat Undercover
+379   Die letzte Steckdose
+380   Druckerführerschein
+381   Kantinenschlacht
+382   Aktenzeichen XY
+383   Der Chef kommt!
+384   Feierabendverkehr
+385   Büro-Olympiade
+386   Gehaltsverhandlung
+387   Die letzte Gehaltserhöhung
+388   Paket-Stapelchaos
+389   IT-Notdienst
+390   Montagsschleife
+391   Die große Evakuierung
+392   TATARUS-Arena
+393   Ralfs Experimente
+394   100-Mitarbeiter-Eskalation
+395   Der letzte Arbeitstag
+
+FIRMA
+
+396   Die erste Zeitlinie
+397   Alle acht Enden
+398   Vom Aufzug zum Campus
+399   Urlaub und Pause
+400   Rita auf der Spur
+401   Zwei Arten von Lieferungen
+402   Eine Verabredung planen
+403   Das Netz lesen
+404   Puls, Atmung und Energie
+405   Hilfe oder Streit
+406   Gedächtnis und Initiative
+407   Zwei Personen vergleichen
+408   Ein Ereignis wiederfinden
+409   Der Schmetterlingseffekt
+410   Eigene Tests ohne Folgen
+411   Befehle ohne Rätsel
+412   Zeit und Wetter ändern
+413   Effekte ausprobieren
+414   Ein Duell vergleichen
+415   Protokoll und Rückweg
+
+PRAXIS
+
+416   Drei Aufgaben pro Person
+417   Eine Figur gestalten
+418   Greifen und befreien
+419   Konter und Rettung
+420   Teamfinale zu viert
+421   Ralf im Labor
+422   Die passende KI finden
+423   Die Fernsehrunde
+424   Tippen und Wiederholen
+425   Schalter und Tür bauen
+426   Eine Geschichte verzweigen
+427   Ein Projekt sichern
+428   Eigene Musik einsetzen
+429   Headset ohne Sprechtaste
+430   Stimmen und Untertitel
+431   Einen Raum finden
+432   Großkampf organisieren
+433   Zusammen auf den Campus
+434   Die Online-Saison
+435   Profil und Wiederverbindung
+
+360   SPORTMANAGER STARTEN
+Dienstag  /  Sportmanager  •  Dein Verein spielt eine Saison.
+
+1. Wähle mit Oben und Unten einen der vier Kaderplätze. Diese Person tritt
+für dich auf P1 an.
+2. Mit Links und Rechts wählst du eine Sportart oder den Zehnkampf. Enter
+startet gegen einen Computergegner.
+3. Mit F6 spielen beide automatisch. Auch diese Partie zählt für deine
+Saison. Prüfe danach Punkte und Guthaben.
+Tipp  Zum Üben ohne Saisonwertung öffnest du die Büro-Olympiade im
+Schichtplan. Das geht auch zu zweit.
+
+361   DER ERSTE POKAL
+12 Begegnungen  /  24 Punkte für den Titel  /  höchstens 36 Punkte
+
+1. Du beginnst mit 20 Credits. Tab blättert durch Kandidaten. T ersetzt das
+markierte Mitglied für fünf Credits.
+2. G trainiert für zwei Credits je Stufe. Bis zu fünf Stufen geben je acht
+Einheiten Startenergie und vier Schritte Schutz.
+3. Ein Sieg bringt drei Punkte und sechs Credits. Ein Remis bringt einen
+Punkt und drei Credits, eine Niederlage nur drei Credits.
+Tipp  Acht Siege reichen. Nach Spiel zwölf beginnt eine neue Saison. Ein
+Transfer setzt das Training dieses Platzes zurück.
+
+362   BÜRO-OLYMPIADE STARTEN
+Schichtplan  /  F2  /  Büro-Olympiade  /  Enter zurück zum Schichtplan
+
+1. Wähle mit Links und Rechts die Plätze und mit der Leertaste die Geräte.
+Enter öffnet die Sportauswahl.
+2. Klicke auf eine Disziplin oder nutze die Pfeile. Enter spielt mit deiner
+Besetzung. F6 startet eine KI-Vorführung.
+3. Jede Einzeldisziplin dauert 30 Sekunden. A und D bewegen P1, F ist
+Angriff, W ist Sprung. Eigene Belegungen gelten.
+Tipp  Für P2 gelten Links und Rechts, K und Pfeil oben. Am Gamepad bewegst
+du dich mit dem Stick, X greift an und A springt.
+
+363   ZEHNKAMPF
+Zehn Disziplinen  /  je acht Sekunden  /  insgesamt 80 Sekunden
+
+1. Wähle den breiten Eintrag Zehnkampf. Die erste Sportart wird ausgelost.
+Danach folgt die Reihenfolge der Sportauswahl.
+2. Lies bei jedem Wechsel den Auftrag oben. P zeigt die laufende Leistung.
+MP zählt die bisher verdienten Medaillenpunkte.
+3. Gold bringt drei, Silber zwei und Bronze einen Punkt. Ohne Leistung gibt
+es nichts. Ein Gleichstand teilt den Rang.
+Tipp  Beispiel mit vier Plätzen und Leistungen von 9, 9, 6 und 0. Die
+Medaillen zählen 3, 3, 1 und 0. Ein geteilter Sieg belegt zwei Plätze.
+
+364   FIRMENFUSSBALL
+Ballspiel  /  1 Punkt je Tor  /  beide Außentore zählen
+
+1. Lauf zum Ball. Stell dich links daneben, wenn du nach rechts schießen
+willst. Halte die Richtung und drücke F.
+2. Der Ball fliegt im Bogen. Trifft er die Außenlinie zu hoch, prallt er
+zurück. Lauf dem Abpraller entgegen.
+3. Der letzte Ballkontakt vor dem Tor zählt. Nach einem Tor erscheint der
+Ball wieder in der Mitte.
+Tipp  Schießt ihr gleichzeitig, zählt die nähere Figur unter den
+Schussberechtigten. Rück näher heran, wenn dein Schuss ausbleibt.
+
+365   BÜROSTUHLRENNEN
+Pendelrennen  /  2 Punkte je Wende  /  3 mit Schub
+
+1. Suche deine Platznummer an der Fahne. Fahre mit A zur linken Marke. Ein
+Sprung ist nicht nötig.
+2. Halte F beim Erreichen der Marke für einen Punkt extra. Der Stuhl bekommt
+Schub zur anderen Seite.
+3. Wechsle direkt auf D und fahre zur rechten Fahne. Wechsle die Richtung
+erst, wenn die Markierung weiterwandert.
+Tipp  Zwei Wenden mit Schub bringen sechs Punkte. Bleibst du an der alten
+Fahne stehen, kassierst du keinen zweiten Bonus.
+
+366   GABELSTAPLER-RENNEN
+Transport  /  1 Punkt fürs Abholen  /  4 fürs Abladen
+
+1. Fahre nach links zum Lager und drücke dort F. Prüfe, ob deine Zielnummer
+zur rechten Seite wechselt.
+2. Fahre mit D auf die andere Seite. Drücke F im Zielbereich, um die Palette
+abzugeben.
+3. Wende nach links. Wiederhole die Tour. Pro kompletter Lieferung kommen
+fünf Punkte auf dein Konto.
+Tipp  Bloßes Durchfahren reicht hier nicht. Wenn die Nummer links bleibt,
+fahr zurück und betätige dort den Angriff.
+
+367   PAKETWEITWURF
+Kraftprobe  /  Ziel 100 %  /  bis zu 100 Punkte pro Paket
+
+1. Halte F und beobachte den Balken deiner Platzfarbe. Die Ladung steigt bis
+zum Anschlag.
+2. Lass F bei 100 % los. Der Wurf startet beim Loslassen. Du brauchst weder
+Anlauf noch Sprung.
+3. Warte kurz, bis du wieder laden kannst. Wiederhole den Wurf, solange die
+Uhr läuft.
+Tipp  Bei 86 % gibt es 86 Punkte. Volle Ladung bleibt stehen. Dauerhaftes
+Festhalten kostet Zeit, weil das Paket noch in deiner Hand ist.
+
+368   PAPIERFLIEGER-WELTMEISTERSCHAFT
+Präzisionswurf  /  Ziel 70 %  /  bis zu 90 Punkte pro Flug
+
+1. Halte F. Achte auf die goldene Marke bei 70 %. Du willst den Balken
+diesmal nur teilweise füllen.
+2. Halte kurz vor der Marke zusätzlich W. Lass F los und halte W während des
+Abwurfs für 20 Punkte Auftrieb.
+3. Lass beide Tasten frei. Starte nach der Erholung den nächsten Flug. Die
+Punkte mehrerer Flüge addieren sich.
+Tipp  Bei 70 % mit W bekommst du 90 Punkte. Bei 100 % mit W bleiben nur 60.
+Wirf beim nächsten Mal früher.
+
+369   KAFFEE-SYNCHRONTRINKEN
+Rhythmus  /  bis zu 10 Punkte je Gong plus gemeinsamer Bonus
+
+1. Beobachte den Takt und drücke F kurz beim Gong. Je genauer du den
+Zeitpunkt triffst, desto mehr Punkte gibt es.
+2. Lass F zwischen zwei Schlucken los. Halten ersetzt den nächsten
+Tastendruck nicht.
+3. Trinkt ihr fast gleichzeitig und erzielt beide Punkte, gibt es für dieses
+Paar je zwei Punkte zusätzlich.
+Tipp  Zu zweit ergeben zwei perfekte gleichzeitige Schlucke je zwölf Punkte.
+Übt zunächst gemeinsam den Takt.
+
+370   AKTENSCHRANK-WEITWURF
+Kraftprobe  /  Ziel 90 %  /  bis zu 110 Punkte pro Wurf
+
+1. Halte F zum Stemmen. Der Balken füllt sich langsamer als beim Paketwurf.
+Warte auf die goldene Marke.
+2. Halte W und lass bei 90 % F los. Sprung gibt beim Abwurf 20 Zusatzpunkte.
+3. Lass die Tasten los und lade nach der kurzen Pause neu. Vergleiche den
+Zuwachs mit dem ersten Versuch.
+Tipp  Bei 90 % ohne W gibt es 90 Punkte. Bei voller Ladung mit W gibt es
+100. Genaues Timing mit W bringt 110.
+
+371   BÜROKLAMMER-BOGENSCHIESSEN
+Zielschießen  /  bis zu 10 Punkte pro Schuss
+
+1. Verfolge die pendelnde Marke. Stell dir vor, du würdest die Mitte mit
+einer Büroklammer festheften.
+2. Tippe F, wenn die Marke die Mitte kreuzt. Je kleiner die Abweichung,
+desto besser die Wertung.
+3. Lass F wieder los. Warte auf den nächsten Durchgang durch die Mitte. Du
+kannst in beiden Richtungen treffen.
+Tipp  Bei DANEBEN bringt der Schuss nichts. A und D bewegen die Figur. Das
+Ziel selbst pendelt automatisch.
+
+372   DRUCKER-HINDERNISLAUF
+Hürdenlauf  /  2 Punkte je Ziel  /  1 Punkt Abzug bei einem Zusammenstoß
+
+1. Lauf zuerst zu deiner markierten Fahne. Drehe erst um, wenn deine Nummer
+auf die andere Seite wechselt.
+2. Halte die Laufrichtung und springe mit W vor dem Drucker ab. FREI!
+bestätigt eine gültige Überquerung.
+3. Lauf bis zur Zielfahne. Nimm auf dem Rückweg erneut Anlauf und
+überspringe die Maschine wieder.
+Tipp  PAPIERSTAU setzt dich zurück. Dein Stand fällt höchstens auf null.
+Springe beim nächsten Versuch früher ab, wenn du frontal anstößt.
+
+373   FIRMEN-BASKETBALL
+Ballspiel  /  3 Punkte pro Korb  /  beide Körbe zählen
+
+1. Lauf zum Ball und halte die Richtung des gewünschten Korbs. Bleib beim
+Absprung dicht am Ball.
+2. Drücke W und F zusammen oder wirf mit F aus dem Sprung. Ein Wurf im Stand
+zählt nicht.
+3. Das Spiel berechnet den Bogen zum Korb. Nach einem Treffer startet der
+Ball wieder in der Mitte.
+Tipp  Wenn ein Gegner den Ball übernimmt, geh wieder auf Ballhöhe. Zwei
+erfolgreiche Sprungwürfe sind sechs Punkte.
+
+374   HALLENHOCKEY MIT WISCHMOPP
+Bodenspiel  /  1 Punkt pro Tor  /  beide Außentore zählen
+
+1. Geh dicht zum Puck und halte A oder D in Richtung eines Außentors. Der
+Puck bleibt auf dem Boden.
+2. Drücke F für einen flachen Schuss. Bewege dich weiter in Schussrichtung,
+damit du einen Konter abfangen kannst.
+3. Der letzte Kontakt vor dem Tor bekommt den Punkt. Dreh nach dem Treffer
+um und lauf wieder in die Mitte.
+Tipp  Der Puck ist schnell. Nutze einen kurzen Weg zum näheren Tor. Ein
+Angriff abseits des Pucks löst keinen Schuss aus.
+
+375   DIENSTWAGEN-DERBY
+Zweikampf  /  2 Punkte pro Torfahrt  /  1 Punkt pro registriertem Treffer
+
+1. Fahre mit A und D abwechselnd durch deine markierten Tore. Behalte den
+entgegenkommenden Wagen im Blick.
+2. Dreh dich zum Gegner und drücke kurz vor dem Kontakt F. Der Schlag
+braucht Vorlauf. Nutze S zum Blocken.
+3. Nach einem Treffer gilt die normale Erholungszeit. Fahr zum nächsten Tor,
+statt hinter dem Gegner herzuschlagen.
+Tipp  Zwei Torfahrten und drei Treffer ergeben sieben Punkte. Stress in
+Prozent zeigt die Rückstoßgefahr. Über den Sieg entscheiden die Punkte.
+
+376   FEIERABEND-ROYALE
+4 Stationen  /  dreimal arbeiten und einmal ausstempeln
+
+1. Laufe zum linken Pult und drücke Angriff. ERLEDIGT bestätigt die erste
+Aufgabe.
+2. Arbeite dich über die Mitte nach rechts vor. Drücke an jeder Station
+erneut Angriff.
+3. Kehre ganz nach links zum Ausgang zurück. Drücke auch dort Angriff. Erst
+FREI! beendet deinen Lauf.
+Tipp  Wenn du drei Punkte hast, ist das nächste Ziel das Tor hinter dem
+ersten Schreibtisch.
+
+377   DER BODEN IST KAFFEE
+73 Punkte  /  alle halbe Sekunde im Trockenen gibt es einen Punkt
+
+1. Such dir vor dem Anstieg eine Plattform mit einer zweiten, höheren
+Landemöglichkeit.
+2. Springe nach oben, sobald der Pegel deine Füße erreicht. Im Kaffee
+erleidest du Treffer und verlierst Zeit.
+3. Bleib bei fallendem Pegel oben, bis dein Rückweg frei ist. Ein Sprung in
+letzter Sekunde kann noch punkten.
+Tipp  Zehn Sekunden durchgehend über dem Kaffee bringen 20 Punkte. Heb dir
+den zweiten Sprung für die höchste Welle auf.
+
+378   BETRIEBSRAT UNDERCOVER
+Ab drei Plätzen  /  Gruppe gegen einen verdeckten Maulwurf
+
+1. Lest eure Rollen nacheinander. Verdeckt die eigene Karte, bevor ihr den
+Platz an der Tastatur freigebt.
+2. Lauf zum markierten Pult und drücke Angriff. Nach jeder Akte wandert die
+Markierung zu einem anderen Pult.
+3. Die Gruppe braucht acht Akten. Dem Maulwurf reichen vier Akten oder das
+Ende der Spielzeit.
+Tipp  Verteilt euch. Wenn eine Person am aktuellen Pult arbeitet, können die
+anderen die beiden möglichen Folgeziele decken.
+
+379   DIE LETZTE STECKDOSE
+Teamspiel  /  15 Punkte für ungestörten Strombezug
+
+1. Stell dich auf das markierte Feld. Du brauchst keine Aktionstaste. Eine
+Person aus deinem Team reicht.
+2. Am Sekundentakt zählt das Feld nur, wenn genau ein Team es besetzt.
+Dränge Gegner mit Angriff heraus.
+3. Alle acht Sekunden wechselt der Standort. Schicke frühzeitig einen
+Mitspieler zum nächsten Feld.
+Tipp  Zwei Teammitglieder am selben Feld verdoppeln die Wertung nicht. Nutze
+eines davon zur Absicherung.
+
+380   DRUCKERFÜHRERSCHEIN
+12 Reparaturen  /  wer zuerst am Gerät ist, bekommt den Punkt
+
+1. Beobachte, welcher Drucker markiert ist. Lauf direkt davor und drücke
+Angriff.
+2. REPARIERT bestätigt den Erfolg. Die nächste Störung tritt an einem
+anderen Drucker auf.
+3. Wechsle direkt das Ziel. Nach einer Reparatur ist die Annahme für etwa
+eine halbe Sekunde gesperrt.
+Tipp  Orientiere dich nach einer Reparatur außen zunächst zur Mitte. Von
+dort erreichst du beide anderen Pulte.
+
+381   KANTINENSCHLACHT
+22 registrierte Treffer  /  Essen fliegt in Blickrichtung
+
+1. Warte, bis dein Gegenüber auf ähnlicher Höhe ist. Dreh dich mit der
+Laufrichtung zum Ziel.
+2. Drücke Angriff für einen Essenswurf. Warte vor dem nächsten Wurf, bis
+deine Figur wieder bereit ist.
+3. Auch gewöhnliche Treffer zählen. Weiche fliegendem Essen mit einem Sprung
+aus und greife beim Landen an.
+Tipp  Ein Wurf allein gibt keinen Punkt. Zielt auf den Landeplatz eines
+springenden Gegners.
+
+382   AKTENZEICHEN XY
+12 richtige Zuordnungen  /  Fehlgriff kostet einen Punkt
+
+1. Lies die Aktennummer für deinen Platz. Vergleiche sie mit den Etiketten
+an den drei Pulten.
+2. Stell dich am passenden Pult auf und bestätige mit Angriff. GEFUNDEN
+bringt einen Punkt.
+3. Lies nach jedem Erfolg die neue Nummer. Nach FALSCHE NUMMER bleibt die
+gesuchte Akte dieselbe.
+Tipp  Lass die Angriffstaste beim Vorbeilaufen los. Sonst bestätigst du
+möglicherweise ein falsches Pult.
+
+383   DER CHEF KOMMT!
+55 Punkte  /  arbeiten und die Kontrollen überstehen
+
+1. Drücke in der sicheren Phase wiederholt Angriff. Jede bestätigte
+Arbeitsaktion bringt einen Punkt.
+2. Lass beim roten Signal Angriff los und halte Block. Bleib bis zum Ende
+der Warnung geschützt.
+3. Nimm danach die Arbeit wieder auf. ERWISCHT! bedeutet fünf Punkte Abzug.
+Tipp  Mit der ersten Tastatur wechselst du von F auf S. Beginne früh mit dem
+Block, damit die letzte Aktion schon vorbei ist.
+
+384   FEIERABENDVERKEHR
+9 Etappen  /  zwischen zwei Außenmarken pendeln
+
+1. Prüfe, welche Seite zuerst markiert ist. Die erste Richtung kann sich für
+zwei Plätze unterscheiden.
+2. Lauf durch die Zielmarke. ETAPPE bestätigt den Punkt und wechselt das
+Ziel auf die Gegenseite.
+3. Springe vor dem Gegenverkehr ab. Halte in der Luft deine Richtung und
+laufe nach der Landung weiter.
+Tipp  Du musst an der Marke nichts drücken. Achte beim Wenden auf den
+Verkehr, damit dich der Rückstoß nicht aufhält.
+
+385   BÜRO-OLYMPIADE
+12 Einzeldisziplinen und Zehnkampf  /  alle Regeln ab Seite 360
+
+1. Im Schichtplan legst du die Geräte fest. Enter öffnet die Auswahl. Klicke
+auf eine Sportart und bestätige mit Enter.
+2. F6 besetzt die Plätze mit Computern. Beobachte die farbigen Zielnummern
+und die Punkte unter dem Feld.
+3. Für einen Verein mit Transfers und Saisonpunkten wählst du Dienstag und
+dann Sportmanager.
+Tipp  Klicke unten auf Sport. Dort findest du jede Disziplin mit einem
+Rechenbeispiel und der passenden Eingabe.
+
+386   GEHALTSVERHANDLUNG
+400 Euro  /  vier vollständige Verhandlungsrunden
+
+1. Laufe zuerst zum linken Pult und drücke Angriff für dein erstes Argument.
+2. Hole am rechten Pult mit Angriff das zweite Argument. Kehre erst dann zum
+Chef in die Mitte zurück.
+3. Drücke Angriff beim Chef. Jede vollständige Folge bringt 100 Euro und
+setzt die Argumente zurück.
+Tipp  Merke dir links, rechts, Mitte. Wer schon nach dem ersten Argument zum
+Chef geht, bekommt noch keine Erhöhung.
+
+387   DIE LETZTE GEHALTSERHÖHUNG
+15 Punkte  /  die goldene Mappe möglichst lange behalten
+
+1. Laufe zur goldenen Mappe. In ihrer Nähe nimmst du sie automatisch auf.
+2. Bleib in Bewegung. Jede volle Sekunde mit der Mappe bringt einen Punkt.
+Ein betäubender Treffer löst die Mappe.
+3. Warte nach dem Verlust kurz und laufe zur neuen Position. Deine bisher
+gesammelten Punkte bleiben stehen.
+Tipp  Du kannst in mehreren Anläufen gewinnen. Nach neun Punkten fehlen dir
+nur noch sechs.
+
+388   PAKET-STAPELCHAOS
+15 Etagen  /  die Auflage verschiebt sich nach jedem Erfolg
+
+1. Beobachte deine pendelnde Kiste und den goldenen Zielbereich. Warte auf
+die Überlappung.
+2. Tippe einmal Angriff. Lass die Taste los. GESTAPELT oder PERFEKT bringt
+jeweils eine Etage.
+3. Die neue Auflage wandert zum letzten Ablagepunkt. Mit zunehmender Höhe
+schwingt die Kiste schneller.
+Tipp  KIPPT! kostet zwei Etagen und setzt das Ziel in die Mitte. Orientiere
+dich nach einem Fehler neu.
+
+389   IT-NOTDIENST
+Gemeinsam 12 Server kühlen  /  drei Reserven
+
+1. Verteilt euch auf die Pulte. Wer vor dem markierten Server steht, drückt
+Angriff.
+2. Nach GEKÜHLT wechselt das Ziel. Ruft die neue Position aus. Die nächste
+Person übernimmt.
+3. Ihr habt pro Kühlung rund sechs Sekunden. Jeder Hitzeschaden verbraucht
+eine Reserve. Die dritte Panne beendet die Runde.
+Tipp  Übernimm allein zuerst die Mitte und reagiere auf die Markierung. Im
+Team sollte möglichst niemand dasselbe Pult bewachen.
+
+390   MONTAGSSCHLEIFE
+Zwei Minuten  /  die größte Verbesserung gewinnt
+
+1. Stell dich auf deine Farbmarke. Der Aufenthalt bringt automatisch Punkte.
+Alle vier Sekunden wechselt das Ziel.
+2. Nach einer Minute beginnt der zweite Lauf. Dein Schatten zeigt den
+aufgezeichneten Weg aus dem ersten Durchgang.
+3. Nimm kürzere Wege und erreiche die Felder früher. Am Schluss zählt der
+zweite Wert abzüglich des ersten.
+Tipp  Wer sich von 18 auf 26 steigert, schlägt jemanden, der von 27 auf 31
+kommt. Acht Punkte Zuwachs schlagen vier.
+
+391   DIE GROSSE EVAKUIERUNG
+Gemeinsam sechs Personen retten  /  links abholen, rechts abgeben
+
+1. Laufe zum linken Treffpunkt und drücke Angriff. Deine Figur übernimmt
+eine Person.
+2. Laufe nach rechts zur sicheren Seite und drücke dort erneut Angriff.
+GERETTET bestätigt die Übergabe.
+3. Kehre nach links zurück. Jeder Platz kann selbst jemanden holen. Alle
+Abgaben zählen für die Gruppe.
+Tipp  Zu zweit reichen je drei vollständige Wege. Lasst die Taste nach dem
+Abholen los und betätigt sie am Ziel erneut.
+
+392   TATARUS-ARENA
+Leben statt Sammelpunkte  /  letzte verbleibende Figur gewinnt
+
+1. Wähle deine Figur und für einen KI-Gegner einen Computerplatz. Prüfe in
+den Regeln die Zahl der Leben.
+2. Erhöhe mit Treffern den Stress deines Gegners. Dränge ihn zur Kante und
+setze einen Ladeschlag an.
+3. Fliegst du selbst hinaus, lenke zur Bühne und nutze den zweiten Sprung.
+Behalte deine verbleibenden Leben im Blick.
+Tipp  Vergleiche vorab im Neurozentrum Initiative und Vorsicht. Hohe
+Initiative garantiert keinen Sieg.
+
+393   RALFS EXPERIMENTE
+Neue Bedingungen alle 15 Sekunden  /  Kampf mit Leben
+
+1. Bei Mondschwerkraft bleibst du länger in der Luft. Unter Schwerlast musst
+du auf dem Rückweg früher springen.
+2. Das Magnetfeld zieht zur Mitte. Halte am Rand dagegen. Beim Energieschub
+steigt die Finalleiste regelmäßig.
+3. Im Paketregen erscheinen Gegenstände in der Mitte. Danach beginnt die
+Reihenfolge von vorn.
+Tipp  Beim Energieschub kommen alle anderthalb Sekunden 18 Einheiten dazu.
+Halte Spezial für die volle Leiste bereit.
+
+394   100-MITARBEITER-ESKALATION
+100 Rollen  /  bis zu vier Trainer  /  sieben Turnierphasen
+
+1. Dein Platz betreut eine Gruppe. Lauf zur eigenen Markierung und drücke
+Angriff für TRAINING.
+2. Folge der wechselnden Markierung. Alle acht Sekunden werden die Duelle
+ausgewertet und das Training beginnt neu.
+3. Nach 36 Vorkämpfen stehen 64 Rollen im Feld. Danach halbiert sich die
+Zahl bis zum Finale.
+Tipp  Die letzte übrig gebliebene Rolle gewinnt für ihren Trainer. Auch
+Taktik, Figurenwerte und Zufall beeinflussen die Duelle.
+
+395   DER LETZTE ARBEITSTAG
+Gemeinsam 15 Aufgaben  /  höchstens zwei Beschwerden
+
+1. Besetzt links, Mitte und rechts. Beginnt links. Drückt am aktiven Pult
+Angriff.
+2. Sobald ERLEDIGT erscheint, übernimmt das nächste Pult. Nach rechts geht
+es wieder links weiter.
+3. Ihr habt jeweils rund fünf Sekunden. Eine verpasste Aufgabe kostet eine
+Reserve. Mit der dritten Beschwerde ist Schluss.
+Tipp  Fünf vollständige Folgen reichen. Zu zweit übernimmt eine Person die
+Mitte und die andere wechselt zwischen den Außenpulten.
+
+396   DIE ERSTE ZEITLINIE
+Operation Feierabend  /  mit Tab bis Buch VI wechseln
+
+1. Prüfe unter dem Bild, ob du im Original spielst. Wähle mit Links oder
+Rechts zwischen Team schützen und Tempo machen.
+2. Team verlängert den Schutz und senkt Stress. Tempo beschleunigt Schalter
+und verstärkt den Bossangriff.
+3. Starte mit Enter. Suche in den ersten 25 Sekunden auf den Plattformen
+nach der goldenen Uhr. Berühre sie.
+Tipp  Jede gerettete Minute gibt später mehr Startenergie. F6 führt die
+Geschichte mit eigenem vorübergehendem Fortschritt vor.
+
+397   ALLE ACHT ENDEN
+Drei Entscheidungen mit je zwei Möglichkeiten ergeben acht Varianten.
+
+1. Prüfe vor dem Finale die Teamstimmen und geretteten Minuten. Die Grenzen
+liegen bei 30 Stimmen und 15 Minuten.
+2. T kopiert beim ersten Mal den aktuellen Stand. Später wechselt T die
+Zeitlinie. Prüfe immer die Anzeige unter dem Bild.
+3. Spiele das Finale mit der anderen letzten Wahl noch einmal. F zeigt die
+gemeinsam gefundenen Enden.
+Tipp  Kopiere früh genug, um die Grenzen noch auf beiden Seiten zu
+erreichen. N und Enter setzen nur die gerade aktive Zeitlinie zurück.
+
+398   VOM AUFZUG ZUM CAMPUS
+Firma  /  Firmenrundgang  •  im Flur und auf dem Campus gelten andere Tasten
+
+1. Wechsle mit Q und E das Stockwerk. Markiere mit den Pfeilen eine Tür.
+Enter löst die Aktion im Flur aus.
+2. Drücke C, um den zugehörigen Campusraum zu betreten. Klicke auf den Boden
+oder gehe mit WASD.
+3. Klicke zum Benutzen auf die mittlere Station oder drücke Enter. Über die
+Pfeile am Bildrand wechselst du den Raum.
+Tipp  Suchst du direkt den großen Stadtplan, öffne Nacht und dann Nacht auf
+dem Campus. Mit Tab siehst du alle 100 Ziele.
+
+399   URLAUB UND PAUSE
+Personalabteilung 07  /  Betriebsrat 08
+
+1. Öffne mit Tab die Karte. Klicke in der ersten Reihe auf die siebte
+Spalte. Lass die Figur bis zum Ziel laufen.
+2. Prüfe den Raumnamen. Benutze in der Personalabteilung die Pinnwand mit
+Enter, um Urlaub zu beantragen.
+3. Geh rechts zum Betriebsrat. Dort setzt du mit Enter eine Pause durch. Die
+Aktion wechselt mit dem Raum.
+Tipp  Ist gerade ein Botengang offen, prüfe zuerst das Auftragsziel. Enter
+kann dort auch die Lieferung abschließen.
+
+400   RITA AUF DER SPUR
+Eine Person suchen, ihr folgen und ihre Reaktion beobachten
+
+1. Klicke auf einen Kollegen. F oder ein Rechtsklick folgt der Figur durch
+Türen. Mit L öffnest du die Livewerte.
+2. Geh mit WASD selbst näher heran und drücke die Leertaste für ein
+Gespräch. G bietet Hilfe an, X beginnt Streit.
+3. Öffne danach unter Dienstag die Lebensgeschichten und wähle dieselbe
+Person. Prüfe den jüngsten Eintrag.
+Tipp  Für Versuche ohne Folgen öffne vorher mit F9 das Control Center. Warte
+auf TESTKOPIE und gib dort folgen ein.
+
+401   ZWEI ARTEN VON LIEFERUNGEN
+35 Euro für den Botendienst  /  25 Euro für die Expressroute
+
+1. R nimmt einen Botengang an. Drücke erneut R für den Weg. Am Ziel liefert
+Enter ab und verbessert die Beziehung.
+2. Für eine Expressroute nutze ohne offenen Auftrag eine Station ab Reihe
+fünf. Das Spiel nennt rechts oben das Ziel.
+3. Öffne Tab und klicke den Zielort an. Beim Betreten erhältst du 25 Euro.
+Die nächste Station gibt dir eine neue Route.
+Tipp  Ein Botengang gilt für die Sitzung. Das Profil merkt sich die
+Expressroute. F6 schaltet den automatischen Rundgang um.
+
+402   EINE VERABREDUNG PLANEN
+Dienstag  /  Stadtwerkstatt  •  einen Tagesplan schreiben
+
+1. Wähle mit Links und Rechts die Person und mit Oben und Unten den
+Zielraum. Tab schaltet von 6 bis 22 Uhr durch.
+2. Gib einen Satz mit bis zu 60 Buchstaben, Ziffern und Leerzeichen ein.
+Bestätige mit Enter vor dem Personenwechsel.
+3. Besuche den Raum zur eingestellten Stunde. Geh nah an die Figur heran und
+drücke die Leertaste.
+Tipp  Der Termin gilt täglich eine Stunde. Medizinische Pausen haben
+Vorrang. Entf löscht Termin und Text. Enter speichert die Änderung.
+
+403   DAS NETZ LESEN
+Dienstag  /  Neurozentrum  •  Stationen 1 und 2
+
+1. Wähle mit Links und Rechts die Person. Warte, bis die Schrittzahl
+weiterläuft. Oben und Unten wechseln die Station.
+2. Gelb zeigt mehr als einen Impuls pro Sekunde. Rot zeigt bei geringerer
+Aktivität ein Potenzial über −55 mV. Der Rest ist mint.
+3. Wechsle auf Synapsen. Die Linien unterscheiden positive und übrige
+Gewichte. Lies unten die Gesamtzahl ab.
+Tipp  Du siehst einen Ausschnitt mit bis zu 96 Neuronen und 768
+Verbindungen. Die Kreispositionen dienen der Übersicht.
+
+404   PULS, ATMUNG UND ENERGIE
+Stationen 3 bis 5  /  Kreislauf, Atmung und Stoffwechsel
+
+1. Notiere Person, Schrittzahl, Puls, Druck und Fluss. Bleibe bei dieser
+Person und wechsle eine Station nach unten.
+2. Lies Atemfrequenz und Sauerstoff ab. Unter Stoffwechsel findest du
+Energie, Glukose, Filtration und Stoffwechselrate.
+3. Kehre zum Kreislauf zurück. Vergleiche denselben Wert zu zwei
+Zeitpunkten. Die Balken haben verschiedene Skalen.
+Tipp  Das sind Werte der Simulation. Ein Modellschritt entspricht 0,1
+Modellsekunden. Der Zeitraffer der Firma steuert eine andere Uhr.
+
+405   HILFE ODER STREIT
+Stationen 6 und 7  /  NERVUS und soziale Signale
+
+1. Wähle in NERVUS eine Person und lies Belastung und Reflex ab. Wechsle
+dann zu Soziale Signale.
+2. Beobachte Sicherheit, Bedrohung und Begegnungen. Sende mit G Hilfe. Lass
+mehrere Schritte verstreichen.
+3. Prüfe die Werte erneut. Ein Konflikt mit X kann anders wirken. Die
+bisherigen Erfahrungen der Person spielen mit.
+Tipp  G und X wirken hier im laufenden Profil. Nutze für einen getrennten
+Versuch die Testkopie im Control Center.
+
+406   GEDÄCHTNIS UND INITIATIVE
+Stationen 8 und 9  /  Beobachtungen von Plänen unterscheiden
+
+1. Prüfe unter Gedächtnis die Beobachtungen und die archivierten Episoden.
+Lies Prognose und Neuheit getrennt ab.
+2. Wechsle zu Handlungsimpulse. Vergleiche Vorsicht und Initiative nach
+mehreren Schritten bei derselben Person.
+3. Mit E schreibst du die Werte aller 100 Rollen in Neurozentrum.csv. Enter
+öffnet den bisherigen Monitor.
+Tipp  V pausiert den Organismendienst und seinen Einfluss auf die lokale KI.
+Falls die Schrittzahl steht, prüfe den Pausehinweis.
+
+407   ZWEI PERSONEN VERGLEICHEN
+Station 10  /  Puls und Initiative nebeneinander lesen
+
+1. Wähle Torsten mit Links und Rechts und drücke C. Sein Name dient nun als
+Vergleich.
+2. Wechsle zu Rita. Wähle links die letzte Station. Lies erst beide
+Pulswerte und dann beide Initiativwerte.
+3. Warte einige Schritte. Prüfe, ob sich die Reihenfolge ändert. Mit C
+ersetzt du den gespeicherten Vergleichspartner.
+Tipp  Wenn zweimal dieselbe Person erscheint, wechsle nach C noch einmal die
+Figur. Ein hoher Puls ist keine Siegprognose.
+
+408   EIN EREIGNIS WIEDERFINDEN
+Dienstag  /  Lebensgeschichten  •  bis zu 64 Einträge je Person
+
+1. Wähle mit Links und Rechts die gewünschte Person. Lies oben den jüngsten
+Eintrag mit Ort, Zeit und Partner.
+2. Blättere mit Oben und Unten in Achtergruppen. Enter bringt dich zum
+aktuellen Standort dieser Figur.
+3. E exportiert die Chroniken aller Personen nach Lebenslauf.csv. In der CSV
+beginnt die Nummerierung bei null.
+Tipp  Ist die Liste leer, beginne auf dem Campus ein Gespräch. Einträge
+beschreiben Spielereignisse. Das Modellgedächtnis siehst du separat.
+
+409   DER SCHMETTERLINGSEFFEKT
+Zwei Firmen  /  je 100 Organismen  /  zehn simulierte Schichten
+
+1. Wähle mit Links und Rechts den Startwert und mit Oben und Unten die
+Person. Notiere beides. Drücke Enter.
+2. Nur Firma B erhält am ersten Tag den Kaffeeimpuls aus Lob, Bewegung,
+Geräusch und zusätzlichem Antrieb.
+3. Vergleiche die Spalte Verändert pro Tag. Sie zählt Personen mit
+abweichendem Antrieb. E speichert Zeitlinien.csv.
+Tipp  Wiederhole den Versuch mit demselben Startwert und ändere nur die
+Person. Die beiden Firmen laufen getrennt vom persönlichen Bestand.
+
+410   EIGENE TESTS OHNE FOLGEN
+Dienstag  /  KR Developer Control Center  •  alternativ ADMIN im Hauptmenü
+
+1. Warte auf TESTKOPIE. Die 100 Originale ruhen. Klicke oben einen Reiter
+und links eine Zeile an. Lies die Erklärung.
+2. Ändere Zahlen mit Minus und Plus. Die Schaltfläche rechts führt die
+Aktion aus. F1 öffnet die Hilfe.
+3. Esc schließt zuerst Hilfen oder leert die Eingabe. Im leeren Hauptfenster
+beendet Esc den Versuch.
+Tipp  Fehlt der Zugriff, schließe eine zweite Spielinstanz mit demselben
+Profil. Nur ausdrücklich exportierte Dateien bleiben vom Test erhalten.
+
+411   BEFEHLE OHNE RÄTSEL
+Jede Eingabe einzeln mit Enter bestätigen
+
+1. Tippe person rita und bestätige. Kontrolliere den Namen rechts. Mit Bild
+auf und Bild ab wechselst du die Person.
+2. Gib lob ein, warte kurz, dann streit und schließlich klaeren. Vergleiche
+die Kurve nach jedem Schritt.
+3. Mit rufen holst du die Person. Ein zweites rufen gibt den Dienstplan
+frei. folgen startet die Kamerafahrt, F9 führt zurück.
+Tipp  Tab ergänzt den Anfang eines Befehls. Strg und Pfeil oben holen den
+letzten Befehl zurück. Entf leert die Eingabe.
+
+412   ZEIT UND WETTER ÄNDERN
+Firmenwelt  /  eine Schicht im Zeitraffer beobachten
+
+1. Gib zeit 08:15 ein. Die Firma berechnet die Dienstpläne neu. Mit raum 7
+gelangst du zur Personalabteilung.
+2. Kehre mit F9 zurück. Gib wetter 3 für Gewitter und tempo 10 für
+Zeitraffer ein. Prüfe danach die Firmenuhr.
+3. tempo 1 stellt den normalen Lauf her. wetter 0 bringt Sonne zurück. tempo
+0 stoppt nur die Firmenuhr.
+Tipp  Mit pause hältst du auch die neuronale Simulation an. schritt bewegt
+bei stehender Uhr die Firma eine Minute weiter.
+
+413   EFFEKTE AUSPROBIEREN
+Effekte  /  einen Versuch nach dem anderen starten
+
+1. Gib kaffee 999 ein. Ab 42 Tassen steigt das Tempo. Wechsle mit F9 zum
+Campus und probiere WASD aus.
+2. Kehre mit F9 zurück. schwerkraft 0 aktiviert Schweben. schwerkraft 1
+stellt die Schwerkraft wieder her.
+3. Teste alle_tanzen, chef_urlaub oder rita_wutmodus. Wiederhole denselben
+Befehl, um den Effekt umzuschalten.
+Tipp  ralf_bart 500 wechselt zu Ralf und verlängert seinen Bart.
+Finanzieller oder spielerischer Fortschritt gehört ins normale Profil.
+
+414   EIN DUELL VERGLEICHEN
+Kampftest  /  gleiche Besetzung mit und ohne Chaos
+
+1. Bestätige person rita, gegner torsten und arena 3 jeweils einzeln. Prüfe
+die Namen und die Bühne.
+2. Starte mit duell und beobachte den ersten Angriff. Esc kehrt zur Konsole
+zurück. Behalte die Besetzung bei.
+3. Gib ereignis 600 ein und starte mit chaos. Vergleiche die Bewegungen und
+Treffer unter der neuen Bedingung.
+Tipp  stoerung 3 erzeugt drei Defekte im Betrieb. Mit torsten_reparieren
+lässt du alle Störungen beheben.
+
+415   PROTOKOLL UND RÜCKWEG
+Diagnose  /  Ergebnisse behalten und den Versuch beenden
+
+1. Gib protokoll ein. Blättere mit Bild auf und Bild ab. Esc schließt die
+Ansicht. export sichert den aktuellen Stand.
+2. Im aktiven Profil stehen KR-Messwerte.csv und KR-Protokoll.txt. Ein
+weiterer Export ersetzt beide Dateien.
+3. Für eine frische Kopie bestätige reset zweimal innerhalb von sechs
+Sekunden. Esc im leeren Hauptfenster beendet den Test.
+Tipp  Sichere vor dem nächsten Export beide Dateien unter einem anderen
+Namen. Der Befehl reset verwirft den bisherigen Test.
+
+416   DREI AUFGABEN PRO PERSON
+F4 und Leertaste  /  gewertetes Duell mit mindestens einem Gegner
+
+1. Wähle deine Figur und prüfe auf ihrer Profilseite im Register die
+Meisteraufgabe. Beachte die nötige Zahl an Plätzen.
+2. Spiele selbst gegen eine andere Person oder die KI. Lande einen
+Standardschlag und triff mit deinem Berufstrick.
+3. Versuche den dritten Auftrag mit derselben Figur. Spiele die Runde bis
+zum Ergebnis und öffne danach die Akte erneut.
+Tipp  Eine reine F6-Vorführung und Training zählen hier nicht. Für Aufgaben
+mit mehreren Gegnern aktiviere zusätzliche Plätze.
+
+417   EINE FIGUR GESTALTEN
+Atelier  /  Aussehen, Kampfstil und persönliche Geschichte
+
+1. Wähle zuerst die Vorlage. Probiere das Kostüm Mitternacht aus. Bearbeite
+Frisur, Bart, Brille und Zubehör.
+2. Unter Kampfstil bestimmst du Berufstrick, Finale, passive Fähigkeit und
+KI-Verhalten. F5 öffnet die Geschichte.
+3. Lies dort, mit wem ein besonderes Teamfinale möglich ist. Prüfe die neue
+Technik zunächst in einer Proberunde.
+Tipp  Die 40 Kostümplätze schließen das Original ein. Biolab öffnet nach
+vier Runden, Vulkan nach sieben K. o. Die Optik ändert keine Reichweite.
+
+418   GREIFEN UND BEFREIEN
+Spielregeln  /  moderne Kampfsteuerung einschalten
+
+1. Geh dicht heran. Halte Block, Angriff und eine Richtung. Halte Angriff
+weiter gedrückt, um den Griff zu halten.
+2. Lass Angriff zum Werfen los. Mit Sprung geht es hoch, mit Block ohne
+Richtung nach unten. Ziele auf weitere Gegner.
+3. Bist du selbst im Griff, drücke Sprung und Angriff vor dem Abwurf. Übe
+beide Rollen nacheinander.
+Tipp  Mit der ersten Tastatur ist der Griff S und F plus Richtung. W und F
+lösen dich. Deine Belegung findest du unter F12.
+
+419   KONTER UND RETTUNG
+Moderne Steuerung  /  Angriff, Block und Ladeschlag kombinieren
+
+1. Blocke unmittelbar vor dem Treffer und drücke Angriff für den Konter.
+Block und Ladeschlag können Geschosse reflektieren.
+2. Bei Betäubung drücke Block, Ladeschlag und Angriff. Das verbraucht 30
+Energie und braucht fünf Sekunden Erholung.
+3. Für eine Partnerrettung drücke Block, Ladeschlag und Spezial. Ralf und
+Torsten brauchen zusätzlich Angriff.
+Tipp  Drücke Block, Ladeschlag und Sprung für die nächste Variante des
+Berufstricks. Mit Richtung wechselst du das Finale.
+
+420   TEAMFINALE ZU VIERT
+Gemeinsamer Bosskampf  /  erst die Balken füllen, dann gemeinsam auslösen
+
+1. Stellt euch im selben Team nahe zusammen. Wartet, bis die Finalbalken
+aller beteiligten Figuren voll sind.
+2. Drückt gleichzeitig Spezial. Für 200 Paare gibt es eine eigene
+Kombination. Die übrigen erhalten die Doppelschicht.
+3. Mit moderner Steuerung können drei oder vier bereite Verbündete eine
+gemeinsame Welle auslösen.
+Tipp  Bleibt auf derselben Plattform dicht beieinander. Zwischen den
+äußersten Figuren müssen weniger als 280 Pixel quer und 130 hoch liegen.
+
+421   RALF IM LABOR
+Ralf  /  zwei PC-Mäuse, ein Bart und acht Forschungsformen
+
+1. Drücke Sprung, Block und Angriff für die nächste Forschungsform. Sie
+bleibt 15 Sekunden aktiv. Multicore verkürzt die Erholung.
+2. Robotik startet bei freiem Ziel alle zweieinhalb Sekunden eine Drohne.
+Developer Mode zeigt Trefferbereiche.
+3. Halte für den Compiler Block und Ladeschlag. Wähle mit Angriff und führe
+mit Spezial aus.
+Tipp  Für Bart & Drop drückst du Spezial, Block, Sprung und Angriff. Das
+Ziel landet hinter dir. Stelle dich mit dem Rücken zur Kante.
+
+422   DIE PASSENDE KI FINDEN
+Schichtplan  /  F2  •  die letzten vier der 20 Stufen
+
+1. Übe Fernangriffe gegen Zeitwächter. Die KI schätzt die Ankunft eines
+Geschosses aus Geschwindigkeit und Richtung.
+2. Parallel-Ich setzt Luftserien fort. Kernelmodus sucht den Moment für
+einen Abschluss. Probiere dagegen Block und Rollen.
+3. Ralf Prime reagiert auf sichtbare Angriffsvorbereitungen. Variiere den
+Zeitpunkt des Schlags und wechsle die Richtung.
+Tipp  Behalte beim Vergleich Figur und Bühne bei. F6 eignet sich zum
+Zuschauen. Für die Personalakte musst du selbst spielen.
+
+423   DIE FERNSEHRUNDE
+Dienstag  /  TV • Tagesprogramm  •  die Firmenuhr bestimmt das Programm
+
+1. Oben und Unten wählen die Sendung. Tab springt zur aktuellen Sendung.
+Prüfe die Firmenzeit oben rechts.
+2. Enter startet deine Auswahl. F6 nimmt die momentan laufende Sendung.
+Firmenliga und Turnier öffnen die TV-Begegnungen.
+3. Links und Rechts wechseln zwischen einfachem, zehnfachem, sechzigfachem
+und hundertfachem Zeitablauf.
+Tipp  Für ein bestimmtes Programm wähle den Termin und drücke Enter. F6 kann
+zu dieser Uhrzeit eine andere Sendung zeigen.
+
+424   TIPPEN UND WIEDERHOLEN
+E-POST CHAOS TV  /  eine Begegnung begleiten
+
+1. Starte mit Enter eine Begegnung oder mit F6 den Dauerbetrieb. Die
+Leertaste wechselt zwischen beiden Varianten.
+2. Gib vor der Halbzeit mit 1 oder 2 deinen Tipp ab. Die Prozentanzeige ist
+eine Schätzung. Der Tipp kostet nichts.
+3. R wiederholt den Schluss. H öffnet im TV-Menü die zuletzt aufgenommenen
+Höhepunkte. Gespräche sind nicht dabei.
+Tipp  Verwechsle die TV-Partie nicht mit der eigenen Sportmanager-Saison.
+Den Kader und die Transfers findest du auf Seite 360.
+
+425   SCHALTER UND TÜR BAUEN
+Nacht  /  Bühnenregie  •  ein erster interaktiver Raum
+
+1. Wähle das Werkzeug für einen Schalter und drücke N. Füge ebenso eine Tür
+hinzu. Ziehe beide an erreichbare Stellen.
+2. Verschiebe das markierte Teil mit WASD. Q und E ändern die Breite. Gib
+beiden Teilen mit G dieselbe Gruppe.
+3. T startet den Test. Triff den Schalter mit einem Schlag und prüfe, ob die
+Tür öffnet. F6 zeigt eine KI-Vorschau.
+Tipp  Bleibt die Tür zu, vergleiche zuerst die Gruppennummern. B führt zu
+den Details desselben Projekts im Chaos Studio.
+
+426   EINE GESCHICHTE VERZWEIGEN
+Bühnenregie  /  Tab öffnet den Kapitelgraphen
+
+1. Lege mit N drei Kapitel an. Klicke links auf Kapitel eins und rechts auf
+Kapitel zwei, um den Siegweg zu setzen.
+2. Wechsle mit der Leertaste zum Verlustweg. Markiere erneut Kapitel eins
+und verbinde es mit Kapitel drei.
+3. Öffne mit B das Chaos Studio. Wähle für jedes Kapitel Gegner, Leben,
+Dialog und Ziel. Spiele beide Wege durch.
+Tipp  Ziele müssen später liegen als die Quelle. Entf löst die aktive
+Verbindung. Kapitelnummer null steht für den normalen Ablauf.
+
+427   EIN PROJEKT SICHERN
+Chaos Studio  /  eine eigene Mod erstellen und wieder laden
+
+1. Wähle Arena, Plattformen und Figur. Unter Talente kannst du Spezial und
+Finale festlegen. Prüfe die Wege mit T.
+2. X schreibt MeinStudio.epmod in den Mods-Ordner deines Profils. Kopiere
+eigene Varianten unter anderem Namen.
+3. I lädt das Projekt wieder. Prüfe eine Änderung mit F6. Weitere Projekte
+öffnest du unter Firma und Mod-Verwaltung.
+Tipp  T speichert vor dem Test. Sichere eine ältere Fassung vor dem
+Ausprobieren. Die vorherige Datei trägt den Zusatz .bak.
+
+428   EIGENE MUSIK EINSETZEN
+Jukebox  /  Musikimport mit FFmpeg im Suchpfad
+
+1. Öffne im Spielordner PowerShell. Lege für diese Übung einen eigenen Titel
+namens Lied.ogg in den Spielordner.
+2. Gib die Befehlszeile aus dem Kasten unten ein. Der Import übernimmt bis
+zu zehn Minuten. WAV und MP3 gehen ebenfalls.
+3. Öffne die Jukebox. I wechselt zur eigenen Musik. Z wählt einen
+freigeschalteten Titel zufällig aus. G zeigt bei Titel eins den Liedtext.
+Tipp  .\Musikimport.ps1 -Datei ".\Lied.ogg" -Titel 1 -Profil 1
+
+429   HEADSET OHNE SPRECHTASTE
+O  /  Headset  •  Ausgabe und Mikrofon getrennt prüfen
+
+1. Wähle beide Geräte. F5 aktualisiert die Liste. K spielt zwei Testtöne. T
+startet eine Probe für bis zu sechs Sekunden.
+2. Sprich normal und mache eine Pause. P spielt erkannte Abschnitte ab. F2
+speichert. Schließe die Einstellungen.
+3. Im Raum aktiviert F9 den Chat. Wähle im Online-Menü mit 5 die Automatik.
+Mit 6 änderst du die Empfindlichkeit.
+Tipp  DU SENDEST zeigt eine Übertragung. Beim Verlassen des Raums kehrt die
+Sprechtaste zurück. Halte dann C oder LT oder aktiviere AUTO erneut.
+
+430   STIMMEN UND UNTERTITEL
+Eigene Aufnahmen bleiben verfügbar. Dialoge und KI-Kommentare erscheinen als Text.
+
+1. Wähle in den Einstellungen unter Studio mit 1 bis 4 einen Anlass. T
+startet und beendet die Aufnahme. P spielt sie ab.
+2. F3 speichert nach Bestätigung. H prüft die gespeicherte Aufnahme. V
+schaltet den Anlass um. Entf löscht nach Bestätigung.
+3. Im Raum schaltet F5, D, V, X lokale Untertitel für hörbare Stimmen ein.
+Die Windows-Spracherkennung muss installiert sein.
+Tipp  F5, D, V, Y aktiviert Sprachbefehle wie „Post bereit“. Andere Personen
+im Kanal können den gesprochenen Befehl hören.
+
+431   EINEN RAUM FINDEN
+F5  /  L  •  im Serverbrowser mit Freunden suchen
+
+1. Wähle mit G die Region. Stelle mit Plus und Minus die Zahl freier Plätze
+ein. R filtert die Regel, A die Arena und 8 Großkämpfe.
+2. M startet die Suche und stoppt sie wieder. Prüfe vor dem Beitritt Adresse
+und Fingerabdruck. Enter tritt dem Raum bei.
+3. Jeder tritt selbst bei. Die Suche reserviert nichts. Für einen privaten
+Raum füge unter F5 die Einladung mit Strg und V ein.
+Tipp  Die Suche überspringt Räume mit Kennwort. Bei manueller Anmeldung
+vergleiche alle 64 Zeichen des Fingerabdrucks separat mit dem Host.
+
+432   GROSSKAMPF ORGANISIEREN
+Acht aktive PCs und bis zu 24 Zuschauer  /  eigener Regelsatz
+
+1. Der Host öffnet mit F5 und H einen Raum und wählt D, dann 8. Gäste treten
+bei und wählen im Spielnetz mit Q und E ihre Figur.
+2. R wechselt die acht Regeln. T ordnet Plätze einem Team zu. Ein zweiter
+Druck auf 8 startet. Freie Plätze übernimmt die KI.
+3. Esc bringt den Host zurück. Für den Wechsel auf vier Plätze verlassen
+zuerst die Gäste auf P5 bis P8 den Raum. Dann 0 drücken.
+Tipp  In Ralf gegen den Rest spielt P1 gegen P2 bis P8. Für alle 100 Modi
+nutzt ihr die reguläre Runde mit bis zu vier aktiven Plätzen.
+
+433   ZUSAMMEN AUF DEN CAMPUS
+Vor dem Kampf im selben Raum  /  gemeinsam einen Ort besuchen
+
+1. Öffnet auf jedem PC nacheinander F5, D, V und W für den Rundgang. Für den
+Campus verwendet am Ende die Taste 9.
+2. Wählt mit Tab denselben Campusort. Am Ziel seht ihr die anderen Figuren
+im Raum. P markiert Spieler, Z Zuschauer.
+3. Im Achterraum können bis zu 32 Personen unterwegs sein. Die Tribüne
+behält ihren eigenen Sprachkanal.
+Tipp  Ihr teilt in der Firmenwelt die Figur, den Ort und die Position. Der
+persönliche Einzelspielerfortschritt bleibt auf dem eigenen PC.
+
+434   DIE ONLINE-SAISON
+Dedizierter Server mit Rangliste  /  andere Wertung als im Sportmanager
+
+1. Prüfe den Fingerabdruck. Öffne im Schichtplan F5, D, V und Tab. I erzeugt
+eine neue Identität und kopiert den Zugangscode.
+2. Sichere ihn privat und leere die Zwischenablage. Später übernimmt K
+deinen Code aus der Zwischenablage. I erzeugt einen neuen.
+3. Mindestens zwei verschiedene angemeldete Profile müssen beim Start aktiv
+sein. Sieg zählt drei, Remis einen Punkt.
+Tipp  Nutze je Betreiber einen eigenen Code. Gib ihn nicht weiter. Zuschauen
+und KI-Siege bringen keine Saisonpunkte.
+
+435   PROFIL UND WIEDERVERBINDUNG
+Wenn der Platz weg ist oder du den PC wechselst
+
+1. Bei einem Abbruch übernimmt die KI. Dein Platz bleibt in derselben Runde
+20 Sekunden reserviert. Warte die Rückkehrversuche ab.
+2. Esc bricht ab. Nach Ablauf der Reservierung trittst du im nächsten
+Schichtplan neu bei. Bewusstes Verlassen beendet die Verbindung.
+3. Vor dem PC-Wechsel schließe das Spiel. Kopiere den ganzen Profilordner
+einschließlich Profil-2 bis Profil-4 und sichere eigene Musik.
+Tipp  Öffne mit Windows und R den Pfad %APPDATA%\KR\EPostChaos. Bei einer
+geschützten Sportakte sichere zuerst die vorhandene Datei Sport.txt.
+
+ALLE PERSONEN VON A BIS Z
+
+450   ALEX  /  AZUBI
+512   ANDREA ABMAHNUNG  /  PERSONALABTEILUNG
+482   ANKE  /  RECHTSABTEILUNG
+493   BENNY BACKUP  /  DATENSICHERUNG
+454   BERND  /  BETRIEBSRAT
+521   BERND BETRIEBSBLIND  /  QUALITÄTSKONTROLLE
+508   BIANCA BRANDSCHUTZ  /  SICHERHEITSDIENST
+448   BIRGIT  /  BÜRO
+458   BODO  /  BUCHHALTUNG
+532   BODO BLAUMACHER  /  PERSONAL
+488   BUG-404  /  ENTLAUFENER PROGRAMMFEHLER
+473   CHAT-BERT  /  FIRMEN-KI
+492   CLAUDIA CLOUD  /  CLOUD-ADMINISTRATION
+453   DAGMAR  /  DATENSCHUTZ
+485   DETLEF  /  BETRIEBSFEUERWEHR
+511   DETLEF DATENSCHUTZ  /  DATENSCHUTZ
+449   DIETER  /  DRUCKSAAL
+520   DR. BUG  /  FEHLGESCHLAGENES EXPERIMENT
+516   EDGAR EXCEL  /  CONTROLLING
+527   ERIKA ESKALATION  /  MANAGEMENT
+502   ERWIN ENERGIE  /  GEBÄUDETECHNIK
+487   FRANK  /  EXTERNER BERATER
+513   FRANK FEIERABEND  /  STAMMBELEGSCHAFT
+496   FRANZI FINANCE  /  CONTROLLING
+460   FRED  /  TRANSPORT
+475   GABI  /  LOHNBUCHHALTUNG
+535   GERD GLEITZEIT  /  ZEITERFASSUNG
+519   GINA GEWERKSCHAFT  /  TARIFKOMMISSION
+506   GISELA GEHALTSABRECHNUNG  /  LOHNBUCHHALTUNG
+504   GÜNNI GEWERKSCHAFT  /  ARBEITNEHMERVERTRETUNG
+489   GÜNTER GRAFIK  /  MEDIENGESTALTUNG
+466   GÜNTHER  /  BRANDSCHUTZ
+528   HARRY HOMEOFFICE  /  FERNARBEIT
+533   HEIKE HOTLINE  /  KUNDENDIENST
+464   HEINZ  /  ELEKTRIKER
+472   HERBERT  /  RENTNER AUF AUSHILFE
+505   HERBERT HUBWAGEN  /  LAGERLOGISTIK
+474   HOLGER  /  BETRIEBSARZT
+452   HORST  /  HAUSMEISTER
+509   HORST HAUSORDNUNG  /  HAUSMEISTER
+536   INES INVENTUR  /  LAGER
+445   INGO  /  IT-SUPPORT
+503   JENNY JAVA  /  SOFTWAREENTWICKLUNG
+471   JENS  /  NETZWERKADMINISTRATOR
+478   JÜRGEN  /  FUHRPARKLEITUNG
+455   KARIN  /  KANTINE
+529   KATJA KANTINE  /  GASTRONOMIE
+443   KERSTIN  /  KUVERTIERUNG
+461   KEVIN  /  DIGITALISIERUNG
+507   KEVIN KABELSALAT  /  IT-AUSHILFE
+441   KLAUS  /  KAFFEE-KLAUS
+498   LISA LASER  /  DRUCKTECHNIK
+530   LOTHAR LAGERBESTAND  /  LOGISTIK
+447   LUTZ  /  LOGISTIK
+468   MANDY  /  EMPFANG
+480   MANFRED  /  ELEKTRONIK
+537   MANFRED MEETING  /  PROJEKTLEITUNG
+483   MARCEL  /  MEDIENGESTALTUNG
+491   MEHMET MOTOR  /  FAHRZEUGTECHNIK
+462   MONIKA  /  SEKRETARIAT
+522   MONIKA MAHNUNG  /  FORDERUNGEN
+479   NICOLE  /  KUNDENSERVICE
+515   NICOLE NACHTSCHICHT  /  NACHTWACHE
+476   NORBERT  /  LAGERVERWALTUNG
+540   NORBERT NEUSTART  /  IT-SUPPORT
+467   OLAF  /  FUHRPARK
+526   OLAF OUTLOOK  /  VERWALTUNG
+494   OLGA ORDNUNG  /  QUALITÄTSMANAGEMENT
+456   PASCAL  /  PRAKTIKUM
+500   PAULA PAUSE  /  PAUSENAUFSICHT
+517   PETER PAPIERSTAU  /  DRUCKERTECHNIK
+459   PETRA  /  PERSONAL
+531   PETRA PASSWORT  /  IT-SICHERHEIT
+451   RALF  /  DEVELOPER
+470   RENATE  /  PERSONALPLANUNG
+446   RITA  /  REINIGUNG
+499   RONNY ROUTER  /  NETZWERKTECHNIK
+523   RÜDIGER RÜCKLÄUFER  /  RETOUREN
+465   SABINE  /  QUALITÄTSKONTROLLE
+539   SABINE SONNENURLAUB  /  VERWALTUNG
+477   SANDRA  /  MARKETING
+510   SANDRA SCANNER  /  POSTEINGANG
+490   SANDRA SICHERHEIT  /  IT-SICHERHEIT
+457   SIGGI  /  WERKSCHUTZ
+484   SILKE  /  CONTROLLING
+444   STEFAN  /  SCHICHTLEITUNG
+524   SUSI SONDERPAUSE  /  PRODUKTION
+501   SVEN SCHREDDER  /  AKTENVERNICHTUNG
+495   TIM TICKET  /  HELPDESK
+538   TINA TARIFVERTRAG  /  BETRIEBSRAT
+442   TORSTEN  /  TECHNIKER
+514   UDO ÜBERSTUNDEN  /  NACHTDIENST
+463   UWE  /  PFÖRTNER
+534   UWE UMLEITUNG  /  TRANSPORT
+518   VANESSA VPN  /  HOMEOFFICE
+497   VIKTOR VIRTUAL  /  VIRTUALISIERUNG
+481   WALTER  /  NACHTWACHE
+525   WERNER WARTUNGSVERTRAG  /  TECHNIK
+469   WOLFGANG  /  ARBEITSSCHUTZ
+486   YVONNE  /  PERSONALENTWICKLUNG
+
+441   KLAUS   /   KAFFEE-KLAUS
+„Erst mal 'nen Kaffee!“
+Werkzeug   Kaffeebecher
+Spezial   Koffein-Sprint
+Finale   KAFFEETSUNAMI!
+Tempo 355   Gewicht 98   Reichweite 89   Erholung 22   Kraft 100
+Meisteraufgabe   Koffein-Sprint trifft 3 Gegner auf einmal · 4 Plätze
+Gegenmittel   SPRINT · SPRINGEN
+
+442   TORSTEN   /   TECHNIKER
+„Läuft doch wieder!“
+Werkzeug   Schraubenschlüssel
+Spezial   Schlüsselwirbel
+Finale   GENERALÜBERHOLUNG!
+Tempo 275   Gewicht 106   Reichweite 82   Erholung 26   Kraft 99
+Meisteraufgabe   5 Angriffe in Folge blocken, ohne Schaden zu nehmen
+Gegenmittel   WIRBEL · ABSTAND
+
+443   KERSTIN   /   KUVERTIERUNG
+„Geht heute noch raus!“
+Werkzeug   Briefe
+Spezial   Brief-Bumerang
+Finale   EXPRESSVERSAND!
+Tempo 375   Gewicht 98   Reichweite 99   Erholung 21   Kraft 106
+Meisteraufgabe   Ein zurückkehrender Spezialbrief erzielt einen K. o.
+Gegenmittel   RÜCKFLUG · BLOCK
+
+444   STEFAN   /   SCHICHTLEITUNG
+„Ich trag das mal ein.“
+Werkzeug   Klemmbrett
+Spezial   Überstunden-Welle
+Finale   SAMSTAGSARBEIT!
+Tempo 310   Gewicht 103   Reichweite 98   Erholung 23   Kraft 100
+Meisteraufgabe   Eine Überstunden-Welle trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   DRUCKWELLE · ROLLE
+
+445   INGO   /   IT-SUPPORT
+„Das war vor dem Update schon so.“
+Werkzeug   Tastatur
+Spezial   Neustart
+Finale   SYSTEMFEHLER!
+Tempo 356   Gewicht 102   Reichweite 102   Erholung 20   Kraft 107
+Meisteraufgabe   Über 150 % Stress erreichen und die Runde gewinnen
+Gegenmittel   STÖRUNG · SPRINGEN
+
+446   RITA   /   REINIGUNG
+„Vorsicht, frisch gewischt!“
+Werkzeug   Wischmopp
+Spezial   Wischsalto
+Finale   GRUNDREINIGUNG!
+Tempo 368   Gewicht 98   Reichweite 96   Erholung 22   Kraft 99
+Meisteraufgabe   Ein Wischsalto trifft 3 Gegner · 4 Plätze
+Gegenmittel   SALTO · SEITWÄRTS
+
+447   LUTZ   /   LOGISTIK
+„Passt noch auf die Palette.“
+Werkzeug   Paket
+Spezial   Paketbogen
+Finale   PALETTENLAWINE!
+Tempo 268   Gewicht 116   Reichweite 85   Erholung 25   Kraft 103
+Meisteraufgabe   Ein Paketbogen trifft einen Gegner in der Luft
+Gegenmittel   PAKETE · LÜCKE
+
+448   BIRGIT   /   BÜRO
+„Ich hab euch alle in CC gesetzt.“
+Werkzeug   Telefon
+Spezial   Rundmail
+Finale   ALLEN ANTWORTEN!
+Tempo 336   Gewicht 106   Reichweite 101   Erholung 21   Kraft 106
+Meisteraufgabe   Eine Rundmail trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   RUNDMAIL · SPRUNG
+
+449   DIETER   /   DRUCKSAAL
+„Wer hat A3 in Fach zwei gelegt?“
+Werkzeug   Toner
+Spezial   Tonerkanone
+Finale   ENDLOSDRUCK!
+Tempo 295   Gewicht 104   Reichweite 91   Erholung 23   Kraft 103
+Meisteraufgabe   Eine Tonersalve trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   FÄCHER · BLOCK
+
+450   ALEX   /   AZUBI
+„Ich hol kurz den WLAN-Schlüssel.“
+Werkzeug   Notizblock
+Spezial   Abtauchen
+Finale   WAR ICH NICHT!
+Tempo 366   Gewicht 97   Reichweite 100   Erholung 22   Kraft 103
+Meisteraufgabe   Block und Abtauchen treffen denselben Gegner in 45 Ticks
+Gegenmittel   SPRUNG · UMDREHEN
+
+451   RALF   /   DEVELOPER
+„Zwei Mäuse. Kein einziger Bug.“
+Werkzeug   Zwei PC-Mäuse
+Spezial   Doppelklick
+Finale   TATARUS!
+Tempo 322   Gewicht 101   Reichweite 91   Erholung 23   Kraft 103
+Meisteraufgabe   Ein Doppelklick trifft auf dem Rückweg mit beiden Mäusen
+Gegenmittel   TATARUS · BLOCK
+
+452   HORST   /   HAUSMEISTER
+„Wasser marsch!“
+Werkzeug   Rohrzange
+Spezial   Rohrbruch
+Finale   LAND UNTER!
+Tempo 291   Gewicht 108   Reichweite 92   Erholung 25   Kraft 103
+Meisteraufgabe   Ein Rohrbruch trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   FLUT · SPRINGEN
+
+453   DAGMAR   /   DATENSCHUTZ
+„Diese Akte war nie hier.“
+Werkzeug   Schredder
+Spezial   DSGVO-Tornado
+Finale   LÖSCHFRIST!
+Tempo 369   Gewicht 96   Reichweite 96   Erholung 21   Kraft 103
+Meisteraufgabe   Ein DSGVO-Tornado trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   SCHREDDER · ABSTAND
+
+454   BERND   /   BETRIEBSRAT
+„Pausen sind verbindlich!“
+Werkzeug   Gesetzbuch
+Spezial   Zwangspause
+Finale   STREIK!
+Tempo 310   Gewicht 107   Reichweite 95   Erholung 24   Kraft 101
+Meisteraufgabe   Blocken und binnen 45 Ticks mit Zwangspause kontern
+Gegenmittel   STREIK · BLOCK
+
+455   KARIN   /   KANTINE
+„Heute mit extra Schärfe.“
+Werkzeug   Pfanne
+Spezial   Currywurst-Regen
+Finale   GROSSKÜCHE!
+Tempo 328   Gewicht 101   Reichweite 97   Erholung 22   Kraft 101
+Meisteraufgabe   Eine Currywurst trifft einen Gegner in der Luft
+Gegenmittel   PFANNE · SPRINGEN
+
+456   PASCAL   /   PRAKTIKUM
+„Soll ich noch mal kopieren?“
+Werkzeug   Kopierer
+Spezial   Fehlerhafte Kopie
+Finale   KOPIERSCHWARM!
+Tempo 384   Gewicht 94   Reichweite 95   Erholung 21   Kraft 106
+Meisteraufgabe   Deine Kopien treffen 2 Gegner · ab 3 Plätzen
+Gegenmittel   KOPIE · SPRINGEN
+
+457   SIGGI   /   WERKSCHUTZ
+„Einmal den Ausweis bitte.“
+Werkzeug   Absperrung
+Spezial   Zutritt verweigert
+Finale   SPERRZONE!
+Tempo 290   Gewicht 107   Reichweite 87   Erholung 24   Kraft 102
+Meisteraufgabe   Nach einem Block binnen 45 Ticks mit Spezial kontern
+Gegenmittel   SPERRZONE · ABSTAND
+
+458   BODO   /   BUCHHALTUNG
+„Das buche ich als Verlust.“
+Werkzeug   Taschenrechner
+Spezial   Kostenexplosion
+Finale   KASSENSTURZ!
+Tempo 351   Gewicht 102   Reichweite 95   Erholung 22   Kraft 102
+Meisteraufgabe   Kostenexplosion bringt ein Ziel auf mindestens 100 %
+Gegenmittel   BILANZ · SPRINGEN
+
+459   PETRA   /   PERSONAL
+„Das kommt in die Akte!“
+Werkzeug   Personalakte
+Spezial   Abmahnungswelle
+Finale   KÜNDIGUNGSWELLE!
+Tempo 352   Gewicht 97   Reichweite 98   Erholung 22   Kraft 104
+Meisteraufgabe   Eine Abmahnung trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   AKTEN · BLOCK
+
+460   FRED   /   TRANSPORT
+„Vorsicht an der Ladekante!“
+Werkzeug   Sackkarre
+Spezial   Expresszustellung
+Finale   EILFRACHT!
+Tempo 294   Gewicht 106   Reichweite 89   Erholung 25   Kraft 102
+Meisteraufgabe   Eine Expressfahrt trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   EXPRESS · SPRINGEN
+
+461   KEVIN   /   DIGITALISIERUNG
+„Manuell war gestern.“
+Werkzeug   Tablet
+Spezial   Automatisierung
+Finale   KI-ÜBERNAHME!
+Tempo 363   Gewicht 94   Reichweite 97   Erholung 21   Kraft 105
+Meisteraufgabe   Eine Drohne trifft den Gegner in der Luft
+Gegenmittel   DROHNEN · BLOCK
+
+462   MONIKA   /   SEKRETARIAT
+„Eine Minute hätte ich noch frei.“
+Werkzeug   Kalender
+Spezial   Terminkollision
+Finale   KALENDER DES GRAUENS!
+Tempo 348   Gewicht 97   Reichweite 95   Erholung 22   Kraft 101
+Meisteraufgabe   Ein Termin trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   KALENDER · BLOCK
+
+463   UWE   /   PFÖRTNER
+„Hier kommt auch der Chef nicht rein!“
+Werkzeug   Schranke
+Spezial   Schrankenhieb
+Finale   ZUTRITT ENDGÜLTIG VERWEIGERT!
+Tempo 287   Gewicht 108   Reichweite 88   Erholung 25   Kraft 103
+Meisteraufgabe   Binnen 45 Ticks nach einem Block mit der Schranke treffen
+Gegenmittel   SCHRANKE · ABSTAND
+
+464   HEINZ   /   ELEKTRIKER
+„Da war doch gar kein Strom drauf!“
+Werkzeug   Zange
+Spezial   Kurzschluss
+Finale   STROMAUSFALL!
+Tempo 316   Gewicht 102   Reichweite 94   Erholung 23   Kraft 102
+Meisteraufgabe   Ein Kurzschluss trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   STROM · SPRUNG
+
+465   SABINE   /   QUALITÄTSKONTROLLE
+„Einwandfrei beanstandet.“
+Werkzeug   Lupe
+Spezial   Reklamation
+Finale   KOMPLETTRETOURE!
+Tempo 354   Gewicht 101   Reichweite 96   Erholung 21   Kraft 104
+Meisteraufgabe   Nach einem Block binnen 45 Ticks reklamieren und treffen
+Gegenmittel   RETOURE · BLOCK
+
+466   GÜNTHER   /   BRANDSCHUTZ
+„Heute löschen wir alles.“
+Werkzeug   Feuerlöscher
+Spezial   Pulverkanone
+Finale   EVAKUIERUNG!
+Tempo 302   Gewicht 105   Reichweite 91   Erholung 24   Kraft 102
+Meisteraufgabe   Eine Pulverladung trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   PULVER · BLOCK
+
+467   OLAF   /   FUHRPARK
+„Der lief schon vorher unrund.“
+Werkzeug   Reifen
+Spezial   Reifenwurf
+Finale   MASSENKARAMBOLAGE!
+Tempo 291   Gewicht 105   Reichweite 90   Erholung 24   Kraft 102
+Meisteraufgabe   Ein Reifen trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   REIFEN · SPRUNG
+
+468   MANDY   /   EMPFANG
+„Haben Sie einen Termin?“
+Werkzeug   Glocke
+Spezial   Besucheransturm
+Finale   TAG DER OFFENEN TÜR!
+Tempo 371   Gewicht 96   Reichweite 97   Erholung 21   Kraft 103
+Meisteraufgabe   Eine Besuchergruppe trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   TÜREN · SPRUNG
+
+469   WOLFGANG   /   ARBEITSSCHUTZ
+„Wo ist Ihre zweite Warnweste?“
+Werkzeug   Leitkegel
+Spezial   Sicherheitskegel
+Finale   GEFÄHRDUNGSBEURTEILUNG!
+Tempo 307   Gewicht 105   Reichweite 93   Erholung 23   Kraft 101
+Meisteraufgabe   Ein Kegel trifft einen Gegner in der Luft
+Gegenmittel   KEGEL · LÜCKE
+
+470   RENATE   /   PERSONALPLANUNG
+„Du kannst doch am Sonntag?“
+Werkzeug   Schichtbuch
+Spezial   Schichttausch
+Finale   ZWANGSWOCHENENDE!
+Tempo 344   Gewicht 100   Reichweite 94   Erholung 22   Kraft 102
+Meisteraufgabe   Innerhalb von 45 Ticks nach dem Block die Schicht tauschen
+Gegenmittel   TAUSCH · BLOCK
+
+471   JENS   /   NETZWERKADMINISTRATOR
+„Ich kann dich pingen!“
+Werkzeug   Router
+Spezial   Paketverlust
+Finale   NETZWERKZUSAMMENBRUCH!
+Tempo 356   Gewicht 96   Reichweite 96   Erholung 21   Kraft 104
+Meisteraufgabe   Paketverlust trifft ein Ziel in der Luft
+Gegenmittel   NETZ · BLOCK
+
+472   HERBERT   /   RENTNER AUF AUSHILFE
+„Das haben wir damals von Hand gemacht.“
+Werkzeug   Stock
+Spezial   Früher war alles besser
+Finale   DIE GUTE ALTE ZEIT!
+Tempo 284   Gewicht 108   Reichweite 92   Erholung 24   Kraft 104
+Meisteraufgabe   Mit Spezial ein Ziel auf mindestens 100 % Stress bringen
+Gegenmittel   FRÜHER · ABSTAND
+
+473   CHAT-BERT   /   FIRMEN-KI
+„Bitte laminieren Sie Ihr Passwort.“
+Werkzeug   Chatfenster
+Spezial   Halluzination
+Finale   DIGITALE TRANSFORMATION!
+Tempo 328   Gewicht 99   Reichweite 94   Erholung 23   Kraft 102
+Meisteraufgabe   Eine Halluzination trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   BITS · BLOCK
+
+474   HOLGER   /   BETRIEBSARZT
+„Einmal tief ausstempeln.“
+Werkzeug   Riesenspritze
+Spezial   Riesenspritze
+Finale   KOLLEKTIVE KRANKSCHREIBUNG!
+Tempo 320   Gewicht 100   Reichweite 93   Erholung 24   Kraft 102
+Meisteraufgabe   Riesenspritze trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   SPRITZE · ABSTAND
+
+475   GABI   /   LOHNBUCHHALTUNG
+„Der Rest ist netto.“
+Werkzeug   Taschenrechner
+Spezial   Taschenrechner
+Finale   GEHALTSKÜRZUNG!
+Tempo 355   Gewicht 95   Reichweite 100   Erholung 22   Kraft 105
+Meisteraufgabe   Taschenrechner trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   ZAHLEN · BLOCK
+
+476   NORBERT   /   LAGERVERWALTUNG
+„Sie fehlen im Bestand.“
+Werkzeug   Inventurscanner
+Spezial   Inventurscanner
+Finale   VOLLSTÄNDIGE INVENTUR!
+Tempo 294   Gewicht 106   Reichweite 95   Erholung 25   Kraft 103
+Meisteraufgabe   Inventurscanner trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   SCAN · DUCKEN
+
+477   SANDRA   /   MARKETING
+„Das geht steil!“
+Werkzeug   Werbebanner
+Spezial   Werbebanner
+Finale   VIRALER WAHNSINN!
+Tempo 371   Gewicht 95   Reichweite 94   Erholung 21   Kraft 104
+Meisteraufgabe   Werbebanner trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   BANNER · ABSTAND
+
+478   JÜRGEN   /   FUHRPARKLEITUNG
+„Winterreifen sind extra.“
+Werkzeug   Radkreuz
+Spezial   Radkreuz
+Finale   DIENSTWAGENLAWINE!
+Tempo 297   Gewicht 108   Reichweite 94   Erholung 24   Kraft 104
+Meisteraufgabe   Radkreuz trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   KREUZ · BLOCK
+
+479   NICOLE   /   KUNDENSERVICE
+„Ihre Position ist 404.“
+Werkzeug   Headset
+Spezial   Headset
+Finale   ENDLOSE WARTESCHLEIFE!
+Tempo 357   Gewicht 99   Reichweite 101   Erholung 20   Kraft 106
+Meisteraufgabe   Headset trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   ECHO · SPRUNG
+
+480   MANFRED   /   ELEKTRONIK
+„Da ist noch Saft drauf!“
+Werkzeug   Lötkolben
+Spezial   Lötkolben
+Finale   ÜBERSPANNUNG!
+Tempo 315   Gewicht 100   Reichweite 88   Erholung 25   Kraft 101
+Meisteraufgabe   Lötkolben trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   FUNKEN · ABSTAND
+
+481   WALTER   /   NACHTWACHE
+„Hab da was gehört.“
+Werkzeug   Taschenlampe
+Spezial   Taschenlampe
+Finale   TOTALE VERDUNKELUNG!
+Tempo 302   Gewicht 102   Reichweite 92   Erholung 23   Kraft 104
+Meisteraufgabe   Taschenlampe trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   LICHT · BLOCK
+
+482   ANKE   /   RECHTSABTEILUNG
+„Hiermit widerspreche ich.“
+Werkzeug   Gesetzbuch
+Spezial   Gesetzbuch
+Finale   EINSTWEILIGE VERFÜGUNG!
+Tempo 343   Gewicht 99   Reichweite 94   Erholung 22   Kraft 103
+Meisteraufgabe   Gesetzbuch trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   URTEIL · ABSTAND
+
+483   MARCEL   /   MEDIENGESTALTUNG
+„Mehr Weißraum bitte.“
+Werkzeug   Grafiktablett
+Spezial   Grafiktablett
+Finale   PIXELKATASTROPHE!
+Tempo 356   Gewicht 94   Reichweite 99   Erholung 22   Kraft 105
+Meisteraufgabe   Grafiktablett trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   PIXEL · BLOCK
+
+484   SILKE   /   CONTROLLING
+„Das war nicht eingeplant.“
+Werkzeug   Excel-Tabelle
+Spezial   Excel-Tabelle
+Finale   BUDGETVERNICHTUNG!
+Tempo 348   Gewicht 97   Reichweite 94   Erholung 22   Kraft 103
+Meisteraufgabe   Excel-Tabelle trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   ZEILEN · SPRUNG
+
+485   DETLEF   /   BETRIEBSFEUERWEHR
+„Wasser marsch, Post zurück!“
+Werkzeug   Feuerwehrschlauch
+Spezial   Feuerwehrschlauch
+Finale   JAHRHUNDERTFLUT!
+Tempo 287   Gewicht 108   Reichweite 89   Erholung 25   Kraft 104
+Meisteraufgabe   Feuerwehrschlauch trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   WASSER · SPRUNG
+
+486   YVONNE   /   PERSONALENTWICKLUNG
+„Fallen ist Wachstum.“
+Werkzeug   Motivationskarten
+Spezial   Motivationskarten
+Finale   ZWANGSTEAMBUILDING!
+Tempo 364   Gewicht 98   Reichweite 99   Erholung 21   Kraft 105
+Meisteraufgabe   Motivationskarten trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   KARTEN · BLOCK
+
+487   FRANK   /   EXTERNER BERATER
+„Dazu habe ich eine Folie.“
+Werkzeug   Präsentationskoffer
+Spezial   Präsentationskoffer
+Finale   800-FOLIEN-PRÄSENTATION!
+Tempo 309   Gewicht 103   Reichweite 93   Erholung 23   Kraft 102
+Meisteraufgabe   Präsentationskoffer trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   FOLIEN · ABSTAND
+
+488   BUG-404   /   ENTLAUFENER PROGRAMMFEHLER
+„Hier war nie ein Fehler.“
+Werkzeug   Fehlerfenster
+Spezial   Fehlerfenster
+Finale   SYSTEMABSTURZ!
+Tempo 347   Gewicht 99   Reichweite 96   Erholung 22   Kraft 104
+Meisteraufgabe   Fehlerfenster trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   FEHLER · BLOCK
+
+489   GÜNTER GRAFIK   /   MEDIENGESTALTUNG
+„Sieht auch in klein gut aus!“
+Werkzeug   Pfadfeder
+Spezial   Vektorexplosion
+Finale   KONTURENKOLLAPS!
+Tempo 352   Gewicht 99   Reichweite 96   Erholung 22   Kraft 103
+Meisteraufgabe   Vektorexplosion trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   VEKTOR · SPRUNG
+
+490   SANDRA SICHERHEIT   /   IT-SICHERHEIT
+„Ihr Antrag auf Zugriff ist eingegangen.“
+Werkzeug   Schutzschild
+Spezial   Digitale Schutzwand
+Finale   QUARANTÄNEZONE!
+Tempo 305   Gewicht 104   Reichweite 92   Erholung 24   Kraft 103
+Meisteraufgabe   Digitale Schutzwand trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   SCHILD · ABSTAND
+
+491   MEHMET MOTOR   /   FAHRZEUGTECHNIK
+„Der Motor war schon warm.“
+Werkzeug   Turbolader
+Spezial   Turbolader
+Finale   VOLLGAS IM PARKHAUS!
+Tempo 308   Gewicht 101   Reichweite 91   Erholung 24   Kraft 103
+Meisteraufgabe   Turbolader trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   TURBO · SPRUNG
+
+492   CLAUDIA CLOUD   /   CLOUD-ADMINISTRATION
+„Heute regnet es Anhänge.“
+Werkzeug   Wolkenstab
+Spezial   Datengewitter
+Finale   WOLKENBRUCH!
+Tempo 358   Gewicht 96   Reichweite 97   Erholung 21   Kraft 104
+Meisteraufgabe   Datengewitter trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   REGEN · ROLLE
+
+493   BENNY BACKUP   /   DATENSICHERUNG
+„Ich hab da noch eine Kopie.“
+Werkzeug   Bandlaufwerk
+Spezial   Wiederherstellung
+Finale   LETZTER SICHERUNGSPUNKT!
+Tempo 334   Gewicht 105   Reichweite 94   Erholung 23   Kraft 102
+Meisteraufgabe   Wiederherstellung trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   KOPIE · BLOCK
+
+494   OLGA ORDNUNG   /   QUALITÄTSMANAGEMENT
+„Das ist drei Millimeter zu lustig.“
+Werkzeug   Messschieber
+Spezial   Normierungsstrahl
+Finale   ISO-KONTROLLE!
+Tempo 328   Gewicht 102   Reichweite 94   Erholung 23   Kraft 103
+Meisteraufgabe   Normierungsstrahl trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   NORM · SPRUNG
+
+495   TIM TICKET   /   HELPDESK
+„Schon aus und wieder eingestempelt?“
+Werkzeug   Ticketspender
+Spezial   Ticketlawine
+Finale   PRIORITÄT ROT!
+Tempo 358   Gewicht 98   Reichweite 98   Erholung 21   Kraft 104
+Meisteraufgabe   Ticketlawine trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   TICKETS · BLOCK
+
+496   FRANZI FINANCE   /   CONTROLLING
+„Für diesen Sprung fehlt der Beleg.“
+Werkzeug   Buchungsschere
+Spezial   Budgetkürzung
+Finale   HAUSHALTSSPERRE!
+Tempo 361   Gewicht 97   Reichweite 96   Erholung 22   Kraft 103
+Meisteraufgabe   Budgetkürzung trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   KÜRZUNG · ABSTAND
+
+497   VIKTOR VIRTUAL   /   VIRTUALISIERUNG
+„Einer von uns ist echt.“
+Werkzeug   Spiegelwürfel
+Spezial   Virtuelle Doppelgänger
+Finale   PARALLELBETRIEB!
+Tempo 344   Gewicht 103   Reichweite 96   Erholung 22   Kraft 103
+Meisteraufgabe   Virtuelle Doppelgänger trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   DOPPEL · SPRUNG
+
+498   LISA LASER   /   DRUCKTECHNIK
+„Toner ist meine zweite Wahl.“
+Werkzeug   Lasermodul
+Spezial   Laserfeuer
+Finale   VIERFARBBLITZ!
+Tempo 365   Gewicht 96   Reichweite 98   Erholung 21   Kraft 105
+Meisteraufgabe   Laserfeuer trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   LASER · DUCKEN
+
+499   RONNY ROUTER   /   NETZWERKTECHNIK
+„Nur noch ein Balken!“
+Werkzeug   Funkrouter
+Spezial   Verbindung unterbrochen
+Finale   FUNKLOCH!
+Tempo 326   Gewicht 106   Reichweite 95   Erholung 23   Kraft 102
+Meisteraufgabe   Verbindung unterbrochen trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   PING · BLOCK
+
+500   PAULA PAUSE   /   PAUSENAUFSICHT
+„Zwei Minuten hast du noch.“
+Werkzeug   Wecker
+Spezial   Zwangserholung
+Finale   SCHICHT IM SCHACHT!
+Tempo 313   Gewicht 103   Reichweite 94   Erholung 24   Kraft 102
+Meisteraufgabe   Zwangserholung trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   PAUSE · ABSTAND
+
+501   SVEN SCHREDDER   /   AKTENVERNICHTUNG
+„Bitte vorher entklammern.“
+Werkzeug   Reißwolf
+Spezial   Papierwirbel
+Finale   KONFETTIKANONE XXL!
+Tempo 296   Gewicht 102   Reichweite 91   Erholung 24   Kraft 103
+Meisteraufgabe   Papierwirbel trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   PAPIER · ROLLE
+
+502   ERWIN ENERGIE   /   GEBÄUDETECHNIK
+„Da ist noch eine Steckdose frei.“
+Werkzeug   Stromzange
+Spezial   Stromüberladung
+Finale   ENERGIEWENDE!
+Tempo 301   Gewicht 101   Reichweite 91   Erholung 24   Kraft 103
+Meisteraufgabe   Stromüberladung trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   STROM · SPRUNG
+
+503   JENNY JAVA   /   SOFTWAREENTWICKLUNG
+„Nur noch eine Iteration.“
+Werkzeug   Java-Tasse
+Spezial   Endlosschleife
+Finale   GARBAGE COLLECTION!
+Tempo 355   Gewicht 102   Reichweite 96   Erholung 22   Kraft 104
+Meisteraufgabe   Endlosschleife trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   LOOP · BLOCK
+
+504   GÜNNI GEWERKSCHAFT   /   ARBEITNEHMERVERTRETUNG
+„Wir machen das gemeinsam!“
+Werkzeug   Streikschild
+Spezial   Generalstreik
+Finale   TARIFRUNDE!
+Tempo 298   Gewicht 103   Reichweite 92   Erholung 24   Kraft 103
+Meisteraufgabe   Generalstreik trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   STREIK · ABSTAND
+
+505   HERBERT HUBWAGEN   /   LAGERLOGISTIK
+„Rückwärts piepst es schöner.“
+Werkzeug   Hubwagen
+Spezial   Gabelstoß
+Finale   PALETTEN-APOKALYPSE!
+Tempo 302   Gewicht 104   Reichweite 90   Erholung 25   Kraft 102
+Meisteraufgabe   Gabelstoß trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   GABEL · SPRUNG
+
+506   GISELA GEHALTSABRECHNUNG   /   LOHNBUCHHALTUNG
+„Bei mir ist sogar der Bonus netto.“
+Werkzeug   Gehaltsstreifen
+Spezial   Abzugsmarke
+Finale   NETTOLOHNVERNICHTER!
+Tempo 352   Gewicht 98   Reichweite 94   Erholung 23   Kraft 102
+Meisteraufgabe   Abzugsmarke trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   ABZUG · BLOCK
+
+507   KEVIN KABELSALAT   /   IT-AUSHILFE
+„Irgendwer hat das Ende eingesteckt.“
+Werkzeug   Patchkabel
+Spezial   Kabelpeitsche
+Finale   KABELBRUCH IM NETZWERK!
+Tempo 352   Gewicht 99   Reichweite 96   Erholung 22   Kraft 103
+Meisteraufgabe   Kabelpeitsche trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   KABEL · ABSTAND
+
+508   BIANCA BRANDSCHUTZ   /   SICHERHEITSDIENST
+„Wer hat das Wasser angezündet?“
+Werkzeug   Löschpistole
+Spezial   Löschsalve
+Finale   KOMPLETT-EVAKUIERUNG!
+Tempo 327   Gewicht 102   Reichweite 93   Erholung 24   Kraft 103
+Meisteraufgabe   Löschsalve trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   SCHAUM · BLOCK
+
+509   HORST HAUSORDNUNG   /   HAUSMEISTER
+„Eine Tür ist auch nur eine Wand mit Griff.“
+Werkzeug   Schlüsselring
+Spezial   Schlüsselring
+Finale   GENERALSCHLÜSSEL DES GRAUENS!
+Tempo 306   Gewicht 104   Reichweite 95   Erholung 23   Kraft 102
+Meisteraufgabe   Schlüsselring trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   SCHLÜSSEL · SPRUNG
+
+510   SANDRA SCANNER   /   POSTEINGANG
+„Einmal stillhalten. Auch innerlich.“
+Werkzeug   Handscanner
+Spezial   Barcodeblitz
+Finale   600-DPI-VERNICHTUNG!
+Tempo 357   Gewicht 99   Reichweite 98   Erholung 21   Kraft 105
+Meisteraufgabe   Barcodeblitz trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   RASTER · BLOCK
+
+511   DETLEF DATENSCHUTZ   /   DATENSCHUTZ
+„Meine Antwort wurde geschwärzt.“
+Werkzeug   Schwarzmarker
+Spezial   Deckbalken
+Finale   VOLLSTÄNDIGE SCHWÄRZUNG!
+Tempo 329   Gewicht 102   Reichweite 96   Erholung 22   Kraft 104
+Meisteraufgabe   Deckbalken trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   BALKEN · ABSTAND
+
+512   ANDREA ABMAHNUNG   /   PERSONALABTEILUNG
+„Ich habe dir das dreifach gesagt.“
+Werkzeug   Abmahnungsmappe
+Spezial   Roter Brief
+Finale   FRISTLOSE KÜNDIGUNG!
+Tempo 335   Gewicht 99   Reichweite 95   Erholung 22   Kraft 104
+Meisteraufgabe   Roter Brief trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   BRIEF · BLOCK
+
+513   FRANK FEIERABEND   /   STAMMBELEGSCHAFT
+„Die Tür war schon offen, Chef.“
+Werkzeug   Stechkarte
+Spezial   Fluchttür
+Finale   FREITAG 13 UHR!
+Tempo 364   Gewicht 99   Reichweite 92   Erholung 24   Kraft 103
+Meisteraufgabe   Fluchttür trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   UHR · ABSTAND
+
+514   UDO ÜBERSTUNDEN   /   NACHTDIENST
+„Ich bin morgen schon seit gestern da.“
+Werkzeug   Zeitstempel
+Spezial   Spätstempel
+Finale   UNENDLICHE NACHTSCHICHT!
+Tempo 301   Gewicht 105   Reichweite 99   Erholung 23   Kraft 103
+Meisteraufgabe   Spätstempel trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   STEMPEL · ROLLE
+
+515   NICOLE NACHTSCHICHT   /   NACHTWACHE
+„Wer den Mond weckt, macht Frühdienst.“
+Werkzeug   Mondlaterne
+Spezial   Mondsichel
+Finale   MONDFINSTERNIS!
+Tempo 353   Gewicht 101   Reichweite 99   Erholung 21   Kraft 105
+Meisteraufgabe   Mondsichel trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   MOND · SPRUNG
+
+516   EDGAR EXCEL   /   CONTROLLING
+„Wer hat die Summe alphabetisch sortiert?“
+Werkzeug   Rechenblatt
+Spezial   Zellensperre
+Finale   PIVOT-TABELLE DES TODES!
+Tempo 317   Gewicht 102   Reichweite 94   Erholung 22   Kraft 104
+Meisteraufgabe   Zellensperre trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   ZELLEN · ABSTAND
+
+517   PETER PAPIERSTAU   /   DRUCKERTECHNIK
+„Das ist kein Stau, das ist eine Schlange.“
+Werkzeug   Walzenkassette
+Spezial   Blattauswurf
+Finale   10.000 BLATT A4!
+Tempo 331   Gewicht 102   Reichweite 93   Erholung 23   Kraft 102
+Meisteraufgabe   Blattauswurf trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   PAPIER · ROLLE
+
+518   VANESSA VPN   /   HOMEOFFICE
+„Ich war kurz in der Küche. In Kanada.“
+Werkzeug   WLAN-Antenne
+Spezial   Tunnelwechsel
+Finale   VERBINDUNG GETRENNT!
+Tempo 358   Gewicht 100   Reichweite 98   Erholung 21   Kraft 104
+Meisteraufgabe   Tunnelwechsel trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   TUNNEL · SPRUNG
+
+519   GINA GEWERKSCHAFT   /   TARIFKOMMISSION
+„Erst abstimmen, dann ausstempeln.“
+Werkzeug   Megafon
+Spezial   Trillerpfeife
+Finale   BUNDESWEITER STREIK!
+Tempo 311   Gewicht 102   Reichweite 92   Erholung 24   Kraft 102
+Meisteraufgabe   Trillerpfeife trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   PFIFF · ABSTAND
+
+520   DR. BUG   /   FEHLGESCHLAGENES EXPERIMENT
+„Ich bin ein dokumentiertes Verhalten.“
+Werkzeug   Glitchkolben
+Spezial   Ausnahmefehler
+Finale   UNBEHANDELTE AUSNAHME!
+Tempo 337   Gewicht 100   Reichweite 96   Erholung 22   Kraft 103
+Meisteraufgabe   Ausnahmefehler trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   FEHLER · BLOCK
+
+521   BERND BETRIEBSBLIND   /   QUALITÄTSKONTROLLE
+„Abgenommen, ohne hinzusehen.“
+Werkzeug   Prüflupe
+Spezial   Blinder Fleck
+Finale   DAS HABE ICH NOCH NIE GESEHEN!
+Tempo 316   Gewicht 98   Reichweite 92   Erholung 22   Kraft 102
+Meisteraufgabe   Blinder Fleck trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   LUPE · SPRUNG
+
+522   MONIKA MAHNUNG   /   FORDERUNGEN
+„Ich zähle bis Verzug.“
+Werkzeug   Säumnisuhr
+Spezial   Zahlungsziel
+Finale   LETZTE ZAHLUNGSAUFFORDERUNG!
+Tempo 337   Gewicht 101   Reichweite 95   Erholung 23   Kraft 104
+Meisteraufgabe   Zahlungsziel trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   BELEG · BLOCK
+
+523   RÜDIGER RÜCKLÄUFER   /   RETOUREN
+„Empfänger leider anwesend.“
+Werkzeug   Kleberolle
+Spezial   Umkehretikett
+Finale   ALLES ZURÜCK ZUM ABSENDER!
+Tempo 318   Gewicht 104   Reichweite 98   Erholung 24   Kraft 103
+Meisteraufgabe   Umkehretikett trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   RETOURE · SPRUNG
+
+524   SUSI SONDERPAUSE   /   PRODUKTION
+„Die Arbeit kann noch kurz warten.“
+Werkzeug   Gong
+Spezial   Pausengong
+Finale   BEZAHLTE ZEITREISE!
+Tempo 339   Gewicht 99   Reichweite 94   Erholung 22   Kraft 102
+Meisteraufgabe   Pausengong trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   GONG · ABSTAND
+
+525   WERNER WARTUNGSVERTRAG   /   TECHNIK
+„Ersatzteile sind leider Verschleißteile.“
+Werkzeug   Werkzeugkasten
+Spezial   Serviceklappe
+Finale   GARANTIE ABGELAUFEN!
+Tempo 320   Gewicht 102   Reichweite 97   Erholung 23   Kraft 104
+Meisteraufgabe   Serviceklappe trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   SCHRAUBEN · BLOCK
+
+526   OLAF OUTLOOK   /   VERWALTUNG
+„Bitte den Empfang der Bestätigung bestätigen.“
+Werkzeug   Mailserver
+Spezial   Terminserie
+Finale   40 MILLIONEN E-MAILS!
+Tempo 341   Gewicht 105   Reichweite 93   Erholung 24   Kraft 103
+Meisteraufgabe   Terminserie trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   POSTFACH · ROLLE
+
+527   ERIKA ESKALATION   /   MANAGEMENT
+„Ich überspringe mal drei Instanzen.“
+Werkzeug   Sprechrohr
+Spezial   Dienstweg
+Finale   ICH HOLE MEINEN VORGESETZTEN!
+Tempo 322   Gewicht 100   Reichweite 96   Erholung 22   Kraft 102
+Meisteraufgabe   Dienstweg trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   PFEIL · SPRUNG
+
+528   HARRY HOMEOFFICE   /   FERNARBEIT
+„Ich sehe euch. Hört ihr mich?“
+Werkzeug   Webcam
+Spezial   Videokachel
+Finale   VERBINDUNG UNTERBROCHEN!
+Tempo 343   Gewicht 103   Reichweite 92   Erholung 23   Kraft 104
+Meisteraufgabe   Videokachel trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   FENSTER · BLOCK
+
+529   KATJA KANTINE   /   GASTRONOMIE
+„Salat ist nur Deko.“
+Werkzeug   Kochkelle
+Spezial   Speiseplan
+Finale   SCHNITZEL-TSUNAMI!
+Tempo 324   Gewicht 98   Reichweite 95   Erholung 24   Kraft 103
+Meisteraufgabe   Speiseplan trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   PFANNE · SPRUNG
+
+530   LOTHAR LAGERBESTAND   /   LOGISTIK
+„Hier steht doch noch eins.“
+Werkzeug   Kistenstapel
+Spezial   Hochregal
+Finale   INVENTUR DES TODES!
+Tempo 345   Gewicht 101   Reichweite 98   Erholung 22   Kraft 102
+Meisteraufgabe   Hochregal trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   KISTE · ROLLE
+
+531   PETRA PASSWORT   /   IT-SICHERHEIT
+„Bitte Ihr Lieblingspasswort vergessen.“
+Werkzeug   Vorhängeschloss
+Spezial   Sperrcode
+Finale   PASSWORT GESTERN ABGELAUFEN!
+Tempo 326   Gewicht 104   Reichweite 94   Erholung 23   Kraft 104
+Meisteraufgabe   Sperrcode trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   SCHLOSS · BLOCK
+
+532   BODO BLAUMACHER   /   PERSONAL
+„Die Bescheinigung ist unterwegs.“
+Werkzeug   Fieberthermometer
+Spezial   Freistellung
+Finale   UNBEFRISTETE KRANKHEIT!
+Tempo 347   Gewicht 99   Reichweite 97   Erholung 24   Kraft 103
+Meisteraufgabe   Freistellung trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   BETT · SPRUNG
+
+533   HEIKE HOTLINE   /   KUNDENDIENST
+„Ihre Wartezeit beträgt ein Quartal.“
+Werkzeug   Telefonhörer
+Spezial   Rückrufschleife
+Finale   EWIGE WARTESCHLEIFE!
+Tempo 328   Gewicht 102   Reichweite 93   Erholung 22   Kraft 102
+Meisteraufgabe   Rückrufschleife trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   SCHALL · BLOCK
+
+534   UWE UMLEITUNG   /   TRANSPORT
+„Der kürzeste Weg ist gesperrt.“
+Werkzeug   Umleitungsschild
+Spezial   Einbahnstraße
+Finale   VOLLSTÄNDIGE STRASSENSPERRUNG!
+Tempo 349   Gewicht 105   Reichweite 96   Erholung 23   Kraft 104
+Meisteraufgabe   Einbahnstraße trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   SCHRANKE · SPRUNG
+
+535   GERD GLEITZEIT   /   ZEITERFASSUNG
+„Ich war morgen schon hier.“
+Werkzeug   Stempeluhr
+Spezial   Minutensprung
+Finale   FREITAG AM MONTAG!
+Tempo 330   Gewicht 100   Reichweite 92   Erholung 24   Kraft 103
+Meisteraufgabe   Minutensprung trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   ZEIGER · ROLLE
+
+536   INES INVENTUR   /   LAGER
+„Eins fehlt. Wer von euch war das?“
+Werkzeug   Zählbrett
+Spezial   Zählmarke
+Finale   FEHLBESTAND!
+Tempo 351   Gewicht 103   Reichweite 95   Erholung 22   Kraft 102
+Meisteraufgabe   Zählmarke trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   ZAHLEN · BLOCK
+
+537   MANFRED MEETING   /   PROJEKTLEITUNG
+„Ich habe nur noch 98 Punkte.“
+Werkzeug   Projektor
+Spezial   Folienschlacht
+Finale   ENDLOSE PRÄSENTATION!
+Tempo 332   Gewicht 98   Reichweite 98   Erholung 23   Kraft 104
+Meisteraufgabe   Folienschlacht trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   FOLIEN · SPRUNG
+
+538   TINA TARIFVERTRAG   /   BETRIEBSRAT
+„Es wird nachverhandelt.“
+Werkzeug   Tariffahne
+Spezial   Verhandlungsrunde
+Finale   BEZAHLTER GENERALSTREIK!
+Tempo 353   Gewicht 101   Reichweite 94   Erholung 24   Kraft 103
+Meisteraufgabe   Verhandlungsrunde trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   FAHNE · ABSTAND
+
+539   SABINE SONNENURLAUB   /   VERWALTUNG
+„Der nächste Flieger wartet nicht.“
+Werkzeug   Sonnenschirm
+Spezial   Sonnenstich
+Finale   SECHS WOCHEN ABWESENHEIT!
+Tempo 334   Gewicht 104   Reichweite 97   Erholung 22   Kraft 102
+Meisteraufgabe   Sonnenstich trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   SONNE · BLOCK
+
+540   NORBERT NEUSTART   /   IT-SUPPORT
+„War die Steckdose eingeschaltet?“
+Werkzeug   Ein-Aus-Schalter
+Spezial   Resetknopf
+Finale   AUS- UND WIEDER EINGESCHALTET!
+Tempo 355   Gewicht 99   Reichweite 93   Erholung 23   Kraft 104
+Meisteraufgabe   Resetknopf trifft 2 Gegner · ab 3 Plätzen
+Gegenmittel   RESET · SPRUNG
+
+SPIELMODI
+
+  1   Feierabend   /   Der letzte Platz mit Leben gewinnt.   /   S. 20
+  2   Zeitvertrag   /   K. o. gibt +1, Rausfliegen −1. Die meisten Punkte gewinnen.   /   S. 20
+  3   Schichtduell   /   P1 und P3 gegen P2 und P4. Eigene Leute sind sicher.   /   S. 20
+  4   Portojagd   /   Sammle Marken. Wer rausfliegt, verliert die Hälfte.   /   S. 20
+  5   Einarbeitung   /   P1 trainiert am Dummy. T wechselt die KI, I ruft Gegenstände.   /   S. 21
+  6   Express-Check   /   P1 trifft zehn Zielbriefe, bevor die Uhr abläuft.   /   S. 21
+  7   Chefvisite   /   Alle aktiven Plätze gegen den Produktionsleiter. Trefft den Stuhl!   /   S. 23
+  8   Karriere   /   P1 besteht fünf Einsätze und stellt sich dann dem Chef.   /   S. 22
+  9   Dauerschicht   /   P1 gegen immer neue Kollegen. Wie viele schaffst du?   /   S. 21
+ 10   Firmenpokal   /   Gewinne jedes Duell bis zur Pokalübergabe.   /   S. 42
+ 11   Nachtschicht   /   Gemeinsam durch die Wellen. Jeder fünfte Gegner ist ein Boss.   /   S. 42
+ 12   Chef für einen Tag   /   K. o. gegen den Chef übernimmt den Stuhl. Sammle Amtszeit!   /   S. 44
+ 13   Paket-Raubzug   /   Bring das Paket zum gleichfarbigen Tor deines Teams.   /   S. 43
+ 14   Der Saboteur   /   Aktiviert die Schalter und entlarvt den Saboteur!   /   S. 44
+ 15   Büro-Fußball   /   Schießt den Papierball ins gegnerische Tor.   /   S. 43
+ 16   Schichtroulette   /   Alle 30 Sekunden wechseln Kräfte und Figuren.   /   S. 44
+ 17   Kollegen-Kombo   /   Block und Ladeschlag zusammen lösen den Teamangriff aus.   /   S. 43
+ 18   Chaos-Sandbox   /   Legt Größe, Tempo, Kraft und Ereignisse selbst fest.   /   S. 45
+ 19   Operation Feierabend   /   Befreit die Firma aus den Fängen von P.O.S.T.!   /   S. 41
+ 20   Zombie-Nachtschicht   /   Überlebt gemeinsam bis zum Morgen!   /   S. 59
+ 21   Wer hat den Kaffee geklaut?   /   Sichert Spuren, befragt Zeugen und stellt den Dieb.   /   S. 59
+ 22   König der Kantine   /   Besetzt die wandernde Zone ohne Konkurrenz.   /   S. 60
+ 23   Das letzte Paket   /   Gebt das Paket vor der Explosion weiter!   /   S. 60
+ 24   Würfelwahnsinn   /   Alle 20 Sekunden würfelt das Büro die Regeln neu.   /   S. 61
+ 25   Gabelstapler-Rennen   /   Drei Runden bis zur Auslieferung!   /   S. 61
+ 26   Verteidigt die Kantine!   /   Baut Anlagen und beschützt das Mittagsbuffet.   /   S. 62
+ 27   Boss-Rush   /   Alle Bosse mit einem Vorrat an Leben.   /   S. 62
+ 28   Präzisionsschicht   /   Trefft zehn bewegliche Ziele auf Zeit.   /   S. 63
+ 29   Bürostuhl-Battle-Royale   /   16 Stühle, eine schrumpfende Arena. Bleibt im Kreis!   /   S. 63
+ 30   Feierabend-Royale   /   32 Kollegen wollen das freie Wochenende. Wer bleibt übrig?   /   S. 90
+ 31   Der Maulwurf   /   Finde den Verräter, bevor der Betrieb zusammenbricht.   /   S. 91
+ 32   Büro-Horror   /   Entkomme der Firma bei Nacht.   /   S. 92
+ 33   Paket-Bowling   /   Wirf die Kollegen durch die Pakete.   /   S. 93
+ 34   Chef gegen alle   /   Die Belegschaft gegen den Chef!   /   S. 94
+ 35   Boden ist Kaffee   /   Rette dich vor dem heißen Kaffee!   /   S. 95
+ 36   Schichtüberleben   /   Überlebe die Wellen und wähle Verstärkungen.   /   S. 96
+ 37   Zeitreise   /   Besiege dein früheres Ich.   /   S. 97
+ 38   Maschinenaufstand   /   Verteidige den Betrieb gegen die Maschinen.   /   S. 98
+ 39   Betriebsolympiade   /   Zehn Disziplinen, eine Medaille.   /   S. 99
+ 40   Verstecken   /   Tarne dich als Bürogegenstand.   /   S. 100
+ 41   Kaffee-Kartell   /   Kontrolliere die Kaffeeversorgung.   /   S. 101
+ 42   Paket-Pong   /   Schick das Paket zurück!   /   S. 102
+ 43   Weltraumschicht   /   Kämpfe in Schwerelosigkeit.   /   S. 103
+ 44   Der letzte Azubi   /   Überlebe als Azubi gegen alle!   /   S. 104
+ 45   Der große Betriebsausflug   /   Repariert den Bus, sammelt Kollegen und rettet den Ausflug!   /   S. 126
+ 46   Kündigungs-Royale   /   64 Bewerber. Ein Vertrag. Bleib bis zum Schluss im Kreis!   /   S. 127
+ 47   Capture the Coffee   /   Klaut den Kaffee der Gegenseite und bringt ihn nach Hause.   /   S. 128
+ 48   Der verrückte Paketdienst   /   Fangt Pakete ab und stellt sie am richtigen Tor zu!   /   S. 129
+ 49   Büroimperium   /   Baut eure Abteilung aus und entscheidet die nächste Investition.   /   S. 130
+ 50   Die letzte Kaffeebohne   /   Behaltet die Bohne insgesamt 60 Sekunden lang.   /   S. 131
+ 51   Geisterschicht   /   Geister können die Maschinen der Halle bedienen.   /   S. 132
+ 52   Die große Inventur   /   Zählt die Pakete, sortiert sie und sabotiert fremde Regale.   /   S. 133
+ 53   Büro-Kart-Rennen   /   Wählt ein Fahrzeug und fahrt drei Runden durch das Lager.   /   S. 134
+ 54   Der Boden verschwindet   /   Nach jedem Schritt bricht ein Stück Boden weg.   /   S. 135
+ 55   Chef gegen Betriebsrat   /   Der Chef kürzt Pausen, der Betriebsrat ruft zum Streik auf.   /   S. 136
+ 56   Entwickler gegen Bugs   /   Besiegt mit Ralf die Fehler im Quellcode.   /   S. 137
+ 57   Infektion – Montagvirus   /   Der Montagvirus breitet sich durch Berührung aus. Haltet Abstand!   /   S. 138
+ 58   Büro-Golf   /   Bringt euer Paket mit wenigen Schlägen ins Ziel.   /   S. 139
+ 59   Das perfekte Team   /   Das Netzwerkkabel hält euer Team zusammen.   /   S. 140
+ 60   Unsichtbare Kollegen   /   Verfolgt eure Gegner an Geräuschen und Fußspuren.   /   S. 141
+ 61   Zeitlupe-Chaos   /   Jeder Treffer verlangsamt kurz die Zeit.   /   S. 142
+ 62   Maschinenführer   /   Steuert Kampfmaschinen und zerstört die gegnerische Flotte.   /   S. 143
+ 63   Die längste Nachtschicht   /   Erkundet gemeinsam immer neue Räume und verbessert die Ausrüstung.   /   S. 144
+ 64   Der große Firmenkrieg   /   Erobert die Firmenkarte Abteilung für Abteilung.   /   S. 145
+ 65   Allen antworten   /   Schlagt Mails zurück, bevor Kopien das Postfach füllen!   /   S. 165
+ 66   Der große Firmenumzug   /   Trage Möbel aus dem Lager zur markierten Tür. Treffer werfen sie ab.   /   S. 166
+ 67   Betriebsrat gegen Chefetage   /   Erobert gemeinsam die drei Verhandlungstische!   /   S. 167
+ 68   Montagswahnsinn   /   Sammelt Kaffee. Jede Tasse ändert die Steuerung!   /   S. 168
+ 69   Homeoffice-Hölle   /   Bleibe in der Videokonferenz und starte den Router bei Störungen neu.   /   S. 169
+ 70   Die letzte Toilettenpapierrolle   /   Rollt die letzte Rolle bis zu eurer Kabine!   /   S. 170
+ 71   Paket-Stapelduell   /   Fangt die Pakete. Schickt volle Reihen in die anderen Lager!   /   S. 171
+ 72   Schichtmanager   /   Ordnet die Belegschaft den richtigen Arbeitsstationen zu!   /   S. 172
+ 73   Der Boden ist frisch gewischt   /   Weicht Ritas Maschine aus. Saubere Schuhe sammeln Punkte.   /   S. 173
+ 74   Büro-Diebstahl   /   Stehlt Büromaterial und meidet den Wachkegel.   /   S. 174
+ 75   Das perfekte Bewerbungsgespräch   /   Beantwortet die Fragen am richtigen Pult.   /   S. 175
+ 76   Kaffee-Braumeister   /   Mischt drei Zutaten. Der richtige Kaffee explodiert!   /   S. 176
+ 77   Die geheime Weihnachtsfeier   /   Öffnet Geschenke mit einem Schlag im Takt.   /   S. 177
+ 78   Doppelgänger   /   Gleiche Figur, gleiche Chancen. Wer überlebt?   /   S. 178
+ 79   Chef, ich bin krank!   /   Schleicht euch mit einem Attest am Chef vorbei!   /   S. 179
+ 80   Ralf gegen den Rest der Welt   /   Ein Entwickler mit zwei Mäusen gegen die ganze Belegschaft!   /   S. 180
+ 81   Feierabend-Royale   /   Stempelt nach drei Aufträgen zuerst am Tor aus.   /   S. 376
+ 82   Der Boden ist Kaffee   /   Überlebt die steigende Kaffeeflut auf den Stegen!   /   S. 377
+ 83   Betriebsrat Undercover   /   Sichert die Akten. Der Maulwurf will sie vernichten.   /   S. 378
+ 84   Die letzte Steckdose   /   Haltet die Stromquelle für euer Team.   /   S. 379
+ 85   Druckerführerschein   /   Repariert den blinkenden Drucker mit einem Schlag.   /   S. 380
+ 86   Kantinenschlacht   /   Schleudert Essen auf Gegner und sammelt Treffer.   /   S. 381
+ 87   Aktenzeichen XY   /   Findet das verschollene Paket mit der passenden Nummer.   /   S. 382
+ 88   Der Chef kommt!   /   Arbeitet mit Angriff. Bei Kontrolle sofort blocken!   /   S. 383
+ 89   Feierabendverkehr   /   Überquert im Dienstwagen die Kontrollpunkte.   /   S. 384
+ 90   Büro-Olympiade   /   Zwölf Sportarten oder zehn Disziplinen im Zehnkampf.   /   S. 385
+ 91   Gehaltsverhandlung   /   Sammelt Argumente und löst sie am Pult ein.   /   S. 386
+ 92   Die letzte Gehaltserhöhung   /   Haltet die goldene Beförderungsmappe!   /   S. 387
+ 93   Paket-Stapelchaos   /   Balanciert die Ladung auf eurem Paketstapel.   /   S. 388
+ 94   IT-Notdienst   /   Schaltet zusammen die überhitzten Server ab.   /   S. 389
+ 95   Montagsschleife   /   60 Sekunden. Übertrefft die erste Schicht im zweiten Durchlauf.   /   S. 390
+ 96   Die große Evakuierung   /   Führt alle Kollegen gemeinsam zum Ausgang.   /   S. 391
+ 97   TATARUS-Arena   /   Duell mit individuellen Reaktionen der lokalen KI.   /   S. 392
+ 98   Ralfs Experimente   /   Alle 15 Sekunden wechseln die Naturgesetze.   /   S. 393
+ 99   100-Mitarbeiter-Eskalation   /   100 Rollen, ein K.-o.-Turnier. Gewinnt eure Duelle!   /   S. 394
+100   Der letzte Arbeitstag   /   Erfüllt die Aufträge der Schicht ohne Beschwerde.   /   S. 395
+
+ARENEN
+
+  1   Kuvertierhalle   /   Richtungswechsel am Band   /   S. 17
+  2   Pausenraum   /   Kaffeetische auf Rollen   /   S. 17
+  3   Servernacht   /   Datenlift in Bewegung   /   S. 17
+  4   Laderampe   /   Achtung, Seitenwind!   /   S. 18
+  5   Drucksaal   /   Papierwalzen im Eilgang   /   S. 18
+  6   Direktion   /   Konferenztisch mit Aussicht   /   S. 18
+  7   Werkstatt   /   Deine eigene Bühne   /   S. 24
+  8   Großraumbüro   /   Vorsicht, freie Bürostühle!   /   S. 49
+  9   Kantine   /   Achtung, Fettflecken!   /   S. 49
+ 10   Parkplatz   /   Querender Lieferverkehr   /   S. 49
+ 11   Dachterrasse   /   Wind und Blitzschlag   /   S. 49
+ 12   Personalabteilung   /   Akten fallen von oben   /   S. 49
+ 13   Aufzug   /   Die Etagen wechseln   /   S. 49
+ 14   Förderbandzentrum   /   Gegenläufige Bänder   /   S. 49
+ 15   Weihnachtsfeier   /   Tanzflächen mit Bass   /   S. 49
+ 16   Homeoffice   /   Die Katze streift durchs Bild   /   S. 49
+ 17   TATARUS-Labor   /   Die Schwerkraft pulsiert   /   S. 49
+ 18   Serverfarm   /   Server überhitzen   /   S. 49
+ 19   Geschäftsführung   /   Der Schreibtisch fährt hoch   /   S. 49
+ 20   Tiefgarage   /   Spring über die Schranken   /   S. 67
+ 21   Paketzentrum   /   Pakete aus der Rutsche   /   S. 67
+ 22   Raucherpause   /   Schirme im Sturm   /   S. 67
+ 23   Betriebsfest   /   Konfetti und Bass   /   S. 67
+ 24   Weihnachtsmarkt   /   Eis auf den Dächern   /   S. 67
+ 25   Rechenzentrum   /   Ausfall der Klimaanlage   /   S. 67
+ 26   Lohnbuchhaltung   /   Die Ablage stürzt ein   /   S. 67
+ 27   Baustelle   /   Achtung, Abrissbirne   /   S. 67
+ 28   Forschungsreaktor   /   Das Feld kehrt sich um   /   S. 67
+ 29   Feierabendexpress   /   Duck dich vor dem Tunnel   /   S. 67
+ 30   Flughafenfrachtzentrum   /   Turbinen ziehen dich mit   /   S. 109
+ 31   Rechenzentrum unter Wasser   /   Das Wasser steigt   /   S. 109
+ 32   Kantinenküche   /   Vorsicht vor den Herdplatten   /   S. 109
+ 33   Hochregallager   /   Die Regale stürzen ein   /   S. 110
+ 34   Firmenfitnessstudio   /   Vorsicht, freie Gewichte   /   S. 110
+ 35   Betriebsratssitzung   /   Stimme mit deiner Position ab   /   S. 110
+ 36   Weihnachtsfeier 2.0   /   Geschenke mit Zündschnur   /   S. 111
+ 37   KR Compiler IDE   /   Zeilen werden neu kompiliert   /   S. 111
+ 38   TATARUS-Dimension   /   Die Physik wechselt   /   S. 111
+ 39   Digitalisierungslabor   /   Digitalisierung läuft   /   S. 112
+ 40   Paketfrachter   /   Sichere die Container   /   S. 112
+ 41   Die letzte Haltestelle   /   Der Bus bremst abrupt   /   S. 112
+ 42   Flughafen-Rollfeld   /   Weiche dem Düsenstrahl aus   /   S. 150
+ 43   Verlassene Fabrik   /   Der Mittelsteg bricht   /   S. 150
+ 44   Paket-Unterwelt   /   Die Röhre wechselt die Seite   /   S. 150
+ 45   Supermarkt nach Feierabend   /   Spring über die Einkaufswagen   /   S. 151
+ 46   Ralfs Entwicklerbüro   /   Monitore verstellen die Bühne   /   S. 151
+ 47   Mondstation E-POST   /   Schwerelos durch die Kuppel   /   S. 151
+ 48   Vulkanisches Rechenzentrum   /   Die Kühlung versagt   /   S. 152
+ 49   Firmenhotel   /   Die Zimmer fahren Aufzug   /   S. 152
+ 50   Weihnachtsmarkt XXL   /   Fang die Raketenpäckchen   /   S. 152
+ 51   Schwimmendes Logistikzentrum   /   Die Flut kommt zurück   /   S. 153
+ 52   Bahnhof um Mitternacht   /   Schnellzug auf Gleis drei   /   S. 153
+ 53   KI-Datenwelt   /   Die KI baut neue Stege   /   S. 153
+ 54   Die Paket-Achterbahn   /   Achtung, Steilkurve   /   S. 154
+ 55   Das Firmenmuseum   /   Die Exponate erwachen   /   S. 154
+ 56   TATARUS – Kernwelt   /   Der Kern faltet den Raum   /   S. 154
+ 57   Postausgang   /   Briefe steigen aus den Rohren   /   S. 197
+ 58   Umzugsrampe   /   Die Aufzüge bewegen sich gegenläufig   /   S. 198
+ 59   Tarifrunde   /   Streit bläst alle nach außen   /   S. 199
+ 60   Kaffeerösterei   /   Heiße Luft hebt dich an   /   S. 200
+ 61   Videokonferenz   /   Fenster rutschen hin und her   /   S. 201
+ 62   Waschsalon   /   Die Trommel schleudert dich weiter   /   S. 202
+ 63   Paketpyramide   /   Oben triffst du auf Paketregen   /   S. 203
+ 64   Schichtleitstand   /   Der Steg dreht sich im Kreis   /   S. 204
+ 65   Reinigungslabor   /   Rutschgefahr in der Mitte   /   S. 205
+ 66   Tresorraum   /   Alarm bei der roten Säule   /   S. 206
+ 67   Bewerberzimmer   /   Die Pulte federn   /   S. 207
+ 68   Rohkaffeehafen   /   Starker Seitenwind   /   S. 208
+ 69   Winterball   /   Sterne fallen aufs Parkett   /   S. 209
+ 70   Spiegelkabinett   /   Die Stege bewegen sich spiegelverkehrt   /   S. 210
+ 71   Wartezimmer   /   Behandlung in der Mitte   /   S. 211
+ 72   Dark Ralfs Büro   /   Die Mäuse schießen quer   /   S. 212
+ 73   AURELIS • Lichtkammer   /   Lichtbögen wechseln die Seite   /   S. 213
+ 74   MYCELIA • Wurzelwald   /   Wurzeln wachsen aus dem Boden   /   S. 214
+ 75   Roboterwerk   /   Greifer werfen Pakete hoch   /   S. 215
+ 76   Multicore • Verteiler   /   Die Kerne pulsieren   /   S. 216
+ 77   Montagsmetro   /   Durchfahrt im Erdgeschoss   /   S. 217
+ 78   Küstenfiliale   /   Brandung trägt dich nach oben   /   S. 218
+ 79   Konzernruine   /   Die Galerie sinkt ab   /   S. 219
+ 80   Parallelfirma   /   Die Welt klappt zusammen   /   S. 220
+ 81   Stechuhr-Halle   /   Bei Schichtende schwingt das Pendel   /   S. 271
+ 82   Kaffeekessel   /   Dampf aus der mittleren Düse   /   S. 272
+ 83   Abstimmungssaal   /   Die Rednerpulte sinken nacheinander   /   S. 273
+ 84   Stromspeicher   /   Spannungsstöße im linken Feld   /   S. 274
+ 85   Druckerei-West   /   Papierflieger kreuzen die Halle   /   S. 275
+ 86   Großküche   /   Suppenkellen schleudern nach oben   /   S. 276
+ 87   Postmuseum   /   Der Paketlift pendelt diagonal   /   S. 277
+ 88   Chefbalkon   /   Der Scheinwerfer lässt dich erstarren   /   S. 278
+ 89   Feierabendstau   /   Der Gegenverkehr rollt von rechts   /   S. 279
+ 90   Firmentribüne   /   Das Publikum wirft Bonbons   /   S. 280
+ 91   Verhandlungsraum   /   Der Tisch zieht sich zur Mitte zusammen   /   S. 281
+ 92   Goldkammer   /   Die goldene Mitte lädt das Finale   /   S. 282
+ 93   Stapellager   /   Stapler verschieben die Stege   /   S. 283
+ 94   Server-Katakomben   /   Kühlung drückt nach unten   /   S. 284
+ 95   Chronos-Archiv   /   Rücklauf auf den äußeren Stegen   /   S. 285
+ 96   Sammelplatz   /   Die Sirene stößt alle nach außen   /   S. 286
+ 97   Synapsenstadt   /   Impulse kreuzen die Bühne   /   S. 287
+ 98   Antigravitationslabor   /   Der Hochsprung lädt dich auf   /   S. 288
+ 99   Hundertwasser-Arena   /   Die Seiten wechseln die Höhe   /   S. 289
+100   Terminal Dienstag   /   Bei Mitternacht beginnt ein Sternenschauer   /   S. 290
+
+CAMPUSORTE
+
+  1   Empfangshalle   /   Besucherausweise drucken   /   S. 571
+  2   Produktion   /   Band neu einstellen   /   S. 572
+  3   Kantine   /   Menü ausgeben   /   S. 573
+  4   Umkleide   /   Uniform abholen   /   S. 574
+  5   Raucherunterstand   /   Durchatmen   /   S. 575
+  6   Geschäftsführung   /   Vorlage unterzeichnen   /   S. 576
+  7   Personalabteilung   /   Urlaub beantragen   /   S. 577
+  8   Betriebsrat   /   Pause durchsetzen   /   S. 578
+  9   Tiefgarage   /   Wagen nehmen   /   S. 579
+ 10   Dachterrasse   /   Rundflug starten   /   S. 580
+ 11   Serverzentrum   /   Server neu starten   /   S. 581
+ 12   Geheimlabor   /   Probe sichern   /   S. 582
+ 13   Ralfs Entwicklerbüro   /   KR IDE starten   /   S. 583
+ 14   Untergrund   /   Rohrpost öffnen   /   S. 584
+ 15   Weihnachtsfeier   /   Geschenk auspacken   /   S. 585
+ 16   Fitnessraum   /   Gewichte stemmen   /   S. 586
+ 17   Logistikzentrum   /   Paket sortieren   /   S. 587
+ 18   Verlassener Altbau   /   Sicherung wechseln   /   S. 588
+ 19   Roboterlager   /   Roboter starten   /   S. 589
+ 20   Firmenmuseum   /   Archiv lesen   /   S. 590
+ 21   Kaffeerösterei   /   Espresso rösten   /   S. 591
+ 22   Wohnblock   /   Wohnung einrichten   /   S. 592
+ 23   Supermarkt   /   Kaffee einkaufen   /   S. 593
+ 24   Feierabendkneipe   /   Dart spielen   /   S. 594
+ 25   Betriebsarzt   /   Erholen   /   S. 595
+ 26   TATARUS-Zentrum   /   Monitor öffnen   /   S. 596
+ 27   Firmenbank   /   Kredit oder Tilgung   /   S. 597
+ 28   U-Bahn   /   U-Bahn nehmen   /   S. 598
+ 29   Urlaubsinsel   /   Urlaub machen   /   S. 599
+ 30   Alte Konzernzentrale   /   Tresor suchen   /   S. 600
+ 31   Parallelbetrieb   /   Welt wechseln   /   S. 601
+ 32   AURELIS   /   Licht bündeln   /   S. 602
+ 33   MYCELIA   /   Netzwerk starten   /   S. 603
+ 34   Compilerwerk   /   Build ausführen   /   S. 604
+ 35   Robotik   /   Roboter bauen   /   S. 605
+ 36   Multicore   /   Last verteilen   /   S. 606
+ 37   Logistikhof   /   Fahrzeug wechseln   /   S. 607
+ 38   Paketbahnhof   /   Fracht abholen   /   S. 608
+ 39   Sendestudio   /   Nachrichten lesen   /   S. 609
+ 40   Dachgarten   /   Gemüse ernten   /   S. 610
+ 41   Hauptbahnhof   /   Nachtzug beladen   /   S. 291
+Die Produktion steigt um 1. Expressziel   Schneiderei.
+ 42   Bushof   /   Ersatzbus bestellen   /   S. 292
+Die Produktion steigt um 2. Expressziel   Flohmarkt.
+ 43   Paketpier   /   Fracht löschen   /   S. 293
+Die Produktion steigt um 3. Expressziel   Eiscafé.
+ 44   Fähranleger   /   Auto übersetzen   /   S. 294
+Du bekommst ein Fahrzeug. Prüfe danach deine Fortbewegung. Expressziel
+Wohnhof.
+ 45   Flughafen   /   Expresspost einchecken   /   S. 295
+Die Produktion steigt um 5. Expressziel   Dachwohnung.
+ 46   Zollhalle   /   Päckchen verzollen   /   S. 296
+Die Produktion steigt um 6. Expressziel   Schlaflabor.
+ 47   Radstation   /   Lastenrad leihen   /   S. 297
+Du bekommst ein Fahrzeug. Prüfe danach deine Fortbewegung. Expressziel
+Innenhof.
+ 48   Waschstraße   /   Dienstwagen waschen   /   S. 298
+Du setzt die Verschmutzung auf null. Expressziel   Gartenlaube.
+ 49   Tramdepot   /   Weiche richten   /   S. 299
+Die Station behebt eine Störung, falls eine vorliegt. Expressziel
+Wohnturm.
+ 50   Stadtbrücke   /   Schranke heben   /   S. 300
+Die Produktion steigt um 3. Expressziel   Pension.
+ 51   Marktplatz   /   Briefmarken tauschen   /   S. 301
+Die Moral steigt um einen Punkt. Expressziel   Parkbank.
+ 52   Kaffeerösterei   /   Bohnen mahlen   /   S. 302
+Die Vorräte steigen um bis zu 15 Einheiten. Expressziel   Bungalow.
+ 53   Bäckerei   /   Brezeln holen   /   S. 303
+Die Vorräte steigen um bis zu 15 Einheiten. Expressziel   Bootshaus.
+ 54   Blumenladen   /   Blumen verschenken   /   S. 304
+Die nächste Person in der Figurenliste erhält ein Lob. Expressziel
+Stadion.
+ 55   Buchladen   /   Handbuch lesen   /   S. 305
+Die Moral steigt um bis zu 5 Punkte. Expressziel   Kegelbahn.
+ 56   Apotheke   /   Pflaster besorgen   /   S. 306
+Deine aktuelle Figur erholt sich von einer Verletzung. Expressziel
+Turnhalle.
+ 57   Kiosk   /   Lokalblatt lesen   /   S. 307
+Die Moral steigt um bis zu 2 Punkte. Expressziel   Bolzplatz.
+ 58   Schneiderei   /   Uniform ändern   /   S. 308
+Du wechselst zur nächsten Spielfigur. Expressziel   Eisbahn.
+ 59   Flohmarkt   /   Restposten verkaufen   /   S. 309
+Eine Vorratseinheit bringt dir zwei Euro, solange das Lager gefüllt ist.
+Expressziel   Freibad.
+ 60   Eiscafé   /   Runde ausgeben   /   S. 310
+Die Vorräte steigen um bis zu 15 Einheiten. Expressziel   Sportklinik.
+ 61   Wohnhof   /   Post verteilen   /   S. 311
+Die Produktion steigt um 7. Expressziel   Fankurve.
+ 62   Dachwohnung   /   Einrichtung wechseln   /   S. 312
+Die Wohnung wechselt zur nächsten Einrichtung. Expressziel   Vereinshaus.
+ 63   Schlaflabor   /   Schlaf nachholen   /   S. 313
+Der Bedarf deiner Figur sinkt auf null. Expressziel   Pokalzimmer.
+ 64   Innenhof   /   Hof fegen   /   S. 314
+Du setzt die Verschmutzung auf null. Expressziel   Campus West.
+ 65   Gartenlaube   /   Beete wässern   /   S. 315
+Die Moral steigt um bis zu 5 Punkte. Expressziel   Sternwarte.
+ 66   Wohnturm   /   Aufzug entstören   /   S. 316
+Die Station behebt eine Störung, falls eine vorliegt. Expressziel
+Funkmast.
+ 67   Pension   /   Zimmer beziehen   /   S. 317
+Der Bedarf deiner Figur sinkt auf null. Expressziel   Rechenzentrum.
+ 68   Parkbank   /   Tauben füttern   /   S. 318
+Die Moral steigt um bis zu 3 Punkte. Expressziel   Chipfabrik.
+ 69   Bungalow   /   Grill anheizen   /   S. 319
+Die Moral steigt um bis zu 4 Punkte. Expressziel   Windpark.
+ 70   Bootshaus   /   Ruderboot lösen   /   S. 320
+Du bekommst ein Fahrzeug. Prüfe danach deine Fortbewegung. Expressziel
+Kraftwerk.
+ 71   Stadion   /   Staffel starten   /   S. 321
+Die Figur wechselt ihre Pose und erhält ein Lob. Expressziel   Archiv Süd.
+ 72   Kegelbahn   /   Kegel aufstellen   /   S. 322
+Die Figur wechselt ihre Pose und erhält ein Lob. Expressziel   Testgelände.
+ 73   Turnhalle   /   Sprung üben   /   S. 323
+Die Figur wechselt ihre Pose und erhält ein Lob. Expressziel   Ideenwerk.
+ 74   Bolzplatz   /   Elfmeter trainieren   /   S. 324
+Die Figur wechselt ihre Pose und erhält ein Lob. Expressziel   Stadtpark.
+ 75   Eisbahn   /   Eis glätten   /   S. 325
+Du setzt die Verschmutzung auf null. Expressziel   Freilichtkino.
+ 76   Freibad   /   Bahnen ziehen   /   S. 326
+Der Bedarf deiner Figur sinkt auf null. Expressziel   Konzerthaus.
+ 77   Sportklinik   /   Verband anlegen   /   S. 327
+Deine aktuelle Figur erholt sich von einer Verletzung. Expressziel
+Fernsehturm.
+ 78   Fankurve   /   Team anfeuern   /   S. 328
+Die nächste Person in der Figurenliste erhält ein Lob. Expressziel
+Nachtschalter.
+ 79   Vereinshaus   /   Trikot abholen   /   S. 329
+Du wechselst zur nächsten Spielfigur. Expressziel   Leuchtturm.
+ 80   Pokalzimmer   /   Pokale polieren   /   S. 330
+Du setzt die Verschmutzung auf null. Expressziel   Jazzkeller.
+ 81   Campus West   /   Vorlesung besuchen   /   S. 331
+Du führst ein Experiment durch und meldest der Figur einen Erfolg.
+Expressziel   Riesenrad.
+ 82   Sternwarte   /   Umlaufbahn messen   /   S. 332
+Du führst ein Experiment durch und meldest der Figur einen Erfolg.
+Expressziel   Feuerwache.
+ 83   Funkmast   /   Relais ausrichten   /   S. 333
+Die Station behebt eine Störung, falls eine vorliegt. Expressziel
+Feierabendtor.
+ 84   Rechenzentrum   /   Speicher prüfen   /   S. 334
+Du führst ein Experiment durch und meldest der Figur einen Erfolg.
+Expressziel   Hauptbahnhof.
+ 85   Chipfabrik   /   Prozessor löten   /   S. 335
+Du führst ein Experiment durch und meldest der Figur einen Erfolg.
+Expressziel   Bushof.
+ 86   Windpark   /   Rotor prüfen   /   S. 336
+Die Station behebt eine Störung, falls eine vorliegt. Expressziel
+Paketpier.
+ 87   Kraftwerk   /   Leistung erhöhen   /   S. 337
+Du führst ein Experiment durch und meldest der Figur einen Erfolg.
+Expressziel   Fähranleger.
+ 88   Archiv Süd   /   Akten digitalisieren   /   S. 338
+Die Produktion steigt um 6. Expressziel   Flughafen.
+ 89   Testgelände   /   Sensor eichen   /   S. 339
+Du führst ein Experiment durch und meldest der Figur einen Erfolg.
+Expressziel   Zollhalle.
+ 90   Ideenwerk   /   Patent einreichen   /   S. 340
+Du führst ein Experiment durch und meldest der Figur einen Erfolg.
+Expressziel   Radstation.
+ 91   Stadtpark   /   Picknick verteilen   /   S. 341
+Die Moral steigt um einen Punkt. Expressziel   Waschstraße.
+ 92   Freilichtkino   /   Projektor starten   /   S. 342
+Die Station behebt eine Störung, falls eine vorliegt. Expressziel
+Tramdepot.
+ 93   Konzerthaus   /   Orchester dirigieren   /   S. 343
+Die Moral steigt um bis zu 3 Punkte. Expressziel   Stadtbrücke.
+ 94   Fernsehturm   /   Sendung aufzeichnen   /   S. 344
+Die Moral steigt um bis zu 4 Punkte. Expressziel   Marktplatz.
+ 95   Nachtschalter   /   Zuschlag kassieren   /   S. 345
+Beim allerersten Einsatz vor 6 Uhr gibt es 75 Euro zusätzlich. Expressziel
+Kaffeerösterei.
+ 96   Leuchtturm   /   Licht einschalten   /   S. 346
+Die Moral steigt um einen Punkt. Expressziel   Bäckerei.
+ 97   Jazzkeller   /   Zugabe spielen   /   S. 347
+Die Moral steigt um bis zu 2 Punkte. Expressziel   Blumenladen.
+ 98   Riesenrad   /   Gondeln besetzen   /   S. 348
+Die Moral steigt um bis zu 3 Punkte. Expressziel   Buchladen.
+ 99   Feuerwache   /   Alarm prüfen   /   S. 349
+Die Station behebt eine Störung, falls eine vorliegt. Expressziel
+Apotheke.
+100   Feierabendtor   /   Schicht abschließen   /   S. 350
+Die Moral steigt um bis zu 5 Punkte. Expressziel   Kiosk.
+
+DIE ERSTEN VIER KARTENREIHEN   /   AKTIONEN IM LOKALEN SPIEL
+
+571   Empfangshalle   /   Besucherausweise drucken
+Du erhältst Eilpost. Lies den Zielnamen und betrete den Raum für eine Karte
+und eine abgeschlossene Zustellung.
+572   Produktion   /   Band neu einstellen
+Du erhöhst den Vorrat um eine Einheit. Bei 100 ist das Lager voll.
+573   Kantine   /   Menü ausgeben
+Das Menü hebt die Moral um zwei Punkte. Nach 42 Kaffees aktivierst du
+Lichtgeschwindigkeit.
+574   Umkleide   /   Uniform abholen
+Du übernimmst die nächste Figur. Prüfe deinen Namen, bevor du jemanden
+ansprichst.
+575   Raucherunterstand   /   Durchatmen
+Eine kurze Pause lässt die Firmenuhr um 15 Minuten vorrücken.
+576   Geschäftsführung   /   Vorlage unterzeichnen
+Die Unterschrift verschiebt die Firmenzeit um eine Stunde. Prüfe danach
+deine Termine.
+577   Personalabteilung   /   Urlaub beantragen
+Der Urlaubsantrag füllt die Moral auf 100. Für eine Pause von 15 Minuten
+geht es nebenan zum Betriebsrat.
+578   Betriebsrat   /   Pause durchsetzen
+Die Pause lässt 15 Firmenminuten verstreichen. Besuche die Personalabteilung
+für volle Moral.
+579   Tiefgarage   /   Wagen nehmen
+Steig in den Dienstwagen oder mit derselben Aktion wieder aus. Vor einem
+Büro bleibt der Wagen draußen.
+580   Dachterrasse   /   Rundflug starten
+Der Rundflug bringt dich direkt zum Empfang. Dort kannst du eine Eilpost
+übernehmen.
+581   Serverzentrum   /   Server neu starten
+Ein Neustart beseitigt die aktuellen Störungen. Die Station hilft bei
+mehreren gleichzeitigen Defekten.
+582   Geheimlabor   /   Probe sichern
+Du aktivierst das Labor. Der Zugang über die Rohrpost im Untergrund führt
+ebenfalls hierher.
+583   Ralfs Entwicklerbüro   /   KR IDE starten
+Du wechselst zu Ralf und öffnest sein Forschungslabor. Die Forschungswege
+findest du auf Seite 119.
+584   Untergrund   /   Rohrpost öffnen
+Die Rohrpost bringt dich direkt ins Geheimlabor. Benutze dort die Station,
+um eine Probe zu sichern.
+585   Weihnachtsfeier   /   Geschenk auspacken
+Beim ersten Auspacken erhältst du eine Sammelkarte. Die Aktion lässt sich
+nicht für weitere Karten wiederholen.
+586   Fitnessraum   /   Gewichte stemmen
+Mit jedem Training wechselst du zur nächsten von drei Posen. Beobachte die
+Haltung deiner Figur.
+587   Logistikzentrum   /   Paket sortieren
+Du erhältst Eilpost für einen der ersten 40 Orte. Öffne die Karte und wähle
+den angezeigten Zielnamen.
+588   Verlassener Altbau   /   Sicherung wechseln
+Du setzt den Schmutzwert auf null. Nutze das nach einem besonders
+chaotischen Tag.
+589   Roboterlager   /   Roboter starten
+Die Roboter starten oder stoppen den automatischen Rundgang. F6 schaltet
+ebenfalls zwischen beiden Zuständen um.
+590   Firmenmuseum   /   Archiv lesen
+Das Geheimarchiv öffnet sich. Prüfe deine Funde und kehre danach auf den
+Campus zurück.
+591   Kaffeerösterei   /   Espresso rösten
+Der Vorrat steigt um sechs Einheiten bis höchstens 100. Dies ist die
+Rösterei in der dritten Kartenreihe.
+592   Wohnblock   /   Wohnung einrichten
+Für 100 Euro wechselst du zur nächsten Einrichtung. Insgesamt stehen sechs
+Varianten zur Wahl.
+593   Supermarkt   /   Kaffee einkaufen
+Fünf Euro bringen zehn Vorratseinheiten. Kaufe bei höchstens 90 Vorräten
+ein, damit alles ins Lager passt.
+594   Feierabendkneipe   /   Dart spielen
+Die Pausen-Arcade startet mit Dart und null Punkten. Dein automatischer
+Rundgang hält an.
+595   Betriebsarzt   /   Erholen
+Eine Verletzung der aktuellen Figur heilt. Die Moral steigt um bis zu 15
+Punkte.
+596   TATARUS-Zentrum   /   Monitor öffnen
+Der bisherige Monitor öffnet sich für deine Figur. Zum Vergleich zweier
+Personen dient das Neurozentrum unter Dienstag.
+597   Firmenbank   /   Kredit oder Tilgung
+Ohne laufenden Kredit bekommst du 500 Euro. Die nächste Aktion tilgt den
+gesamten Kredit, sobald genug Geld da ist.
+598   U-Bahn   /   U-Bahn nehmen
+Die U-Bahn fährt direkt zum Paketbahnhof. Von dort kannst du Fracht für das
+Logistikzentrum mitnehmen.
+599   Urlaubsinsel   /   Urlaub machen
+Der Urlaub setzt die Moral auf 100 und die Firmenuhr auf 10 Uhr. Beachte den
+Zeitsprung bei Verabredungen.
+600   Alte Konzernzentrale   /   Tresor suchen
+Vor sechs Uhr bringt der Tresor 50 Euro Nachtschichtzulage. Danach steht die
+Firmenuhr auf 06:01 Uhr.
+601   Parallelbetrieb   /   Welt wechseln
+Der Weltwechsel bringt dich zur Empfangshalle. Dort beginnt auf Wunsch die
+nächste Eilpost.
+602   AURELIS   /   Licht bündeln
+Du öffnest die Forschungswelten mit der Auswahl AURELIS. Die Bedienung
+findest du auf Seite 161.
+603   MYCELIA   /   Netzwerk starten
+Du öffnest die Forschungswelten mit der Auswahl MYCELIA. Die Bedienung
+findest du auf Seite 161.
+604   Compilerwerk   /   Build ausführen
+Du öffnest die Forschungswelten für den Compiler. Die Bedienung findest du
+auf Seite 161.
+605   Robotik   /   Roboter bauen
+Du öffnest die Forschungswelten für Robotik. Die Bedienung findest du auf
+Seite 161.
+606   Multicore   /   Last verteilen
+Du öffnest die Forschungswelten für Multicore. Die Bedienung findest du auf
+Seite 161.
+607   Logistikhof   /   Fahrzeug wechseln
+Wechsle der Reihe nach zwischen Fußweg, Dienstwagen, Gabelstapler und
+Paket-LKW.
+608   Paketbahnhof   /   Fracht abholen
+Nimm die Eilpost für das Logistikzentrum mit. Dein Ziel liegt in Reihe zwei,
+Spalte sieben.
+609   Sendestudio   /   Nachrichten lesen
+Die Schichtschau öffnet sich. Lies die jüngsten Nachrichten aus dem Betrieb.
+Weitere Hinweise stehen auf Seite 163.
+610   Dachgarten   /   Gemüse ernten
+Die Ernte bringt bis zu drei Punkte Moral und zwei Vorratseinheiten. Beide
+Werte sind auf 100 begrenzt.
