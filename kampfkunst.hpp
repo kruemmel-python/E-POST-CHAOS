@@ -187,7 +187,8 @@ bool rim(int i,Keys& key){
     for(int j=0;j<4;j++){
         if(!modi::floorReady(j,f.x))continue;
         const auto& d=decks[j];
-        int dir=abs(f.x-d.x)<23?1:abs(f.x-d.x-d.w)<23?-1:0;
+        int reach=f.combatStyle==2?30:23;
+        int dir=abs(f.x-d.x)<reach?1:abs(f.x-d.x-d.w)<reach?-1:0;
         if(!dir||f.y<d.y+2||f.y>d.y+73)continue;
         f.face=dir;f.latch=j;
         if(key.move==dir){
@@ -243,7 +244,7 @@ bool controls(int i,Keys& key){
             key={};return false;
         }
     }
-    if(key.hit&&!key.guard&&!key.special&&f.ground<0&&f.airChain&&f.airChain<4&&f.airClock&&f.cd<=12){
+    if(key.hit&&!key.guard&&!key.special&&f.ground<0&&f.airChain&&f.airChain<4&&f.airClock&&f.cd<=(f.combatStyle==1?14:12)){
         f.move=AirCombo;f.attack=12;f.cd=21;f.mask=0;f.vy=-269;
         if(key.move)f.face=key.move;
         desk::start(i,desk::Punch);key={};return false;

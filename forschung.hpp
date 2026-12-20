@@ -212,7 +212,7 @@ bool start(int i,Keys& key){
         desk::start(i,desk::Punch);
         f.move=key.guard?AirDown:key.jump?AirUp:AirFront;
         f.stance=key.guard?1:key.jump?-1:0;
-        f.attack=13;f.cd=23;f.mask=f.charge=0;
+        f.attack=f.combatStyle==1?12:13;f.cd=f.combatStyle==2?25:23;f.mask=f.charge=0;
         if(key.move)f.face=key.move;
         if(f.move==AirDown)f.vy=max(450.f,f.vy);
         if(f.move==AirUp)f.vy=min(-181.f,f.vy);
@@ -317,7 +317,8 @@ void grabs(const Keys* keys){
         if(--f.grip<=0||!keys[i].hit){
             int dir=keys[i].move?keys[i].move:f.face;
             bool down=opt.modern&&keys[i].guard&&!keys[i].move&&!keys[i].jump;
-            hit(j,dir,down?17:14,down?95:116,keys[i].jump,i,true);
+            bool reverse=f.combatStyle==2&&dir!=f.face;
+            hit(j,dir,down?17:14,down?95:reverse?126:116,keys[i].jump,i,true);
             if(down&&!contacts.empty())contacts.back().spike=true;
             f.grapple=-1;f.grip=0;
         }

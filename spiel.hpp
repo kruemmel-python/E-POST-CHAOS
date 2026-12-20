@@ -6,7 +6,10 @@
 #include "orchester.hpp"
 SDL_AudioStream* sound=nullptr;
 SDL_AudioStream* music=nullptr;
+SDL_AudioStream* ambience=nullptr;
 void settings::reopenGameAudio(){
+    if(ambience)SDL_DestroyAudioStream(ambience);
+    ambience=nullptr;
     if(sound)SDL_DestroyAudioStream(sound);
     if(music)SDL_DestroyAudioStream(music);
     sound=music=nullptr;
@@ -18,9 +21,35 @@ void settings::reopenGameAudio(){
     spec.channels=2;
     music=SDL_OpenAudioDeviceStream(device,&spec,nullptr,nullptr);
     if(music)SDL_ResumeAudioStreamDevice(music);
+    spec={SDL_AUDIO_S16,1,22050};ambience=SDL_OpenAudioDeviceStream(device,&spec,nullptr,nullptr);
+    if(ambience)SDL_ResumeAudioStreamDevice(ambience);
 }
 // Eighth-note sequencer, separate stream so effects don't interrupt the music.
+void officeSounds(){
+    static std::array<vector<short>,5> bank;
+    static float next=0;
+    if(!ambience)return;
+    const bool office=hub::panel==44||hub::panel==45||hub::panel==48||hub::panel==36;
+    if(!wed::account.ambience||!office||muted||!viewOptions.value[6]||online::voiceActive()||settings::visible){
+        if(SDL_GetAudioStreamQueued(ambience))SDL_ClearAudioStream(ambience);
+        return;
+    }
+    if(t<next||SDL_GetAudioStreamQueued(ambience)>0)return;
+    next=t+7;
+    int room=hub::campus::stadt::visible?hub::campus::stadt::place:hub::firm::data.roomId;
+    int id=room==2||room==20||room==51?2:room==1?1:room==8||(room>=35&&room<=49)?3:int(t/7)%3==0?4:0;
+    auto& clip=bank[id];
+    if(clip.empty()){
+        const char* base=SDL_GetBasePath();if(!base)return;
+        std::ifstream input(std::filesystem::path(reinterpret_cast<const char8_t*>(base))/"assets"/("Buero"+to_string(id)+".pcm"),std::ios::binary);
+        clip.resize(66150);
+        if(!input.read(reinterpret_cast<char*>(clip.data()),132300)){clip.clear();return;}
+    }
+    SDL_SetAudioStreamGain(ambience,.035f*viewOptions.value[6]);
+    SDL_PutAudioStreamData(ambience,clip.data(),132300);
+}
 void playMusic(){
+    officeSounds();
     if(!music)return;
     if(tatarusBoot()){SDL_ClearAudioStream(music);return;}
     band::open();if(!band::loaded)return;
@@ -36,6 +65,7 @@ void playMusic(){
         p[0].k==devId&&frame<0?32:
         frame<0?20+p[0].k%5:
         stage==6?clamp(run.custom[3],0,149):playlist[stage];
+    key=wed::musicKey(key,listen);
     static std::ifstream own;
     static std::filesystem::path prior;
     static unsigned revision=0;
@@ -142,6 +172,14 @@ void padChange(SDL_JoystickID id,bool add){
 }
 SDL_Keycode mapped(int id){
     if(finder::shown)return finder::button(id);
+    if(portal::visible&&!portal::device&&id==SDL_GAMEPAD_BUTTON_LEFT_SHOULDER)return SDLK_N;
+    if(hub::panel==70&&id==SDL_GAMEPAD_BUTTON_BACK)return SDLK_SPACE;
+    if(hub::panel==70||combatlab::menu){
+        if(id==SDL_GAMEPAD_BUTTON_LEFT_SHOULDER)return SDLK_Q;
+        if(id==SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER)return SDLK_E;
+        if(id==SDL_GAMEPAD_BUTTON_WEST)return SDLK_X;
+        if(id==SDL_GAMEPAD_BUTTON_NORTH)return SDLK_F6;
+    }
     if(portal::visible&&!portal::device&&id==SDL_GAMEPAD_BUTTON_RIGHT_STICK)return SDLK_F1;
     if(bindings::visible){
         if(id==SDL_GAMEPAD_BUTTON_LEFT_SHOULDER)return SDLK_F4;
@@ -225,7 +263,10 @@ Keys readControls(int m){
 
 #include "dauerprobe.hpp"
 int play(){
+    if(wed::league::workerMode())return wed::league::worker();
     SDL_SetAppMetadata("E-POST CHAOS",gameVersion,"de.kr.epostchaos");
+    if(GetEnvironmentVariableW(L"EPOST_COMBAT_AUDIT",nullptr,0))return combatlab::audit();
+    if(GetEnvironmentVariableW(L"EPOST_BOARD_DIR",nullptr,0))return hub::campus::board::dedicated();
     if(SDL_getenv("EPOST_TEST"))return testGame();
     if(auto job=SDL_getenv("EPOST_NET_TEST"))return networkTest(job);
     const bool smoke=SDL_getenv("EPOST_WINDOW_TEST")!=nullptr;
@@ -344,6 +385,7 @@ int play(){
                     }
                     break;
                 case SDL_EVENT_MOUSE_WHEEL:
+                    if(hub::panel==45&&hub::campus::stadt::visible){hub::campus::stadt::zoom(e.wheel.y);break;}
                     if(finder::shown){if(e.wheel.y)finder::key(e.wheel.y>0?SDLK_UP:SDLK_DOWN);break;}
                     if(settings::visible&&settings::choice>=0&&e.wheel.y!=0)
                         settings::key(e.wheel.y>0?SDLK_UP:SDLK_DOWN);
@@ -416,12 +458,13 @@ int play(){
             Keys guest=griffe::read(4,local,previousGuest);
             previousGuest=local;
             if(settings::visible||endurance::duration||(!smoke&&SDL_GetKeyboardFocus()!=win)){std::fill_n(keys,4,Keys{});guest={};}
+            if(combatlab::advance(keys)){lag-=dt;continue;}
             hub::previous();academy::local=!online::inRoom()&&!customSession;if(gross::active()&&!online::inRoom()){
                 Keys party[8]{};party[0]=guest;gross::tick(party);
             }else online::advance(keys,guest);
-            hub::mods::advance();hub::cinema::tickFX();if(!customSession)studio::record();hub::finish();hub::broadcast::tick();lag-=dt;
+            hub::mods::advance();hub::cinema::tickFX();if(!customSession)studio::record();hub::finish();hub::broadcast::tick();wed::advance();lag-=dt;
         }
-        course::flushStatus();flushBook();modi::update();hub::update(elapsed);updateCaptions();playMusic();hub::renderFrame(lag/dt);
+        course::flushStatus();flushBook();modi::update();hub::update(elapsed);updateCaptions();playMusic();hub::renderFrame(lag/dt);combatlab::draw();wed::overlay();
         if(smoke){
             if(step==0&&(bindings::visible||bindings::current[0]!=SDL_SCANCODE_X))return 7;
             if(step==4)frame=10;
@@ -455,6 +498,7 @@ int play(){
     online::syncTour(true);hub::shutdown();course::flushStatus();flushBook();settings::close();online::shutdownNet();
     if(!smoke&&!settings::file.empty())settings::saveProfile();
     if(music)SDL_DestroyAudioStream(music);
+    if(ambience)SDL_DestroyAudioStream(ambience);
     if(sound)SDL_DestroyAudioStream(sound);
     for(auto pad:pads)if(pad)SDL_CloseGamepad(pad);
     clearText();SDL_DestroyRenderer(r);SDL_DestroyWindow(win);SDL_Quit();return 0;

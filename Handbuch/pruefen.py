@@ -8,7 +8,7 @@ root = Path(__file__).resolve().parents[1]
 pdf = Path(sys.argv[1]) if len(sys.argv)>1 else root/'output/pdf/Spielanleitung.pdf'
 book = PdfReader(pdf, strict=True)
 plain = pdf.with_suffix('.txt').read_text('utf8')
-assert len(book.pages)==len(book.outline)==675
+assert len(book.pages)==len(book.outline)==698
 ids = {p.indirect_reference.idnum:i for i,p in enumerate(book.pages,1)}
 def values(file, symbol):
     body = (root/file).read_text('utf8').split(symbol+'[]={',1)[1].split('};',1)[0]
@@ -27,11 +27,11 @@ for i,p in enumerate(book.pages,1):
         assert 0<=x<u<=480 and 0<=y<v<=679,(i,a)
         links[i].append(ids[a['/Dest'][0].idnum])
     assert 355 in links[i] and 2 in links[i],i
-    if 1<i<675:
+    if 1<i<698:
         assert i+1 in links[i],i
     if 360<=i<=540 or i>=571:
         assert p['/Resources'].get('/XObject'),i
-assert set(range(1,676))-{1} <= set(sum(links.values(),[]))
+assert set(range(1,699))-{1} <= set(sum(links.values(),[]))
 roles = values('figuren.hpp','roles')
 gear = values('atelier.hpp','tools')
 finals = values('figuren.hpp','finals')
@@ -58,7 +58,7 @@ for i,name in enumerate(values('modidaten.hpp','sportNames')):
     assert clean(name) in pages[364+i],name
 assert set(range(612,643))<=set(links[611])
 for i in range(612,643): assert 611 in links[i]
-for i,title in enumerate(values('vorstand160.hpp','tabs')): assert clean(title) in pages[612+i]
+for i,title in enumerate(values('vorstand160.hpp','tabs')): assert clean(title) in pages[612+i if i<20 else 685+i-20]
 for i in (2,3,355): assert 643 in links[i]
 for i in range(643,658):
     assert 'KAMPFTUTORIAL' in pages[i] and str(i)+'   ' in plain,i
@@ -69,4 +69,8 @@ for i,line in enumerate((root/'Handbuch/kampf.txt').read_text('utf-8-sig').split
     title=line.split('|')[0]
     assert clean(title) in pages[i] and str(i)+'   '+title in plain,i
     if 659<=i<=670: assert f'{i-646}/24' in pages[i],i
+assert 676 in links[2] and {677,680,685,690,692,695}<=set(links[676])
+for i,line in enumerate((root/'Handbuch/mittwoch170.txt').read_text('utf-8-sig').splitlines(),676):
+    title=line.split('|')[0]
+    assert clean(title) in pages[i] and str(i)+'   '+title in plain,i
 print(len(pages),'Seiten,',sum(map(len,links.values())),'interne Links, 100 Personalakten, 300 Registereinträge und 76 Praxisanleitungen geprüft.')

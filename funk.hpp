@@ -3,6 +3,7 @@ struct Presentation {
     int value[10]={1,1,0,1,1,1,8,7,8,1};
     bool calm()const{return value[2]!=0;}
 } viewOptions;
+inline bool actorCalm(){return viewOptions.calm();}
 constexpr int limitsView[]={1,2,1,1,1,1,10,10,10,1};
 int broadcaster=0;
 namespace radio {

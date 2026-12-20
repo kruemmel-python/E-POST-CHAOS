@@ -3,6 +3,7 @@
 #include "kartei.hpp"
 #include "schnitt.hpp"
 void render();
+namespace wed {void load();}
 namespace hub {
 int resolution=0,track=0;
 int lyricLine=0;
@@ -38,7 +39,7 @@ void switchTo(int n){
     book={};records={};progress={};selectedPlan=0;plans={};workshop=presets[0];workshopTools={};
     readBook();read();firm::load();atelier::load();modi::readSeason();archive::automatic();
     campus::resetDay();
-    finder::load(path);
+    finder::load(path);wed::load();
     if(win&&portal::enabled&&!firm::bad)leben::open(path);
     studio::tape={};studio::loaded=false;announcements.clear();untilToast=0;
     note=!archive::sound()?"Profil beschädigt   /   Sicherung prüfen":"Profil "+to_string(n+1)+" aktiv";
@@ -66,6 +67,7 @@ void open(int n){
 int playable(){return min(150,2+card.a[Games]/2);}
 void text(string s){if(panel==56){campus::control::type(s);return;}if(panel==32){editor::writeText(s);return;}if(editing&&validName(draft+s))draft+=s;}
 void key(SDL_Keycode k){
+    if(panel==45&&campus::stadt::visible){campus::stadt::key(k);return;}
     if(panel==49&&k==SDLK_BACKSPACE){campus::searchText("",true);return;}
     if(panel==49&&k==SDLK_ESCAPE)finder::focus(false);
     if(panel==56){firm::key(k);return;}
@@ -194,7 +196,7 @@ void draw(){
         stripe(125,52,1030,104,ink);poster("RALFS ENTWICKLERZIMMER",640,98,57,gold);
         box(120,186,264,237,ink);box(130,196,244,217,0x0b2433);
         label("KR   /   TATARUS",252,232,21,0x6dfbac);
-        label("Build 1.6.0",252,292,20,milk);
+        label("Build 1.7.0",252,292,20,milk);
         label("Keine Fehler*",252,363,20,0x6dfbac);
         label("*bis zum nächsten Update",640,559,18,pale,1);
         label("Enter   Als Ralf ins Labor      /      Esc   Zurück",640,655,24,milk,1);

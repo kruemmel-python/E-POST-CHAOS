@@ -1,6 +1,8 @@
 #pragma once
+void senses(float);
+#include "fonds170.hpp"
 namespace board {
-constexpr const char* tabs[]={"Finanzen","Investieren","Aufträge","Fuhrpark","Forschung","Standorte","Autonomie","Konkurrenz","Kaffee","Personal","Privatleben","Betriebsrat","Nachrichten","Erfolge","Bauverwaltung","Campus","Szenarien","Mini-Spiele","Lagebericht","Teamleitung"};
+constexpr const char* tabs[]={"Finanzen","Investieren","Aufträge","Fuhrpark","Forschung","Standorte","Autonomie","Konkurrenz","Kaffee","Personal","Privatleben","Betriebsrat","Nachrichten","Erfolge","Bauverwaltung","Campus","Szenarien","Mini-Spiele","Lagebericht","Teamleitung","Zukunftsfonds","KR Research Labs","Weltmarkt","Jahresbericht"};
 constexpr const char* modes[]={"Vom Praktikanten zum Vorstand","Der Firmenmogul","Der Sanierer","Beliebtester Chef","100 Tage Chaos","TATARUS übernimmt","Schlechtester Chef","Konzernkrieg","Freies Wirtschaftsspiel","Gemeinsame Geschäftsführung","Urlaubsinsel"};
 constexpr const char* missions[]={"Befördere deinen Schützling bis Rang 10.","Besitze 5 Standorte und 5 Millionen Euro.","Tilge 100.000 € neue Schulden und spare 50.000 € an.","Halte 30 Tage lang 95 % Moral bei positiver Kasse.","Überstehe 100 Tage täglicher Pannen ohne Zahlungsstau.","Beobachte 30 Tage mit Strategie TATARUS.","Überlebe 7 Tage mit weniger als 30 % Moral und Gewinn.","Übernimm alle sechs Konkurrenten.","Links verringert und rechts erhöht die Kasse um 100.000 €.","Online/Vorstand.py starten. Ziel sind 20 gemeinsame Beschlüsse.","365 Tage Autonomie. Am Ende entscheidet der Vorstand über deinen Urlaub."};
 constexpr const char* games[]={"Bewerbungsgespräch","Finanzamt-Finale","Kaffee-Katastrophe","Serverraum-Inferno","Gabelstapler-Wahnsinn","Meeting-Survival","Inventur-Insanity","Tarif-Terror","Büro-Umbau","Vorstand gegen Belegschaft"};
@@ -17,16 +19,17 @@ struct Snapshot {
     people::State staff;
     build160::State land;
     Progress game;
+    funds::State future{};
 };
 static_assert(std::is_trivially_copyable_v<Snapshot>);
-unsigned checksum(const Snapshot& s){
+unsigned checksum(const Snapshot& s,size_t length=sizeof(Snapshot)){
     unsigned hash=2166136261u;
     auto bytes=reinterpret_cast<const unsigned char*>(&s);
-    for(size_t j=0;j<sizeof s;j++)hash=(hash^bytes[j])*16777619u;
+    for(size_t j=0;j<length;j++)hash=(hash^bytes[j])*16777619u;
     return hash;
 }
 bool valid(const Snapshot& s){
-    if(!economy::valid(s.money)||!people::valid(s.staff))return false;
+    if(!funds::valid(s.future)||!economy::valid(s.money)||!people::valid(s.staff))return false;
     for(int i=0;i<12;i++)if(unsigned(s.land.level[i])>unsigned(build160::lots[i].cap)||unsigned(s.land.wear[i])>100)return false;
     const auto& g=s.game;
     for(int k:g.leader)if(unsigned(k)>=100)return false;
@@ -38,15 +41,18 @@ fs::path location(){return saveFile.parent_path()/"Konzern160.bin";}
 bool readState(fs::path p,Snapshot& s){
     std::ifstream in(p,std::ios::binary);
     unsigned tag=0,sum=0;
-    return in.read(reinterpret_cast<char*>(&tag),4)&&tag==0x16000001u&&in.read(reinterpret_cast<char*>(&sum),4)&&
-        in.read(reinterpret_cast<char*>(&s),sizeof s)&&in.peek()==EOF&&sum==checksum(s)&&valid(s);
+    if(!in.read(reinterpret_cast<char*>(&tag),4)||(tag!=0x16000001u&&tag!=0x17000001u))return false;
+    size_t length=tag==0x16000001u?offsetof(Snapshot,future):sizeof s;
+    s.future={};
+    return in.read(reinterpret_cast<char*>(&sum),4)&&in.read(reinterpret_cast<char*>(&s),length)
+        &&in.peek()==EOF&&sum==checksum(s,length)&&valid(s);
 }
 bool persist(){
     if(protectedFile||firm::bad||firm::modded||saveFile.empty()||firm::testing)return false;
     auto p=location(),tmp=p;tmp+=".tmp";
-    Snapshot snap{economy::state,people::state,build160::state,progress};
+    Snapshot snap{economy::state,people::state,build160::state,progress,funds::state};
     if(!valid(snap))return false;
-    unsigned tag=0x16000001u,sum=checksum(snap);
+    unsigned tag=0x17000001u,sum=checksum(snap);
     std::ofstream out(tmp,std::ios::binary);
     out.write(reinterpret_cast<char*>(&tag),4).write(reinterpret_cast<char*>(&sum),4).write(reinterpret_cast<char*>(&snap),sizeof snap);out.close();
     if(!out)return false;
@@ -73,7 +79,7 @@ void load(){
             protectedFile=true;note="Sicherung vor der Übernahme fehlgeschlagen";
         }
     }
-    economy::state=s.money;people::state=s.staff;build160::state=s.land;progress=s.game;
+    economy::state=s.money;people::state=s.staff;build160::state=s.land;progress=s.game;funds::state=s.future;
 }
 void show(){
     if(online::inRoom()||firm::testing||protectedFile){note="Lokales, intaktes Firmenprofil erforderlich";return;}
@@ -106,6 +112,7 @@ void tick(int goods){
     people::tick(goods);
     if(!data.minutes)roster::plan();
     build160::tick(goods,roster::service);
+    funds::tick(goods);
     economy::tick(goods,true);
     if(p.mode<0||data.minutes||p.done&(1<<p.mode))return;
     ++p.days;
@@ -127,6 +134,8 @@ void tick(int goods){
     if(ok){p.done|=1<<p.mode;report(string("Ziel erreicht! ")+modes[p.mode]);announcements.push_back(modes[p.mode]);}
 }
 int count(int page){
+    if(page==24)return 2;
+    if(page>=20)return funds::count(page);
     if(page<=8)return economy::count(page);
     if(page<=13)return people::count(page);
     if(page<=15)return build160::count(14);
@@ -134,6 +143,8 @@ int count(int page){
 }
 string text(int page,int i,bool help=false){
     auto& p=progress;
+    if(page==24)return i?"Betriebssport • 1.500 € für 8 Moral":"Aufwärmrunde • 500 € für 3 Moral";
+    if(page>=20)return funds::text(page,i,help);
     if(page==6&&help&&i==0)return "Aktiv • Campus stellt für 350 € je Stelle ein und verteilt die Schicht. Manuell stoppt dies.";
     if(page==6&&help&&i==5)return "Wartung • Störungen, Fahrzeuge und Campusgebäude ab 90 % Verschleiß.";
     if(page<=8)return help?economy::detail(page,i):economy::line(page,i);
@@ -168,12 +179,31 @@ string text(int page,int i,bool help=false){
 }
 
 void selectPage(int page){
-    mapView=false;tab=(page+20)%20;row=0;confirm=-1;note.clear();
+    mapView=false;tab=(page+24)%24;row=0;confirm=-1;note.clear();
 }
 void action(int page,int i,int d){
     if(i<0||i>=count(page)||protectedFile)return;
     const int oldLevel=page==14||page==15?build160::state.level[i]:0;
-    if(page<=8)economy::act(page,i,d);
+    if(page==23&&i==5){
+        if(saveFile.empty()||firm::testing||online::inRoom())return;
+        auto path=saveFile.parent_path()/"Bilanz170.csv",tmp=path;tmp+=".tmp";
+        std::ofstream out(tmp);
+        out<<"Tag;Saldo_EUR\n";
+        auto& ledger=economy::state;
+        for(int j=min(364,ledger.days);j>=0;j--)
+            out<<ledger.days-j<<";"<<ledger.year[(ledger.days+365-j)%365]<<"\n";
+        out.close();
+        note=out&&MoveFileExW(tmp.c_str(),path.c_str(),MOVEFILE_REPLACE_EXISTING|MOVEFILE_WRITE_THROUGH)?
+            funds::tr("Bilanz170.csv im Profilordner","Bilanz170.csv in profile folder"):funds::tr("Export fehlgeschlagen","Export failed");
+        return;
+    }
+    if(page==24){
+        int cost=i?1500:500;
+        if(data.budget<cost||data.morale>=100)return;
+        economy::post(9,-cost);data.morale=min(100,data.morale+(i?8:3));note=text(page,i);report(note);
+    }
+    else if(page>=20)funds::action(page,i,d);
+    else if(page<=8)economy::act(page,i,d);
     else if(page<=13)people::act(page,i,d);
     else if(page<=15)build160::act(14,i,d);
     else if(page==16){
@@ -202,7 +232,7 @@ void action(int page,int i,int d){
         if(i%3==1)p.allowance[j]=clamp(p.allowance[j]+d*500,0,100000);
         if(i%3==2)p.delegated[j]=!p.delegated[j];
     }
-    if(page==6||page==9||page==14||page==15||page==16){
+    if(page==6||page==9||page==14||page==15||page==16||(page==22&&i>=20)){
         bool expansion=(page==14||page==15)&&build160::state.level[i]>oldLevel;
         roster::plan(expansion);
         if(expansion)roster::service();
@@ -217,21 +247,52 @@ void update(){
     std::ifstream in(request);
     if(in){
         int page=0,i=0,d=0;string extra;
-        bool legal=(in>>page>>i>>d)&&!(in>>extra)&&page>=0&&page<=11&&page!=6&&i>=0&&i<count(page)&&(d==1||d==-1);
+        bool legal=(in>>page>>i>>d)&&!(in>>extra)&&((page>=0&&page<=11&&page!=6)||(page>=20&&page<=22)||page==24)&&i>=0&&i<count(page)&&(d==1||d==-1);
         in.close();
         std::error_code ec;
         auto at=fs::last_write_time(request,ec);
         if(legal&&!ec&&DeleteFileW(request.c_str())&&fs::file_time_type::clock::now()-at<std::chrono::seconds(20)){
-            auto prior=economy::state;auto hr=people::state;int balance=data.budget,coffee=data.stock,spirit=data.morale;
+            auto prior=economy::state;auto hr=people::state;auto future=funds::state;int balance=data.budget,coffee=data.stock,spirit=data.morale;
             action(page,i,d);
-            if(data.budget!=balance||data.stock!=coffee||data.morale!=spirit||std::memcmp(&prior,&economy::state,sizeof prior)||std::memcmp(&hr,&people::state,sizeof hr))
+            if(std::memcmp(&future,&funds::state,sizeof future)||data.budget!=balance||data.stock!=coffee||data.morale!=spirit||std::memcmp(&prior,&economy::state,sizeof prior)||std::memcmp(&hr,&people::state,sizeof hr))
                 progress.remote=min(1000000000,progress.remote+1);
         }
     }
     std::ofstream out(tmp);
     out<<timeText()<<" / "<<data.budget<<" € / Moral "<<data.morale<<" % / Beschlüsse "<<progress.remote<<" / "<<note<<"\n";
-    for(int p=0;p<14;p++)for(int j=0;j<count(p);j++)out<<p<<"|"<<j<<"|"<<text(p,j)<<"\n";
+    for(int p=0;p<25;p++)if(p<14||p>=20)for(int j=0;j<count(p);j++)out<<p<<"|"<<j<<"|"<<text(p,j)<<"\n";
     out.close();if(out)MoveFileExW(tmp.c_str(),path.c_str(),MOVEFILE_REPLACE_EXISTING);
+    std::ofstream stats(root/"Kennzahlen170.tmp");
+    stats<<data.elapsedDays<<" "<<data.minutes<<" "<<data.budget<<" "<<data.morale<<" "<<data.output<<" "<<progress.remote;
+    stats.close();
+    if(stats)MoveFileExW((root/"Kennzahlen170.tmp").c_str(),(root/"Kennzahlen170.txt").c_str(),MOVEFILE_REPLACE_EXISTING);
+}
+int dedicated(){
+    wchar_t path[32768]{};
+    auto n=GetEnvironmentVariableW(L"EPOST_BOARD_DIR",path,32768);
+    if(!n||n>=32768)return 70;
+    fs::path root(path);
+    std::error_code ec;
+    if(!root.is_absolute()||root!=fs::current_path(ec)||ec||root.filename()!=L"Vorstand170")return 71;
+    std::ifstream config(root/"Dienst170.txt");
+    int rate=0;string tag;
+    if(!(config>>tag>>rate)||tag!="EPC170"||rate<1||rate>250)return 72;
+    config.close();
+    HANDLE lock=CreateFileW((root/"Lauf.lock").c_str(),GENERIC_WRITE,0,nullptr,OPEN_ALWAYS,FILE_ATTRIBUTE_NORMAL,nullptr);
+    if(lock==INVALID_HANDLE_VALUE)return 73;
+    if(!SDL_Init(0)){CloseHandle(lock);return 74;}
+    saveFile=root/"Stempelpass.txt";home=root;firm::load();resetDay();
+    if(firm::bad||protectedFile){CloseHandle(lock);SDL_Quit();return 75;}
+    leben::open(root);
+    panel=44;show();progress.mode=9;speed=rate;
+    float checkpoint=0;
+    while(!fs::exists(root/"Stopp170.txt",ec)&&!ec){
+        t+=.1f;senses(.1f);
+        if(t>=checkpoint){checkpoint=t+30;leben::commit();}
+        SDL_Delay(100);
+    }
+    save();leben::close();CloseHandle(lock);SDL_Quit();
+    return dirty?76:0;
 }
 void key(SDL_Keycode k,int h,int v){
     if(games160::running){games160::key(k,h,v);return;}
@@ -259,7 +320,7 @@ void click(float x,float y,int button){
     if(tab==15){
         int i=build160::hit(int(x),int(y));if(i>=0){row=i;tab=14;}return;
     }
-    if(x>=30&&x<408&&y>=105&&y<575){selectPage(int((y-105)/47)+(x>=219?10:0));return;}
+    if(x>=30&&x<408&&y>=105&&y<561){selectPage(int((y-105)/38)+(x>=219?12:0));return;}
     if(x>=420&&y>=135&&y<540){
         int i=startRow()+int((y-135)/45);
         if(i<count(tab)){
@@ -280,10 +341,11 @@ void draw(){
     if(tab==5&&mapView)build160::worldMap(row);
     else if(tab==15)build160::draw(row);
     else{
-        for(int i=0;i<20;i++){
-            int u=31+(i/10)*189,v=105+(i%10)*47;
-            box(u,v,182,41,i==tab?gold:navy);
-            label(tabs[i],u+91,v+20,17,i==tab?0x10162a:milk,1,0,165);
+        for(int i=0;i<24;i++){
+            int u=31+(i/12)*189,v=105+(i%12)*38;
+            box(u,v,182,34,i==tab?gold:i>=20?0x23615d:navy);
+            const char* en[]={"Future fund","KR Research Labs","World market","Annual report"};
+            label(i>=20&&language::english?en[i-20]:tabs[i],u+91,v+17,17,i==tab?0x10162a:milk,1,0,165);
         }
         int first=startRow();
         label(timeText()+"    /    "+to_string(speed)+"×",637,111,17,mint,1);
@@ -301,6 +363,19 @@ void draw(){
                 auto z=economy::state.year[(economy::state.days+365-29+i)%365];
                 int h=int(16*z/scale);box(43+i*11,587-max(0,h),8,max(1,std::abs(h)),z<0?red:mint);
             }
+        }
+        if(tab==23){
+            auto& e=economy::state;
+            int n=funds::period(),width=max(1,730/n);
+            long long largest=1;
+            for(int j=0;j<n;j++)largest=std::max(largest,std::abs(e.year[(e.days+365-j)%365]));
+            box(450,451,755,2,pale);
+            for(int j=0;j<n;j++){
+                long long value=e.year[(e.days+366-n+j)%365];
+                int h=int(value*53/ largest);
+                if(value)box(462+j*width,451-max(0,h),max(1,width-1),max(1,std::abs(h)),value<0?red:mint);
+            }
+            label(to_string(n)+funds::tr(" Tage • je Balken ein Tag"," days • one day per bar"),820,527,18,mint,1);
         }
         label(text(tab,row,true),835,568,17,mint,1,0,802);
     }

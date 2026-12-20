@@ -43,6 +43,36 @@ with tempfile.TemporaryDirectory() as td:
             run("Personal", [9, 3, -1], 409)
             assert request.read_text().split() == list(map(str, cmd))
             request.unlink()
+        view.write_text("Test\n20|10|Kredit\n21|0|Leitung\n22|1|Lizenz\n24|0|Sport\n11|0|Rat\n3|0|Auto", encoding="utf-8")
+        for role, page, row in [("Geschäftsführung", 20, 10), ("Finanzen", 22, 1),
+                                ("IT", 21, 0), ("Forschung", 21, 0), ("Sport", 24, 0),
+                                ("Betriebsrat", 11, 0), ("Logistik", 3, 0)]:
+            run(role, [page, row, 1], 200)
+            run(role, [page, row, 1], 409)
+            request.unlink()
+        run("Sport", [20,10,1],403)
+        run("IT", [11,0,1],403)
+        run("Produktion", [21,0,1],403)
+        assert len((folder/"Beschluesse.jsonl").read_text().splitlines()) == 10
+        (folder/"Kennzahlen170.txt").write_text("1 1400 50 80 500 1")
+        assert Vorstand.offline(srv,"Sport",True) == "Erste Anmeldung"
+        (folder/"Kennzahlen170.txt").write_text("2 20 100 74 700 2")
+        assert "60 Firmenminuten" in Vorstand.offline(srv,"Sport",True)
+        assert "-6" in Vorstand.offline(srv,"Sport",False)
+        table = {20:11, 21:9, 22:26, 23:6, 24:2}
+        view.write_text("Test\n"+"".join(f"{page}|{idx}|Zeile\n" for page, count in table.items() for idx in range(count)))
+        for role, pages in Vorstand.ROLES.items():
+            state = run(role, None, 200)
+            assert len(state["rows"]) == sum(table.values()) and state["pages"] == pages
+            for page, count in table.items():
+                run(role, [page,count,1],403)
+                if page == 21:
+                    run(role,[21,8,1],403)
+                if page in pages:
+                    run(role, [page,7 if page == 21 else count-1,1],200)
+                    request.unlink()
+                else:
+                    run(role, [page,count-1,1],403)
         os.utime(view, (100, 100))
         run("Personal", [9, 3, 1], 503)
         assert not request.exists()

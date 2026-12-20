@@ -1,5 +1,5 @@
 E-POST CHAOS – Feierabend oder Eskalation!
-Windows x64 · Version 1.6.0
+Windows x64 · Version 1.7.0
 
 SCHNELL FINDEN   /   F8 öffnet die bebilderte Ausgabe
 Suche in dieser Datei mit Strg + F nach Namen, Spielmodus oder Ort.
@@ -11,6 +11,7 @@ PDF ab Seite 541   Spielmodi, Arenen ab 551 und Campusorte ab 561
 PDF ab Seite 643   Tasten belegen, Eingaben testen und Grundkurs
 PDF ab Seite 658   Aufbaukurs, Übungsauswahl und Fortschritt
 PDF ab Seite 671   Eingabepuffer, Kampfzeichen und Großkampf
+PDF ab Seite 676   Mittwoch mit Stadt, Karriere, Konzern, Liga und Labor
 PDF ab Seite 674   Spielzentrale, Volltextsuche und Favoriten
 
 SPIELZENTRALE   /   F1 im Hauptmenü oder rechter Stick
@@ -51,7 +52,7 @@ Tab oder Back überspringt eine Station. R wiederholt sie. Esc oder Start
 pausiert. In der Pause wiederholt X die Station und Q oder B beendet
 den Kurs. Dein Fortschritt in Erster Arbeitstag bleibt erhalten.
 
-KONZERNZENTRALE 1.6.0
+KONZERNZENTRALE 1.7.0
 In der Firmenleitung oder im Beobachtermodus öffnet B die Konzernzentrale.
 Die neuen Bereiche stehen ab Seite 611. Mehr unter docs/Konzern160.md.
 
@@ -60,7 +61,7 @@ NEU IN 1.5.3
 In der Montagsschleife zählt die Summe beider Läufe.
 Im Derby bedeutet +1 Treffer und +2 Torfahrt. Die Wertung umfasst
 den letzten Schritt jedes Abschnitts. Die neuen Meisterziele findest
-du bei den Personalakten. Für Online-Partien benötigen alle Version 1.6.0.
+du bei den Personalakten. Für Online-Partien benötigen alle Version 1.7.0.
 
 NEU IN 1.5.2   /   BÜRO-OLYMPIADE UND FIRMENMORAL
 
@@ -206,7 +207,7 @@ direkt zurück. KI-Partien sammeln keine Stempel.
 
 F5   ONLINE MIT BIS ZU ACHT SPIELPLÄTZEN UND 24 ZUSCHAUERN
 
-Alle verwenden Version 1.6.0. Der Host braucht eine erreichbare IPv4-Adresse
+Alle verwenden Version 1.7.0. Der Host braucht eine erreichbare IPv4-Adresse
 und TCP-Port 47931. Die Verbindung ist direkt mit TLS 1.3 geschützt. Verwende
 ein vertrauenswürdiges lokales Netz oder für Spiele über das Internet ein
 gemeinsames privates VPN. Es gibt keinen zentralen Server, keine Konten
@@ -3097,7 +3098,7 @@ Weitere Hinweise stehen auf Seite 163.
 610   Dachgarten   /   Gemüse ernten
 Die Ernte bringt bis zu drei Punkte Moral und zwei Vorratseinheiten. Beide
 Werte sind auf 100 begrenzt.
-KONZERNZENTRALE   /   1.6.0
+KONZERNZENTRALE   /   1.7.0
 612   Finanzen
 613   Investieren
 614   Aufträge
@@ -3601,3 +3602,189 @@ Tippe Kaffee für Klaus, Spielmodi und Firmenfunktionen. Büro, Buero und Buro l
 Korrigieren und öffnen
 Rücktaste löscht ein Zeichen. Entf leert das Feld. Auf der Bildschirmtastatur löscht der linke Stick ein Zeichen. Mit B schließt du die Tastatur. Enter oder A öffnet das Ziel.
 Beim Zurückkehren bleibt deine Suche erhalten. Mit Esc oder B verlässt du die Spielzentrale.
+
+MITTWOCH   /   NEU IN 1.7.0
+
+676   Der Mittwoch
+Hauptmenü • N oder LB • Auch mit der Maus
+Dein erster Schritt
+Öffne Mittwoch rechts neben der Spielzentrale. Wähle per Klick oder mit Pfeilen und Enter. X lässt die Firma während lokaler Kämpfe weiterlaufen. Die Einstellung gilt für diese Sitzung.
+Erst einmal zusehen
+Mit F6 auf Kampagne oder Bundesliga startest du ein Duell der KI. In der Stadt schaust du dem Betrieb mit der automatischen Kamera zu.
+Im alten Hauptmenü bleiben Tutorial, Schnellspiel, alle acht Bereiche und die F-Tasten erhalten.
+
+677   Stadt und Kamera
+Firma sich selbst überlassen • D • Tab oder Q und E
+Regie einschalten
+Mit D folgst du den Ereignissen. Die Pfeile wählen ein Gebäude, A und F schieben die Kamera seitwärts, W und S nach oben und unten.
+Näher heran
+Drehe das Mausrad oder nutze Plus und Minus. Bild auf und Bild ab wechseln die Person. F6 wechselt das Tempo. P pausiert die Firmenzeit.
+Jede Belegungszahl zählt echte Personen. Die Fahrzeuge auf den Straßen sind Kulisse. TATARUS läuft bei angehaltener Firmenzeit weiter.
+
+678   Ein Gebäude betreten
+Stadtplan • Ein Gebäude anklicken • I
+Vor der Tür
+Öffne mit I die Gebäudekarte und lies die lokale Aufgabe. Mit den Pfeilen erreichst du alle 100 Orte auf dem Stadtplan.
+Die Schicht übernehmen
+Drücke Enter, um den gewählten Ort zu besuchen. Die Leertaste übernimmt die Person dort, wo sie sich gerade aufhält.
+Im Mittwoch-Menü schaltet X die Firmenzeit für lokale Kämpfe ein. Die Einstellung gilt für diese Sitzung.
+
+679   Freunde und Rivalen
+Stadt • Beziehungen • Pfeiltasten
+Das Netzwerk lesen
+Wähle die Person und verfolge ihre Kontakte. Gold steht für Mentoren, Grün für Freundschaft, Blau für Zusammenarbeit und Lila für gemeinsame Hobbys.
+Streit schlichten
+Rot weist auf Rivalität hin. Bei einem negativen Verhältnis startest du mit Enter ein Duell. F lässt beide Seiten von der KI steuern.
+Hilfe bringt zwei Punkte, Streit kostet drei. Die Spielakte ergänzt die Signale der Organismen. Sie ist vom biologischen Gedächtnis getrennt.
+
+680   Deine Laufbahn
+Stadt • Karriere • Links und rechts wählen die Person
+Vom Praktikum zur Leitung
+Wähle mit oben und unten eine Aktion und bestätige mit Enter. Der Kurs kostet 120 € und steigert das Können um fünf. Ein Zusatzdienst bringt Lohn und erschöpft.
+Aufstieg planen
+Für den nächsten Rang brauchst du mindestens 50 Vertrauen und zehn Punkte Können je angestrebtem Rang. Prüfe vor dem Kauf von Wohnung oder Auto das persönliche Guthaben.
+Bei 80 Erschöpfung ist Schluss mit Zusatzdiensten. Eine Nacht ohne Excel hat schon Wunder vollbracht.
+
+681   Nach Feierabend
+Karriere • R wechselt zum persönlichen Alltag
+Freizeit und Schichten
+Besuche Wohnung, Garage oder Stadion. Der Stadionbesuch kostet 30 €. Unter Schichtvertrag wählst du Flex oder einen Dienstbeginn um 0, 8 oder 16 Uhr.
+Ruhestand
+Ab Teamleitung kannst du einen Nachfolger bestimmen lassen. Prüfe den Vorschlag. Bestätige nur dann ein zweites Mal innerhalb von sechs Sekunden, wenn die Übergabe gewollt ist.
+Die Nachfolge berücksichtigt Erfahrung und Beziehungen. Urlaub lässt sich ab 450 € buchen.
+
+682   E-POST LIVE
+Stadt • Zeitung • Q und E wechseln die Ansicht
+Schlagzeilen
+Lies die Meldungen aus dem laufenden Betrieb. Das Ereignis entsteht in der Simulation. Der Kommentar der Redaktion darf etwas übertreiben.
+Entscheidungen
+Um 8 Uhr wartet eine Entscheidung. 1 bezahlt Soforthilfe, 2 setzt das Team ein, 3 vertagt. Offene Fälle löst die Firma um Mitternacht selbst.
+20 Arten von Störungen in fünf Belastungsstufen ergeben 100 Kombinationen.
+
+683   Firmenchronik
+Stadt • Chronik • Pfeiltasten
+Zurückblättern
+Verfolge Entwicklungen über mehrere Schichten und vergleiche die Beteiligten. Die Chronik behält bis zu 1.536 Meldungen im aktuellen Profil.
+Den Verlauf verstehen
+Wechsle zu Beziehungen und vergleiche den jüngsten Kontakt mit der Paarstatistik. Das erklärt, warum sich manche Kollegen häufiger helfen.
+Stadt170.txt speichert neue Daten im Profil. Bei einem Umzug den ganzen Profilordner einschließlich der Organismendaten sichern.
+
+684   100 Organismen
+Stadt • Messwerte • Bild auf und Bild ab
+Leben beobachten
+Ein aktiver Organismus hat einen positiven Puls und mindestens einen verarbeiteten Schritt. Warte nach dem Start, bis der Dienst die Messwerte bereitstellt.
+Einen Fall verfolgen
+Wechsle die Person. Vergleiche ihre Werte mit den Begegnungen und der Moral im Betrieb. Die Stadt greift auf den zuletzt bekannten Zustand zurück.
+Ein einzelner hoher Messwert erklärt noch keine Entscheidung. Beobachte mehrere Schichten und prüfe auch Arbeitszeit und Erholung.
+
+685   Der Zukunftsfonds
+Mittwoch • Zukunftsfonds • Pfeile und Enter
+Investieren
+Prüfe deine Reserve und wähle ein Projekt. Die Sortierstraße steigert den Ertrag. Der Windpark entlastet den Betrieb bei Energie und Wasser.
+Projektkredit
+Rechts nimmt eine Million auf, links zahlt eine Million zurück. Jede geliehene Million kostet täglich 500 €. Das Limit beträgt 20 Millionen.
+Geliehenes Geld macht die Kasse voller. Den Umsatz erhöht es erst, wenn die Investition etwas einbringt.
+
+686   KR Research Labs
+Mittwoch • KR Research Labs
+Experiment vorbereiten
+Wähle eine Leitung aus der Belegschaft und stelle 5.000 bis 50.000 € bereit. Starte eine der sechs Versuchsreihen. Bei Abwesenheit pausiert sie.
+Patent sichern
+Initiative beeinflusst die Dauer, das Budget die Chancen. Nach einem Fehlschlag gewinnt der nächste Versuch zwölf Prozentpunkte. Ein Patent schaltet seinen Bonus einmal frei.
+AURELIS, MYCELIA und die weiteren Projekte stehen hier für Spieltechnologien. Die echten TATARUS-Signale fließen ins Experiment ein.
+
+687   Weltmarkt
+Mittwoch • Weltmarkt • Auf die Liquidität achten
+Verhandeln
+Wähle einen der sechs Wettbewerber. Eine Lizenz kostet 25.000 € und setzt ein Patent voraus. Für ein Joint Venture brauchst du eine Kooperation und 140.000 €.
+Die Konkurrenz schläft selten
+Vergleiche Gebote und beachte Abwerbungen. Im unteren Teil der Tabelle kannst du Personal übernehmen. Ein anderer Vorstand bringt auch andere Kosten mit.
+Die täglichen Lizenzzahlungen hängen von Patenten und Zahlungsfähigkeit des Partners ab.
+
+688   Jahresbericht
+Konzernzentrale • Jahresbericht
+Bilanz lesen
+Betrachte Einnahmen und Ausgaben zusammen mit der Firmenzeit. Ein laufender Tag enthält erst einen Teil seiner Buchungen. Vergleiche möglichst ganze Tage.
+Zahlen mitnehmen
+Wähle die Exportzeile. Bilanz170.csv liegt im Profilordner. Öffne sie mit Semikolon als Trennzeichen. Der Bericht hält bis zu 365 Tageswerte bereit.
+Auch die Kosten der Besprechungen tauchen auf. Ein guter Grund für ein weiteres Meeting.
+
+689   Firma im Netzwerk
+Python ab 3.10 • Im entpackten Spielordner
+Dauerbetrieb starten
+Starte in PowerShell den Befehl aus dem Kasten unten. Öffne dann http://127.0.0.1:8160/ im Browser. Der Dienst legt ein eigenes Firmenprofil an.
+Rechte verteilen
+Gib nur den passenden Rollenschlüssel weiter. Für Verbindungen im privaten Netz brauchst du Host, Zertifikat und Schlüssel. Strg+C beendet den Dienst kontrolliert.
+py -3 Online/Vorstand.py H:/Firmenserver --spiel ./EPostChaos.exe --tempo 10
+
+690   Kampagne VII
+Mittwoch • Mittwoch des Wahnsinns
+100 Chefs, keine Arbeit
+Wähle deine Figur mit links und rechts. X wechselt das Eingabegerät. Enter startet, F6 lässt zwei Bots spielen. In jedem Akt warten vier Aufgaben und ein Boss.
+Das nächste Kapitel
+Gewinne das Duell. Nach einer Niederlage kannst du die Figur wechseln. Esc bricht den Kampf ohne Fortschritt ab. Ein Sieg speichert das nächste Kapitel.
+Der Schichtplan geht vor. Die Gehaltsliste ist ohnehin schon auf null gerundet.
+
+691   Zwölf Bosse
+Kampagne VII • Kapitel 5, 10, 15 und weiter bis 60
+Den Boss lesen
+Unter den Figuren steht die Besonderheit des Gegners. Der Ladebalken erhält bei 99 Prozent ein Finale. Der letzte Boss kopiert deine Energie.
+Ein Ende wählen
+Q und E wählen Schutz oder Energie. Neun oder mehr Bosssiege mit Schutz führen zum Betriebsrat, vier bis acht zum Kompromiss, weniger zur Macht des Algorithmus.
+X startet nach dem Abspann die Kampagne erneut. Die Liga und die persönlichen Daten bleiben erhalten.
+
+692   Bundesliga
+Mittwoch • E-POST Bundesliga
+Ein Spiel auswählen
+Links und rechts wechseln zwischen Zeitkampf und zwölf Sportarten. Enter lässt dich selbst antreten. F6 zeigt eine Begegnung, die Leertaste startet die restliche KI-Saison.
+Aufstieg und Pokal
+Zwei Ligen mit je sechs Teams bestreiten 30 Ligapartien. Die besten vier je Liga spielen sieben Pokalspiele. Danach tauschen Letzter und Zweitligameister die Liga.
+Ein Sieg bringt drei Punkte, ein Remis einen. Bei Punktgleichheit zählt die Trefferbilanz.
+
+693   Die Konferenz
+Bundesliga • X am Anfang eines Spieltags
+Sechs Spiele verfolgen
+X startet sechs getrennte KI-Partien. Die Konferenz zeigt ihre Punktestände im doppelten Tempo. Ein Spieltag beginnt bei den Ligaspielen 1, 7, 13, 19 und 25.
+Die Regie übernehmen
+Enter wechselt zwischen automatischem und manuellem Fokus. Links und rechts wählen die Paarung. Esc verwirft den unvollständigen Spieltag.
+Die Konferenz ist für die Ligaspiele verfügbar. Die Pokalspiele hängen vom vorherigen Ergebnis ab.
+
+694   Transfermarkt
+Mittwoch • Transfermarkt und Stadion
+Den Verein führen
+Oben und unten wählen den Verein. Links und rechts wechseln die Aktion. Q und E durchsuchen den Markt. Enter schließt den Vertrag ab.
+Die Kasse im Blick
+Transfers kosten 12 €, Verlängerungen 9 €. Ein Stadionausbau erhöht den Erlös. Bei Verletzungen oder ausgelaufenem Vertrag springt die Reserve ein.
+Sponsor 1 zahlt drei Euro je Einsatz. Sponsor 2 zahlt sieben Euro pro Sieg. Der Fanclub bringt fünf Fans für sechs Euro.
+
+695   Drei Kampfstile
+Mittwoch • KR Combat Laboratory • Auch mit J im Schichtplan
+Stil wählen
+Oben und unten wählen die Zeile, links und rechts den Stil für jeden der vier Plätze. Klassisch erhält die bisherigen Regeln. Offensiv startet früher und belastet den Schild stärker.
+Taktisch spielen
+Nutze die verbesserte Luftkontrolle und die zusätzliche Reichweite an der Kante. Die Auswahl gilt für lokale Duelle, Zeitkämpfe, Teams und Training in dieser Sitzung.
+Online, Großkampf, Turniere und Tutorial behalten ihre eigenen Regeln.
+
+696   Einzelbild und Analyse
+Kampflabor • Training starten
+Treffer untersuchen
+F1 zeigt die Trefferzonen. F2 hält an. F3 geht einen Schritt weiter. F4 ändert das Tempo. Merke mit F5 eine Situation und hole sie mit F6 zurück.
+Duellreihen
+Wähle Figuren, Arena und Startwerte im Labor. Starte die Messung. Öffne den Bericht und lade die frühere JSON-Datei für einen Vergleich.
+Die HTML-Tabelle wertet Remis mit einem halben Punkt. Unvollständige Partien zählen getrennt.
+
+697   Büroklang
+Mittwoch • Jukebox und Büroklang
+Deine Arena
+Oben und unten wählen die Bühne. Links und rechts wählen einen Titel, Q und E springen zehn weiter. Enter stellt die automatische Auswahl wieder her.
+Dynamik und Geräusche
+F6 schaltet die dynamische Auswahl um. X schaltet die Büroaufnahmen ein oder aus. Musik und Effekte folgen außerdem deinen Audioeinstellungen.
+Die Titelzuordnung wird im aktuellen Profil gespeichert. Eine feste Zuordnung hat Vorrang vor dynamischen Wechseln.
+
+698   Developer Monitor
+Developer Control Center • F3
+Live vergleichen
+Wechsle mit Tab zwischen Organismen, Beziehungen, Ressourcen, Netzwerk und Wirtschaft. Beobachte das Messfenster, bevor du Werte vergleichst.
+Daten mitnehmen
+F5 merkt einen Vergleichsstand. F6 exportiert die Messdaten. Esc führt zurück. Der Netzwerkbereich zeigt die letzte verfügbare Messung aus der Onlinepartie.
+Die Testkopie bleibt offline. Das schützt die laufende Firma, während du experimentierst.

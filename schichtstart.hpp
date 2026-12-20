@@ -235,9 +235,11 @@ void draw(){
         stripe(625,266,605,91,ink);label(caption,927,310,24,gold,1,0,551);
     }
     label("F10   Rundgang",904,690,18,gold,1);
-    box(610,628,630,31,0x263850);
-    label(language::english?"F1 / RS   Game hub and search":"F1 / RS   Spielzentrale & Suche",925,643,18,gold,1);
-    label("E-POST   /   1.6.0",1167,690,18,mint,1);
+    box(610,628,367,31,0x263850);
+    box(981,628,259,31,0x176354);
+    label(language::english?"N / LB   Wednesday":"N / LB   Mittwoch",1110,643,18,milk,1);
+    label(language::english?"F1 / RS   Game hub and search":"F1 / RS   Spielzentrale & Suche",793,643,18,gold,1,0,350);
+    label("E-POST   /   1.7.0",1167,690,18,mint,1);
     if(device){
         box(0,0,1280,720,ink,205);
         bool en=language::english;

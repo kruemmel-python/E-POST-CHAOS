@@ -54,7 +54,7 @@ void resolveContacts(){
             if(f.guarding&&f.block<=3&&!damage&&!f.attack){
                 f.parry=15+(gift(f,7)?2+gift(f,7):0);burst(f.x,f.y-64,0x66ffbb,"PERFEKTER BLOCK!",5);
             }
-            f.block+=16*blocked;f.vx=push?sign(push)*120:0;burst(f.x,f.y-50,pale,"",4);
+            f.block+=(f.combatStyle==1?20:16)*blocked;f.vx=push?sign(push)*120:0;burst(f.x,f.y-50,pale,"",4);
             if(f.block>=90){desk::contact(desk::make(-1,i,desk::Broken));if(opt.modern)f.fatigue=47;f.stun=32;f.guarding=false;burst(f.x,f.y-75,red,"PAUSE!");}
         }
         if(!damage)continue;
@@ -120,9 +120,10 @@ void resolveContacts(){
         f.charge=f.held=f.parry=f.precharge=f.rebuild=0;f.guarding=false;f.super=min(100,f.super+damage/3);
         f.vx=clamp(sx/100.f,-1750.f,1750.f);f.vy=spike&&f.ground<0?up/100.f+270:-up/100.f-165;
         f.ground=-1;f.stun=max(f.stun,clamp(peak/35+5,12,44));f.attack=f.move=0;
+        f.lastImpact=int(std::hypot(f.vx,f.vy));
         f.inv=12;shake=max(shake,peak>900?10:4);
         burst(f.x,f.y-48,gold,pops[rnd(4)],18);
-        if(peak>1150)slow=6;
+        if(peak>1150)slow=f.koFocus?max(slow,f.hp==1&&f.stress>=100?16:6):6;
     }
     // A contested swap is cancelled instead of depending on seat order.
     int participants[4]{};

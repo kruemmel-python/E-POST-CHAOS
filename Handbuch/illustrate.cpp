@@ -256,6 +256,7 @@ int main(){
         if(id==56){
             hub::campus::control::index=12;screen("personal151");
             hub::campus::control::index=18;screen("kampf151");
+            command(SDLK_F3);screen("monitor170");command(SDLK_ESCAPE);
         }
     }
     hub::open(36);
@@ -283,10 +284,24 @@ int main(){
         b::selectPage(id);wipe();ca::extraDraw();save("konzern"+to_string(id));
         if(id==5){b::mapView=true;wipe();ca::extraDraw();save("konzernWelt");}
     }
+    for(int id=20;id<24;id++){b::selectPage(id);wipe();ca::extraDraw();save("board"+to_string(id));}
     for(int j=0;j<10;j++){
         ca::games160::start(j,false);wipe();ca::extraDraw();save("konzernspiel"+to_string(j));
     }
-    b::close();
+    b::close();hub::open(45);ca::stadt::show();
+    for(int i=0;i<6;i++){ca::stadt::setTab(i);screen("welt"+to_string(i));}
+    ca::stadt::setTab(2);ca::stadt::key(SDLK_R);screen("alltag");
+    ca::stadt::setTab(0);ca::stadt::key(SDLK_I);screen("haus");
+    ca::stadt::visible=false;
+    wed::open();screen("mittwoch");wed::section(wed::Story7);screen("kapitel");
+    wed::account.chapter=59;screen("bossfinale");wed::account.chapter=0;
+    wed::section(wed::League);screen("bundesliga");
+    wed::section(wed::Manager);screen("transfer");
+    wed::section(wed::Radio);screen("radio170");
+    hub::panel=0;scene=Lobby;mode[0]=1;mode[1]=3;mode[2]=mode[3]=0;opt={};
+    combatlab::open();render();combatlab::draw();save("labor170");
+    combatlab::beginLesson();render();combatlab::draw();save("analyse170");
+    combatlab::leaveLesson();combatlab::key(SDLK_ESCAPE);
     leben::close();
     clearText();SDL_DestroyRenderer(r);SDL_DestroySurface(paper);SDL_Quit();
 }

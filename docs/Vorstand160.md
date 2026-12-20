@@ -1,6 +1,6 @@
 # Gemeinsame Geschäftsführung
 
-Öffne in E-POST CHAOS die Konzernzentrale, starte unter Szenarien **Gemeinsame Geschäftsführung** und lasse die Zentrale geöffnet. Die Firma läuft auf dem Spielrechner. Andere Personen arbeiten über den Browser mit. Jeder sieht alle 14 übertragenen Bereiche.
+Öffne in E-POST CHAOS die Konzernzentrale, starte unter Szenarien **Gemeinsame Geschäftsführung** und lasse die Zentrale geöffnet. Die Firma läuft auf dem Spielrechner. Andere Personen arbeiten über den Browser mit. Jeder sieht alle 19 übertragenen Bereiche. Für eine unabhängige Firma mit eigenem Server gibt es den [Dauerbetrieb](Wirtschaft170.md).
 
 ## Lokal ausprobieren
 
@@ -10,11 +10,17 @@ Starte im Projektordner mit Python ab 3.10 den Dienst. Das Argument ist der Ordn
 py -3 Online/Vorstand.py "C:\Spiele\Mein Profil"
 ```
 
-Öffne [den Vorstand](http://127.0.0.1:8160/) und gib einen der drei beim Start ausgegebenen Schlüssel ein. Das geht auch in drei Tabs. Der Dienst erzeugt bei jedem Neustart neue Schlüssel.
+Öffne [den Vorstand](http://127.0.0.1:8160/) und gib einen der neun beim Start ausgegebenen Schlüssel ein. Mehrere Rollen können in separaten Tabs arbeiten. Der Dienst erzeugt bei jedem Neustart neue Schlüssel.
 
 | Schlüssel | Änderbare Bereiche |
 |---|---|
-| Finanzen | Finanzen, Investitionen, Standorte, Konkurrenz |
+| Geschäftsführung | Alle freigegebenen Bereiche |
+| Finanzen | Finanzen, Investitionen, Standorte, Konkurrenz, Zukunftsfonds, Weltmarkt |
+| IT | KR Research Labs |
+| Forschung | Forschung und KR Research Labs |
+| Logistik | Aufträge, Fuhrpark, Standorte |
+| Sport | Betriebssport |
+| Betriebsrat | Betriebsrat |
 | Produktion | Aufträge, Fuhrpark, Forschung, Kaffee |
 | Personal | Personal, Privatleben, Betriebsrat |
 

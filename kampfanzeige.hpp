@@ -2,6 +2,18 @@
 namespace combatDisplay {
 void contour(const Fighter& f){
     if(f.inv<=0||f.inv>12)return;
+    if(f.combatStyle&&f.stun&&frame-f.lastLossTick==12-f.inv&&!viewOptions.calm()){
+        // Draw along actual launch direction without consuming gameplay randomness.
+        float speed=std::hypot(f.vx,f.vy);
+        if(speed>1){
+            float dx=f.vx/speed,dy=f.vy/speed;
+            for(int j=-1;j<=1;j++){
+                float x=f.x-44*dx+21*j*dy,y=f.y-48-44*dy-21*j*dx;
+                float length=min(68.f,f.lastImpact*.04f)*f.inv/12;
+                line(x,y,x-length*dx,y-length*dy,3,j?milk:gold);
+            }
+        }
+    }
     for(int j=0;j<20;j++){
         float a=tau*j/20,b=a+tau/20;
         line(f.x+51*cos(a),f.y-52+59*sin(a),f.x+51*cos(b),f.y-52+59*sin(b),3,ink);

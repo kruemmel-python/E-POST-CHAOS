@@ -75,7 +75,7 @@ void insert(vector<string>& list,const string& id){
     else{
         int a=-1,b=-1;char dot=0;std::istringstream in(id);
         if(!(in>>a>>dot>>b)||dot!='.'||a<0||a>History||b<0||b>=100||keyFor(Type(a),b)!=id)return;
-        if(a==Pack||(a==Menu&&((b>55&&b!=portal::tutorial)||b==20))||(a==Company&&b>=20)||(a>Pack&&b))return;
+        if(a==Pack||(a==Menu&&((b>55&&b!=portal::tutorial)||b==20))||(a==Company&&b>=24)||(a>Pack&&b))return;
     }
     list.push_back(id);
 }
@@ -175,7 +175,7 @@ void build(){
     add(Input,0,learn,tr("Eingabetest","Input test"),tr("P1 testen • Esc für Gerätewahl","Test P1 • Esc for device selection"),"steuerung testen gamepad controller");
     add(Help,0,learn,tr("Spielhilfe","Game help"),"F1");
     add(Shared,0,multi|business,tr("Gemeinsame Geschäftsführung","Shared management"),tr("Szenarien • externer Dienst erforderlich","Scenarios • external service required"),"vorstand");
-    for(int i=0;i<20;i++)add(Company,i,business,hub::campus::board::tabs[i],tr("Konzernzentrale • Lokales Firmenprofil","Management • Local company profile"),
+    for(int i=0;i<24;i++)add(Company,i,business,hub::campus::board::tabs[i],tr("Konzernzentrale • Lokales Firmenprofil","Management • Local company profile"),
         string("Firma Konzernzentrale ")+(i==2?"Verträge ":i==4?"Kaffee Forschung ":i==18?"Unternehmen":""));
     for(int i=0;i<100;i++){
         string n=to_string(i+1);

@@ -1243,6 +1243,9 @@ struct Fighter {
     int tandem=0,rebuild=0,captured=0,precharge=0,bluescreen=0,branchTime=0,branchX=0,branchY=0;
     int flinch=0,fatigue=0,phasing=0,wriggle=0,drainedBy=-1,catchTime=0,burstCharge=0;
     Keys ai;
+    int combatStyle=0; // 0 legacy, 1 pressure, 2 tactical. Local duels only.
+    bool koFocus=false;
+    int lastImpact=0;
     PendingAction intent{};
     int inputNote=0,inputFrame=-1000,inputAction=0;
 
@@ -1332,7 +1335,8 @@ void spawn(int i,bool first){
     bool resume=!first&&f.k==k;
     int art=resume?f.skillMode:0,finish=resume?f.finishMode:0;
     int build=resume?f.compiler:0,cmd=resume?f.cmd:0;
-    f={};f.k=k;f.mode=m;f.hp=m?(first?initial:life):0;f.super=meter;
+    int priorStyle=first?0:f.combatStyle;bool priorFocus=!first&&f.koFocus;
+    f={};f.combatStyle=priorStyle;f.koFocus=priorFocus;f.k=k;f.mode=m;f.hp=m?(first?initial:life):0;f.super=meter;
     if(opt.modern){
         f.passiveId=k;
         if(!cpuShow&&m>0&&m!=3&&m!=8){
@@ -1394,12 +1398,15 @@ enum SkillId {Copy=44,Close,Git,Firewall,Stack,Leak,Debug,Merge,Build,IDE,
 #include "lernstand.hpp"
 #include "figurenki.hpp"
 #include "kontakte.hpp"
+bool frontArc(int move,bool grab){
+    return move==1||move==14||move==technique::Drag||move==technique::Manager||
+           move==technique::Side||move==technique::AirFront||move==technique::Riposte||grab;
+}
 void wave(int i,float radius,int damage,int power,bool up=false,bool grab=false){
     if(preparing){zones.push_back({i,radius,damage,power,up,grab});return;}
     if(rule==Sandbox)radius*=.70f+.30f*run.shift.custom.scale;
     auto& f=p[i];
-    bool front=f.move==1||f.move==14||f.move==technique::Drag||f.move==technique::Manager||
-               f.move==technique::Side||f.move==technique::AirFront||f.move==technique::Riposte||grab;
+    bool front=frontArc(f.move,grab);
     objectiveHit(i,f.x+(front?f.face*radius*.4f:0),f.y-48,front?radius*.65f:radius,up?126:82,damage,f.mask);
     for(int j=0;j<4;j++) if(enemy(i,j) && active(j) && !(f.mask&(1<<j))){
         float dx=p[j].x-f.x,dy=p[j].y-f.y;
@@ -1696,6 +1703,14 @@ Keys bot(int i){
             if(level>=15)academy::readStyle(i,target,dx,dy,ledge,choose(105,100));
             if(level>=16)academy::pressure(i,target,dx,dy,ledge,level);
             academy::respond(i,target,dx,dy,ledge,choose(106,100));
+        }
+        if(f.combatStyle&&!boss&&!chase&&!ledge&&target!=i&&f.ground>=0&&!f.stun&&!f.attack&&!f.roll&&abs(dy)<58&&dx*f.face>0){
+            if(f.combatStyle==2&&other.attack>5&&gap<95&&f.block<28){
+                f.ai={};f.ai.guard=true;
+            }else if(!f.cd&&gap<style[f.k].reach&&((other.guarding&&gap<60)||f.parry>1||
+                    (f.combatStyle==1&&other.cd>5))){
+                f.ai={};f.ai.hit=true;f.ai.guard=other.guarding&&gap<60&&f.parry<=1;
+            }
         }
         if(boss&&run.chief.cycle>105&&abs(f.x-run.chief.aim)<96)f.ai.move=sign(f.x-run.chief.aim);
     }

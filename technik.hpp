@@ -2,11 +2,40 @@
 namespace campus {void resetDay();}
 namespace tech {
 bool telemetry=false;
+struct Metrics {
+    int fps=-1,ram=-1,cpu=-1;
+    Uint64 networkAt=0,rx=0,tx=0,dropped=0;
+    int ping=0,jitter=0,viewers=0;
+} meter;
+bool diagnostics=false;
 void monitorFrame(){
-    if(!telemetry)return;
-    static Uint64 since=0;static int frames=0,fps=0,ram=0;
+    if(!telemetry&&!diagnostics&&!online::inRoom())return;
+    static Uint64 since=0,used=0;static int frames=0;
+    int& fps=meter.fps;int& ram=meter.ram;
     Uint64 now=SDL_GetTicks();frames++;
+    if(online::inRoom()&&(!meter.networkAt||now>=meter.networkAt+500)){
+        meter.networkAt=now;meter.ping=meter.jitter=0;meter.viewers=online::viewers;
+        meter.rx=meter.tx=meter.dropped=0;
+        auto sample=[](const online::Link& x){
+            meter.rx+=x.received;meter.tx+=x.sent;meter.dropped+=x.audioLost;
+        };
+        if(online::host()){for(auto& x:online::peers)if(x.id>=0)sample(x);}
+        else sample(online::server);
+        for(int i=0;i<online::endpointCount;i++){
+            meter.ping=max(meter.ping,online::members.rtt[i]);
+            meter.jitter=max(meter.jitter,int(online::badge[i].jitter));
+        }
+    }
+    if(!since||now>since+3000){since=now;frames=0;used=0;meter.cpu=-1;fps=-1;}
     if(now>=since+750){
+        FILETIME created{},exited{},kernel{},user{};
+        if(GetProcessTimes(GetCurrentProcess(),&created,&exited,&kernel,&user)){
+            auto ticks=[](FILETIME f){return (Uint64(f.dwHighDateTime)<<32)+f.dwLowDateTime;};
+            Uint64 count=ticks(user)+ticks(kernel);
+            DWORD cores=GetActiveProcessorCount(ALL_PROCESSOR_GROUPS);
+            if(used&&cores&&count>=used)meter.cpu=clamp(int(100.0*(count-used)/(10000.0*(now-since)*cores)+.5),0,100);
+            used=count;
+        }
         fps=int(1000*frames/max<Uint64>(1,now-since));since=now;frames=0;
         struct Counters {DWORD cb,faults;SIZE_T peakWorking,working,peakPaged,paged,peakNonPaged,nonPaged,pageFile,peakPageFile;};
         using Query=BOOL(WINAPI*)(HANDLE,Counters*,DWORD);
@@ -15,6 +44,7 @@ void monitorFrame(){
         Counters result{};result.cb=sizeof(result);
         if(query&&query(GetCurrentProcess(),&result,sizeof(result)))ram=int(result.working/1048576);
     }
+    if(!telemetry)return;
     int ms=0;for(int n:online::members.rtt)ms=max(ms,n);
     box(405,5,470,29,ink,214);
     label(to_string(fps)+" FPS    /    "+to_string(ram)+" MiB    /    "+(online::inRoom()?to_string(ms)+" ms RTT max.":"Offline"),640,20,16,milk,1,0,452);flush();
@@ -70,7 +100,7 @@ void apply(){
 void init(bool retry=true){
     if(home.empty())return;
     auto marker=home/"Lauf.txt";std::ifstream previous(marker);string token;
-    if(retry&&previous>>token&&token=="EPC110")std::ofstream(home/"Absturz.log",std::ios::app)<<"1.6.0   Letzter Lauf ohne regulären Abschluss\n";
+    if(retry&&previous>>token&&token=="EPC110")std::ofstream(home/"Absturz.log",std::ios::app)<<"1.7.0   Letzter Lauf ohne regulären Abschluss\n";
     previous.close();std::ofstream(marker)<<"EPC110";
     std::ifstream in(home/"Technik.txt");string key;bool flags[display::Total]{};
     bool ok=bool(in>>key>>monitor>>cap>>color>>rumble>>updates>>language::english)&&key=="TECH_1";

@@ -208,13 +208,14 @@ void movePlayer(int i,Keys key){
     f.guarding=free&&key.guard&&f.block<90&&f.ground>=0;
     if(f.guarding){
         f.block++;
-        if(key.move){f.roll=15;f.dodge=3;f.vx=key.move*540;f.block+=19;f.guarding=false;}
+        if(key.move){f.roll=15;f.dodge=f.combatStyle==2?4:3;f.vx=key.move*(f.combatStyle==2?576:540);f.block+=f.combatStyle==1?23:19;f.guarding=false;}
         if(f.block>=90){if(opt.modern){f.fatigue=47;desk::contact(desk::make(-1,i,desk::Broken));}f.stun=32;f.guarding=false;burst(f.x,f.y-75,red,"PAUSE!");}
     }else if(!key.guard)f.block=max(0,f.block-2);
     if(!f.stun&&!f.roll && f.move!=2){
         float speed=roles[f.k].speed*(f.buff==0?1.5f:1.f)*(ev==3&&evTime>0&&evTime<=330?1.55f:1.f)*(f.glitch?.55f:1.f);
         if(int r=gift(f,2);r&&f.stress<60)speed*=1+.01f*(r+2);
         speed*=modi::speed(i);
+        if(f.combatStyle==2&&f.ground<0)speed*=1.08f;
         if(chaosActive(5))speed*=.63f;
         if(chaosActive(6))speed*=1.62f;
         float target=key.move*speed*(f.guarding?0.f:f.attack?.46f:1.f);
@@ -232,6 +233,8 @@ void movePlayer(int i,Keys key){
             desk::start(i,recover?desk::Rescue:!key.special?desk::Punch:(f.super>=100||f.buff==7)?desk::Ultimate:desk::Skill);
             f.mask=0;
             f.attack=13;f.cd=style[f.k].recovery;f.move=1;
+            if(!key.special&&f.combatStyle==1){f.attack=11;f.cd=max(12,f.cd-3);}
+            if(!key.special&&f.combatStyle==2)f.cd+=2;
             if(key.special){
                 f.cd=52;f.attack=21;f.move=0;
                 if(recover){

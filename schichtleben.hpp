@@ -1,6 +1,7 @@
 #pragma once
 namespace campus {
 int channel=0,searchTab=0,revision=0;
+bool background=false;
 float worldAccumulator=0,bulletinAt=0;
 std::array<string,10> history{};
 int bulletins=0;
@@ -35,7 +36,7 @@ struct MoraleReport{
 namespace board {void load();void close();}
 namespace roster {void plan(bool);}
 void resetDay(){
-    board::load();
+    board::load();stadt::reset();
     moraleReport={};
     world={};dance=holiday=beard=zeroG=false;
     loadDiary();leben::observed=record;
@@ -60,6 +61,7 @@ void resetDay(){
 #include "dienstplan160.hpp"
 #include "spiele160.hpp"
 #include "vorstand160.hpp"
+#include "firma170.hpp"
 int moraleTarget(int exhausted,int resting){
     const auto& d=data;
     int conditions=65+4*(d.kitchen-1)+5*(d.breaks-2)+2*(d.salary-15)
@@ -83,11 +85,12 @@ void operations(){
             int affinity=q[11]/8+q[10]/12+q[2]+q[4]/4+q[3]/5-q[1]/3-q[9]/6+int(35*m.initiative-18*m.caution);
             if(m.memory==0)affinity+=int((m.forecast-.5)*36);
             affinity-=q[8]/(d.stock?16:4);
+            if(stadt::enabled())affinity+=stadt::relation(a,b);
             bool helps=int(scramble(a*83+b*1029+d.minutes+d.elapsedDays*983u)%100)<affinity;
             if(helps){d.friends[a]=b+1;d.friends[b]=a+1;if(d.enemies[a]==b+1)d.enemies[a]=0;if(d.enemies[b]==a+1)d.enemies[b]=0;}
             else{d.enemies[b]=a+1;if(d.friends[b]==a+1)d.friends[b]=0;}
             leben::signal(b,helps?epclife::Help:epclife::Dispute,a,employees[b].room);
-            people::encounter(a,b,helps);
+            people::encounter(a,b,helps);stadt::meet(a,b,helps);
             report(roles[a].name+(helps?" hilft ":" streitet mit ")+roles[b].name+"   /   "+names[employees[b].room]);
             break;
         }
@@ -121,7 +124,7 @@ void operations(){
         goods=goods?economy::production(goods):0;
         d.output=min(1000000000,d.output+goods);
         d.budget=clamp(d.budget+goods*3+d.coffeePrice*d.staff/5-d.staff*d.salary/2,0,1000000000);
-        board::tick(goods);
+        board::tick(goods);stadt::tick();
         if(scramble(d.elapsedDays*1451u+d.minutes)%20>=unsigned(14+d.breaks)){
             d.accidents++;d.faults=min(100,d.faults+1);report("Torsten sucht die Anleitung für Maschine "+to_string(d.faults));
         }else report(to_string(goods)+" Briefe in der letzten halben Stunde.");
@@ -147,9 +150,11 @@ void manage(int i,int delta){
     note=significance[i];report(string(investments[i])+" geändert");dirty=true;save();
 }
 void senses(float delta){
-    const bool running=panel==44||panel==45||panel==48||panel==54||(panel==56&&leben::preview==2);
-    if(!online::inRoom()&&running&&!leben::freezeTrial){
-        worldAccumulator+=min(.2f,delta)*speed;
+    const bool passive=background&&!firm::testing&&!firm::bad&&!board::protectedFile&&!online::inRoom()&&
+        !panel&&scene==Round&&!testBench&&!customSession&&!gross::active()&&course::step<0;
+    const bool running=passive||panel==44||panel==45||panel==48||panel==54||(panel==56&&leben::preview==2);
+    if(!online::inRoom()&&running&&!(panel==45&&stadt::visible&&stadt::paused)&&!leben::freezeTrial){
+        worldAccumulator+=min(.2f,delta)*(passive?1:speed);
         if(board::open)board::update();
         while(worldAccumulator>=1){elapse();worldAccumulator-=1;}
         if(dirty&&t>=board::saveAt){board::saveAt=t+15;save();}
@@ -210,11 +215,12 @@ void extraOpen(int n){
     board::close();
     panel=n;selection=0;
     if(n==43||n==47)selection=card.pic;
-    if(n==45)speed=10;
+    if(n==45){speed=10;stadt::visible=false;}
     if(n==48){channel=0;find(100);}
     if(n==49){searchTab=0;query.clear();selection=picked();finder::focus(true);}
 }
 void extraKey(SDL_Keycode k,int h,int v){
+    if(panel==45&&!board::open&&k==SDLK_D){stadt::show();return;}
     if(board::open){board::key(k,h,v);return;}
     if((panel==44||panel==45||panel==48)&&k==SDLK_B){board::show();return;}
     if(panel==43||panel==45||panel==47){
@@ -267,6 +273,10 @@ void extraKey(SDL_Keycode k,int h,int v){
     }
 }
 void extraClick(float u,float v,int b){
+    if(panel==45&&!board::open){
+        if(stadt::visible){stadt::click(u,v,b);return;}
+        if(u>923&&v>655){stadt::show();return;}
+    }
     if(panel==49&&u>=86&&u<706&&v>=180&&v<556){
         int requested=int(v-180)/47;
         for(int i=0;i<100;i++){

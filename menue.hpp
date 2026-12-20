@@ -38,6 +38,7 @@ namespace finder {
     void focus(bool);
 }
 namespace modi{bool prepare(bool,bool);}
+namespace combatlab {void applyStyles();}
 void startMatch(bool again=false,bool automatic=false,bool resume=false){
     if(online::client())return;
     if(online::host()&&!again&&!automatic&&!online::startAllowed())return;
@@ -62,7 +63,7 @@ void startMatch(bool again=false,bool automatic=false,bool resume=false){
         if(!again)chapter=0;
         else if(run.passed&&opt.rule==Tour)chapter=(chapter+1)%6;
     }
-    until=0;begin();finder::remember();
+    until=0;begin();finder::remember();combatlab::applyStyles();
 }
 #include "modusmenue.hpp"
 #include "schichtstart.hpp"
@@ -70,11 +71,14 @@ void startMatch(bool again=false,bool automatic=false,bool resume=false){
 #include "zentrale.hpp"
 #include "achtkampf.hpp"
 #include "navigator.hpp"
+#include "combatlab170.hpp"
+#include "mittwoch.hpp"
 namespace online { void largeHUD(); bool playAnnouncement(int); }
 void choice(int d){
     slot[cursor]=(slot[cursor]+castSize+d)%castSize;tone(530,720,.055f);
 }
 void command(SDL_Keycode k){
+    if(wed::key(k)||combatlab::key(k))return;
     finder::resume();
     if(finder::shown){finder::key(k);return;}
     if(portal::visible&&!portal::device&&k==SDLK_F1){finder::open();return;}
@@ -243,6 +247,7 @@ void portal::dispatch(int n){
 }
 void click(float x,float y,int button){
     SDL_RenderCoordinatesFromWindow(r,x,y,&x,&y);
+    if(wed::click(x,y,button)||combatlab::click(x,y,button))return;
     finder::resume();
     if(finder::shown){finder::click(x,y,button);return;}
     if(portal::visible&&!portal::device&&x>=610&&x<1240&&y>=628&&y<660){finder::open();return;}
@@ -465,6 +470,7 @@ void render(){
     if(gross::active()&&!online::panel){gross::draw();if(online::inRoom())online::largeHUD();flush();return;}
     if(modi::visible){modi::draw();flush();return;}
     if(atelier::visible){atelier::draw();flush();return;}
+    if(hub::panel==70){wed::draw();flush();return;}
     if(hub::panel){hub::draw();flush();return;}
     if(bindings::visible){bindings::draw();flush();return;}
     if(finder::shown){finder::draw();flush();return;}

@@ -543,6 +543,29 @@ int testGame(){
         combatHints=false;snap("Kampf-Kompakt.png");combatHints=true;
         viewOptions=settingsBefore;typeScale=scale;hub::contrast=contrast;hub::palette();
     }
+    {
+        scene=Lobby;online::leave();hub::panel=0;portal::enabled=true;portal::enter();finder::shown=false;
+        auto previous=saveFile;
+        saveFile=std::filesystem::current_path()/"Mittwoch-Probe"/"Test.txt";
+        wed::load();
+        command(SDLK_N);
+        check(hub::panel==wed::pageID&&wed::view==wed::Home,"Mittwoch im Hauptmenue");
+        snap("Mittwoch.png");
+        command(SDLK_X);check(hub::campus::background,"Firma im Hintergrund einschalten");
+        command(SDLK_X);check(!hub::campus::background,"Firma im Hintergrund anhalten");
+        command(SDLK_DOWN);command(SDLK_RETURN);
+        check(wed::view==wed::Story7,"Kampagne VII Auswahl");
+        command(SDLK_ESCAPE);command(SDLK_UP);command(SDLK_UP);command(SDLK_RETURN);
+        check(wed::view==wed::Radio,"Jukebox ueber Menueumbruch");
+        command(SDLK_ESCAPE);command(SDLK_ESCAPE);
+        check(portal::visible&&!hub::panel,"Mittwoch verlassen");
+        command(mapped(SDL_GAMEPAD_BUTTON_LEFT_SHOULDER));
+        check(hub::panel==wed::pageID,"Mittwoch per Controller");
+        command(SDLK_DOWN);command(SDLK_DOWN);command(SDLK_RETURN);
+        check(wed::view==wed::League,"Bundesliga Auswahl");
+        command(SDLK_ESCAPE);command(SDLK_ESCAPE);
+        saveFile=previous;
+    }
     clearText();SDL_DestroyRenderer(r);SDL_DestroySurface(surface);SDL_Quit();
     return errors?3:0;
 }

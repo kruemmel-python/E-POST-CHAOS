@@ -141,7 +141,9 @@ constexpr const char* warning[]={"SPRINT · SPRINGEN","WIRBEL · ABSTAND","RÜCK
 static_assert(castSize==std::size(style)&&castSize==std::size(warning)&&castSize==std::size(finals));
 #include "figurentalente.hpp"
 #ifndef EPC_DEDICATED
+inline bool actorCalm();
 void pcMouse(float x,float y,C light,bool cable){
+    const float t=actorCalm()?1.13f:float(::t);
     if(cable){
         float s=x<0?-1:1;
         float u=x+(15+sin(t*6+s)*4)*s,v=y-16+sin(t*5+s)*4;
@@ -163,6 +165,7 @@ void parcel(float x,float y,float s){
 }
 #include "kleider.hpp"
 void tool(int k,float x,float y,float a){
+    const float t=actorCalm()?1.13f:float(::t);
     if(k>=11){wardrobe::prop(k,x,y,a);return;}
     if(k==4){
         box(x-11,y-28,27,34,ink);box(x-9,y-26,23,29,0x475078);
@@ -212,6 +215,7 @@ void tool(int k,float x,float y,float a){
 // Feet on the origin. Limbs, props and expression react to the simulation.
 // Ralf's portrait shares the body's transform in the lobby, HUD and match.
 void developerHead(C skin,bool hurt,const wardrobe::Look& look,float sway,float punch,bool pose){
+    const float t=actorCalm()?1.13f:float(::t);
     auto lens=[](float x,float y,float w,float h,float r,C c){
         box(x-w+r,y-h,2*w-2*r,2*h,c);box(x-w,y-h+r,2*w,2*h-2*r,c);
         for(int i:{-1,1})for(int j:{-1,1})oval(x+i*(w-r),y+j*(h-r),r,r,c);
@@ -223,7 +227,7 @@ void developerHead(C skin,bool hurt,const wardrobe::Look& look,float sway,float 
     disc(-23,-65,5,7,skin,1.7);oval(-24,-65,2.4,4,0xbc7056);
     // Flowing locks, with pewter at the temples and warmer streaks at the tips.
     if(!look.beard)poly(ink,{{-22,-69},{22,-65},{24,-52},{18,-36},{6,-22},{-6,-15},{-16,-29},{-23,-47}});
-    auto lock=[](float x,float top,float bottom,float end,float radius,C col,float phase){
+    auto lock=[t](float x,float top,float bottom,float end,float radius,C col,float phase){
         float px=x,py=top,pw=radius;
         for(int j=1;j<=12;j++){
             float u=j/12.f,v=u*u;
@@ -274,6 +278,7 @@ void developerHead(C skin,bool hurt,const wardrobe::Look& look,float sway,float 
     oval(5,-64.5,1.8,1,0xffceac);
 }
 void chatBert(const Role& role,const wardrobe::Look& look,float walk,float punch,float lift,bool hurt,bool pose){
+    const float t=actorCalm()?1.13f:float(::t);
     C c=role.color;float blink=std::fmod(t,3.8f)<.16f?1.f:6.f;
     float tilt=sin(t*3)*2+walk*3;
     for(int d:{-1,1}){
@@ -305,7 +310,13 @@ void chatBert(const Role& role,const wardrobe::Look& look,float walk,float punch
     wardrobe::extras(32,look,c);
     if(look.costume>0){box(-29,-90,57,3,c);box(-27,-51,54,3,role.shade);}
 }
-void actor(int k,float x,float y,float size,int dir,float walk,float punch,float lift,bool hurt=false,bool pose=false,bool away=false,int outfit=0,float raise=0){
+void actor(int k,float x,float y,float size,int dir,float walk,float punch,float lift,bool hurt=false,bool pose=false,bool away=false,int outfit=0,float raise=0,int mood=0){
+    const bool calm=actorCalm();
+    const float t=calm?1.13f:float(::t);
+    const bool idle=!hurt&&!pose&&!away&&abs(punch)<.01f&&abs(walk)<.08f&&abs(lift)<.1f&&raise<=0&&size>=.52f;
+    float phase=std::fmod(t+.57f*k,5.1f+.4f*(k%7));
+    float gesture=idle&&!calm?clamp(min(phase,1.8f-phase)*2.1f,0.f,1.f):0.f;
+    float glance=(k%3==0?-1.f:1.f)*gesture;
     auto f=roles[k];
     const auto& look=wardrobe::looks[k];
     wardrobe::color(f,look);
@@ -322,7 +333,11 @@ void actor(int k,float x,float y,float size,int dir,float walk,float punch,float
     static_assert(std::size(skin)==castSize);
     C sc=skin[k],hair=k==0?0x713421:k==2?0x632441:k==5?0xa33032:k==7?0x844425:k==8?0x9898ae:0x372535;
     if(look.skin)sc=wardrobe::tones[look.skin-1];
-    float bob=sin(t*(k>10?3.5f+.33f*(k-11):5.f)+k)*1.3f-abs(walk)*2;
+    float bob=sin(t*(3.f+.33f*(k%7))+k)*1.3f-abs(walk)*2;
+    if(idle){
+        bob+=gesture*(mood==-1?4.f:-1.5f);
+        if(k!=devId&&k>1)lift+=gesture*(.24f+.065f*(k%6));
+    }
     if(k>=11&&!pose&&!hurt){
         float pulse=sin(t*6+k),swing=sin(t*14);
         switch(k){
@@ -410,6 +425,8 @@ void actor(int k,float x,float y,float size,int dir,float walk,float punch,float
         bx=-35-punch*4;by=pose?-50:-34-lift*5;
         if(raise>0){bx=-36-7*raise;by-=61*raise;}
     }
+    if(k==devId){bx+=gesture*13;by-=gesture*(14+5*sin(phase*7));}
+    if(k==1){bx+=gesture*17;by-=gesture*20;}
     line(-12,-44,bx,by,14,ink);line(-12,-44,bx,by,9,f.shade);disc(bx,by,6,7,sc);
     disc(0,-36,build.waist,19,f.shade,3);oval(2,-39,build.waist-2,15,f.color);
     box(-16,-28,32,5,ink);box(0,-28,7,4,gold);
@@ -431,6 +448,8 @@ void actor(int k,float x,float y,float size,int dir,float walk,float punch,float
     float reach=pose?8:punch*30;
     float hx=24+reach+build.arm,hy=(pose?-56:-36)-punch*6-lift*9-walk*3;
     if(raise>0&&k==devId){hx=35+6*raise;hy=by;}
+    if(k==0&&!look.weapon){hx-=gesture*15;hy-=gesture*5;}
+    if(k==devId){hx+=gesture*9;hy-=gesture*(13-5*sin(phase*7));}
     line(12,-44,hx,hy,16,ink);line(12,-44,hx,hy,11,f.color);
     line(17,-44,hx,hy,5,f.shade);
     tr.y+=size*(hurt?-4:0);
@@ -498,9 +517,13 @@ void actor(int k,float x,float y,float size,int dir,float walk,float punch,float
             if(k==4||k==7)disc(ex,ey,7,7,milk);
             else if(k==3) {box(ex-9,ey-7,18,14,ink);box(ex-7,ey-5,14,10,milk);}
             else oval(ex,ey,7,6,milk);
-            if(std::fmod(t+k*.51f,3.4f)<.085f)line(ex-6,ey,ex+6,ey,3,ink);
-            else{oval(ex+2,ey,3,5,ink);oval(ex+3,ey-2,1.3,1.3,milk);}
-            float tilt=pose?-1.f:abs(punch)>.6f?3.4f:1.9f;
+            if(!calm&&std::fmod(t+k*.51f,3.4f)<.085f)line(ex-6,ey,ex+6,ey,3,ink);
+            else{
+                float lookX=ex+2+glance*2,lookY=ey+gesture*(k==1?3:k%2);
+                oval(lookX,lookY,3,mood==-1?3:5,ink);oval(lookX+1,lookY-2,1.3,1.3,milk);
+                if(mood==-1)line(ex-6,ey-3,ex+6,ey-3,3,sc);
+            }
+            float tilt=pose||mood==1?-1.f:abs(punch)>.6f||mood==-2?3.4f:mood==-1?0.f:1.9f-gesture;
             line(ex-7,ey-7+(j?tilt:-tilt),ex+6,ey-7+(j?-tilt:tilt),3,ink);
         }
     }
@@ -508,6 +531,9 @@ void actor(int k,float x,float y,float size,int dir,float walk,float punch,float
     if(hurt) oval(6,-55,5,6,ink);
     else if(abs(punch)>.86f&&!pose){oval(7,-55,5,4,ink);oval(7,-53,3,1,red);}
     else if(pose){oval(6,-55,8,4,ink);line(1,-56,11,-56,3,milk);}
+    else if(mood==-1)oval(6,-55,4,4,ink);
+    else if(mood==-2){line(1,-54,5,-57,2,ink);line(5,-57,13,-56,2,ink);}
+    else if(mood==1){line(0,-57,7,-54,3,ink);line(7,-54,15,-58,3,ink);}
     else if(k==2||k==3||k>=4) {line(1,-55,13,-57,3,ink);line(12,-56,15,-59,2,ink);}
     if(!look.beard&&!look.head&&(k==0||k==1)) {oval(2,-60,7,3,hair);oval(13,-60,7,3,hair);}
     }
@@ -521,7 +547,15 @@ void actor(int k,float x,float y,float size,int dir,float walk,float punch,float
         oval(-24-11*u,-70+13*u,3,4,0x81dffa,int(220*(1-u)));
     }
     int gear=look.weapon?look.weapon-1:k;
+    if(k==1&&gesture>.01f){
+        disc(bx+1,by,6,6,gold,2);line(bx+1,by,bx+1,by-4,2,ink);line(bx+1,by,bx+4,by+2,2,ink);
+    }
     if(gear==devId){
+        if(!away&&gesture>.01f)for(int j=0;j<14;j++){
+            float u=j/14.f,v=(j+1)/14.f;
+            auto wire=[&](float a){return by+17+sin(a*12+phase*6)*gesture*5;};
+            line(bx+(hx-bx)*u,wire(u),bx+(hx-bx)*v,wire(v),2,ink);
+        }
         if(!away){
             pcMouse(bx-1,by-7,0xff426d,true);pcMouse(hx+5,hy-6,0x37ffe2,true);
         }

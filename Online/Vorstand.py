@@ -1,5 +1,7 @@
 """Browser seats for E-POST CHAOS co-management, Python >= 3.10."""
 import argparse
+import threading
+import subprocess
 import http.server
 import json
 import os
@@ -9,7 +11,57 @@ import ssl
 import tempfile
 import time
 
-ROLES = {"Finanzen": [0, 1, 5, 7], "Produktion": [2, 3, 4, 8], "Personal": [9, 10, 11]}
+ROLES = {
+    "Geschäftsführung": [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 20, 21, 22, 24],
+    "Finanzen": [0, 1, 5, 7, 20, 22], "Produktion": [2, 3, 4, 8], "Personal": [9, 10, 11],
+    "Forschung": [4, 21], "Logistik": [2, 3, 5], "Sport": [24], "Betriebsrat": [11], "IT": [21]
+}
+
+
+def metrics(folder):
+    try:
+        values = [int(x) for x in (folder / "Kennzahlen170.txt").read_text().split()]
+        if len(values) == 6:
+            return values
+    except (ValueError, OSError):
+        pass
+    return None
+
+
+def audit(folder, role, cmd, summary):
+    path = folder / "Beschluesse.jsonl"
+    if path.exists() and path.stat().st_size > 2000000:
+        path.replace(folder / "Beschluesse-alt.jsonl")
+    with path.open("a", encoding="utf-8") as log:
+        log.write(json.dumps([int(time.time()), role, cmd, summary[:160]], ensure_ascii=False) + "\n")
+
+
+def offline(srv, role, login):
+    with srv.guard:
+        now = metrics(srv.folder)
+        if not now:
+            return ""
+        file = srv.folder / ("Stand-" + role + ".json")
+        if login:
+            old = None
+            try:
+                old = json.loads(file.read_text())
+            except (ValueError, OSError):
+                pass
+            msg = "Erste Anmeldung"
+            if isinstance(old, list) and len(old) == 6 and all(type(x) is int for x in old):
+                day, minute, budget, morale, goods, decisions = (a-b for a,b in zip(now, old))
+                msg = (f"Seit dem letzten Besuch • {day*1440+minute} Firmenminuten • "
+                       f"{budget:+} € • Moral {morale:+} • Post {goods:+} • Beschlüsse {decisions:+}")
+            srv.reports[role] = msg
+        if srv.last.get(role) != now:
+            tmp = file.with_suffix(".tmp")
+            tmp.write_text(json.dumps(now))
+            tmp.replace(file)
+            srv.last[role] = now
+        return srv.reports.get(role, "")
+
+
 UI = """<!doctype html><html lang="de"><meta charset=utf-8>
 <meta name=viewport content="width=device-width, initial-scale=1">
 <title>E-POST • Vorstand</title>
@@ -20,27 +72,27 @@ button{background:#ffd322;font-weight:bold;cursor:pointer}p{color:#61efc2}sectio
 </style>
 <h1>E-POST CHAOS  /  Vorstand</h1>
 <form><input aria-label="Rollenschlüssel" placeholder="Rollenschlüssel" type=password required><button>Verbinden</button></form>
-<p id=summary></p><select aria-label="Bereich" hidden></select><p id=status></p><main></main>
+<p id=summary></p><p id=offline></p><select aria-label="Bereich" hidden></select><p id=status></p><main></main>
 <script>
 const q=s=>document.querySelector(s), sel=q('select'), msg=q('#status');
-const names=['Finanzen','Investitionen','Aufträge','Fuhrpark','Forschung','Standorte','Strategie','Konkurrenz','Kaffee','Personal','Privatleben','Betriebsrat','Nachrichten','Erfolge'];
-names.forEach((name,i)=>sel.add(new Option(name,i)));
+const names=['Finanzen','Investitionen','Aufträge','Fuhrpark','Forschung','Standorte','Strategie','Konkurrenz','Kaffee','Personal','Privatleben','Betriebsrat','Nachrichten','Erfolge','Bau','Campus','Szenarien','Spiele','Lage','Teams','Zukunftsfonds','KR Research Labs','Weltmarkt','Jahresbericht','Betriebssport'];
+names.forEach((name,i)=>{if(i<14||i>=20)sel.add(new Option(name,i));});
 let token='',busy=false;
-async function sync(cmd) {
+async function sync(cmd,login=false) {
  if(busy||!token)return;
  busy=true;
  try{
- const res=await fetch(cmd?'/act':'/state',{method:'POST',headers:{Authorization:'Bearer '+token},body:JSON.stringify(cmd||{})});
+ const res=await fetch(cmd?'/act':'/state',{method:'POST',headers:{Authorization:'Bearer '+token,'X-Login':login?'1':'0'},body:JSON.stringify(cmd||{})});
  const s=await res.json();
  if(!res.ok){msg.textContent=s.error;q('main').replaceChildren();return;}
  if(cmd)msg.textContent='Auftrag übermittelt. Das Spiel prüft die Ausführung.';
  q('#summary').textContent=s.role+' • '+s.summary;
- sel.hidden=false;
+ q('#offline').textContent=s.offline;sel.hidden=false;
  const list=[];
  for(const [p,r,label] of s.rows) {
  if(p!==+sel.value)continue;
  const row=document.createElement('section'),text=document.createElement('span');text.textContent=label;row.append(text);
- if(s.pages.includes(p)&&(p!==0||[5,6,7].includes(r))&&(p!==10||r===0)&&(p!==2||r!==6)){
+ if(s.pages.includes(p)&&(p!==0||[5,6,7].includes(r))&&(p!==10||r===0)&&(p!==2||r!==6)&&(p!==21||r!==8)){
  for(const d of [-1,1]){
  const b=document.createElement('button');b.textContent=d===1?'→':'←';
  b.onclick=()=>{if(confirm(label+'   '+b.textContent+' ausführen?'))sync([p,r,d]);};row.append(b);
@@ -51,7 +103,7 @@ async function sync(cmd) {
  }catch(e){msg.textContent='Verbindung unterbrochen';q('main').replaceChildren();}
  finally{busy=false;}
 }
-q('form').onsubmit=e=>{e.preventDefault();if(!busy){token=q('input').value.trim();q('input').value='';msg.textContent='';sync();}};
+q('form').onsubmit=e=>{e.preventDefault();if(!busy){token=q('input').value.trim();q('input').value='';msg.textContent='';sync(null,true);}};
 sel.onchange=()=>sync();setInterval(()=>sync(),3000);
 </script></html>"""
 
@@ -114,9 +166,14 @@ class Seat(http.server.BaseHTTPRequestHandler):
                 if type(cmd) is not list or any(type(i) is not int for i in cmd):
                     raise ValueError
                 page, row, delta = cmd
-                if page not in ROLES[role] or delta not in (-1, 1) or not any(a == page and b == row for a,b,_ in rows):
+                if (page,row) == (21,8) or page not in ROLES[role] or delta not in (-1, 1) or not any(a == page and b == row for a,b,_ in rows):
                     return self.reply(403, {"error": "Bereich oder Aktion nicht freigegeben"})
-                queue(folder, cmd)
+                with self.server.guard:
+                    queue(folder, cmd)
+                    try:
+                        audit(folder, role, cmd, head)
+                    except OSError:
+                        return self.reply(202, {"role":role, "summary":"Auftrag eingereiht. Protokoll nicht verfügbar.", "rows":rows,"pages":ROLES[role]})
             except (TypeError, ValueError, RecursionError):
                 return self.reply(400, {"error": "Auftrag ungültig"})
             except FileExistsError:
@@ -125,7 +182,11 @@ class Seat(http.server.BaseHTTPRequestHandler):
                 return self.reply(503, {"error": "Profil nicht beschreibbar"})
         elif self.path != "/state":
             return self.reply(404, {})
-        self.reply(200, dict(role=role, pages=ROLES[role], summary=head, rows=rows))
+        try:
+            report = offline(self.server, role, self.headers.get("X-Login") == "1")
+        except OSError:
+            report = "Offline-Bericht nicht verfügbar"
+        self.reply(200, dict(role=role, pages=ROLES[role], summary=head, rows=rows, offline=report))
 
 
 def server(folder, host="127.0.0.1", port=8160, cert=None, key=None):
@@ -137,6 +198,9 @@ def server(folder, host="127.0.0.1", port=8160, cert=None, key=None):
         context.load_cert_chain(cert, key)
     srv = http.server.ThreadingHTTPServer((host, port), Seat)
     srv.folder = folder
+    srv.guard = threading.Lock()
+    srv.reports = {}
+    srv.last = {}
     srv.keys = {role: secrets.token_urlsafe(24) for role in ROLES}
     if context:
         srv.socket = context.wrap_socket(srv.socket, server_side=True)
@@ -150,10 +214,31 @@ if __name__ == "__main__":
     cli.add_argument("--port", type=int, default=8160)
     cli.add_argument("--cert")
     cli.add_argument("--key")
+    cli.add_argument("--spiel", type=Path, help="Start EPostChaos.exe as the permanent company engine")
+    cli.add_argument("--tempo", type=int, default=10, choices=[1, 10, 60, 100, 250])
     args = cli.parse_args()
+    game = vars(args).pop("spiel")
+    speed = vars(args).pop("tempo")
     if not args.folder.is_dir():
         cli.error("Profilordner nicht gefunden")
+    if game:
+        game = game.resolve(strict=True)
+        args.folder = args.folder.resolve() / "Vorstand170"
+        if args.folder.is_symlink() or args.folder.resolve() != args.folder:
+            cli.error("Kein verknüpfter Serverordner")
+        args.folder.mkdir(exist_ok=True)
     with server(**vars(args)) as srv:
+        engine = None
+        if game:
+            stop = args.folder / "Stopp170.txt"
+            stop.unlink(missing_ok=True)
+            (args.folder / "Dienst170.txt").write_text(f"EPC170 {speed}\n")
+            engine = subprocess.Popen([str(game)], cwd=args.folder,
+                                      env=dict(os.environ, EPOST_BOARD_DIR=str(args.folder)))
+            def monitor():
+                engine.wait()
+                srv.shutdown()
+            threading.Thread(target=monitor, daemon=True).start()
         print(f"http{'s' if args.cert else ''}://{args.host}:{args.port}/")
         for role, token in srv.keys.items():
             print(role, token)
@@ -161,3 +246,9 @@ if __name__ == "__main__":
             srv.serve_forever()
         except KeyboardInterrupt:
             pass
+        finally:
+            if engine:
+                if engine.poll() is None:
+                    stop.touch()
+                if engine.wait(timeout=45):
+                    raise SystemExit(f"Firmenkern beendet mit Status {engine.returncode}")

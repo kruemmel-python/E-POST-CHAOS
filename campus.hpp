@@ -18,7 +18,7 @@ constexpr int decor[]={48,42,31,44,41,34,32,34,19,41,24,38,45,43,49,33,39,26,52,
     45, 41, 24, 24, 52, 41, 42, 54, 38, 45,
     41, 49, 51, 45, 42, 41, 49, 41, 52, 34};
 const string research[]={"KR IDE","Compiler","Multicore","TATARUS","AURELIS","MYCELIA","Robotik","Hardware","Automatisierung","KR-Architekt","Developer Mode"};
-const string secrets[]={"404 Sprünge","Git Merge Apocalypse","Berufserfahrung","Unkündbar","Lichtgeschwindigkeit","Geisterstunde","Freitag 15:59","Abmahnung","Buchhaltung","Unbehandelte Ausnahme","Chat-Bert tröstet","Geheime Etage 11","Hacker-Legende","Vorschau 1.6.0","Paketbote","Dienstwagen","Leerer Akku","Chefvisite","Beste Freunde","Hausverbot","Stammgast","Krach im Labor","Spindschlüssel","Nachtschichtzulage","Retro-Konsole","Drucker in Rente","Fehler 404","Doppelte Buchführung","Kaffeegott","Hundert Schichten","Trefferquote","Bühnenarbeiter",
+const string secrets[]={"404 Sprünge","Git Merge Apocalypse","Berufserfahrung","Unkündbar","Lichtgeschwindigkeit","Geisterstunde","Freitag 15:59","Abmahnung","Buchhaltung","Unbehandelte Ausnahme","Chat-Bert tröstet","Geheime Etage 11","Hacker-Legende","Vorschau 1.7.0","Paketbote","Dienstwagen","Leerer Akku","Chefvisite","Beste Freunde","Hausverbot","Stammgast","Krach im Labor","Spindschlüssel","Nachtschichtzulage","Retro-Konsole","Drucker in Rente","Fehler 404","Doppelte Buchführung","Kaffeegott","Hundert Schichten","Trefferquote","Bühnenarbeiter",
     "Besucherausweis","Fließbandarbeit","Tagesgericht","Ersatzuniform","Luft holen","Goldener Füller","Unbefristet","Streikrecht","Parkticket","Hubschrauberpilot","Kabelsalat","Geheimhaltungsstufe","Zweite Maus","Rohrpost","Wichtelgeschenk","Rückenschule","Zollfrei","Altlasten","Automatisiert","Zeitreise",
     "Doppio","Eigene vier Wände","Großeinkauf","Stammtisch","Krankschreibung","Versuchsperson","Kreditwürdig","Fahrschein","Sonnenbrand","Staubschicht",
     "Andere Seite","Lichtblick","Pilzgeflecht","Warnungsfrei","Servomotor","Alle Kerne","Rückwärtsgang","Bahnsteigkante","Auf Sendung","Grüner Daumen",
@@ -66,7 +66,8 @@ int explored(){int n=0;for(int i=0;i<100;i+=20)n+=std::popcount(unsigned(flags(i
 #include "stadt.hpp"
 bool visited(int j){return flags(j)&(1<<(j%20));}
 namespace board {bool persist();extern bool protectedFile;}
-void save(){if(firm::testing||board::protectedFile)return;if(!online::inRoom())saveDiary();if(dirty&&!online::inRoom()){dirty=!firm::store()||!board::persist();if(dirty)note="Campus konnte nicht gespeichert werden";}}
+namespace stadt {void reset();void persist();void meet(int,int,bool);extern int previousRoom[100];extern bool travelled;}
+void save(){if(firm::testing||board::protectedFile)return;if(!online::inRoom())saveDiary();if(dirty&&!online::inRoom()){dirty=!firm::store()||!board::persist();if(!dirty)stadt::persist();if(dirty)note="Campus konnte nicht gespeichert werden";}}
 void find(int n){
     if(firm::testing||n<0||n>=250||online::inRoom()||data.eggs[n]||firm::bad||firm::modded)return;
     data.eggs[n]=1;dirty=true;
@@ -94,7 +95,7 @@ void room(int j,bool transit=false){
     if(!online::inRoom()){flags(j)|=1<<(j%20);dirty=true;}
     if(explored()==100)find(245);
     note=names[j];focus=-1;travel=0;
-    if(j==12&&data.minutes/60==3){find(13);note="1.6.0   /   Der Build von morgen läuft schon.";}
+    if(j==12&&data.minutes/60==3){find(13);note="1.7.0   /   Der Build von morgen läuft schon.";}
     if(!online::inRoom()&&j==parcel){data.packages++;data.errands++;parcel=-1;find(14);note="Zugestellt!   "+firm::drawCard(data.packages+data.day);}
 }
 int job(int k){
@@ -136,6 +137,7 @@ void converse(int k,int stance){
         record(k,9,actorId,d.roomId);
     }
     if(stance){
+        stadt::meet(actorId,k,stance>0);
         int kind=stance<0?epclife::Dispute:d.enemies[k]==actorId+1?epclife::Clarify:epclife::Help;
         leben::signal(k,kind,actorId,d.roomId);
         if(stance<0){d.enemies[k]=actorId+1;if(d.friends[k]==actorId+1)d.friends[k]=0;}
@@ -206,6 +208,8 @@ void interact(){
     save();
 }
 void elapse(){
+    stadt::travelled=true;
+    for(int k=0;k<100;k++)stadt::previousRoom[k]=employees[k].room;
     ++world.shift;data.minutes=(data.minutes+1)%1440;dirty=true;
     for(int j=0;j<castSize;j++){
         auto& e=employees[j];

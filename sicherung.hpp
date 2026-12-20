@@ -6,7 +6,7 @@ void loadClub();
 extern bool diaryBad,sportBad;
 }
 namespace archive {
-const char* parts[]={"Stempelpass.txt","Ausweis.txt","Schichtfolge100.txt","Stempelpass.txt.Figuren","Firma.txt","KI-Training.txt","Favoriten.txt","Biografie.txt","Sport.txt","Konzern160.bin","Spielzentrale.txt","Kampfhilfe.txt","Kampftutorial.txt"};
+const char* parts[]={"Stempelpass.txt","Ausweis.txt","Schichtfolge100.txt","Stempelpass.txt.Figuren","Firma.txt","KI-Training.txt","Favoriten.txt","Biografie.txt","Sport.txt","Konzern160.bin","Spielzentrale.txt","Kampfhilfe.txt","Kampftutorial.txt","Stadt170.txt","Mittwoch.txt"};
 bool sound(){return !(corrupt||immutable||firm::bad||academy::damaged||atelier::damaged||modi::loadError);}
 void reload(fs::path path){
     saveFile=path/parts[0];book={};records={};progress={};selectedPlan=0;plans={};workshop=presets[0];workshopTools={};

@@ -81,10 +81,11 @@ void keyboard(bool enabled){
     if(!win)return;
     if(enabled){if(!SDL_TextInputActive(win))SDL_StartTextInput(win);}else SDL_StopTextInput(win);
 }
+namespace monitor170 {void reset();bool shown=false;}
 void openConsole(int from=0){
     if(online::inRoom()){note="Control Center nur außerhalb der Online-Tour";return;}
     if(!backup){
-        origin=from;backup=std::make_unique<Backup>();
+        monitor170::reset();origin=from;backup=std::make_unique<Backup>();
         who=world.pinned>=0?world.pinned:actorId;rival=who?0:1;customRoom=data.roomId;
         angry=false;beardLength=0;logging=showHelp=false;failures=0;seenState=-999;index=0;
         entries.clear();commands.clear();world.following=-1;
@@ -109,6 +110,7 @@ int ritaDefense(){
     return guards;
 }
 void closeConsole(bool again=false){
+    monitor170::reset();
     ritaPhase=0;
     if(!backup)return;
     keyboard(false);leben::endTrial();backup->restore();backup.reset();firm::testing=false;
@@ -286,6 +288,7 @@ void suggest(){
     if(!items.empty()&&std::find(items.begin(),items.end(),index)==items.end())index=items.front();
 }
 void type(string s){
+    if(monitor170::shown)return;
     if(panel!=56||!backup)return;
     for(char c:lower(s))if(inputLine.size()<48&&((c>='a'&&c<='z')||(c>='0'&&c<='9')||c=='_'||c==':'||(c==' '&&!inputLine.empty()&&inputLine.back()!=' ')))inputLine+=c;
     historyIndex=0;suggest();
@@ -325,7 +328,9 @@ void adjust(int id,int delta){
     if(id==10){customRoom=v-1;index=id;return;}
     execute(id,v);
 }
+#include "monitor170.hpp"
 void key(SDL_Keycode k,int h,int v){
+    if(!ritaPhase&&(monitor170::shown||k==SDLK_F3)){monitor170::key(k,h,v);return;}
     if(ritaPhase){
         if(k==SDLK_ESCAPE||k==SDLK_BACKSPACE){closeConsole();return;}
         if(k==SDLK_RETURN||k==SDLK_SPACE){
@@ -373,6 +378,8 @@ void key(SDL_Keycode k,int h,int v){
     if(k==SDLK_TAB){index=(index+6)%30;logging=showHelp=false;}
 }
 void click(float u,float v){
+    if(monitor170::shown){monitor170::click(u,v);return;}
+    if(!ritaPhase&&u>=660&&u<831&&v>=15&&v<60){key(SDLK_F3,0,0);return;}
     if(ritaPhase){key(v<100?SDLK_ESCAPE:SDLK_RETURN,0,0);return;}
     if(v<81&&u>=1040){closeConsole();return;}
     if(v<81&&u>=835&&ready()){goCampus(data.roomId);return;}
@@ -401,14 +408,16 @@ void click(float u,float v){
     if(v>=637&&u>=1037)execute(29);
 }
 void draw(){
+    if(monitor170::shown){monitor170::draw();return;}
     auto text=[](string s,int x,int y,int z=18,C c=milk,int w=1120){label(s,x,y,z,c,1,0,w);};
     auto button=[&](int x,int y,int w,int h,string s,C c,C color){
         box(x,y,w,h,c);text(s,x+w/2,y+h/2,18,color,w-10);
     };
     box(0,0,1280,720,0x10182a);box(0,0,1280,75,0x182940);
     stripe(41,15,62,43,gold,7);text("KR",72,37,29,ink);
-    text("Developer Control Center",309,37,29,milk,399);
-    text(ready()?"TESTKOPIE   /   "+timeText():leben::preview<0?"DIENST OFFLINE":"KOPIERE ORGANISMEN …",673,37,17,ready()?teal:orange,300);
+    text("Developer Control Center 2.0",263,37,25,milk,308);
+    button(660,16,170,42,"F3   Monitor",gold,ink);
+    text(ready()?"TESTKOPIE   /   "+timeText():leben::preview<0?"DIENST OFFLINE":"KOPIERE ORGANISMEN …",515,37,16,ready()?teal:orange,240);
     button(839,16,184,42,"F9   Campus",ready()?teal:dim,ink);
     button(1044,16,198,42,"Esc   Verlassen",0xab3746,milk);
     for(int i=0;i<5;i++)button(37+i*241,88,235,44,groups[i],i==index/6?gold:slate,i==index/6?ink:milk);
