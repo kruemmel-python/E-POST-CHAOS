@@ -373,6 +373,69 @@ int testGame(){
     command(SDLK_F9);check(course::step==0&&rule==Practice,"Erster Arbeitstag");
     snap("Arbeitstag.png");command(SDLK_TAB);command(SDLK_ESCAPE);command(SDLK_Q);
     check(scene==Lobby&&course::step<0&&opt.rule==Classic,"Kurs abgebrochen, Regeln erhalten");
+    {
+        int savedStation=book.station;
+        portal::tab=portal::pick=0;portal::enter();snap("Tutorial-Menue.png");
+        command(SDLK_DOWN);command(SDLK_RETURN);
+        check(!portal::visible&&scene==Lobby,"Schnellspiel auf Platz zwei");
+        portal::enter();portal::point(196,250,true);snap("Tutorial-Wahl.png");
+        command(SDLK_RIGHT);command(mapped(SDL_GAMEPAD_BUTTON_NORTH));
+        check(bindings::visible&&bindings::col==1,"Tutorial oeffnet Tastatur 2");
+        command(SDLK_RETURN);bindings::key(SDLK_Z,SDL_SCANCODE_Z);
+        command(mapped(SDL_GAMEPAD_BUTTON_EAST));
+        check(!bindings::visible&&portal::device==2&&bindings::current==bindings::standard,"Tutorial Entwurf verwerfen");
+        click(461,359,SDL_BUTTON_LEFT);
+        command(SDLK_RIGHT);command(SDLK_DOWN);command(SDLK_DOWN);command(mapped(SDL_GAMEPAD_BUTTON_SOUTH));
+        bindings::assign(SDL_GAMEPAD_BUTTON_LEFT_SHOULDER,true);
+        command(mapped(SDL_GAMEPAD_BUTTON_START));
+        check(!bindings::visible&&portal::device==2&&actionName(4,2)=="LB","Tutorial Pad speichern");
+        command(SDLK_F12);command(SDLK_RETURN);bindings::key(SDLK_Z,SDL_SCANCODE_Z);command(SDLK_F2);
+        check(portal::device==2&&bindings::current[7]==SDL_SCANCODE_Z,"Tutorial Tasten speichern");
+        command(mapped(SDL_GAMEPAD_BUTTON_WEST));command(SDLK_LEFT);command(SDLK_RETURN);
+        check(portal::testing&&portal::device==2&&scene==Lobby,"Tutorial Test ohne Menueaktionen");
+        snap("Tutorial-Test.png");command(mapped(SDL_GAMEPAD_BUTTON_BACK));
+        command(SDLK_F12);command(SDLK_DELETE);command(SDLK_F2);
+        check(!portal::testing&&bindings::current==bindings::standard,"Tutorial zurueck und Standard");
+        command(SDLK_RETURN);
+        check(course::intro()&&mode[0]==2&&actionName(2,2)=="Oben","Tutorial Tastatur 2");
+        command(SDLK_ESCAPE);command(SDLK_Q);
+        check(mode[0]==1&&!course::intro()&&scene==Lobby,"Tutorial Abbruch");
+        portal::enter();command(SDLK_RETURN);command(SDLK_RETURN);
+        snap("Tutorial-Start.png");
+        auto controls=bindings::current;
+        bindings::current[0]=SDL_SCANCODE_Z;
+        check(actionName(1,0)==bindings::caption(0)&&actionName(4,3)==bindings::caption(16),"Tutorial eigene Tasten und Pad");
+        Keys input[4]{};
+        for(int i=0;i<course::lessons-1;++i){
+            int station=course::step;
+            Keys prev{};
+            for(int j=0;j<390&&!course::delay;++j){
+                Keys raw{};
+                int f=frame+1;
+                if(f>0)switch(station){
+                    case 8:raw.move=-1;break;
+                    case 9:raw.move=1;break;
+                    case 10:case 11:raw.jump=f==2||f==20;break;
+                    case 2:raw.hit=f==5;break;
+                    case 12:raw.heavy=f<32;break;
+                    case 3:raw.guard=f>=20;break;
+                    case 13:raw.guard=true;raw.move=1;break;
+                    case 4:raw.guard=true;raw.hit=f==10;break;
+                    case 6:raw.special=f==3||f==70;break;
+                    case 5:raw.special=f==1;raw.move=1;break;
+                }
+                input[0]=griffe::read(0,raw,prev);prev=raw;tick(input);
+            }
+            check(course::lesson==i&&course::passed&&course::delay,"Tutorial "+course::title[station]);
+            if(!course::passed)break;
+            while(course::delay)tick(input);
+        }
+        check(course::step==7&&rule==Classic&&p[0].hp==1&&p[1].hp==1,"Tutorial Abschlusskampf");
+        bindings::current=controls;
+        command(SDLK_TAB);
+        if(course::step>=0)course::stop();
+        check(scene==Lobby&&book.station==savedStation&&opt.rule==Classic,"Tutorial Fortschritt getrennt");
+    }
     command(SDLK_F4);command(SDLK_SPACE);check(personnel::opened,"Personalakte");
     snap("Akte.png");command(SDLK_ESCAPE);command(SDLK_ESCAPE);
     command(SDLK_O);command(SDLK_TAB);command(SDLK_TAB);snap("Effekte.png");command(SDLK_ESCAPE);

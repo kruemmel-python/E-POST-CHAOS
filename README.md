@@ -41,7 +41,25 @@ Zwei Millionen Euro auf dem Konto und keine Bohne im Automaten? Drücke in **Fir
 
 **Vor dem ersten Start** die Windows-ZIP vollständig entpacken und `EPostChaos.exe` öffnen. Das Handbuch erklärt die Zentrale ab [Seite 611](Spielanleitung.pdf#page=611). Für die gemeinsame Geschäftsführung gibt es einen [separaten Browserdienst](docs/Vorstand160.md). Für lokale Partien genügt das Spiel.
 
-**Prüfstand 1.6.0** · 847 integrierte Prüfungen und 1.927 Konzernprüfungen bestanden. Bernd gewinnt im direkten KI-Duell inzwischen 36,19 % der Kämpfe gegen Lothar. Der Vorteil für Lothar bleibt messbar. Umfang und Grenzen der Tests stehen im [Prüfbericht](docs/Abnahme160.md).
+### Neu im aktualisierten Release 1.6.0 · Kampftutorial
+
+Öffne **Spielen → Kampftutorial** direkt über **Schnellspiel**. Wähle eine Tastatur oder einen angeschlossenen Controller. Passe die Belegung vor dem Start an und prüfe, ob Block und Angriff gleichzeitig ankommen. In zwölf Stationen übst du vom ersten Schritt bis zum Finale und zum Duell gegen Torsten. Die Hinweise zeigen deine eigenen Tasten.
+
+| Gerät auswählen und Tasten ändern | Erste Übung mit Tastatur 1 |
+| :---: | :---: |
+| [![Startauswahl mit Tastenbelegung und Eingabetest](docs/images/tutorial-wahl160.png)](docs/images/tutorial-wahl160.png) | [![Klaus läuft zur gelben Linie](docs/images/tutorial-start160.png)](docs/images/tutorial-start160.png) |
+
+| Aktion | Tastatur | Controller |
+| --- | --- | --- |
+| Belegung öffnen | F12 | Y |
+| Für das gesamte Spiel speichern | F2 | Start |
+| Eingaben in der Gerätewahl testen | F3 | X |
+| Test verlassen | Esc | Back |
+| Kurs starten | Enter | A |
+
+[Zum bebilderten Kampftutorial ab Seite 643](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.6.0/Spielanleitung.pdf#page=643) · [Textfassung](Spielanleitung.txt)
+
+**Prüfstand 1.6.0** · Das aktualisierte Windows-Paket und der Build aus dem Entwicklerprojekt bestanden jeweils 874 integrierte Prüfungen. Die 1.927 Konzernprüfungen stammen aus der ursprünglichen Abnahme. Umfang und Grenzen stehen im [Prüfbericht](docs/Abnahme160.md).
 
 ## Version 1.5.3 · Faire Würfe und zwei Montage
 
@@ -130,7 +148,8 @@ Sobald jemand bei Feierabend zu viert endgültig ausscheidet, kommen die übrige
 
 1. Entpacke das Windows-x64-Paket vollständig in einen eigenen Ordner. Alternativ öffnet `Setup.ps1` einen Installationsdialog. Das Skript `Installieren.ps1` kopiert die Dateien ins Benutzerverzeichnis und erstellt eine Startmenü-Verknüpfung.
 2. Starte `EPostChaos.exe`. Lass den Ordner `assets`, `SDL3.dll`, `libiconv-2.dll`, `EPostTLS.dll` und `Spielanleitung.pdf` im selben Ordner wie die EXE.
-3. Wähle **Schnellspiel** und drücke im Schichtplan <kbd>Enter</kbd>. Du spielst Kaffee-Klaus gegen Techniker Torsten. Beide starten mit drei Leben.
+3. Unter **Spielen → Kampftutorial** findest du zwölf praktische Übungen. Wähle mit **← →** eine Tastaturbelegung oder einen angeschlossenen Controller. **F12 / Y** öffnet die Tastenbelegung, **F2 / Start** speichert sie für das gesamte Spiel. Mit **F3 / X** kannst du die sieben Kampfaktionen vorab ausprobieren. **Esc / Back** führt aus dem Test zur Auswahl zurück. **Enter / A** startet den Kurs. Mit **Tab / Back** überspringst du eine Station. Zum Wiederholen drückst du **R** oder im Pausenmenü **X**. Der Fortschritt von **Erster Arbeitstag** bleibt erhalten.
+4. Wähle **Schnellspiel** und drücke im Schichtplan <kbd>Enter</kbd>. Du spielst Kaffee-Klaus gegen Techniker Torsten. Beide starten mit drei Leben.
 
 **Zu zweit an einem PC** wechselt ihr mit **→** zu P2 und wählt mit der Leertaste **Tastatur 2**. Für drei oder vier Personen aktiviert ihr weitere Plätze und weist Gamepads zu. [So sieht der Schichtplan aus.](docs/images/schichtplan110.png)
 
@@ -253,13 +272,13 @@ Bei Solo-Einsätzen, Firmenpokal und reinen Computerpartien schauen die Gäste z
 
 ## Handbuch und Entwicklung
 
-**[Developer-ZIP 1.6.0 herunterladen](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.6.0/EPostChaos-1.6.0-Developer.zip)** · 8,11 MB
+**[Developer-ZIP 1.6.0 herunterladen](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.6.0/EPostChaos-1.6.0-Developer.zip)** · 8,12 MB
 
 Das bereinigte Quellpaket enthält das KR-Projekt, TATARUS, die Serverquellen, die Musikbank und den Handbuchgenerator. Entpacke die ZIP und öffne `EPostChaos/EPostChaos.krproject` in der KR Compiler IDE. Die beiliegende `README.md` erklärt die Voraussetzungen und den ersten Build.
 
-SHA-256 der Developer-ZIP · `73b9d7d0e9ec2cff43263311f1ba67a6215e94a9ae4cfeebcf67eaabb6f8b02f`
+SHA-256 der Developer-ZIP · `a25f80e8d1a41511798427984bad2e984df0297599732c8762a9340bc28f96cb`
 
-- **[Bebildertes Handbuch](Spielanleitung.pdf)** · 642 Seiten mit [Wegweiser](Spielanleitung.pdf#page=355), [Sportarten](Spielanleitung.pdf#page=356), [100 Personalakten](Spielanleitung.pdf#page=436) und Registern für alle Modi, Arenen und Campusorte. Im Spiel öffnest du es mit <kbd>F8</kbd>. Eine [Textfassung](Spielanleitung.txt) liegt ebenfalls bei.
+- **[Bebildertes Handbuch](Spielanleitung.pdf)** · 657 Seiten mit [Kampftutorial](Spielanleitung.pdf#page=643), [Wegweiser](Spielanleitung.pdf#page=355), [Sportarten](Spielanleitung.pdf#page=356), [100 Personalakten](Spielanleitung.pdf#page=436) und Registern für alle Modi, Arenen und Campusorte. Im Spiel öffnest du es mit <kbd>F8</kbd>. Eine [Textfassung](Spielanleitung.txt) liegt ebenfalls bei.
 - **[Projekt bauen und testen](docs/Entwicklung.md)** · KR Compiler IDE, C++20, Rust und SDL3. Der Leitfaden beschreibt den Windows-Build, die Tests und die Erzeugung des Handbuchs.
 
 ## Entwickler

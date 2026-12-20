@@ -35,6 +35,28 @@ int main(){
     canvas(2560,1440,2);
     t=.4;screen("lobby");
     t=3.6f;portal::enter();screen("start100");portal::visible=false;
+    {
+        auto savedRng=rng;
+        portal::enter();command(SDLK_RETURN);screen("kursWahl");
+        command(SDLK_F12);command(SDLK_DOWN);command(SDLK_DOWN);screen("kursTasten");
+        command(SDLK_ESCAPE);command(SDLK_F3);screen("kursTest");
+        command(SDLK_ESCAPE);command(SDLK_RETURN);
+        for(int j=0;j<course::lessons;++j){
+            Keys input[4]{};
+            while(frame<1)tick(input);
+            if(course::step==12){
+                input[0].heavy=true;
+                for(int f=0;f<23;++f)tick(input);
+            }
+            if(course::step==11){
+                input[0].jump=true;tick(input);input[0]={};
+                for(int f=0;f<14;++f)tick(input);
+            }
+            screen("kurs"+to_string(j+1));
+            course::next();
+        }
+        rng=savedRng;
+    }
     for(int id:{8,10,16,17}){hub::open(id);screen("hub"+to_string(id));hub::panel=0;}
     atelier::enter();screen("editor100");atelier::visible=false;
     for(int id:{Story,Cup,Sandbox}){

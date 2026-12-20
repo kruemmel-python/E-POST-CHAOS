@@ -67,6 +67,8 @@ void choice(int d){
     slot[cursor]=(slot[cursor]+castSize+d)%castSize;tone(530,720,.055f);
 }
 void command(SDL_Keycode k){
+    if(bindings::visible){bindings::key(k);return;}
+    if(portal::visible&&portal::testing){portal::key(k);return;}
     if(gross::active()&&!online::panel){
         if(k==SDLK_ESCAPE){
             if(online::inRoom())online::stopLarge();
@@ -100,7 +102,6 @@ void command(SDL_Keycode k){
         }
         return;
     }
-    if(bindings::visible){bindings::key(k);return;}
     if(settings::visible){settings::key(k);return;}
     if(k==SDLK_O&&!(online::inRoom()&&bindings::current[bindings::talk]==SDL_SCANCODE_O)&&!help&&!biography&&(online::panel||scene==Pause||(scene==Lobby&&!page))){
         settings::open();return;
@@ -200,6 +201,11 @@ void command(SDL_Keycode k){
 void portal::printer(){auto& n=hub::firm::data.press;if(n<100){if(++n==100)reveal("Drucker im Labor freigeschaltet!");if(n%10==0)hub::firm::store();}}
 void portal::reward(){wardrobe::hacker=true;hub::firm::data.hacker=1;hub::firm::store();}
 void portal::dispatch(int n){
+    if(n==tutorial){
+        if(!device){device=available(mode[0])?mode[0]:1;return;}
+        if(!available(device)){device=1;return;}
+        visible=false;openPage(0);course::enter(device,true);device=0;return;
+    }
     visible=false;openPage(0);
     switch(n){
         case 0:break;
@@ -231,6 +237,7 @@ void click(float x,float y,int button){
     if(modi::visible){modi::click(x,y);return;}
     if(atelier::visible){atelier::click(x,y,button);return;}
     if(hub::panel){hub::click(x,y,button);return;}
+    if(bindings::visible){bindings::click(x,y);return;}
     if(portal::visible){portal::point(x,y,true);return;}
     if(scene==Result&&!online::panel&&!help){
         if(y>=610&&y<=647&&x>=415&&x<865){command(SDLK_TAB);return;}
@@ -238,7 +245,6 @@ void click(float x,float y,int button){
         if(y>=677&&council::leaders()){command(SDLK_F3);return;}
     }
     if(scene==Lobby&&!help&&!page&&!online::inRoom()&&!settings::visible&&!bindings::visible&&!biography&&!online::panel&&x>428&&x<843&&y>=126&&y<165){command(SDLK_F9);return;}
-    if(bindings::visible){bindings::click(x,y);return;}
     if(settings::visible){settings::click(x,y);return;}
     if(!help&&!biography&&((online::panel&&x>796&&x<1035&&y>=22&&y<=75)||
         (!online::panel&&scene==Lobby&&!page&&x>1040&&y>=16&&y<=72)||
@@ -433,7 +439,7 @@ void overlay(){
         label("F1   Spielhilfe        M   Ton        F11   Vollbild",640,473,21,pale,1);
         label("F12   Tastenbelegung",640,514,20,gold,1);
         if(course::step>=0)label("R / X   Station wiederholen",640,611,20,milk,1);
-        label("Q   Zum Schichtplan",640,567,21,gold,1);
+        label(course::step>=0?"Q / B   Zum Schichtplan":"Q   Zum Schichtplan",640,567,21,gold,1);
     }
 }
 void render(){
@@ -443,8 +449,8 @@ void render(){
     if(modi::visible){modi::draw();flush();return;}
     if(atelier::visible){atelier::draw();flush();return;}
     if(hub::panel){hub::draw();flush();return;}
-    if(portal::visible){portal::draw();flush();return;}
     if(bindings::visible){bindings::draw();flush();return;}
+    if(portal::visible){portal::draw();flush();return;}
     if(settings::visible){settings::draw();flush();return;}
     if(personnel::opened){personnel::draw();flush();return;}
     if(scene==Lobby)lobby();else drawRound();

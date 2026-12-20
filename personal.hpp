@@ -292,12 +292,41 @@ int outfit(int i){
 }
 string actionName(int m,int j){
     int id=bindings::index(m>=4?2:m==2?1:0,j);
-    return id<0?"Stick":bindings::caption(id);
+    return id<0?(j?"Stick / Kreuz rechts":"Stick / Kreuz links"):bindings::caption(id);
 }
 void trainingHint(){
     using namespace course;
     auto key=[](int j){return actionName(mode[0],j);};
     string jump=key(2),hitKey=key(3),special=key(4),guard=key(6);
+    if(intro()){
+        bool pad=mode[0]>=4;
+        string instruction;
+        switch(step){
+            case 8:instruction=key(0)+" halten und nach links zur gelben Linie laufen.";break;
+            case 9:instruction=key(1)+" halten und nach rechts zur gelben Linie laufen.";break;
+            case 10:instruction=jump+" einmal drücken, um zu springen.";break;
+            case 11:instruction=jumps?jump+" jetzt in der Luft erneut drücken!":jump+" drücken, loslassen und in der Luft erneut drücken.";break;
+            case 2:instruction=hitKey+" drücken und Torsten treffen. Mehr Stress lässt ihn weiter fliegen.";break;
+            case 12:instruction=p[0].charge>=20?key(5)+" jetzt loslassen!":key(5)+" halten, bis der Schlag geladen ist. Dann loslassen und treffen.";break;
+            case 3:instruction=guard+" halten, um Torstens Schlag zu blocken. Nicht bewegen.";break;
+            case 13:instruction=guard+" halten und "+key(1)+" drücken, um auszuweichen.";break;
+            case 4:instruction=guard+" halten, dann "+hitKey+" drücken. Der Wurf knackt Torstens Block.";break;
+            case 6:instruction=first&&p[0].super==100?"Gelbe Leiste voll! Mit "+special+" erneut treffen und das Finale auslösen.":"Mit "+special+" Torsten treffen, um dein Spezial zu üben.";break;
+            case 5:instruction="Bei LOS sofort "+special+" drücken und mit "+key(1)+" zurück auf die Bühne steuern.";break;
+            case 7:instruction="Ein Leben pro Kopf! Mit "+hitKey+" und "+special+" Torsten von der Bühne befördern.";break;
+        }
+        box(0,0,1280,103,ink);
+        label(to_string(lesson+1)+" / "+to_string(lessons)+"     "+title[step],237,24,23,gold,1,0,444);
+        label((pad?"Controller ":"Tastatur ")+to_string(pad?mode[0]-3:mode[0]),635,24,18,0x56ebce,1);
+        label(pad?"Back   Weiter     Start   Pause":"Tab   Weiter     R   Neu     Esc   Pause",1012,24,17,pale,1,0,475);
+        if(delay)instruction=passed?(step==7?"Probezeit bestanden! Weiter zum Schichtplan.":"Geschafft! Gleich geht’s weiter."):
+            step==5?"Versuche es direkt bei LOS. Halte die Richtung zur Bühne.":"Noch ein Versuch! Lass die Tasten kurz los.";
+        label(instruction,640,65,25,passed?gold:milk,1,0,1220);
+        for(int i=0;i<lessons;++i)box(16+i*104,94,98,5,i<lesson?0x56ebce:i==lesson?gold:0x303653);
+        if(step==8||step==9)box(step==8?528:708,461,5,74,gold);
+        if(step==12)box(16,100,1248.f*min(20,p[0].charge)/20,5,0x56ebce);
+        return;
+    }
     string tips[]={"Nach links mit "+key(0)+" laufen, mit "+jump+" springen und auf Gold landen",
         jump+" drücken, loslassen und am höchsten Punkt erneut drücken",
         "Neben Torsten stehen und "+hitKey+" für einen Schlag drücken",

@@ -176,11 +176,11 @@ void draw(){
             label(text,x+w/2,y+20,19,selected?ink:id<0?pale:milk,1,0,w-16);
         }
     }
-    string note=hint.empty()?(waiting?"Esc bricht die Eingabe ab.":"Pfeile + Enter oder Mausklick   /   Esc verwirft Änderungen."):hint;
+    string note=hint.empty()?(waiting?"Esc / Back bricht die Eingabe ab.":"Pfeile + Enter / A oder Mausklick   •   Esc / B verwirft Änderungen."):hint;
     label(note,640,575,21,0x45efcb,1,0,1120);
     for(int i=0;i<3;i++){
         stripe(88+i*383,620,322,56,i==2?gold:0x393e60);
-        label(i==0?(waiting?"ESC   Abbrechen":"ESC   Zurück"):i==1?"ENTF   Standard":"F2   Speichern",254+i*383,647,21,i==2?ink:milk,1);
+        label(i==0?(waiting?"Esc / Back   Abbrechen":"Esc / B   Zurück"):i==1?"Entf / Y   Standard":"F2 / Start   Speichern",254+i*383,647,21,i==2?ink:milk,1);
     }
 }
 }

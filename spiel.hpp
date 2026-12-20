@@ -140,6 +140,15 @@ void padChange(SDL_JoystickID id,bool add){
     if(add)for(auto& pad:pads)if(!pad){pad=SDL_OpenGamepad(id);return;}
 }
 SDL_Keycode mapped(int id){
+    if(bindings::visible){
+        if(id==SDL_GAMEPAD_BUTTON_START)return SDLK_F2;
+        if(id==SDL_GAMEPAD_BUTTON_BACK||id==SDL_GAMEPAD_BUTTON_EAST)return SDLK_ESCAPE;
+        if(id==SDL_GAMEPAD_BUTTON_NORTH)return SDLK_DELETE;
+    }else if(portal::visible&&portal::device){
+        if(portal::testing)return id==SDL_GAMEPAD_BUTTON_BACK?SDLK_ESCAPE:0;
+        if(id==SDL_GAMEPAD_BUTTON_NORTH)return SDLK_F12;
+        if(id==SDL_GAMEPAD_BUTTON_WEST)return SDLK_F3;
+    }
     if(scene==Lobby&&(hub::panel==44||hub::panel==45||hub::panel==48)&&!settings::visible){
         if(id==SDL_GAMEPAD_BUTTON_LEFT_STICK)return SDLK_B;
         if(hub::campus::board::open){
@@ -343,7 +352,11 @@ int play(){
                     }
                     break;
                 case SDL_EVENT_GAMEPAD_BUTTON_DOWN:
-                    if(bindings::visible&&bindings::waiting){bindings::assign(e.gbutton.button,true);break;}
+                    if(bindings::visible&&bindings::waiting){
+                        if(e.gbutton.button==SDL_GAMEPAD_BUTTON_BACK)bindings::key(SDLK_ESCAPE);
+                        else bindings::assign(e.gbutton.button,true);
+                        break;
+                    }
                     if(scene==Round&&!online::panel&&!modi::visible){
                         bool spectator=false;
                         for(int i=0;i<4;i++)if(mode[i]>=4&&mode[i]<=7&&pads[mode[i]-4]&&

@@ -8,6 +8,36 @@ PDF ab Seite 355   Wegweiser und praktische Anleitungen
 PDF ab Seite 436   Personen A bis Z, danach Einzelprofile ab Seite 441
 PDF ab Seite 541   Spielmodi, Arenen ab 551 und Campusorte ab 561
 
+PDF ab Seite 643   Tasten belegen, Eingaben testen und alle 12 Stationen
+
+KAMPFTUTORIAL   /   Spielen → Kampftutorial
+Wähle mit Links und Rechts Tastatur 1, Tastatur 2 oder einen verbundenen
+Controller. Enter oder A startet. Die Vorauswahl entspricht der verfügbaren
+Steuerung von P1. Die Geräteauswahl gilt nur im Kurs.
+
+Vor dem Start öffnet F12 oder Y die Tastenbelegung. Wähle eine Aktion
+per Mausklick oder mit dem Steuerkreuz und A. Drücke die neue Taste
+oder den neuen Button. Bei Doppelbelegung tauschen die Aktionen ihre
+Tasten. F2 oder Start speichert die Belegung für das gesamte Spiel.
+Die Controller teilen sich eine Belegung. Esc oder Back bricht eine
+laufende Eingabe ab. Esc oder B verwirft den ungespeicherten Entwurf.
+
+F3 oder X öffnet in der Geräteauswahl den Eingabetest. Drücke einzelne
+Tasten oder Kombinationen und beobachte die sieben Aktionsfelder.
+Esc oder Back führt zurück. Enter oder A startet jetzt den Kurs.
+
+Laufe erst links, dann rechts zur Linie. Springe, lass los und drücke in der
+Luft erneut für den Doppelsprung. Triff Torsten mit einem Schlag. Halte den
+Ladeschlag bis zum Signal und lass los. Blocke im Stand, rolle mit Block
+und Richtung und wirf den blockenden Torsten mit Block und Angriff.
+Triff mit Spezial, dann mit voller gelber Leiste erneut für das Finale.
+Rette dich am Rand mit Spezial und steuere zur Bühne. Im Abschlusskampf
+hat jeder ein Leben. Je höher der Stress, desto weiter fliegt die Figur.
+
+Tab oder Back überspringt eine Station. R wiederholt sie. Esc oder Start
+pausiert. In der Pause wiederholt X die Station und Q oder B beendet
+den Kurs. Dein Fortschritt in Erster Arbeitstag bleibt erhalten.
+
 KONZERNZENTRALE 1.6.0
 In der Firmenleitung oder im Beobachtermodus öffnet B die Konzernzentrale.
 Die neuen Bereiche stehen ab Seite 611. Mehr unter docs/Konzern160.md.
@@ -532,7 +562,7 @@ Die Zahlen verweisen auf die Seiten der bebilderten Ausgabe.
 357   Die 20 neuen Modi
 358   Dienstag und TATARUS
 359   Kampf, Studio und Online
-  3   Wie fange ich an?
+643   Kampftutorial
  39   Welche Taste war das?
  33   Wie ändere ich Tasten?
 421   Wie geht es mit Ralf weiter?
@@ -3201,7 +3231,7 @@ aktuellen Firma. Eine vorherige Profilsicherung ist sinnvoll.
 Das Ziel steht unter der Liste. Bei einem Wechsel bleiben Käufe und Schulden
 erhalten. Der Sanierer übernimmt 100.000 € zusätzliche Schulden.
 Gemeinsame Geschäftsführung benötigt Online/Vorstand.py. Hinweise stehen in
-docs/Vorstand160.md.
+docs/Vorstand.md.
 629   Mini-Spiele
 Wähle ein Spiel und starte mit Enter oder delegiere mit F6. Die nächsten
 Übungsseiten erklären alle zehn Aufgaben.
@@ -3286,3 +3316,125 @@ beträgt 0,48 Sekunden.
 Mit Enter selbst starten oder mit F6 die CPU übernehmen lassen. Fünf Treffer
 in 35 Sekunden bringen den Bonus. Drei Fehler beenden die Runde.
 Gewinn bei Erfolg   /   Streikdruck −15
+
+KAMPFTUTORIAL   /   643–657
+
+643   Gerät wählen
+Spielen  /  Kampftutorial  /  Vor dem ersten Schlag
+Dein Platz
+Öffne unter Spielen den ersten Eintrag Kampftutorial. Die Auswahl schlägt das verfügbare Gerät von P1 vor. Ohne passende Zuordnung beginnt sie mit Tastatur 1.
+Deine Wahl
+Wechsle mit den Pfeilen zwischen Tastatur 1, Tastatur 2 und angeschlossenen Controllern. Enter oder A startet den Kurs. Diese Gerätewahl gilt nur für die Übungen.
+F12 oder Y öffnet die Belegung. Mit F3 oder X kannst du die Tasten vor dem ersten Kampf testen.
+
+644   Tastenbelegung
+F12 oder Y  /  Auch über Zentrale und Tastenbelegung erreichbar
+Eine Aktion ändern
+Die passende Spalte ist vorausgewählt. Klicke ein Feld an oder wähle es mit Steuerkreuz und A. Drücke die neue Taste. Eine bereits belegte Taste tauscht ihre Aktion.
+Speichern oder verwerfen
+F2 oder Start speichert für das gesamte Spiel. Esc oder Back bricht eine laufende Eingabe ab. Danach verwirft Esc oder B den Entwurf. Entf oder Y lädt den Standard zum Speichern.
+Alle Controller teilen eine Belegung. Stick und Steuerkreuz bleiben fest. Die Sprechtaste erlaubt am Pad LT, RT, LS oder RS.
+
+645   Steuerung testen
+F3 oder X  /  Sieben Aktionen ohne Gegner ausprobieren
+Prüfe deine Eingaben
+Halte nacheinander jede Taste. Das passende Feld leuchtet auf. Probiere dann Block und Angriff gemeinsam. Beide Felder sollten gleichzeitig reagieren.
+Zurück zum Start
+Esc oder Back führt zur Gerätewahl. Ändere bei Bedarf mit F12 oder Y die Belegung erneut. Mit Enter oder A beginnst du das Tutorial mit deinen gespeicherten Tasten.
+Die nächsten Seiten zeigen die Standardbelegung. Bei eigenen Tasten gilt immer die Anzeige oben im Spiel.
+
+646   Nach links laufen
+01 / 12    •    A    /    Pfeil links    /    Stick oder Kreuz links
+Finde Klaus
+Du steuerst den roten P1. Die senkrechte gelbe Linie links von Klaus ist dein Ziel. Torsten wartet auf der anderen Seite.
+Laufen statt tippen
+Halte die Richtung links, bis Klaus die Linie erreicht. Lass die Taste danach los. Bei Erfolg füllt sich ein Abschnitt der Fortschrittsanzeige.
+Reagiert Klaus nicht? Prüfe oben die gewählte Tastatur. Esc oder Start pausiert. Q oder B führt aus der Pause zum Schichtplan.
+
+647   Nach rechts laufen
+02 / 12    •    D    /    Pfeil rechts    /    Stick oder Kreuz rechts
+Wechsle die Richtung
+Die Markierung steht jetzt rechts von Klaus. Lass links los und halte rechts bis zur Linie. Auf dem Controller genügt der linke Stick oder das Steuerkreuz.
+Orientiere dich am Ziel
+Bei jeder neuen Übung werden die Figuren neu aufgestellt. Achte auf den roten P1 und lies die nächste Aufgabe am oberen Bildschirmrand.
+R wiederholt eine Station. Am Controller drückst du erst Start für die Pause und dann X für einen neuen Versuch.
+
+648   Der erste Sprung
+03 / 12    •    W    /    Pfeil oben    /    A am Controller
+Hebe ab
+Lass die Richtung los und drücke einmal auf Springen. Für diese Übung reicht es, den Boden zu verlassen. Du musst keine Plattform treffen.
+Lass wieder los
+Ein gehaltener Knopf zählt als ein Sprung. Erst wenn du loslässt, kann das Spiel den nächsten Tastendruck erkennen.
+Am Controller ist A die Standardtaste zum Springen. Das Steuerkreuz nach oben ersetzt sie im Kampf nicht.
+
+649   Doppelsprung
+04 / 12    •    Springen, loslassen und in der Luft erneut springen
+Nutze den zweiten Sprung
+Drücke die Sprungtaste kurz und lass sie los. Drücke sie nahe dem höchsten Punkt erneut. Klaus bekommt noch in der Luft neuen Auftrieb.
+Wenn der zweite Sprung fehlt
+Wartest du bis zur Landung, zählt die Eingabe als neuer erster Sprung. Probiere beide Tastendrücke mit einer kürzeren Pause.
+Später hilft dir der zweite Sprung bei der Rückkehr zur Bühne. Bewahre ihn dafür auf, wenn du nahe am Rand kämpfst.
+
+650   Der erste Treffer
+05 / 12    •    F    /    K    /    X
+Halte Blickkontakt
+Klaus steht bereits vor Torsten. Drücke Angriff einmal, ohne wegzulaufen. Der Kurs zählt einen Treffer. Ein Schlag in die Luft reicht nicht.
+Lies den Stresswert
+Die Prozentzahl unter Torsten zeigt seinen Stress. Mit wachsendem Stress fliegt er weiter. Erst wenn er das Spielfeld verlässt, verliert er ein Leben.
+Hast du dich weggedreht? Gehe kurz auf Torsten zu, lass die Richtung los und drücke die Angriffstaste erneut.
+
+651   Ladeschlag
+06 / 12    •    H    /    J    /    RB
+Baue Kraft auf
+Bleib bei Torsten und halte Ladeschlag. Der schmale Balken unter der Aufgabenanzeige wächst. Warte auf die Aufforderung zum Loslassen.
+Triff mit Schwung
+Lass die Taste los, während Torsten in Reichweite steht. Ein zu kurzer Schlag kann treffen, ohne die Aufgabe zu erfüllen. Wiederhole die Station bei Bedarf mit R.
+Halte nur Ladeschlag. Drückst du gleichzeitig Angriff, kann Klaus eine andere Technik ausführen.
+
+652   Blocken
+07 / 12    •    S    /    Pfeil unten    /    B
+Warte auf Torsten
+Bleibe am Boden und lass beide Richtungen los. Halte ab dem Ende des Countdowns Block, bis Torstens Schlag am Schild abprallt.
+Schütze dich gezielt
+Der Kurs zählt den abgewehrten Treffer. Wer zu früh loslässt, kassiert den Schlag. Bewegst du dich gleichzeitig, rollst du aus dem Weg.
+Ein dauerhafter Block bricht. Lass nach dem Treffer kurz los, damit sich die Verteidigung wieder erholt.
+
+653   Ausweichrolle
+08 / 12    •    S + D    /    Unten + Rechts    /    B + rechts
+Erst schützen
+Halte am Boden die Blocktaste. Drücke dann eine Richtung, während der Block noch aktiv ist. Klaus rollt schnell zur Seite.
+Wieder auf die Füße
+Lass die Tasten nach der Rolle los. Prüfe, auf welcher Seite der Gegner steht, bevor du den nächsten Schlag ansetzt.
+Läufst du nur, war der Block noch nicht aktiv. Bleib kurz stehen und beginne mit der Blocktaste.
+
+654   Einen Block knacken
+09 / 12    •    S + F    /    Unten + K    /    B + X
+Torsten macht dicht
+Bleibe direkt vor Torsten. Lass die Richtung los. Halte nach dem Countdown Block und drücke sofort Angriff dazu, solange Torsten selbst blockt.
+Wurf statt Schlag
+Der Wurf durchbricht den gegnerischen Block. Für diese Aufgabe muss der Wurf Torsten während seines Blocks erwischen.
+Rollst du vorbei? Bring den Stick in die Mitte. Auf der Tastatur darf weder links noch rechts gedrückt sein.
+
+655   Spezial und Finale
+10 / 12    •    G    /    L    /    Y
+Spezial landen
+Drücke Spezial einmal und triff Torsten. Lass danach los. Für den zweiten Teil der Übung füllt das Spiel die gelbe Leiste auf.
+Das Finale auslösen
+Sobald die Leiste voll ist und der Hinweis wechselt, drücke Spezial erneut. Auch das Finale muss treffen. In normalen Runden baust du die Leiste durch Treffer auf.
+Keine zweite Taste nötig. Spezial und Finale teilen sich einen Knopf. Entscheidend ist der Füllstand.
+
+656   Rettung am Rand
+11 / 12    •    G und D    /    L und Rechts    /    Y und rechts
+Reagiere bei LOS
+Klaus beginnt links außerhalb der Bühne. Warte auf das Startsignal und drücke sofort Spezial. Halte dabei die Richtung nach rechts zur Bühne.
+Sicher landen
+Steuere weiter nach rechts, bis du wieder auf einer Plattform stehst. Die Aufgabe zählt erst nach dem Rettungsmanöver und der Landung.
+Zu früh gedrückt? Lass Spezial vor dem nächsten Startsignal los. Ein durchgehend gehaltener Knopf löst keinen neuen Versuch aus.
+
+657   Probezeit bestehen
+12 / 12    •    Klaus gegen Torsten    /    Ein Leben pro Figur
+Kämpfe um die Bühne
+Treibe Torsten mit kurzen Treffern zum Rand. Blocke seinen Gegenschlag und nutze einen Ladeschlag oder ein Spezial, wenn er vor dir steht.
+Dein erster Feierabend
+Befördere Torsten aus dem Feld und bleib selbst im Spiel. Bei einer Niederlage kannst du es erneut versuchen. Nach dem Sieg geht es zum Schichtplan.
+Tab oder Back überspringt eine Station. Erster Arbeitstag bleibt als eigener Kurs mit getrenntem Fortschritt erhalten.

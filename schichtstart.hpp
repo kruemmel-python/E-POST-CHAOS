@@ -1,9 +1,27 @@
 #pragma once
+Keys readControls(int m);
 namespace portal {
 bool visible=false,enabled=false,retro=false;
 int tab=0,pick=0,secret=0;
 float entered=0;
 constexpr int count=7;
+// Keep the existing dispatch IDs stable for shortcuts and the campus.
+constexpr int tutorial=59;
+int rows(){return count+(tab==0);}
+int pitch(){return tab?54:48;}
+int selection(){return tab?tab*count+pick:pick?pick-1:tutorial;}
+int device=0;
+bool testing=false;
+void editControls(){
+    bindings::open();
+    bindings::col=device>=4?2:device-1;
+    bindings::row=device>=4?2:0;
+}
+bool available(int m){return m==1||m==2||(m>=4&&m<=7&&pads[m-4]);}
+string deviceName(int m){return (m>=4?"Controller ":"Tastatur ")+to_string(m>=4?m-3:m);}
+void cycleDevice(int dir){
+    do{device=(device+dir+8)%8;}while(!available(device));
+}
 const char* sections[]={"SPIELEN","EXTRAS","ZENTRALE","FIRMA","STUDIO","NACHT","LEBEN","DIENSTAG"};
 const char* entries[][count]={
     {"Schnellspiel","Operation Feierabend","Firmenpokal","Nachtschicht","Online spielen","Alle Spielmodi","Erster Arbeitstag"},
@@ -28,7 +46,7 @@ const char* tips[][count]={
 string keys,caption;
 int prints=0;
 float hideUntil=0,displayUntil=0;
-void enter(){visible=true;entered=t;secret=0;keys.clear();}
+void enter(){visible=true;entered=t;secret=0;device=0;testing=false;keys.clear();}
 void reveal(string text){caption=text;displayUntil=t+3;tone(441,880,.19f);}
 void dispatch(int n);
 void reward();
@@ -49,6 +67,18 @@ bool special(SDL_Keycode k){
     keys.clear();return true;
 }
 void point(float x,float y,bool press){
+    if(device){
+        if(press){
+            if(testing){if(y>=539&&y<600&&x>=430&&x<850)testing=false;return;}
+            if(y>=448&&y<510&&x>=465&&x<815)dispatch(tutorial);
+            else if(y>=223&&y<290&&x>=292&&x<988)cycleDevice(x<640?-1:1);
+            else if(y>=328&&y<391&&x>=292&&x<988){
+                if(x<640)editControls();else testing=true;
+            }
+            else if(y>=539&&y<600&&x>=430&&x<850)device=0;
+        }
+        return;
+    }
     if(press){
         entered=t;
         if(x>=610&&x<1240&&y>=575&&y<628){dispatch(56+int(x-610)/210);return;}
@@ -58,12 +88,22 @@ void point(float x,float y,bool press){
     }
     if(y>=174&&y<226&&x>=52&&x<577){
         if(press){tab=clamp(int(x-52)/65,0,7);pick=0;}
-    }else if(x>=49&&x<=575&&y>=234&&y<234+count*54){
-        pick=int(y-234)/54;
-        if(press)dispatch(tab*count+pick);
+    }else if(x>=49&&x<=575&&y>=234&&y<234+rows()*pitch()){
+        pick=int(y-234)/pitch();
+        if(press)dispatch(selection());
     }
 }
 void key(SDL_Keycode k){
+    if(device){
+        if(testing){if(k==SDLK_ESCAPE)testing=false;return;}
+        if(k==SDLK_F12)editControls();
+        else if(k==SDLK_F3)testing=true;
+        else if(k==SDLK_ESCAPE||k==SDLK_BACKSPACE)device=0;
+        else if(k==SDLK_LEFT||k==SDLK_UP)cycleDevice(-1);
+        else if(k==SDLK_RIGHT||k==SDLK_DOWN)cycleDevice(1);
+        else if(k==SDLK_RETURN||k==SDLK_SPACE)dispatch(tutorial);
+        return;
+    }
     entered=t;if(special(k))return;
     const SDL_Keycode code[]={SDLK_R,SDLK_E,SDLK_T,SDLK_R,SDLK_O};
     if(k==code[secret]){
@@ -72,11 +112,11 @@ void key(SDL_Keycode k){
     }
     secret=k==code[0];
     if(k>=SDLK_1&&k<=SDLK_3){dispatch(56+int(k-SDLK_1));return;}
-    if(k==SDLK_UP||k==SDLK_W)pick=(pick+count-1)%count;
-    else if(k==SDLK_DOWN||k==SDLK_S)pick=(pick+1)%count;
+    if(k==SDLK_UP||k==SDLK_W)pick=(pick+rows()-1)%rows();
+    else if(k==SDLK_DOWN||k==SDLK_S)pick=(pick+1)%rows();
     else if(k==SDLK_TAB||k==SDLK_RIGHT||k==SDLK_LEFT||k==SDLK_A||k==SDLK_D){
         tab=(tab+((k==SDLK_LEFT||k==SDLK_A)?7:1))%8;pick=0;
-    }else if(k==SDLK_RETURN||k==SDLK_SPACE)dispatch(tab*count+pick);
+    }else if(k==SDLK_RETURN||k==SDLK_SPACE)dispatch(selection());
     else if(k==SDLK_ESCAPE){if(tab==2&&pick==6)quit=true;else{tab=2;pick=6;}return;}
     else if(k==SDLK_O)dispatch(14);
     else if(k==SDLK_F10)dispatch(21);
@@ -158,12 +198,12 @@ void draw(){
     label("CHAOS",410,86,92,gold,0,-3);
     label("FEIERABEND ODER ESKALATION!",282,144,19,pale,1);
     for(int i=0;i<8;i++){stripe(54+i*65,176,62,43,i==tab?gold:0x303653,6);label(sections[i],85+i*65,197,14,i==tab?ink:milk,1,0,59);}
-    for(int i=0;i<count;i++){
-        float y=235+54*i;bool hot=pick==i;
-        stripe(52,y,hot?519:503,48,hot?red:0x252a47,8);
+    for(int i=0;i<rows();i++){
+        float y=235+pitch()*i;bool hot=pick==i;
+        stripe(52,y,hot?519:503,pitch()-5,hot?red:0x252a47,8);
         label("0"+to_string(i+1),90,y+24,18,hot?milk:0x96a3c7,1);
         box(119,y+11,2,26,hot?gold:0x49506e);
-        label(entries[tab][i],330,y+23,hot?27:23,milk,1,0,375);
+        label(!tab&&!i?"Kampftutorial":entries[tab][i-(!tab)],330,y+23,hot?27:23,milk,1,0,375);
         if(hot)label("›",535,y+20,40,milk);
     }
     const string paths[]={"1   Feierabend","2   Kampagne","3   Rita testen"};
@@ -171,7 +211,7 @@ void draw(){
         box(610+j*210,575,204,53,ink);
         label(paths[j],712+j*210,601,20,j==2?mint:gold,1,0,191);
     }
-    label(tips[tab][pick],299,637,18,gold,1,0,506);
+    label(selection()==tutorial?"Schritt für Schritt mit deiner Steuerung":tips[tab][pick-(!tab)],299,637,18,gold,1,0,506);
     box(0,659,1280,61,0x0b1021);box(0,659,1280,2,0x3e4563);
     label("← →   Bereich        ↑ ↓   Auswahl        ENTER   Öffnen        F6   KI-Partie",395,690,18,milk,1);
     if(displayUntil>t){
@@ -179,5 +219,33 @@ void draw(){
     }
     label("F10   Rundgang",904,690,18,gold,1);
     label("E-POST   /   1.6.0",1167,690,18,mint,1);
+    if(device){
+        box(0,0,1280,720,ink,205);
+        stripe(250,91,780,528,sky);
+        label(testing?"Steuerung testen":"Kampftutorial",640,138,40,gold,1);
+        label(testing?"Drücke deine Tasten. Aktive Aktionen leuchten auf.":"Wähle deine Steuerung für die Übungen",640,190,22,milk,1);
+        stripe(292,223,696,67,ink);
+        string name=deviceName(device)+(available(device)?"":" (getrennt)");
+        label(testing?name:"‹      "+name+"      ›",640,256,29,mint,1);
+        if(testing){
+            Keys k=readControls(device);
+            bool pressed[]={k.move<0,k.move>0,k.jump,k.hit,k.special,k.heavy,k.guard};
+            for(int j=0;j<7;j++){
+                int x=292+(j%4)*176+(j>=4?88:0),y=313+(j/4)*108;
+                box(x,y,168,96,pressed[j]?mint:ink);
+                label(bindings::actions[j],x+84,y+24,18,pressed[j]?ink:pale,1,0,156);
+                label(actionName(device,j),x+84,y+63,24,pressed[j]?ink:gold,1,0,156);
+            }
+            label("Esc / Back   Zurück zur Auswahl",640,569,21,milk,1);
+        }else{
+            stripe(292,328,338,63,ink);stripe(650,328,338,63,ink);
+            label("F12 / Y   Tastenbelegung",461,359,22,gold,1);
+            label("F3 / X   Steuerung testen",819,359,22,gold,1);
+            if(t<until)label(notice,640,418,18,mint,1,0,670);
+            stripe(465,448,350,62,red);
+            label("Enter / A   Los geht’s",640,478,25,milk,1);
+            label("Esc / B   Zurück",640,569,20,pale,1);
+        }
+    }
 }
 }

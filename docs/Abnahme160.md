@@ -2,7 +2,14 @@
 
 Die Windows-x64-Fassung entstand mit der KR Compiler IDE 4.3.2, C++20 und Rust. Das portable Archiv enthält die Windows- und Linux-Serverkerne, die Musikbank und die Anleitung. Das entpackte Archiv wurde mit einem eigenen Testprofil geprüft.
 
-## Ergebnisse
+## Aktualisierung des Releases mit Kampftutorial
+
+- Das entpackte Windows-Archiv enthält 69 Dateien. Der integrierte Spieltest lief mit einem separaten Profil erfolgreich durch und meldete 874 bestandene Prüfungen.
+- Das bereinigte Entwicklerprojekt enthält 279 Dateien. Der Build mit der KR Compiler IDE, die strikte C++20-Prüfung und alle 874 integrierten Prüfungen bestanden. Der Inhalt der ZIP wurde dateiweise mit dem getesteten Projekt verglichen.
+- Die neuen Tests prüfen die Gerätewahl, das Speichern und Verwerfen von Belegungen, den Eingabetest, die elf Übungen mit simulierten Eingaben und den Start des Abschlusskampfs. Ein physischer Controller wurde für diese Aktualisierung nicht geprüft.
+- Das Handbuch umfasst 657 Seiten mit 4.478 geprüften internen Links. Die Seiten 643 bis 657 zeigen die Gerätewahl, den Eingabetest und die zwölf Stationen. Die ursprünglichen Seitenzahlen bleiben erhalten.
+
+## Ergebnisse der ursprünglichen Abnahme
 
 | Prüfung | Beobachtung |
 | --- | --- |

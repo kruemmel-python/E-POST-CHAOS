@@ -85,13 +85,15 @@ def page(ch,title,tag='',dark=False):
  if 181<=n<=196 or 251<=n<=270:
   dest=441+(64+n-181 if n<=196 else 80+n-251)
   txt('PERSONALAKTE   /   '+str(dest)+' >',454,12,11,'H',D,None,'r');link(dest,280,8,178,24)
+ elif n in (33,35,36,39) or n>643:
+  txt('KAMPFTUTORIAL   /   643  >',454,13,10,'H',D,None,'r');link(643,282,8,178,24)
  elif n!=225:txt('E-POST CHAOS   /   1.6.0',454,13,10.5,'M',ink,None,'r')
  txt(title.upper(),25,43,38,'T',ink,428)
  if tag:txt(tag,27,84,11.2,'I',G if dark else D,428)
  box(24,640,432,1.3,ink)
  txt('INHALT',26,651,10,'H',ink);link(2,20,643,70,30)
  if n>2:txt('<  ZURÜCK',130,651,10,'B',ink);link(n-1,116,643,90,30)
- if n<642:txt('WEITER  >',266,651,10,'B',ink);link(n+1,254,643,90,30)
+ if n<657:txt('WEITER  >',266,651,10,'B',ink);link(n+1,254,643,90,30)
  sl(396,642,52,37,Y);txt('%02d'%n,425,648,19,'T',K,None,'c')
 def word(s,x,y,z,q):
  for off,col in ((-5,K),(0,q)):
@@ -119,14 +121,14 @@ for i,(num,name) in enumerate([(3,'Schnellstart'),(4,'Plätze & Figuren'),(5,'Ka
  jump(name,num,x,y,207)
 
 jump('Firma',52,26,555,105);jump('Studio',74,141,555,94);jump('Nacht',116,242,555,99);jump('Konzern',611,351,555,104)
-body('Rot markiert P1. Die Beispiele verwenden die Standardtasten von Tastatur 1.',27,590,273,10.4,'R',K,3)
+jump('Kampftutorial und Eingabetest',643,26,588,259)
 jump('Suchen & Register',355,294,588,162)
 page('01   /   Schichtbeginn','Die erste Runde','In unter einer Minute vom Desktop ans Förderband.')
 shot('hud',y=115)
 row(1,379,'Alles auspacken','Entpacke das gesamte Archiv in einen Ordner. Lass alle DLLs dort liegen und starte EPostChaos.exe.')
 row(2,445,'Schnellspiel und Enter','Du spielst Kaffee-Klaus gegen Torsten. Beide haben drei Leben. Mit A und D läufst du, mit W springst du.')
 row(3,511,'Torsten rausbefördern','Triff ihn mit F. Je mehr Stress er hat, desto weiter fliegt er. Setze mit G zum Sprint an, sobald er nahe am Rand steht.')
-jump('Steuerung lernen',6,25,592,208);jump('Lieber zuschauen? F6',21,245,592,208)
+jump('Kampftutorial',643,25,592,208);jump('Lieber zuschauen? F6',21,245,592,208)
 jump('Suchen & Register',355,294,588,162)
 page('01   /   Schichtbeginn','Wer spielt mit?','Vier Plätze, 100 Figuren. Eine gemeinsame Tastatur reicht für zwei.')
 shot('ralf',y=115)
@@ -340,11 +342,11 @@ for i,(a,b,keypic,clip) in enumerate([
  y=120+i*148;shot(keypic,27,y,191,118,clip);txt(str(i+1)+'   /   '+a,236,y,15,'H',K,213)
  body(b,236,y+28,214,11.4,'R',K,6)
 note('Starte die Einarbeitung mit R neu. Mit Esc und dann Q kehrst du in den Schichtplan zurück. Probier jetzt ein Duell gegen einen Azubi.',564,65,'BEREIT FÜR DIE SCHICHT?')
-page('10   /   Steuerung','Tasten belegen','F12   /   Im Schichtplan oder in der Pause. Jeder PC hat seine eigene Belegung.')
+page('10   /   Steuerung','Tasten belegen','F12 im Schichtplan und in der Pause. Im Kampftutorial auch mit Y erreichbar.')
 shot('keys',y=115)
 row(1,370,'Feld auswählen','Klicke zum Beispiel in der Zeile „Springen“ auf das Feld unter „Tastatur 1“. Mit den Pfeilen und Enter geht es auch.')
 row(2,434,'Neue Taste drücken','Drücke die Leertaste, um damit zu springen. Belegte Tasten werden getauscht. Menü- und Trainingskürzel bleiben reserviert.')
-row(3,500,'Speichern oder zurücksetzen','F2 speichert im Windows-Profil. Esc bricht die Eingabe ab oder verwirft den Entwurf. Entf lädt die Standardtasten. Bestätige mit F2.',3)
+row(3,500,'Speichern oder zurücksetzen','F2 oder Start speichert. Esc oder Back bricht die Eingabe ab. Esc oder B verwirft den Entwurf. Entf oder Y lädt die Standardtasten. Speichere danach erneut.',3)
 note('Die Sprechtaste gilt für beide Tastaturplätze. Alle Pads teilen sich eine Belegung. Stick und Steuerkreuz bleiben fest.',571,60,'GEMEINSAME STEUERUNG')
 page('10   /   Einstellungen','Headset testen','O   /   Einstellungen im Schichtplan, in der Pause oder im Online-Menü öffnen.')
 shot('settings',y=115)
@@ -1090,7 +1092,7 @@ directory=[
  ('Die 20 neuen Modi',357,'Schritt für Schritt von Modus 81 bis 100'),
  ('Dienstag und TATARUS',358,'Kampagne, Campus und Control Center'),
  ('Kampf, Studio und Online',359,'Techniken, Musik, Headset und Mehrspieler'),
- ('Wie fange ich an?',3,'Erste Runde und Geräte am selben PC'),
+ ('Kampftutorial',643,'Tasten testen und zwölf Übungen spielen'),
  ('Welche Taste war das?',39,'Tastenspiegel und Schnellzugriff'),
  ('Wie ändere ich Tasten?',33,'Persönliche Belegung'),
  ('Wie geht es mit Ralf weiter?',421,'Bart, Compiler und Forschungsformen'),
@@ -1238,6 +1240,79 @@ for i,(title,first,second,tip) in enumerate(chapters):
  plain.append(str(n)+'   '+title)
  for s in (first,second,tip):prose(s)
 assert n==642,n
+# Tutorial screenshots come from the same training states as the live game.
+course_pages=[
+ ('Gerät wählen','kursWahl','Spielen  /  Kampftutorial  /  Vor dem ersten Schlag',
+  'Dein Platz','Öffne unter Spielen den ersten Eintrag Kampftutorial. Die Auswahl schlägt das verfügbare Gerät von P1 vor. Ohne passende Zuordnung beginnt sie mit Tastatur 1.',
+  'Deine Wahl','Wechsle mit den Pfeilen zwischen Tastatur 1, Tastatur 2 und angeschlossenen Controllern. Enter oder A startet den Kurs. Diese Gerätewahl gilt nur für die Übungen.',
+  'F12 oder Y öffnet die Belegung. Mit F3 oder X kannst du die Tasten vor dem ersten Kampf testen.'),
+ ('Tastenbelegung','kursTasten','F12 oder Y  /  Auch über Zentrale und Tastenbelegung erreichbar',
+  'Eine Aktion ändern','Die passende Spalte ist vorausgewählt. Klicke ein Feld an oder wähle es mit Steuerkreuz und A. Drücke die neue Taste. Eine bereits belegte Taste tauscht ihre Aktion.',
+  'Speichern oder verwerfen','F2 oder Start speichert für das gesamte Spiel. Esc oder Back bricht eine laufende Eingabe ab. Danach verwirft Esc oder B den Entwurf. Entf oder Y lädt den Standard zum Speichern.',
+  'Alle Controller teilen eine Belegung. Stick und Steuerkreuz bleiben fest. Die Sprechtaste erlaubt am Pad LT, RT, LS oder RS.'),
+ ('Steuerung testen','kursTest','F3 oder X  /  Sieben Aktionen ohne Gegner ausprobieren',
+  'Prüfe deine Eingaben','Halte nacheinander jede Taste. Das passende Feld leuchtet auf. Probiere dann Block und Angriff gemeinsam. Beide Felder sollten gleichzeitig reagieren.',
+  'Zurück zum Start','Esc oder Back führt zur Gerätewahl. Ändere bei Bedarf mit F12 oder Y die Belegung erneut. Mit Enter oder A beginnst du das Tutorial mit deinen gespeicherten Tasten.',
+  'Die nächsten Seiten zeigen die Standardbelegung. Bei eigenen Tasten gilt immer die Anzeige oben im Spiel.'),
+ ('Nach links laufen','kurs1','01 / 12    •    A    /    Pfeil links    /    Stick oder Kreuz links',
+  'Finde Klaus','Du steuerst den roten P1. Die senkrechte gelbe Linie links von Klaus ist dein Ziel. Torsten wartet auf der anderen Seite.',
+  'Laufen statt tippen','Halte die Richtung links, bis Klaus die Linie erreicht. Lass die Taste danach los. Bei Erfolg füllt sich ein Abschnitt der Fortschrittsanzeige.',
+  'Reagiert Klaus nicht? Prüfe oben die gewählte Tastatur. Esc oder Start pausiert. Q oder B führt aus der Pause zum Schichtplan.'),
+ ('Nach rechts laufen','kurs2','02 / 12    •    D    /    Pfeil rechts    /    Stick oder Kreuz rechts',
+  'Wechsle die Richtung','Die Markierung steht jetzt rechts von Klaus. Lass links los und halte rechts bis zur Linie. Auf dem Controller genügt der linke Stick oder das Steuerkreuz.',
+  'Orientiere dich am Ziel','Bei jeder neuen Übung werden die Figuren neu aufgestellt. Achte auf den roten P1 und lies die nächste Aufgabe am oberen Bildschirmrand.',
+  'R wiederholt eine Station. Am Controller drückst du erst Start für die Pause und dann X für einen neuen Versuch.'),
+ ('Der erste Sprung','kurs3','03 / 12    •    W    /    Pfeil oben    /    A am Controller',
+  'Hebe ab','Lass die Richtung los und drücke einmal auf Springen. Für diese Übung reicht es, den Boden zu verlassen. Du musst keine Plattform treffen.',
+  'Lass wieder los','Ein gehaltener Knopf zählt als ein Sprung. Erst wenn du loslässt, kann das Spiel den nächsten Tastendruck erkennen.',
+  'Am Controller ist A die Standardtaste zum Springen. Das Steuerkreuz nach oben ersetzt sie im Kampf nicht.'),
+ ('Doppelsprung','kurs4','04 / 12    •    Springen, loslassen und in der Luft erneut springen',
+  'Nutze den zweiten Sprung','Drücke die Sprungtaste kurz und lass sie los. Drücke sie nahe dem höchsten Punkt erneut. Klaus bekommt noch in der Luft neuen Auftrieb.',
+  'Wenn der zweite Sprung fehlt','Wartest du bis zur Landung, zählt die Eingabe als neuer erster Sprung. Probiere beide Tastendrücke mit einer kürzeren Pause.',
+  'Später hilft dir der zweite Sprung bei der Rückkehr zur Bühne. Bewahre ihn dafür auf, wenn du nahe am Rand kämpfst.'),
+ ('Der erste Treffer','kurs5','05 / 12    •    F    /    K    /    X',
+  'Halte Blickkontakt','Klaus steht bereits vor Torsten. Drücke Angriff einmal, ohne wegzulaufen. Der Kurs zählt einen Treffer. Ein Schlag in die Luft reicht nicht.',
+  'Lies den Stresswert','Die Prozentzahl unter Torsten zeigt seinen Stress. Mit wachsendem Stress fliegt er weiter. Erst wenn er das Spielfeld verlässt, verliert er ein Leben.',
+  'Hast du dich weggedreht? Gehe kurz auf Torsten zu, lass die Richtung los und drücke die Angriffstaste erneut.'),
+ ('Ladeschlag','kurs6','06 / 12    •    H    /    J    /    RB',
+  'Baue Kraft auf','Bleib bei Torsten und halte Ladeschlag. Der schmale Balken unter der Aufgabenanzeige wächst. Warte auf die Aufforderung zum Loslassen.',
+  'Triff mit Schwung','Lass die Taste los, während Torsten in Reichweite steht. Ein zu kurzer Schlag kann treffen, ohne die Aufgabe zu erfüllen. Wiederhole die Station bei Bedarf mit R.',
+  'Halte nur Ladeschlag. Drückst du gleichzeitig Angriff, kann Klaus eine andere Technik ausführen.'),
+ ('Blocken','kurs7','07 / 12    •    S    /    Pfeil unten    /    B',
+  'Warte auf Torsten','Bleibe am Boden und lass beide Richtungen los. Halte ab dem Ende des Countdowns Block, bis Torstens Schlag am Schild abprallt.',
+  'Schütze dich gezielt','Der Kurs zählt den abgewehrten Treffer. Wer zu früh loslässt, kassiert den Schlag. Bewegst du dich gleichzeitig, rollst du aus dem Weg.',
+  'Ein dauerhafter Block bricht. Lass nach dem Treffer kurz los, damit sich die Verteidigung wieder erholt.'),
+ ('Ausweichrolle','kurs8','08 / 12    •    S + D    /    Unten + Rechts    /    B + rechts',
+  'Erst schützen','Halte am Boden die Blocktaste. Drücke dann eine Richtung, während der Block noch aktiv ist. Klaus rollt schnell zur Seite.',
+  'Wieder auf die Füße','Lass die Tasten nach der Rolle los. Prüfe, auf welcher Seite der Gegner steht, bevor du den nächsten Schlag ansetzt.',
+  'Läufst du nur, war der Block noch nicht aktiv. Bleib kurz stehen und beginne mit der Blocktaste.'),
+ ('Einen Block knacken','kurs9','09 / 12    •    S + F    /    Unten + K    /    B + X',
+  'Torsten macht dicht','Bleibe direkt vor Torsten. Lass die Richtung los. Halte nach dem Countdown Block und drücke sofort Angriff dazu, solange Torsten selbst blockt.',
+  'Wurf statt Schlag','Der Wurf durchbricht den gegnerischen Block. Für diese Aufgabe muss der Wurf Torsten während seines Blocks erwischen.',
+  'Rollst du vorbei? Bring den Stick in die Mitte. Auf der Tastatur darf weder links noch rechts gedrückt sein.'),
+ ('Spezial und Finale','kurs10','10 / 12    •    G    /    L    /    Y',
+  'Spezial landen','Drücke Spezial einmal und triff Torsten. Lass danach los. Für den zweiten Teil der Übung füllt das Spiel die gelbe Leiste auf.',
+  'Das Finale auslösen','Sobald die Leiste voll ist und der Hinweis wechselt, drücke Spezial erneut. Auch das Finale muss treffen. In normalen Runden baust du die Leiste durch Treffer auf.',
+  'Keine zweite Taste nötig. Spezial und Finale teilen sich einen Knopf. Entscheidend ist der Füllstand.'),
+ ('Rettung am Rand','kurs11','11 / 12    •    G und D    /    L und Rechts    /    Y und rechts',
+  'Reagiere bei LOS','Klaus beginnt links außerhalb der Bühne. Warte auf das Startsignal und drücke sofort Spezial. Halte dabei die Richtung nach rechts zur Bühne.',
+  'Sicher landen','Steuere weiter nach rechts, bis du wieder auf einer Plattform stehst. Die Aufgabe zählt erst nach dem Rettungsmanöver und der Landung.',
+  'Zu früh gedrückt? Lass Spezial vor dem nächsten Startsignal los. Ein durchgehend gehaltener Knopf löst keinen neuen Versuch aus.'),
+ ('Probezeit bestehen','kurs12','12 / 12    •    Klaus gegen Torsten    /    Ein Leben pro Figur',
+  'Kämpfe um die Bühne','Treibe Torsten mit kurzen Treffern zum Rand. Blocke seinen Gegenschlag und nutze einen Ladeschlag oder ein Spezial, wenn er vor dir steht.',
+  'Dein erster Feierabend','Befördere Torsten aus dem Feld und bleib selbst im Spiel. Bei einer Niederlage kannst du es erneut versuchen. Nach dem Sieg geht es zum Schichtplan.',
+  'Tab oder Back überspringt eine Station. Erster Arbeitstag bleibt als eigener Kurs mit getrenntem Fortschritt erhalten.')]
+assert len(course_pages)==15
+plain.extend(['','KAMPFTUTORIAL   /   643–657'])
+for title,keyname,tag,h1,s1,h2,s2,tip in course_pages:
+ page('Kampftutorial',title,tag)
+ shot(keyname,y=111)
+ row(1,367,h1,s1,4)
+ row(2,458,h2,s2,4)
+ note(tip,549,78)
+ plain.extend(['',str(n)+'   '+title,tag,h1,s1,h2,s2,tip])
+assert n==657,n
+
 prefix=(root/'Spielanleitung.txt').read_text('utf8').split('\nPRAXISHANDBUCH UND REGISTER\n',1)[0].rstrip()
 (out.parent/'Spielanleitung.txt').write_bytes((prefix+'\n\n'+'\n'.join(plain)+'\n').encode('utf8'))
 c.save()
