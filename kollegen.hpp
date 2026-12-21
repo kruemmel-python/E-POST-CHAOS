@@ -13,7 +13,8 @@ struct Workday {
     float effect=0,walkToX=-1,walkToY=-1,feedback=0;
     bool useAfter=false,wasWalking=false,tracking=false;
     int lastUser=-1;
-    float resultTime=0;
+    float resultTime=0,resultDuration=5;
+    int animationRoom=-1;
     string resultTitle,resultLine;
 } world;
 int publicDesk(int j){return j<40?j:(j/10)*10+(j+3)%10;}

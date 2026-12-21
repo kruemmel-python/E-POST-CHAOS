@@ -218,10 +218,12 @@ void interact(){
     const bool wasWalking=autoWalk;
     world.useAfter=false;
     world.feedback=5;
+    world.animationRoom=-1;
+    const bool station=!online::inRoom()&&!(world.errand==j&&world.caller>=0);
     performStation();
     if(panel!=36)return;
     auto tr=[](const string& text){return language::translate(text);};
-    world.resultTime=5;
+
     world.resultTitle=tr(tasks[j]);
     world.resultLine=tr(note);
     if(note=="Tresor gefunden! Öffnet nur nachts."){
@@ -254,7 +256,8 @@ void interact(){
         if(result.empty())result=tr(j==15||j==11||j==14?"Erledigt":"Keine Änderung");
         world.resultLine=result;
     }
-    if(wasWalking&&autoWalk)world.resultTime=2;
+    world.resultDuration=world.resultTime=wasWalking&&autoWalk?2.f:5.f;
+    if(station&&data.roomId==j&&world.effect>0&&note!="Für den Bereich die Testkopie im Control Center verlassen.")world.animationRoom=j;
 }
 void elapse(){
     stadt::travelled=true;

@@ -591,6 +591,18 @@ int testGame(){
             if(hub::panel==36&&(tour::world.resultTime<=0||tour::world.resultLine.empty()))visible=false;
         }
         check(visible,"100 Stationen in Testkopie mit Ergebnis oder Bereichswechsel");
+        for(int j:{67,74,63,64,73,79,92}){
+            hub::panel=36;tour::room(j);tour::x=j==74?1140:340;tour::y=480;
+            tour::actorId=j==74?32:0;
+            office::key(SDLK_RETURN);
+            check(tour::setting::exercise::active(j),"Stationsbewegung "+to_string(j));
+            for(int n:{0,1,2}){
+                tour::world.resultTime=4.5f-2.2f*n;
+                snap(("Station-"+to_string(j)+"-"+to_string(n)+".png").c_str());
+            }
+            tour::tick(.12f);
+            check(!tour::setting::exercise::active(j),"Stationsende "+to_string(j));
+        }
     }
     clearText();SDL_DestroyRenderer(r);SDL_DestroySurface(surface);SDL_Quit();
     return errors?3:0;

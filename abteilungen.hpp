@@ -2,6 +2,7 @@
 // Each stop has a working counter and its own pair of background props.
 // Coordinates are in the game's 1280 × 720 logical viewport.
 namespace setting {
+#include "stationsanimation.hpp"
 enum Prop {Desk,Plans,Seats,Terminal,Mail,Locker,Tree,Brew,Clinic,Server,Lab,Machine,Car,Station,Shop,Music,Cup,Sport,Bed,Wheel,Water,Dish,Books,Gate,Board,Flower };
 struct Stop {Prop left,main,right;int style;};
 constexpr Stop set[]={
@@ -256,14 +257,17 @@ void walkers(){
             box(u-62,v+28,124,20,shadow,228);label(duty(i),u,v+38,13,milk,1,0,119);
         }
     }
-    bool driving=car&&canDrive(j);
+    bool training=exercise::active(j);
+    bool driving=!training&&car&&canDrive(j);
     float lift=zeroG?abs(75*sin(sec)):dance?abs(30*sin(sec*8)):0;
+    if(training)lift=0;
     oval(x,y+2,49,10,ink,170);oval(x,y+2,39,7,c.trim,170);
     if(driving){
         stripe(x-94,y-63,181,54,gold);box(x-42,y-96,86,42,red);
         for(int d:{-1,1})disc(x+58*d,y-10,23,23,ink);
     }
-    actor(actorId,x,y-(driving?27:0)-lift,1.12f,1,world.wasWalking?sin(sec*10):.3f,pose==1||dance,pose==2);
+    if(training)exercise::draw(j);
+    else actor(actorId,x,y-(driving?27:0)-lift,1.12f,1,world.wasWalking?sin(sec*10):.3f,pose==1||dance,pose==2);
     if(actorId==devId&&beard)for(int a=0;a<(control::beardLength+9)/10;++a)oval(x+11*sin(sec*3+a*.16f),y-75-lift+a*3,16-a*.25f,7,a%3?0x877162:0xb39d82);
     float top=y-131-lift-(driving?27:0);
     poly(gold,{{x-12,top},{x+12,top},{x,top+11}});
@@ -287,7 +291,7 @@ void actions(){
         box(260,104,6,87,gold);
         label(world.resultTitle,640,129,23,gold,1,0,714,false);
         label(world.resultLine,640,162,20,milk,1,0,714,false);
-        box(266,187,754*min(1.f,world.resultTime/5.f),4,0x6de9cd);
+        box(266,187,754*min(1.f,world.resultTime/world.resultDuration),4,0x6de9cd);
     }
     string status=note;
     if(world.feedback<=0&&world.errand>=0)status=roles[world.caller].name+"    /    "+tasks[world.errand]+"    •    "+names[world.errand]+"    +35 €";

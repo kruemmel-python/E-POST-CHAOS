@@ -13,12 +13,20 @@
 
 Spielt über einen eigenen [KRVN-Broker](KRVN/README.md) zusammen oder erkundet die Firma. An allen 100 Stationen gibt es bei **Enter** oder einem Klick eine Rückmeldung oder einen Bereichswechsel. In der alten Konzernzentrale lohnt sich die Nachtschicht. Der Tresor zahlt von 00:00 bis 05:59 Uhr 50 €.
 
+### Trainingsanimationen im Firmenrundgang
+
+Öffne mit **Tab** den Stadtplan. An der **Parkbank (68)** startest du mit **Enter** oder einem Klick auf die gelbe Aktion die Fütterung. Die Figur wirft Körner und drei Tauben laufen herbei und picken. Auf der **Eisbahn (75)** schiebt sie einen Schaber über die Kratzer im Eis. Der Balken unter der Rückmeldung zeigt, wie lange die Bewegung noch läuft.
+
+| Parkbank · Tauben füttern | Eisbahn · Eis glätten |
+|---|---|
+| ![Klaus wirft Körner vor drei Tauben](docs/images/Tauben190.png) | ![Ein Roboter glättet das Eis mit einem Schaber](docs/images/Eis190.png) |
+
 ### Downloads für 1.9.0
 
 | Download | Größe in Byte |
 |---|---:|
-| [Spiel für Windows x64 · alle Handbücher inklusive](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.9.0/EPostChaos-1.9.0-Windows-x64.zip) | 1.406.643.332 |
-| [Developer-ZIP · bereinigtes KR-Projekt](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.9.0/EPostChaos-1.9.0-Developer.zip) | 84.747.252 |
+| [Spiel für Windows x64 · alle Handbücher inklusive](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.9.0/EPostChaos-1.9.0-Windows-x64.zip) | 1.102.050.533 |
+| [Developer-ZIP · bereinigtes KR-Projekt](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.9.0/EPostChaos-1.9.0-Developer.zip) | 88.003.739 |
 | [Alle 20 Handbücher · PDF und Text](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.9.0/EPostChaos-1.9.0-Handbuecher.zip) | 1.357.099.015 |
 | [Deutsches Handbuch · 704 Seiten](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.9.0/Spielanleitung.pdf) | 65.638.899 |
 | [Deutsches Handbuch · Text](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.9.0/Spielanleitung.txt) | 186.327 |
@@ -32,7 +40,7 @@ Das **Linux-Paket** enthält die Netzwerkprogramme für einen eigenen Server und
 
 [Release 1.9.0](https://github.com/kruemmel-python/E-POST-CHAOS/releases/tag/v1.9.0) · [Sprachen und Handbücher](docs/Sprachen180.md) · [Spieladapter](krvn_adapter/README.md) · [Prüfbericht und Grenzen](docs/Abnahme190.md)
 
-Bei der Abnahme bestanden Spielbuild und frische Installation jeweils 981 Prüfungen. Die Netzwerkversuche liefen lokal, einschließlich Linux unter WSL. Tests über getrennte Internetanschlüsse und beim Wechsel echter WLAN-Netze stehen noch aus.
+Die entpackte Windows-ZIP und der frische Build aus der Developer-ZIP bestanden jeweils 1.016 Prüfungen. Darunter sind 21 Spielaufnahmen an sieben Stationen. Die Netzwerkversuche liefen lokal, einschließlich Linux unter WSL. Tests über getrennte Internetanschlüsse und beim Wechsel echter WLAN-Netze stehen noch aus.
 
 ## Mittwoch – Die Firma lebt. Leider.
 
@@ -321,7 +329,7 @@ Bei Solo-Einsätzen, Firmenpokal und reinen Computerpartien schauen die Gäste z
 
 Das bereinigte Quellpaket enthält das KR-Projekt, TATARUS, die Serverquellen, die Musikbank und den Handbuchgenerator. Entpacke die ZIP und öffne `EPostChaos/EPostChaos.krproject` in der KR Compiler IDE. Die beiliegende `README.md` erklärt die Voraussetzungen und den ersten Build.
 
-SHA-256 der Developer-ZIP · `4e26f2d09825e6a366651beff95acc621049a05e28008fe299f33fbf9152996b`
+SHA-256 der Developer-ZIP · `e1a68ec8657779df4ee60000b97dfa7e925a5c1cc8d5d6f5dadcb1db6f6d5f8a`
 
 - **[Bebildertes Handbuch](Spielanleitung.pdf)** · 704 Seiten mit [Mittwoch](Spielanleitung.pdf#page=676), [Kampftutorial](Spielanleitung.pdf#page=643), [Wegweiser](Spielanleitung.pdf#page=355), [Sportarten](Spielanleitung.pdf#page=356), [100 Personalakten](Spielanleitung.pdf#page=436) und Registern für alle Modi, Arenen und Campusorte. Im Spiel öffnest du es mit <kbd>F8</kbd>. Eine [Textfassung](Spielanleitung.txt) liegt ebenfalls bei.
 - **[Projekt bauen und testen](docs/Entwicklung.md)** · KR Compiler IDE, C++20, Rust, Go und SDL3. Der Leitfaden beschreibt den Windows-Build, die Tests und die Erzeugung des Handbuchs.

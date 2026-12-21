@@ -277,7 +277,7 @@ void developerHead(C skin,bool hurt,const wardrobe::Look& look,float sway,float 
     oval(6,-62,4.7,3.1,0xc67355);oval(6,-63.5,4.1,3.3,0xf29a76);
     oval(5,-64.5,1.8,1,0xffceac);
 }
-void chatBert(const Role& role,const wardrobe::Look& look,float walk,float punch,float lift,bool hurt,bool pose){
+void chatBert(const Role& role,const wardrobe::Look& look,float walk,float punch,float lift,bool hurt,bool pose,const Point* grip){
     const float t=actorCalm()?1.13f:float(::t);
     C c=role.color;float blink=std::fmod(t,3.8f)<.16f?1.f:6.f;
     float tilt=sin(t*3)*2+walk*3;
@@ -291,8 +291,9 @@ void chatBert(const Role& role,const wardrobe::Look& look,float walk,float punch
     wardrobe::suit(32,look,c);
     for(int d:{-1,1}){
         float x=d*(28+(d>0?(pose?8:punch*24):0)),y=-32+sin(t*5+d)*3-lift*4;
+        if(grip&&d>0){x=grip->x;y=grip->y;}
         line(d*11,-42,x,y,10,ink);line(d*11,-42,x,y,5,pale);disc(x,y,6,6,c,2);
-        if(d>0)tool(look.weapon?look.weapon-1:32,x+11,y-3,1+punch*.6f);
+        if(d>0&&!grip)tool(look.weapon?look.weapon-1:32,x+11,y-3,1+punch*.6f);
     }
     tr.y+=tilt*tr.s;
     line(0,-82,-8,-101,5,ink);disc(-8,-101,5,5,hurt?red:c,2);
@@ -310,7 +311,7 @@ void chatBert(const Role& role,const wardrobe::Look& look,float walk,float punch
     wardrobe::extras(32,look,c);
     if(look.costume>0){box(-29,-90,57,3,c);box(-27,-51,54,3,role.shade);}
 }
-void actor(int k,float x,float y,float size,int dir,float walk,float punch,float lift,bool hurt=false,bool pose=false,bool away=false,int outfit=0,float raise=0,int mood=0){
+void actor(int k,float x,float y,float size,int dir,float walk,float punch,float lift,bool hurt=false,bool pose=false,bool away=false,int outfit=0,float raise=0,int mood=0,const Point* grip=nullptr){
     const bool calm=actorCalm();
     const float t=calm?1.13f:float(::t);
     const bool idle=!hurt&&!pose&&!away&&abs(punch)<.01f&&abs(walk)<.08f&&abs(lift)<.1f&&raise<=0&&size>=.52f;
@@ -322,7 +323,7 @@ void actor(int k,float x,float y,float size,int dir,float walk,float punch,float
     wardrobe::color(f,look);
     Transform old=tr;
     tr={old.x+x,old.y+y,size,float(dir)};
-    if(k==32){chatBert(f,look,walk,punch,lift,hurt,pose);tr=old;return;}
+    if(k==32){chatBert(f,look,walk,punch,lift,hurt,pose,grip);tr=old;return;}
     C skin[]={0xffb676,0xb97047,0xe68c58,0xffc493,0xd18c60,0xeb9561,0x99512e,0xffbd96,0xf5b576,0xc17a51,0xf7a47d,
         0xd89056,0x824227,0xffb36e,0xd38759,0xffca8f,0x914929,0xf3a063,0xffcc9d,0xd99361,0xb68762,
           0xffc28e,0xa96436,0xcb7941,0x8e532e,0xef9763,0xe3a669,0xd58354,0x784520,0xffbb79,0xb07142,0xfdac7d,0x32ddbd,
@@ -450,6 +451,7 @@ void actor(int k,float x,float y,float size,int dir,float walk,float punch,float
     if(raise>0&&k==devId){hx=35+6*raise;hy=by;}
     if(k==0&&!look.weapon){hx-=gesture*15;hy-=gesture*5;}
     if(k==devId){hx+=gesture*9;hy-=gesture*(13-5*sin(phase*7));}
+    if(grip){hx=grip->x+3;hy=grip->y-3;}
     line(12,-44,hx,hy,16,ink);line(12,-44,hx,hy,11,f.color);
     line(17,-44,hx,hy,5,f.shade);
     tr.y+=size*(hurt?-4:0);
@@ -550,7 +552,7 @@ void actor(int k,float x,float y,float size,int dir,float walk,float punch,float
     if(k==1&&gesture>.01f){
         disc(bx+1,by,6,6,gold,2);line(bx+1,by,bx+1,by-4,2,ink);line(bx+1,by,bx+4,by+2,2,ink);
     }
-    if(gear==devId){
+    if(gear==devId&&!grip){
         if(!away&&gesture>.01f)for(int j=0;j<14;j++){
             float u=j/14.f,v=(j+1)/14.f;
             auto wire=[&](float a){return by+17+sin(a*12+phase*6)*gesture*5;};
@@ -560,7 +562,7 @@ void actor(int k,float x,float y,float size,int dir,float walk,float punch,float
             pcMouse(bx-1,by-7,0xff426d,true);pcMouse(hx+5,hy-6,0x37ffe2,true);
         }
         disc(bx+4,by+3,5,5,sc);
-    }else tool(gear,hx+4,hy-2,pose?.42f:.28f+punch*1.32f);
+    }else if(!grip)tool(gear,hx+4,hy-2,pose?.42f:.28f+punch*1.32f);
     if(k!=devId)oval(7,-63,4,3,sc);
     disc(hx-3,hy+3,6,6,sc);
     line(hx-5,hy+2,hx-1,hy+2,1.5,ink);
