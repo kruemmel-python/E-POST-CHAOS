@@ -7,7 +7,7 @@
   Windows x64 · 1.7.0 · Deutsch &amp; Englisch · Lokal &amp; online
 </p>
 
-## Mittwoch – Die Firma lebt. Leider.
+## Version 1.7.0 · Mittwoch – Die Firma lebt. Leider.
 
 **Mittwoch starten** · Im Hauptmenü mit **N**, **LB** oder per Klick öffnen. Der [Schnelleinstieg](docs/Mittwoch170.md) und die [Spielanleitung ab Seite 676](Spielanleitung.pdf#page=676) erklären die Bedienung.
 
@@ -22,17 +22,16 @@
 
 Entpacke die Windows-ZIP vollständig und starte **EPostChaos.exe**. F8 öffnet das Handbuch. Die Developer-ZIP enthält das KR-Projekt für einen eigenen Build.
 
-<p align="center">
-  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.7.0/EPostChaos-1.7.0-Windows-x64.zip"><strong>Windows x64 · 1.7.0 herunterladen</strong></a> ·
-  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.7.0/EPostChaos-1.7.0-Developer.zip"><strong>Developer-ZIP · 1.7.0</strong></a> ·
-  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/tag/v1.7.0">Release 1.7.0</a> ·
-  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.7.0/Spielanleitung.pdf">Anleitung 1.7.0 (PDF)</a> ·
-  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.7.0/SHA256SUMS.txt">SHA-256</a> ·
-  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.7.0/EPostChaos-1.7.0-Pruefnachweise.zip">Prüfnachweise</a> ·
-  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.7.0/Spielanleitung.txt">Textanleitung</a> ·
-  <a href="./docs/Mehrspieler.md">Mehrspieler &amp; Headset</a> ·
-  <a href="./Labor/README.md">Prüfstand</a>
-</p>
+| Download | Größe | Byte |
+|---|---:|---:|
+| [Spiel für Windows x64](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.7.0/EPostChaos-1.7.0-Windows-x64.zip) | 73,34 MiB | 76.900.191 |
+| [Developer-ZIP mit KR-Projekt](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.7.0/EPostChaos-1.7.0-Developer.zip) | 8,41 MiB | 8.817.622 |
+| [Spielanleitung als PDF · 698 Seiten](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.7.0/Spielanleitung.pdf) | 76,37 MiB | 80.080.808 |
+| [Spielanleitung als Text](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.7.0/Spielanleitung.txt) | 179,00 KiB | 183.296 |
+| [Prüfnachweise](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.7.0/EPostChaos-1.7.0-Pruefnachweise.zip) | 302,35 KiB | 309.609 |
+| [SHA-256-Prüfsummen](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.7.0/SHA256SUMS.txt) | 473 B | 473 |
+
+[Release 1.7.0](https://github.com/kruemmel-python/E-POST-CHAOS/releases/tag/v1.7.0) · [Mehrspieler & Headset](docs/Mehrspieler.md) · [Prüfstand](Labor/README.md)
 
 **Abnahme 1.7.0** · 974 integrierte Prüfungen je Buildvariante, zwei vollständige Ligasaisons und ein KI-Durchlauf über alle 60 Kapitel. [Prüfumfang und Grenzen](docs/Abnahme170.md) · [Lizenzen der Bürogeräusche](assets/Buero-Lizenzen.md)
 
@@ -306,13 +305,13 @@ Bei Solo-Einsätzen, Firmenpokal und reinen Computerpartien schauen die Gäste z
 
 ## Handbuch und Entwicklung
 
-**[Developer-ZIP 1.7.0 herunterladen](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.7.0/EPostChaos-1.7.0-Developer.zip)** · 8,82 MB
+**[Developer-ZIP 1.7.0 herunterladen](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.7.0/EPostChaos-1.7.0-Developer.zip)** · [Dateigrößen und Prüfsummen](#downloads-für-170)
 
 Das bereinigte Quellpaket enthält das KR-Projekt, TATARUS, die Serverquellen, die Musikbank und den Handbuchgenerator. Entpacke die ZIP und öffne `EPostChaos/EPostChaos.krproject` in der KR Compiler IDE. Die beiliegende `README.md` erklärt die Voraussetzungen und den ersten Build.
 
-SHA-256 der Developer-ZIP · `e85f4fb43fffef5f863984284f89b7361bdabd8dacdcf602e2fd29e24af49fb1`
+SHA-256 der Developer-ZIP · `3446f4ffd233da1ea3b1f6dccc030d5191a70cc9d60bb8eb152889b2ff6bbd4b`
 
-- **[Bebildertes Handbuch](Spielanleitung.pdf)** · 698 Seiten mit [Kampftutorial](Spielanleitung.pdf#page=643), [Wegweiser](Spielanleitung.pdf#page=355), [Sportarten](Spielanleitung.pdf#page=356), [100 Personalakten](Spielanleitung.pdf#page=436) und Registern für alle Modi, Arenen und Campusorte. Im Spiel öffnest du es mit <kbd>F8</kbd>. Eine [Textfassung](Spielanleitung.txt) liegt ebenfalls bei.
+- **[Bebildertes Handbuch](Spielanleitung.pdf)** · 698 Seiten mit [Mittwoch](Spielanleitung.pdf#page=676), [Kampftutorial](Spielanleitung.pdf#page=643), [Wegweiser](Spielanleitung.pdf#page=355), [Sportarten](Spielanleitung.pdf#page=356), [100 Personalakten](Spielanleitung.pdf#page=436) und Registern für alle Modi, Arenen und Campusorte. Im Spiel öffnest du es mit <kbd>F8</kbd>. Eine [Textfassung](Spielanleitung.txt) liegt ebenfalls bei.
 - **[Projekt bauen und testen](docs/Entwicklung.md)** · KR Compiler IDE, C++20, Rust und SDL3. Der Leitfaden beschreibt den Windows-Build, die Tests und die Erzeugung des Handbuchs.
 
 ## Entwickler
