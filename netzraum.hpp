@@ -3,7 +3,7 @@
 // Endpoints and optional local nicknames are the only fields persisted in the address book.
 SOCKET beacon=INVALID_SOCKET,directory=INVALID_SOCKET;
 constexpr int listingPort=47932;
-struct Place {string address,label;int arena=0,rule=0,free=0;Uint64 until=0;string tag{};bool locked=false,big=false,live=false;};
+struct Place {string address,label;int arena=0,rule=0,free=0;Uint64 until=0;string tag{};bool locked=false,big=false,live=false;int regionId=0;bool outside=false;};
 constexpr int publicPort=47934;
 Uint64 nextQuery=0;
 int queryOffset=0;
@@ -113,6 +113,7 @@ SOCKET udp(bool sendOnly,bool loopback=false){
     return s;
 }
 void advertise(){
+    if(internet::active){message="Privater Internetraum";return;}
     closeFd(beacon);
     if(!listed)beacon=udp(true);
     listed=beacon!=INVALID_SOCKET;advertised=0;publishOutside=false;
@@ -149,7 +150,7 @@ void directoryEntry(const string& ip,const char* packet,int count,Uint64 now,boo
     int kind=(unsigned char)packet[4],map=(unsigned char)packet[5],open=(unsigned char)packet[6];
     int zone=(unsigned char)packet[13],flags=(unsigned char)packet[14];
     if(kind>=RuleCount||map>=int(std::size(stages))||open>8||zone>6||flags>3||(region&&zone!=region))return;
-    Place place{ip,string(outside?"":"LAN ")+tag+(zone?" "+zones[zone]:"")+(flags&1?" 8P":"")+(flags&2?" LIVE":"")+(packet[12]?" • PW":""),map,kind,open,now+(outside?8500:4200),tag,packet[12]!=0,bool(flags&1),bool(flags&2)};
+    Place place{ip,string(outside?"":"LAN ")+tag+(zone?" "+zones[zone]:"")+(flags&1?" 8P":"")+(flags&2?" LIVE":"")+(packet[12]?" • PW":""),map,kind,open,now+(outside?8500:4200),tag,packet[12]!=0,bool(flags&1),bool(flags&2),zone,outside};
     for(auto& q:found)if(q.address==ip){q=place;return;}
     if(found.size()<32)found.push_back(place);
 }

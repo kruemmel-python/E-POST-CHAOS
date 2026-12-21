@@ -1,5 +1,8 @@
 """Browser seats for E-POST CHAOS co-management, Python >= 3.10."""
 import argparse
+import html
+from urllib.parse import urlsplit, parse_qs
+import Sprachen
 import threading
 import subprocess
 import http.server
@@ -71,21 +74,25 @@ h1{color:#ffd322;font-size:26px}button,input,select{padding:.75em;margin:4px;bor
 button{background:#ffd322;font-weight:bold;cursor:pointer}p{color:#61efc2}section{display:flex;align-items:center;background:#213750;margin:4px;padding:8px}span{flex:1}
 </style>
 <h1>E-POST CHAOS  /  Vorstand</h1>
+<label>Sprache <select id=language><!--options--></select></label>
 <form><input aria-label="Rollenschlüssel" placeholder="Rollenschlüssel" type=password required><button>Verbinden</button></form>
-<p id=summary></p><p id=offline></p><select aria-label="Bereich" hidden></select><p id=status></p><main></main>
+<p id=summary></p><p id=offline></p><select id=area aria-label="Bereich" hidden></select><p id=status></p><main></main>
 <script>
-const q=s=>document.querySelector(s), sel=q('select'), msg=q('#status');
+const q=s=>document.querySelector(s), sel=q('#area'), msg=q('#status');
 const names=['Finanzen','Investitionen','Aufträge','Fuhrpark','Forschung','Standorte','Strategie','Konkurrenz','Kaffee','Personal','Privatleben','Betriebsrat','Nachrichten','Erfolge','Bau','Campus','Szenarien','Spiele','Lage','Teams','Zukunftsfonds','KR Research Labs','Weltmarkt','Jahresbericht','Betriebssport'];
-names.forEach((name,i)=>{if(i<14||i>=20)sel.add(new Option(name,i));});
+const words=/*dictionary*/{};
+const tr=k=>Object.prototype.hasOwnProperty.call(words,k)?words[k]:k;
+q('#language').onchange=e=>location.assign('/?lang='+encodeURIComponent(e.target.value));
+names.forEach((name,i)=>{if(i<14||i>=20)sel.add(new Option(tr(name),i));});
 let token='',busy=false;
 async function sync(cmd,login=false) {
  if(busy||!token)return;
  busy=true;
  try{
- const res=await fetch(cmd?'/act':'/state',{method:'POST',headers:{Authorization:'Bearer '+token,'X-Login':login?'1':'0'},body:JSON.stringify(cmd||{})});
+ const res=await fetch(cmd?'/act':'/state',{method:'POST',headers:{'Accept-Language':document.documentElement.lang,Authorization:'Bearer '+token,'X-Login':login?'1':'0'},body:JSON.stringify(cmd||{})});
  const s=await res.json();
  if(!res.ok){msg.textContent=s.error;q('main').replaceChildren();return;}
- if(cmd)msg.textContent='Auftrag übermittelt. Das Spiel prüft die Ausführung.';
+ if(cmd)msg.textContent=tr('Auftrag übermittelt. Das Spiel prüft die Ausführung.');
  q('#summary').textContent=s.role+' • '+s.summary;
  q('#offline').textContent=s.offline;sel.hidden=false;
  const list=[];
@@ -95,17 +102,31 @@ async function sync(cmd,login=false) {
  if(s.pages.includes(p)&&(p!==0||[5,6,7].includes(r))&&(p!==10||r===0)&&(p!==2||r!==6)&&(p!==21||r!==8)){
  for(const d of [-1,1]){
  const b=document.createElement('button');b.textContent=d===1?'→':'←';
- b.onclick=()=>{if(confirm(label+'   '+b.textContent+' ausführen?'))sync([p,r,d]);};row.append(b);
+ b.onclick=()=>{if(confirm(label+'   '+b.textContent+'   '+tr('Aktion ausführen?')))sync([p,r,d]);};row.append(b);
  }}
  list.push(row);
  }
  q('main').replaceChildren(...list);
- }catch(e){msg.textContent='Verbindung unterbrochen';q('main').replaceChildren();}
+ }catch(e){msg.textContent=tr('Verbindung unterbrochen');q('main').replaceChildren();}
  finally{busy=false;}
 }
 q('form').onsubmit=e=>{e.preventDefault();if(!busy){token=q('input').value.trim();q('input').value='';msg.textContent='';sync(null,true);}};
 sel.onchange=()=>sync();setInterval(()=>sync(),3000);
 </script></html>"""
+
+
+def page(tag):
+    tr = Sprachen.Text(tag)
+    doc = UI.replace('lang="de"', f'lang="{tr.tag}" dir="{"rtl" if tr.tag=="ar-SA" else "ltr"}"')
+    for key in ('E-POST CHAOS  /  Vorstand', 'E-POST • Vorstand', 'Sprache', 'Rollenschlüssel', 'Verbinden', 'Bereich'):
+        doc = doc.replace(key, html.escape(tr(key)))
+    options = ''.join(f'<option value="{code}"{" selected" if code==tr.tag else ""}>{name}</option>'
+                      for code,name in Sprachen.NAMES.items())
+    doc = doc.replace('<!--options-->', options)
+    names = json.loads(UI.split('const names=',1)[1].split(';',1)[0].replace("'", '"'))
+    keys = names + ['Auftrag übermittelt. Das Spiel prüft die Ausführung.', 'Aktion ausführen?', 'Verbindung unterbrochen']
+    words = json.dumps({k: tr(k) for k in keys}).replace('<', r'\u003c')
+    return doc.replace('/*dictionary*/{}', words)
 
 
 def queue(folder, values):
@@ -128,7 +149,12 @@ class Seat(http.server.BaseHTTPRequestHandler):
         super().setup()
 
     def reply(self, status, payload):
-        body = (UI if payload is None else json.dumps(payload)).encode()
+        tag = self.headers.get("Accept-Language", "de-DE")
+        if payload is None:
+            tag = parse_qs(urlsplit(self.path).query).get('lang', [tag])[0]
+            body = page(tag).encode()
+        else:
+            body = json.dumps(Sprachen.Text(tag).view(payload)).encode()
         self.send_response(status)
         self.send_header("Content-Type", ("text/html" if payload is None else "application/json") + "; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
@@ -138,7 +164,7 @@ class Seat(http.server.BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        if self.path == "/":
+        if self.path == "/" or self.path.startswith("/?lang="):
             return self.reply(200, None)
         self.reply(404, {})
 
@@ -208,6 +234,7 @@ def server(folder, host="127.0.0.1", port=8160, cert=None, key=None):
 
 
 if __name__ == "__main__":
+    tr = Sprachen.Text(Sprachen.system())
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("folder", type=Path)
     cli.add_argument("--host", default="127.0.0.1")
@@ -220,12 +247,12 @@ if __name__ == "__main__":
     game = vars(args).pop("spiel")
     speed = vars(args).pop("tempo")
     if not args.folder.is_dir():
-        cli.error("Profilordner nicht gefunden")
+        cli.error(tr("Profilordner nicht gefunden"))
     if game:
         game = game.resolve(strict=True)
         args.folder = args.folder.resolve() / "Vorstand170"
         if args.folder.is_symlink() or args.folder.resolve() != args.folder:
-            cli.error("Kein verknüpfter Serverordner")
+            cli.error(tr("Kein verknüpfter Serverordner"))
         args.folder.mkdir(exist_ok=True)
     with server(**vars(args)) as srv:
         engine = None
@@ -241,7 +268,7 @@ if __name__ == "__main__":
             threading.Thread(target=monitor, daemon=True).start()
         print(f"http{'s' if args.cert else ''}://{args.host}:{args.port}/")
         for role, token in srv.keys.items():
-            print(role, token)
+            print(tr(role), token)
         try:
             srv.serve_forever()
         except KeyboardInterrupt:

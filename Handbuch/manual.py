@@ -1,22 +1,41 @@
 from pathlib import Path
 from math import sin,cos,pi
 from reportlab.pdfgen import canvas
+from reportlab import rl_config
+rl_config.useA85=0
 from reportlab.pdfbase import pdfmetrics as fm
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.colors import HexColor
-from reportlab.lib.utils import simpleSplit
 import re
-root=Path(__file__).resolve().parents[1]
-art=root/'tmp/pdfs/art'
-out=root/'output/pdf/Spielanleitung.pdf'
-out.parent.mkdir(exist_ok=True,parents=True)
+import argparse,json
+from lokal import Catalog,LOCALES,visual,arabic,ROOT
+parser=argparse.ArgumentParser()
+parser.add_argument('--locale',choices=LOCALES,default='de-DE')
+parser.add_argument('--translations',type=Path)
+parser.add_argument('--output',type=Path)
+parser.add_argument('--art',type=Path)
+parser.add_argument('--extract',action='store_true')
+parser.add_argument('--draft',action='store_true',help='allow missing source texts for local review only')
+args=parser.parse_args()
+root=ROOT
+local=Catalog(args)
+art=args.art or root/'tmp/pdfs/art'
+outdir=args.output or root/'output/pdf'
+if args.locale!='de-DE':
+ if not args.art:art=root/'tmp/pdfs'/args.locale/'art'
+ if not args.output:outdir/=args.locale
+out=outdir/'Spielanleitung.pdf'
+if not args.extract:out.parent.mkdir(exist_ok=True,parents=True)
+local.fonts()
+unmapped=set()
+outline_titles=[]
 for font,name in zip('TBHIMR',['impact','segoeuib','seguibl','segoeuiz','consolab','segoeui']):
  fm.registerFont(TTFont(font,'C:/Windows/Fonts/'+name+'.ttf'))
 W,H=480,679
-c=canvas.Canvas(str(out),pagesize=(W,H),pageCompression=1)
-c.setTitle('E-POST CHAOS | Spielanleitung 1.7.0')
+c=canvas.Canvas(str(out),pagesize=(W,H),pageCompression=1,lang=args.locale)
+c.setTitle(local('E-POST CHAOS | Spielanleitung 1.9.0'))
 c.setAuthor('Ralf Krümmel')
-c.setSubject('Feierabend oder Eskalation! • Windows x64')
+c.setSubject(local('Feierabend oder Eskalation! • Windows x64'))
 c.setViewerPreference('DisplayDocTitle','true')
 c.setLineJoin(1)
 K='#15172F';Y='#FFD323';A='#FF453C';P='#FFFBEE';G='#39EBCE';B='#333958';L='#DCE1ED';D='#A9212E';white='#FFFFFF'
@@ -30,20 +49,44 @@ def poly(a,q):
 def sl(x,y,w,h,q,d=8):poly([(x+d,y),(x+w+d,y),(x+w,y+h),(x,y+h)],q)
 def dot(x,y,r,q):
  fill(q);c.circle(x,H-y,r,fill=1,stroke=0)
-def txt(s,x,y,size=12,f='B',q=K,w=None,align='l'):
- s=str(s);wide=fm.stringWidth(s,f,size)
+def txt(s,x,y,size=12,f='B',q=K,w=None,align='l',raw=False):
+ s=str(s) if raw else local(s)
+ if args.extract:return
+ s=s.replace('\n',' ').replace('\r','')
+ rtl=bool(arabic(s))
+ f=local.choose(s,f)
+ s=visual(s)
+ chunks=[]
+ for ch in s:
+  glyph=f if ord(ch) in fm.getFont(f).face.charWidths else local.choose(ch,f)
+  if ord(ch) not in fm.getFont(glyph).face.charWidths and not ch.isspace():unmapped.add(ch)
+  if chunks and chunks[-1][0]==glyph:chunks[-1][1]+=ch
+  else:chunks.append([glyph,ch])
+ wide=sum(fm.stringWidth(v,k,size) for k,v in chunks)
+ if not w and args.locale!='de-DE':
+  w=min(W-x,x)*2 if align=='c' else x if align=='r' else W-x
  if w and wide>w:
   if wide>w*1.14:print(n,'shrink',s,round(w/wide,2))
   size*=w/wide;wide=w
+ if rtl and w and align=='l':x+=w-wide
  x-={'l':0,'r':wide,'c':wide/2}[align]
- fill(q);c.setFont(f,size);c.drawString(x,H-y-size*.82,s)
+ fill(q)
+ for k,v in chunks:
+  c.setFont(k,size);c.drawString(x,H-y-size*.82,v)
+  x+=fm.stringWidth(v,k,size)
 def body(s,x,y,w,z=12,f='R',q=K,lines=0):
- a=simpleSplit(s,f,z,w)
- if lines and len(a)>lines:print(n,'overflow',len(a),lines,s)
- for j,line in enumerate(a):txt(line,x,y+j*z*1.32,z,f,q)
+ s=local(s)
+ if args.extract:return y
+ f=local.choose(s,f)
+ a=local.wrap(s,f,z,w)
+ while lines and len(a)>lines and z>6:
+  z-=.25;a=local.wrap(s,f,z,w)
+ if lines and len(a)>lines:raise ValueError((n,'overflow',len(a),lines,s))
+ for j,line in enumerate(a):txt(line,x,y+j*z*1.32,z,f,q,w,raw=True)
  return y+len(a)*z*1.32
 def link(i,x,y,w,h):c.linkRect('','p%d'%i,(x,H-y-h,x+w,H-y),relative=1,thickness=0)
 def image(key,x,y,w,h=None,region=None,flip=False):
+ if args.extract:return
  if h==None:h=w*836/900
  c.saveState()
  path=c.beginPath();path.rect(x,H-y-h,w,h);c.clipPath(path,stroke=0)
@@ -71,12 +114,18 @@ def note(s,top=561,h=62,cap='SCHICHTTIPP'):
  box(24,top,432,h,K);box(24,top,6,h,Y);txt(cap,41,top+8,11,'H',Y)
  body(s,41,top+24,395,11.4,'B',P,int((h-23)/14.5))
 def jump(s,i,x,y,w):
+ if n==2 and y>=555:
+  sl(x,y,w-6,29,K,6)
+  txt(s,x+w/2,y+2,11,'H',P,w-15,'c')
+  txt('%02d >'%i,x+w/2,y+16,10.5,'M',Y,w-14,'c')
+  link(i,x,y,w,29)
+  return
  sl(x,y,w-6,27,K,6);txt(s,x+11,y+7,11,'H',P,w-54);txt('%02d >'%i,x+w-10,y+6,13,'M',Y,None,'r');link(i,x,y,w,27)
 n=0
 def page(ch,title,tag='',dark=False):
  global n
  if n:c.showPage()
- n+=1;c.bookmarkPage('p%d'%n);c.addOutlineEntry('%02d  %s'%(n,title),'p%d'%n,0)
+ n+=1;outline_titles.append('%02d  %s'%(n,local(title)));c.bookmarkPage('p%d'%n);c.addOutlineEntry(outline_titles[-1],'p%d'%n,0)
  bg=K if dark else P;ink=P if dark else K
  box(0,0,W,H,bg)
  if n==1:return
@@ -85,19 +134,23 @@ def page(ch,title,tag='',dark=False):
  if 181<=n<=196 or 251<=n<=270:
   dest=441+(64+n-181 if n<=196 else 80+n-251)
   txt('PERSONALAKTE   /   '+str(dest)+' >',454,12,11,'H',D,None,'r');link(dest,280,8,178,24)
+ elif n in (25,26,27):
+  txt('KRVN   /   699  >',454,13,10,'H',D,None,'r');link(699,282,8,178,24)
+ elif n>=699:
+  txt('KRVN   /   699  >',454,13,10,'H',D,None,'r');link(699,282,8,178,24)
  elif n>=676:
   txt('MITTWOCH   /   676  >',454,13,10,'H',D,None,'r');link(676,282,8,178,24)
  elif n>658:
   txt('AUFBAUKURS   /   658  >',454,13,10,'H',D,None,'r');link(658,282,8,178,24)
  elif n in (33,35,36,39) or n>643:
   txt('KAMPFTUTORIAL   /   643  >',454,13,10,'H',D,None,'r');link(643,282,8,178,24)
- elif n!=225:txt('E-POST CHAOS   /   1.7.0',454,13,10.5,'M',ink,None,'r')
+ elif n!=225:txt('E-POST CHAOS   /   1.9.0',454,13,10.5,'M',ink,None,'r')
  txt(title.upper(),25,43,38,'T',ink,428)
  if tag:txt(tag,27,84,11.2,'I',G if dark else D,428)
  box(24,640,432,1.3,ink)
  txt('INHALT',26,651,10,'H',ink);link(2,20,643,70,30)
  if n>2:txt('<  ZURÜCK',130,651,10,'B',ink);link(n-1,116,643,90,30)
- if n<698:txt('WEITER  >',266,651,10,'B',ink);link(n+1,254,643,90,30)
+ if n<704:txt('WEITER  >',266,651,10,'B',ink);link(n+1,254,643,90,30)
  sl(396,642,52,37,Y);txt('%02d'%n,425,648,19,'T',K,None,'c')
 def word(s,x,y,z,q):
  for off,col in ((-5,K),(0,q)):
@@ -106,7 +159,7 @@ def word(s,x,y,z,q):
   c.setFont('T',z);c.drawString(x,y+off,s)
 page('','Spielanleitung')
 box(0,0,480,679,Y);rays(244,357,'#FFB91B');dots(5,9,'#DC8512');dots(369,517,'#CD7416')
-sl(24,18,202,26,K);txt('WINDOWS   /   VERSION 1.7.0',128,25,11,'H',Y,None,'c')
+sl(24,18,202,26,K);txt('WINDOWS   /   VERSION 1.9.0',128,25,11,'H',Y,None,'c')
 sl(246,18,201,26,K);txt('SUCHEN & REGISTER   >',351,25,11,'H',P,None,'c')
 c.saveState();c.translate(21,H-142);c.rotate(3)
 z=423/fm.stringWidth('E-POST CHAOS','T',1)
@@ -125,7 +178,7 @@ for i,(num,name) in enumerate([(3,'Schnellstart'),(4,'Plätze & Figuren'),(5,'Ka
  jump(name,num,x,y,207)
 
 jump('Firma',52,26,555,105);jump('Studio',74,141,555,94);jump('Nacht',116,242,555,99);jump('Konzern',611,351,555,104)
-jump('Grundkurs',643,26,588,105);jump('Aufbaukurs',658,141,588,94);jump('Mittwoch',676,242,588,99);jump('Register',355,351,588,104)
+jump('Grundkurs',643,26,588,88);jump('Aufbaukurs',658,116,588,88);jump('Mittwoch',676,206,588,88);jump('Register',355,296,588,78);jump('1.9.0',699,376,588,80)
 page('01   /   Schichtbeginn','Die erste Runde','In unter einer Minute vom Desktop ans Förderband.')
 shot('hud',y=115)
 row(1,379,'Alles auspacken','Entpacke das gesamte Archiv in einen Ordner. Lass alle DLLs dort liegen und starte EPostChaos.exe.')
@@ -294,7 +347,7 @@ txt('3   /   Speichern',231,517,16,'H')
 body('1–5 wählen den Platz. L lädt, N benennt um. Enter speichert. Überschreiben und Löschen mit Entf brauchen dein OK.',231,544,216,11.6,'R',K,5)
 page('07   /   Online','Einen Raum eröffnen','F5   /   Der Host leitet die Runde. Bis zu 24 Zuschauer können dabei sein.')
 shot('host',y=114)
-row(1,370,'Plätze freimachen','Alle brauchen Version 1.7.0. Stelle freie Plätze ab P2 im Schichtplan auf „Aus“ oder „Computer“.')
+row(1,370,'Plätze freimachen','Alle brauchen Version 1.9.0. Stelle freie Plätze ab P2 im Schichtplan auf „Aus“ oder „Computer“.')
 row(2,432,'F5 drücken, dann H','Der Host muss im gemeinsamen Netz über IPv4 und TCP-Port 47931 erreichbar sein. Ein privates Relay ist optional.')
 row(3,494,'Zugangsdaten privat teilen','Wähle die IPv4 mit Pfeil rechts. C kopiert die Einladung. Teile sie privat über einen vertrauten Kanal. Esc führt zurück.')
 note('TLS 1.3 schützt den Raum. Nutzt LAN oder VPN. Die Einladung öffnet keine Routerports. Die Abbildung zeigt eine Beispieladresse.',560,70,'NETZWERK')
@@ -431,7 +484,7 @@ feature('Deine Figur','Extras   /   Figureneditor. Der Kampfstil legt die spiele
  ('Weitere Werkzeuge','Spezial und Schlag feuern Code. Mit Richtung bremst der Task-Manager das Ziel. Spezial und Ladeschlag lösen den Bluescreen aus.')],
  'Tab zeigt Ralfs Kombinationen. Ein anderes Werkzeug ändert die Optik. Kostüme schaltest du mit Runden und K. o. frei.')
 for start in (11,16):
- page('12   /   Version 1.7.0','Verstärkung '+('I' if start==11 else 'II'),'Jede Rolle bringt ein eigenes Spezial und ein eigenes Finale mit.')
+ page('12   /   Version 1.9.0','Verstärkung '+('I' if start==11 else 'II'),'Jede Rolle bringt ein eigenes Spezial und ein eigenes Finale mit.')
  for j,(name,job,move,end) in enumerate([
   ('Horst','Hausmeister','Rohrbruch','Land unter'),('Dagmar','Datenschutz','DSGVO-Tornado','Löschfrist'),('Bernd','Betriebsrat','Zwangspause','Streik'),('Karin','Kantine','Currywurst-Regen','Großküche'),('Pascal','Praktikum','Fehlerhafte Kopie','Kopierschwarm'),
   ('Siggi','Werkschutz','Zutritt verweigert','Sperrzone'),('Bodo','Buchhaltung','Kostenexplosion','Kassensturz'),('Petra','Personal','Abmahnungswelle','Kündigungswelle'),('Fred','Transport','Expresszustellung','Eilfracht'),('Kevin','Digitalisierung','Automatisierung','KI-Übernahme')][start-11:start-6]):
@@ -439,7 +492,7 @@ for start in (11,16):
   box(25,y,430,97,K if j%2==0 else B);image('f'+str(start+j),37,y+1,100)
   txt(name.upper(),153,y+12,23,'T',Y);txt(job,433,y+19,12,'H',G,153,'r')
   txt('Spezial   /   '+move,153,y+46,12,'B',P);txt('Finale    /   '+end,153,y+68,12,'B',P)
-page('12   /   Version 1.7.0','Zwölf Schauplätze','F3 für eigene Bühnen. Mit T testest du deinen Entwurf und mit Esc kehrst du zurück.')
+page('12   /   Version 1.9.0','Zwölf Schauplätze','F3 für eigene Bühnen. Mit T testest du deinen Entwurf und mit Esc kehrst du zurück.')
 for i,name in enumerate(['Großraumbüro','Kantine','Parkplatz','Dachterrasse','Personalabteilung','Aufzug','Förderbandzentrum','Weihnachtsfeier','Homeoffice','TATARUS-Labor','Serverfarm','Geschäftsführung']):
  x=26+146*(i%3);y=113+i//3*106
  shot('arena'+str(i+7),x,y,134);txt(name,x+67,y+80,10.6,'B',K,137,'c')
@@ -531,7 +584,7 @@ feature('Das Sprachstudio','Zentrale   /   Einstellungen. Mit Tab wechselst du z
  'Eine neue Einladung ist nach einem Versionswechsel erforderlich. Hinweise zu eigenen Servern findest du in docs/Mehrspieler.md.')
 feature('Bild und System','Firma   /   Technik & Sicherung. Tab wechselt die Seite.','firma28',[
  ('Ausgabe','Wähle Monitor und Bildlimit. Die Simulation läuft mit 60 Schritten pro Sekunde. Das Limit kann die Bildausgabe des Monitors nur begrenzen.'),
- ('Lesbarkeit','Protanopie, Deuteranopie und Tritanopie haben eigene Spielerfarben. Die Sprache kannst du zwischen Deutsch und Englisch wechseln.'),
+ ('Lesbarkeit','In Technik wählst du eine von 20 Sprachen. Links und rechts wechseln sofort. F8 öffnet das Handbuch in deiner Sprache.'),
  ('Effekte','Schalte Schatten, Wetter, Publikum oder Kamerazoom einzeln um. Die Bewegungsreduktion hat Vorrang vor den Animationen.')],
  'Die automatische Versionsprüfung ist freiwillig. Sie fragt GitHub nach der neuesten Freigabe und installiert keine Dateien.')
 feature('Sicher ins Wochenende','Firma   /   Technik & Sicherung   /   Sicherungen. Wähle zuerst den richtigen Ausweis.','backup110',[
@@ -1231,14 +1284,14 @@ games=[s.strip('|').split('|') for s in (root/'docs/Personal160.md').read_text('
 assert len(games)==10
 for name,instructions,bonus in games:
  chapters.append([name.strip(),instructions.strip(),'Mit Enter selbst starten oder mit F6 die CPU übernehmen lassen. Fünf Treffer in 35 Sekunden bringen den Bonus. Drei Fehler beenden die Runde.','Gewinn bei Erfolg   /   '+bonus.strip()])
-page('Konzern 1.7.0','Die Konzernzentrale','B in der Firmenleitung oder im Beobachtermodus öffnet die Zentrale.')
-plain.append('KONZERNZENTRALE   /   1.7.0')
+page('Konzern 1.9.0','Die Konzernzentrale','B in der Firmenleitung oder im Beobachtermodus öffnet die Zentrale.')
+plain.append('KONZERNZENTRALE   /   1.9.0')
 for i,(title,first,second,tip) in enumerate(chapters):
  entry(title,612+i,25+(i//16)*219,105+(i%16)*33,211,'',30)
  plain.append(str(612+i)+'   '+title)
 image('f10',332,602,28)
 for i,(title,first,second,tip) in enumerate(chapters):
- page('Konzern 1.7.0',title,'Q und E wechseln die Seite. Esc führt zurück. Für die Übersicht unten auf Konzern klicken.')
+ page('Konzern 1.9.0',title,'Q und E wechseln die Seite. Esc führt zurück. Für die Übersicht unten auf Konzern klicken.')
  shot('konzern'+(str(i) if i<20 else 'Welt' if i==20 else 'spiel'+str(i-21)))
  row(1,362,'So geht es',first,4)
  row(2,456,'Am Zug',second,4)
@@ -1331,9 +1384,9 @@ for title,keyname,tag,h1,s1,h2,s2,tip in more:
  plain.extend(['',str(n)+'   '+title,tag,h1,s1,h2,s2,tip])
 assert n==675,n
 days=[line.split('|') for line in (root/'Handbuch/mittwoch170.txt').read_text('utf-8-sig').splitlines() if line]
-plain.extend(['','MITTWOCH   /   NEU IN 1.7.0'])
+plain.extend(['','MITTWOCH   /   VERSION 1.9.0'])
 for i,(title,keyname,tag,h1,s1,h2,s2,tip) in enumerate(days):
- page('Mittwoch   /   1.7.0',title,tag)
+ page('Mittwoch   /   1.9.0',title,tag)
  shot(keyname,y=111)
  row(1,367,h1,s1,4)
  row(2,458,h2,s2,4)
@@ -1343,7 +1396,37 @@ for i,(title,keyname,tag,h1,s1,h2,s2,tip) in enumerate(days):
   for j,(name,pg) in enumerate([('Stadt',677),('Karriere',680),('Fonds',685),('Kampagne',690),('Liga',692),('Labor',695)]):
    xx=24+j*72;box(xx,334,70,23,K);txt(name,xx+35,339,10,'H',Y,65,'c');link(pg,xx,334,70,23)
 assert n==698,n
+edition=json.loads((root/'Handbuch/Neu190.json').read_text('utf8'))
+assert len(edition)==42
+for i,key in enumerate(['create190','join190','voice110','action190','closed190','lang190']):
+ title,tag,h1,s1,h2,s2,tip=edition[i*7:i*7+7]
+ page('1.9.0',title,tag)
+ if i==4:
+  shot('safe190',27,108,426,120,(0,0,1280,361))
+  shot('closed190',27,234,426,100,(0,0,1280,300))
+ else:shot(key,y=108)
+ for j in range(6):
+  xx=26+72*j
+  box(xx,349,69,16,Y if i==j else K)
+  txt(str(699+j),xx+34,351,10,'B',K if i==j else P,62,'c')
+  link(699+j,xx,349,69,16)
+ row(1,370,h1,s1,4)
+ row(2,458,h2,s2,4)
+ note(tip,549,78)
+ plain.extend(['',str(n),title,tag,h1,s1,h2,s2,tip])
+assert n==704,n
 
 prefix=(root/'Handbuch/Einstieg.txt').read_text('utf8').split('\nPRAXISHANDBUCH UND REGISTER\n',1)[0].rstrip()
-(out.parent/'Spielanleitung.txt').write_bytes((prefix+'\n\n'+'\n'.join(plain)+'\n').encode('utf8'))
-c.save()
+prefix='\n\n'.join(('LAN   /   EPOST14    •    KRVN   >   699\n' if p.startswith('Alle verwenden Version') else '')+local(p) for p in prefix.split('\n\n'))
+plain=[local(v) for v in plain]
+prefix='E-POST CHAOS   /   1.9.0\n699   '+local(edition[0])+'   /   702   '+local(edition[21])+'   /   703   '+local(edition[28])+'   /   704   '+local(edition[35])+'\n\n'+prefix
+if args.extract:
+ (root/'Handbuch/segmente.json').write_text(json.dumps(list(local.used),ensure_ascii=False,indent=1)+'\n','utf8')
+ print(len(local.used),'unique segments')
+else:
+ report={'locale':args.locale,'total':len(local.used),'missing':sorted(local.missing),'glyphs':sorted(unmapped),'pages':n,'titles':outline_titles,'draft':args.draft}
+ (outdir/'Handbuchbericht.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),'utf8')
+ if (local.missing or unmapped) and not args.draft:
+  raise ValueError(f"{len(local.missing)} missing segments, unsupported characters {sorted(unmapped)}")
+ (out.parent/'Spielanleitung.txt').write_bytes((prefix+'\n\n'+'\n'.join(plain)+'\n').encode('utf8'))
+ c.save()

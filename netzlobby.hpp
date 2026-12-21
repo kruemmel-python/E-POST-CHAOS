@@ -154,8 +154,12 @@ void drawDirectory(){
         auto& room=list[i];int y=217+j*54;
         box(83,y,1110,49,selected==i?gold:0x242944);
         C fg=selected==i?ink:milk;
-        label(room.label,256,y+23,20,fg,1,0,290);
-        label(room.address,542,y+23,20,fg,1);
+        // Bookmarks are user input. For LAN entries localize only the metadata.
+        string title=inBook||room.tag.empty()?room.label:string(room.outside?"":"LAN ")+room.tag+
+            (room.regionId?" "+language::translate(zones[room.regionId]):"")+(room.big?" 8P":"")+
+            (room.live?" "+language::translate("LIVE"):"")+(room.locked?" • PW":"");
+        label(title,256,y+23,20,fg,1,0,290,false);
+        label(room.address,542,y+23,20,fg,1,0,252,false);
         bool live=std::any_of(found.begin(),found.end(),[&](const Place& e){return e.address==room.address&&e.until>SDL_GetTicks();});
         label(inBook?(live?"Raum sichtbar   /   Code prüfen":"Kein aktiver Raumeintrag"):rules[room.rule]+"   /   "+stages[room.arena]+"   /   frei "+to_string(room.free),912,y+23,19,fg,1,0,510);
     }
@@ -181,7 +185,7 @@ void drawRoster(){
         box(x,y,266,274,0x262b49);box(x+6,y+6,254,92,r.shade);
         actor(slot[i],x+126,y+98,.92f,1,0,0,0,false,true);
         stripe(x+6,y+6,78,32,ink,8);label(channelName(i),x+49,y+21,17,milk,1);
-        label((badge[i].name.empty()?"":badge[i].name+"   /   ")+r.name,x+133,y+117,21,milk,1,0,241);
+        label((badge[i].name.empty()?"":badge[i].name+"   /   ")+language::translate(r.name),x+133,y+117,21,milk,1,0,241,false);
         string status=!here?(!mode[i]?"Frei":mode[i]==3?"KI":"Lokal"):i==0?"Host":members.prepared[i]?"Bereit":"Wartet";
         if(badge[i].afk)status="AFK   /   KI";
         int ping=members.rtt[i];

@@ -1,0 +1,7 @@
+[project]
+name = "KrvnExample"
+version = "1.0.0"
+entry = "main.kr"
+target_type = "console"
+[build]
+cpp_standard = "c++20"

@@ -1,5 +1,8 @@
+E-POST CHAOS   /   1.9.0
+699   Internetraum erstellen   /   702   Aktionen im Rundgang   /   703   Der Tresor   /   704   Sprache und Anleitung
+
 E-POST CHAOS – Feierabend oder Eskalation!
-Windows x64 · Version 1.7.0
+Windows x64 · Version 1.9.0
 
 SCHNELL FINDEN   /   F8 öffnet die bebilderte Ausgabe
 Suche in dieser Datei mit Strg + F nach Namen, Spielmodus oder Ort.
@@ -52,7 +55,7 @@ Tab oder Back überspringt eine Station. R wiederholt sie. Esc oder Start
 pausiert. In der Pause wiederholt X die Station und Q oder B beendet
 den Kurs. Dein Fortschritt in Erster Arbeitstag bleibt erhalten.
 
-KONZERNZENTRALE 1.7.0
+KONZERNZENTRALE 1.9.0
 In der Firmenleitung oder im Beobachtermodus öffnet B die Konzernzentrale.
 Die neuen Bereiche stehen ab Seite 611. Mehr unter docs/Konzern160.md.
 
@@ -61,7 +64,7 @@ NEU IN 1.5.3
 In der Montagsschleife zählt die Summe beider Läufe.
 Im Derby bedeutet +1 Treffer und +2 Torfahrt. Die Wertung umfasst
 den letzten Schritt jedes Abschnitts. Die neuen Meisterziele findest
-du bei den Personalakten. Für Online-Partien benötigen alle Version 1.7.0.
+du bei den Personalakten. Für Online-Partien benötigen alle Version 1.9.0.
 
 NEU IN 1.5.2   /   BÜRO-OLYMPIADE UND FIRMENMORAL
 
@@ -207,7 +210,8 @@ direkt zurück. KI-Partien sammeln keine Stempel.
 
 F5   ONLINE MIT BIS ZU ACHT SPIELPLÄTZEN UND 24 ZUSCHAUERN
 
-Alle verwenden Version 1.7.0. Der Host braucht eine erreichbare IPv4-Adresse
+LAN   /   EPOST14    •    KRVN   >   699
+Alle verwenden Version 1.9.0. Der Host braucht eine erreichbare IPv4-Adresse
 und TCP-Port 47931. Die Verbindung ist direkt mit TLS 1.3 geschützt. Verwende
 ein vertrauenswürdiges lokales Netz oder für Spiele über das Internet ein
 gemeinsames privates VPN. Es gibt keinen zentralen Server, keine Konten
@@ -3098,7 +3102,7 @@ Weitere Hinweise stehen auf Seite 163.
 610   Dachgarten   /   Gemüse ernten
 Die Ernte bringt bis zu drei Punkte Moral und zwei Vorratseinheiten. Beide
 Werte sind auf 100 begrenzt.
-KONZERNZENTRALE   /   1.7.0
+KONZERNZENTRALE   /   1.9.0
 612   Finanzen
 613   Investieren
 614   Aufträge
@@ -3603,7 +3607,7 @@ Korrigieren und öffnen
 Rücktaste löscht ein Zeichen. Entf leert das Feld. Auf der Bildschirmtastatur löscht der linke Stick ein Zeichen. Mit B schließt du die Tastatur. Enter oder A öffnet das Ziel.
 Beim Zurückkehren bleibt deine Suche erhalten. Mit Esc oder B verlässt du die Spielzentrale.
 
-MITTWOCH   /   NEU IN 1.7.0
+MITTWOCH   /   VERSION 1.9.0
 
 676   Der Mittwoch
 Hauptmenü • N oder LB • Auch mit der Maus
@@ -3788,3 +3792,57 @@ Wechsle mit Tab zwischen Organismen, Beziehungen, Ressourcen, Netzwerk und Wirts
 Daten mitnehmen
 F5 merkt einen Vergleichsstand. F6 exportiert die Messdaten. Esc führt zurück. Der Netzwerkbereich zeigt die letzte verfügbare Messung aus der Onlinepartie.
 Die Testkopie bleibt offline. Das schützt die laufende Firma, während du experimentierst.
+
+699
+Internetraum erstellen
+Du brauchst die Adresse eines selbst betriebenen Brokers mit Port.
+Adresse kopieren
+Kopiere den Namen und den Port des Brokers. Öffne Online spielen und drücke I. Prüfe die angezeigte Adresse.
+Privat bleiben
+Nur Relay ist voreingestellt. Mit R erlaubst du direkte Verbindungen. Bestätige mit Enter.
+Mit C kopierst du die Einladung. Schicke sie nur an deine Gäste. Ein Passwort teilst du getrennt mit.
+
+700
+Raum beitreten
+Eine vollständige Einladung enthält den Fingerabdruck des Hosts.
+Einladung einfügen
+Öffne Online spielen und drücke Strg+V. Prüfe den Broker vor dem Beitritt. Bei einer unbekannten Adresse frag zuerst den Host.
+Spielen oder zuschauen
+Mit Z wählst du den Zuschauerplatz. Drücke Enter zum Verbinden. Bei falschem Fingerabdruck brich ab und fordere eine neue Einladung an.
+Der Kurzcode allein reicht nicht. Die Zwischenablage löst keine automatische Verbindung aus.
+
+701
+Verbindung und Sprachchat
+In derselben Lobby können Gäste unterschiedliche Verbindungen nutzen.
+Direkt oder über Relay
+Direkt sehen Host und Gast ihre IP-Adressen. Mit Nur Relay bleiben sie voreinander verborgen. Der Broker sieht die Adressen immer.
+Wenn die Stimme stockt
+Ist UDP gesperrt, kann das Spiel TCP verwenden. Dann kann Sprache bei hoher Last später ankommen. F9 schaltet den Sprachchat um.
+Bei einem Abbruch tritt erneut bei. Ist die Einladung abgelaufen, bitte den Host um eine neue.
+
+702
+Aktionen im Rundgang
+Die gelbe Leiste zeigt die Aktion am aktuellen Ort.
+Aktion ausführen
+Drücke Enter, die Eingabetaste am Nummernblock oder klicke auf die gelbe Fläche. Oben siehst du das Ergebnis oder ein neuer Bereich öffnet sich.
+Was hat sich verändert?
+Achte auf die angezeigten Werte. Ist ein Vorrat bereits voll, kann der Wert gleich bleiben. Ein offener Auftrag am Ziel hat Vorrang.
+In der Testkopie werden Änderungen nicht gespeichert. Im gemeinsamen Online-Rundgang bleiben lokale Stationen gesperrt.
+
+703
+Der Tresor
+Ort 30 im Stadtplan ist die alte Konzernzentrale.
+Nachtschichtzulage
+Wähle zwischen 00:00 und 05:59 Uhr die gelbe Aktion. Du bekommst 50 € und siehst den neuen Kassenstand. Die Uhr springt auf 06:01 Uhr.
+Zu spät?
+Ab 06:00 Uhr zeigt die Suche die Öffnungszeit. Es gibt dann kein Geld. Komm in der nächsten Nacht wieder.
+Die Uhr oben zeigt die Spielzeit. Die Uhrzeit deines Computers ist für den Tresor egal.
+
+704
+Sprache und Anleitung
+Du kannst zwischen 20 Sprachvarianten wechseln.
+Sprache wechseln
+Öffne Firma, dann Technik & Sicherung und dort Sprache. Die neue Auswahl gilt sofort und wird im Profil gespeichert.
+Handbuch öffnen
+Mit F8 öffnest du die passende Anleitung. Fehlt diese Ausgabe, öffnet das Spiel die deutsche Fassung.
+In einer Onlinepartie darf jeder seine eigene Sprache wählen. Namen, Chatbeiträge und Einladungscodes bleiben unverändert.

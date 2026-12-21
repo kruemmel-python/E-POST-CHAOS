@@ -83,6 +83,55 @@ API Session* makeLink(unsigned long long socket,int host,const char* expected){
     if(expected&&std::strlen(expected)==64)std::memcpy(s->expected,expected,65);
     return s;
 }
+// Bind a non-blocking application stream to this exact TLS session.
+// The owner outlives SSL_free(). No listener and no local socket are required.
+namespace {
+using ReaderFn=int(*)(void*,char*,int);
+using WriterFn=int(*)(void*,const char*,int);
+struct Bridge{void* user;ReaderFn read;WriterFn write;};
+BIO_METHOD* bridgeType(){
+    static auto type=[]()->BIO_METHOD*{
+        auto m=BIO_meth_new(BIO_get_new_index()|BIO_TYPE_SOURCE_SINK,"Application stream");
+        if(!m)return nullptr;
+        bool ok=BIO_meth_set_destroy(m,[](BIO* b){
+            delete static_cast<Bridge*>(BIO_get_data(b));return 1;
+        })&&BIO_meth_set_ctrl(m,[](BIO*,int cmd,long,void*)->long{
+            return cmd==BIO_CTRL_FLUSH?1:0;
+        })&&BIO_meth_set_read(m,[](BIO* b,char* p,int n){
+            BIO_clear_retry_flags(b);
+            auto& stream=*static_cast<Bridge*>(BIO_get_data(b));
+            int r=stream.read(stream.user,p,n);
+            if(!r)BIO_set_retry_read(b);
+            return r>0&&r<=n?r:-1;
+        })&&BIO_meth_set_write(m,[](BIO* b,const char* p,int n){
+            BIO_clear_retry_flags(b);
+            auto& stream=*static_cast<Bridge*>(BIO_get_data(b));
+            int r=stream.write(stream.user,p,n);
+            if(!r)BIO_set_retry_write(b);
+            return r>0&&r<=n?r:-1;
+        });
+        if(!ok){BIO_meth_free(m);return nullptr;}
+        return m;
+    }();
+    return type;
+}
+}
+API Session* makeStream(void* user,ReaderFn read,WriterFn write,int host,const char* pin){
+    if(!context||!user||!read||!write||(!host&&(!pin||std::strlen(pin)!=64))||!bridgeType())return nullptr;
+    auto s=new(std::nothrow) Session{};
+    if(!s)return nullptr;
+    s->ssl=SSL_new(context);
+    if(!s->ssl||!SSL_set_app_data(s->ssl,s)){releaseLink(s);return nullptr;}
+    auto b=BIO_new(bridgeType());
+    if(!b){releaseLink(s);return nullptr;}
+    auto stream=new(std::nothrow) Bridge{user,read,write};
+    if(!stream){BIO_free(b);releaseLink(s);return nullptr;}
+    BIO_set_data(b,stream);BIO_set_init(b,1);
+    SSL_set_bio(s->ssl,b,b);
+    if(host)SSL_set_accept_state(s->ssl);
+    else{SSL_set_connect_state(s->ssl);std::memcpy(s->expected,pin,65);}
+    return s;
+}
 API int handshake(Session* s,char* actual,int confirm){
     if(confirm&&s->found[0]&&!s->expected[0])std::memcpy(s->expected,s->found,65);
     ERR_clear_error();
@@ -91,6 +140,26 @@ API int handshake(Session* s,char* actual,int confirm){
     if(r>0&&(!SSL_is_init_finished(s->ssl)||SSL_version(s->ssl)<TLS1_3_VERSION||
         (!SSL_is_server(s->ssl)&&(!s->expected[0]||SSL_get_verify_result(s->ssl)!=X509_V_OK))))return -1;
     return r;
+}
+// Independent AEAD keys for the two directions of this exact TLS handshake.
+// The caller supplies a unique per-session sequence; no key crosses the DLL ABI.
+API int voicePacket(Session* s,int encode,unsigned char* packet,int n){
+    if(!s||!SSL_is_init_finished(s->ssl)||!packet||n<1||n>960)return 0;
+    unsigned char key[32]{};
+    const char* label=(SSL_is_server(s->ssl)==encode)?"EXPORTER-EPOST14-voice-S2C":"EXPORTER-EPOST14-voice-C2S";
+    if(!SSL_export_keying_material(s->ssl,key,sizeof key,label,std::strlen(label),nullptr,0,0))return 0;
+    std::unique_ptr<EVP_CIPHER_CTX,decltype(&EVP_CIPHER_CTX_free)> holder(EVP_CIPHER_CTX_new(),EVP_CIPHER_CTX_free);
+    auto c=holder.get();
+    int ok=c&&EVP_CipherInit_ex(c,EVP_aes_256_gcm(),nullptr,key,packet,encode);
+    OPENSSL_cleanse(key,sizeof key);
+    auto body=packet+12,tag=body+n;
+    int count=0;
+    if(!ok||!EVP_CipherUpdate(c,nullptr,&count,packet,12)||
+       !EVP_CipherUpdate(c,body,&count,body,n)||count!=n)return 0;
+    if(!encode&&!EVP_CIPHER_CTX_ctrl(c,EVP_CTRL_GCM_SET_TAG,16,tag))return 0;
+    unsigned char tail[16];
+    if(!EVP_CipherFinal_ex(c,tail,&count)||count!=0)return 0;
+    return !encode||EVP_CIPHER_CTX_ctrl(c,EVP_CTRL_GCM_GET_TAG,16,tag);
 }
 API int pull(Session* s,char* data,int n){ERR_clear_error();return result(s->ssl,SSL_read(s->ssl,data,n));}
 API int push(Session* s,const char* data,int n){ERR_clear_error();return result(s->ssl,SSL_write(s->ssl,data,n));}

@@ -22,8 +22,31 @@ void setRound(int level,int game,int one,int two,int n=2){
     p[0].super=68;p[1].super=38;
     if(!timed()&&rule!=Practice)p[0].hp=2;
 }
+static void edition190(){
+    scene=Lobby;portal::visible=false;modi::visible=false;hub::panel=0;
+    canvas(2560,1440,2);
+    t=3.6f;portal::enter();screen("start100");portal::visible=false;
+    online::show();screen("online");
+    online::internet::review=true;online::internet::broker="broker.example.org:47935";
+    online::internet::creating=true;online::internet::relayOnly=true;online::message.clear();
+    screen("create190");online::internet::creating=false;screen("join190");
+    online::internet::end(false);online::panel=false;
+    hub::open(28);hub::tech::tab=0;screen("lang190");hub::panel=0;
+    hub::firm::testing=true;hub::open(36);hub::campus::room(1);
+    hub::firm::data.stock=22;hub::firm::key(SDLK_RETURN);screen("action190");
+    hub::campus::room(29);hub::firm::data.minutes=359;
+    hub::firm::key(SDLK_RETURN);screen("safe190");
+    hub::firm::data.minutes=368;hub::firm::key(SDLK_RETURN);screen("closed190");
+}
 int main(){
     SDL_Init(0);t=.64f;
+    if(const char* requested=std::getenv("EPOST_MANUAL_LOCALE")){
+        int i=0;
+        while(i<20&&std::string(requested)!=language::localeCodes[i])++i;
+        if(i==20)return 7;
+        if(!language::setLocale(i)||language::localeIndex()!=i)return 8;
+    }
+    if(std::getenv("EPOST_EDITION_ONLY")){edition190();return 0;}
     canvas(900,836);
     for(int k=0;k<castSize;k++){
         wipe();actor(k,k==devId?450:376,795,k==devId?7.1f:7.35f,1,0,0,0,false,true);save("f"+to_string(k));
@@ -158,7 +181,7 @@ int main(){
         if(id==24)hub::selection=devId*4+3;
         if(id==27){
             hub::mods::Pack sample;
-            if(!hub::mods::parse("../../Mods/Nachtschalter.epmod",sample))return 8;
+            if(!hub::mods::parse("../../Mods/Nachtschalter.epmod",sample)&&!hub::mods::parse("../../../Mods/Nachtschalter.epmod",sample))return 9;
             hub::mods::packs={sample};
         }
         screen("firma"+to_string(id));
@@ -302,6 +325,6 @@ int main(){
     combatlab::open();render();combatlab::draw();save("labor170");
     combatlab::beginLesson();render();combatlab::draw();save("analyse170");
     combatlab::leaveLesson();combatlab::key(SDLK_ESCAPE);
-    leben::close();
+    leben::close();edition190();
     clearText();SDL_DestroyRenderer(r);SDL_DestroySurface(paper);SDL_Quit();
 }

@@ -211,8 +211,8 @@ void draw(){
     poly(ink,{{0,0},{659,0},{568,660},{0,660}});
     line(656,0,565,659,8,gold);
     for(int i=0;i<7;i++)stripe(51+i*22,29,12,7,red,4);
-    label("E-POST",172,93,85,milk,0,-3);
-    label("CHAOS",410,86,92,gold,0,-3);
+    label("E-POST",172,93,85,milk,0,-3,216,false);
+    label("CHAOS",410,86,92,gold,0,-3,238,false);
     label("FEIERABEND ODER ESKALATION!",282,144,19,pale,1);
     for(int i=0;i<8;i++){stripe(54+i*65,176,62,43,i==tab?gold:0x303653,6);label(sections[i],85+i*65,197,14,i==tab?ink:milk,1,0,59);}
     for(int i=0;i<rows();i++){
@@ -239,7 +239,7 @@ void draw(){
     box(981,628,259,31,0x176354);
     label(language::english?"N / LB   Wednesday":"N / LB   Mittwoch",1110,643,18,milk,1);
     label(language::english?"F1 / RS   Game hub and search":"F1 / RS   Spielzentrale & Suche",793,643,18,gold,1,0,350);
-    label("E-POST   /   1.7.0",1167,690,18,mint,1);
+    label("E-POST   /   1.9.0",1167,690,18,mint,1);
     if(device){
         box(0,0,1280,720,ink,205);
         bool en=language::english;

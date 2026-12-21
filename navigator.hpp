@@ -23,6 +23,15 @@ string fold(const string& value){
         if(c>='A'&&c<='Z')c+=32;
         if(c=='e'&&!out.empty()&&(out.back()=='a'||out.back()=='o'||out.back()=='u'))continue;
         if((c>='a'&&c<='z')||(c>='0'&&c<='9'))out+=char(c);
+        else if(c>=128&&c!=0xfffd){
+            auto lower=int(c);
+            if(c<=0xffff){
+                wchar_t src=wchar_t(c),dst{};
+                if(LCMapStringW(LOCALE_INVARIANT,LCMAP_LOWERCASE,&src,1,&dst,1)==1)lower=dst;
+            }
+            char bytes[5]{};auto tail=SDL_UCS4ToUTF8(Uint32(lower),bytes);
+            out.append(bytes,size_t(tail-bytes));
+        }
         else if(!out.empty()&&out.back()!=' ')out+=' ';
     }
     if(!out.empty()&&out.back()==' ')out.pop_back();

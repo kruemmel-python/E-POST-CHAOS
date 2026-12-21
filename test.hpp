@@ -566,6 +566,32 @@ int testGame(){
         command(SDLK_ESCAPE);command(SDLK_ESCAPE);
         saveFile=previous;
     }
+    {
+        namespace tour=hub::campus;
+        namespace office=hub::firm;
+        auto& d=office::data;
+        hub::panel=36;portal::visible=false;office::testing=true;
+        tour::world.errand=-1;tour::autoWalk=false;tour::map=false;
+        tour::room(29);d.minutes=368;d.cash=200;
+        office::key(SDLK_RETURN);
+        check(d.cash==200&&tour::world.resultLine.find("05:59")!=string::npos,"Tresor um 06:08 mit Oeffnungszeit");
+        snap("Tresor-Tag.png");
+        d.minutes=359;
+        office::click(640,611,SDL_BUTTON_LEFT);
+        check(d.cash==250&&d.minutes==361&&tour::world.resultLine.find("+50")!=string::npos,"Tresor Klick um 05:59 einmal 50 Euro");
+        snap("Tresor-Nacht.png");
+        office::key(SDLK_KP_ENTER);
+        check(d.cash==250&&tour::world.resultLine.find("00:00")!=string::npos,"Tresor keine doppelte Auszahlung");
+        d.minutes=360;office::key(SDLK_RETURN);
+        check(d.cash==250&&tour::world.resultTime>0,"Tresor Grenze 06:00");
+        bool visible=true;
+        for(int j=0;j<100;++j){
+            hub::panel=36;tour::room(j);tour::world.resultLine.clear();
+            office::key(SDLK_RETURN);
+            if(hub::panel==36&&(tour::world.resultTime<=0||tour::world.resultLine.empty()))visible=false;
+        }
+        check(visible,"100 Stationen in Testkopie mit Ergebnis oder Bereichswechsel");
+    }
     clearText();SDL_DestroyRenderer(r);SDL_DestroySurface(surface);SDL_Quit();
     return errors?3:0;
 }

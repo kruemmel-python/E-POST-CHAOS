@@ -1,0 +1,84 @@
+fn krvn_checked_size(n: i32) -> i32 {
+    if n < 1 || n > 65536 { -1 } else { n }
+}
+def krvn_batch(n: int) -> int:
+    return min(n, 32768)
+
+#define KRVN_DYNAMIC
+#include "krvn.hpp"
+#include <iostream>
+#include <thread>
+#include <chrono>
+#include <cstring>
+#include <fstream>
+using namespace std::chrono;
+static unsigned char pattern(size_t i,bool host){
+    return static_cast<unsigned char>((i*73u+(i>>8)*41u+(host?7u:91u))&255u);
+}
+int main(int argc,char**argv){
+    if(argc!=5){std::cerr<<"host|guest broker:port CA.pem tcp|auto|direct|relay (invitation via stdin)\n";return 2;}
+    const bool host=std::string(argv[1])=="host";
+    if(!host&&std::string(argv[1])!="guest")return 2;
+    krvn::Context c;
+    if(!c.valid())return 3;
+    c.ca=argv[3];c.mode=argv[4];
+    if(c.ca=="-")c.ca.clear();
+    if(host){
+        if(!c.create(argv[2],"krvn.example","example",false,""))return 4;
+    }else{
+        std::string ticket;
+        if(!std::getline(std::cin,ticket))return 5;
+        auto a=c.parse(ticket);
+        if(a.app!="krvn.example"||a.broker!=argv[2]||!c.join(ticket,false,""))return 6;
+    }
+    const auto deadline=steady_clock::now()+seconds(120);
+    uint32_t peer=0;
+    size_t sent=0,got=0;
+    constexpr size_t total=16u*1024u*1024u;
+    std::array<unsigned char,65536> b{};
+    bool packet=false,ack=false,confirmed=false;
+    std::string route;
+    auto next=steady_clock::now();
+    while(steady_clock::now()<deadline){
+        auto ev=c.poll();
+        if(ev.type==krvn::ERROR_EVENT){std::cerr<<ev.error<<std::endl;return 7;}
+        if(host&&ev.type==krvn::READY)std::cout<<c.invite()<<std::endl;
+        if(ev.type==krvn::CONNECTED){
+            peer=ev.peer;route=ev.path;packet=route=="tcp";
+            if(c.mode!="auto"&&route!=c.mode)return 8;
+        }
+        if(!peer){std::this_thread::sleep_for(milliseconds(2));continue;}
+        bool progress=false;
+        if(route!="tcp"){
+            const char msg=host?'H':'G';
+            if(steady_clock::now()>=next&&!ack){
+                c.send(peer,&msg,1);next=steady_clock::now()+milliseconds(40);
+            }
+            int n=c.receive(peer,b.data(),8);
+            if(n>0){if(n!=1||b[0]==msg)return 9;packet=true;}
+        }
+        if(sent<total){
+            int n=krvn_batch(krvn_checked_size(int(std::min(total-sent,1u+sent%61013))));
+            for(int i=0;i<n;++i)b[i]=pattern(sent+i,host);
+            int k=c.write(peer,b.data(),n);
+            if(k<0)return 10;
+            sent+=k;progress=k>0;
+        }
+        if(got<total){
+            int k=c.read(peer,b.data(),int(std::min(total-got,1u+got%23711)));
+            if(k<0)return 11;
+            for(int i=0;i<k;++i)if(b[i]!=pattern(got+i,!host))return 12;
+            got+=k;progress|=k>0;
+        }
+        if(got==total&&sent==total&&packet){
+            if(!ack)ack=c.write(peer,"!",1)==1;
+            if(!confirmed)confirmed=c.read(peer,b.data(),1)==1&&b[0]=='!';
+            if(ack&&confirmed){
+                std::cout<<"OK "<<route<<" "<<sent<<" "<<got<<std::endl;
+                std::this_thread::sleep_for(milliseconds(250));return 0;
+            }
+        }
+        if(!progress)std::this_thread::sleep_for(milliseconds(1));
+    }
+    return 13;
+}

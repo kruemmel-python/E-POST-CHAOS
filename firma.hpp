@@ -151,7 +151,7 @@ void draw(){
         if(side){
             stripe(63,103,1145,469,0x0d2534);
             label("KR COMPILER IDE    /    MOD INSPECTOR",640,146,29,0x6affcd,1);
-            label("1.7.0    •    WINDOWS x64    •    KR + C++20 + RUST",640,192,19,pale,1);
+            label("1.9.0    •    WINDOWS x64    •    KR + C++20 + RUST",640,192,19,pale,1);
             if(!mods::packs.empty()){
                 auto& pack=mods::packs[selection];
                 label(pack.name,640,255,36,gold);

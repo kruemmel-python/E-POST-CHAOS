@@ -1,6 +1,7 @@
 #pragma once
 #include <cstring>
 #include "tls.hpp"
+#include "krvn_adapter/session.hpp"
 #include "netzbild.hpp"
 #include "sprache.hpp"
 #include "gross.hpp"
@@ -61,7 +62,9 @@ bool configureSocket(SOCKET s){
         setsockopt(s,IPPROTO_TCP,TCP_NODELAY,(char*)&yes,sizeof(yes))==0;
 }
 Uint64 nextLink=0;
+#include "krvn_adapter/voice.hpp"
 struct Link {
+    KrvnVoiceChannel speech;
     Uint64 instance=0;
     SOCKET s=INVALID_SOCKET;
     int id=-1,oldMode=0;
@@ -97,8 +100,15 @@ struct Link {
     }
     Keys keys;
     unsigned latest=1;
-    bool valid()const{return s!=INVALID_SOCKET;}
-    void reset(){if(tls)transport::releaseLink(tls);closeFd(s);*this=Link{};}
+    uint32_t peerId=0;
+    bool valid()const{return s!=INVALID_SOCKET||peerId;}
+    bool useStream(uint32_t peer,bool serving){
+        reset();instance=++nextLink;peerId=peer;ip=peer;heard=SDL_GetTicks();
+        if(!peer||!transport::makeStream)return false;
+        tls=transport::makeStream(&peerId,internet::readStream,internet::writeStream,serving,serving?nullptr:expectedPin.c_str());
+        return tls!=nullptr;
+    }
+    void reset(){if(tls)transport::releaseLink(tls);if(peerId)internet::net.disconnect(peerId);closeFd(s);*this=Link{};}
     void assign(SOCKET fd){reset();instance=++nextLink;s=fd;heard=SDL_GetTicks();}
     bool sendPending(){
         if(output.empty())return true;
@@ -114,6 +124,21 @@ struct Link {
         if(!secure||body.empty()||body.size()>maxBody||output.size()>32768)return false;
         output+=char(body.size()&255);output+=char(body.size()>>8);output+=body;
         return sendPending();
+    }
+    bool speak(const string& body){
+        if(speech.enabled){
+            if(!speech.tcp)return speech.sendFrame(peerId,tls,body);
+            if(!output.empty())return false;
+            string stamped(5,'v');
+            speech.put(reinterpret_cast<unsigned char*>(stamped.data()+1),SDL_GetTicks(),4);
+            return write(stamped+body);
+        }
+        return output.empty()&&write(body);
+    }
+    bool supportsVoice(){
+        if(!peerId||!transport::voicePacket)return false;
+        auto path=internet::net.stats(peerId).path;
+        speech.tcp=path=="tcp";return speech.tcp||path=="direct"||path=="relay";
     }
     template<class Receive>bool read(Receive receive){
         if(!secure){
@@ -131,10 +156,15 @@ struct Link {
                 size_t len=(unsigned char)input[0]+256u*(unsigned char)input[1];
                 if(len==0||len>maxBody)return false;
                 if(input.size()<len+2)break;
-                if(!receive(input.substr(2,len)))return false;
+                if(speech.enabled&&speech.tcp&&input[2]=='v'){
+                    if(len!=size_t(5+voice::samples+(host()?1:2))||input[7]!='V')return false;
+                    auto stamp=speech.get(reinterpret_cast<unsigned char*>(input.data()+3),4);
+                    if(!speech.late(SDL_GetTicks(),stamp)&&!receive(input.substr(7,len-5)))return false;
+                }else if(!receive(input.substr(2,len)))return false;
                 heard=SDL_GetTicks();input.erase(0,len+2);
             }
         }
+        if(!speech.pump(peerId,tls,host(),receive))return false;
         return SDL_GetTicks()-heard<(id<0?6500u:10000u)&&sendPending();
     }
 };
@@ -156,13 +186,13 @@ void broadcastAudio(int from,const string& body){
     // Only the host assigns a sender. No echo and no backlog behind game traffic.
     string packet=body+char(from);
     for(auto& peer:peers)if(peer.id>0&&peer.id!=from&&audible(from,peer.id)){
-        if(peer.output.empty())peer.write(packet);else peer.audioLost++;
+        if(!peer.speak(packet))peer.audioLost++;
     }
 }
 void sendAudio(const string& body){
     if(settings::visible||!radioClip.empty()||!canTalk())return;
     if(host())broadcastAudio(0,body);
-    else if(state==Guest){if(server.output.empty())server.write(body);else server.audioLost++;}
+    else if(state==Guest){if(!server.speak(body))server.audioLost++;}
 }
 void dropPeer(Link& x){
     if(x.id>0){
@@ -209,6 +239,7 @@ void leave(string reason="",bool preserve=false){
         film.clear();fx.clear();shots.clear();
     }
     closeFd(listener);server.reset();for(auto& x:peers)dropPeer(x);
+    internet::end(preserve);
     if(transport::endRoom)transport::endRoom();
     clearOffice();resetSession();
     roomPin.clear();expectedPin.clear();comparePin.clear();verified=false;addresses.clear();chosenIP=0;denied.clear();
@@ -238,8 +269,9 @@ string interfaces(){
     }
     return names.empty()?"IPv4 des Host-PCs verwenden":names;
 }
-bool startHost(bool loopback=false,string promotedPin=""){
+bool startHost(bool loopback=false,string promotedPin="",bool virtualRoom=false){
     if(state!=Off||scene!=Lobby||!init())return false;
+    if(!virtualRoom){
     sockaddr_in a{};a.sin_family=AF_INET;a.sin_port=htons(port);
     a.sin_addr.s_addr=htonl(loopback?INADDR_LOOPBACK:INADDR_ANY);
     listener=socket(AF_INET,SOCK_STREAM,IPPROTO_TCP);
@@ -247,6 +279,7 @@ bool startHost(bool loopback=false,string promotedPin=""){
     if(!configureSocket(listener)||setsockopt(listener,SOL_SOCKET,SO_EXCLUSIVEADDRUSE,(char*)&yes,sizeof(yes))||
        bind(listener,(sockaddr*)&a,sizeof(a))||listen(listener,32)){
         closeFd(listener);message="TCP 47931 nicht verfügbar. Läuft schon ein Host?";return false;
+    }
     }
     ULONG r=0;
     if(BCryptGenRandom(nullptr,(PUCHAR)&r,sizeof(r),BCRYPT_USE_SYSTEM_PREFERRED_RNG)!=0){
@@ -261,13 +294,27 @@ bool startHost(bool loopback=false,string promotedPin=""){
         closeFd(listener);message="Kurzcode fehlt";return false;
     }
     shortCode=to_string(10000+publicNumber%90000);
+    if(virtualRoom){
+        if(!transport::makeStream||!internet::begin(true,roomPin,phrase)){
+            leave("KRVN nicht verfügbar. Broker und Zertifikat prüfen.");return false;
+        }
+        code="KRVN";combatAuthority=true;state=Hosting;successorEnabled=false;
+        closeFd(directory);listed=publicJoin=publishOutside=false;
+        message="Verbindung wird aufgebaut …";return true;
+    }
     code=to_string(10000000+(r%90000000));combatAuthority=true;state=Hosting;localIPs=loopback?"127.0.0.1":interfaces();
     message="Raum geöffnet. Teile IPv4 und Code mit deinen Gästen.";return true;
 }
-bool join(bool again=false){
+bool join(bool again=false,bool virtualRoom=false){
     if(state!=Off||scene!=Lobby||!init())return false;
     sockaddr_in a{};a.sin_family=AF_INET;a.sin_port=htons(port);
-    if(inet_pton(AF_INET,address.c_str(),&a.sin_addr)!=1||(!publicJoin&&(code.size()!=8||code.find_first_not_of("0123456789")!=string::npos))){
+    if(virtualRoom){
+        auto parsed=internet::net.parse(internet::ticket);
+        if(parsed.pin.size()!=64||parsed.app!="EPOST14")return false;
+        expectedPin=parsed.pin;
+        for(auto& c:expectedPin)if(c>='a'&&c<='f')c-=32;
+        address=parsed.broker;code="KRVN";publicJoin=false;
+    }else if(inet_pton(AF_INET,address.c_str(),&a.sin_addr)!=1||(!publicJoin&&(code.size()!=8||code.find_first_not_of("0123456789")!=string::npos))){
         message="IPv4 und achtstelligen Raumcode prüfen.";return false;
     }
     if(!transport::load()||!transport::newRoom(0,nullptr)){message="TLS konnte nicht gestartet werden.";return false;}
@@ -275,6 +322,12 @@ bool join(bool again=false){
     closeFd(directory);pane=Pane::Connection;
     comparePin.clear();verified=false;
     localOptions=opt;std::copy_n(mode,4,localModes);std::copy_n(slot,4,localSlots);
+    if(virtualRoom){
+        if(!transport::makeStream||!internet::begin(false,expectedPin,phrase)){
+            leave("KRVN nicht verfügbar. Broker und Zertifikat prüfen.",again);return false;
+        }
+        server.heard=SDL_GetTicks();state=Connecting;message="Verbindung wird aufgebaut …";return true;
+    }
     server.assign(socket(AF_INET,SOCK_STREAM,IPPROTO_TCP));
     if(!configureSocket(server.s)||(connect(server.s,(sockaddr*)&a,sizeof(a))&&WSAGetLastError()!=WSAEWOULDBLOCK)){
         server.reset();message="Keine Verbindung zum Host.";return false;
@@ -285,6 +338,9 @@ bool join(bool again=false){
 bool hostMessage(Link& x,const string& body){
     if(x.id<0)return admit(x,body);
     if(body.empty())return false;
+    if(body=="KRVN-VOICE-1"&&x.supportsVoice()&&!x.speech.enabled){
+        x.speech.enabled=true;return x.write(body);
+    }
     if(body[0]=='Z')return worldPacket(x,body);
     if(body=="X"){x.session.clear();return false;}
     if(body.size()>1&&body[0]=='U'){
@@ -297,6 +353,7 @@ bool hostMessage(Link& x,const string& body){
         x.channel=route;x.useTeam=route==TeamVoice;return true;
     }
     if(!audience(x.id)&&!body.empty()&&body[0]=='Y'){
+        if(internet::active)return false;
         auto pin=body.substr(1);
         if(!pin.empty()&&!fingerprintOK(pin))return false;
         x.backupPin=pin;return true;
@@ -357,6 +414,7 @@ bool hostMessage(Link& x,const string& body){
             Reader r{body};r.off=4;int round=r.number();
             if(gross::active()||!x.player()||round!=desk::sheet.id)return true;
             corrected=rollback::change(x.id,target,round,k);
+            if(corrected&&x.peerId)++internet::corrections;
         }
         if(corrected){
             k.jump=k.hit=k.special=false;x.lastActivity=x.lastControls;
@@ -375,6 +433,7 @@ bool clientMessage(const string& body){
         server.id=body[1]-'0';viewer=audience(server.id);seat=server.player()?server.id:0;
         resumeKey=body.substr(2);reconnects=0;retryAt=0;cursor=seat;state=Guest;panel=false;page=0;
         transfer={};migrating=Standby{};if(transport::changeRoom)transport::changeRoom(0);
+        if(server.supportsVoice()&&!server.write("KRVN-VOICE-1"))return false;
         loadAlias();if(!server.write("U"+alias))return false;
         modernAuthority=false;
         // Quality probes use 1..255. A new player requests capability 0 once.
@@ -386,6 +445,9 @@ bool clientMessage(const string& body){
         message="";info(viewer?"Zuschauerplatz":"Du bist P"+to_string(playerIndex()+1));return true;
     }
     if(state!=Guest)return false;
+    if(body=="KRVN-VOICE-1"&&server.supportsVoice()&&!server.speech.enabled){
+        server.speech.enabled=true;return true;
+    }
     if(body=="!"){serverEnded=true;return false;}
     if(body.empty())return false;
     if(body[0]=='D')return receiveDetails(body);
@@ -418,9 +480,10 @@ bool clientMessage(const string& body){
 void lostLink(){
     bool retry=state==Guest||reconnects>0;
     string credential=resumeKey,identity=expectedPin,privateCode=code;
+    string savedPassword=internet::active?phrase:string{};
     bool open=publicJoin,restricted=teamOnly,wasViewer=viewer||watchOnly;
     int count=reconnects,path=channel;
-    if(state==Guest)queueTransfer();
+    if(state==Guest&&!internet::active)queueTransfer();
     bool switchable=transfer.pending&&!serverEnded;
     int attempts=switchable?2:5;
     retry=retry&&!serverEnded&&count<attempts&&identity.size()==64&&credential.size()==16&&
@@ -428,9 +491,17 @@ void lostLink(){
     server.reset();
     leave(state==Guest?"Verbindung beendet.":"Code, Version oder freie Plätze prüfen.",retry||switchable);panel=true;
     if(retry){
+        if(!internet::ticket.empty())phrase=savedPassword;
         resumeKey=credential;expectedPin=identity;code=privateCode;publicJoin=open;teamOnly=restricted;
         channel=path;watchOnly=wasViewer;
-        reconnects=count+1;retryAt=SDL_GetTicks()+350*reconnects;
+        reconnects=count+1;
+        Uint64 backoff=350*reconnects;
+        if(!internet::ticket.empty()){
+            ULONG noise=0;
+            BCryptGenRandom(nullptr,(PUCHAR)&noise,sizeof noise,BCRYPT_USE_SYSTEM_PREFERRED_RNG);
+            backoff=(250u<<count)+noise%251;
+        }
+        retryAt=SDL_GetTicks()+backoff;
         message="Verbindung unterbrochen. Neuer Versuch "+to_string(reconnects)+" / "+to_string(attempts)+"    •    Esc abbrechen";
     }else if(switchable){
         transfer.due=SDL_GetTicks()+(transfer.promote?200:1800);
@@ -450,14 +521,43 @@ void poll(){
     if(retryAt){
         if(SDL_GetTicks()<retryAt)return;
         retryAt=0;
-        if(!join(true)){lostLink();return;}
+        if(!join(true,!internet::ticket.empty())){lostLink();return;}
     }
-    receiveListings();
+    if(internet::active){
+        for(int i=0;i<64;i++){
+            auto event=internet::net.poll();
+            if(event.type==krvn::NONE)break;
+            if(event.type==krvn::READY)internet::ready=true;
+            if(event.type==krvn::CONNECTED&&event.peer){
+                if(host()){
+                    auto x=std::find_if(std::begin(peers),std::end(peers),[](auto& a){return !a.valid();});
+                    if(x==std::end(peers))internet::net.disconnect(event.peer);
+                    else if(!x->useStream(event.peer,true))x->reset();
+                }else if(state==Connecting&&!server.valid()){
+                    if(!server.useStream(event.peer,false)){leave("TLS konnte nicht gestartet werden.");panel=true;return;}
+                }else internet::net.disconnect(event.peer);
+            }
+            if(event.type==krvn::CLOSED||(event.type==krvn::ERROR_EVENT&&event.peer&&host())){
+                if(host()){
+                    for(auto& x:peers)if(event.peer&&x.peerId==event.peer)dropPeer(x);
+                }else if(event.peer==server.peerId){lostLink();return;}
+            }
+            if(event.type==krvn::STOPPED||(event.type==krvn::ERROR_EVENT&&(!event.peer||!host()))){
+                if(client()&&(state==Guest||reconnects))lostLink();
+                else{leave("KRVN nicht verfügbar. Broker und Zertifikat prüfen.");panel=true;}
+                return;
+            }
+        }
+        if((!internet::ready||(state==Connecting&&!server.valid()))&&SDL_GetTicks()-internet::since>20000){
+            leave("Host nicht erreichbar. Adresse und Port prüfen.");panel=true;return;
+        }
+        if(!internet::ready||(state==Connecting&&!server.valid()))return;
+    }else receiveListings();
     if(host()){
         sendListing();syncWorld();
         if(scene==Lobby&&!large){for(int i=1;i<4;i++)claims[i]={};}
         else for(int i=1;i<4;i++)members.prepared[i]=false;
-        for(int i=0;i<12;i++){
+        for(int i=0;!internet::active&&i<12;i++){
             sockaddr_in source{};int length=sizeof(source);
             SOCKET s=accept(listener,(sockaddr*)&source,&length);if(s==INVALID_SOCKET)break;
             auto x=std::find_if(std::begin(peers),std::end(peers),[](auto& a){return !a.valid();});

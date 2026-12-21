@@ -52,6 +52,7 @@ string ticketBytes(Reader& in){
 }
 bool receiveSuccessor(const string& packet){
     Reader in{packet};in.byte();int id=in.byte(9);
+    if(internet::active&&id)return false;
     if(!id){backup=Standby{};nextHost=-1;successorIP.clear();successorPin.clear();successorCode.clear();return in.done();}
     string ip=in.text(),pin=in.text(),key=in.text();
     if(audience(id)||!validAddress(ip)||!fingerprintOK(pin)||key.size()!=8||key.find_first_not_of("0123456789")!=string::npos)return false;

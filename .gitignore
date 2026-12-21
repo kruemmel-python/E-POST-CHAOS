@@ -25,3 +25,7 @@ __pycache__/
 Thumbs.db
 Desktop.ini
 /assets/generated/.game-dev/
+
+# Lokal erzeugte Sprachfassungen der Anleitung
+/Handbuch/??-??/Spielanleitung.pdf
+/Handbuch/??-??/Spielanleitung.txt

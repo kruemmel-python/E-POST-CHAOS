@@ -1,0 +1,34 @@
+fn krvn_checked_size(n: i32) -> i32 {
+    if n < 1 || n > 65536 { -1 } else { n }
+}
+def krvn_batch(n: int) -> int:
+    return min(n, 32768)
+
+#include <cstdint>
+#include <cstdio>
+#ifdef _WIN32
+#include <windows.h>
+#else
+#include <dlfcn.h>
+#include <unistd.h>
+#include <string>
+#endif
+int main(int argc,char** argv){
+    if(krvn_checked_size(argc)<1||krvn_batch(argc)>64)return 2;
+    using Entry=int32_t(*)(int32_t,char**);
+#ifdef _WIN32
+    auto lib=LoadLibraryExW(L"KrvnBrokerCore.dll",nullptr,LOAD_LIBRARY_SEARCH_APPLICATION_DIR|LOAD_LIBRARY_SEARCH_SYSTEM32);
+    auto run=lib?reinterpret_cast<Entry>(reinterpret_cast<uintptr_t>(GetProcAddress(lib,"krvn_broker_v1"))):nullptr;
+#else
+    char path[4096];
+    auto n=readlink("/proc/self/exe",path,sizeof path);
+    if(n<=0||n>=int(sizeof path))return 3;
+    std::string file(path,n);
+    auto lib=dlopen((file.substr(0,file.rfind('/')+1)+"libkrvnbroker.so").c_str(),RTLD_NOW|RTLD_LOCAL);
+    auto run=lib?reinterpret_cast<Entry>(dlsym(lib,"krvn_broker_v1")):nullptr;
+#endif
+    if(!run){std::fputs("KRVN broker runtime unavailable\n",stderr);return 3;}
+    int rc=run(argc,argv);
+    if(rc)std::fputs("KRVN broker configuration or listener error\n",stderr);
+    return rc;
+}

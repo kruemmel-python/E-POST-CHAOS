@@ -102,7 +102,7 @@ void click(float u,float v){
 }
 void draw(){
     auto now=take();
-    auto text=[](string msg,int x,int y,int size,C color,int width){label(msg,x,y,size,color,1,0,width,false);};
+    auto text=[](string msg,int x,int y,int size,C color,int width){label(msg,x,y,size,color,1,0,width,!language::english);};
     box(0,0,1280,720,ink);
     text("KR   /   CONTROL CENTER 2.0",305,42,30,gold,506);
     text(now.valid?tr("TESTKOPIE","TEST COPY"):tr("KOPIE NICHT AKTIV","NO ACTIVE COPY"),798,43,20,now.valid?teal:orange,405);

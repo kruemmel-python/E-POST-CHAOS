@@ -282,6 +282,13 @@ void actions(){
     chip(370,540,"Enter    /    "+string(tasks[j]),gold,ink);
     chip(924,328,"Tab   Stadtplan",0x293f58,milk);
     label("WASD   Gehen    •    Leertaste   Reden    •    G / X   Helfen / Streit    •    F   Folgen    •    L   Livewerte    •    F6   Rundgang",640,655,17,pale,1,0,1207);
+    if(world.resultTime>0&&!map){
+        box(260,104,760,87,ink,248);
+        box(260,104,6,87,gold);
+        label(world.resultTitle,640,129,23,gold,1,0,714,false);
+        label(world.resultLine,640,162,20,milk,1,0,714,false);
+        box(266,187,754*min(1.f,world.resultTime/5.f),4,0x6de9cd);
+    }
     string status=note;
     if(world.feedback<=0&&world.errand>=0)status=roles[world.caller].name+"    /    "+tasks[world.errand]+"    •    "+names[world.errand]+"    +35 €";
     else if(world.feedback<=0&&focus>=0){

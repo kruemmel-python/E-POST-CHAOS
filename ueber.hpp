@@ -1,13 +1,18 @@
 #pragma once
 #include <shellapi.h>
 bool biography=false,research=false;
-constexpr auto gameVersion="1.7.0";
+constexpr auto gameVersion="1.9.0";
 std::filesystem::path manualPath(){
     wchar_t file[32768]{};
     auto n=GetModuleFileNameW(nullptr,file,32768);
     if(!n||n>=32768)return {};
     auto dir=std::filesystem::path(file).parent_path();
     if(dir.filename()==L"KR_BUILD")dir=dir.parent_path();
+    if(language::localeIndex()){
+        auto path=dir/L"Handbuch"/language::localeCodes[language::localeIndex()]/L"Spielanleitung.pdf";
+        std::error_code ec;
+        if(std::filesystem::is_regular_file(path,ec))return path;
+    }
     return dir/L"Spielanleitung.pdf";
 }
 void openManual(){

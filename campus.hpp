@@ -18,7 +18,7 @@ constexpr int decor[]={48,42,31,44,41,34,32,34,19,41,24,38,45,43,49,33,39,26,52,
     45, 41, 24, 24, 52, 41, 42, 54, 38, 45,
     41, 49, 51, 45, 42, 41, 49, 41, 52, 34};
 const string research[]={"KR IDE","Compiler","Multicore","TATARUS","AURELIS","MYCELIA","Robotik","Hardware","Automatisierung","KR-Architekt","Developer Mode"};
-const string secrets[]={"404 Sprünge","Git Merge Apocalypse","Berufserfahrung","Unkündbar","Lichtgeschwindigkeit","Geisterstunde","Freitag 15:59","Abmahnung","Buchhaltung","Unbehandelte Ausnahme","Chat-Bert tröstet","Geheime Etage 11","Hacker-Legende","Vorschau 1.7.0","Paketbote","Dienstwagen","Leerer Akku","Chefvisite","Beste Freunde","Hausverbot","Stammgast","Krach im Labor","Spindschlüssel","Nachtschichtzulage","Retro-Konsole","Drucker in Rente","Fehler 404","Doppelte Buchführung","Kaffeegott","Hundert Schichten","Trefferquote","Bühnenarbeiter",
+const string secrets[]={"404 Sprünge","Git Merge Apocalypse","Berufserfahrung","Unkündbar","Lichtgeschwindigkeit","Geisterstunde","Freitag 15:59","Abmahnung","Buchhaltung","Unbehandelte Ausnahme","Chat-Bert tröstet","Geheime Etage 11","Hacker-Legende","Vorschau 1.9.0","Paketbote","Dienstwagen","Leerer Akku","Chefvisite","Beste Freunde","Hausverbot","Stammgast","Krach im Labor","Spindschlüssel","Nachtschichtzulage","Retro-Konsole","Drucker in Rente","Fehler 404","Doppelte Buchführung","Kaffeegott","Hundert Schichten","Trefferquote","Bühnenarbeiter",
     "Besucherausweis","Fließbandarbeit","Tagesgericht","Ersatzuniform","Luft holen","Goldener Füller","Unbefristet","Streikrecht","Parkticket","Hubschrauberpilot","Kabelsalat","Geheimhaltungsstufe","Zweite Maus","Rohrpost","Wichtelgeschenk","Rückenschule","Zollfrei","Altlasten","Automatisiert","Zeitreise",
     "Doppio","Eigene vier Wände","Großeinkauf","Stammtisch","Krankschreibung","Versuchsperson","Kreditwürdig","Fahrschein","Sonnenbrand","Staubschicht",
     "Andere Seite","Lichtblick","Pilzgeflecht","Warnungsfrei","Servomotor","Alle Kerne","Rückwärtsgang","Bahnsteigkante","Auf Sendung","Grüner Daumen",
@@ -91,11 +91,11 @@ void room(int j,bool transit=false){
         find(162+j-40);if(data.cityDay[actorId]>=10)find(246);
         leben::signal(actorId,epclife::Success,-1,j);
     }
-    data.roomId=j;takePlace(j);world.walkToX=-1;world.effect=0;world.useAfter=false;
+    world.resultTime=0;data.roomId=j;takePlace(j);world.walkToX=-1;world.effect=0;world.useAfter=false;
     if(!online::inRoom()){flags(j)|=1<<(j%20);dirty=true;}
     if(explored()==100)find(245);
     note=names[j];focus=-1;travel=0;
-    if(j==12&&data.minutes/60==3){find(13);note="1.7.0   /   Der Build von morgen läuft schon.";}
+    if(j==12&&data.minutes/60==3){find(13);note="1.9.0   /   Der Build von morgen läuft schon.";}
     if(!online::inRoom()&&j==parcel){data.packages++;data.errands++;parcel=-1;find(14);note="Zugestellt!   "+firm::drawCard(data.packages+data.day);}
 }
 int job(int k){
@@ -156,7 +156,7 @@ void converse(int k,int stance){
     }
     dirty=true;save();
 }
-void interact(){
+void performStation(){
     if(online::inRoom()){note="Gemeinsame Tour   /   Stationen im lokalen Spiel";return;}
     int j=data.roomId;
     if(world.errand==j&&world.caller>=0){world.effect=1.6f;deliver();save();return;}
@@ -196,7 +196,12 @@ void interact(){
         case 26:if(!data.loans){data.loans=500;data.cash+=500;}else if(data.cash>=data.loans){data.cash-=data.loans;data.loans=0;}else note="Tilgung ab 500 Euro";break;
         case 27:room(37);break;
         case 28:data.morale=100;data.minutes=600;break;
-        case 29:if(data.minutes<360){data.cash+=50;data.minutes=361;note="Nachtschichtzulage   +50";}break;
+        case 29:
+            if(data.minutes<360){
+                data.cash+=50;data.minutes=361;
+                note="Tresor offen! Nachtschichtzulage";
+            }else note="Tresor gefunden! Öffnet nur nachts.";
+            break;
         case 30:room(0);break;
         case 31:case 32:case 33:case 34:case 35:extraOpen(46);selection=j-30;break;
         case 36:data.vehicle=(data.vehicle+1)%4;car=data.vehicle;note=std::array<string,4>{"Zu Fuß","Dienstwagen","Gabelstapler","Paket-LKW"}[data.vehicle];break;
@@ -206,6 +211,50 @@ void interact(){
     }
 
     save();
+}
+void interact(){
+    const int j=data.roomId,k=actorId;
+    const auto before=std::array<long long,12>{data.cash,data.stock,data.morale,data.minutes,data.faults,data.output,data.experiments,data.dirt,data.vehicle,data.house,data.injury[k],data.cityUses[j]};
+    const bool wasWalking=autoWalk;
+    world.useAfter=false;
+    world.feedback=5;
+    performStation();
+    if(panel!=36)return;
+    auto tr=[](const string& text){return language::translate(text);};
+    world.resultTime=5;
+    world.resultTitle=tr(tasks[j]);
+    world.resultLine=tr(note);
+    if(note=="Tresor gefunden! Öffnet nur nachts."){
+        world.resultTitle=tr(note);
+        world.resultLine="00:00  –  05:59     /     +50 €";
+    }else if(note=="Tresor offen! Nachtschichtzulage"){
+        world.resultTitle=tr(note);
+        world.resultLine="+50 €     /     "+tr("Kasse")+"   "+to_string(data.cash)+" €";
+    }else if(note==tasks[j]){
+        const auto after=std::array<long long,12>{data.cash,data.stock,data.morale,data.minutes,data.faults,data.output,data.experiments,data.dirt,data.vehicle,data.house,data.injury[k],data.cityUses[j]};
+        constexpr const char* labels[]={"Kasse","Vorrat","Moral","Uhrzeit","Störungen","Produktion","Experimente","Schmutz","Fahrzeug","Wohnung","Verletzung","Einsätze"};
+        string result;
+        for(size_t i=0;i<after.size();++i){
+            if(after[i]==before[i])continue;
+            if(!result.empty())result+="     •     ";
+            result+=tr(labels[i])+"  ";
+            if(i==3){
+                int h=data.minutes/60,m=data.minutes%60;
+                result+=(h<10?"0":"")+to_string(h)+":"+(m<10?"0":"")+to_string(m);
+            }else if(i==8||i==9||i==11)result+=to_string(after[i]);
+            else{
+                auto delta=after[i]-before[i];
+                result+=(delta>0?"+":"")+to_string(delta);
+                if(!i)result+=" €";
+                if(i==2)result+=" %";
+            }
+        }
+        if(k!=actorId)result=roles[actorId].name;
+        if(j==18||j==8)result=tr((j==18?autoWalk:car)?"Ein":"Aus");
+        if(result.empty())result=tr(j==15||j==11||j==14?"Erledigt":"Keine Änderung");
+        world.resultLine=result;
+    }
+    if(wasWalking&&autoWalk)world.resultTime=2;
 }
 void elapse(){
     stadt::travelled=true;
@@ -233,7 +282,7 @@ void elapse(){
 bool canDrive(int j){return j==8||j==16||j==36||j==37||(j>=40&&j<50)||j==65||j==98||j==99;}
 void tick(float dt){
     dt=min(.12f,dt);clock+=dt;
-    world.feedback=max(0.f,world.feedback-dt);world.effect=max(0.f,world.effect-dt);
+    world.resultTime=max(0.f,world.resultTime-dt);world.feedback=max(0.f,world.feedback-dt);world.effect=max(0.f,world.effect-dt);
     if(!leben::freezeTrial)minute+=dt*(firm::testing?speed:1);
     wait-=dt;
     while(minute>=1){minute-=1;if(!online::inRoom())elapse();}

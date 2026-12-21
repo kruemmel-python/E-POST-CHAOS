@@ -121,7 +121,8 @@ void leagueButton(int j,string name){
     stripe(x,136,224,43,0x353b5d,10);label(name,x+112,157,17,milk,1,0,210);
 }
 void drawLeague(){
-    label(stands?"TRIBÜNE    /    "+to_string(observerCount())+" VON 24":tableOpen?"SAISON    /    "+(season.empty()?"LOKAL":season):"SPIELNETZ    /    "+string(large?"ACHT PLÄTZE":"VIER PLÄTZE"),640,103,34,milk,1);
+    if(!stands&&tableOpen)label(language::translate("SAISON")+"    /    "+(season.empty()?language::translate("LOKAL"):season),640,103,34,milk,1,0,1150,false);
+    else label(stands?"TRIBÜNE    /    "+to_string(observerCount())+" VON 24":"SPIELNETZ    /    "+string(large?"ACHT PLÄTZE":"VIER PLÄTZE"),640,103,34,milk,1);
     leagueButton(0,gross::active()?"8   Ende":large?"8   Starten":"8   Großkampf");
     leagueButton(1,"W   Welt    /    9   Campus");leagueButton(2,lateEntry?"J   Nachrücken an":"J   Nachrücken aus");
     leagueButton(3,"H   "+zones[region]);leagueButton(4,tableOpen?"Tab   Spieler":"Tab   Rangliste");
@@ -132,7 +133,7 @@ void drawLeague(){
             box(x,y,374,41,selected?gold:0x2d3354);
             label("Z"+to_string(j+1),x+29,y+20,17,fg,1);
             auto& v=voice::players[id];
-            label(badge[id].name.empty()?"Frei":badge[id].name,x+168,y+20,17,fg,1,0,210);
+            label(badge[id].name.empty()?"Frei":badge[id].name,x+168,y+20,17,fg,1,0,210,badge[id].name.empty());
             if(!badge[id].name.empty())label(id==myVoiceId()?"Du":v.silenced?"Stumm":to_string(v.gain)+" %",x+324,y+20,17,fg,1);
         }
         label("Pfeile   Platz    •    S   Stumm    •    + −   Pegel    •    B   IP sperren    •    U   Zurück",640,591,17,pale,1);
@@ -143,7 +144,7 @@ void drawLeague(){
         }
         for(int j=0;j<int(leaders.size());j++){
             auto& row=leaders[j];int y=199+45*j;box(70,y,1140,41,0x2d3354);
-            label(to_string(j+1)+"    "+row.name,290,y+20,19,milk,1,0,415);
+            label(to_string(j+1)+"    "+row.name,290,y+20,19,milk,1,0,415,false);
             label(to_string(row.games)+" Spiele      "+to_string(row.wins)+" Siege",715,y+20,18,pale,1);
             label(to_string(row.points)+" Pkt.",1080,y+20,21,gold,1);
         }
@@ -156,7 +157,7 @@ void drawLeague(){
             C fg=selected?ink:milk;
             box(70,y,1140,41,selected?gold:0x2d3354);
             label("P"+to_string(j+1)+(large&&opt.rule==DeveloperWar?(j?" B":" A"):large&&fleetTeam[j]>=0?(fleetTeam[j]?" B":" A"):""),119,y+20,19,fg,1);
-            label(available?(b.name.empty()?"Verbunden":b.name):j>=4&&!large?"—":"Frei / KI",293,y+20,18,fg,1,0,224);
+            label(available?(b.name.empty()?"Verbunden":b.name):j>=4&&!large?"—":"Frei / KI",293,y+20,18,fg,1,0,224,!available||b.name.empty());
             label(j<4||large?roles[large&&opt.rule==DeveloperWar&&!j?devId:j<4?slot[j]:fleetRole[j]].name:"",548,y+20,18,fg,1,0,260);
             if(!available)continue;
             label(b.group?"Gruppe "+to_string(b.group):"Offen",762,y+20,17,fg,1);

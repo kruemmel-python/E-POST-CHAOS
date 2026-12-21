@@ -464,7 +464,7 @@ int play(){
             }else online::advance(keys,guest);
             hub::mods::advance();hub::cinema::tickFX();if(!customSession)studio::record();hub::finish();hub::broadcast::tick();wed::advance();lag-=dt;
         }
-        course::flushStatus();flushBook();modi::update();hub::update(elapsed);updateCaptions();playMusic();hub::renderFrame(lag/dt);combatlab::draw();wed::overlay();
+        course::flushStatus();flushBook();modi::update();hub::update(elapsed);updateCaptions();playMusic();hub::renderFrame(lag/dt);combatlab::draw();wed::overlay();hub::campus::control::studio180::inspectFrame();
         if(smoke){
             if(step==0&&(bindings::visible||bindings::current[0]!=SDL_SCANCODE_X))return 7;
             if(step==4)frame=10;

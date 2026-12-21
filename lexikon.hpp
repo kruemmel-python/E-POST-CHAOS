@@ -110,7 +110,7 @@ const char* glossary=R"epc(%    /    Ausfälle	%    /    Outages
 1.3.0    •    WINDOWS x64    •    KR + C++20 + RUST	1.3.0    •    Windows x64    •    KR + C++20 + RUST
 1.4.0    •    WINDOWS x64    •    KR + C++20 + RUST	1.4.0 • WINDOWS x64 • KR + C++20 + RUST
 1.4.0   /   Der Build von morgen läuft schon.	1.4.0   /   Tomorrow’s build is already underway.
-1.7.0   /   Der Build von morgen läuft schon.	1.7.0 / The build of tomorrow is already running.
+1.9.0   /   Der Build von morgen läuft schon.	1.9.0 / The build of tomorrow is already running.
 10 Briefe	10 letters
 10 Niederlagen überstehen	10 defeats survived
 10 Wellen überleben	10 waves survived
@@ -2145,7 +2145,7 @@ Dämmerung	Twilight
 E Alle Biografien als CSV	E All biographies as CSV
 E CSV	E CS
 E-POST   /   1.4.0	E-POST / 1.4.0
-E-POST   /   1.7.0	E-POST / 1.7.0
+E-POST   /   1.9.0	E-POST / 1.9.0
 E-POST   /   ONLINE	E-POST / ONLINE
 E-POST CHAOS	POST CHAOS
 E-POST CHAOS - Feierabend oder Eskalation!	E-POST CHAOS - evening or escalation!
@@ -7449,7 +7449,7 @@ Vorrat	Stocks
 Vorratskammer	Store chamber
 Vorschau	Preview
 Vorschau 1.4.0	Preview 1.4.0
-Vorschau 1.7.0	Preview 1.7.0
+Vorschau 1.9.0	Preview 1.9.0
 Vorschlag	Proposal
 Vorschlag   /	Proposal   /
 Vorschuss	Advances

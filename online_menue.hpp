@@ -74,8 +74,51 @@ void activate(){
     if(focus==1){focus=2;return;}
     join();
 }
+string krText(const string& s){return language::translate(s);}
+string connectionLabel(const Link& x){
+    auto s=internet::net.stats(x.peerId);
+    return (x.id<0?"TLS":("P"+to_string(x.id+1)))+string("   ")+s.path+"   "+to_string(s.rtt)+" ms";
+}
+bool krKey(SDL_Keycode k){
+    using namespace internet;
+    if(active&&host()&&(k==SDLK_C||k==SDLK_K)){
+        auto value=net.invite();
+        if(value.empty())info("Verbindung wird aufgebaut …");
+        else if(SDL_SetClipboardText(value.c_str()))info("Einladung kopiert");
+        return true;
+    }
+    if(active&&k==SDLK_F)return true;
+    if(state!=Off)return false;
+    bool paste=k==SDLK_V&&(SDL_GetModState()&SDL_KMOD_CTRL);
+    if(k==SDLK_I||paste){
+        char* text=SDL_GetClipboardText();string raw=text?text:"";SDL_free(text);
+        if(k==SDLK_I){
+            if(raw.size()>260||raw.find(':')==string::npos||raw.find_first_not_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-.:[]")!=string::npos){
+                message="Brokeradresse mit Port kopieren und I drücken.";return true;
+            }
+            broker=raw;creating=review=true;ticket.clear();message.clear();return true;
+        }
+        if(raw.starts_with("KRVN")||raw.starts_with("EPOSTV")){
+            if(!inspect(raw)){end(false);message="Ungültige Einladung oder falsche Version.";}
+            else message.clear();
+            return true;
+        }
+    }
+    if(!review)return false;
+    if(k==SDLK_R){
+        if(creating||!net.parse(ticket).relayOnly)relayOnly=!relayOnly;
+    }else if(k==SDLK_Z&&!creating)watchOnly=!watchOnly;
+    else if(k==SDLK_ESCAPE||k==SDLK_F5)end(false);
+    else if(k==SDLK_RETURN||k==SDLK_KP_ENTER){
+        if(creating)startHost(false,"",true);
+        else join(false,true);
+    }
+    return true;
+}
 void key(SDL_Keycode k){
     if(retryAt||transfer.due){if(k==SDLK_ESCAPE||k==SDLK_F5){leave();panel=false;}return;}
+    if(k==SDLK_V&&(SDL_GetModState()&SDL_KMOD_CTRL)&&pane!=Pane::Connection)return;
+    if(pane==Pane::Connection&&krKey(k))return;
     if(k==SDLK_D){if(pane==Pane::Office)closeExtras();else office();return;}
     if(pane!=Pane::Connection){extrasKey(k);return;}
     if(k==SDLK_SPACE||k==SDLK_L){extras();return;}
@@ -130,6 +173,14 @@ void key(SDL_Keycode k){
 void mouse(float x,float y){
     if(y<95&&x>1030){key(SDLK_ESCAPE);return;}
     if(retryAt||transfer.due)return;
+    if(internet::review){
+        if(y>=360&&y<420)key(SDLK_R);
+        if(y>=420&&y<461)key(SDLK_Z);
+        if(y>=465&&y<532)key(SDLK_RETURN);
+        return;
+    }
+    if(pane==Pane::Connection&&state==Off&&x>118&&x<576&&y>=368&&y<432){key(SDLK_I);return;}
+    if(internet::active&&host()&&pane==Pane::Connection&&y>=171&&y<265){key(SDLK_C);return;}
     if(x>=545&&x<790&&y>=28&&y<=72){key(SDLK_D);return;}
     if(pane!=Pane::Connection){extrasMouse(x,y);return;}
     if(y>=620&&y<661&&x>=80&&x<1200){
@@ -171,14 +222,28 @@ void draw(){
     if(pane==Pane::Office){drawOffice();return;}
     if(pane==Pane::Directory){drawDirectory();return;}
     if(pane==Pane::Roster){drawRoster();return;}
+    if(internet::review){
+        label(internet::creating?"Internetraum erstellen":"Raum beitreten",640,123,46,gold,1,0,1000);
+        box(110,178,1060,380,0x303451);
+        label("Broker prüfen und mit Enter bestätigen",640,214,24,milk,1,0,970);
+        label(internet::broker,640,259,30,gold,1,0,964,false);
+        label("Der Broker sieht deine IP-Adresse.",640,307,18,pale,1,0,975);
+        label("Bei Direktverbindungen sehen Host und Gast ihre IP-Adressen.",640,335,19,pale,1,0,975);
+        stripe(338,364,598,47,ink);
+        label("R   "+krText("Nur Relay")+"   /   "+krText(internet::relayOnly?"Ein":"Aus"),640,387,23,gold,1,0,577,false);
+        if(!internet::creating)label("Z   "+krText(watchOnly?"Zuschauen":"Mitspielen"),640,440,20,milk,1,0,740,false);
+        stripe(338,469,598,58,red);
+        label("ENTER   "+krText(internet::creating?"Internetraum erstellen":"Raum beitreten"),640,497,23,milk,1,0,560,false);
+        label(message,640,590,19,gold,1,0,1080);return;
+    }
     label(host()?(listed?"DEIN RAUM   /   OFFEN":"DEIN RAUM"):state==Guest?"VERBUNDEN":"ONLINE-SCHICHT",640,99,59,milk);
     if(state==Off){
         box(91,171,518,358,0x303451);box(643,171,544,358,0x303451);
         label("Raum eröffnen",350,222,31,gold,1);
         stripe(152,285,387,61,focus==0?gold:0x444966);
         label("H   Auf diesem PC hosten",350,314,22,focus==0?ink:milk,1);
-        label("Der Host bestimmt Modus und Arena.",350,393,19,milk,1);
-        label("4er-Schicht oder 8er-Großkampf.",350,431,18,pale,1);
+        stripe(152,369,387,58,0x444966);
+        label("I   "+krText("Internetraum erstellen"),350,397,21,milk,1,0,364,false);
         label("Strg + V   Einladung einfügen",350,465,18,pale,1);
         label("B   Beitreten",915,209,27,gold,1);
         for(int i=1;i<=2;i++){
@@ -188,23 +253,39 @@ void draw(){
             label(i==1?"IPv4":"Code",746,y+29,20,pale,1);
             string s=i==1?address:code;
             if(focus==i&&int(t*2)%2)s+="_";
-            label(s.empty()?(i==1?"Adresse des Hosts":"8 Ziffern"):s,959,y+29,23,s.empty()?pale:milk,1);
+            label(s.empty()?(i==1?"Adresse des Hosts":"8 Ziffern"):s,959,y+29,23,s.empty()?pale:milk,1,0,290,s.empty());
         }
         stripe(705,432,412,60,focus==3?gold:red);label("VERBINDEN",916,461,24,focus==3?ink:milk,1);
     }else{
         box(149,171,982,368,0x303451);
-        label(host()?"C   Einladung kopieren    /    K   Relay-Einladung    /    →   Adresse wechseln":address,640,197,20,pale,1);
-        label(host()?(addresses.empty()?localIPs:addresses[chosenIP]):viewer?"TRIBÜNE":state==Guest?"DEIN PLATZ   P"+to_string(playerIndex()+1):"Verbindung wird aufgebaut …",640,235,30,milk,1,0,916);
+        if(internet::active){
+            label(host()?"C   "+krText("Einladung kopieren"):krText("Privater Internetraum"),640,198,23,gold,1,0,906,false);
+            label(internet::broker,640,243,21,pale,1,0,917,false);
+            if(!internet::ready||(!host()&&!server.secure))label("Verbindung wird aufgebaut …",640,304,23,milk,1);
+            else if(host()){
+                vector<string> links;
+                for(auto& peer:peers)if(peer.valid())links.push_back(connectionLabel(peer));
+                if(links.empty())label(internet::net.parse(internet::net.invite()).code,640,305,28,gold,1,0,820,false);
+                else{
+                    int pageCount=(int(links.size())+5)/6,first=int(SDL_GetTicks()/4000%pageCount)*6;
+                    for(int i=first;i<first+6&&i<int(links.size());i++)
+                        label(links[i],415+450*((i-first)%2),284+31*((i-first)/2),18,milk,1,0,416,false);
+                }
+            }else label(connectionLabel(server),640,305,22,gold,1,0,917,false);
+        }else{
+        label(host()?"C   Einladung kopieren    /    K   Relay-Einladung    /    →   Adresse wechseln":address,640,197,20,pale,1,0,1160,host());
+        label(host()?(addresses.empty()?localIPs:addresses[chosenIP]):viewer?"TRIBÜNE":state==Guest?"DEIN PLATZ   P"+to_string(playerIndex()+1):"Verbindung wird aufgebaut …",640,235,30,milk,1,0,916,!host()||addresses.empty());
         if(host()){
-            stripe(388,267,493,50,ink);label("CODE    "+code,641,291,32,gold,1);
-            label(roomPin,640,343,17,milk,1,0,939);
+            stripe(388,267,493,50,ink);label(language::translate("CODE")+"    "+code,641,291,32,gold,1,0,465,false);
+            label(roomPin,640,343,17,milk,1,0,939,false);
         }else if(state==Connecting&&!comparePin.empty()){
             label("SHA-256   /   Host über einen zweiten Kanal fragen",640,303,22,gold,1);
-            label(comparePin,640,365,19,milk,1,0,943);
+            label(comparePin,640,365,19,milk,1,0,943,false);
             label("Nur bei identischer Anzeige J drücken. Esc bricht ab.",640,420,19,gold,1);
         }else if(state==Guest){
             label(watching()?"Du schaust zu":"Du spielst mit Tastatur 1 oder Pad 1",640,286,23,gold,1);
             label(viewer?"Tab im Kampf   /   Kamera wechseln   •   D   /   Tribünenchat":"Im Schichtplan mit ↑ und ↓ deine Figur wählen. Der Host startet.",640,337,18,milk,1);
+        }
         }
         if(inRoom()&&!viewer)roomAudio();
         if(viewer){
@@ -224,9 +305,10 @@ void draw(){
         optionTile(2,3,620,"F    Adresse speichern");
     }else if(inRoom()){
         optionTile(0,host()?1:2,620,"L    Raum, Team & Abstimmung",true);
-        if(!host())optionTile(1,2,620,"F    Adresse speichern");
+        if(!host()&&!internet::active)optionTile(1,2,620,"F    Adresse speichern");
     }
     bool feedback=inRoom()&&t<until&&!notice.empty();
+    if(internet::active&&!feedback){label(internet::relayOnly?"Nur Relay":"Bei Direktverbindungen sehen Host und Gast ihre IP-Adressen.",640,687,17,pale,1,0,1100);return;}
     label(feedback?notice:"TLS 1.3   /   TCP 47931   •   D   Profil, Passwort und Vermittlung   •   Einladung privat teilen",640,687,17,feedback?gold:pale,1,0,1100);
 }
 }

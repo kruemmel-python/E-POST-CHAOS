@@ -4,10 +4,37 @@
 
 <p align="center">
   <strong>Plattformkampf für vier Personen · Großkampf für bis zu acht PCs</strong><br>
-  Windows x64 · 1.7.0 · Deutsch &amp; Englisch · Lokal &amp; online
+  Windows x64 · 1.9.0 · 20 Sprachvarianten · Lokal &amp; online
 </p>
 
-## Version 1.7.0 · Mittwoch – Die Firma lebt. Leider.
+## 1.9.0 · Private Interneträume mit KR Virtual Network
+
+**[Windows-Spiel herunterladen](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.9.0/EPostChaos-1.9.0-Windows-x64.zip)** · Entpacke die ZIP vollständig und starte **EPostChaos.exe**. Im Kampftutorial kannst du zuerst Tastatur und Controller anpassen. Mit **F8** öffnest du die Anleitung.
+
+Spielt über einen eigenen [KRVN-Broker](KRVN/README.md) zusammen oder erkundet die Firma. An allen 100 Stationen gibt es bei **Enter** oder einem Klick eine Rückmeldung oder einen Bereichswechsel. In der alten Konzernzentrale lohnt sich die Nachtschicht. Der Tresor zahlt von 00:00 bis 05:59 Uhr 50 €.
+
+### Downloads für 1.9.0
+
+| Download | Größe in Byte |
+|---|---:|
+| [Spiel für Windows x64 · alle Handbücher inklusive](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.9.0/EPostChaos-1.9.0-Windows-x64.zip) | 1.406.643.332 |
+| [Developer-ZIP · bereinigtes KR-Projekt](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.9.0/EPostChaos-1.9.0-Developer.zip) | 84.747.252 |
+| [Alle 20 Handbücher · PDF und Text](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.9.0/EPostChaos-1.9.0-Handbuecher.zip) | 1.357.099.015 |
+| [Deutsches Handbuch · 704 Seiten](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.9.0/Spielanleitung.pdf) | 65.638.899 |
+| [Deutsches Handbuch · Text](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.9.0/Spielanleitung.txt) | 186.327 |
+| [Linux x64 · KRVN-Broker und Beispielclient](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.9.0/KRVN-1.0-Linux-x64.zip) | 12.665.639 |
+| [Windows x64 · KRVN-Broker und Beispielclient](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.9.0/KRVN-1.0-Windows-x64.zip) | 11.438.403 |
+| [KRVN · Quellcode](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.9.0/KRVN-1.0-Source.zip) | 55.518 |
+| [KRVN · Prüfberichte](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.9.0/KRVN-1.0-Pruefbericht.zip) | 111.723 |
+| [SHA-256-Prüfsummen](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.9.0/SHA256SUMS.txt) | 823 |
+
+Das **Linux-Paket** enthält die Netzwerkprogramme für einen eigenen Server und Verbindungstests. Das grafische Spiel gibt es für Windows x64. Das separate Handbuchpaket brauchst du nur, wenn du die Anleitungen ohne das Spiel herunterladen möchtest.
+
+[Release 1.9.0](https://github.com/kruemmel-python/E-POST-CHAOS/releases/tag/v1.9.0) · [Sprachen und Handbücher](docs/Sprachen180.md) · [Spieladapter](krvn_adapter/README.md) · [Prüfbericht und Grenzen](docs/Abnahme190.md)
+
+Bei der Abnahme bestanden Spielbuild und frische Installation jeweils 981 Prüfungen. Die Netzwerkversuche liefen lokal, einschließlich Linux unter WSL. Tests über getrennte Internetanschlüsse und beim Wechsel echter WLAN-Netze stehen noch aus.
+
+## Mittwoch – Die Firma lebt. Leider.
 
 **Mittwoch starten** · Im Hauptmenü mit **N**, **LB** oder per Klick öffnen. Der [Schnelleinstieg](docs/Mittwoch170.md) und die [Spielanleitung ab Seite 676](Spielanleitung.pdf#page=676) erklären die Bedienung.
 
@@ -18,24 +45,7 @@
 
 ![Firmenstadt mit Kameraregie](docs/images/stadt170.png)
 
-### Downloads für 1.7.0
-
-Entpacke die Windows-ZIP vollständig und starte **EPostChaos.exe**. F8 öffnet das Handbuch. Die Developer-ZIP enthält das KR-Projekt für einen eigenen Build.
-
-| Download | Größe | Byte |
-|---|---:|---:|
-| [Spiel für Windows x64](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.7.0/EPostChaos-1.7.0-Windows-x64.zip) | 73,34 MiB | 76.900.191 |
-| [Developer-ZIP mit KR-Projekt](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.7.0/EPostChaos-1.7.0-Developer.zip) | 8,41 MiB | 8.817.622 |
-| [Spielanleitung als PDF · 698 Seiten](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.7.0/Spielanleitung.pdf) | 76,37 MiB | 80.080.808 |
-| [Spielanleitung als Text](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.7.0/Spielanleitung.txt) | 179,00 KiB | 183.296 |
-| [Prüfnachweise](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.7.0/EPostChaos-1.7.0-Pruefnachweise.zip) | 302,35 KiB | 309.609 |
-| [SHA-256-Prüfsummen](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.7.0/SHA256SUMS.txt) | 473 B | 473 |
-
-[Release 1.7.0](https://github.com/kruemmel-python/E-POST-CHAOS/releases/tag/v1.7.0) · [Mehrspieler & Headset](docs/Mehrspieler.md) · [Prüfstand](Labor/README.md)
-
-**Abnahme 1.7.0** · 974 integrierte Prüfungen je Buildvariante, zwei vollständige Ligasaisons und ein KI-Durchlauf über alle 60 Kapitel. [Prüfumfang und Grenzen](docs/Abnahme170.md) · [Lizenzen der Bürogeräusche](assets/Buero-Lizenzen.md)
-
-[100 Figuren](docs/Figuren150.md) · [100 Spielmodi](docs/Modi150.md) · [Neurozentrum](docs/Leben150.md) · [Spielnetz](docs/Mehrspieler.md) · [Anleitung 1.7.0](Spielanleitung.pdf) · [Prüfbericht](docs/Abnahme170.md)
+[100 Figuren](docs/Figuren150.md) · [100 Spielmodi](docs/Modi150.md) · [Neurozentrum](docs/Leben150.md) · [Spielnetz](docs/Mehrspieler.md) · [Anleitung 1.9.0](Spielanleitung.pdf) · [Prüfbericht](docs/Abnahme190.md)
 
 Kaffee-Klaus setzt zum Koffein-Sprint an. Kerstins Brief trifft dich ein zweites Mal auf dem Rückweg. Und während du noch überlegst, wer den Papierstau behebt, wechselt das Förderband die Richtung.
 
@@ -90,7 +100,7 @@ Zwei Millionen Euro auf dem Konto und keine Bohne im Automaten? Drücke in **Fir
 | Übung auswählen | F5 | RB |
 | Aufbaukurs starten | F6 | Linken Stick drücken |
 
-[Zum bebilderten Kampftutorial ab Seite 643](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.7.0/Spielanleitung.pdf#page=643) · [Textfassung](Spielanleitung.txt)
+[Zum bebilderten Kampftutorial ab Seite 643](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.9.0/Spielanleitung.pdf#page=643) · [Textfassung](Spielanleitung.txt)
 
 **Prüfstand 1.6.0** · Das aktualisierte Windows-Paket und der Build aus dem Entwicklerprojekt bestanden jeweils 965 integrierte Prüfungen. Dazu kamen 538 Tests der Kampfmechanik und 3.711 Großkampfprüfungen. Umfang und Grenzen stehen im [Prüfbericht](docs/Kampf-und-Zugaenglichkeit.md).
 
@@ -293,9 +303,11 @@ Die [20 neuen Modi](docs/Modi150.md) reichen von „Feierabend-Royale“ bis „
 ## Online spielen und sprechen
 
 > [!IMPORTANT]
-> Spiel und Sprachchat verwenden TLS 1.3. Teile Einladungen nur über einen vertrauten Kanal. Spielt mit vertrauten Personen im lokalen Netz oder über ein gemeinsames privates VPN.
+> Teile Einladungen nur über einen vertrauten Kanal. Der Broker sieht die Quelladressen immer. Bei Direktverbindungen können Host und Gast ihre IP-Adressen sehen. **Nur Relay** ist voreingestellt.
 
-Ein Host und bis zu drei Gäste spielen ohne Konto. Für den Großkampf öffnet der Host nach dem Raumstart mit **D → 8** acht Plätze und startet nach dem Beitritt mit **8**. Die Acht-Personen-Runde kann auf einem Spieler-PC oder dedizierten Server laufen. Für private Gruppen ist ein [eigenes Relay](docs/Mehrspieler.md#optionales-relay-für-private-gruppen) optional. Verwendet dieselbe Spielversion. Der Host muss über IPv4 und TCP-Port `47931` erreichbar sein.
+**Privater Internetraum** · Richtet einen [eigenen Broker](KRVN/docs/Broker.md) ein. Es gibt keinen öffentlichen Standardbroker. Kopiere als Host die Brokeradresse mit Port und drücke unter **Online spielen** die Taste **I**. Prüfe die Adresse, bestätige mit **Enter** und kopiere die Einladung mit **C**. Gäste fügen sie mit **Strg+V** ein und prüfen den Broker vor dem Bestätigen. [Anleitung ab Seite 699](Spielanleitung.pdf#page=699)
+
+**LAN oder privates VPN** · Ein Host und bis zu drei Gäste spielen ohne Konto. Für den Großkampf öffnet der Host nach dem Raumstart mit **D → 8** acht Plätze und startet nach dem Beitritt mit **8**. Die Acht-Personen-Runde kann auf einem Spieler-PC oder dedizierten Server laufen. Für private Gruppen ist ein [eigenes Relay](docs/Mehrspieler.md#optionales-relay-für-private-gruppen) optional. Verwendet dieselbe Spielversion. Der Host muss über IPv4 und TCP-Port `47931` erreichbar sein.
 
 - **Raum eröffnen** – Freie Gastplätze auf **Aus** oder **Computer** stellen. Im Schichtplan <kbd>F5</kbd>, dann <kbd>H</kbd> drücken. Mit → die IPv4-Adresse wählen und mit **C** die Einladung kopieren.
 - **Beitreten** – <kbd>F5</kbd>, dann <kbd>Strg + V</kbd>. Ziel prüfen und mit Enter bestätigen. Manuell mit B, Adresse und Code den Fingerabdruck separat vergleichen.
@@ -305,14 +317,14 @@ Bei Solo-Einsätzen, Firmenpokal und reinen Computerpartien schauen die Gäste z
 
 ## Handbuch und Entwicklung
 
-**[Developer-ZIP 1.7.0 herunterladen](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.7.0/EPostChaos-1.7.0-Developer.zip)** · [Dateigrößen und Prüfsummen](#downloads-für-170)
+**[Developer-ZIP 1.9.0 herunterladen](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.9.0/EPostChaos-1.9.0-Developer.zip)** · [Dateigrößen und Prüfsummen](#downloads-für-190)
 
 Das bereinigte Quellpaket enthält das KR-Projekt, TATARUS, die Serverquellen, die Musikbank und den Handbuchgenerator. Entpacke die ZIP und öffne `EPostChaos/EPostChaos.krproject` in der KR Compiler IDE. Die beiliegende `README.md` erklärt die Voraussetzungen und den ersten Build.
 
-SHA-256 der Developer-ZIP · `3446f4ffd233da1ea3b1f6dccc030d5191a70cc9d60bb8eb152889b2ff6bbd4b`
+SHA-256 der Developer-ZIP · `4e26f2d09825e6a366651beff95acc621049a05e28008fe299f33fbf9152996b`
 
-- **[Bebildertes Handbuch](Spielanleitung.pdf)** · 698 Seiten mit [Mittwoch](Spielanleitung.pdf#page=676), [Kampftutorial](Spielanleitung.pdf#page=643), [Wegweiser](Spielanleitung.pdf#page=355), [Sportarten](Spielanleitung.pdf#page=356), [100 Personalakten](Spielanleitung.pdf#page=436) und Registern für alle Modi, Arenen und Campusorte. Im Spiel öffnest du es mit <kbd>F8</kbd>. Eine [Textfassung](Spielanleitung.txt) liegt ebenfalls bei.
-- **[Projekt bauen und testen](docs/Entwicklung.md)** · KR Compiler IDE, C++20, Rust und SDL3. Der Leitfaden beschreibt den Windows-Build, die Tests und die Erzeugung des Handbuchs.
+- **[Bebildertes Handbuch](Spielanleitung.pdf)** · 704 Seiten mit [Mittwoch](Spielanleitung.pdf#page=676), [Kampftutorial](Spielanleitung.pdf#page=643), [Wegweiser](Spielanleitung.pdf#page=355), [Sportarten](Spielanleitung.pdf#page=356), [100 Personalakten](Spielanleitung.pdf#page=436) und Registern für alle Modi, Arenen und Campusorte. Im Spiel öffnest du es mit <kbd>F8</kbd>. Eine [Textfassung](Spielanleitung.txt) liegt ebenfalls bei.
+- **[Projekt bauen und testen](docs/Entwicklung.md)** · KR Compiler IDE, C++20, Rust, Go und SDL3. Der Leitfaden beschreibt den Windows-Build, die Tests und die Erzeugung des Handbuchs.
 
 ## Entwickler
 
@@ -325,3 +337,5 @@ Unter <kbd>F7</kbd> → **Forschung** stellt Ralf [TATARUS](https://github.com/K
 Für den Spielcode ist in diesem Projekt keine eigene Lizenz angegeben. Für den TLS-Baustein gilt die [OpenSSL-Lizenz](OpenSSL-Lizenz.txt). SDL3 lädt [GNU libiconv](libiconv-Lizenz.txt) aus dem Spielordner. Die [Lizenz von SDL3](SDL3-Lizenz.txt) liegt dem Windows-Paket bei.
 
 Die [Musikaufnahmen](assets/Orchester.json) sind in [Keyboardia](https://github.com/adewale/keyboardia/blob/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/LICENSE.md) als CC0 ausgewiesen. Für jede Aufnahme sind das ursprüngliche Projekt, die Quelle und die SHA-256-Prüfsummen aufgeführt.
+
+Für die [i18Token-Engine](Lokalisierung/i18Token/LICENSE) gilt die GNU AGPL v3.

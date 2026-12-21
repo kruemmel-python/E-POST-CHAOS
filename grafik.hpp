@@ -87,39 +87,11 @@ void clearText(){
     for(auto& entry:cache) SDL_DestroyTexture(entry.second.tex);
     cache.clear();
 }
-Glyph makeText(const string& s,int size,int face){
-    int count=MultiByteToWideChar(CP_UTF8,0,s.c_str(),-1,nullptr,0);
-    std::wstring ws(count,0);
-    MultiByteToWideChar(CP_UTF8,0,s.c_str(),-1,ws.data(),count);
-    HDC dc=CreateCompatibleDC(nullptr);
-    auto font=CreateFontW(-size*2,0,0,0,face?900:400,face==2,0,0,DEFAULT_CHARSET,0,0,
-        ANTIALIASED_QUALITY,0,face?L"Segoe UI":L"Impact");
-    auto oldF=SelectObject(dc,font);
-    SIZE sz{};
-    GetTextExtentPoint32W(dc,ws.c_str(),count-1,&sz);
-    int w=sz.cx+size,h=sz.cy+4;
-    BITMAPINFO bi{};
-    bi.bmiHeader={sizeof(BITMAPINFOHEADER),w,-h,1,32,BI_RGB,0,0,0,0,0};
-    void* bits=nullptr;
-    auto bmp=CreateDIBSection(dc,&bi,DIB_RGB_COLORS,&bits,nullptr,0);
-    auto oldB=SelectObject(dc,bmp);
-    SetBkColor(dc,0); SetTextColor(dc,0xffffff);
-    TextOutW(dc,size/2,2,ws.c_str(),count-1); GdiFlush();
-    auto px=static_cast<unsigned*>(bits);
-    for(int i=0;i<w*h;i++) px[i]=0x00ffffff|((px[i]&255)<<24);
-    auto tex=SDL_CreateTexture(r,SDL_PIXELFORMAT_ARGB8888,SDL_TEXTUREACCESS_STATIC,w,h);
-    SDL_UpdateTexture(tex,nullptr,bits,w*4);
-    SDL_SetTextureBlendMode(tex,SDL_BLENDMODE_BLEND);
-    SelectObject(dc,oldB); SelectObject(dc,oldF);
-    DeleteObject(bmp); DeleteObject(font); DeleteDC(dc);
-    return {tex,w,h};
-}
 #include "lexikon.hpp"
 #include <sstream>
 namespace language {
-bool english=false;
-string translate(const string& s){
-    if(!english||s.empty())return s;
+string legacyEnglish(const string& s){
+    if(s.empty())return s;
     static const auto dict=[]{
         std::unordered_map<string,string> table;
         std::istringstream input(glossary);string line;
@@ -145,15 +117,47 @@ string translate(const string& s){
     return result;
 }
 }
+#include "sprache180.hpp"
+Glyph makeText(const string& s,int size,int face){
+    int count=MultiByteToWideChar(CP_UTF8,0,s.c_str(),-1,nullptr,0);
+    std::wstring ws(count,0);
+    MultiByteToWideChar(CP_UTF8,0,s.c_str(),-1,ws.data(),count);
+    HDC dc=CreateCompatibleDC(nullptr);
+    auto font=CreateFontW(-size*2,0,0,0,face?900:400,face==2,0,0,DEFAULT_CHARSET,0,0,
+        ANTIALIASED_QUALITY,0,language::fontFor(ws,face));
+    auto oldF=SelectObject(dc,font);
+    SIZE sz{};
+    GetTextExtentPoint32W(dc,ws.c_str(),count-1,&sz);
+    int w=sz.cx+size,h=sz.cy+4;
+    BITMAPINFO bi{};
+    bi.bmiHeader={sizeof(BITMAPINFOHEADER),w,-h,1,32,BI_RGB,0,0,0,0,0};
+    void* bits=nullptr;
+    auto bmp=CreateDIBSection(dc,&bi,DIB_RGB_COLORS,&bits,nullptr,0);
+    auto oldB=SelectObject(dc,bmp);
+    SetBkColor(dc,0); SetTextColor(dc,0xffffff);
+    if(language::localeIndex()==19)SetTextAlign(dc,TA_RTLREADING);
+    TextOutW(dc,size/2,2,ws.c_str(),count-1); GdiFlush();
+    auto px=static_cast<unsigned*>(bits);
+    for(int i=0;i<w*h;i++) px[i]=0x00ffffff|((px[i]&255)<<24);
+    auto tex=SDL_CreateTexture(r,SDL_PIXELFORMAT_ARGB8888,SDL_TEXTUREACCESS_STATIC,w,h);
+    SDL_UpdateTexture(tex,nullptr,bits,w*4);
+    SDL_SetTextureBlendMode(tex,SDL_BLENDMODE_BLEND);
+    SelectObject(dc,oldB); SelectObject(dc,oldF);
+    DeleteObject(bmp); DeleteObject(font); DeleteDC(dc);
+    return {tex,w,h};
+}
 int typeScale=0;
 void label(string s,float x,float y,int size,C color=milk,int face=0,float angle=0,float maxWidth=1280,bool translateText=true){
     if(s.empty()) return;
-    if(translateText&&language::english)s=language::translate(s);
+    string original;
+    if(language::inspect)original=s;
+    if(translateText)s=language::moneyText(language::translate(s),language::localeIndex());
     if(size<25)size+=typeScale;
     flush();
-    auto key=to_string(size)+":"+to_string(face)+s;
+    auto key=to_string(language::localeIndex())+":"+to_string(size)+":"+to_string(face)+s;
     if(!cache.count(key)) cache[key]=makeText(s,size,face);
     auto g=cache.at(key);
+    if(language::inspect&&translateText)language::inspect(original,s,x,y,(g.w-size)*.5f,maxWidth,size);
     float w=min(g.w*.5f,maxWidth+size*.5f),h=g.h*.5f;
     SDL_FRect dst{x-w*.5f,y-h*.5f,w,h};
     SDL_SetTextureColorMod(g.tex,color>>16,(color>>8)&255,color&255);

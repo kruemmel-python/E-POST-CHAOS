@@ -8,6 +8,7 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 
 import Server
+import Sprachen
 
 
 def labels(core, group):
@@ -29,7 +30,7 @@ class Console:
         self.closing = False
         self.room = self.task = None
         self.members = {}
-        root.title("E-POST CHAOS   /   Serververwaltung")
+        self.tr = Sprachen.Text(Sprachen.system())
         root.minsize(750, 590)
         root.protocol("WM_DELETE_WINDOW", self.close)
         panel = ttk.Frame(root, padding=18)
@@ -37,11 +38,13 @@ class Console:
         panel.columnconfigure(1, weight=1)
         panel.columnconfigure(3, weight=1)
         panel.rowconfigure(8, weight=1)
-        self.status = tk.StringVar(value="Lokal  ·  Server gestoppt")
+        self.status = tk.StringVar()
+        self.status_key = "Lokal  ·  Server gestoppt"
         ttk.Label(panel, text="E-POST CHAOS    /    Spielserver", font=("Segoe UI", 18, "bold")).grid(
-            row=0, column=0, columnspan=4, sticky="w", pady=(0, 10))
+            row=0, column=0, columnspan=3, sticky="w", pady=(0, 10))
         core = Server.Core(Server.HERE / Server.NAME)
         self.fields = {}
+        self.option_labels = {}
         settings = [
             ("modus", "Spielmodus", labels(core, 0), 0), ("arena", "Arena", labels(core, 1), 0),
             ("ki", "KI", labels(core, 2), 1), ("minimum", "Mindestbesetzung", range(1, 9), 1),
@@ -54,6 +57,8 @@ class Console:
             combo.current(start if i < 3 else list(values).index(start))
             combo.grid(row=row, column=col + 1, sticky="ew", padx=(0, 14))
             self.fields[name] = combo
+            if i < 3:
+                self.option_labels[name] = values
         self.address = tk.StringVar(value="127.0.0.1")
         ttk.Label(panel, text="Lokale IPv4").grid(row=5, column=0, sticky="w")
         self.bind = ttk.Entry(panel, textvariable=self.address)
@@ -71,7 +76,8 @@ class Console:
         ttk.Label(panel, textvariable=self.status, font=("Segoe UI", 11, "bold")).grid(
             row=7, column=0, columnspan=4, sticky="w", pady=6)
         self.table = ttk.Treeview(panel, show="headings", columns=("slot","name","ping","status","voice"), height=8)
-        for key, title in zip(self.table["columns"], ["Platz","Name","Ping","Bereitschaft","Sprachchat"]):
+        self.column_titles = ["Platz","Name","Ping","Bereitschaft","Sprachchat"]
+        for key, title in zip(self.table["columns"], self.column_titles):
             self.table.heading(key, text=title)
             self.table.column(key, width=145 if key=="name" else 115)
         self.table.grid(row=8, column=0, columnspan=4, sticky="nsew")
@@ -84,6 +90,39 @@ class Console:
         self.start_button.pack(side="left", padx=(0, 12))
         for label, fn in (("Einladung kopieren",self.copy),("Stumm / Ton", self.mute),("Platz trennen",self.disconnect)):
             ttk.Button(actions, text=label, command=fn).pack(side="left", padx=(0, 12))
+
+        self.texts = {}
+        for group in (panel, strip, actions):
+            for widget in group.winfo_children():
+                if widget is self.start_button or not isinstance(widget, (ttk.Label,ttk.Checkbutton,ttk.Button)):
+                    continue
+                if not isinstance(widget, ttk.Label) or not widget.cget("textvariable"):
+                    self.texts[widget] = widget.cget("text")
+        self.languages = ttk.Combobox(panel, values=list(Sprachen.NAMES.values()), width=23, state="readonly")
+        self.languages.current(list(Sprachen.NAMES).index(self.tr.tag))
+        self.languages.grid(row=0, column=3, sticky="e", padx=(0,14), pady=(0,10))
+        self.languages.bind("<<ComboboxSelected>>", self.localize)
+        self.localize()
+
+    def status_message(self, text):
+        self.status_key = text
+        self.status.set(self.tr(text))
+
+    def localize(self, event=None):
+        self.tr = tr = Sprachen.Text(list(Sprachen.NAMES)[self.languages.current()])
+        self.root.title(tr("E-POST CHAOS   /   Serververwaltung"))
+        for widget, title in self.texts.items():
+            widget.configure(text=tr(title))
+        for key, title in zip(self.table["columns"], self.column_titles):
+            self.table.heading(key, text=tr(title))
+        for name, labels_de in self.option_labels.items():
+            box = self.fields[name]
+            previous = box.current()
+            box.configure(values=[label[:5]+tr(label[5:]) for label in labels_de])
+            box.current(previous)
+        self.start_button.configure(text=tr("Stoppen" if self.task else "Starten"))
+        self.status_message(self.status_key)
+        self.refresh()
 
     def close(self):
         self.closing = True
@@ -106,12 +145,12 @@ class Console:
             if args.bind.is_multicast or not int(args.bind):
                 raise ValueError("Bitte eine einzelne lokale Adresse verwenden.")
         except ValueError as exc:
-            self.status.set(str(exc))
+            self.status_message("Ungültige IPv4-Adresse" if isinstance(exc, ipaddress.AddressValueError) else str(exc))
             return
         args.einladung = self.folder / "Einladung.txt"
-        self.status.set("Server startet …")
+        self.status_message("Server startet …")
         self.task = asyncio.create_task(Server.serve(args, self.ready))
-        self.start_button.configure(text="Stoppen")
+        self.start_button.configure(text=self.tr("Stoppen"))
         for control in [*self.fields.values(), self.bind, *(box for _, box in self.flags.values())]:
             control.configure(state="disabled")
 
@@ -146,8 +185,10 @@ class Console:
         if self.task and self.task.done():
             error = None if self.task.cancelled() else self.task.exception()
             self.room = self.task = None
-            self.start_button.configure(text="Starten")
-            self.status.set(f"Start oder Betrieb fehlgeschlagen  ·  {error}" if error else "Server gestoppt")
+            self.start_button.configure(text=self.tr("Starten"))
+            self.status_message("Start oder Betrieb fehlgeschlagen" if error else "Server gestoppt")
+            if error:
+                self.status.set(self.status.get()+"  ·  "+self.tr(str(error)))
             self.bind.configure(state="normal")
             for control in self.fields.values():
                 control.configure(state="readonly")
@@ -158,8 +199,8 @@ class Console:
             room = self.room
             phase = {0:"Lobby",1:"Im Spiel",3:"Ergebnis"}.get(room.phase, "Aktiv")
             count = sum(i in room.players for i in room.peers)
-            self.status.set(f"{phase}   ·   {count}/{len(room.players)} Spieler   ·   "
-                            f"{len(room.peers)-count}/{room.args.zuschauer} Zuschauer   ·   {room.args.bind}")
+            self.status.set(f"{self.tr(phase)}   ·   {count}/{len(room.players)} {self.tr('Spieler')}   ·   "
+                            f"{len(room.peers)-count}/{room.args.zuschauer} {self.tr('Zuschauer')}   ·   {room.args.bind}")
             for idx in Server.WORLD:
                 peer = room.peers.get(idx)
                 if not peer:
@@ -168,7 +209,7 @@ class Console:
                 current[key] = peer
                 slot = f"P{Server.MASS.index(idx)+1}" if idx in Server.MASS else f"T{Server.WATCHERS.index(idx)+1}"
                 values = (slot,peer.nick.decode("utf8", "replace"),f"{peer.ping} ms" if peer.ping else "–",
-                          "Bereit" if peer.ready else "–", "Stumm" if peer.muted else "An")
+                          self.tr("Bereit") if peer.ready else "–", self.tr("Stumm" if peer.muted else "An"))
                 if key in self.members:
                     self.table.item(key, values=values)
                 else:
@@ -198,6 +239,7 @@ if __name__ == "__main__":
         with tempfile.TemporaryDirectory() as folder:
             asyncio.run(Console(root, Path(folder)).run())
     except (OSError, RuntimeError) as err:
-        messagebox.showerror("Spielserver", str(err))
+        tr = Sprachen.Text(Sprachen.system())
+        messagebox.showerror(tr("Spielserver"), tr(str(err)))
     finally:
         root.destroy()

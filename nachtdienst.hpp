@@ -95,7 +95,7 @@ void input(SDL_Keycode k,int h,int v){
         if(h||v||k==SDLK_F6){world.following=-1;world.walkToX=-1;destination=-1;if(h||v)autoWalk=false;}
         if(k==SDLK_TAB)map=!map;
         if(k==SDLK_F6)autoWalk=!autoWalk;
-        if(k==SDLK_RETURN)interact();
+        if(k==SDLK_RETURN||k==SDLK_KP_ENTER){map=false;interact();}
         if(k==SDLK_SPACE||k==SDLK_G||k==SDLK_X)converse(focus,(k==SDLK_G)-(k==SDLK_X));
         if(h||v)move(58*h,49*v);
     }else if(panel==38){

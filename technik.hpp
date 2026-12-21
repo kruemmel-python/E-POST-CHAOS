@@ -83,11 +83,38 @@ void displayAt(int idx){
     }
     SDL_free(ids);
 }
+int localeFromTag(string tag,bool regionalFallback){
+    auto key=[](string s){
+        for(char& c:s)if(c>='A'&&c<='Z')c+='a'-'A';else if(c=='_')c='-';
+        return s;
+    };
+    tag=key(tag);
+    for(int i=0;i<20;i++)if(tag==key(language::localeCodes[i]))return i;
+    if(regionalFallback){
+        auto base=tag.substr(0,tag.find('-'));
+        for(int i=0;i<20;i++)if(key(language::localeCodes[i]).starts_with(base+"-"))return i;
+    }
+    return -1;
+}
+int windowsLanguage(){
+    wchar_t tag[LOCALE_NAME_MAX_LENGTH]{};
+    auto resolve=[&](){
+        string code;
+        for(auto c:tag){if(!c)break;code+=char(c);}
+        return localeFromTag(code,true);
+    };
+    if(LCIDToLocaleName(MAKELCID(GetUserDefaultUILanguage(),SORT_DEFAULT),tag,LOCALE_NAME_MAX_LENGTH,0)){
+        int id=resolve();if(id>=0)return id;
+    }
+    if(GetUserDefaultLocaleName(tag,LOCALE_NAME_MAX_LENGTH)){int id=resolve();if(id>=0)return id;}
+    return 0;
+}
 void write(){
     if(home.empty())return;
     std::ofstream out(home/"Technik.txt");
     out<<"TECH_1 "<<monitor<<' '<<cap<<' '<<color<<' '<<rumble<<' '<<updates<<' '<<language::english;
     for(bool v:display::on)out<<' '<<v;
+    out<<" LANG "<<language::localeCodes[language::localeIndex()];
     out.close();if(out)preferencesBackup::remember(home/"Technik.txt");
 }
 void apply(){
@@ -100,15 +127,25 @@ void apply(){
 void init(bool retry=true){
     if(home.empty())return;
     auto marker=home/"Lauf.txt";std::ifstream previous(marker);string token;
-    if(retry&&previous>>token&&token=="EPC110")std::ofstream(home/"Absturz.log",std::ios::app)<<"1.7.0   Letzter Lauf ohne regulären Abschluss\n";
+    if(retry&&previous>>token&&token=="EPC110")std::ofstream(home/"Absturz.log",std::ios::app)<<"1.9.0   Letzter Lauf ohne regulären Abschluss\n";
     previous.close();std::ofstream(marker)<<"EPC110";
     std::ifstream in(home/"Technik.txt");string key;bool flags[display::Total]{};
-    bool ok=bool(in>>key>>monitor>>cap>>color>>rumble>>updates>>language::english)&&key=="TECH_1";
+    bool english=false;
+    bool ok=bool(in>>key>>monitor>>cap>>color>>rumble>>updates>>english)&&key=="TECH_1";
     for(bool& value:flags)if(!(in>>value))ok=false;
+    int locale=english?1:0;
+    string markerKey,tag;
+    if(in>>markerKey){
+        if(markerKey!="LANG"||!(in>>tag)||(locale=localeFromTag(tag,false))<0)ok=false;
+    }
     if(!ok||cap<0||cap>=int(std::size(limits))||color<0||color>3||monitor<0){
         in.close();if(retry&&preferencesBackup::recover(home/"Technik.txt")){init(false);return;}
-        monitor=cap=color=0;rumble=true;updates=language::english=false;
+        monitor=cap=color=0;rumble=true;updates=false;locale=windowsLanguage();
     }else std::copy_n(flags,display::Total,display::on);
+    if(!language::setLocale(locale)){
+        language::setLocale(0);
+        note="Sprachdatei fehlt oder ist beschädigt";
+    }
     if(monitor)displayAt(monitor);
     apply();poll();
 }
@@ -137,7 +174,13 @@ void change(int d,bool accept){
         if(i==1)cap=(cap+d+8)%8;
         if(i==2){color=(color+d+4)%4;contrast=false;apply();preferences();}
         if(i==3)rumble=!rumble;
-        if(i==4)language::english=!language::english;
+        if(i==4){
+            int current=language::localeIndex();
+            for(int step=1;step<=20;step++){
+                if(language::setLocale((current+20+(d<0?-step:step))%20))break;
+                note="Sprachdatei fehlt oder ist beschädigt";
+            }
+        }
         if(i==5){updates=!updates;if(updates)poll();}
         if(i==6&&accept)SDL_OpenURL("https://github.com/kruemmel-python/E-POST-CHAOS/releases/latest");
     }
@@ -151,15 +194,24 @@ void draw(){
         label(tabs[j],268+j*371,131,21,tab==j?ink:milk,1);
     }
     auto yes=[](bool b){return b?"An":"Aus";};
-    string values[]={to_string(monitor+1)+" / "+to_string(outputs()),cap?to_string(limits[cap]):"Monitor",colors[color],yes(rumble),language::english?"English":"Deutsch",yes(updates),"GitHub"};
+    string values[]={to_string(monitor+1)+" / "+to_string(outputs()),cap?to_string(limits[cap]):"Monitor",colors[color],yes(rumble),language::localeNames[language::localeIndex()],yes(updates),"GitHub"};
     for(int j=0;j<(tab==1?11:7);j++){
         float y=171+39*j;bool on=j==selection;
         stripe(87,y,707,35,on?gold:0x2d395b);
         label(tab==2?backup[j]:tab?effects[j]:fields[j],302,y+17,18,on?ink:milk,1,0,397);
-        label(tab==2?"›":tab?yes(display::on[j]):values[j],649,y+17,18,on?ink:gold,1,0,232);
+        label(tab==2?"›":tab?yes(display::on[j]):values[j],649,y+17,18,on?ink:gold,1,0,232,tab||j!=4);
     }
     int result=SDL_GetAtomicInt(&status);
-    if(tab==0){
+    if(tab==0&&selection==4){
+        int id=language::localeIndex();
+        label(to_string(id+1)+" / 20",1000,202,23,gold,1,0,355,false);
+        for(int j=-2;j<=2;j++){
+            int lang=(20+id+j)%20;
+            if(!j)stripe(822,335,370,44,gold);
+            label(language::localeNames[lang],1007,357+55*j,22,j?pale:ink,1,0,344,false);
+        }
+        label(language::localeCodes[id],1007,534,20,gold,1,0,348,false);
+    }else if(tab==0){
         for(int j=0;j<4;j++){disc(875+j*86,244,28,28,tags[j]);label(to_string(j+1),875+j*86,244,19,ink);}
         label("Simulation   60 Hz",1010,341,26,milk,1);
         label(!updates?"Updateprüfung aus":result==1?"GitHub wird geprüft":result==3?"Update verfügbar":result==2?"Keine neuere Version":"Keine Verbindung",1010,411,21,gold,1,0,362);

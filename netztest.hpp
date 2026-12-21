@@ -1,11 +1,20 @@
 #pragma once
 #include "netzprobe.hpp"
+#include "krvn_adapter/proof.hpp"
 #include "netzraumtest.hpp"
 #include "netz110test.hpp"
 #include "netz120test.hpp"
 // Runs only on loopback. Each participant uses the production socket pump.
 int networkTest(string job){
     using namespace online;
+    if(job=="KRHost"||job=="KRA"||job=="KRB"||job=="KRViewer"){
+        SDL_SetHintWithPriority(SDL_HINT_AUDIO_DRIVER,"dummy",SDL_HINT_OVERRIDE);
+        if(!SDL_Init(SDL_INIT_AUDIO))return 12;
+        std::ofstream out("Netz-"+job+".txt");
+        int status=internet::proof(job,out);
+        out<<(status?"FAIL ":"PASS ")<<status<<std::endl;
+        shutdownNet();SDL_Quit();return status;
+    }
     if(job=="Campus"||job.starts_with("Rang")||(job.size()==5&&(job.starts_with("Acht")||job.starts_with("Vier"))&&job.back()>='0'&&job.back()<='7')){
         SDL_SetHintWithPriority(SDL_HINT_AUDIO_DRIVER,"dummy",SDL_HINT_OVERRIDE);
         if(!SDL_Init(SDL_INIT_AUDIO))return 12;

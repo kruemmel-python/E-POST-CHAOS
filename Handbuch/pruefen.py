@@ -8,7 +8,7 @@ root = Path(__file__).resolve().parents[1]
 pdf = Path(sys.argv[1]) if len(sys.argv)>1 else root/'output/pdf/Spielanleitung.pdf'
 book = PdfReader(pdf, strict=True)
 plain = pdf.with_suffix('.txt').read_text('utf8')
-assert len(book.pages)==len(book.outline)==698
+assert len(book.pages)==len(book.outline)==704
 ids = {p.indirect_reference.idnum:i for i,p in enumerate(book.pages,1)}
 def values(file, symbol):
     body = (root/file).read_text('utf8').split(symbol+'[]={',1)[1].split('};',1)[0]
@@ -27,11 +27,40 @@ for i,p in enumerate(book.pages,1):
         assert 0<=x<u<=480 and 0<=y<v<=679,(i,a)
         links[i].append(ids[a['/Dest'][0].idnum])
     assert 355 in links[i] and 2 in links[i],i
-    if 1<i<698:
+    if 1<i<704:
         assert i+1 in links[i],i
     if 360<=i<=540 or i>=571:
         assert p['/Resources'].get('/XObject'),i
-assert set(range(1,699))-{1} <= set(sum(links.values(),[]))
+assert set(range(1,705))-{1} <= set(sum(links.values(),[]))
+language=str(book.trailer["/Root"].get("/Lang","de-DE"))
+assert '1.9.0' in book.metadata.title and '1.9.0' in plain and '1.8.0' not in plain
+assert all(699 in links[k] for k in (2,25,26,27))
+for j in range(699,705):
+    assert set(range(699,705))<=set(links[j]) and str(j) in plain
+assert len(book.pages[702]['/Resources']['/XObject'])>=2
+if language!='de-DE':
+    import json
+    from lokal import LOCALES
+    report=json.loads((pdf.parent/'Handbuchbericht.json').read_text('utf8'))
+    assert language in LOCALES and language==report["locale"]
+    assert report["total"]==len(json.loads((root/'Handbuch/segmente.json').read_text('utf8')))
+    assert not report["draft"] and not report["missing"] and not report["glyphs"]
+    assert plain.strip() and '\ufffd' not in plain
+    assert [entry.title for entry in book.outline]==report['titles']
+    assert len(book.pages)==report['pages']
+    for ix in range(1,705):
+        assert len(pages[ix])>=8,ix
+    assert set(range(441,541))<=set(sum([links[i] for i in range(436,441)],[]))
+    for n,count,first in [(356,16,360),(357,20,376),(358,20,396),(359,20,416)]:
+        assert set(range(first,first+count))<=set(links[n])
+    assert set(range(612,643))<=set(links[611])
+    for i in range(612,643): assert 611 in links[i]
+    for i in (2,3,355): assert 643 in links[i]
+    assert {658,671,673,674}<=set(links[355]) and 658 in links[2]
+    assert 676 in links[2] and {677,680,685,690,692,695}<=set(links[676])
+    assert sum(map(len,links.values()))>=4695
+    print(language,len(pages),'Seiten,',sum(map(len,links.values())),'interne Links,',report['total'],'Textsegmente geprüft.')
+    sys.exit(0)
 roles = values('figuren.hpp','roles')
 gear = values('atelier.hpp','tools')
 finals = values('figuren.hpp','finals')

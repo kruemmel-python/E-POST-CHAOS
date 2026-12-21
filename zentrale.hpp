@@ -196,7 +196,7 @@ void draw(){
         stripe(125,52,1030,104,ink);poster("RALFS ENTWICKLERZIMMER",640,98,57,gold);
         box(120,186,264,237,ink);box(130,196,244,217,0x0b2433);
         label("KR   /   TATARUS",252,232,21,0x6dfbac);
-        label("Build 1.7.0",252,292,20,milk);
+        label("Build 1.9.0",252,292,20,milk);
         label("Keine Fehler*",252,363,20,0x6dfbac);
         label("*bis zum nächsten Update",640,559,18,pale,1);
         label("Enter   Als Ralf ins Labor      /      Esc   Zurück",640,655,24,milk,1);

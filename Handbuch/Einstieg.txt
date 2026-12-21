@@ -1,5 +1,5 @@
 E-POST CHAOS – Feierabend oder Eskalation!
-Windows x64 · Version 1.7.0
+Windows x64 · Version 1.9.0
 
 SCHNELL FINDEN   /   F8 öffnet die bebilderte Ausgabe
 Suche in dieser Datei mit Strg + F nach Namen, Spielmodus oder Ort.
@@ -52,7 +52,7 @@ Tab oder Back überspringt eine Station. R wiederholt sie. Esc oder Start
 pausiert. In der Pause wiederholt X die Station und Q oder B beendet
 den Kurs. Dein Fortschritt in Erster Arbeitstag bleibt erhalten.
 
-KONZERNZENTRALE 1.7.0
+KONZERNZENTRALE 1.9.0
 In der Firmenleitung oder im Beobachtermodus öffnet B die Konzernzentrale.
 Die neuen Bereiche stehen ab Seite 611. Mehr unter docs/Konzern160.md.
 
@@ -61,7 +61,7 @@ NEU IN 1.5.3
 In der Montagsschleife zählt die Summe beider Läufe.
 Im Derby bedeutet +1 Treffer und +2 Torfahrt. Die Wertung umfasst
 den letzten Schritt jedes Abschnitts. Die neuen Meisterziele findest
-du bei den Personalakten. Für Online-Partien benötigen alle Version 1.7.0.
+du bei den Personalakten. Für Online-Partien benötigen alle Version 1.9.0.
 
 NEU IN 1.5.2   /   BÜRO-OLYMPIADE UND FIRMENMORAL
 
@@ -207,7 +207,7 @@ direkt zurück. KI-Partien sammeln keine Stempel.
 
 F5   ONLINE MIT BIS ZU ACHT SPIELPLÄTZEN UND 24 ZUSCHAUERN
 
-Alle verwenden Version 1.7.0. Der Host braucht eine erreichbare IPv4-Adresse
+Alle verwenden Version 1.9.0. Der Host braucht eine erreichbare IPv4-Adresse
 und TCP-Port 47931. Die Verbindung ist direkt mit TLS 1.3 geschützt. Verwende
 ein vertrauenswürdiges lokales Netz oder für Spiele über das Internet ein
 gemeinsames privates VPN. Es gibt keinen zentralen Server, keine Konten

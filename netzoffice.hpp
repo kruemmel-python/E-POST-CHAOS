@@ -50,7 +50,8 @@ void liveText(){
     string name=sub.who>=0?badge[sub.who].name:"";
     string line=name.empty()?sub.text:name+"    /    "+sub.text;
     stripe(135,554,1010,38,ink,8);
-    label(line,640,572,19,milk,1,0,975);
+    // Both nickname and Windows transcript are literal user input.
+    label(line,640,572,19,milk,1,0,975,false);
 }
 void speechHUD(){
     if(!inRoom()||panel||settings::visible||scene!=Round)return;
@@ -70,7 +71,7 @@ void speechHUD(){
             float h=6+10*std::abs(std::sin(t*12+j*1.6f));
             box(x-62+j*5,y-h/2,3,h,0x45efcb);
         }
-        label(badge[i].name.empty()?channelName(i):badge[i].name,x+12,y,15,milk,1,0,100);
+        label(badge[i].name.empty()?channelName(i):badge[i].name,x+12,y,15,milk,1,0,100,false);
     }
 }
 void office(){
@@ -88,6 +89,7 @@ void officeKey(SDL_Keycode k){
     if(k==SDLK_TAB||k==SDLK_LEFT||k==SDLK_RIGHT){member=(member+(k==SDLK_LEFT?3:1))%4;confirmList=false;return;}
     if(k!=SDLK_U)confirmList=false;
     message.clear();
+    if(internet::active&&(k==SDLK_Y||k==SDLK_P||k==SDLK_U)){message="Privater Internetraum";return;}
     if(k==SDLK_N){
         auto name=clipboard();
         if(!publicName(name)){message="Kurzen Namen kopieren, höchstens 24 UTF-8-Bytes.";return;}
@@ -170,7 +172,8 @@ void officeKey(SDL_Keycode k){
 void drawOffice(){
     label("LEITSTELLE",640,107,48,milk);
     string status=host()?"Host":viewer?"Tribüne":state==Guest?"Gast":"Offline";
-    label(status+"   /   "+(shortCode.empty()?"Direktverbindung":"Kurzcode  "+shortCode)+"     •     ← →   Platz für Gruppe und Team wählen",640,154,18,pale,1);
+    string connection=shortCode.empty()?language::translate("Direktverbindung"):language::translate("Kurzcode")+"  "+shortCode;
+    label(language::translate(status)+"   /   "+connection+"     •     "+language::translate("← →   Platz für Gruppe und Team wählen"),640,154,18,pale,1,0,1170,false);
     auto on=[](bool value){return string(value?"An":"Aus");};
     int me=myVoiceId();
     auto& card=badge[member];
@@ -182,13 +185,14 @@ void drawOffice(){
         int x=65+583*(i/6),y=186+48*(i%6);bool selected=officeRow==i;
         box(x,y,566,43,selected?gold:0x303655);
         label(names[i],x+144,y+21,19,selected?ink:milk,1,0,270);
-        label(values[i],x+423,y+21,18,selected?ink:0x45efcb,1,0,254);
+        bool literal=i==0||(i==2&&!registry.empty())||(i==4&&card.group)||(i==5&&assignedSquad[member]>=0);
+        label(values[i],x+423,y+21,18,selected?ink:0x45efcb,1,0,254,!literal);
     }
     for(int j=0;j<4;j++){
         int x=65+291*j;bool chosen=j==member;
         stripe(x,491,276,51,chosen?gold:0x252948);
-        string name=badge[j].name.empty()?(mode[j]==3?"KI":mode[j]?"Lokal":"Frei"):badge[j].name;
-        label(channelName(j)+"   "+name,x+142,515,18,chosen?ink:milk,1,0,246);
+        string name=badge[j].name.empty()?language::translate(mode[j]==3?"KI":mode[j]?"Lokal":"Frei"):badge[j].name;
+        label(channelName(j)+"   "+name,x+142,515,18,chosen?ink:milk,1,0,246,false);
     }
     Uint64 in=0,out=0;int lost=0,peak=0;
     auto traffic=[&](Link& x){in+=x.received;out+=x.sent;lost+=x.audioLost;peak=max(peak,int(x.peakQueue));};
@@ -219,6 +223,6 @@ void largeHUD(){
         int id=networkId(j);
         if(!fleetLive[j]||!(id==myVoiceId()?voice::sending():voice::players[id].activeUntil>now))continue;
         float x=clamp(float(gross::x(j)),70.f,1210.f),y=clamp(float(gross::y(j))-92,90.f,548.f);
-        box(x-58,y-12,116,24,ink);label(")))   "+badge[id].name,x,y,15,0x45efcb,1,0,105);
+        box(x-58,y-12,116,24,ink);label(")))   "+badge[id].name,x,y,15,0x45efcb,1,0,105,false);
     }
 }

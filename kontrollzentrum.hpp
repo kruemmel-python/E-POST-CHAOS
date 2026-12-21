@@ -82,6 +82,7 @@ void keyboard(bool enabled){
     if(enabled){if(!SDL_TextInputActive(win))SDL_StartTextInput(win);}else SDL_StopTextInput(win);
 }
 namespace monitor170 {void reset();bool shown=false;}
+#include "sprachstudio180.hpp"
 void openConsole(int from=0){
     if(online::inRoom()){note="Control Center nur außerhalb der Online-Tour";return;}
     if(!backup){
@@ -110,6 +111,7 @@ int ritaDefense(){
     return guards;
 }
 void closeConsole(bool again=false){
+    studio180::close();
     monitor170::reset();
     ritaPhase=0;
     if(!backup)return;
@@ -288,7 +290,7 @@ void suggest(){
     if(!items.empty()&&std::find(items.begin(),items.end(),index)==items.end())index=items.front();
 }
 void type(string s){
-    if(monitor170::shown)return;
+    if(monitor170::shown||studio180::shown)return;
     if(panel!=56||!backup)return;
     for(char c:lower(s))if(inputLine.size()<48&&((c>='a'&&c<='z')||(c>='0'&&c<='9')||c=='_'||c==':'||(c==' '&&!inputLine.empty()&&inputLine.back()!=' ')))inputLine+=c;
     historyIndex=0;suggest();
@@ -330,6 +332,7 @@ void adjust(int id,int delta){
 }
 #include "monitor170.hpp"
 void key(SDL_Keycode k,int h,int v){
+    if(!ritaPhase&&!monitor170::shown&&(studio180::shown||k==SDLK_F4)){studio180::key(k,h,v);return;}
     if(!ritaPhase&&(monitor170::shown||k==SDLK_F3)){monitor170::key(k,h,v);return;}
     if(ritaPhase){
         if(k==SDLK_ESCAPE||k==SDLK_BACKSPACE){closeConsole();return;}
@@ -378,11 +381,13 @@ void key(SDL_Keycode k,int h,int v){
     if(k==SDLK_TAB){index=(index+6)%30;logging=showHelp=false;}
 }
 void click(float u,float v){
+    if(studio180::shown){studio180::click(u,v);return;}
     if(monitor170::shown){monitor170::click(u,v);return;}
-    if(!ritaPhase&&u>=660&&u<831&&v>=15&&v<60){key(SDLK_F3,0,0);return;}
+    if(!ritaPhase&&u>=650&&u<772&&v>=15&&v<60){key(SDLK_F3,0,0);return;}
+    if(!ritaPhase&&u>=774&&u<908&&v>=15&&v<60){key(SDLK_F4,0,0);return;}
     if(ritaPhase){key(v<100?SDLK_ESCAPE:SDLK_RETURN,0,0);return;}
     if(v<81&&u>=1040){closeConsole();return;}
-    if(v<81&&u>=835&&ready()){goCampus(data.roomId);return;}
+    if(v<81&&u>=910&&ready()){goCampus(data.roomId);return;}
     if(v>=88&&v<135&&u>=37&&u<1242){
         index=6*int((u-37)/241);logging=showHelp=false;inputLine.clear();return;
     }
@@ -408,6 +413,7 @@ void click(float u,float v){
     if(v>=637&&u>=1037)execute(29);
 }
 void draw(){
+    if(studio180::shown){studio180::draw();return;}
     if(monitor170::shown){monitor170::draw();return;}
     auto text=[](string s,int x,int y,int z=18,C c=milk,int w=1120){label(s,x,y,z,c,1,0,w);};
     auto button=[&](int x,int y,int w,int h,string s,C c,C color){
@@ -416,9 +422,10 @@ void draw(){
     box(0,0,1280,720,0x10182a);box(0,0,1280,75,0x182940);
     stripe(41,15,62,43,gold,7);text("KR",72,37,29,ink);
     text("Developer Control Center 2.0",263,37,25,milk,308);
-    button(660,16,170,42,"F3   Monitor",gold,ink);
+    button(650,16,122,42,"F3  Monitor",gold,ink);
+    button(774,16,134,42,"F4  Sprachen",gold,ink);
     text(ready()?"TESTKOPIE   /   "+timeText():leben::preview<0?"DIENST OFFLINE":"KOPIERE ORGANISMEN …",515,37,16,ready()?teal:orange,240);
-    button(839,16,184,42,"F9   Campus",ready()?teal:dim,ink);
+    button(910,16,120,42,"F9  Campus",ready()?teal:dim,ink);
     button(1044,16,198,42,"Esc   Verlassen",0xab3746,milk);
     for(int i=0;i<5;i++)button(37+i*241,88,235,44,groups[i],i==index/6?gold:slate,i==index/6?ink:milk);
     for(int row=0;row<6;row++){
