@@ -6,7 +6,7 @@ Die fünf Minuten Last ersetzen auf ausdrücklichen Wunsch den ursprünglich lä
 
 Je Pfad wurden zusätzlich 100 lokale 32-Byte-Anfrage-Antwort-Paare gemessen. RTT p50/p95 in µs betrugen bei direktem UDP 2042/2169 und bei UDP-Relay 2025/2333. TCP p95 lag bei 529 µs. Der Median von 0 lag unter der nutzbaren Zeitauflösung. Die Messungen umfassen die Anwendung und sind keine WAN-Latenzen. Messdaten zu Jitter, Goodput-Grundwerten, Wiederholungen und Warteschlangen liegen im Nachweisordner. Es fehlt eine vergleichende SDL-Framezeitreihe. CPU und Speicher wurden für L01 zusammen statt separat je Pfad erfasst.
 
-Offene Funktionsgrenzen sind die statische Pfadpräferenz statt laufender Kostenbewertung mit Hysterese, kein nachgewiesener transparenter Wechsel im laufenden Stream und keine unabhängige Sicherheitsbegutachtung des eigenen UDP-Protokolls. Beim Abbruch ist eine neue, gepinnte Spielverbindung nötig. Die Rollenprüfung erfolgt im inneren Spielkanal. Der Kurzcode lässt sich allein nicht zum Beitritt verwenden. Die Bedienung ist in den Handbüchern ab Seite 699 und in docs/Internetraum.md beschrieben.
+Offene Funktionsgrenzen sind die statische Pfadpräferenz statt laufender Kostenbewertung mit Hysterese, kein nachgewiesener transparenter Wechsel im laufenden Stream und keine unabhängige Sicherheitsbegutachtung des eigenen UDP-Protokolls. Beim Abbruch ist eine neue, gepinnte Spielverbindung nötig. Die Rollenprüfung erfolgt im inneren Spielkanal. Der Kurzcode lässt sich allein nicht zum Beitritt verwenden. Die Bedienung ist in den Handbüchern ab Seite 699 und im [Leitfaden für Interneträume](../krvn_adapter/README.md) beschrieben.
 
 | ID | Status | Soll | Befund |
 |---|---|---|---|
