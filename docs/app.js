@@ -70,7 +70,11 @@ if(isDev){
  }
  function show(){
    const n=current(),[t,s]=pages[n-1]
-   panel.innerHTML='<div class="pager">'+(n>1?'<a href="#p'+(n-1)+'">‹ '+back+'</a>':'')+'<a class="pdf" href="'+pdf+'#page='+n+'">PDF · '+n+' ↗</a>'+(n<710?'<a href="#p'+(n+1)+'">'+next+' ›</a>':'')+'</div><h2>'+escapeText(t)+'</h2><div class="text">'+escapeText(s)+'</div>'
+   const titleLinks=ids=>'<div class="refs shortcuts">'+ids.map(i=>'<a href="#p'+i+'">'+escapeText(pages[i-1][0])+'</a>').join('')+'</div>'
+   const clean=s.replace(/E-POST\nE-POST\nE-POST\nE-POST CHAOS\nCHAOS\nCHAOS\nCHAOS/g,'E-POST CHAOS')
+   const body=n===1?titleLinks([3,5,6,7,9,355,441,541,643,676,699,705]):''
+   const links=n===2?titleLinks([...s.matchAll(/\b(\d{1,3})\s*>/g)].map(m=>Number(m[1])).filter(i=>i>2&&i<=710)):''
+   panel.innerHTML='<div class="pager">'+(n>1?'<a href="#p'+(n-1)+'">‹ '+back+'</a>':'')+'<a class="pdf" href="'+pdf+'#page='+n+'">PDF · '+n+' ↗</a>'+(n<710?'<a href="#p'+(n+1)+'">'+next+' ›</a>':'')+'</div><h2>'+escapeText(t)+'</h2><div class="text">'+escapeText(clean)+'</div>'+body+links+([643,705].includes(n)?pic(n===643?'tutorial-start160':'KI-Marathon200'):'')
    mark()
    if(/^#p\d+$/.test(location.hash))panel.scrollIntoView({block:'start'})
  }

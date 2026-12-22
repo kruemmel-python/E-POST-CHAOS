@@ -43,3 +43,4 @@ td,th{padding:8px;border:1px solid var(--line)}
 .refs a{font-size:.93em;direction:ltr}
 @media(max-width:780px){header{gap:12px;justify-content:space-between}nav{order:3;flex-basis:100%}nav a,.tabs a,.pager a{padding:9px;font-size:.88em}.reader{display:block}.reader aside{position:static}#toc{max-height:25vh}#brand{font-size:23px}main{margin-top:16px}body{font-size:16px}select{max-width:48%}}
 @media print{header,.cover,.tabs,.reader aside,.pager,footer{display:none}.reader{display:block}body,article,section,h2,a{background:white;color:black}}
+.shortcuts{margin:18px 0;grid-template-columns:repeat(auto-fit,minmax(min(218px,100%),1fr));gap:7px}.shortcuts a{padding:9px 13px;background:#141a32;border-inline-start:3px solid #ffd32d;direction:inherit}
