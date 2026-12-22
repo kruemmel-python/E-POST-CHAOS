@@ -48,7 +48,8 @@ $KR = 'C:\Tools\KR-Compiler-Windows-x64-v4.3.2'
 | `Installieren.ps1` | Optionale Kopie für den aktuellen Windows-Benutzer mit Startmenü-Verknüpfung |
 | `Online/` | Optionales Relay, Verzeichnis, Server und jeweilige Tests |
 | `Mods/` | Beispielkampagne Nachtschalter 13 |
-| `docs/` | Hinweise zu Modi, Figuren, Netzwerk und Sprachchat |
+| `docs/` | GitHub Pages mit Spielanleitung und Entwicklerhandbuch |
+| `Dokumentation/` | Hinweise zu Modi, Figuren, Netzwerk und Sprachchat |
 
 ### Server im vollständigen Paket
 

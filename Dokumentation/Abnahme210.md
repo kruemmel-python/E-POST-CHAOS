@@ -30,4 +30,4 @@ Der Auftrag umfasst die lokale Prüfung und Auslieferung des selbst betreibbaren
 
 Die Suche umfasst jeweils einen Vermittler. Favoriten sind lokale, unbestätigte Anzeigenamen. Die Spielstärke kommt aus dem Profil. Eine gemeinsame Firmenschicht verwendet eine eigene Sitzungsbilanz. Die Weltrangliste umfasst die vom Betreiber eingebundenen Saisondateien. Ein Ersatzhost benötigt eine zuvor erteilte Berechtigung und einen laufenden Vermittler. Die TATARUS-Werte werden bei aktiver Profilanbindung außerhalb des Wettbewerbsmodus übernommen. Sprachtests verwendeten einen synthetischen Testton. Der Vierstundentest wurde wie vereinbart ausgelassen.
 
-Die bestehende PDF zu 2.0.0 bleibt erhalten. Die neuen Funktionen erklären docs/Freitag210.md, docs/DauerWM210.md und docs/Online210.html sowie die integrierte Hilfe. Die Serverinstallation ist in Betrieb210.md im jeweiligen Brokerpaket beschrieben.
+Die bestehende PDF zu 2.0.0 bleibt erhalten. Die neuen Funktionen erklären Dokumentation/Freitag210.md, Dokumentation/DauerWM210.md und Dokumentation/Online210.html sowie die integrierte Hilfe. Die Serverinstallation ist in Betrieb210.md im jeweiligen Brokerpaket beschrieben.
