@@ -677,7 +677,7 @@ guide('Die dritte Operation','story120','Freitag, 15:58 Uhr. Der Praktikant öff
  'F6 startet eine eigene Vorführung. Die KI trifft ihre Entscheidungen selbst und verändert deinen persönlichen Fortschritt nicht.')
 
 assert n==89,n
-entries=[row.split('|')[1:3] for row in (root/'docs/Modi120.md').read_text('utf8').splitlines() if row.startswith('| ')]
+entries=[row.split('|')[1:3] for row in (root/'Dokumentation/Modi120.md').read_text('utf8').splitlines() if row.startswith('| ')]
 modes=entries[next(i for i,v in enumerate(entries) if v[0].strip()=='Feierabend-Royale'):][:15]
 tricks=['Lenke in kurzen Stößen. Wer immer weiter beschleunigt, hat am Kreisrand kaum noch Zeit zu korrigieren.',
  'Öffne die Rollenkarte verdeckt. Sprich dich mit deinem Team erst ab, nachdem alle die eigene Aufgabe gelesen haben.',
@@ -800,7 +800,7 @@ guide('Ein normaler Arbeitstag','tag130','06:00 Uhr. Du möchtest heute einfach 
  'Dienstschluss|Die Ausgangstür ist schon in Sicht. Wenn Stefan nach fünf Minuten fragt, lass die Finger auf den Tasten.',
  'Du findest den Arbeitstag direkt unter Nacht. F6 startet ihn mit Computerbesetzung.')
 assert n==125,n
-entries=[row.split('|')[1:3] for row in (root/'docs/Modi130.md').read_text('utf8').splitlines() if row.startswith('| ')]
+entries=[row.split('|')[1:3] for row in (root/'Dokumentation/Modi130.md').read_text('utf8').splitlines() if row.startswith('| ')]
 modes=entries[next(i for i,v in enumerate(entries) if v[0].strip()=='Der große Betriebsausflug'):][:20]
 tips=['Teilt euch auf. Wer am Bus bleibt, kann die Anzeige der nächsten Aufgabe verfolgen.',
  'Ein kleiner Schub genügt für eine Kurskorrektur. Hebe den Rammstoß für den Rand auf.',
@@ -894,7 +894,7 @@ guide('Spielsuche','leben49','Für die Suche reichen einige Buchstaben aus dem N
  'Starten|Enter übernimmt die Auswahl und wechselt von Modus zu Person oder Arena. F6 startet mit Computern.',
  'Probiere mit einem neuen Kollegen deine Lieblingsarena aus. Spielmodi mit einer festen Bühne behalten ihren Schauplatz.')
 assert n==164,n
-doc=(root/'docs/Modi140.md').read_text('utf8')
+doc=(root/'Dokumentation/Modi140.md').read_text('utf8')
 modes=[tuple(x.strip() for x in line.split('|')[1:3]) for line in doc.split('## Die 16 neuen Spielmodi')[1].split('## Neue Arenen')[0].splitlines() if line.startswith('| ')][2:]
 assert len(modes)==16
 tips140=[
@@ -920,7 +920,7 @@ for j,(name,how) in enumerate(modes):
  txt('SPIELZIEL',28,371,15,'H',D)
  body(how,28,400,421,13,'R',K,7)
  note(tips140[j],548,80)
-staff=[tuple(v.strip() for v in x.split('|')[1:6]) for x in (root/'docs/Figuren140.md').read_text('utf8').split('## Ralfs Rücksprung')[0].splitlines() if x.startswith('| ')][2:]
+staff=[tuple(v.strip() for v in x.split('|')[1:6]) for x in (root/'Dokumentation/Figuren140.md').read_text('utf8').split('## Ralfs Rücksprung')[0].splitlines() if x.startswith('| ')][2:]
 assert len(staff)==16
 warnings=arr('figuren.hpp','warning')
 for j,(name,move,variants,passive,finish) in enumerate(staff):
@@ -1026,8 +1026,8 @@ chapter('Die zweite Zeitlinie','story150','Buch VI enthält sechs Akte mit je ze
  'N und Enter starten nur die aktive Zeitlinie neu. Die Kampagnenkopie enthält keine Kopie deiner TATARUS-Organismen.')
 def table(src,start,end):
  return [[field.strip().replace('**','') for field in line.split('|')[1:-1]] for line in (root/src).read_text('utf8').split(start,1)[1].split(end,1)[0].splitlines() if line.startswith('| ')][2:]
-rules150=table('docs/Modi150.md','### Die zwanzig','### Büro')
-staff150=table('docs/Figuren150.md','## Neue Kollegen','## Kleiderschrank')
+rules150=table('Dokumentation/Modi150.md','### Die zwanzig','### Büro')
+staff150=table('Dokumentation/Figuren150.md','## Neue Kollegen','## Kleiderschrank')
 assert len(staff150)==len(rules150)==20
 tips=['Nach dem dritten Pult lohnt der direkte Rückweg zum Tor.','Merke dir eine obere Plattform für die nächste Flut.','Lies deine Rolle, ehe du die Tastatur weitergibst.','Warte nach sieben Sekunden in der Mitte auf das nächste Feld.','Halte die Angriffstaste beim Wechsel kurz frei.','Drehe dich vor dem Wurf zum Ziel.','Prüfe erst das Etikett. Eine falsche Abgabe kostet Punkte.','Blocke schon beim ersten roten Signal.','Warte nach dem Sprung mit dem Richtungswechsel bis zur Marke.','Teste eine Disziplin einzeln, bevor du den Zehnkampf startest.','Vermeide den Gang zum Chef mit nur einem Argument.','Wechsle die Plattform, wenn dich die Verfolger einkreisen.','Löse den Angriff kurz vor dem höchsten Punkt aus.','Teilt die Maschinen unter euch auf.','Ein fester Weg durch die erste Minute macht den Vergleich leichter.','Verteilt euch an den beiden Außenseiten.','Beobachte zuvor im Neurozentrum die Initiative der Gegner.','Plane vor jeder neuen Phase eine sichere Landung.','Jede Trainingsphase zählt. Beobachte zwischen den Runden deinen Kader.','Teilt die Aufgaben auf und geht rechtzeitig zur nächsten Station.']
 for j,(name,how) in enumerate(rules150):
@@ -1281,7 +1281,7 @@ for k,effect in enumerate(cityEffects):
 assert n==610,n
 chapters=[s.split('|') for s in (root/'Handbuch/konzern160.txt').read_text('utf8').splitlines() if s]
 assert len(chapters)==21
-games=[s.strip('|').split('|') for s in (root/'docs/Personal160.md').read_text('utf8').split('## Zehn Minispiele')[1].splitlines() if s.startswith('| ')][1:]
+games=[s.strip('|').split('|') for s in (root/'Dokumentation/Personal160.md').read_text('utf8').split('## Zehn Minispiele')[1].splitlines() if s.startswith('| ')][1:]
 assert len(games)==10
 for name,instructions,bonus in games:
  chapters.append([name.strip(),instructions.strip(),'Mit Enter selbst starten oder mit F6 die CPU übernehmen lassen. Fünf Treffer in 35 Sekunden bringen den Bonus. Drei Fehler beenden die Runde.','Gewinn bei Erfolg   /   '+bonus.strip()])

@@ -105,7 +105,7 @@ def classify(path):
         return 'C'
     if path.endswith('.kr.in'):
         return 'KR'
-    if path == 'docs/Online210.html':
+    if path == 'Dokumentation/Online210.html':
         return 'HTML'
     return EXT.get(Path(path).suffix.lower())
 
@@ -165,7 +165,7 @@ def report(rows):
     groups = totals(rows)
     total = sum(v['bytes'] for _,v in groups)
     lines = [START, '## KR Language Analyzer', '',
-             '![Quellcode nach Dateisprache](docs/kr-languages.svg)', '',
+             '![Quellcode nach Dateisprache](Dokumentation/kr-languages.svg)', '',
              '| Dateisprache | Dateien | Bytes | Anteil | Zeilen | Funktionen |',
              '|---|---:|---:|---:|---:|---:|']
     svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="720" height="%d" font-family="monospace" font-size="15">' % (36*len(groups)+20),
@@ -220,7 +220,7 @@ def main():
     if old.count(START)!=1 or old.count(END)!=1 or old.index(START)>old.index(END):
         raise ValueError('Invalid README markers')
     new = old.split(START)[0]+md+old.split(END)[1]
-    for path, content in ((readme,new),(Path('docs/kr-languages.svg'),svg)):
+    for path, content in ((readme,new),(Path('Dokumentation/kr-languages.svg'),svg)):
         if not path.exists() or path.read_text('utf8') != content:
             if args.check:
                 raise SystemExit('Outdated: '+str(path))

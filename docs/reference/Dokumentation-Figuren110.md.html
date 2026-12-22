@@ -1,0 +1,443 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Figuren110 · E-POST CHAOS</title><link rel="stylesheet" href="../style.css"><main class="reference"><a href="../developer.html">← E-POST CHAOS · Developer</a><article><h1>Kampfhandbuch für E-POST CHAOS 1.1.0</h1>
+<h2>In die erste Runde</h2>
+<p>Wähle eine von 33 Rollen. Mit <strong>Spezial</strong> allein führst du den Berufstrick der jeweiligen Figur aus. Ist der Balken voll, startet das Finale. Fliegst du über die Bühnenkante, hat deine einmalige Rettung mit <strong>Spezial</strong> Vorrang. Nach einer Landung kannst du dich wieder retten.</p>
+<p>Alle Kombinationen verwenden die Aktionen aus deiner eigenen Tasten- oder Gamepadbelegung. <strong>Richtung</strong> bedeutet links oder rechts. Drücke die genannten Aktionen zusammen. Halte zum Laden beide Angriffstasten und zum Greifen die Schlagtaste weiter gedrückt. Im <strong>Figureneditor</strong> führt <strong>Tab</strong> durch Ralfs Befehle, Forschung, Kampftechniken und KI-Training. <strong>Esc</strong> kehrt zum Editor zurück.</p>
+<table>
+<thead>
+<tr>
+<th>Technik</th>
+<th>Eingabe</th>
+<th>Einsatz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seitlicher Spezialangriff</td>
+<td>Richtung + Spezial</td>
+<td>Stoß nach vorn. Halte an der Bühnenkante Abstand.</td>
+</tr>
+<tr>
+<td>Spezial nach oben</td>
+<td>Sprung + Spezial</td>
+<td>Schneide einem springenden Gegner den Weg ab. Ralf braucht zusätzlich eine Richtung.</td>
+</tr>
+<tr>
+<td>Spezial nach unten</td>
+<td>Block + Spezial</td>
+<td>Stürze dich zu Boden und löse eine Druckwelle aus. Ralf verwendet Sprung + Schlag + Richtung + Spezial.</td>
+</tr>
+<tr>
+<td>Spezial aufladen</td>
+<td>Spezial + Ladeschlag halten</td>
+<td>Beim Loslassen steigen Reichweite und Wucht mit der Ladezeit. Nach 50 Simulationsschritten löst der Angriff automatisch aus. Ralf braucht beim Start zusätzlich eine Richtung.</td>
+</tr>
+<tr>
+<td>Luftangriff</td>
+<td>In der Luft Schlag + Richtung, Sprung oder Block</td>
+<td>Richtung schlägt vorwärts, Sprung nach oben und Block nach unten. Der Abwärtsschlag drückt ein Ziel in der Luft nach unten.</td>
+</tr>
+<tr>
+<td>Sofortwurf</td>
+<td>Am Boden Block + Schlag</td>
+<td>Überwinde die Deckung eines nahen Gegners.</td>
+</tr>
+<tr>
+<td>Greifen</td>
+<td>Am Boden Block + Schlag + Richtung</td>
+<td>Halte Schlag bis zu einer Viertelsekunde. Lass mit der gewünschten Wurfrichtung los. Mit Sprung wirfst du nach oben.</td>
+</tr>
+<tr>
+<td>Perfekter Block</td>
+<td>Unmittelbar vor dem Einschlag Block</td>
+<td>Bei frischer Deckung zählen die ersten drei Simulationsschritte. Löse den Block und drücke sofort Schlag für den Konter.</td>
+</tr>
+<tr>
+<td>Perfektes Ausweichen</td>
+<td>Unmittelbar vor dem Einschlag Block + Richtung</td>
+<td>Trifft der Angriff in den ersten drei Schritten deiner Rolle ein, kannst du direkt nach der Rolle mit Schlag kontern.</td>
+</tr>
+<tr>
+<td>Wandsprung</td>
+<td>Sprung + Richtung von der Plattformkante weg</td>
+<td>Nutze die Seite der Plattform knapp unter der Oberkante. Das klappt auch bei verbrauchten Luftsprüngen.</td>
+</tr>
+<tr>
+<td>Team-Finale</td>
+<td>Beide Teammitglieder drücken gleichzeitig Spezial</td>
+<td>Steht nahe beieinander auf ähnlicher Höhe. Beide brauchen eine volle Leiste und freie Aktionen. Die Stempelkarte löst ein Einzelfinale aus.</td>
+</tr>
+</tbody>
+</table>
+<p>Bei normalem Spieltempo entsprechen 60 Simulationsschritte einer Sekunde. Eine Serie wächst mit jedem erfolgreichen Treffer, auch wenn du mehrere Gegner triffst. Nach 75 Schritten ohne Folgetreffer beginnt die nächste Serie bei eins.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">Treffer</th>
+<th>Ausruf</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">3</td>
+<td>Gute Arbeit!</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>Leistungsträger!</td>
+</tr>
+<tr>
+<td style="text-align:right">8</td>
+<td>Mitarbeiter des Monats!</td>
+</tr>
+<tr>
+<td style="text-align:right">12</td>
+<td>Tarifverletzung!</td>
+</tr>
+<tr>
+<td style="text-align:right">15</td>
+<td>Betriebsrat informiert!</td>
+</tr>
+<tr>
+<td style="text-align:right">20</td>
+<td>Fristlose Kündigung!</td>
+</tr>
+<tr>
+<td style="text-align:right">30</td>
+<td>Personalabteilung eskaliert!</td>
+</tr>
+</tbody>
+</table>
+<h2>Zwölf neue Rollen</h2>
+<table>
+<thead>
+<tr>
+<th>Rolle und Abteilung</th>
+<th>Spezialangriff</th>
+<th>Finale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monika · Sekretariat</td>
+<td><strong>Terminkollision</strong> schickt zwei Kalender aufeinander zu.</td>
+<td>Kalender des Grauens</td>
+</tr>
+<tr>
+<td>Uwe · Pförtner</td>
+<td><strong>Schrankenhieb</strong> schleudert Gegner mit einer aufklappenden Schranke nach oben.</td>
+<td>Zutritt endgültig verweigert</td>
+</tr>
+<tr>
+<td>Heinz · Elektriker</td>
+<td><strong>Kurzschluss</strong> bremst Gegner in der Nähe und sperrt kurz ihre Spezialangriffe.</td>
+<td>Stromausfall</td>
+</tr>
+<tr>
+<td>Sabine · Qualitätskontrolle</td>
+<td><strong>Reklamation</strong> kehrt auf halber Strecke zurück.</td>
+<td>Komplettretoure</td>
+</tr>
+<tr>
+<td>Günther · Brandschutz</td>
+<td><strong>Pulverkanone</strong> deckt drei Höhen mit einer Salve ab.</td>
+<td>Evakuierung</td>
+</tr>
+<tr>
+<td>Olaf · Fuhrpark</td>
+<td><strong>Reifenwurf</strong> schickt einen Reifen auf einer flachen Flugbahn los.</td>
+<td>Massenkarambolage</td>
+</tr>
+<tr>
+<td>Mandy · Empfang</td>
+<td><strong>Besucheransturm</strong> schickt zwei unterschiedlich schnelle Besucher ins Rennen.</td>
+<td>Tag der offenen Tür</td>
+</tr>
+<tr>
+<td>Wolfgang · Arbeitsschutz</td>
+<td><strong>Sicherheitskegel</strong> fliegt im Bogen über die Bühne.</td>
+<td>Gefährdungsbeurteilung</td>
+</tr>
+<tr>
+<td>Renate · Personalplanung</td>
+<td><strong>Schichttausch</strong> wechselt nach einem ungedeckten Treffer die Plätze mit dem Ziel. Bei konkurrierenden Wechseln bleibt jeder auf seiner Seite.</td>
+<td>Zwangswochenende</td>
+</tr>
+<tr>
+<td>Jens · Netzwerkadministrator</td>
+<td><strong>Paketverlust</strong> springt auf dem Weg zweimal vor und stört die Spezialangriffe des Ziels.</td>
+<td>Netzwerkzusammenbruch</td>
+</tr>
+<tr>
+<td>Herbert · Rentner auf Aushilfe</td>
+<td><strong>Früher war alles besser</strong> hat eine lange Ausholbewegung. Der Schlag betäubt und schleudert nach oben.</td>
+<td>Die gute alte Zeit</td>
+</tr>
+<tr>
+<td>Chat-Bert · Firmen-KI</td>
+<td><strong>Halluzination</strong> erzeugt zwei schwankende Chatfenster. Der fahrende Bildschirm verteilt außerdem fragwürdige Betriebsanweisungen.</td>
+<td>Digitale Transformation</td>
+</tr>
+</tbody>
+</table>
+<h2>Ralfs Entwicklungsumgebung</h2>
+<p>Die Befehlsnamen stammen aus dem Büroalltag. Für <strong>Alt + F4</strong> wirfst du mit den vier Spielaktionen in der Tabelle ein Fenster. Die gleichnamige Windows-Tastenkombination schließt das Spiel.</p>
+<table>
+<thead>
+<tr>
+<th>Zusammen mit Spezial drücken</th>
+<th>Werkzeug</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keine weitere Aktion</td>
+<td>Doppelklick</td>
+<td>Beide PC-Mäuse fliegen aus und können auf dem Rückweg erneut treffen.</td>
+</tr>
+<tr>
+<td>Block + Richtung</td>
+<td>Drag &amp; Drop</td>
+<td>Zieht ein Ziel vor dir heran.</td>
+</tr>
+<tr>
+<td>Block</td>
+<td>Rechtsklick</td>
+<td>Kontert einen in der Deckung abgefangenen Angriff.</td>
+</tr>
+<tr>
+<td>Sprung</td>
+<td>Strg + Z</td>
+<td>Kehrt zu deiner Position vor drei Sekunden zurück.</td>
+</tr>
+<tr>
+<td>Schlag + Richtung</td>
+<td>Task-Manager</td>
+<td>Bremst und sperrt den Spezialangriff des Gegners kurz.</td>
+</tr>
+<tr>
+<td>Ladeschlag</td>
+<td>Bluescreen</td>
+<td>Wirft Gegner nach einer Vorwarnung nach oben.</td>
+</tr>
+<tr>
+<td>Schlag</td>
+<td>Compilerfehler</td>
+<td>Feuert drei Codefragmente als Fächer.</td>
+</tr>
+<tr>
+<td>Block + Schlag</td>
+<td>Copy &amp; Paste</td>
+<td>Kopiert den Berufstrick der Figur, deren Spezialangriff dich zuletzt erreicht hat. Ohne Vorlage zählt der nächste Gegner.</td>
+</tr>
+<tr>
+<td>Block + Schlag + Richtung</td>
+<td>Alt + F4</td>
+<td>Schleudert ein Fenster vorwärts.</td>
+</tr>
+<tr>
+<td>Sprung + Block</td>
+<td>Git Reset</td>
+<td>Holt Position und Blickrichtung von vor drei Sekunden zurück.</td>
+</tr>
+<tr>
+<td>Sprung + Block + Richtung</td>
+<td>Firewall</td>
+<td>Stellt für gut zwei Sekunden eine Wand auf, die gegnerische Geschosse abfängt.</td>
+</tr>
+<tr>
+<td>Sprung + Ladeschlag</td>
+<td>Stack Overflow</td>
+<td>Lässt drei Fenster vor dir herunterregnen.</td>
+</tr>
+<tr>
+<td>Sprung + Ladeschlag + Richtung</td>
+<td>Memory Leak</td>
+<td>Wirft eine Datenblase, die unterwegs wächst und stärker wird.</td>
+</tr>
+<tr>
+<td>Schlag + Ladeschlag</td>
+<td>Debugger</td>
+<td>Verlangsamt gegnerische Geschosse in deiner Nähe auf 35 % ihres Tempos.</td>
+</tr>
+<tr>
+<td>Schlag + Ladeschlag + Richtung</td>
+<td>Merge Conflict</td>
+<td>Zwei Mauszeiger ziehen getroffene Gegner zu dir.</td>
+</tr>
+<tr>
+<td>Sprung + Schlag</td>
+<td>KR Compiler</td>
+<td>Verwandelt das Extra in der Nähe in ein Geschoss. Ohne erreichbares Extra bleibt der Compiler aus.</td>
+</tr>
+</tbody>
+</table>
+<p>Strg + Z und Git Reset brauchen nach Spielstart und Wiedereinstieg drei Sekunden Verlauf. Leben, Stress und Spezialleiste bleiben beim Zurückspringen erhalten.</p>
+<h3>Forschungsformen</h3>
+<p><strong>Sprung + Block + Schlag</strong> wechselt ohne Spezial zur nächsten Form. Sie bleibt bis zu 15 Sekunden aktiv. Der Balken unter Ralf zeigt die Restzeit. Jede neue Aktivierung beginnt die Dauer von vorn.</p>
+<ol>
+<li><strong>TATARUS</strong> lässt zwei rote Mäuse kreisen. Die fliegenden Mäuse treffen in einem größeren Bereich.</li>
+<li><strong>AURELIS</strong> fängt einen Angriff automatisch ab. Der blaue Schild lädt gut zwei Sekunden nach. Griffe gehen hindurch.</li>
+<li><strong>KR Mycelia Memory</strong> legt am Boden in regelmäßigen Abständen grüne Knotenfallen.</li>
+<li><strong>Sub-Quanten-Gravitation</strong> erhöht die Schwerkraft für nahe Gegner auf das 1,7-Fache.</li>
+<li><strong>KR Compiler Master</strong> ergänzt Ralfs mechanische Mausarme um goldene Codefragmente bei Standardschlägen.</li>
+</ol>
+<p>Im Normalfall löst ein voller Balken <strong>TATARUS</strong> aus. In der goldenen Form öffnet sich beim Einzelfinale stattdessen die <strong>KR-IDE</strong>. Wenn Ralf den Feierabend kompiliert, folgen auf die Warnung eine Druckwelle und ein Schauer aus Bits und Mäusen.</p>
+<h2>Garderobe und Figureneditor</h2>
+<p>Unter <strong>Extras → Figureneditor</strong> wählst du einen Kampfstil und gestaltest dessen Aussehen für dein lokales Profil. Die 33 Originale haben je zwölf zusätzliche Kostüme. Zusammen sind das <strong>396 Kostümvarianten und 33 Originale</strong>. Eine andere Statur, Frisur oder Waffe verändert die Kampfwerte und die Trefferzone nicht. Die 21 gespeicherten Varianten aus Version 1.0 kannst du weiterverwenden. Die zwölf neuen Rollen beginnen im Originalzustand.</p>
+<table>
+<thead>
+<tr>
+<th>Freischaltung im aktuellen Profil</th>
+<th>Kostüm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sofort</td>
+<td>Nachtschicht und Homeoffice</td>
+</tr>
+<tr>
+<td>1 abgeschlossene Runde</td>
+<td>Freitag 15:59</td>
+</tr>
+<tr>
+<td>3 Runden</td>
+<td>Winterdienst</td>
+</tr>
+<tr>
+<td>5 Runden</td>
+<td>TATARUS</td>
+</tr>
+<tr>
+<td>10 Runden</td>
+<td>Postheld</td>
+</tr>
+<tr>
+<td>15 Runden</td>
+<td>KR Master</td>
+</tr>
+<tr>
+<td>3 K. o.</td>
+<td>Wikinger</td>
+</tr>
+<tr>
+<td>8 K. o.</td>
+<td>Neon</td>
+</tr>
+<tr>
+<td>20 K. o.</td>
+<td>Gold</td>
+</tr>
+<tr>
+<td>30 K. o.</td>
+<td>AURELIS</td>
+</tr>
+<tr>
+<td>Geheimcode im Hauptmenü</td>
+<td>Hacker</td>
+</tr>
+</tbody>
+</table>
+<p>&lt;details&gt;
+&lt;summary&gt;Geheimcode anzeigen&lt;/summary&gt;</p>
+<p>Tippe im Hauptmenü <strong>1337</strong> über die obere Ziffernreihe ein. Danach lässt sich das Hacker-Kostüm im Figureneditor anlegen.</p>
+<p>&lt;/details&gt;</p>
+<p>Die Vorschau zeigt gesperrte Kostüme samt Fortschritt. <strong>Enter</strong> auf einem Textfeld beginnt oder beendet die Eingabe. In anderen Feldern übernimmt <strong>Enter</strong> deine Änderungen und wählt die aktuelle Rolle für den markierten Platz. <strong>Entf</strong> setzt die Vorschau der aktuellen Rolle zurück. <strong>Esc</strong> verlässt den Editor ohne Speichern. Weitere Einzelheiten zu Stimme, Emote und Jubel findest du im <a href="Dokumentation-Figuren100.md.html">Handbuch zur ersten Editorversion</a>.</p>
+<h2>Computergegner</h2>
+<p>Die zehn Spielstärken reichen von Praktikant bis Haus-KI. Auf höheren Stufen fallen die Vorlieben der einzelnen Rollen besonders auf. Klaus nimmt Umwege für Kaffee in Kauf. Torsten deckt sich bei Gefahr, während Rita mit dem Wischsalto angreift. Ralf sucht die Gelegenheit für einen Konter. Stefan berücksichtigt bei der Zielwahl Leben, K. o. und Stress. Alex probiert überraschende Sprünge aus. Herbert wartet gern, bis der Gegner die Lücke schließt.</p>
+<h3>Lokales Lernen</h3>
+<p>Öffne <strong>Extras → Figureneditor → F2</strong>. Wähle <strong>Lokales Lernen</strong> und bestätige mit <strong>Enter</strong>. Das Lernen ist zunächst ausgeschaltet. Ab der nächsten vollständigen lokalen Partie merkt sich das Spiel, welche Techniken die Menschen am Rechner bevorzugen. Die Stufen <strong>Teamleitung</strong>, <strong>Vorstand</strong> und <strong>Haus-KI</strong> verwenden diese Erfahrungswerte in späteren lokalen Kämpfen.</p>
+<p>Wer oft blockt, muss häufiger mit Würfen rechnen. Gegen viele Sprünge versucht die KI, den Gegner in der Luft abzufangen. Sie kann eine bevorzugte Laufrichtung abpassen, Ladeschläge und Spezialangriffe blocken, nach Rettungen den Rückweg decken und um beliebte Extras kämpfen. Die Anpassungen folgen Regeln und Häufigkeiten. Sie können danebenliegen.</p>
+<p>Die Datei <code>KI-Training.txt</code> im aktiven Profil speichert die Einstellung, zusammengefasste Zähler und die Ligatabelle. Die Zähler umfassen abgeschlossene Spiele, Angriffstypen, Bewegung nach links und rechts, Sprünge, Blockversuche, Rettungen, aktive Spielzeit in Simulationsschritten und die zehn Arten von Extras. Spielverläufe, Tastendrücke, Gerätekennungen und Audioaufnahmen sind darin nicht enthalten. Ab 128 gewerteten Spielen werden ältere Zähler regelmäßig um ein Achtel verringert. So wirken sich geänderte Gewohnheiten aus.</p>
+<p>Online-Spiele, abgebrochene Partien, der Lehrgang, Einarbeitung, Chaos-Sandbox und reine Computerpartien liefern keine neuen Lerndaten. Beim Ausschalten bleiben die Zähler erhalten. Mit <strong>Lerndaten löschen</strong> und einer zweiten Bestätigung setzt du sie dauerhaft zurück. Die Liga bleibt dabei erhalten.</p>
+<h3>KI-Trainingsliga</h3>
+<p>Auf derselben Seite kannst du <strong>Ein KI-Duell ansehen</strong> oder <strong>16 Duelle in Folge</strong> starten. Wähle mit <strong>↑ ↓</strong>, bestätige mit <strong>Enter</strong> und blättere mit <strong>← →</strong> durch die Tabelle. <strong>Esc</strong> bricht die laufende Partie ab. Zuvor abgeschlossene Duelle bleiben gewertet. Deine Platzbelegung und Spielregeln werden wiederhergestellt.</p>
+<p>Eine Saison dauert 33 Spieltage mit je 16 Duellen und einer spielfreien Rolle. Jede der 33 Figuren trifft einmal auf jede andere. Das ergibt 528 Begegnungen. Es gelten ein Leben, Haus-KI und sechs wechselnde klassische Arenen ohne Gegenstände oder Zufallsereignisse. Die Liga verwendet keine persönlichen Lerndaten und schreibt keine Spielererfolge gut.</p>
+<p>Ein Sieg bringt drei Punkte, ein Unentschieden einen. Bei Punktgleichheit zählen die Differenz aus K. o. und eigenen Stürzen, danach die Siege und zuletzt die Reihenfolge der Rollen. <strong>Neue Saison beginnen</strong> leert nach erneuter Bestätigung nur die Ligatabelle.</p>
+<h2>Reproduzierbare Prüfung unter Windows</h2>
+<p>Nach einem aktuellen KR-Build im Projektverzeichnis mit PowerShell 7 aufrufen.</p>
+<pre><code class="language-powershell">./Labor/Figuren110.ps1 -Balance -Seed 1627000
+</code></pre>
+<p>Der erste Ausgabepfad zeigt auf einen eigenen Testordner. Die ausführbaren Prüfprogramme verwenden den KR-Übersetzungskopf, die Spiel-Header und temporäre Profile. Ohne <code>-Balance</code> entfallen die beiden langen Duellserien. Die folgenden Prüfungen laufen unabhängig davon.</p>
+<table>
+<thead>
+<tr>
+<th>Prüfprogramm</th>
+<th>Gegenstand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>figurenprobe</code></td>
+<td>Spezialangriffe, beide Blickrichtungen, vertauschte Verarbeitungsreihenfolge, Blocken und Verfehlen, alle Rollen und Spielstärken</td>
+</tr>
+<tr>
+<td><code>figuren110</code></td>
+<td>Befehle, Forschungsformen, Luftangriffe, Würfe, Wandabsprünge, Konter, Ladezeit, Team-Finale, Serien, fünf Eingabekanäle, Lernprofil und Ligaspielplan</td>
+</tr>
+<tr>
+<td><code>schicht</code></td>
+<td>Personalakten, Meisteraufgaben, Grenzwerte, Fortschritt, Replay und Priorität der Durchsagen</td>
+</tr>
+<tr>
+<td><code>matrix</code></td>
+<td>Gleichzeitige Treffer und Würfe, 288 Kombinationen aus Platzbelegung, Spiegelung und Reihenfolge, Warnung und Ende aller 33 Finales, Startpositionen</td>
+</tr>
+<tr>
+<td><code>atelierprobe</code></td>
+<td>Beide Tastaturbelegungen im Gastpaket, Editor, Profilschutz, Übernahme von 21 auf 33 Rollen, 528 Ligaspiele, Vorschauen im SDL-Software-Renderer</td>
+</tr>
+</tbody>
+</table>
+<p>Die Bildprüfung vergleicht Pixeldaten der gerenderten Figuren. Sie misst weder die Bildrate am Monitor noch die Qualität einer physischen Audioausgabe. Die Eingabetests verwenden den Spielcode für die Tastaturbelegung und das Paketformat. Sie simulieren keine Internetverbindung.</p>
+<p>Mit <code>-Balance</code> treten alle 528 Rollenpaare auf den sechs klassischen Arenen und allen zehn Spielstärken mit getauschten Plätzen an. Es gelten drei Leben, keine Gegenstände und keine Zufallsereignisse. <code>Duelle.csv</code> enthält die 63.360 Einzelpartien, <code>Bilanz.csv</code> die Ergebnisse pro Rolle. Für jede Figur ergeben sich 3.840 Einsätze.</p>
+<p>Eine separate Serie in <code>Rita.csv</code> stellt Rita und Torsten direkt gegenüber. Für jeden der Startwerte 820001 bis 820020 laufen sechs Arenen, zehn Stufen und beide Platzfolgen einmal mit Standardregeln und einmal ohne Gegenstände und Ereignisse. Das sind 4.800 Partien. Zusätzlich lässt sich der Vergleich der elf ursprünglichen Figuren mit demselben Matrixprogramm über alle geordneten Paarungen, die Startwerte 1 bis 20 und die sechs klassischen Arenen auf Profi durchführen.</p>
+<h3>Lokales Ergebnis vom 19. Dezember 2026</h3>
+<p>Alle 706 Figurenprüfungen, 721 Technik- und Eingabeprüfungen, 277 Schichtprüfungen und 921 Editorprüfungen bestanden. Die Matrix meldete ebenfalls keine Fehler. Eine zuvor falsch zugeordnete Knotenfalle aus <strong>KR Mycelia Memory</strong> wurde korrigiert. Der zusätzliche Test reproduzierte zuerst das Vererben der Finalstärke und bestätigte danach den korrekten eigenständigen Treffer mit 11 % Stress.</p>
+<p>Die Editorprüfung unterschied alle 429 Original- und Kostümdarstellungen anhand ihrer Pixeldaten. Die vollständige KI-Liga endete mit 32 Begegnungen pro Figur. Saisonabbruch, Fortsetzung, Zurücksetzen und die Trennung von Spielerfortschritt und Ligastand wurden geprüft.</p>
+<table>
+<thead>
+<tr>
+<th>Serie</th>
+<th style="text-align:right">Partien</th>
+<th style="text-align:right">Remis</th>
+<th>Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>33 Rollen, zehn Stufen</td>
+<td style="text-align:right">63.360</td>
+<td style="text-align:right">30</td>
+<td>Sieganteile von 42,29 % bis 55,89 %. Ralf 45,05 %, Rita 51,33 %.</td>
+</tr>
+<tr>
+<td>Rita gegen Torsten, Standard</td>
+<td style="text-align:right">2.400</td>
+<td style="text-align:right">6</td>
+<td>Rita 1.226 Siege, Torsten 1.168</td>
+</tr>
+<tr>
+<td>Rita gegen Torsten, ohne Extras und Ereignisse</td>
+<td style="text-align:right">2.400</td>
+<td style="text-align:right">7</td>
+<td>Rita 1.166 Siege, Torsten 1.227</td>
+</tr>
+<tr>
+<td>Elf ursprüngliche Figuren, Profi, Standard</td>
+<td style="text-align:right">13.200</td>
+<td style="text-align:right">8</td>
+<td>Sieganteile von 47,79 % bis 54,17 %</td>
+</tr>
+<tr>
+<td>Elf ursprüngliche Figuren, Profi, ohne Extras und Ereignisse</td>
+<td style="text-align:right">13.200</td>
+<td style="text-align:right">13</td>
+<td>Sieganteile von 44,38 % bis 57,33 %</td>
+</tr>
+</tbody>
+</table>
+<p>Alle 94.560 Duelle endeten innerhalb des Simulationslimits. Die Sieganteile schließen Remis in den Nenner ein. Rita gewann im gesonderten Paarvergleich 2.392 von 4.800 Partien, Torsten 2.395. Die Spielstärke macht in dieser Stichprobe einen Unterschied. Über beide Regelsätze hinweg gewann Rita auf Azubi 214 von 480 Partien, auf Profi 217 von 480 und auf Praktikant 300 von 480. Das Gesamtergebnis lässt sich daher nicht auf jede einzelne Stufe und Arena übertragen.</p>
+<p>Nach der Korrektur der Knotenfalle wurde die gesamte Reihe mit dem neu gebauten Matrixprogramm und denselben Startwerten wiederholt. Die vier Ergebnisdateien waren bytegleich. Die Wiederholung dient der Reproduzierbarkeitsprüfung und zählt in der Tabelle jeweils nur einmal.</p>
+</article></main></html>

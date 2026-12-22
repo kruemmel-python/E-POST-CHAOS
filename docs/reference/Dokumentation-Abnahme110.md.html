@@ -1,0 +1,175 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Abnahme110 · E-POST CHAOS</title><link rel="stylesheet" href="../style.css"><main class="reference"><a href="../developer.html">← E-POST CHAOS · Developer</a><article><h1>E-POST CHAOS 1.1.0 · Lokale Abnahme am 19. Dezember 2026</h1>
+<p>Die Windows-x64-Fassung entstand mit der KR Compiler IDE 4.3.2, C++20, Rust und SDL3. Der Spielbuild und die UI-Prüfungen liefen unter Windows. Der zweite native Serverkern lief unter Ubuntu 24.04.1 in WSL. Die Abnahme enthält keinen Vierstundentest.</p>
+<h2>Geprüfte Dateien</h2>
+<table>
+<thead>
+<tr>
+<th>Datei</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.1.0/EPostChaos-1.1.0-Windows-x64.zip">EPostChaos-1.1.0-Windows-x64.zip</a></td>
+<td><code>3334f06f896af2b0da58029cd9038c579b064503db675edaa16aefe51b7bb3ae</code></td>
+</tr>
+<tr>
+<td>EPostChaos.exe · AMD64</td>
+<td><code>369ad9c3c4b97a7c45d9bd29963dc77bb78c7310db17f5acb609eaf1884b2c4f</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Spielanleitung.pdf">Spielanleitung.pdf</a> · 73 Seiten</td>
+<td><code>ba0c11d5bf8e1d4fb8d5d19823e3802f3bebbd806fb86e5af03f536782b49c50</code></td>
+</tr>
+</tbody>
+</table>
+<p>Das ZIP enthält 28 Dateien und hat 18.820.423 Bytes. Nach dem Entpacken wurden die enthaltenen Dateien mit der Build-Ausgabe abgeglichen. Der optionale Installer lief in einem getrennten Zielverzeichnis ohne Verknüpfung. Die portable EXE lief mit einem auf Windows-Systemordner beschränkten Suchpfad. SDL-Audio und Windows-Sprachausgabe meldeten sich im Fenstertest betriebsbereit. Die Ablaufspur der EXE war bytegleich mit der des separat gebauten Simulationsprüfstands.</p>
+<h2>Spiel und Speicherung</h2>
+<table>
+<thead>
+<tr>
+<th>Bereich</th>
+<th>Geprüfter Umfang und Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KR-Build</td>
+<td>422 erfolgreiche Prüfungen. Nach dem Entpacken erneut 422, dazu Fensterstart, Pause, Rückkehr und reguläres Ende.</td>
+</tr>
+<tr>
+<td>Spielwelt</td>
+<td>29 Arenen × 75 Ereignisse, 1.166.400 Simulationsaufrufe, keine Fehler bei Auswahl, Positionen, Stress und Projektilgrenzen.</td>
+</tr>
+<tr>
+<td>Duellmatrix</td>
+<td>528 Paare × 29 Bühnen × beide Platzfolgen. 30.624 Duelle, zehn wechselnde KI-Stufen, kein Zeitlimit überschritten. Der zweite Lauf ergab eine bytegleiche CSV.</td>
+</tr>
+<tr>
+<td>Spielmodi</td>
+<td>128 Spiele der bisherigen Reihe und 51 weitere Spiele mit 490 Prüfkriterien. Zusätzlich 290 Partien für zehn neue Modi auf allen Bühnen. Zwei UI-Reihen mit 321 und 221 erfolgreichen Prüfungen.</td>
+</tr>
+<tr>
+<td>Kampagne II</td>
+<td>Alle 15 Kapitel und sechs Geheimarchive mit zwei und vier KI-Plätzen. Die gemischte Gruppe erreichte ebenfalls das versteckte Ende.</td>
+</tr>
+<tr>
+<td>Figuren</td>
+<td>706 Figurenprüfungen, 721 Technikprüfungen und 921 Editorprüfungen. 429 verschiedene Darstellungen, vollständige KI-Liga mit 528 Begegnungen.</td>
+</tr>
+<tr>
+<td>Zentrale</td>
+<td>133 erfolgreiche Prüfungen mit altem Profil aus 0.9.0, Bühnen, Netzwerkbildern, Studio und 25 Jukebox-Titeln.</td>
+</tr>
+<tr>
+<td>Firma</td>
+<td>125 Prüfungen einschließlich Ausweis und Stempelpass aus 1.0.0, Karten, echtem Kampfdurchlauf, Trefferkarte, Simulator, Profilwechsel, Export, Wiederherstellung, beschädigten Daten und Mods.</td>
+</tr>
+<tr>
+<td>Filmarchiv</td>
+<td>19 alte Szenen aus Version 1.0.0 lokal eingelesen und in das neue Format übertragen. Abgeschnittene Daten und alte Netzwerkpakete wurden abgewiesen.</td>
+</tr>
+</tbody>
+</table>
+<p>Die separaten <a href="Dokumentation-Figuren110.md.html">Figurenreihen</a> umfassten 94.560 Duelle. Rita gewann 2.392 von 4.800 direkten Begegnungen, Torsten 2.395, 13 endeten unentschieden. Die Verteilung unterscheidet sich nach Stufe. Auf Profi gewann Rita 217 von 480 Partien, auf Praktikant 300 von 480. Das Gesamtergebnis belegt keine gleichmäßige Balance jeder einzelnen Kombination.</p>
+<p>Bei der Integration fielen unter anderem ein doppelt eingelesener Mod-Ordner, eine zurückgesetzte Trefferstatistik, zu kurze Griffe und Spezialladungen sowie eine Falle mit irrtümlich übernommener Finalstärke auf. Nach den Korrekturen liefen die zugehörigen Prüfungen erneut. Im Statistiktest entsprachen 22 Treffer auf der Karte den 22 Kontakten im Kampf.</p>
+<h2>Messungen mit VSync</h2>
+<p>Jeder Lauf enthält 780 Bilder ohne Sprachlast, 780 mit synthetischer Sprachlast und 600 Replay-Bilder. Die aktive Zeit umfasst Eingabe, Simulation, Zeichnen und die Wartezeit in SDL_RenderPresent. Die vor dem Einlesen der Eingabe geplante Wartephase fließt zusätzlich in den Ausgabeabstand ein.</p>
+<table>
+<thead>
+<tr>
+<th>Messwert</th>
+<th style="text-align:right">Entwicklungslauf</th>
+<th style="text-align:right">Schlussstand A</th>
+<th style="text-align:right">Schlussstand B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aktive Zeit, Median in ms</td>
+<td style="text-align:right">8,978</td>
+<td style="text-align:right">8,980</td>
+<td style="text-align:right">8,991</td>
+</tr>
+<tr>
+<td>Aktive Zeit, 99. Perzentil in ms</td>
+<td style="text-align:right">12,805</td>
+<td style="text-align:right">10,646</td>
+<td style="text-align:right">9,673</td>
+</tr>
+<tr>
+<td>Aktive Zeit, Maximum in ms</td>
+<td style="text-align:right">29,656</td>
+<td style="text-align:right">60,164</td>
+<td style="text-align:right">40,400</td>
+</tr>
+<tr>
+<td>Aktive Zeit über 16,67 ms</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>Ausgabeabstand, Median in ms</td>
+<td style="text-align:right">16,666</td>
+<td style="text-align:right">16,667</td>
+<td style="text-align:right">16,668</td>
+</tr>
+<tr>
+<td>Ausgabeabstand, 99. Perzentil in ms</td>
+<td style="text-align:right">19,126</td>
+<td style="text-align:right">18,031</td>
+<td style="text-align:right">17,342</td>
+</tr>
+<tr>
+<td>Present-Rückgaben pro Sekunde</td>
+<td style="text-align:right">59,94</td>
+<td style="text-align:right">59,82</td>
+<td style="text-align:right">59,84</td>
+</tr>
+</tbody>
+</table>
+<p>Die aktive Zeit blieb am 99. Perzentil in allen drei Läufen unter 16,67 ms. Einzelne Bilder überschritten die Schwelle. Der Prüfstand misst die Rückkehr aus dem Präsentationsaufruf. Eine garantierte Bildzeit oder die Latenz am physischen Bildschirm lässt sich daraus nicht ableiten.</p>
+<h2>Netzwerk und Stimme</h2>
+<p>Die fünf lokalen Verzögerungsprofile nutzten je 120 Antworten ohne und 120 mit synthetischer Sprachlast. Das isolierte Testprogramm verwendete TCP 49289, die portable Fassung den regulären Port 47931.</p>
+<table>
+<thead>
+<tr>
+<th>Vorgabe</th>
+<th style="text-align:right">P95 ohne Sprachlast in ms</th>
+<th style="text-align:right">P95 mit Sprachlast in ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 ms</td>
+<td style="text-align:right">3,01</td>
+<td style="text-align:right">3,56</td>
+</tr>
+<tr>
+<td>40 ms</td>
+<td style="text-align:right">44,88</td>
+<td style="text-align:right">44,14</td>
+</tr>
+<tr>
+<td>80 ms</td>
+<td style="text-align:right">91,40</td>
+<td style="text-align:right">85,23</td>
+</tr>
+<tr>
+<td>150 ms</td>
+<td style="text-align:right">157,59</td>
+<td style="text-align:right">154,35</td>
+</tr>
+<tr>
+<td>80 ms mit Schwankungen</td>
+<td style="text-align:right">105,84</td>
+<td style="text-align:right">110,54</td>
+</tr>
+</tbody>
+</table>
+<p>Alle 1.200 TLS-Antworten kamen an. Die größte gemessene Warteschlange umfasste 423 Byte. Es wurde kein verlorener Sprachblock gezählt. Das Relay lieferte zusätzlich 240 Antworten. Die nativen Serverkerne bestanden je 341 Netzbildprüfungen für 29 Modi und 29 Arenen. Geprüft wurden auch Raumbeitritt, Gruppensprache, Zuschauerchat, Verbindungsabbruch, KI-Ersatz, neues Wiederaufnahmeticket und Hostwechsel.</p>
+<p>Der Ersatzhost öffnet eine neue geschützte Lobby. Die Gruppe startet die unterbrochene Partie dort neu. Die Sprachtests verwendeten virtuelle Geräte und Testsignale. Reale Headsets, Raumakustik, Internetstrecken und öffentliche Server wurden nicht praktisch geprüft. Der freiwillige Versionsvergleich wurde mit neun lokalen Antworten geprüft. Die englischen Texte wurden maschinell übersetzt und teilweise redaktionell überarbeitet. Bei zusammengesetzten Texten können deutsche Fragmente verbleiben.</p>
+<h2>Wiederholung</h2>
+<p><a href="Labor-README.md.html">Prüfstand</a> · <a href="Dokumentation-Entwicklung.md.html">Windows-Build</a> · <a href="Dokumentation-Modi110.md.html">Spielmodi</a> · <a href="Dokumentation-Figuren110.md.html">Figuren und Balance</a> · <a href="Dokumentation-Mehrspieler.md.html">Server und Sprache</a></p>
+</article></main></html>

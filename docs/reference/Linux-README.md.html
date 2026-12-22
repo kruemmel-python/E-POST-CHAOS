@@ -1,0 +1,11 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>README · E-POST CHAOS</title><link rel="stylesheet" href="../style.css"><main class="reference"><a href="../developer.html">← E-POST CHAOS · Developer</a><article><h1>E-POST CHAOS 2.1.0 unter Linux x64</h1>
+<p>Diese experimentelle Ausgabe startet das Windows-Spiel über Wine. Der separate KRVN-Broker läuft nativ. Wine selbst ist nicht enthalten.</p>
+<ol>
+<li>Installiere Wine mit 64-Bit-Unterstützung über deine Distribution. Verwende eine grafische Sitzung und ein normales Benutzerkonto.</li>
+<li>Entpacke das Archiv vollständig in einen beschreibbaren Ordner. Öffne dort ein Terminal.</li>
+<li>Starte das Spiel mit <code>bash Start.sh</code>. Beim ersten Start richtet Wine das eigene Profil ein. Mit <strong>F5 → P</strong> öffnest du die Raumsuche. <strong>F1</strong> erklärt die Bedienung. Die mehrsprachige Übersicht liegt in docs/Online210.html.</li>
+</ol>
+<p>Das Profil liegt unter <code>$XDG_DATA_HOME/epost-chaos/wine64</code>, üblicherweise in <code>~/.local/share/epost-chaos/wine64</code>. Mit <code>EPOST_WINEPREFIX</code> kannst du einen anderen absoluten Pfad angeben. Bewahre dieses Profil bei Updates auf.</p>
+<p>Die deutsche Anleitung liegt als PDF und Text bei. Für die anderen Ausgaben entpacke <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.0.0/EPostChaos-2.0.0-Handbuecher.zip">alle Handbücher</a> im Spielordner. Öffne die PDF bei Bedarf direkt im Linux-PDF-Reader.</p>
+<p>Der native Broker im Paket KRVN-2.0-Linux-x64.zip dient dem Betrieb eines eigenen Vermittlers. Die Anleitung steht in Betrieb210.md im Brokerpaket. Das Handbuch zu 2.0.0 bleibt für die bisherigen Spielfunktionen enthalten. Die Erweiterungen für 2.1.0 erklären docs/Freitag210.md und docs/DauerWM210.md.</p>
+</article></main></html>

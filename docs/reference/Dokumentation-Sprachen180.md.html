@@ -1,0 +1,86 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sprachen180 · E-POST CHAOS</title><link rel="stylesheet" href="../style.css"><main class="reference"><a href="../developer.html">← E-POST CHAOS · Developer</a><article><h1>E-POST CHAOS 1.8.0 · Sprachen</h1>
+<h2>Sprache wechseln</h2>
+<p>Öffne im Hauptmenü <strong>Firma → Technik &amp; Sicherung → Sprache</strong>. Wechsle mit den Pfeiltasten oder klicke auf die Sprachauswahl. Die Änderung gilt sofort. Mit F8 öffnest du die Spielanleitung für die ausgewählte Sprache. Fehlt die passende PDF, öffnet das Spiel die deutsche Anleitung.</p>
+<p>Beim ersten Start folgt das Spiel der Windows-Oberflächensprache. Ältere Technikprofile übernehmen ihre bisherige Einstellung für Deutsch oder Englisch. Das Spiel speichert die neue Auswahl im Technikprofil. Verschiedene Teilnehmer einer Onlinepartie können unterschiedliche Sprachen wählen. Freie Chatbeiträge, Profilnamen und Codes bleiben im Original.</p>
+<table>
+<thead>
+<tr>
+<th>Sprache</th>
+<th>Kennung</th>
+<th>Sprache</th>
+<th>Kennung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deutsch</td>
+<td>de-DE</td>
+<td>Čeština</td>
+<td>cs-CZ</td>
+</tr>
+<tr>
+<td>English (UK)</td>
+<td>en-GB</td>
+<td>Türkçe</td>
+<td>tr-TR</td>
+</tr>
+<tr>
+<td>English (US)</td>
+<td>en-US</td>
+<td>Українська</td>
+<td>uk-UA</td>
+</tr>
+<tr>
+<td>Français</td>
+<td>fr-FR</td>
+<td>Русский</td>
+<td>ru-RU</td>
+</tr>
+<tr>
+<td>Español</td>
+<td>es-ES</td>
+<td>Svenska</td>
+<td>sv-SE</td>
+</tr>
+<tr>
+<td>Italiano</td>
+<td>it-IT</td>
+<td>Dansk</td>
+<td>da-DK</td>
+</tr>
+<tr>
+<td>Português (Portugal)</td>
+<td>pt-PT</td>
+<td>日本語</td>
+<td>ja-JP</td>
+</tr>
+<tr>
+<td>Português (Brasil)</td>
+<td>pt-BR</td>
+<td>简体中文</td>
+<td>zh-CN</td>
+</tr>
+<tr>
+<td>Nederlands</td>
+<td>nl-NL</td>
+<td>한국어</td>
+<td>ko-KR</td>
+</tr>
+<tr>
+<td>Polski</td>
+<td>pl-PL</td>
+<td>العربية</td>
+<td>ar-SA</td>
+</tr>
+</tbody>
+</table>
+<h2>Sprachprüfung</h2>
+<p>Im KR Developer Control Center öffnet <strong>F4</strong> das Localization Studio. Mit den Pfeiltasten wählst du einen Katalog zum Vergleich mit der deutschen Vorlage. <strong>F2</strong> schaltet die Live-Prüfung ein. Verlasse die Ansicht und halte Strg über einem Text, um Token, Ausgangstext und Ausgabe zu vergleichen. <strong>F5</strong> lädt die ausgewählte Spielsprache neu, <strong>F6</strong> exportiert eine lokale CSV-Datei und <strong>F7</strong> prüft die verfügbaren Schriftzeichen. Eine Breitenwarnung zeigt, dass das Spiel den Text in die verfügbare Fläche einpassen muss.</p>
+<h2>Kataloge pflegen</h2>
+<p>Die bearbeitbaren Übersetzungen liegen in <code>Sprachen/&lt;Kennung&gt;.json</code>. Ein Schlüssel ist der deutsche Ausgangstext einschließlich seiner Leerzeichen. Die JSON-Dateien dienen auch dem Handbuch und der Serveroberfläche. Unter <code>Sprachen/Korrekturen</code> liegen die redaktionell erstellten Übersetzungen, die in die jeweiligen Sprachfassungen übernommen wurden.</p>
+<p>Nach Änderungen erzeugt <code>python Lokalisierung/katalog.py</code> aus den JSON-Dateien UTF-8-Kataloge für die eigene <a href="Lokalisierung-README.md.html">i18Token-Engine</a>. Der C++-Kern ist im Spiel enthalten. Für die Textanzeige sind weder ein Übersetzungsmodell noch API-Schlüssel erforderlich. Die Installation nutzt zusätzlich <code>Sprachen/Setup.json</code>.</p>
+<p>Die Spieltexte wurden mit lokal ausgeführten Übersetzungsmodellen und redaktionell erstellten Begriffen erstellt. Es gibt keine vollständige muttersprachliche Abnahme. Prüfe bei Änderungen besonders Wortspiele, kurze Einzelwörter, Tastennamen und dynamisch zusammengesetzte Meldungen. Deutsch ist die Referenzfassung.</p>
+<h2>Handbuch bauen</h2>
+<p>Nach dem KR-Build erstellt <code>Handbuch/Erstellen.ps1 -Alle</code> die Bilder und Dokumente in allen Sprachen. Einzelne Sprachen lassen sich beispielsweise mit <code>-Sprachen fr-FR,ja-JP</code> auswählen. Dafür müssen die entsprechenden Windows-Schriften installiert sein. Für den eigentlichen PDF-Bau werden Python, ReportLab und pypdf benötigt. Die deutsche Ausgabe liegt beim Spiel, weitere Ausgaben liegen unter <code>Handbuch/&lt;Kennung&gt;</code>. Nach dem Erzeugen kopiert ein erneuter Paketbuild auch diese Dokumente in die Distribution.</p>
+<p>Für Ergänzungen an den Handbuchtexten zunächst <code>python Handbuch/manual.py --extract</code> aufrufen und die neuen Einträge aus <code>Handbuch/segmente.json</code> in den Sprachdateien ergänzen. Der Generator meldet fehlende Segmente und fehlende Schriftzeichen.</p>
+</article></main></html>

@@ -1,0 +1,20 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>README · E-POST CHAOS</title><link rel="stylesheet" href="../style.css"><main class="reference"><a href="../developer.html">← E-POST CHAOS · Developer</a><article><h1>KR Language Analyzer</h1>
+<p>Der Bericht zeigt, welche Sprachen im Projekt stecken. Die Dateiübersicht ordnet jedes Byte genau einer Dateisprache zu. Für <code>.kr</code> und <code>.kr.in</code> zeigt die zweite Tabelle die enthaltenen Sprachsegmente. Der JSON-Bericht enthält pro Datei und Segment Bytes, physische Zeilen und syntaktisch erkannte Funktionsdefinitionen. Eine letzte Zeile ohne Zeilenumbruch zählt mit. Zeilen einzelner Segmente können sich dieselbe Quellzeile teilen.</p>
+<h2>Lokal aus dem Projektstamm</h2>
+<p>Benötigt werden Git, Python 3.12 und ein JDK ab 17. Am besten eine eigene Python-Umgebung verwenden. Diese Werkzeuge gehören ausschließlich zur Analyse.</p>
+<pre><code class="language-sh">git clone --filter=blob:none --no-checkout https://github.com/kruemmel-python/KR-Compiler.git ../kr-analyzer-compiler
+git -C ../kr-analyzer-compiler sparse-checkout set windows/src/kr/compile
+git -C ../kr-analyzer-compiler checkout --detach 05b9bc107d8948ab23f38bb52104b4b511fc6c17
+python -m pip install --only-binary=:all: -r tools/kr-language-analyzer/requirements.txt
+python tools/kr-language-analyzer/test_analyzer.py ../kr-analyzer-compiler
+python tools/kr-language-analyzer/analyzer.py --compiler ../kr-analyzer-compiler --json ../kr-report.json --check
+</code></pre>
+<p>Ohne <code>--check</code> aktualisiert das Werkzeug den markierten Abschnitt der README und das SVG. Mit <code>--build KR_BUILD</code> untersucht es zusätzlich lokale generierte Quellen im JSON. Build-Ausgaben und die erzeugte Online-Anleitung bleiben aus den Anteilen ausgeschlossen. Auf GitHub erstellt jeder Lauf den Download <code>kr-language-report</code>. Nur auf main darf ein separater Job die beiden Dokumentationsdateien aktualisieren.</p>
+<h2>Grenzen und Reproduzierbarkeit</h2>
+<ul>
+<li>Basis sind die unveränderten Blobs im Git-Index. Neue lokale Änderungen werden nach <code>git add</code> berücksichtigt. Die Liste der Quellformate und Header-Zuordnungen steht in <code>classify</code> und <code>EXT</code>. Daten, Medien, Konfiguration und Dokumentation zählen nicht zum Quellcode. Die Statistik umfasst auch Entwicklungstools und Tests.</li>
+<li><a href="https://github.com/kruemmel-python/KR-Compiler/tree/05b9bc107d8948ab23f38bb52104b4b511fc6c17/windows/src/kr/compile">KR-Parser</a> für C++, Go und Rust. Die KRVN-Vorlagen verwenden zusätzlich Python-Funktionen mit <code>def</code> ab Spalte eins. Diese werden vorab mit Tree-sitter erkannt und für den KR-Parser positionsgetreu ausgeblendet. Nicht zugeordnete Zwischenräume und Kommentare bleiben bei KR.</li>
+<li>Tree-sitter zählt benannte Funktions- und Methodendefinitionen ohne Makroexpansion. <code>recovery: true</code> weist auf mögliche Unsicherheiten des Syntaxbaums hin, etwa bei Präprozessorzweigen. Die Werte sind keine Aussage zur Laufzeit oder Bedeutung einer Sprache.</li>
+<li>Die <a href="https://github.com/kruemmel-python/kr-unified-grammar">TextMate-Grammatik</a> ist ein eigener Beitrag für Syntaxhervorhebung. GitHub entscheidet unabhängig über die Aufnahme in Linguist.</li>
+</ul>
+</article></main></html>

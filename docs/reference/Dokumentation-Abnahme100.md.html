@@ -1,0 +1,162 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Abnahme100 · E-POST CHAOS</title><link rel="stylesheet" href="../style.css"><main class="reference"><a href="../developer.html">← E-POST CHAOS · Developer</a><article><h1>E-POST CHAOS 1.0.0 · Lokale Abnahme</h1>
+<p><strong>19. Dezember 2026 · Windows x64 · KR Compiler IDE 4.3.2</strong></p>
+<p>Das geprüfte Paket heißt <code>EPostChaos-1.0.0-Windows-x64.zip</code> und enthält 17 Dateien. Der SHA-256-Wert des ZIP lautet <code>f3a4f50b0415c975a581545065798f076abf469f1c8d85af5e650a9e63a34321</code>. Die EXE hat den Maschinentyp AMD64 und den SHA-256-Wert <code>3b905aab533469ba63b870e9d594f082f7d5cdac68dd4c2d37d571411f929291</code>.</p>
+<p>Entpacke das Archiv vollständig. Starte <code>EPostChaos.exe</code> und wähle <strong>Schnellspiel → Enter</strong> für die erste Runde. Alternativ kopiert das enthaltene Skript <code>Installieren.ps1</code> die Dateien unter das lokale Benutzerprofil und legt eine Verknüpfung an. Für den Test wurde das Installationsziel umgeleitet und die Verknüpfung ausgelassen. Es wurde kein bestehendes Benutzerprofil für die Tests verwendet.</p>
+<h2>Prüfungen</h2>
+<table>
+<thead>
+<tr>
+<th>Bereich</th>
+<th>Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KR-Build</td>
+<td>Windows-Build und strenge C++20-Prüfung mit <code>-Wall -Wextra -Werror</code> bestanden</td>
+</tr>
+<tr>
+<td>Produkt und Paket</td>
+<td>354 erfolgreiche Prüfungen im Build und dieselben 354 nochmals aus dem entpackten ZIP. Start mit reduziertem Suchpfad, Hauptmenü, Kampf, Pause, Rückkehr und Beenden erfolgreich. SDL und SAPI initialisiert. Alle 17 Dateien bytegleich.</td>
+</tr>
+<tr>
+<td>Spielkern</td>
+<td>Unabhängig erzeugte Spuren von Labor und entpacktem Spiel übereinstimmend</td>
+</tr>
+<tr>
+<td>Kampagne und Modi</td>
+<td>118 vollständige Spiele und 195 UI-Prüfungen. Alle 19 Modi per F6, zehn Kapitel, Ralf-Epilog, 30 Wellen und Turniere mit 4, 8, 16 und 32 Teilnehmenden.</td>
+</tr>
+<tr>
+<td>Figuren</td>
+<td>331 Kampfprüfungen, 205 Schichtprüfungen und 421 Editorprüfungen. Alle 168 Darstellungen der 21 Rollen mit jeweils acht Varianten waren im Pixelvergleich verschieden.</td>
+</tr>
+<tr>
+<td>Spielwelt</td>
+<td>Alle 570 Kombinationen aus 19 Arenen und 30 Ereignissen. 305.612 Simulationsaufrufe. Geprüft wurden unter anderem Auswahl, Positionen, Stress und Projektilgrenzen.</td>
+</tr>
+<tr>
+<td>Rollen und Schauplätze</td>
+<td>7.980 Duelle aus 210 Paaren, beiden Platzfolgen und 19 Arenen. 7.980 Wiederholungen mit byteidentischen Ergebnisdateien einschließlich der Zustandsprüfwerte. Kein Zeitlimit erreicht.</td>
+</tr>
+<tr>
+<td>Profile und Studio</td>
+<td>82 Prüfungen einschließlich Bildspeicherung. Import einer vom 0.9.0-Testprogramm erzeugten Datei, Sicherung, Profiltrennung, Arenaimport, beschädigte Daten, 900 Replay-Bilder, Ultrabreit in 2560 × 1080 und Audioausgabe in den virtuellen Stream für alle zehn Titel.</td>
+</tr>
+<tr>
+<td>Video</td>
+<td>Acht Sekunden AVI ohne Ton. FFprobe erkannte 240 Bilder mit 640 × 360 Pixeln. FFmpeg dekodierte den vollständigen Stream fehlerfrei.</td>
+</tr>
+<tr>
+<td>Handbuch</td>
+<td>51 Seiten, interne Navigation, neue Abbildungen aus dem Spiel. Die Erstellung meldete keine Textüberläufe.</td>
+</tr>
+</tbody>
+</table>
+<p>Bei der Integration mussten unter anderem der Mausklick auf Ralfs verschobenes Porträt, die Vorwarnung von TATARUS, die Figur nach einem Sturz im Schichtroulette und die Testinitialisierung der LAN-Anzeige korrigiert werden. Die zugehörigen Prüfungen wurden wiederholt.</p>
+<h2>Balance</h2>
+<p>In einer getrennten <a href="Dokumentation-Figuren100.md.html">Balanceprüfung</a> endeten 47.400 Duelle innerhalb des Zeitlimits. In den 17.640 Duellen mit dem gesamten Kader lagen die Sieganteile je Rolle zwischen 42,02 und 56,31 Prozent. Ralf gewann genau 50 Prozent. Dieser Lauf nutzte die sechs klassischen Arenen. Die später ergänzte Reichweitenskalierung ist auf die Sandbox begrenzt.</p>
+<p>Im Direktvergleich über sieben Stufen gewann Rita 1.772 von 3.360 Partien, Torsten 1.585. Drei endeten unentschieden. Die kleineren Vergleiche auf der Stufe Profi ergaben 114 und 116 Siege für Rita aus jeweils 240 Duellen. Aus den Messungen lässt sich keine Gleichheit auf jeder Stufe oder für menschliche Spieler ableiten.</p>
+<h2>Bildausgabe bei 60 Hz</h2>
+<p>Zwei Läufe mit jeweils 2.160 Bildern, vier Figuren, Sprachlast und Replay. VSync blieb bis zum letzten Bild aktiv. Die aktive Zeit beginnt nach der geplanten Wartephase und enthält Eingabe, Simulation, Darstellung und die Wartezeit in SDL_RenderPresent. Der Abstand zweier Rückgaben umfasst auch die geplante Wartephase.</p>
+<table>
+<thead>
+<tr>
+<th>Messung</th>
+<th style="text-align:right">Lauf 1</th>
+<th style="text-align:right">Lauf 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aktive Zeit, Median</td>
+<td style="text-align:right">9,00 ms</td>
+<td style="text-align:right">8,99 ms</td>
+</tr>
+<tr>
+<td>Aktive Zeit, 99. Perzentil</td>
+<td style="text-align:right">9,64 ms</td>
+<td style="text-align:right">9,37 ms</td>
+</tr>
+<tr>
+<td>Aktive Zeit, Maximum</td>
+<td style="text-align:right">19,22 ms</td>
+<td style="text-align:right">10,82 ms</td>
+</tr>
+<tr>
+<td>Aktive Zeit über 16,67 ms</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Ausgabeabstand, Median</td>
+<td style="text-align:right">16,66 ms</td>
+<td style="text-align:right">16,66 ms</td>
+</tr>
+<tr>
+<td>Ausgabeabstand, 99. Perzentil</td>
+<td style="text-align:right">17,28 ms</td>
+<td style="text-align:right">17,02 ms</td>
+</tr>
+<tr>
+<td>Ausgabeabstand, Maximum</td>
+<td style="text-align:right">26,89 ms</td>
+<td style="text-align:right">18,51 ms</td>
+</tr>
+<tr>
+<td>Rückgaben pro Sekunde</td>
+<td style="text-align:right">60,003</td>
+<td style="text-align:right">60,015</td>
+</tr>
+</tbody>
+</table>
+<p>Das 99. Perzentil der aktiven Zeit liegt in beiden Läufen unter 16,67 ms. Eine durchgängige Obergrenze von 16,67 ms für jedes einzelne Bild ist nicht belegt.</p>
+<h2>Netzwerk</h2>
+<p>Getrennte Windows-Prozesse auf demselben PC prüften die lokale Verbindung, drei Gäste, Sprachausgabe ohne eigenes Echo, zwei Zuschauer, alle 19 Modi, LAN-Anzeige per UDP, Abstimmung, Sperren, KI-Ersatz und Wiederverbindung auf demselben Platz. Über das separat gestartete private Relay kamen 240 vollständige TLS-Antworten an.</p>
+<p>Die folgenden fünf lokalen Versuche umfassten jeweils 120 Antworten ohne und 120 mit synthetischer Sprachlast. Die Tabelle zeigt die Zeit vom Senden der Eingabe bis zum Empfang des zugehörigen Zustands. In den Protokollen wurde kein verlorener Audioblock gezählt.</p>
+<table>
+<thead>
+<tr>
+<th>Zusätzliche Laufzeit insgesamt</th>
+<th style="text-align:right">Median ohne Sprache</th>
+<th style="text-align:right">Median mit Sprache</th>
+<th style="text-align:right">95. Perzentil mit Sprache</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 ms</td>
+<td style="text-align:right">1,54 ms</td>
+<td style="text-align:right">1,43 ms</td>
+<td style="text-align:right">2,93 ms</td>
+</tr>
+<tr>
+<td>40 ms</td>
+<td style="text-align:right">42,96 ms</td>
+<td style="text-align:right">48,23 ms</td>
+<td style="text-align:right">53,78 ms</td>
+</tr>
+<tr>
+<td>80 ms</td>
+<td style="text-align:right">82,90 ms</td>
+<td style="text-align:right">92,54 ms</td>
+<td style="text-align:right">101,49 ms</td>
+</tr>
+<tr>
+<td>150 ms</td>
+<td style="text-align:right">152,98 ms</td>
+<td style="text-align:right">153,41 ms</td>
+<td style="text-align:right">166,14 ms</td>
+</tr>
+<tr>
+<td>80 ms mit Schwankungen</td>
+<td style="text-align:right">95,02 ms</td>
+<td style="text-align:right">100,07 ms</td>
+<td style="text-align:right">114,88 ms</td>
+</tr>
+</tbody>
+</table>
+<h2>Grenzen und Wiederholung</h2>
+<p>Die Prüfungen liefen mit isolierten Verzeichnissen und mehreren getrennten Testaufrufen. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme100.ps1">Labor/Abnahme100.ps1</a> bündelt die wichtigsten Schritte für künftige Wiederholungen. Die beiden historischen 13.200er-Reihen und der externe Videodecoder sind zusätzliche Einzelprüfungen. Der gebündelte Aufruf wurde nicht noch einmal als Ganzes durchlaufen.</p>
+<p>Ein Vierstundentest war ausgeschlossen. Nicht geprüft wurden physische Headsets und Controller, Spielgefühl mit menschlichen Gruppen, getrennte PCs, öffentliches Internet und echte 75-, 120- oder 144-Hz-Monitore. Die Update-Schaltfläche öffnet die GitHub-Releases im Browser. Das private Relay benötigt einen eigenen Server. Es wurde kein öffentlicher Dienst bereitgestellt.</p>
+</article></main></html>

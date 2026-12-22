@@ -1,0 +1,529 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mehrspieler · E-POST CHAOS</title><link rel="stylesheet" href="../style.css"><main class="reference"><a href="../developer.html">← E-POST CHAOS · Developer</a><article><p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/README.md">← Zurück zu E-POST CHAOS</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Spielanleitung.pdf">Spielanleitung</a></p>
+<h1>Mehrspieler und Sprachchat</h1>
+<p>Zwei Personen können sich eine Tastatur teilen. Für eine Runde zu viert könnt ihr zusätzliche Gamepads anschließen oder bis zu drei weitere PCs über das Netzwerk verbinden. Im Schichtplan stehen vier Plätze zur Verfügung. Das Spielnetz bietet acht Regelvarianten für bis zu acht aktive Spieler-PCs. Bis zu 24 weitere PCs können zuschauen.</p>
+<h2>An einem PC</h2>
+<ol>
+<li>Wähle im Schichtplan mit <strong>←</strong> und <strong>→</strong> einen Platz aus.</li>
+<li>Drücke die <strong>Leertaste</strong>, bis das gewünschte Gerät, <strong>Computer</strong> oder <strong>Aus</strong> erscheint. Mit der Maus kannst du die Pfeile neben dem Gerätenamen verwenden.</li>
+<li>Wähle mit <strong>↑</strong> und <strong>↓</strong> eine Figur oder klicke auf ihr Porträt.</li>
+<li>Öffne mit <strong>F2</strong> die Spielregeln. <strong>Enter</strong> bringt dich zurück zum Schichtplan. Ein zweites <strong>Enter</strong> startet die Runde.</li>
+</ol>
+<p><img src="https://github.com/kruemmel-python/E-POST-CHAOS/raw/main/Dokumentation/images/schichtplan.png" alt="Schichtplan mit Ralf auf Tastatur 1, Torsten als Computergegner und zwei freien Plätzen" /></p>
+<p>Für ein gemeinsames Spiel gegen den Chef wählt ihr <strong>Chefvisite</strong>. Beim <strong>Schichtduell</strong> gehören P1 und P3 zusammen, ebenso P2 und P4.</p>
+<h3>Tasten anpassen</h3>
+<p>Öffne mit <strong>F12</strong> die Tastenbelegung im Schichtplan oder in der Pause. Wähle ein Feld und drücke die gewünschte Taste. Bei einer Doppelbelegung tauschen die Aktionen ihre Tasten. Die beiden Tastaturplätze haben eigene Kampftasten. Alle Gamepads teilen sich eine Belegung. Stick und Steuerkreuz bleiben fest belegt. Die Kürzel für Menüs und Training sind reserviert.</p>
+<p><strong>F2</strong> speichert. <strong>Entf</strong> lädt die Standardtasten zur Bestätigung. <strong>Esc</strong> bricht die aktuelle Eingabe ab oder verwirft den Entwurf. Mit <strong>F1</strong> siehst du die gespeicherten Kampftasten.</p>
+<h2>Über mehrere PCs</h2>
+<blockquote>
+<p>[!IMPORTANT]
+TLS 1.3 schützt den Verbindungsaufbau und die Übertragung von Raumcode, Spiel und Sprache. Der Host verarbeitet alle Stimmen. Verwendet ein vertrauenswürdiges LAN oder ein gemeinsames privates VPN. Teilt Adresse und Raumcode nur mit euren Mitspielern.</p>
+</blockquote>
+<p>Alle PCs müssen Spielversion 1.5.3 mit Protokoll 14 verwenden. Lokale Filmdateien aus 1.0.0, 1.1.0, 1.2.0, 1.3.0 und 1.4.0 bleiben im Replay-Studio lesbar. Der Host benötigt eine für die Gäste erreichbare IPv4-Adresse und TCP-Port <code>47931</code>. Das Spiel öffnet keine Routerfreigaben und ändert keine Firewallregeln.</p>
+<h3>Als Host</h3>
+<ol>
+<li>Stelle die vorgesehenen Gastplätze P2 bis P4 auf <strong>Aus</strong> oder <strong>Computer</strong>.</li>
+<li>Öffne mit <strong>F5</strong> das Online-Menü und drücke <strong>H</strong>. Bei mehreren IPv4-Adressen wähle die des gemeinsamen Netzes.</li>
+<li>Mit → wählst du die Adresse. <strong>C</strong> kopiert die Einladung samt Ziel, Port, Code und SHA-256-Fingerabdruck. Teile sie vertraulich und entferne sie anschließend aus deiner Zwischenablage. Kehre mit <strong>Esc</strong> in den Schichtplan zurück. Der Raum bleibt geöffnet.</li>
+<li>Warte, bis alle Gäste ihre Figur gewählt haben. Stelle mit <strong>F2</strong> die Regeln ein und starte die Partie im Schichtplan mit <strong>Enter</strong>.</li>
+</ol>
+<h3>Als Gast</h3>
+<ol>
+<li>Öffne <strong>F5</strong> und füge die vertraulich erhaltene Einladung mit <strong>Strg + V</strong> ein. Prüfe die angezeigte IPv4 und drücke Enter. Bei einem neuen Raum brauchst du eine neue Einladung.</li>
+<li>Alternativ drückst du <strong>B</strong>, gibst die IPv4 und den Raumcode jeweils mit Enter ein. Vergleiche alle 64 Zeichen des angezeigten Fingerabdrucks über einen unabhängigen Kanal mit dem Host. Nur bei vollständiger Übereinstimmung mit <strong>J</strong> bestätigen, sonst Esc. Nach fünf Fehlversuchen sperrt der Raum weitere Anmeldungen bis der älteste Versuch 30 Sekunden zurückliegt.</li>
+<li>Wähle deine Figur über die Porträtleiste oder mit <strong>↑</strong> und <strong>↓</strong>. Auch auf P2, P3 oder P4 verwendest du an deinem PC <strong>Tastatur 1</strong> oder <strong>Gamepad 1</strong>.</li>
+</ol>
+<h3>Gemeinsam in den Raum</h3>
+<p>Mit <strong>F5</strong> erreichst du das Online-Menü. Über <strong>L</strong> oder die <strong>Leertaste</strong> öffnest du vor dem Beitritt den Serverbrowser und danach die Raumübersicht. <strong>Esc</strong> führt jeweils eine Ebene zurück.</p>
+<table>
+<thead>
+<tr>
+<th>Aufgabe</th>
+<th>So geht es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lokale und entfernte Spieler mischen</td>
+<td>Am Host weitere Tastaturen oder Gamepads zuerst zuweisen. Gäste besetzen nur freie oder KI-Plätze auf P2 bis P4. Auf jedem Gast-PC spielt eine Person.</td>
+</tr>
+<tr>
+<td>Privaten Raum einrichten</td>
+<td><strong>H</strong> startet den Host privat. Teile die Einladung nur mit deiner Gruppe.</td>
+</tr>
+<tr>
+<td>LAN-Raum freigeben</td>
+<td>Als Host im Schichtplan <strong>F5 → L → P</strong> und die Warnung mit <strong>P</strong> bestätigen. Ein weiteres <strong>P</strong> schließt den freien Zugang. Bereits verbundene PCs bleiben im Raum.</td>
+</tr>
+<tr>
+<td>Im LAN suchen</td>
+<td><strong>F5 → L</strong>, mit <strong>↑ ↓</strong> auswählen, <strong>Enter</strong> drücken und den Fingerabdruck mit dem Host vergleichen.</td>
+</tr>
+<tr>
+<td>Freunde speichern</td>
+<td><strong>F</strong> speichert die ausgewählte IPv4-Adresse. Im Browser übernimmt <strong>N</strong> einen kurzen Spitznamen aus der Zwischenablage. <strong>Tab</strong> wechselt zwischen LAN und Freunden, <strong>Entf</strong> entfernt einen Favoriten.</td>
+</tr>
+<tr>
+<td>Zuschauen</td>
+<td>Vor dem Beitritt mit <strong>Z</strong> auf „Zuschauen“ stellen. 24 Plätze auf der Tribüne bleiben auch bei voller Besetzung frei. Die Tribüne sieht das Spiel und die Raumübersicht. Kampfeingaben und Abstimmungen sind abgeschaltet. Sprache ist nur nach Freigabe und eigener Zustimmung möglich.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Wichtig bei der Freigabe.</strong> LAN-Räume senden im Schichtplan über UDP-Port <code>47932</code> eine lokale Anzeige mit Modus, Arena und freien Spielerplätzen. Die Anzeige enthält weder Code noch Fingerabdruck. Während der Freigabe kann <strong>jeder mit Netzwerkzugang zum Host</strong> ohne Raumcode beitreten. Ein zusätzliches Passwort bleibt wirksam. Nutze das nur in einem vertrauten Netz. Bei reiner LAN-Suche lauscht der Browser passiv. Nur nach Eingabe einer Vermittlungsadresse sendet er Suchanfragen an dieses Verzeichnis. In getrennten WLANs, Gastnetzen und vielen VPNs funktioniert die automatische Suche eventuell nicht. In diesem Fall hilft eine private Einladung.</p>
+<p>Bis zu 20 Adressen und lokale Spitznamen liegen in <code>Kontakte.txt</code> neben dem Stempelpass. Das ist eine Favoritenliste ohne Konten und Präsenzstatus. Für private Räume brauchst du weiterhin den aktuellen Code oder eine Einladung. Die gespeicherte Adresse bestätigt keine Identität.</p>
+<h3>Figuren, Start und Abstimmung</h3>
+<p>Die Übersicht <strong>F5 → L</strong> zeigt die gewählten Figuren, den Status pro Platz und die letzte gemessene Hin- und Rücklaufzeit zum Host in Millisekunden. Über 150 ms erscheint die Zeit rot. Die Messung umfasst die Verarbeitung auf beiden PCs und ersetzt keine Messung der gesamten Eingabeverzögerung.</p>
+<ul>
+<li><strong>R</strong> schaltet beim Host die Bereitpflicht ein. Gäste melden sich im Raum mit <strong>R</strong> oder <strong>Enter</strong> bereit. Figurenwechsel und Rundenstart löschen die Bereitschaft. Solo- und reine KI-Runden bleiben auch mit Gästen startbar.</li>
+<li><strong>Q</strong> und <strong>E</strong> oder <strong>Tab</strong> wechseln die Stimme durch alle Arenen und die Enthaltung. Jeder angeschlossene Spieler-PC hat eine Stimme. Beim Host übernimmt <strong>Enter</strong> in der Übersicht den eindeutigen Sieger. Bei Gleichstand bleibt die bisherige Arena gewählt.</li>
+<li><strong>Esc</strong> zweimal bringt den Host zum Schichtplan zurück. Dort startet <strong>Enter</strong> die Runde. Die eigentliche Arena kann vom Modus vorgegeben sein.</li>
+<li>Der Host steuert Pause, Revanche und Wiederholung. Bei <strong>Einarbeitung</strong>, <strong>Express-Check</strong>, <strong>Karriere</strong>, <strong>Dauerschicht</strong> und beim Computerstart über <strong>F6</strong> schauen Gäste zu. Der Stempelpass wertet nur menschliche Spieler am Host-PC aus.</li>
+</ul>
+<h3>Abbruch und Wiederverbindung</h3>
+<p>Bei einem Verbindungsabbruch während einer aktiv gespielten Runde übernimmt die KI. Für zwanzig Sekunden hält der Host den Platz derselben Runde für die Wiederverbindung frei. Das Spiel versucht bis zu fünfmal, den zuvor bestätigten Host zu erreichen. Der Zugangsschlüssel bleibt im Arbeitsspeicher. <strong>Esc</strong> bricht ab. Dauert die Unterbrechung länger, wartet ihr auf den nächsten Schichtplan und tretet erneut bei.</p>
+<p>Mit <strong>F5 → Verlassen</strong> steigst du bewusst aus. Der Host beendet die Sitzung mit <strong>F5 → Raum schließen</strong>. Beim Ausstieg gibt es keine automatische Rückkehr. Bei einem unerwarteten Ausfall kann ein zuvor vereinbarter Ersatzhost übernehmen.</p>
+<h3>Stummschalten, sperren und melden</h3>
+<p>Wähle unter <strong>F5 → L</strong> mit <strong>← →</strong> einen Platz. <strong>S</strong> schaltet die Stimme für dich stumm. Der Host kann mit <strong>B</strong> und einer zweiten Bestätigung die Netzwerkadresse des Platzes für die aktuelle Sitzung sperren. Für alle 24 Zuschauerplätze öffnet <strong>F5 → D → V → U</strong> die Tribüne. Mit <strong>Pfeiltasten</strong> wählst du einen Platz, <strong>B</strong> sperrt ihn nach erneuter Bestätigung. Eine Sperre gilt für alle Verbindungen derselben IP, auch bei gemeinsamem Internetzugang oder Relay. Der Host kann den Raum schließen und mit einer neuen privaten Einladung starten.</p>
+<p><strong>M</strong> schreibt einen lokalen Eintrag in <code>Meldungen.txt</code> neben dem Spielstand. Er enthält Uhrzeit in UTC, Platz, Figur, Modus, Arena, Szene und Frame. Ergänze vor einer Weitergabe selbst, was passiert ist. Das Spiel sendet keine Meldung an Dritte und speichert darin weder Sprachaufnahmen noch Einladungen oder IP-Adressen.</p>
+<h2>Spielnetz, Firmenwelt und Saison</h2>
+<p>Drücke <strong>F5 → D → V</strong> oder klicke in der Leitstelle auf die untere Leiste. Die obere Reihe des Spielnetzes enthält die wichtigsten Aktionen. <strong>Tab</strong> öffnet die Tabelle des verbundenen Saisonservers.</p>
+<h3>Mit Freunden eine Partie finden</h3>
+<p>Im Serverbrowser startet und beendet <strong>M</strong> die automatische Suche. Mit <strong>+ / −</strong> stellst du die benötigten freien Plätze ein. <strong>R</strong> beschränkt die Suche auf den gewählten Modus, <strong>A</strong> auf die gewählte Arena, <strong>8</strong> auf Großkämpfe und <strong>B</strong> auf gespeicherte Adressen. <strong>W</strong> wechselt zwischen allen Phasen, Lobby und laufenden Partien. Der Treffer berücksichtigt auch die Verbindungsqualität der letzten 15 Minuten auf demselben PC. Die Messwerte stammen aus vorherigen Sitzungen und verschwinden mit dem Beenden des Spiels. Prüfe Adresse und Fingerabdruck. Mit <strong>Enter</strong> trittst du bei. Die Suche reserviert keine Plätze.</p>
+<h3>Acht aktive Spieler</h3>
+<p>Im Großkampf laufen die Spielregeln in einem eigenen Acht-Spieler-Kern mit kompakten Bühnen und gemeinsamem Kampfsystem. Für vier Spieler bleiben die ausführlichen Rollenmechaniken, Story, Turnierduelle und alle 100 Modi im Schichtplan verfügbar.</p>
+<table>
+<thead>
+<tr>
+<th>Modusnummer</th>
+<th>Großkampf</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Ausscheidung mit begrenzten Leben</td>
+</tr>
+<tr>
+<td>1</td>
+<td>K.-o.-Wertung auf Zeit</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Teamkampf</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Sammelwettbewerb</td>
+</tr>
+<tr>
+<td>46</td>
+<td>Kaffee ins eigene Lager bringen</td>
+</tr>
+<tr>
+<td>49</td>
+<td>Bohnen sammeln</td>
+</tr>
+<tr>
+<td>60</td>
+<td>Kampf mit Zeitlupenphasen</td>
+</tr>
+<tr>
+<td>79</td>
+<td>Ralf gegen den Rest der Welt. P1 ist Ralf, P2 bis P8 bilden das andere Team.</td>
+</tr>
+</tbody>
+</table>
+<p>Im Kampf gegen sieben startet Ralf mit der doppelten Zahl an Leben plus einem weiteren Leben, höchstens neun. Seine Spezialattacke trifft in größerem Umkreis. Er steckt Treffer besser weg und lädt seine Energie auch ohne Treffer auf. Läuft die Zeit ab, entscheidet der Anteil der verbliebenen Leben am jeweiligen Startvorrat. Bei Gleichstand gibt es ein Unentschieden.</p>
+<ol>
+<li>Starte unter <strong>F5 → H</strong> einen privaten Raum. Öffne <strong>D</strong> und drücke <strong>8</strong> einmal. Die Leitstelle bietet jetzt acht Plätze für den Großkampf. Der Host spielt auf P1. Sieben weitere PCs können als Spieler und 24 als Zuschauer beitreten.</li>
+<li>Teile die Einladung. Gast-PCs verwenden die erste Tastatur oder das erste Gamepad. Jeder wählt im Spielnetz mit <strong>Q</strong> und <strong>E</strong> seine Figur. Freie Plätze besetzt die KI. Im Großkampf nehmen pro PC jeweils eine Person und ein Audiokanal teil.</li>
+<li>Der Host startet mit einem zweiten Druck auf <strong>8</strong>. Vorher wechselt der Host im Spielnetz mit <strong>R</strong> zwischen acht Regeln. <strong>T</strong> wechselt für den markierten Platz zwischen Team A, Team B und Automatik. Während des Großkampfs öffnet <strong>F5</strong> das Online-Menü. Mit <strong>Esc</strong> beendet der Host den Kampf und kehrt ins Spielnetz zurück.</li>
+<li>Über <strong>0</strong> wechselt der Host zurück zu den vier regulären Plätzen. Zuerst verlassen Gäste auf P5 bis P8 den Raum.</li>
+</ol>
+<p><strong>J</strong> im Spielnetz schaltet beim Host das Nachrücken ein. Nun können Gäste während laufender Kämpfe einen freien KI-Platz mit der dort kämpfenden Figur übernehmen. Reservierte Plätze bleiben für die Wiederverbindung gesperrt. Solo-Runden und Partien mit festem Turnierplan sind für diese Funktion ausgenommen. Ein öffentlich gelisteter Host zeigt auch den laufenden Raum an, wenn er Nachrücken freigibt.</p>
+<p>Wähle im Spielnetz mit <strong>↑ ↓</strong> den Platz. <strong>S</strong> schaltet die Stimme lokal stumm, <strong>+ −</strong> ändern ihren Pegel. Mit <strong>G</strong> weist der Host die Gruppe zu. <strong>B</strong> sperrt nach Bestätigung die IP-Adresse für diese Sitzung. Bei einem Relay kann eine Sperre mehrere Personen betreffen. Aktive Figuren können räumlich gehört werden. Die freie Kamera für Zuschauer funktioniert auch im Großkampf.</p>
+<h3>Was bei verspäteten Tastendrücken passiert</h3>
+<p>Die regulären Modi Feierabend, Zeitvertrag und Schichtduell sowie alle acht Großkampfvarianten unterstützen Rollback. Bei einer geänderten Eingabe sendet der Gast die Nummer des Spielschritts. Host oder dedizierter Server können bis zu zwölf Schritte neu berechnen. Bei 60 Schritten pro Sekunde sind das maximal 200 Millisekunden. Das nächste Serverbild zeigt die Korrektur. Das gilt auch für Richtungswechsel, Schild und schwere Angriffe. Nach Platzwechseln beginnt die Aufzeichnung neu. Im Viererkampf gilt dies auch für Zeitlupen. Feststehende Ergebnisse bleiben bestehen. Die übrigen Modi nutzen den Eingabepuffer.</p>
+<h3>Gemeinsam durch die Firmenwelt</h3>
+<p>Öffnet innerhalb desselben Raums vor dem Kampf auf jedem beteiligten Spieler-PC <strong>F5 → D → V → W</strong> für den Rundgang oder <strong>F5 → D → V → 9</strong> für den Campus mit 100 Räumen. Im Achterraum können P1 bis P8 und alle 24 Zuschauer vor dem Kampf zusammen unterwegs sein. Ihr erkennt die Gäste an P1 bis P8 und Z1 bis Z24. Die Zuschauer behalten ihre Plätze auf der Tribüne und deren getrennten Sprachkanal. Im selben Bereich erscheinen die Positionen und Figuren der anderen Teilnehmer. Übertragen werden Bereich, Position und Figur. Gespeicherte Einzelspielerfortschritte bleiben lokal. Wer den Bereich verlässt oder die Verbindung verliert, verschwindet nach kurzer Zeit. Die Firmenwelt kann auch der Ausgangspunkt für eine private Gruppe im Sprachchat sein.</p>
+<h3>Region und Freunde</h3>
+<p>Unter <strong>F5 → D → V → H</strong> legt der Host die zu veröffentlichende Region fest. Im Serverbrowser <strong>F5 → L</strong> wechselt <strong>G</strong> den Filter. Mit <strong>+</strong> und <strong>−</strong> legst du fest, wie viele freie Plätze deine Gruppe braucht. <strong>R</strong> grenzt die Suche auf die aktuell gewählte Regel ein. <strong>M</strong> sucht einen offenen Raum, bis ein Treffer vorliegt oder du mit <strong>M</strong> abbrichst. Die Suche überspringt Räume mit Kennwort. Jede Person tritt selbst bei. Die Suche reserviert keine Plätze. Der aktuelle Modus, belegte Plätze und die gewünschte Rolle als Spieler oder Zuschauer beeinflussen die Auswahl. Bestätige erst nach Prüfung der Adresse mit <strong>Enter</strong>. Verfügbar sind alle Regionen, Europa, Nordamerika, Südamerika, Asien, Ozeanien und Afrika. Die Region ist eine Angabe des Betreibers. Der tatsächliche Ping wird nach dem Beitritt in der Leitstelle angezeigt. Mit <strong>F</strong> und <strong>N</strong> speicherst du einen Raum oder eine bekannte IP mit dem Namen eines Freundes. Die Liste liegt lokal. Für private Räume brauchst du weiterhin eine aktuelle Einladung oder den aktuellen Raumcode.</p>
+<h3>Saisonwertung</h3>
+<p>Eine Saison gehört jeweils zum betreibenden dedizierten Server. Sie setzt einen Server mit aktivierter Rangliste voraus. Tritt mit einem überprüften Fingerabdruck bei und öffne im Schichtplan <strong>F5 → D → V → Tab</strong>.</p>
+<ul>
+<li><strong>I</strong> erstellt einen zufälligen persönlichen Zugangscode und kopiert ihn in die Zwischenablage. Sichere ihn privat und leere die Zwischenablage. Mit einem weiteren <strong>I</strong> beginnst du eine neue Identität.</li>
+<li><strong>K</strong> übernimmt bei einem späteren Besuch den eigenen Code aus der Zwischenablage. Er gilt als Zugang zu deiner persönlichen Wertung. Teile ihn nicht mit anderen Personen und nutze pro Betreiber einen eigenen Code.</li>
+<li>Die Tabelle zeigt bis zu acht Profile mit Spielen, Siegen und Punkten. Für eine Wertung müssen mindestens zwei unterschiedliche angemeldete Profile bereits zu Rundenbeginn aktiv gewesen sein. Ein Sieg bringt drei Punkte, ein Unentschieden einen. Siege der KI und bloßes Zuschauen bringen keine Punkte.</li>
+<li>Die Wertung entsteht im nativen Spielkern und wird vom Server gespeichert. Das Spiel überträgt keinen lokalen Punktestand. Vertrauenswürdige Serverbetreiber bleiben erforderlich. Wer die Serverdateien und den Serverprozess vollständig kontrolliert, kann auch die Rangliste ändern.</li>
+</ul>
+<h2>Leitstelle und Spielerprofile</h2>
+<p>Öffne <strong>F5 → D</strong>. Mit <strong>↑ ↓</strong> wählst du eine Funktion, mit <strong>Enter</strong> führst du sie aus. <strong>← →</strong> oder ein Klick auf eine Spielerkarte wechselt den Platz für Team, Gruppe und Verbindungsdaten.</p>
+<table>
+<thead>
+<tr>
+<th>Taste</th>
+<th>Funktion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>N</strong></td>
+<td>Übernimmt einen Spitznamen aus der Zwischenablage. Maximal 24 UTF-8-Bytes. Der Name erscheint im Profil des gewählten Spielers zusammen mit Figur, Team, Gruppe und Verbindungsstatus.</td>
+</tr>
+<tr>
+<td><strong>P</strong></td>
+<td>Setzt vor dem Beitritt oder beim Host ein zusätzliches Passwort aus der Zwischenablage. Erneutes <strong>P</strong> entfernt es. Verwende 4 bis 48 UTF-8-Bytes ohne senkrechten Strich, Zeilenumbruch oder Tabulator.</td>
+</tr>
+<tr>
+<td><strong>R</strong></td>
+<td>Übernimmt die IPv4-Adresse eines selbst betriebenen Serververzeichnisses aus der Zwischenablage. Ein weiteres <strong>R</strong> löscht die Auswahl.</td>
+</tr>
+<tr>
+<td><strong>U</strong></td>
+<td>Der Host kann einen bereits im LAN freigegebenen Raum nach Bestätigung auch im eingestellten öffentlichen Verzeichnis anzeigen lassen.</td>
+</tr>
+<tr>
+<td><strong>G</strong></td>
+<td>Der Host weist dem gewählten Platz eine von drei Gruppen zu oder hebt die Zuordnung auf.</td>
+</tr>
+<tr>
+<td><strong>T</strong></td>
+<td>Der Host legt im Schichtplan für den gewählten Platz Team A, Team B oder die automatische Verteilung fest.</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>Wechselt den Sprachkanal. Auf der Tribüne schaltet die Taste den Zuschauerkanal ein oder aus.</td>
+</tr>
+<tr>
+<td><strong>A</strong></td>
+<td>Der Host gibt den getrennten Tribünenchat frei oder schaltet ihn ab.</td>
+</tr>
+<tr>
+<td><strong>Y</strong></td>
+<td>Der Host erlaubt einen Ersatzhost. Ein Spieler-PC meldet sich mit <strong>Y</strong> freiwillig und gibt damit seine IP im Raum frei.</td>
+</tr>
+<tr>
+<td><strong>X</strong></td>
+<td>Der Host schaltet den automatischen KI-Ersatz bei Inaktivität ein oder aus.</td>
+</tr>
+<tr>
+<td><strong>F</strong></td>
+<td>Löst beim Host die nächste von vier kurzen Firmenfunk-Durchsagen aus.</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>Wählt beim Host den Firmenpokal aus. Im Schichtplan führt <strong>Enter</strong> zur Turnierauswahl.</td>
+</tr>
+</tbody>
+</table>
+<p>Der Profilname steht lokal in <code>Onlineprofil.txt</code>. Dritte sehen nur den gewählten Namen und die öffentlichen Angaben zur Partie. Das Passwort wird weder in der Einladung noch unter Freunden gespeichert. Setze es vor einer öffentlichen Freigabe und teile es separat. Leere danach die Zwischenablage. Für den nächsten Raum musst du es neu setzen. Der Host kennt das Passwort und vermittelt die Sprache. Nutze ein eigenes Spielpasswort.</p>
+<p>Beim <strong>Online-Pokal</strong> besetzen verbundene Gäste ihre Plätze vor der Einteilung. Der Host wählt die Turniergröße und bestätigt den Spielplan. Wer gerade kein Duell hat, schaut zu. Die Leitstelle zeigt Größe und gewertete Duelle.</p>
+<h3>Verbindungsqualität, Kamera und Inaktivität</h3>
+<p>In der Leitstelle siehst du die zuletzt gemessene Antwortzeit, die geglättete Veränderung zwischen Messungen, die übertragene Nutzdatenmenge, den bisherigen Höchststand der Versandwarteschlange und lokal übersprungene Sprachpakete. Beim Gast beziehen sich die Messungen auf den Weg zum Host. Null bedeutet vor der ersten Messung, dass noch kein Wert vorliegt.</p>
+<p>Ist die AFK-Hilfe aktiv, übernimmt nach 45 Sekunden ohne Eingabe die KI. Bewegung oder eine Aktion gibt dir die Kontrolle zurück. Bei zwei Menschen an einem Gerät gilt die Prüfung pro Spielplatz.</p>
+<p>Auf der Tribüne wechselst du während der Runde mit <strong>Tab</strong> zwischen Übersicht, freier Kamera und den einzelnen Figuren. <strong>Pfeiltasten</strong> bewegen die freie Kamera, <strong>Bild ↑</strong> und <strong>Bild ↓</strong> ändern den Zoom. Für Mitspieler bleiben die normalen Kampftasten aktiv.</p>
+<h3>Optionaler Hostwechsel</h3>
+<p>Diese Funktion ist für direkt erreichbare PCs in einem vertrauenswürdigen Netz ausgelegt. Der Host und mindestens ein Gast aktivieren sie jeweils mit <strong>Y</strong>. Bei mehreren Freiwilligen wird der erste geeignete Spielerplatz gewählt. Das Spiel übermittelt dessen IP und den Fingerabdruck des vorbereiteten TLS-Zertifikats innerhalb der bestehenden verschlüsselten Sitzung. Der private Schlüssel verbleibt auf dem Ersatz-PC.</p>
+<p>Nach einem unerwarteten Hostausfall versucht die Gruppe zunächst, den bisherigen Host wieder zu erreichen. Schlägt das fehl, öffnet der Ersatz-PC einen neuen privaten Raum. Die übrigen verbundenen PCs versuchen den Beitritt mit dem vorab bestätigten Fingerabdruck. Bei laufenden Duellen und Großkämpfen übernimmt der Ersatzhost den zuletzt bestätigten Kampfstand. Die KI spielt den verwaisten Hostplatz. Die übrigen Gäste erhalten vorab separate, kurzlebige Platzschlüssel. Die Simulation wartet nach der Übernahme kurz auf Rückkehrer. Eine verlorene Aktualisierung kann einen kleinen Rücksprung verursachen. Die klassische Simulation rekonstruiert den übertragenen Stand und beginnt eine neue Wiederholungshistorie. Zufallsfolgen und Effektpartikel können sich ändern. Die Ersatzperson erhält dafür vertrauliche Rundendaten, einschließlich einer verdeckten Rolle. Vereinbart den Wechsel nur mit einer vertrauenswürdigen Gruppe. Persönliche Karrieren und Dateiprofile werden nicht übertragen. Lobby, Passwort und lokale Plätze bei Bedarf erneut einrichten. Eine bewusste Raumschließung löst keinen Hostwechsel aus.</p>
+<p>Der Ersatz-PC muss TCP-Port <code>47931</code> verwenden können und für die anderen Gäste erreichbar sein. NAT, eine unterbrochene Netzverbindung oder ein Relay können den Wechsel verhindern. Bei einer Netztrennung können mehrere Räume entstehen. Prüft in diesem Fall gemeinsam, in welchem Raum ihr weiterspielt.</p>
+<h2>Headset einrichten</h2>
+<p>Öffne mit <strong>O</strong> die Einstellungen. Klicke unter <strong>Headset</strong> auf die Geräte für Ausgabe und Aufnahme. <strong>Windows-Standard</strong> folgt der jeweiligen Systemauswahl. <strong>F5</strong> aktualisiert in diesem Menü die Geräteliste.</p>
+<p><img src="https://github.com/kruemmel-python/E-POST-CHAOS/raw/main/Dokumentation/images/headset.png" alt="Lokaler Mikrofontest mit erkanntem Sprachsignal und Pegelanzeige" /></p>
+<table>
+<thead>
+<tr>
+<th>Taste in den Einstellungen</th>
+<th>Funktion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>K</strong></td>
+<td>Zwei Testtöne über das ausgewählte Ausgabegerät abspielen</td>
+</tr>
+<tr>
+<td><strong>T</strong></td>
+<td>Sprachaktivierung bis zu sechs Sekunden lang prüfen oder den Test vorzeitig beenden</td>
+</tr>
+<tr>
+<td><strong>P</strong></td>
+<td>Die erkannten Abschnitte lokal anhören</td>
+</tr>
+<tr>
+<td><strong>Tab</strong></td>
+<td>Zwischen Headset, Spiel, Effekten und Studio wechseln</td>
+</tr>
+<tr>
+<td><strong>F2</strong></td>
+<td>Änderungen speichern</td>
+</tr>
+<tr>
+<td><strong>Esc</strong></td>
+<td>Auswahl schließen oder Änderungen verwerfen</td>
+</tr>
+</tbody>
+</table>
+<p>Der Test funktioniert offline. Während der Einstellungen pausiert dein Sprachchat. Die Probe bleibt im Arbeitsspeicher und wird beim Schließen des Menüs gelöscht. Das ausgewählte Ausgabegerät spielt Stimmen, Musik und Effekte ab. Eigene Aufnahmen laufen ebenfalls über das ausgewählte Gerät.</p>
+<h2>Im Raum sprechen</h2>
+<p>Jeder Spieler-PC hat eine gemeinsame Sprechtaste. In der Pause bleibt der Raumkanal aktiv. Die Tribüne hat einen getrennten, optionalen Sprachkanal. Der Host vermittelt die Sprachdaten. Über <strong>F5 → L</strong> wählst du mit <strong>← →</strong> einen Platz und passt mit <strong>↑ ↓</strong> die einzelne Stimme in Zehnerschritten an. <strong>T</strong> wechselt zwischen Raum- und Teamkanal. Sobald eine Seite den Teamkanal nutzt, hören sich beide nur in derselben Mannschaft im Schichtduell, Paket-Raubzug, Büro-Fußball oder Kollegen-Kombo. Außerhalb dieser Teamspiele pausiert der Teamkanal.</p>
+<table>
+<thead>
+<tr>
+<th>Bedienung</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C</strong> oder <strong>LT</strong> halten</td>
+<td>Sprechen mit der Standardbelegung. Loslassen schließt das Mikrofon.</td>
+</tr>
+<tr>
+<td><strong>5</strong> im Online-Menü</td>
+<td>Zwischen Sprechtaste und automatischer Sprachaktivierung wechseln</td>
+</tr>
+<tr>
+<td><strong>6</strong> im Online-Menü</td>
+<td>Empfindlichkeit niedrig, mittel oder hoch einstellen</td>
+</tr>
+<tr>
+<td><strong>F9</strong></td>
+<td>Sprachchat für den eigenen PC ein- oder ausschalten</td>
+</tr>
+<tr>
+<td><strong>F10</strong></td>
+<td>Stimmenlautstärke in vier Stufen ändern</td>
+</tr>
+<tr>
+<td>Klick auf einen anderen Platz im Online-Menü</td>
+<td>Diese Stimme für dich stummschalten oder wieder freigeben</td>
+</tr>
+</tbody>
+</table>
+<p><strong>AUTO / Mikrofon bereit</strong> bedeutet, dass dein PC das Signal lokal prüft. <strong>DU SENDEST</strong> zeigt eine laufende Übertragung an. Auch andere Stimmen und laute Geräusche können die Automatik auslösen. Beim Fensterwechsel stoppt die Aufnahme. Bei der Rückkehr wird die Automatik wieder aktiv. Beim Verlassen des Raums kehrt das Spiel zur Sprechtaste zurück.</p>
+<h2>Häufige Probleme</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Was hilft</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raum nicht erreichbar</td>
+<td>Spielversion, Adresse, Code und freie Plätze prüfen. Für den Beitritt in laufende Kämpfe muss der Host Nachrücken erlauben. <code>127.0.0.1</code> verbindet nur Instanzen auf demselben PC.</td>
+</tr>
+<tr>
+<td>Gast kann nur zuschauen</td>
+<td>Im Schichtplan als Spieler statt Zuschauer beitreten und einen gemeinsamen Modus mit <strong>Enter</strong> starten.</td>
+</tr>
+<tr>
+<td>Am Gast-PC reagiert die falsche Tastatur</td>
+<td>Unabhängig von der Platznummer die Belegung für Tastatur 1 verwenden.</td>
+</tr>
+<tr>
+<td>Mikrofon fehlt</td>
+<td>Gerät anschließen, in den Einstellungen <strong>F5</strong> drücken und die Auswahl prüfen. Bei Bedarf in Windows den Mikrofonzugriff für Desktop-Apps prüfen.</td>
+</tr>
+<tr>
+<td>Sprache löst zu selten oder zu oft aus</td>
+<td>Den lokalen Test starten. Bei leiser Stimme die Empfindlichkeit erhöhen, bei Störgeräuschen senken.</td>
+</tr>
+<tr>
+<td>Effekte hörbar, Stimmen stumm</td>
+<td><strong>F9</strong>, Stimmenlautstärke und individuelle Stummschaltung prüfen. <strong>M</strong> und <strong>V</strong> steuern Spielton und eigene Ansagen separat.</td>
+</tr>
+</tbody>
+</table>
+<h2>Betriebsrat</h2>
+<p>Alle PCs brauchen Protokoll 14 und eine neue Einladung. Die TLS- und Fingerabdruckprüfung bleibt bestehen.
+Wer im Feierabend, Schichtduell oder der Chefvisite sein letztes Leben verliert, darf mit den eigenen Tasten reagieren.
+Angriff applaudiert. Spezial, Sprung, Ladeschlag und Block wählen vier feste Sprüche. Links oder rechts ändert die Stimme für die nächste Standardarena.
+Es gilt eine Reaktion pro Person in 180 Spielschritten und insgesamt eine in 65 Schritten. Der Host prüft Platz, Runde und Aktionsnummer.
+F3 oder Y übernimmt am Ende einen Vorschlag. Bei Gleichstand wechselt jede Betätigung zum nächsten Spitzenreiter.
+Enter bleibt die sofortige Revanche. Unter <strong>O → Effekte → Betriebsrat</strong> schaltest du Reaktionen lokal aus.</p>
+<p>Die geteilte lokale Akte gilt für die hier spielenden Menschen. Gastgeräte erhalten keine Akten, Profile oder Sprachaufnahmen für die Statistik.</p>
+<h2>Sprachstudio</h2>
+<p>Im Einstellungsmenü öffnet der vierte Reiter <strong>Studio</strong> die Mikrofon- und Stimmeffekte. Die Änderungen gelten nach <strong>F2</strong>. Gespeichert werden die Schalter und der gemessene Ruhepegel. Die automatische Sprachaktivierung selbst erfordert weiterhin eine bewusste Auswahl pro Raum.</p>
+<ol>
+<li>Wähle dein Mikrofon. Drücke <strong>A</strong> und bleibe zwei Sekunden ruhig, während das Spiel den typischen Hintergrundpegel misst und die Empfindlichkeit einstellt.</li>
+<li>Schalte nach Bedarf Rauschreduktion, Echoreduktion und automatische Mikrofonlautstärke ein. Die Echoreduktion gleicht das Mikrofon mit kürzlich abgespielten Stimmen ab. Bei Lautsprechern, starkem Hall oder verzögerten Geräten bleibt ein Headset empfehlenswert.</li>
+<li>Wähle <strong>Normal</strong>, <strong>Roboter</strong>, <strong>Helium</strong>, <strong>Riese</strong> oder <strong>Bürofon</strong>. <strong>T</strong> startet die lokale Sprachprobe, <strong>P</strong> spielt sie mit den gewählten Effekten ab.</li>
+<li>Aktiviere auf Wunsch räumliche Wiedergabe. Über Kopfhörer verändern Entfernung, Höhe und Blickrichtung die Lautstärke, Laufzeit und Klangfarbe an beiden Ohren. Für die Ortung verwendet das Spiel die Positionen der Figuren auf der Bühne. Sprechblasen kennzeichnen aktive Stimmen über den Figuren.</li>
+</ol>
+<p>In der Leitstelle wechselt <strong>C</strong> zwischen den verfügbaren Sprachkanälen. Der <strong>Gruppenkanal</strong> erfordert die Zuweisung durch den Host. Nur Mitglieder derselben Gruppe, die ebenfalls den Gruppenkanal gewählt haben, erhalten die Stimme. Der Host verarbeitet die Audiodaten für die Verteilung. Für Live-Durchsagen kann der Host den <strong>Firmenfunk</strong> wählen. Er erreicht die Spielerplätze unabhängig von ihrer Gruppe. Individuelle Stummschaltung bleibt wirksam.</p>
+<p>Mit <strong>F5 → D → C</strong> erreichst du auch <strong>Flüstern</strong>. Wenn du sprichst, hören dich nur Spieler im Raumkanal oder im Flüstermodus in höchstens 260 Bildpunkten Abstand. Im Campus und beim Rundgang müssen beide im selben Bereich sein. Im Kampf zählen die Figurenpositionen. Die normale Raumstimme der anderen hörst du weiterhin. Der Host empfängt und verteilt die Übertragung. Die Entfernungsprüfung ist kein Vertraulichkeitsschutz. Mit räumlicher Wiedergabe ändern sich Richtung und Pegel und in einigen Bereichen hörst du einen kurzen Nachhall.</p>
+<p>Auf der <strong>Tribüne</strong> ist Sprache zunächst ausgeschaltet. Erst nach Freigabe durch den Host mit <strong>A</strong> können die Zuschauer unabhängig mit <strong>C</strong> in der Leitstelle zustimmen. In <strong>F5 → D → V → U</strong> wählst du mit den Pfeiltasten eine Stimme. <strong>S</strong> schaltet sie stumm, <strong>−</strong> und <strong>+</strong> ändern ihre Lautstärke. Spieler und Zuschauer hören sich gegenseitig nicht.</p>
+<h3>Sprachbefehle mit dem Headset</h3>
+<p>Mit <strong>F5 → D → V → Y</strong> schaltest du die Befehle für die aktuelle Sitzung ein oder aus. Das Spiel analysiert lokal nur deine bereits gesendeten Mikrofonblöcke. <strong>Andere Personen im Kanal hören also auch deine Befehle.</strong> Du kannst die Sprechtaste oder die automatische Sprachaktivierung benutzen. Lass nach dem Befehl eine kurze Pause. Voraussetzung ist eine passende installierte Windows-Spracherkennung. Hintergrundgeräusche und Stimme können das Ergebnis beeinflussen.</p>
+<table>
+<thead>
+<tr>
+<th>Sag ins Mikrofon</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Post bereit / Post warten</td>
+<td>Als Gast im Schichtplan bestätigen oder die Bereitschaft zurücknehmen</td>
+</tr>
+<tr>
+<td>Post lauter / Post leiser</td>
+<td>Stimmen um zehn Prozentpunkte ändern</td>
+</tr>
+<tr>
+<td>Post stumm</td>
+<td>Sprachchat ausschalten. Mit F9 wieder einschalten</td>
+</tr>
+<tr>
+<td>Post Untertitel</td>
+<td>Lokale Live-Untertitel umschalten</td>
+</tr>
+</tbody>
+</table>
+<p>Die Echo-Unterdrückung vergleicht auch zeitversetzt eintreffende Signale mit der letzten Stimmenausgabe. Der Rauschfilter kann sich während Sprechpausen an langsam wechselnde Lüftergeräusche anpassen. Ein Headset verringert Rückkopplungen.</p>
+<h3>Lokale Live-Untertitel und Soundboard</h3>
+<ul>
+<li><strong>F5 → D → V → X</strong> schaltet die Windows-Diktierfunktion für den Empfang von Sprachchat im aktuellen Raum ein oder aus. Schließe das Online-Menü, um den Text im Kampf zu sehen. Voraussetzung ist ein lokal installiertes, funktionsfähiges Windows-Spracherkennungsmodul in der gesprochenen Sprache.</li>
+<li>Das Spiel verarbeitet nur bereits freigegebene, hörbare Stimmen und übergibt kurze Abschnitte im Arbeitsspeicher an die lokale Spracherkennung. Es öffnet dafür kein Mikrofon, schreibt keine Audiodatei und verschickt keine Abschrift. Stummschalten verwirft die Anzeige der Stimme. Die Funktion verarbeitet eine Stimme gleichzeitig und kann bei Überlagerung, fehlenden Sprechpausen oder Stimmeffekten Passagen auslassen oder falsch verstehen.</li>
+<li>Mit <strong>1</strong> bis <strong>4</strong> im Spielnetz hörst du lokal Pausengong, Druckerstau, Rückruf und Feierabend. Die Lautstärke richtet sich nach der Durchsagenlautstärke. Die vier Signale gehen nicht ins Netzwerk.</li>
+</ul>
+<h3>Eigene Sprachaufnahmen</h3>
+<p>Im <strong>Studio</strong> wählst du mit <strong>1</strong> bis <strong>4</strong> einen Auslöser. Die verfügbaren Plätze sind Matchstart, erster K. o., Verlängerung und Sieg.</p>
+<ol>
+<li>Drücke <strong>T</strong> und sprich ins Mikrofon. Erneutes <strong>T</strong> beendet die Probe. <strong>P</strong> spielt sie ab.</li>
+<li>Mit <strong>F3</strong> speicherst du die erkannte Probe lokal als WAV-Datei. Bestätige das Überschreiben mit einem zweiten Druck. Diese Aktion bleibt auch beim Verlassen mit <strong>Esc</strong> wirksam.</li>
+<li><strong>H</strong> spielt die gespeicherte Aufnahme ab. <strong>V</strong> aktiviert oder deaktiviert den gewählten Auslöser. <strong>Entf</strong> und eine zweite Bestätigung löschen die Datei.</li>
+<li>Eine automatische Durchsage wird nur lokal abgespielt. Um die ausgewählte Aufnahme ausdrücklich an die Mitspieler zu senden, wählst du als Host in der Leitstelle mit <strong>C</strong> den Firmenfunk. Öffne mit <strong>V</strong> das Spielnetz und sende mit <strong>F</strong>. Erneutes <strong>F</strong> stoppt die Übertragung.</li>
+</ol>
+<p>Die Dateien <code>Durchsage-1.wav</code> bis <code>Durchsage-4.wav</code> liegen neben dem lokalen Profil. Höchstdauer sechs Sekunden, 16 kHz, Mono, 16-Bit-PCM. Die Deaktivierung eines Auslösers löscht seine Aufnahme nicht. Übertrage nur Aufnahmen, für die du eine Freigabe hast.</p>
+<h2>Öffentliches Verzeichnis</h2>
+<p>Eine Gruppe kann ihr eigenes Verzeichnis ohne Benutzerkonten betreiben. Starte <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Online/Verzeichnis.py">Verzeichnis.py</a> mit Python 3.11 oder neuer. Standardmäßig ist der Dienst nur auf dem eigenen PC erreichbar.</p>
+<pre><code class="language-powershell">python Online/Verzeichnis.py --bind 0.0.0.0
+</code></pre>
+<p>Der Dienst verwendet UDP-Port <code>47934</code>. Nur wenn du eine externe Erreichbarkeit wünschst, stelle den Dienst über die passende Server-IP und die eigene Netzwerkverwaltung bereit. Im Spiel stellt jeder PC unter <strong>F5 → D → R</strong> die zuvor kopierte IPv4 des Verzeichnisses ein. Der Host gibt seinen Raum unter <strong>F5 → L → P</strong> frei und bestätigt über <strong>D → U</strong> die zusätzliche Veröffentlichung. Die Anzeige läuft wenige Sekunden nach der letzten Aktualisierung ab.</p>
+<p>Im Browser <strong>F5 → L</strong> zeigt der fünfstellige <strong>Kurzcode</strong> einen veröffentlichten Raum an. Kopiere den Kurzcode und drücke im Browser <strong>K</strong>, um den Eintrag zu wählen. Vergleiche bei doppelten Codes auch die IP. Der Kurzcode ist öffentlich. Er ersetzt weder die Prüfung des Fingerabdrucks noch ein zusätzliches Passwort.</p>
+<p>Das Verzeichnis führt bis zu 32 Einträge mit jeweils einer Quell-IP, Kurzcode, Modus, Arena, Anzahl freier Plätze und Passwortstatus. UDP-Anzeigen sind unauthentifiziert. Prüfe deshalb den Fingerabdruck vor dem Beitritt über einen unabhängigen Kanal. Das Verzeichnis vermittelt Raumadressen. Für die eigentliche Verbindung muss der Host erreichbar sein. Die private Relay-Brücke weiter unten ist für Verbindungen ohne direkte Erreichbarkeit vorgesehen.</p>
+<h2>Dedizierter Spielserver unter Windows und Linux</h2>
+<p>Mit <code>python Online/Serververwaltung.py</code> öffnest du die lokale Serververwaltung mit Python und Tk. Wähle Modus, Arena und KI anhand ihrer Namen. <strong>Starten</strong> bindet zunächst nur an den eigenen PC. Für LAN-Partien trägst du die lokale IPv4 der Netzwerkkarte ein. Gib die Einladung nur privat weiter. Über die Spielerliste kannst du einen einzelnen Platz stummschalten oder trennen. Die Änderungen gelten bis zum Ende dieser Verbindung. Dauerhafte Moderation, Passwortschutz und Saisonwertung richtest du über die Kommandozeile ein.</p>
+<p>Die optionalen Server laufen mit Python 3.11 oder neuer, dem Kommandozeilenprogramm OpenSSL und dem passenden nativen x64-Spielkern. Die Serverprogramme öffnen keine Spielfenster. Unter Windows heißt der Kern <code>Online/EPostServer.dll</code>, unter Linux <code>Online/libepostserver.so</code>. Die Simulation verwendet denselben Kampf- und Moduscode wie das Spiel. Die Linux-Bibliothek im Paket benötigt x86-64 und glibc ab 2.38. Getestet wurde sie mit Ubuntu 24.04.1 unter WSL. Aus dem vollständigen Quellcode kannst du den Kern auf dem jeweiligen Zielsystem mit einem C++20-fähigen GCC selbst bauen. Verwende den ersten Befehl nur für einen eigenen Build. Mit der passenden mitgelieferten Bibliothek genügt der zweite Befehl.</p>
+<pre><code class="language-powershell">python Online/Serverbau.py
+python Online/Server.py --minimum 2 --wartezeit 12 --bereit
+</code></pre>
+<p>Unter Linux lautet der Python-Befehl häufig <code>python3</code>. Der erste Start ist lokal erreichbar. Das Programm erzeugt ein befristetes Zertifikat und schreibt die private Einladung in <code>Einladung.txt</code>. Es überschreibt keine bestehende Einladung und entfernt seine Datei beim regulären Beenden. Gib diese Datei nur an Teilnehmer weiter und lösche zurückgebliebene Kopien nach dem Spielen. Das Zertifikat gilt sieben Tage. Starte für eine längere Nutzung einen neuen Raum.</p>
+<p>Für eine Gruppe im LAN kannst du beispielsweise eine konkrete, diesem Server zugewiesene IP wählen. Verwende deine eigene IPv4 und eine lokal geschützte Passwortdatei.</p>
+<pre><code class="language-powershell">python Online/Server.py --bind 192.168.10.25 --lan --passwort Raum.txt --modus 2 --arena 7 --teams BAB --gruppen 121 --tribuene
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--bind</code>, <code>--adresse</code></td>
+<td>Lokale Bindeadresse und optional abweichende erreichbare IPv4 in der Einladung. Bei <code>0.0.0.0</code> ist die Zieladresse erforderlich.</td>
+</tr>
+<tr>
+<td><code>--minimum</code>, <code>--wartezeit</code>, <code>--bereit</code></td>
+<td>Ein bis drei aktive Gäste im klassischen Raum oder bis zu acht mit <code>--acht</code>, 2 bis 120 Sekunden Wartezeit und auf Wunsch Bereitschaft aller Spieler.</td>
+</tr>
+<tr>
+<td><code>--modus</code>, <code>--arena</code>, <code>--ki</code></td>
+<td>Modus von 0 bis 99, Arena von 0 bis 99 und KI-Stufe von 0 bis 19.</td>
+</tr>
+<tr>
+<td><code>--leben</code>, <code>--sekunden</code></td>
+<td>1 bis 9 Leben und 30 bis 180 Sekunden, soweit der Modus diese Regeln nutzt.</td>
+</tr>
+<tr>
+<td><code>--teams</code>, <code>--gruppen</code></td>
+<td>Angaben für P2 bis P4 oder mit <code>--acht</code> für P1 bis P8. A, B oder Minus für das Team und 0 bis 3 für die Gruppe. 0 bedeutet keine Gruppe.</td>
+</tr>
+<tr>
+<td><code>--lan</code>, <code>--verzeichnis</code></td>
+<td>Optionale lokale Anzeige oder Veröffentlichung bei der angegebenen IPv4. Öffentlich gelistete Räume erlauben den Beitritt ohne privaten Raumcode. Ein konfiguriertes Passwort bleibt erforderlich.</td>
+</tr>
+<tr>
+<td><code>--region</code></td>
+<td>Kennzahl von 0 bis 6. 0 steht für alle, 1 für Europa, 2 für Nordamerika, 3 für Südamerika, 4 für Asien, 5 für Ozeanien und 6 für Afrika.</td>
+</tr>
+<tr>
+<td><code>--turnier</code></td>
+<td>Startet einen Firmenpokal mit 4, 8, 16, 32 oder 64 Plätzen.</td>
+</tr>
+<tr>
+<td><code>--nachruecken</code></td>
+<td>Füllt freie Plätze mit KI auf und erlaubt im regulären Spiel das Nachrücken während einer Runde.</td>
+</tr>
+<tr>
+<td><code>--rangliste</code>, <code>--saison</code></td>
+<td>Pfad zur Wertungsdatei und optionaler Saisonname aus bis zu 20 ASCII-Buchstaben, Ziffern, Minus oder Unterstrich.</td>
+</tr>
+<tr>
+<td><code>--acht</code></td>
+<td>Aktiviert das Spielnetz mit acht gleichzeitigen Plätzen für Modus 0, 1, 2, 3, 46, 49, 60 oder 79.</td>
+</tr>
+<tr>
+<td><code>--zuschauer</code></td>
+<td>Zahl der Zuschauerplätze von 0 bis 24. Standard ist 24.</td>
+</tr>
+<tr>
+<td><code>--moderation</code></td>
+<td>Pfad zu einer UTF-8-Datei mit den aktuellen Sperren und Stummschaltungen.</td>
+</tr>
+<tr>
+<td><code>--tribuene</code></td>
+<td>Erlaubt den separaten Sprachkanal für bis zu 24 Zuschauer.</td>
+</tr>
+<tr>
+<td><code>--einladung</code>, <code>--passwort</code></td>
+<td>Eigener Zielpfad für die Einladung und optional eine Datei mit dem zusätzlichen Passwort.</td>
+</tr>
+</tbody>
+</table>
+<p>Im klassischen Modus des dedizierten Servers übernimmt die KI P1. Die Gast-PCs verwenden P2 bis P4. Der Server startet nach Erreichen der Bedingungen, übernimmt bei eindeutiger Wahl die abgestimmte Arena und öffnet nach dem Ergebnis erneut den Schichtplan. Der Firmenpokal verwendet den automatischen Turnierplan. Der Server hat keine lokale Profilablage oder Spieleroberfläche. Ein Hostwechsel ist dort nicht vorgesehen.</p>
+<p>Mit <code>python Online/Servertest.py</code> prüfst du lokal die Modi, das Verzeichnis, TLS, den Passwortschutz und die Wiederverbindung. Unter Windows kannst du zusätzlich <code>--spiel .\EPostChaos.exe</code> angeben, um den Spielclient mit dem dedizierten Server zu verbinden.</p>
+<h3>Turnier und Saison als Betreiber</h3>
+<p>Ein Beispiel für einen lokalen Test mit einem Achter-Turnierbaum, Bereitschaft und eigener Saison ist</p>
+<pre><code class="language-powershell">python Online/Server.py --turnier 8 --minimum 2 --bereit --rangliste Wertung.json --saison Winter-2026 --region 1
+</code></pre>
+<p>Der Turnierplan verwendet 4, 8, 16, 32 oder 64 Teilnehmer, die Duelle finden nacheinander statt. Der Turnierplan und der gleichzeitige Großkampf sind getrennte Betriebsarten.</p>
+<p>Für einen Teamkampf mit acht aktiven PCs und getrennter Tribüne kannst du diesen Server starten. Er wartet auf alle acht Bestätigungen mit <strong>A</strong> unter <strong>F5 → D → V</strong>.</p>
+<pre><code class="language-powershell">python Online/Server.py --acht --modus 2 --minimum 8 --bereit --teams ABABABAB --zuschauer 24 --tribuene
+</code></pre>
+<p>Zur Moderation kannst du eine lokale Datei anlegen und mit <code>--moderation Moderation.txt</code> angeben. Eine Zeile wie <code>mute 192.168.10.17</code> unterbindet das Senden der Stimme. <code>ban 192.168.10.19</code> trennt alle Verbindungen der angegebenen IPv4 und blockiert die Neuanmeldung. Kommentare beginnen mit <code>#</code>. Der laufende Server liest Änderungen alle zwei Sekunden neu ein. Entferne eine Regel aus der Datei, um sie aufzuheben. Bei ungültigen Änderungen gelten die letzten gültigen Regeln weiter. Über ein gemeinsames Relay oder einen gemeinsamen Internetzugang können mehrere Personen dieselbe IP haben.</p>
+<p>Der Ranglistenserver benötigt Schreibrechte für das gewählte lokale Datenverzeichnis. Beim ersten Start legt er neben der Datei einen zufälligen Schlüssel mit der Endung <code>.key</code> an. Schütze Daten und Schlüssel vor fremdem Zugriff und sichere beide gemeinsam. Benutze eine Ranglistendatei nur mit einer einzelnen laufenden Instanz. Bei geänderten Daten oder falschem Schlüssel stoppt der Server. Stelle in diesem Fall beide Dateien aus derselben vertrauenswürdigen Sicherung wieder her. Eine neue Saison startet über einen anderen Namen bei <code>--saison</code>. Wenn kein Name angegeben wird, verwendet der Server Jahr und Monat beim Start.</p>
+<p>Passwörter, Zugangsdateien, Spielereinladungen, Ranglisten und Schlüssel gehören in ein eigenes privates Datenverzeichnis außerhalb des Quellcodes und der Spielpakete. Die Wertungsdatei enthält Profilnamen und abgeleitete Spielerkennungen. Ein früherer, in sich gültiger Sicherungsstand kann von einem Betreiber erneut eingespielt werden. Der Integritätsschutz verhindert keine solchen Rücksetzungen.</p>
+<h2>Optionales Relay für private Gruppen</h2>
+<p>Die <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Online/Relay.py">Vermittlung</a> ist ein separat gestartetes Python-Programm. Sie benötigt Python 3.11 oder neuer mit TLS 1.3 und keine zusätzlichen Pakete. Es gibt keinen zentralen Dienst. Ein Gruppenmitglied betreibt für <strong>einen Raum</strong> einen erreichbaren Server mit gültigem TLS-Zertifikat und privatem Schlüssel. Der Host-PC und die Gast-PCs verbinden sich ausgehend dorthin. Die Spielverbindung mit dem Fingerabdruck des Hosts bleibt im Tunnel erhalten.</p>
+<ol>
+<li>
+<p>Erzeuge auf dem Server in einem geschützten Verzeichnis neue Zugänge und starte den Dienst. Die Bindeadresse muss zum Server passen. Erlaube eingehendes TCP auf Port <code>47933</code> nur für eure Gruppe. Ohne <code>--bind</code> lauscht das Programm ausschließlich lokal.</p>
+<pre><code class="language-powershell">python Online/Relay.py zugang Raum
+python Online/Relay.py dienst Raum fullchain.pem privkey.pem --bind 0.0.0.0
+</code></pre>
+</li>
+<li>
+<p>Übermittle dem Host vertraulich nur <code>Host.txt</code>, den Gästen jeweils nur <code>Gast.txt</code>. Der private Zertifikatsschlüssel bleibt auf dem Server. Verwende den zum Zertifikat passenden Servernamen anstelle von <code>relay.example.org</code>. Bei einer privaten Zertifizierungsstelle gib zusätzlich <code>--ca ca.pem</code> an.</p>
+</li>
+<li>
+<p>Der Host startet seine Brücke und öffnet im Spiel mit <strong>F5 → H</strong> einen privaten Raum. <strong>K</strong> kopiert eine spezielle Einladung mit Ziel <code>127.0.0.1</code> und dem Fingerabdruck des Hosts. Teile sie nur mit den Gästen.</p>
+<pre><code class="language-powershell">python Online/Relay.py host relay.example.org Host.txt
+</code></pre>
+</li>
+<li>
+<p>Auf jedem Gast-PC muss TCP-Port <code>47931</code> lokal frei sein. Starte die Gast-Brücke, lasse sie laufen und tritt im Spiel mit <strong>F5 → Strg + V → Enter</strong> über die Relay-Einladung bei.</p>
+<pre><code class="language-powershell">python Online/Relay.py gast relay.example.org Gast.txt
+</code></pre>
+</li>
+<li>
+<p>Nach der Runde beendest du die Brücken und den Dienst mit <strong>Strg + C</strong>. Bewahre die Zugangsdateien außerhalb von Quellcode, Cloud-Ordnern und Release-Paketen auf. Starte für eine neue Gruppe einen neuen Dienst mit frischen Zugangsdateien. Bei einer kompromittierten Datei beende den Dienst sofort.</p>
+</li>
+</ol>
+<p>Die Vermittlung koppelt maximal 31 Gastverbindungen an das lokale Spiel des Hosts. Der Betreiber sieht Netzwerkadressen, Zeit und Datenvolumen. Beim Host erscheinen alle vermittelten Gäste unter derselben lokalen Adresse. Eine IP-Sperre kann deshalb alle über diese Brücke trennen. Die LAN-Suche wird nicht weitergeleitet.</p>
+<p>Zum lokalen Prüfen auf einem Entwicklungs-PC mit OpenSSL und Python dient <code>python Online/Relaytest.py</code>. Mit <code>--spiel .\EPostChaos.exe</code> laufen zusätzlich integrierte Spielprozesse über die Brücke. Dabei werden nur Loopback-Adressen verwendet.</p>
+</article></main></html>

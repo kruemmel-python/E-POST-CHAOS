@@ -1,0 +1,79 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Abnahme160 · E-POST CHAOS</title><link rel="stylesheet" href="../style.css"><main class="reference"><a href="../developer.html">← E-POST CHAOS · Developer</a><article><h1>E-POST CHAOS 1.6.0 · Lokaler Prüfbericht</h1>
+<p>Die Windows-x64-Fassung entstand mit der KR Compiler IDE 4.3.2, C++20 und Rust. Das portable Archiv enthält die Windows- und Linux-Serverkerne, die Musikbank und die Anleitung. Das entpackte Archiv wurde mit einem eigenen Testprofil geprüft.</p>
+<h2>Aktualisierung des Releases mit Kampftutorial</h2>
+<ul>
+<li>Das entpackte Windows-Archiv enthält 69 Dateien. Der integrierte Spieltest lief mit einem separaten Profil erfolgreich durch und meldete 874 bestandene Prüfungen.</li>
+<li>Das bereinigte Entwicklerprojekt enthält 279 Dateien. Der Build mit der KR Compiler IDE, die strikte C++20-Prüfung und alle 874 integrierten Prüfungen bestanden. Der Inhalt der ZIP wurde dateiweise mit dem getesteten Projekt verglichen.</li>
+<li>Die neuen Tests prüfen die Gerätewahl, das Speichern und Verwerfen von Belegungen, den Eingabetest, die elf Übungen mit simulierten Eingaben und den Start des Abschlusskampfs. Ein physischer Controller wurde für diese Aktualisierung nicht geprüft.</li>
+<li>Das Handbuch umfasst 657 Seiten mit 4.478 geprüften internen Links. Die Seiten 643 bis 657 zeigen die Gerätewahl, den Eingabetest und die zwölf Stationen. Die ursprünglichen Seitenzahlen bleiben erhalten.</li>
+</ul>
+<h2>Ergebnisse der ursprünglichen Abnahme</h2>
+<table>
+<thead>
+<tr>
+<th>Prüfung</th>
+<th>Beobachtung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bauen.ps1 mit Test</td>
+<td>847 OK-Meldungen. Exe und strikte C++20-Prüfung mit Warnungen als Fehler erfolgreich.</td>
+</tr>
+<tr>
+<td>Labor/Konzern160.ps1 mit Python</td>
+<td>1.927 erfolgreiche Prüfungen, kein Fehler. Je ein Spielbild für alle 20 Bereiche, die Karte und die zehn Minispiele.</td>
+</tr>
+<tr>
+<td>Zeitverlauf</td>
+<td>730 simulierte Tage in Einzelschritten, je 1.440 Firmenminuten. Bereichsgrenzen, regelmäßige Speicherproben und Urlaubsentscheid geprüft. Keine Echtzeitmessung.</td>
+</tr>
+<tr>
+<td>Spielstand</td>
+<td>Erstkopie eines erzeugten Profils im bisherigen Format, Schreiben, Neuladen, Archivierung, Erkennen einer beschädigten Erweiterung und Rücknahme von Teständerungen.</td>
+</tr>
+<tr>
+<td>Vorstand</td>
+<td>Drei lokale HTTP-Rollen über den Browserdienst lösten Kreditaufnahme, Fahrzeugkauf und Zulage im Spielkern aus. Ungültige Rollen, veraltete Daten und konkurrierende Eingaben wurden separat geprüft.</td>
+</tr>
+<tr>
+<td>Wirtschaft</td>
+<td>Eigenständige Tests mit acht Strategien über jeweils drei virtuelle Jahre bei vorgegebenen Organismuswerten.</td>
+</tr>
+<tr>
+<td>Personal</td>
+<td>Eigenständige Simulation über 1.095 Tage, 260 Kombinationen und 200 CPU-Runden. Die zehn Bürospiele liefen auch in der integrierten Prüfung.</td>
+</tr>
+<tr>
+<td>Regression</td>
+<td>Moral, Sportmanager, Control Center, Studio, UI, Schicht und Kampfmatrix mit Exitcode 0. Darunter 170 Prüfungen des Control Centers, 1.637 Studioprüfungen und 967 UI-Prüfungen.</td>
+</tr>
+<tr>
+<td>Server</td>
+<td>Beide neu gebauten Serverkerne lokal unter Windows und Ubuntu in WSL geprüft. TLS, acht Spieler und 24 Zuschauer, Wiederverbindung, Rücknahme verspäteter Eingaben und 32 Campuspositionen.</td>
+</tr>
+<tr>
+<td>Portabel</td>
+<td>69 Dateien nach dem Entpacken bytegleich. Defekte Musikbank abgelehnt. Installation, Aktualisierung, Deinstallation mit Erhalt geänderter Daten, Spielfenster, SDL-Audio, 100 aktive Organismen und Netzwerk erfolgreich. 240 TLS-Antworten. Die Produktspur stimmt bytegenau mit der Referenz aus dem separat kompilierten Kampfkern überein.</td>
+</tr>
+<tr>
+<td>Handbuch</td>
+<td>642 Seiten und 4.399 interne Verweise. 100 Personalakten, 300 Registereinträge und die Verlinkung der neuen Kapitel geprüft.</td>
+</tr>
+</tbody>
+</table>
+<p>Die Prüfungen liefen während der Entwicklung in mehreren Schritten. Auf dem fertigen Paket wurden die eingebauten Tests, die Fenster- und Netztests sowie der Spurenvergleich wiederholt. Die zweijährige Firmenprobe steuert den Simulationskern direkt mit einem Testprofil. Sie ersetzt keinen zweijährigen Betrieb des TATARUS-Dienstes. Der Fenstertest prüft dessen Start und die Aktivität aller 100 Organismen.</p>
+<h2>Nachprüfung der Campus-Autonomie</h2>
+<p>Der Prüfstand bildet den Rückstand von 20 gebuchten Kräften bei 26 erforderlichen Stellen mit verschlissenen Gebäuden nach. Alle sieben Strategien erhöhten die Schicht um sechs Kräfte, besetzten die Gebäude und reparierten sie bei freigegebener Wartung. Der manuelle Modus blieb unverändert. Geprüft wurden auch Urlaub, feste Abteilungswahl, Bewegung zum Arbeitsplatz, Budgetgrenzen, aus- und eingeschaltete Wartung, Vollausbau mit 48 Kräften und der Erhalt einer größeren Schicht.</p>
+<p>Die erste Prüfung des Mitternachtswechsels hatte nur den Preis der Einstellung angesetzt. Die aktive Kaffeeautomatik kaufte zudem 93 Portionen zu je 3 €. Der Nachtest prüft 350 € für die Stelle, 279 € für die Auffüllung und einen vollen Vorrat. Alle Prüfungen bestanden.</p>
+<p>Eine separate Probe mit Labor/CampusProfil160.cpp lud eine Kopie eines vorhandenen 1.6.0-Profils. Bei unveränderter Gewinnstrategie stieg die Besetzung innerhalb von 30 Firmenminuten von 20 auf 26 bei 26 benötigten Stellen. Der Verschleiß der Produktion sank von 100 auf 0 Prozent. Die Betriebskosten stiegen von 0 auf 398 € pro halber Stunde. Diese Werte wurden nach erneutem Laden bestätigt. Die Prüfsummen der beiden Originaldateien blieben unverändert.</p>
+<h2>Grenzen</h2>
+<ul>
+<li><a href="Dokumentation-Balance160.md.html">Bernd und Lothar</a> liegen nach der Anpassung näher zusammen. Bernd gewinnt im direkten Vergleich 579 von 1.600 Kämpfen. Der Vorteil für Lothar bleibt messbar.</li>
+<li>Kein Vierstundentest. Keine unabhängige Prüfung auf einem zweiten physischen PC, mit tatsächlichen Headsets oder allen Controllertypen. Die höchste Tempostufe ist ein Sollwert.</li>
+<li>Die Konzernzentrale ist deutschsprachig. Der Campus hat zwölf vorgegebene Bauplätze. Die Weltkarte ist ein Streckenschema. Generierte Nachrichten kombinieren 26 situative Anlässe und zehn Reaktionen. Automatik und Urlaubsentscheid folgen Spielregeln mit Eingaben der Organismen. Ein frei lernender Vorstand, frei platzierbare Gebäude oder eine moderierte Fernsehshow sind nicht enthalten.</li>
+<li>Die zehn Managementspiele sind Kurzaufgaben. Das Vorstandsduell ist ein Reaktionsspiel. Gemeinsame Leitung setzt einen separat gestarteten Python-Dienst voraus. Es gibt keine automatische öffentliche Lobby dafür.</li>
+<li>Die neuen Szenarien nutzen die laufende Firma. Sie sind keine eigenständigen Storykampagnen. Der Sandbox-Kontostand und eingegangene Schulden bleiben bei einem Wechsel bestehen.</li>
+</ul>
+<p><a href="Dokumentation-Konzern160.md.html">Bedienung</a> · <a href="Dokumentation-Wirtschaft160.md.html">Wirtschaft</a> · <a href="Dokumentation-Personal160.md.html">Personal</a> · <a href="Dokumentation-Bau160.md.html">Bau</a> · <a href="Dokumentation-Vorstand160.md.html">Mitverwaltung</a></p>
+</article></main></html>

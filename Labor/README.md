@@ -2,7 +2,7 @@
 
 ## Abnahme 1.6.0
 
-[Prüfbericht](../docs/Abnahme160.md) · [Konzern](Konzern160.ps1) · [Balance](../docs/Balance160.md) · [Browserrollen](Verbund160.py)
+[Prüfbericht](../Dokumentation/Abnahme160.md) · [Konzern](Konzern160.ps1) · [Balance](../Dokumentation/Balance160.md) · [Browserrollen](Verbund160.py)
 
 Nach dem KR-Build im Projektordner startet PowerShell 7 die Konzernprüfung mit drei lokalen HTTP-Rollen.
 
@@ -16,7 +16,7 @@ Der Prüfstand legt einen eigenen Ordner unter `tmp` an. Für die zusätzliche P
 
 ## Abnahme 1.5.3
 
-[Prüfbericht und Aufrufe](../docs/Abnahme153.md) · [Messwerte](Ergebnisse153) · [Windows](Abnahme153.ps1) · [Linux und WSL](Abnahme153.sh)
+[Prüfbericht und Aufrufe](../Dokumentation/Abnahme153.md) · [Messwerte](Ergebnisse153) · [Windows](Abnahme153.ps1) · [Linux und WSL](Abnahme153.sh)
 
 Die Linux-Prüfung benötigt zusätzlich den separat bereitgestellten Referenzordner. Die integrierten Windows-Tests lassen sich mit `./Bauen.ps1 -Test` ausführen.
 
@@ -26,7 +26,7 @@ Die Linux-Prüfung benötigt zusätzlich den separat bereitgestellten Referenzor
 
 ## Abnahme 1.5.2
 
-[Moralprüfung](moral151.cpp) startet mit leerem Vorrat und null Moral. Sie prüft drei Firmentage in vier Geschwindigkeiten, Arbeitsbedingungen, Streik und Erholung. [Control Center](control151.cpp) zeichnet den Zustand vor und nach der ersten Abrechnung auf. Die [PDF-Prüfung](../Handbuch/pruefen.py) benötigt pypdf und läuft nach dem Erstellen der Anleitung. Die [Abnahme](../docs/Abnahme152.md) dokumentiert den geprüften Umfang.
+[Moralprüfung](moral151.cpp) startet mit leerem Vorrat und null Moral. Sie prüft drei Firmentage in vier Geschwindigkeiten, Arbeitsbedingungen, Streik und Erholung. [Control Center](control151.cpp) zeichnet den Zustand vor und nach der ersten Abrechnung auf. Die [PDF-Prüfung](../Handbuch/pruefen.py) benötigt pypdf und läuft nach dem Erstellen der Anleitung. Die [Abnahme](../Dokumentation/Abnahme152.md) dokumentiert den geprüften Umfang.
 
 ## Abnahme 1.5.1
 
@@ -36,13 +36,13 @@ Für Windows x64 führt [Abnahme150.ps1](Abnahme150.ps1) den Build, die Kern-, P
 
 Die Spielversion erzeugt keine synthetische Sprache. Die optionale Sprachprobe [Sprachtest150.ps1](Sprachtest150.ps1) benötigt die deutsche Windows-Stimme Hedda und einen lokalen Erkenner. Die Migrationsprobe [zeitlinien150.cpp](zeitlinien150.cpp) benötigt eine Kopie eines gültigen TATARUS-140-Teststands mit 80 Personen im Arbeitsverzeichnis. Das Verzeichnis TATARUS-150 darf dort noch nicht existieren. Wie bei organismen150.cpp gegen die native DLL linken. Die Probe wertet zwei Experimente aus, überprüft die getrennten Profile und lädt die neue Generation mit allen 100 Personen.
 
-[Prüfergebnisse 1.5.1](../docs/Abnahme151.md) · [Vorherige Abnahme](../docs/Abnahme150.md)
+[Prüfergebnisse 1.5.1](../Dokumentation/Abnahme151.md) · [Vorherige Abnahme](../Dokumentation/Abnahme150.md)
 
 ## Windows-Abnahme
 
 ## Abnahme 1.6.0
 
-[Prüfbericht](../docs/Abnahme160.md) · [Konzern](Konzern160.ps1) · [Balance](../docs/Balance160.md) · [Browserrollen](Verbund160.py)
+[Prüfbericht](../Dokumentation/Abnahme160.md) · [Konzern](Konzern160.ps1) · [Balance](../Dokumentation/Balance160.md) · [Browserrollen](Verbund160.py)
 
 Nach dem KR-Build im Projektordner startet PowerShell 7 die Konzernprüfung mit drei lokalen HTTP-Rollen.
 
@@ -56,11 +56,11 @@ Der Prüfstand legt einen eigenen Ordner unter `tmp` an. Für die zusätzliche P
 
 ## Abnahme 1.5.3
 
-[Prüfbericht und Aufrufe](../docs/Abnahme153.md) · [Messwerte](Ergebnisse153) · [Windows](Abnahme153.ps1) · [Linux und WSL](Abnahme153.sh)
+[Prüfbericht und Aufrufe](../Dokumentation/Abnahme153.md) · [Messwerte](Ergebnisse153) · [Windows](Abnahme153.ps1) · [Linux und WSL](Abnahme153.sh)
 
 Die Linux-Prüfung benötigt zusätzlich den separat bereitgestellten Referenzordner. Die integrierten Windows-Tests lassen sich mit `./Bauen.ps1 -Test` ausführen. für 1.4.0
 
-Der Windows-Build erfordert die [KR-Toolchain](../docs/Entwicklung.md), PowerShell 7, Python und die [Serverkerne](../docs/Mehrspieler.md) für Windows und Linux aus demselben Quellstand. Die Grafikmessung verwendet VSync und benötigt eine Windows-Desktopsitzung.
+Der Windows-Build erfordert die [KR-Toolchain](../Dokumentation/Entwicklung.md), PowerShell 7, Python und die [Serverkerne](../Dokumentation/Mehrspieler.md) für Windows und Linux aus demselben Quellstand. Die Grafikmessung verwendet VSync und benötigt eine Windows-Desktopsitzung.
 
 ```powershell
 ./Labor/Abnahme140.ps1 -ServerBin ./Online -Balance -Vermittlung
@@ -68,13 +68,13 @@ Der Windows-Build erfordert die [KR-Toolchain](../docs/Entwicklung.md), PowerShe
 
 Das Skript bündelt die einzeln ausführbaren Prüfungen für Spiel, Organismen, Profile, Regeln, Figuren, Studio, Musik und Netz. Jeder Durchlauf erhält ein eigenes Verzeichnis. Die Balanceoption startet den Pilotversuch und eine unabhängige Bestätigung für Rita gegen Torsten. Die Vermittlung ist optional. Der Lauf enthält keinen Vierstundentest.
 
-Der [Abnahmebericht](../docs/Abnahme140.md) beschreibt die tatsächlich durchgeführten Einzelläufe und ihre Grenzen. Die folgenden historischen Abläufe beziehen sich auf den jeweiligen Quellstand.
+Der [Abnahmebericht](../Dokumentation/Abnahme140.md) beschreibt die tatsächlich durchgeführten Einzelläufe und ihre Grenzen. Die folgenden historischen Abläufe beziehen sich auf den jeweiligen Quellstand.
 
 ## Windows-Abnahme
 
 ## Abnahme 1.6.0
 
-[Prüfbericht](../docs/Abnahme160.md) · [Konzern](Konzern160.ps1) · [Balance](../docs/Balance160.md) · [Browserrollen](Verbund160.py)
+[Prüfbericht](../Dokumentation/Abnahme160.md) · [Konzern](Konzern160.ps1) · [Balance](../Dokumentation/Balance160.md) · [Browserrollen](Verbund160.py)
 
 Nach dem KR-Build im Projektordner startet PowerShell 7 die Konzernprüfung mit drei lokalen HTTP-Rollen.
 
@@ -88,11 +88,11 @@ Der Prüfstand legt einen eigenen Ordner unter `tmp` an. Für die zusätzliche P
 
 ## Abnahme 1.5.3
 
-[Prüfbericht und Aufrufe](../docs/Abnahme153.md) · [Messwerte](Ergebnisse153) · [Windows](Abnahme153.ps1) · [Linux und WSL](Abnahme153.sh)
+[Prüfbericht und Aufrufe](../Dokumentation/Abnahme153.md) · [Messwerte](Ergebnisse153) · [Windows](Abnahme153.ps1) · [Linux und WSL](Abnahme153.sh)
 
 Die Linux-Prüfung benötigt zusätzlich den separat bereitgestellten Referenzordner. Die integrierten Windows-Tests lassen sich mit `./Bauen.ps1 -Test` ausführen. für 1.3.0
 
-Der Windows-Build erfordert die [KR-Toolchain](../docs/Entwicklung.md), PowerShell 7 und Python. Die [Serverkerne](../docs/Mehrspieler.md) für Windows und Linux müssen zum gleichen Stand gehören. Für Grafik und VSync wird die lokale Windows-Sitzung benötigt.
+Der Windows-Build erfordert die [KR-Toolchain](../Dokumentation/Entwicklung.md), PowerShell 7 und Python. Die [Serverkerne](../Dokumentation/Mehrspieler.md) für Windows und Linux müssen zum gleichen Stand gehören. Für Grafik und VSync wird die lokale Windows-Sitzung benötigt.
 
 ```powershell
 ./Labor/Abnahme130.ps1 -ServerBin ./Online -Balance -Vermittlung
@@ -106,7 +106,7 @@ Der Ablauf erstellt einen neuen Ordner, prüft das Spiel, ältere Profile, die M
 
 ## Abnahme 1.6.0
 
-[Prüfbericht](../docs/Abnahme160.md) · [Konzern](Konzern160.ps1) · [Balance](../docs/Balance160.md) · [Browserrollen](Verbund160.py)
+[Prüfbericht](../Dokumentation/Abnahme160.md) · [Konzern](Konzern160.ps1) · [Balance](../Dokumentation/Balance160.md) · [Browserrollen](Verbund160.py)
 
 Nach dem KR-Build im Projektordner startet PowerShell 7 die Konzernprüfung mit drei lokalen HTTP-Rollen.
 
@@ -120,21 +120,21 @@ Der Prüfstand legt einen eigenen Ordner unter `tmp` an. Für die zusätzliche P
 
 ## Abnahme 1.5.3
 
-[Prüfbericht und Aufrufe](../docs/Abnahme153.md) · [Messwerte](Ergebnisse153) · [Windows](Abnahme153.ps1) · [Linux und WSL](Abnahme153.sh)
+[Prüfbericht und Aufrufe](../Dokumentation/Abnahme153.md) · [Messwerte](Ergebnisse153) · [Windows](Abnahme153.ps1) · [Linux und WSL](Abnahme153.sh)
 
 Die Linux-Prüfung benötigt zusätzlich den separat bereitgestellten Referenzordner. Die integrierten Windows-Tests lassen sich mit `./Bauen.ps1 -Test` ausführen. für 1.2.0
 
-PowerShell 7, Python ab 3.11 und die in der [Entwicklungsanleitung](../docs/Entwicklung.md) genannten Werkzeuge verwenden.
+PowerShell 7, Python ab 3.11 und die in der [Entwicklungsanleitung](../Dokumentation/Entwicklung.md) genannten Werkzeuge verwenden.
 
 ```powershell
 ./Labor/Abnahme120.ps1 -ServerBin ./Online -Balance -Vermittlung
 ```
 
-Vor der Paketprüfung beide [Serverbibliotheken](../docs/Mehrspieler.md) mit Serverbau.py nativ unter Windows und Linux erstellen und EPostServer.dll sowie libepostserver.so im angegebenen Serverordner bereitstellen. Für den normalen Spielbuild ist dieser Schritt optional. Labor/Alt100 und Labor/Alt110 enthalten die alten Testausweise für die Migrationsprüfung.
+Vor der Paketprüfung beide [Serverbibliotheken](../Dokumentation/Mehrspieler.md) mit Serverbau.py nativ unter Windows und Linux erstellen und EPostServer.dll sowie libepostserver.so im angegebenen Serverordner bereitstellen. Für den normalen Spielbuild ist dieser Schritt optional. Labor/Alt100 und Labor/Alt110 enthalten die alten Testausweise für die Migrationsprüfung.
 
 Der Lauf legt ein neues Verzeichnis in `Ergebnis` an. Die Standardprüfung baut das Spiel mit KR, spielt Modus-, Arena- und Figurenprüfungen durch, übernimmt eine 0.9.0-Testdatei, exportiert einen Film, wiederholt 92.496 Duelle und vergleicht die beiden CSV-Dateien byteweise. Die 1.128 Figurenpaare spielen in beiden Platzfolgen auf 41 Bühnen. Die KI-Stufe rotiert pro Paar und Bühne. Danach folgen Paketentpackung, separate Installation ohne Verknüpfung, Fensterstart, Netzwerk und Messungen mit VSync. Der Echo-Test mit der Bezeichnung RTT81 verwendet 80 ms mit schwankender Verzögerung. Die übrigen Bezeichnungen nennen die nominelle Gesamtlaufzeit ohne Jitter.
 
-`-Balance` ergänzt die [Figurenprüfung](../docs/Figuren120.md), `-Vermittlung` den [Relay-Test](../docs/Mehrspieler.md) mit OpenSSL im Suchpfad. Diese Abnahme hat keinen Vierstundenlauf. Für die PDF-Erstellung vor der Abnahme [Handbuch/Erstellen.ps1](../Handbuch/Erstellen.ps1) nach einem ersten Build aufrufen.
+`-Balance` ergänzt die [Figurenprüfung](../Dokumentation/Figuren120.md), `-Vermittlung` den [Relay-Test](../Dokumentation/Mehrspieler.md) mit OpenSSL im Suchpfad. Diese Abnahme hat keinen Vierstundenlauf. Für die PDF-Erstellung vor der Abnahme [Handbuch/Erstellen.ps1](../Handbuch/Erstellen.ps1) nach einem ersten Build aufrufen.
 
 Die Abschnitte ab hier dokumentieren die historischen Prüfungen der Vorgängerversion.
 
@@ -142,7 +142,7 @@ Die Abschnitte ab hier dokumentieren die historischen Prüfungen der Vorgängerv
 
 ## Abnahme 1.6.0
 
-[Prüfbericht](../docs/Abnahme160.md) · [Konzern](Konzern160.ps1) · [Balance](../docs/Balance160.md) · [Browserrollen](Verbund160.py)
+[Prüfbericht](../Dokumentation/Abnahme160.md) · [Konzern](Konzern160.ps1) · [Balance](../Dokumentation/Balance160.md) · [Browserrollen](Verbund160.py)
 
 Nach dem KR-Build im Projektordner startet PowerShell 7 die Konzernprüfung mit drei lokalen HTTP-Rollen.
 
@@ -156,7 +156,7 @@ Der Prüfstand legt einen eigenen Ordner unter `tmp` an. Für die zusätzliche P
 
 ## Abnahme 1.5.3
 
-[Prüfbericht und Aufrufe](../docs/Abnahme153.md) · [Messwerte](Ergebnisse153) · [Windows](Abnahme153.ps1) · [Linux und WSL](Abnahme153.sh)
+[Prüfbericht und Aufrufe](../Dokumentation/Abnahme153.md) · [Messwerte](Ergebnisse153) · [Windows](Abnahme153.ps1) · [Linux und WSL](Abnahme153.sh)
 
 Die Linux-Prüfung benötigt zusätzlich den separat bereitgestellten Referenzordner. Die integrierten Windows-Tests lassen sich mit `./Bauen.ps1 -Test` ausführen. für 0.9.0
 

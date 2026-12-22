@@ -1,0 +1,60 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vorstand160 · E-POST CHAOS</title><link rel="stylesheet" href="../style.css"><main class="reference"><a href="../developer.html">← E-POST CHAOS · Developer</a><article><h1>Gemeinsame Geschäftsführung</h1>
+<p>Öffne in E-POST CHAOS die Konzernzentrale, starte unter Szenarien <strong>Gemeinsame Geschäftsführung</strong> und lasse die Zentrale geöffnet. Die Firma läuft auf dem Spielrechner. Andere Personen arbeiten über den Browser mit. Jeder sieht alle 19 übertragenen Bereiche. Für eine unabhängige Firma mit eigenem Server gibt es den <a href="Dokumentation-Wirtschaft170.md.html">Dauerbetrieb</a>.</p>
+<h2>Lokal ausprobieren</h2>
+<p>Starte im Projektordner mit Python ab 3.10 den Dienst. Das Argument ist der Ordner des aktiven Spielstands, in dem das Spiel die Datei <code>Vorstand.txt</code> erzeugt.</p>
+<pre><code class="language-powershell">py -3 Online/Vorstand.py &quot;C:\Spiele\Mein Profil&quot;
+</code></pre>
+<p>Öffne <a href="http://127.0.0.1:8160/">den Vorstand</a> und gib einen der neun beim Start ausgegebenen Schlüssel ein. Mehrere Rollen können in separaten Tabs arbeiten. Der Dienst erzeugt bei jedem Neustart neue Schlüssel.</p>
+<table>
+<thead>
+<tr>
+<th>Schlüssel</th>
+<th>Änderbare Bereiche</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Geschäftsführung</td>
+<td>Alle freigegebenen Bereiche</td>
+</tr>
+<tr>
+<td>Finanzen</td>
+<td>Finanzen, Investitionen, Standorte, Konkurrenz, Zukunftsfonds, Weltmarkt</td>
+</tr>
+<tr>
+<td>IT</td>
+<td>KR Research Labs</td>
+</tr>
+<tr>
+<td>Forschung</td>
+<td>Forschung und KR Research Labs</td>
+</tr>
+<tr>
+<td>Logistik</td>
+<td>Aufträge, Fuhrpark, Standorte</td>
+</tr>
+<tr>
+<td>Sport</td>
+<td>Betriebssport</td>
+</tr>
+<tr>
+<td>Betriebsrat</td>
+<td>Betriebsrat</td>
+</tr>
+<tr>
+<td>Produktion</td>
+<td>Aufträge, Fuhrpark, Forschung, Kaffee</td>
+</tr>
+<tr>
+<td>Personal</td>
+<td>Personal, Privatleben, Betriebsrat</td>
+</tr>
+</tbody>
+</table>
+<p>Wähle oben den Bereich und bestätige eine Aktion mit den Pfeiltasten auf dem Bildschirm. Ihre Bedeutung entspricht Links und Rechts im Spiel. Die Anzeige aktualisiert sich alle drei Sekunden. Das Spiel prüft den Auftrag mit den dann aktuellen Daten und dem verfügbaren Geld. Kontrolliere das Ergebnis, bevor du den nächsten Beschluss fasst. Sprecht euch beim Wechsel der ausgewählten Person ab. Der Dienst überspringt keine wartenden Aufträge. Wenn die Spielansicht seit über 20 Sekunden ausbleibt, nimmt der Dienst keine neuen Aufträge an.</p>
+<h2>Im privaten Netz</h2>
+<p>Verwende ein für den Hostnamen gültiges TLS-Zertifikat und den dazugehörigen privaten Schlüssel. Ersetze die Beispieladresse durch die LAN-Adresse des Spielrechners.</p>
+<pre><code class="language-powershell">py -3 Online/Vorstand.py &quot;C:\Spiele\Mein Profil&quot; --host 192.168.1.25 --port 8160 --cert zertifikat.pem --key schluessel.pem
+</code></pre>
+<p>Mitspieler öffnen im Browser die HTTPS-Adresse mit dem passenden Hostnamen und Port. Gib nur den jeweiligen Rollenschlüssel über einen geschützten Kanal weiter. Der Dienst ist für eine private Runde im vertrauenswürdigen LAN oder VPN gedacht. Beende ihn mit Strg+C. Das Spiel speichert die Firma wie gewohnt.</p>
+</article></main></html>

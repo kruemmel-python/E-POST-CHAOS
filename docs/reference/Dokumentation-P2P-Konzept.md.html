@@ -1,0 +1,19 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>P2P-Konzept · E-POST CHAOS</title><link rel="stylesheet" href="../style.css"><main class="reference"><a href="../developer.html">← E-POST CHAOS · Developer</a><article><h1>Öffentliche Räume ohne feste Spieler-IP</h1>
+<p><strong>Ursprünglicher Entwurf vor 2.1.0.</strong> Den Stand der Umsetzung und die Grenzen erklären <a href="KRVN-docs-Verzeichnis.md.html">KRVN 2.0</a> und die <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/krvn_adapter/README.md">Spielintegration</a>. Version 2.0.0 verwendet für private Interneträume den <a href="KRVN-docs-Broker.md.html">KRVN-Broker</a>. Der <a href="https://github.com/kruemmel-python/E-POST-CHAOS/tree/f952f23/krvn_adapter">experimentelle Branch</a> tauscht pro Gast zwei kurzlebige Codes über einen privaten Kanal aus. Diese Codes enthalten Adressdaten und gehören nicht in öffentliche Raumlisten.</p>
+<h2>Was Spieler sehen</h2>
+<ol>
+<li><strong>Online → Öffentlich → Raum eröffnen</strong>. Modus, Sprache, freie Plätze, Zuschauer und optionales Passwort wählen.</li>
+<li><strong>Raum finden</strong>. Gäste sehen Titel, Spielversion, Region, Modus und Belegung. Ein Klick reserviert einen Platz. Wer privat spielen will, teilt einen kurzlebigen Raumcode.</li>
+<li><strong>Verbindung</strong> zeigt „Vermittelt“, „Direkt“ oder „Neu verbinden“. Öffentliche Spiele beginnen mit IP-Schutz über Relay. Direkte Verbindungen erfordern das Einverständnis beider Seiten, da beide die Gegenadresse erfahren. Zuschauer bleiben auf dem Relay.</li>
+<li>Eine Person leitet die Simulation. Die Adresse dieses Rechners muss niemand eintippen. Scheidet die Leitung aus, übernimmt ein geeigneter Mitspieler nach bestätigtem Stand. Ohne gemeinsamen Stand pausiert die Partie für die Wiederverbindung.</li>
+</ol>
+<h2>Technische Schritte</h2>
+<ul>
+<li>Mehrere erreichbare Vermittler per DNS unter stabilen Dienstnamen bekannt machen. Die Serveradressen dürfen wechseln. Eigene Broker bleiben konfigurierbar. Ohne einen bekannten Treffpunkt oder einen externen Austausch von Einladungen können fremde Clients einander nicht zuverlässig finden.</li>
+<li>Am Broker eine moderierbare Raumliste mit kurzen Belegungsfristen, Versionsprüfung, Drosselung und Sperrfunktion ergänzen. Keine IPs, Verbindungscodes, Zugangsdaten oder privaten Stimmen in der Liste. Verbindungen authentisieren und verschlüsseln. Eintritt nur mit kurzlebigem, einmaligem Ticket für Raum, Rolle und Sitzung.</li>
+<li>Nach Freigabe den Kandidatenaustausch des Prototyps über den Vermittler führen. IPv6 und UDP-Pfade nach dem <a href="https://www.rfc-editor.org/rfc/rfc8445.html">ICE-Verfahren</a> testen. <a href="https://www.rfc-editor.org/rfc/rfc8489.html">STUN</a> hilft, die externe Zuordnung zu ermitteln. Bei restriktivem NAT oder gesperrtem UDP den vorhandenen KRVN-Relaypfad nutzen. <a href="https://www.rfc-editor.org/rfc/rfc8656.html">TURN</a> ist eine standardisierte Alternative. KRVN ist kein TURN-Server.</li>
+<li>Die bestehende Sternstruktur für Kampf und Rückrechnung beibehalten. Bei Adresswechsel neue Pfade prüfen. Für Leitungswechsel Spielzustand und bestätigte Eingaben sichern, eine eindeutige Sitzungsnummer vergeben und abweichende Zustände erkennen. Sprachchat und TV-Zuschauer getrennt begrenzen.</li>
+</ul>
+<h2>Abnahme vor Freigabe</h2>
+<p>Mit unabhängigen Anschlüssen und echten Endgeräten prüfen. Jeweils IPv4, IPv6, Heimrouter, Mobilfunk mit CGNAT, UDP-Sperre, WLAN-Wechsel, ausgeschalteten Vermittler und Host-Abbruch abdecken. Verbindungszeit, Direktquote, Datenvolumen und Latenz getrennt messen. Im Relay-Modus dürfen sich Gäste auch durch die Signalisierung keine direkten IPs mitteilen. Abgelaufene Einladungen, doppelte Beitritte und blockierte Nutzer abweisen. Nach einem Leitungswechsel müssen alle verbleibenden Clients denselben Spielstand bestätigen.</p>
+</article></main></html>

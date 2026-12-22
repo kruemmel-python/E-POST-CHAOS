@@ -1,0 +1,64 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leben140 · E-POST CHAOS</title><link rel="stylesheet" href="../style.css"><main class="reference"><a href="../developer.html">← E-POST CHAOS · Developer</a><article><h1>Leben in E-POST CHAOS 1.4.0</h1>
+<p>Am Montagmorgen fehlt Kaffee. Klaus sitzt in der Kantine, der Betrieb hat drei funktionierende Linien und die erste Schicht hat bereits eine Meinung zum Kaffeepreis. Öffne im Hauptmenü <strong>Leben</strong>.</p>
+<h2>Einen Mitarbeiter begleiten</h2>
+<ol>
+<li>Öffne <strong>TATARUS • Live-Monitor</strong>. Wähle mit Links und Rechts eine Person. Oben und unten springen acht Plätze weiter.</li>
+<li>Beobachte Puls und Atmung. Drücke <strong>X</strong> für Streit, <strong>C</strong> für eine Klärung oder <strong>G</strong> für Hilfe. Diese Eingaben werden als tatsächliche soziale Ereignisse gespeichert. Die Reaktion hängt vom bisherigen Zustand ab.</li>
+<li><strong>Tab</strong> zeigt die Charaktermerkmale und die Beziehungen derselben Person. <strong>Enter</strong> besucht sie. Auf dem Campus öffnet <strong>L</strong> den Monitor und <strong>M</strong> die Firmenleitung.</li>
+<li><strong>S</strong> im Monitor fordert eine Sicherung an. Warte auf „Gesichert“. Beim Wechsel des Profils und beim Beenden wird ebenfalls gespeichert.</li>
+</ol>
+<p><img src="https://github.com/kruemmel-python/E-POST-CHAOS/raw/main/Dokumentation/images/leben140.png" alt="TATARUS mit Pulsverlauf und Messwerten aus dem Spiel" /></p>
+<p>Die Kurve zeigt die letzten 80 vom Spiel übernommenen Pulswerte. Sie skaliert mit dem angezeigten Bereich. Die Millisekundenangabe unter den Messwerten gilt für den letzten Rechenschritt der gesamten Gruppe auf dem Hintergrundthread. Die Bildrate lässt sich mit <strong>Strg + F9</strong> einblenden.</p>
+<h2>Die Schicht steuern</h2>
+<table>
+<thead>
+<tr>
+<th>Bereich</th>
+<th>Was du tun kannst</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Firma leiten</td>
+<td>Oben und unten wählen eine Position. Rechts erhöht, links senkt. Enter investiert. Die Beträge rechts sind einmalige Kosten. Löhne wirken in der Abrechnung.</td>
+</tr>
+<tr>
+<td>Firma sich selbst überlassen</td>
+<td>Verfolge die gewählte Figur auf dem Plan. Die Zahl pro Raum ist die Belegung. Leertaste übernimmt die Figur, Enter besucht sie.</td>
+</tr>
+<tr>
+<td>Forschungswelten</td>
+<td>Wähle ein Experiment und starte mit Enter oder F6 für Computer. Tab öffnet den zugehörigen Campusraum.</td>
+</tr>
+<tr>
+<td>Kollegen finden</td>
+<td>Die zehn Merkmale und die letzte Freundschaft oder Auseinandersetzung stehen neben der Figur.</td>
+</tr>
+<tr>
+<td>Die Schichtschau</td>
+<td>Wähle mit den Pfeiltasten aus zehn Ressorts. Enter öffnet die Sportredaktion. H startet vorhandene Highlights.</td>
+</tr>
+<tr>
+<td>Spielsuche &amp; Favoriten</td>
+<td>Tippe einen Teil des Namens. Entf löscht die Suche. Tab wechselt die Kategorie, F2 merkt einen Treffer, F3 ruft ihn ab. Enter übernimmt, F6 startet mit Computern.</td>
+</tr>
+</tbody>
+</table>
+<p>Auf dem Campus entspricht eine Sekunde einer Firmenminute. In der Firmenleitung, beim Zuschauen und in der Schichtschau schaltet <strong>F6</strong> zwischen einfachem, zehnfachem und sechzigfachem Tempo um. <strong>G</strong> wechselt das Wetter. Nach sieben Firmentagen beginnt die nächste Jahreszeit. Das beschleunigte Tempo gilt für den Betrieb. Ein Organismusschritt umfasst weiterhin 0,1 simulierte Sekunden.</p>
+<p>Alle fünf Firmenminuten kann eine Begegnung entstehen. Alle 30 Minuten rechnet die Firma ab. Jede funktionierende Produktionslinie bietet Platz für fünf Arbeitseinheiten. Wartung behebt Ausfälle. Ein Gewitter kostet ein Viertel der Produktion. Bei null Moral wird gestreikt. Kaffee, Pausen, Lohn und Kantine beeinflussen die Stimmung. Ein Betriebsausflug bringt die Moral sofort auf 100.</p>
+<p>Unter <strong>Firma sich selbst überlassen</strong> zeigt die Zeile unter der Moral den Kaffeevorrat und die Firmenminuten bis zur nächsten Bewertung. Bei 60-fachem Tempo entspricht eine halbe Firmenstunde einer halben Sekunde. Mit <strong>M</strong> öffnest du die Leitung.</p>
+<p>Ab Version 1.5.2 nähert sich die Moral bei jeder Abrechnung dem Wert an, der zu den aktuellen Arbeitsbedingungen passt. Sie verändert sich um höchstens sechs Prozentpunkte pro Abrechnung. Neben Lohn, Pausen, Kantine und Kaffee zählen Störungen, Erschöpfung und tatsächlich genutzte Erholungszeiten der eingeteilten Schicht. Ein leerer Vorrat belastet die Stimmung, schließt eine Erholung bei üblichen Arbeitsbedingungen aber nicht aus. Bei anhaltendem Streik prüfe zuerst Pausen, Kaffeepreis und Lohn.</p>
+<h2>Was TATARUS berechnet</h2>
+<p>Das native Modul verwendet für jede der 80 festen Rollen eine eigene Instanz von <a href="https://github.com/KR-Research-Labs/TATARUS-Research/tree/399f7ceae98c94a5b98337b4cf2cf74923813c36">SyntheticOrganism aus TATARUS Research</a> und einen eigenen kontextabhängigen Lernspeicher. Die Simulation arbeitet mit 96 Neuronen und sechs Mikroschritten pro Beobachtung. Weitere Bestandteile sind NERVUS, Herz, Lunge, Kreislauf, Nieren, Stoffwechsel und soziale Bewertung. Die Messwerte beschreiben die Simulation.</p>
+<ul>
+<li>Bewegung, Position, Nähe, Treffer, Beleuchtung und Geräuschpegel stammen aus der Spielwelt. Die Simulation erhält keine Mikrofonaufnahmen.</li>
+<li>Vorsicht und Initiative können in einem lokalen Kampf die Entscheidung zwischen Block und Angriff verändern. Im Betrieb beeinflussen der innere Zustand und die sozialen Erfahrungen die Wege und die Zusammenarbeit. Die zehn Charaktermerkmale sind zusätzliche Spielwerte.</li>
+<li>Ein Team gewinnt gemeinsam. Spielt dieselbe Rolle auf beiden Seiten, wird kein widersprüchliches Ergebnis verbucht. Skins und Kopien gehören zur selben Rolle.</li>
+<li>Während Online-Partien, Replays, Pausen und Mod-Vorschauen ruht die lokale Organismussimulation. Das Profil eines Mitspielers wird nicht ausgetauscht. Die Messung im Prüflabor und der Wettbewerb bleiben von den persönlichen KI-Entscheidungen getrennt.</li>
+</ul>
+<h2>Wo die Daten liegen</h2>
+<p>Der erste Spielstand liegt unter <code>%APPDATA%\KR\EPostChaos</code>. Weitere Profile nutzen die Unterordner <code>Profil-2</code> bis <code>Profil-4</code>. Der Ordner <code>TATARUS-140</code> enthält zwei abwechselnd beschriebene Generationen. Eine vollständige Sicherung umfasst alle 80 Mitarbeiter. Zwei Generationen benötigten im kurzen Test zusammen rund 135 MiB. Der tatsächliche Platzbedarf hängt vom Lernstand ab.</p>
+<p>Die automatische Speicherung erfolgt etwa alle fünf Minuten während der Simulation. Wenn die jüngste Generation nicht geladen werden kann, versucht das Spiel die ältere. Sind beide gespeicherten Generationen unlesbar, wird der bestehende Bestand vor Überschreiben geschützt. Ein zweiter Prozess darf die Organismusdaten desselben Profils nicht gleichzeitig ändern.</p>
+<p><strong>Umzug auf einen anderen Rechner</strong> – Beende das Spiel und kopiere den gesamten Profilordner einschließlich <code>TATARUS-140</code>. Die kompakte Exportfunktion in Technik &amp; Sicherung umfasst die klassischen Profildateien und die Favoriten. Die großen Organismusdateien bleiben separat. Schließe vor einem Versionswechsel das Spiel und behalte eine Kopie des bisherigen Profilordners.</p>
+<p>Für den Betrieb gehören <code>EPostTatarus.dll</code> und die übrigen Laufzeitbibliotheken neben die EXE. Der Quellstand des Moduls mit Bauanleitung, Lizenz und Herkunft liegt in <code>TATARUS-Quellen.zip</code>.</p>
+</article></main></html>

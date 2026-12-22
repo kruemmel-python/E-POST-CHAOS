@@ -29,4 +29,4 @@ for tag in langs:
         parts.append('</div>')
     parts.append(f'</article><aside>{tr("Der Broker sieht deine IP-Adresse.")} {tr("Nur mit Zustimmung direkt verbinden. Die Gegenstelle sieht dann deine IP.")}</aside><footer><a href="#top">↑ {tr("Sprache")}</a></footer></section>')
 parts.append('</main></html>')
-(root/'docs'/'Online210.html').write_bytes(('\n'.join(parts)+'\n').encode())
+(root/'Dokumentation'/'Online210.html').write_bytes(('\n'.join(parts)+'\n').encode())

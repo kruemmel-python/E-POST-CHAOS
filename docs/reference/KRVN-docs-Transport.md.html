@@ -1,0 +1,69 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Transport · E-POST CHAOS</title><link rel="stylesheet" href="../style.css"><main class="reference"><a href="../developer.html">← E-POST CHAOS · Developer</a><article><h1>KRVN 2.0 · Räume und Vermittlung</h1>
+<h2>Vertrauensgrenzen</h2>
+<p>Eine Einladung ist ein Zugangsnachweis. Nur über einen vertrauenswürdigen Kanal teilen. Wer sie kennt, kann bis zum Ablauf oder Schließen des Raums beitreten, falls kein zusätzliches Passwort eingerichtet ist. Durch Neuerstellen des Raums erhält der Host ein neues Geheimnis. Jeder Beitritt einschließlich Wiederbeitritt bekommt eine neue Peer-ID und frische Transportgeheimnisse. Die kurze Kennung allein berechtigt nie zum Beitritt.</p>
+<p>Der Betreiber authentifiziert sich mit TLS 1.3, passender DNS- oder IP-Identität und einer gültigen Zertifikatskette. Ohne explizite CA-Datei gelten die Betriebssystemwurzeln. Mit CA-Datei gelten ausschließlich die darin hinterlegten öffentlichen Vertrauensanker. Die Datei enthält keinen privaten Schlüssel. Niemals einen fremden Vertrauensanker aus einer Einladung übernehmen. Der Operator sieht Quelladressen, Anwendungskennung, Beitrittszeitpunkt, Verkehrsvolumen, Raumgeheimnis und beim Anmelden das optionale Passwort. Die Schlüsselausgabe für UDP erfolgt über den Operator. Auch die äußeren TCP/TLS-Verbindungen enden dort. Deshalb benötigt vertraulicher Anwendungsverkehr ein unabhängiges inneres Schutzprotokoll. Die Anwendung prüft die Hostidentität aus der unabhängig erhaltenen Einladung. Sie darf sie nicht durch Angaben des Brokers ersetzen.</p>
+<p>Der Host ist Peer 1. Andere IDs werden pro Raum monoton ab 2 bis höchstens 4294967295 vergeben. Kein Peer bestimmt das Ziel über Nutzdaten oder einen freien Socketparameter. Der Broker erlaubt nur den Stern zwischen einem bestätigten Mitglied und dem Host desselben Raumes. Spielrollen wie Zuschauer überprüft die Anwendung innerhalb ihres eigenen Kanals.</p>
+<h2>Einladung</h2>
+<p>Präfix <code>KRVN1.</code>, anschließend ungepolstertes Base64url nach RFC 4648, zusammen höchstens 1536 ASCII-Bytes. Der dekodierte UTF-8-JSON-Text hat exakt die Felder der Struktur <code>Invitation</code> in folgender Reihenfolge, ohne Leerzeichen zwischen Feldern. Die Referenzkodierung ist Go encoding/json.Marshal. Abweichungen beim erneuten Kodieren, zusätzliche Felder, doppelte Schlüssel, falsche Typen und unbekannte Versionen werden abgewiesen.</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Broker</td>
+<td>DNS-Name, kanonisches IPv4 oder IPv6 in eckigen Klammern mit Doppelpunkt und dezimalem TCP-Port 1 bis 65535</td>
+</tr>
+<tr>
+<td>UDPPort</td>
+<td>UDP-Port desselben Hosts, 1 bis 65535</td>
+</tr>
+<tr>
+<td>App, Pin</td>
+<td>Jeweils ASCII-Buchstaben, Ziffern, Punkt, Unterstrich oder Bindestrich, 1 bis 64 bzw. 128 Stellen. Die Anwendung definiert und überprüft das konkrete Pinformat</td>
+</tr>
+<tr>
+<td>Code</td>
+<td>5 zufällige Bytes in Base32 ohne Padding und 2 Base32-Zeichen der SHA-256-Prüfsumme der ersten acht Zeichen. Kollisionen werden im laufenden Broker ausgeschlossen</td>
+</tr>
+<tr>
+<td>Token</td>
+<td>32 kryptographisch zufällige Bytes als 43 Base64url-Zeichen ohne Padding</td>
+</tr>
+<tr>
+<td>Expiry</td>
+<td>UTC Unixzeit in ganzen Sekunden, maximal 24 Stunden Gültigkeit. Clients tolerieren eine Minute Vorlauf bei der Prüfung der Obergrenze</td>
+</tr>
+<tr>
+<td>RelayOnly</td>
+<td>Boolesche Raumrichtlinie. Ein Gast kann sie zusätzlich lokal aktivieren</td>
+</tr>
+</tbody>
+</table>
+<p>Im privaten Modus 1.0 ist die Kurzkennung nur ein Alias. Bei explizit mit Metadaten eingerichteten <a href="KRVN-docs-Verzeichnis.md.html">Räumen der Version 2.0</a> ist der Kurzcode zusammen mit dem konfigurierten Broker und gegebenenfalls dem Passwort ein Zugangsnachweis. Das Passwort ist nie Teil der Einladung. Nach dem Parsen müssen Anwendungen den Betreiber selbst prüfen und vor dem Verbindungsaufbau bestätigen. <code>Open</code> ist der ausdrückliche Auftrag zum Verbinden. <code>Parse</code> öffnet keine Sockets.</p>
+<h2>TLS-Kontrollprotokoll</h2>
+<p>Jede Nachricht beginnt mit den Oktetten <code>4b 52 01 00</code> für KR, Version 1 und reserviertes Nullbyte. Es folgen ein vorzeichenloses 16-Bit-Längenfeld in Netzwerkbyteordnung und genau 1 bis 4096 Bytes UTF-8-JSON. Die Länge zählt nur den Nachrichtenkörper. Bei einer Abweichung wird der Kanal beendet. Die Version wird ausschließlich über den Header akzeptiert, ohne Downgrade. Der JSON-Körper ist kanonisch wie bei der Einladung. Reihenfolge und Typen gelten auch für ungenutzte Felder, die der Sender als Leerstring, Null bzw. false schreibt.</p>
+<pre><code class="language-json">{&quot;Type&quot;:&quot;ping&quot;,&quot;App&quot;:&quot;&quot;,&quot;Mode&quot;:&quot;&quot;,&quot;Policy&quot;:false,&quot;Code&quot;:&quot;&quot;,&quot;Token&quot;:&quot;&quot;,&quot;Password&quot;:&quot;&quot;,&quot;Limit&quot;:0,&quot;Peer&quot;:0,&quot;Session&quot;:&quot;&quot;,&quot;Expiry&quot;:0}
+</code></pre>
+<p>Type, App, Mode, Code, Token, Password und Session sind Strings, Policy ist boolesch. Limit ist eine ganze Zahl, bei Raumerstellung 2 bis 32. Peer ist eine vorzeichenlose 32-Bit-Zahl. Expiry ist eine vorzeichenbehaftete 64-Bit-Zahl. Rollen ergeben sich ausschließlich aus der Verbindung und der Registrierung.</p>
+<ol>
+<li>Als erste Nachricht sind <code>create</code>, <code>join</code> oder <code>data</code> erlaubt. Die ersten beiden nennen App, Mode, Policy, Password und Limit. Join nennt zusätzlich Code und Token. Eine belegte Rolle wird unter einem gemeinsamen Schloss eingetragen. Der Broker antwortet <code>ready</code> mit Peer, Code, Token und Expiry oder verweigert den Beitritt über <code>full</code>, <code>denied</code>, <code>path</code> oder <code>busy</code>.</li>
+<li>Der Schnitt zwischen beiden Moduswünschen entscheidet je Gast. <code>tcp</code> erzwingt TCP, <code>relay</code> UDP-Relay, <code>direct</code> Direkt-UDP und <code>auto</code> lässt die verfügbare Wahl offen. Widersprüchliche erzwungene Modi werden abgewiesen. Sobald mindestens eine Seite Nur Relay fordert, wird Direktverkehr vor der UDP-Registrierung ausgeschlossen.</li>
+<li><code>offer</code> nennt die Gast-ID, den ausgehandelten UDP-Modus, die Richtlinie, einen frischen gemeinsamen 256-Bit-Paarschlüssel in Token und ein separates 256-Bit-Geheimnis pro Seite in Session. Adresse und Port stammen aus der Einladung. Gäste erhalten über den Kontrollkanal keine Adresse anderer Teilnehmer. Beide Seiten melden ihren Versuch über <code>vote</code> mit Gast-ID und ermitteltem Modus. Die Quelle folgt aus dem TLS-Kanal. Bis zum beidseitigen Ergebnis bleiben UDP-Daten für die Anwendung gesperrt. <code>commit</code> schaltet den gemeinsam bestätigten Pfad frei. Die UDP-Probe und das Warten auf die Stimmen einschließlich Kontrollverkehr haben getrennte Fristen. Die zweite beträgt sechs Sekunden.</li>
+<li>Bei TCP oder fehlgeschlagener automatischer UDP-Auswahl vergibt <code>link</code> zwei verschiedene einmalige 256-Bit-Tickets in Token, je eines pro Kanal und Partner. Jede Seite öffnet eine weitere geprüfte TLS-Verbindung zum gleichen Broker und sendet <code>data</code> mit dem Ticket. Die Zuordnung wird atomar verbraucht. Nach beiden Anmeldungen sendet der Broker auf jedem Datenkanal einen <code>ok</code>-Frame. Anschließend beginnt dort der unveränderte bidirektionale Bytestrom. Bei Verbindungsverlust werden beide Richtungen beendet. TCP bietet hier keinen separaten Datagrammkanal.</li>
+<li>Der Client sendet alle 15 Sekunden <code>ping</code>, der Broker antwortet <code>pong</code>. Die Inaktivitätsgrenze beträgt 45 Sekunden. <code>drop</code> trennt einen Gast, nur der Host oder der Gast selbst darf das auslösen. <code>leave</code>, ein Kanalende oder Ablauf entfernt die Mitgliedschaft. Der Host erhält <code>left</code> mit Gast-ID. Hostverlust beendet den Raum. Bei einem neuen Beitritt beginnt die Anwendung wieder mit ihrem vollständigen Authentisierungs- und Synchronisationsablauf. Laufende TLS-Ströme werden nicht neu verdrahtet.</li>
+</ol>
+<h2>Ressourcen</h2>
+<p>Prozessweit höchstens 256 Räume und 1024 TCP-Verbindungen. Je Quell-IP 128 offene Verbindungen. Feste Einsekundenfenster begrenzen Verbindungsannahmen auf 512 global sowie 128 je IP, Registrierungen auf 48 je IP und Kontrollnachrichten auf 100 je Mitglied. Je Kontrollkanal stehen 128 ausgehende Nachrichtenplätze zur Verfügung. Die Clients halten höchstens 128 Ereignisse vor. Überlast führt zur Ablehnung oder Beendigung des betroffenen Vorgangs. Handshake und Registrierung sind auf acht Sekunden begrenzt. Die Paarung benötigt beide Datenkanäle innerhalb von zehn Sekunden.</p>
+<p>TCP-Puffer haben je Richtung 32 KiB. Schreibzugriffe laufen nach zehn Sekunden ab. Jede Richtung darf pro Einsekundenfenster bis zu 16 MiB übertragen. Die Obergrenzen pro Quell-IP und Raum betragen jeweils 128 MiB, global 512 MiB. Sind Budgets ausgeschöpft, wartet das betroffene Paar mit maximal einem 32-KiB-Lesepuffer je Richtung auf die nächste gemeinsame Freigabe. Bleibt diese zehn Sekunden lang aus, wird die Verbindung getrennt. Dies sind Schutzgrenzen und keine Zusicherung einer Datenrate.</p>
+<p>Passwörter sind höchstens 128 UTF-8-Bytes lang. Der Broker hält nur im Arbeitsspeicher den abgeleiteten Prüfwert mit frischem 32-Byte-Salz. Profil v1 verwendet PBKDF2-HMAC-SHA-256 mit 600000 Iterationen und 32 Byte Ergebnis. Höchstens zwei Berechnungen laufen gleichzeitig. Bis zu 16 weitere Prüfungen warten höchstens vier Sekunden. Bei Überlast folgt busy. Es gibt keinen exportierbaren Passwortprüfwert im Clientprotokoll.</p>
+<h2>Reproduktion</h2>
+<p>Aus der Modulwurzel mit Go 1.26 oder neuer und Standardbibliothek starten. Die Tests erzeugen temporäre eigene Zertifikate ohne permanenten Systemeintrag.</p>
+<pre><code class="language-powershell">go test ./transport -run 'Test(P01|P02|T01TCP|L02)$' -count=1 -json
+powershell -NoProfile -File scripts/L01.ps1
+</code></pre>
+<p>L01 startet zuerst 100 isolierte TCP-Brokerzyklen. Danach verbinden sich vier Gäste mit einem Host über einen neuen Broker und tauschen für fünf Minuten alle 250 ms jeweils 1024 Bytes pro Richtung aus. Jede Antwort wird bytegenau verglichen. Der Lauf verwendet im gleichen Go-Prozess getrennte Verbindungen und echte Loopback-Sockets. Speicher und Handles des Prozesses schließen Broker, Testprogramm und Clients ein. Das Windows-Skript erfasst zusätzlich alle lokalen IPv4-Loopback-TIME_WAIT-Einträge des Rechners. Fremde Prozesse können diese Zahl beeinflussen. Sie entspricht nicht der Zahl offener Handles. Für die verkürzte reine Integration ohne Lastmessung das normale go test ohne KRVN_L01 verwenden.</p>
+</article></main></html>

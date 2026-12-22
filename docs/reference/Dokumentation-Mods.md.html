@@ -1,0 +1,84 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mods · E-POST CHAOS</title><link rel="stylesheet" href="../style.css"><main class="reference"><a href="../developer.html">← E-POST CHAOS · Developer</a><article><h1>Eigene Schichten für E-POST CHAOS 1.3.0</h1>
+<p>Öffne <strong>Firma → Mod-Verwaltung</strong>. Mit <strong>Enter</strong> spielst du die ausgewählte Kampagne. Mit <strong>F6</strong> kämpfen Computer auf allen Plätzen. Bei einem Sieg geht es mit Enter ins nächste Kapitel. Bei einer Niederlage wiederholst du die Runde. Die Vorführung darf immer weiterblättern. <strong>Esc</strong> und danach <strong>Q</strong> führen aus der Pause zurück zur Liste.</p>
+<h2>Ein eigenes Paket erstellen</h2>
+<ol>
+<li>Kopiere <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Mods/Nachtschalter.epmod">Nachtschalter.epmod</a> aus dem Spielordner. Der Mod-Ordner liegt entweder neben der EXE oder in <code>%APPDATA%\KR\EPostChaos\Mods</code>.</li>
+<li>Öffne die Kopie in einem Texteditor, beispielsweise der KR Compiler IDE. Ändere den Titel, die Urheberangabe und die gewünschten Werte. Speichere als UTF-8 ohne BOM mit der Endung <code>.epmod</code>. Ein Kompilierschritt entfällt.</li>
+<li>Drücke in der Verwaltung <strong>Tab</strong>. Ein ungültiges Paket erscheint in der Zahl „Abgewiesen“. Für einen ersten Versuch ändere nur die letzte Runde in <code>RUNDE 0 5 1 2 &quot;Rita räumt den Serverraum auf!&quot;</code>.</li>
+</ol>
+<h2>Aufbau und Werte</h2>
+<p>Die Reihenfolge der Abschnitte ist fest. Leerzeichen und Zeilenumbrüche trennen die Angaben. Verwende gerade doppelte Anführungszeichen um Texte. Alle Namen und Dialoge haben höchstens 40 UTF-8-Bytes, der Figurenname höchstens 20. Umlaute brauchen je zwei Bytes.</p>
+<table>
+<thead>
+<tr>
+<th>Abschnitt</th>
+<th>Angaben von links nach rechts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EPC_MOD_1</code></td>
+<td>Titel, Autor. Die Kombination muss eindeutig sein.</td>
+</tr>
+<tr>
+<td><code>FIGUR</code></td>
+<td>Grundfigur 0–47, Rufname, Kostüm 0–12 und Werkzeug 0–48. Null behält das Standardwerkzeug. Grundfigur und Gegner folgen der Reihenfolge in der Galerie, ab Klaus mit 0.</td>
+</tr>
+<tr>
+<td><code>ARENA</code></td>
+<td>Werkstattkulisse 0–22, Bewegung 0–3, Falle 0–3. Danach folgen drei Plattformen mit jeweils X-Position, Breite und Höhe.</td>
+</tr>
+<tr>
+<td><code>CHAOS</code></td>
+<td>Ereignis 0–149 in der Reihenfolge der Sandbox, Intervall 6–60 Sekunden und Durchsage.</td>
+</tr>
+<tr>
+<td><code>PAKET</code></td>
+<td>Gegenstand 0–9 in der Reihenfolge des Handbuchs und eigene Aufschrift. Die Lieferung erscheint zur Ereigniszeit in der Mitte.</td>
+</tr>
+<tr>
+<td><code>MUSIK</code></td>
+<td>Tempo 72–172 BPM und acht Halbtonwerte von 0 bis 36. Null lässt die Melodie pausieren.</td>
+</tr>
+<tr>
+<td><code>RUNDE</code></td>
+<td>Modus 0–3 für Feierabend, Zeitvertrag, Schichtduell oder Portojagd, Gegner 0–47, Schwerkraft 0–2, Leben 1–5 und Dialog. Eine bis 24 Zeilen.</td>
+</tr>
+<tr>
+<td><code>ENDE</code></td>
+<td>Abschluss ohne weitere Angaben.</td>
+</tr>
+</tbody>
+</table>
+<p>Die Plattformen sind 120–360 Pixel breit. X liegt bei 135–1050 Pixeln, das rechte Ende höchstens bei 1160. Die Höhe liegt bei 205–462 Pixeln ab dem oberen Rand. Vertikal benachbarte Plattformen dürfen sich bei weniger als 62 Pixeln Abstand nicht überlappen. Jeder Abschnitt muss vom Boden aus über eine Kette von Sprüngen mit höchstens 226 Pixeln Höhenunterschied und weniger als 130 Pixeln horizontaler Lücke erreichbar sein.</p>
+<h2>Grenzen</h2>
+<p>Die Verwaltung liest bis zu 32 verschiedene Pakete mit jeweils höchstens 8192 Bytes. Die Definitionen kombinieren die eingebauten Kampfregeln, Gegenstände und Effekte. Pakete enthalten keine ausführbaren Befehle und keine externen Dateien. Sie gelten nur für lokale Partien. Ausweise, KI-Lernen, Stempel und Online-Wettbewerbe bleiben davon getrennt.</p>
+<h2>Format 2 aus dem Chaos Studio</h2>
+<p>Der <a href="Dokumentation-Studio120.md.html">grafische Editor</a> exportiert <code>EPC_MOD_2</code>. Die erste Formatversion bleibt lesbar. Format 2 erlaubt Kostüm 0–19, Kulisse 0–34 und in RUNDE zusätzlich den Wert 4 für die Chefvisite. Nach MUSIK folgt eine Zeile STUDIO mit 16 ganzzahligen Feldern.</p>
+<table>
+<thead>
+<tr>
+<th>Feldgruppe</th>
+<th>Reihenfolge und Grenzen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Szene</td>
+<td>Wetter 0–3, Licht 0–2, Kisten 0–1, Fahrzeug 0–2, Gegnerprofil 0–3</td>
+</tr>
+<tr>
+<td>Figur</td>
+<td>Kopf 0–4, Haarfarbe 0–6, Bart 0–3, Körper 0–3, Haut 0–6, Brille 0–3</td>
+</tr>
+<tr>
+<td>Verhalten</td>
+<td>Spezial 0–3, Finale 0–1, Passive −1 für den Standard oder 0–47, Jubel 0–4, Siegeston 0–3</td>
+</tr>
+</tbody>
+</table>
+<p>Jede RUNDE erhält nach dem Dialog vier weitere Zahlen. Die ersten beiden sind die Kapitelnummern bei Sieg und Niederlage. Null verwendet das normale Verhalten. Positive Werte zählen ab eins und dürfen nur auf spätere, vorhandene Kapitel zeigen. Die dritte Zahl wählt Sieg, Sieg ohne Sturz, Sieg mit fünf Treffern oder Sieg innerhalb einer Minute (0–3). Die vierte Zahl wählt die Einleitung (0–3).</p>
+<h2>Version 3</h2>
+<p>Die <a href="Dokumentation-Studio130.md.html">Bühnenregie</a> speichert mit dem Kennzeichen <code>EPC_MOD_3</code>. Rolle und Gegner reichen bis 63, das Werkzeug bis 64, das Kostüm bis 24, die Kulisse bis 49 und das Ereignis bis 249. Zwischen STUDIO und den Kapiteln steht <code>REGIE 130 Persönlichkeit Anzahl</code>. 130 bezeichnet die erforderliche Version der Objektregeln. Die Persönlichkeit ist −1 für automatisch oder 0 bis 9. Danach folgen bis zu 29 Zeilen <code>TEIL Typ X Y Breite Gruppe</code>.</p>
+<p>In der Reihenfolge von 0 bis 11 stehen Plattform, Aufzug, Tür, Stapler, Wasser, Lava, Licht, Bruchglas, Auslöser, Schalter, Gegner und Boss zur Verfügung. X liegt zwischen 115 und 1100, Y zwischen 161 und 533, die Breite zwischen 42 und 326. Die rechte Kante darf 1165 nicht überschreiten. Vier Gruppen von 0 bis 3 verbinden Schalter und Türen. Doppelte Koordinaten, doppelte Startpunkte, ungeeignete Objektversionen sowie ungültige Verzweigungen verhindern den Import. Der Export validiert vor dem Ersetzen und legt eine Kopie der vorherigen Datei an.</p>
+</article></main></html>

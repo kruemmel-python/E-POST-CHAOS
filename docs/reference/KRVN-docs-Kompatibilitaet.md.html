@@ -1,0 +1,44 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kompatibilitaet · E-POST CHAOS</title><link rel="stylesheet" href="../style.css"><main class="reference"><a href="../developer.html">← E-POST CHAOS · Developer</a><article><h1>Kompatibilität und Feldversuch</h1>
+<table>
+<thead>
+<tr>
+<th>Umgebung</th>
+<th>Stand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows x64</td>
+<td>KR-Broker, Headless-Client, Spiel und Installation lokal getestet</td>
+</tr>
+<tr>
+<td>Linux x64</td>
+<td>KR-Broker und Headless-Client als ELF unter Ubuntu in WSL getestet</td>
+</tr>
+<tr>
+<td>UDP gesperrt</td>
+<td>Automatik entscheidet sich für TCP. Das Spiel überträgt Sprache im inneren TLS-Strom</td>
+</tr>
+<tr>
+<td>Nur Relay</td>
+<td>Keine direkte Kandidatenfreigabe. UDP-Relay oder TCP</td>
+</tr>
+<tr>
+<td>LAN, EPOST14 und Python-Relay</td>
+<td>Getrennte Altpfade. Keine Übernahme eines KRVN-Tickets in die LAN-Suche</td>
+</tr>
+<tr>
+<td>EPOSTV1 ohne vollständige Vertrauensdaten</td>
+<td>Kein Beitritt</td>
+</tr>
+<tr>
+<td>Öffentlicher Broker und zwei Anschlüsse</td>
+<td>Ausstehend</td>
+</tr>
+</tbody>
+</table>
+<p>Für W01 auf einem autorisierten, erreichbaren Broker den Dienst mit dem eigenen Zertifikat starten. Host und Gast müssen tatsächlich unterschiedliche Anschlüsse verwenden. In der Spielquelle auf dem ersten Gerät das folgende Kommando ausführen. Auf dem zweiten Gerät Gast statt Host angeben. Den DNS-Beispielnamen ersetzen.</p>
+<pre><code class="language-powershell">./krvn_adapter/Feldversuch.ps1 -Game ./EPostChaos.exe -Role Host -Broker broker.example.org:47935 -Mode auto
+</code></pre>
+<p>Je einmal mit Nur Relay und mit beidseitiger Freigabe prüfen. Für die TCP-Referenz -Mode tcp verwenden. Beitrittsdauer vom bestätigten Enter bis zur Lobby, tatsächlichen Pfad je Gast, Spielverlauf, bestätigten Endstand und Hörbarkeit am Headset auf beiden Seiten dokumentieren. WLAN an einem Testgerät kurz verlassen und den Wiederbeitritt mit gültiger Einladung prüfen. Keine fremden Netze stören. Die Simulation und der lokale Datentransfer ersetzen diesen Nachweis nicht.</p>
+</article></main></html>

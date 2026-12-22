@@ -1,0 +1,136 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Abnahme140 · E-POST CHAOS</title><link rel="stylesheet" href="../style.css"><main class="reference"><a href="../developer.html">← E-POST CHAOS · Developer</a><article><h1>E-POST CHAOS 1.4.0 · Lokale Windows-x64-Abnahme</h1>
+<p><strong>Geprüftes Paket</strong> · <code>EPostChaos-1.4.0-Windows-x64.zip</code> · 46.473.304 Bytes · 55 Dateien. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/tag/v1.4.0">Release auf GitHub</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse140/SHA256SUMS.txt">Prüfsummen</a></p>
+<table>
+<thead>
+<tr>
+<th>Datei</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ZIP</td>
+<td><code>b091eb7ed2920233f8cb86d27e8af6177281387e19623048ecf8a5ef1657f25f</code></td>
+</tr>
+<tr>
+<td>EPostChaos.exe</td>
+<td><code>4ab3bf1630a786d1a43d6278d3aaca46f434755dd2f27ed75651c13fd5f7d024</code></td>
+</tr>
+<tr>
+<td>EPostTatarus.dll</td>
+<td><code>ff6f1e8058c4cd23991a97dc0af2f2b0d9fc0810dc0d503551d502b5d46886fd</code></td>
+</tr>
+<tr>
+<td>PDF</td>
+<td><code>23e7c479d79eed6d24c17ce2ec460a84321a1a47a9d4f2c5fb673300dfe9eb72</code></td>
+</tr>
+</tbody>
+</table>
+<h2>TATARUS</h2>
+<p>Die <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Tatarus/Bruecke.cpp">native Spielbrücke</a> instanziert 80 getrennte SyntheticOrganism-Objekte mit eigenen Startwerten und individuellen Lernspeichern. Die <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Tatarus/Herkunft.md">Quellherkunft</a> nennt die beiden Änderungen am Forschungscode. Alle 84 Dateien des eingebetteten Quellarchivs wurden mit den lokalen Dateien byteweise verglichen.</p>
+<ul>
+<li>Die ursprünglichen Prüfungen zum Nervensystem sowie die sechs sozialen Referenzfälle liefen erfolgreich. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse140/SDK.txt">SDK-Ausgabe</a></li>
+<li>Die DLL aus dem Spielpaket berechnete 1.250 Schritte je Person, insgesamt 100.000, in 54,0105 Sekunden. Geprüft wurden getrennte soziale Reaktionen, endliche Messwerte, aktive Synapsen, Lernen und Wiederaufnahme aller 80 Personen. Bei einer defekten jüngsten Generation wurde die ältere geladen. Bei zwei beschädigten Ständen blieb das Schreiben gesperrt. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse140/Organismen.txt">Prüflauf</a></li>
+<li>Das <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse140/Studio.txt">Spiel mit Software-Renderer</a> prüfte die Anbindung, getrennte Profile, soziale Eingaben, Teams, Doppelgänger und Rückkehr in die Firma. Das erste Teamprüfprogramm sendete das Ergebnis direkt und über den normalen Spielablauf und konnte noch ältere Ereignisse lesen. Der Nachtest wartet auf die vorherigen Reaktionen und führt die Teamwertung ausschließlich über die Spielschleife aus. Der Spielcode verbucht den Sieg für alle Teammitglieder und unterdrückt einander widersprechende Ergebnisse einer mehrfach besetzten Rolle.</li>
+<li>Der Fensterlauf der entpackten EXE lud das Modul ohne KR-Verzeichnis im Suchpfad. Er prüfte Pulse, Synapsen und Fortschritt aller 80 Rollen, speicherte das Testprofil und verifizierte die Datei der letzten Rolle. Die kompakte Profilsicherung und die beiden großen Organismusgenerationen werden separat verwaltet. <a href="Dokumentation-Leben140.md.html">Umzug und Bedienung</a></li>
+</ul>
+<h2>Funktionsprüfung</h2>
+<table>
+<thead>
+<tr>
+<th>Umfang</th>
+<th>Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KR Compiler IDE 4.3.2, C++20, Rust und SDL3</td>
+<td>725 Prüfungen im Build und dieselben 725 im entpackten Paket bestanden. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse140/Paket-Spieltests.txt">Testbericht</a></td>
+</tr>
+<tr>
+<td>Spielkern und Paket</td>
+<td>Identische Tickspur im unabhängigen Labor und in der ausgelieferten EXE. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse140/Matrix.txt">Kernprüfung</a></td>
+</tr>
+<tr>
+<td>Profile und Betrieb</td>
+<td>341 Prüfungen einschließlich älterer Datenformate bis 1.3.0, neue höchste Rollen- und Arenakennung, erneutes Speichern und Laden. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse140/Betrieb.txt">Betriebsprüfung</a></td>
+</tr>
+<tr>
+<td>Studio, Firmenalltag und TV</td>
+<td>1.174 Prüfungen einschließlich aller 40 Räume, 102 Archivpositionen, 100 Plattformen einschließlich der drei Grundplattformen, 24 Großkämpfe und 231 TV-Spiele.</td>
+</tr>
+<tr>
+<td>Regeln</td>
+<td>1.232 Kriterien, alle 121 Kapitel mit zwei und vier Computern. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse140/modi140.txt">Kampagnen</a></td>
+</tr>
+<tr>
+<td>Modi und Bühnen</td>
+<td>6.400 Kombinationen, davon 317 mit regelgebundener Bühnenwahl, 15.720.779 Simulationsschritte. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse140/modi140Matrix.txt">Matrix</a></td>
+</tr>
+<tr>
+<td>Ereignisse</td>
+<td>80 Arenen × 400 Ereignisse, 17.164.914 Aufrufe. Zusätzlich 174 direkte Wirkungsnachweise, 64 Aktions- und Speicherkriterien und 581 UI-Prüfungen. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse140/spielwelt100.txt">Spielwelt</a></td>
+</tr>
+<tr>
+<td>Figuren</td>
+<td>18.530 Prüfungen, darunter 2.400 unterschiedliche Darstellungen. <a href="Dokumentation-Figuren140.md.html">Methodik und Balance</a></td>
+</tr>
+<tr>
+<td>Musik</td>
+<td>55 PCM-Aufnahmen aus 21 Instrumentgruppen mit Prüfsummen und Quellenangaben. 120 unterschiedliche Renderproben mit je 64 Schritten, endlichen Werten, Stereodifferenz und Spitzenwert unter 1. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse140/Musik.csv">Messwerte</a></td>
+</tr>
+<tr>
+<td>Anleitung</td>
+<td>220 Seiten mit Text, 220 Lesezeichen und 751 gültige interne Sprungziele. Sichtproben von Inhaltsverzeichnis, Montag, Live-Monitor, Figurenprofil und letzter Arena.</td>
+</tr>
+<tr>
+<td>Installation</td>
+<td>Beschädigte Musikbank abgewiesen, Installation, erneute Installation, Entfernung mit Erhalt geänderter und eigener Dateien sowie Fenster- und Netzstart erfolgreich. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse140/Paket.txt">Paket</a></td>
+</tr>
+</tbody>
+</table>
+<p>Die Kampagnen enthalten 11, 15, 25, 30 und 40 Kapitel. Die Summe von 121 schließt den elften Abschnitt der ersten Geschichte ein. Bei der Belegschaft ergänzt Gina Gewerkschaft den bereits vorhandenen Günni. Im TV-Ligabetrieb spielen 64 Personen, 16 weitere stehen für Transfers bereit.</p>
+<h2>Spielbalance</h2>
+<p>Der Pilot umfasste 101.120 reguläre Duelle aller 3.160 Paarungen in beiden Sitzordnungen auf 16 Stufen. Nach Korrekturen bei Vanessa, Herbert und weiteren Rollen lagen die zusammengefassten Siegquoten je Rolle zwischen 43,87 und 57,99 Prozent. Die erste Direktserie über 7.680 Duelle fiel zugunsten von Rita aus. Die <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse140/Bestaetigung-Rita.csv">unabhängige Kontrollserie</a> mit 23.040 weiteren Duellen ergab 11.488 Siege für Rita, 11.443 für Torsten und 109 Remis. Ein Gesamtnachteil für Rita war nicht nachweisbar. Auf „Praktikant“ bleibt ein Vorteil für Rita mit 861 zu 579 Siegen. Die Pilotserie deckt pro Paar und Stufe eine Arena aus den ersten sechs ab. Sie ist keine vollständige Kreuzung mit sämtlichen Bühnen.</p>
+<h2>Bildtakt und Spielnetz</h2>
+<p>Drei Messungen unter Windows mit Direct3D 11 und VSync bei 60 Hz. Jede umfasste 780 Bilder Viererkampf, 780 mit synthetischer Sprachlast und 600 Replay-Bilder. Alle 80 Organismen liefen im Kampf und pausierten während der Wiederholung. Die aktive Bildzeit enthält Simulation, Rendering und Present. Das Warten vor der Eingabe fließt in den separat gemessenen Abstand zweier Present-Rückgaben ein.</p>
+<table>
+<thead>
+<tr>
+<th>Lauf</th>
+<th style="text-align:right">Aktive Zeit P99</th>
+<th style="text-align:right">Über 16,67 ms bei 2.160 Bildern</th>
+<th style="text-align:right">Bildabstand P99</th>
+<th style="text-align:right">Present pro Sekunde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse140/Bildtakt1.txt">1</a></td>
+<td style="text-align:right">9,48 ms</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">17,14 ms</td>
+<td style="text-align:right">59,97</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse140/Bildtakt2.txt">2</a></td>
+<td style="text-align:right">9,55 ms</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">17,20 ms</td>
+<td style="text-align:right">59,92</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse140/Bildtakt3.txt">3</a></td>
+<td style="text-align:right">10,20 ms</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">17,29 ms</td>
+<td style="text-align:right">59,87</td>
+</tr>
+</tbody>
+</table>
+<p>Der höchste Abstand zweier Present-Rückgaben lag bei 52,18 ms. Eine durchgehende Obergrenze von 16,67 ms ist nicht belegt. Parallel liefen zeitweise weitere lokale Prüfungen.</p>
+<p>Das <a href="Dokumentation-Netzabnahme140.md.html">Spielnetz</a> bestand 93.081 Bildprüfungen, 64 Rollback-Vergleiche, den Hostwechsel mit vier und acht Spielern, TLS mit 16 Zuschauern und Tests der Windows- und Linux-Serverkerne. Fünf lokale Verzögerungsläufe mit 0, 40, 80 und 150 ms nomineller Hin- und Rücklaufzeit sowie 80 ms mit Schwankungen lieferten jeweils 240 vollständige TLS-Antworten. Die lokale Vermittlung funktionierte mit getrennten Zugängen.</p>
+<h2>Grenzen und Wiederholung</h2>
+<p>Die <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse140">Messprotokolle</a> stammen aus getrennten Läufen. Das <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme140.ps1">Sammelskript</a> bündelt die Schritte zur Wiederholung und wurde auf PowerShell-Syntax geprüft. Ein zusätzlicher Gesamtlauf dieses Skripts erfolgte nicht. Der Vierstundentest entfiel auf Wunsch. Es gab keinen Test über mehrere physische PCs, keinen Hörtest mit echten Headsets und keine öffentliche Serverbereitstellung.</p>
+<p>Der Achtspielermodus korrigiert Sprünge, Schläge und Spezialaktionen bis acht Ticks rückwirkend. Für den Viererkampf gilt der Eingabepuffer. Gruppenplätze werden bei der Suche nicht garantiert reserviert. Online werden keine persönlichen Organismusspeicher übertragen. Die Forschungswelten sind Spielaufgaben. Nur TATARUS ist als echter Forschungskern integriert. Musik und Sprache verwenden den lokalen Sampler, Windows-Sprachausgabe und eigene Aufnahmen.</p>
+</article></main></html>

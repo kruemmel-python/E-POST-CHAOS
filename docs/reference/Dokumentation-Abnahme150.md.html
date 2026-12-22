@@ -1,0 +1,103 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Abnahme150 · E-POST CHAOS</title><link rel="stylesheet" href="../style.css"><main class="reference"><a href="../developer.html">← E-POST CHAOS · Developer</a><article><h1>E-POST CHAOS 1.5.0 · Lokale Abnahme für Windows x64</h1>
+<p>Das lokale Paket EPostChaos-1.5.0-Windows-x64.zip enthält 61 Dateien und hat 59.138.631 Bytes. Die <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/SHA256SUMS.txt">SHA-256-Prüfsummen</a> beziehen sich auf das geprüfte Archiv, den Spielclient, TATARUS, die Anleitung und beide Server. Der Auftrag umfasste keinen Vierstundentest und keine Veröffentlichung.</p>
+<h2>Build und Wiederholung</h2>
+<p>KR Compiler IDE 4.3.2 erzeugte die Windows-x64-EXE aus dem KR-Projekt mit C++20 und Rust. Die Prüfungen liefen als einzelne Jobs mit getrennten Testprofilen. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme150.ps1">Abnahme150.ps1</a> bündelt die wiederholbaren Kernprüfungen. <a href="Labor-README.md.html">Einzelne Sonderprüfungen</a> benötigen zusätzliche Testdaten oder eine Windows-Stimme.</p>
+<table>
+<thead>
+<tr>
+<th>Prüfung</th>
+<th>Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/Spiel.txt">Spielclient</a></td>
+<td>847 bestandene Prüfungen. Die Simulation der entpackten EXE und der unabhängige <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/Matrix.txt">Laborlauf</a> lieferten dieselbe Ablaufdatei.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/Fenster.txt">Paket</a></td>
+<td>Alle 61 Dateien byteweise verglichen. Installation, erneute Installation, Schutz fremder und veränderter Dateien bei Deinstallation, Ablehnung einer defekten Musikbank und Start mit reduziertem Suchpfad bestanden. libiconv-2.dll liegt neben der EXE.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/Betrieb.txt">Betrieb</a></td>
+<td>404 Prüfungen einschließlich alter Spielstände und der höchsten Figuren- und Bühnenkennung bestanden. Für die neuen Rollen musste die Testvorbereitung die Karten 800 bis 879 ergänzen.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/Studio.txt">Stadt, Menü und Studio</a></td>
+<td>1.637 Prüfungen bestanden. Eine laufende Route unterbrach anfangs den Direktbesuch von Ort 64. Direktbesuche beenden nun die alte Navigation. Der Wiederholungslauf prüfte jeden der 100 Orte und beim Mod-Import auch Kostüm 39, Waffe 100, Kulisse 93 und Ereignis 599.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/modi150Matrix.txt">Modi und Bühnen</a></td>
+<td>10.000 Paarungen und 23.821.515 Simulationsschritte ohne Fehler. 397 Mal bestimmt die Regel eine andere Arena als die vorausgewählte.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/spielwelt100.txt">Ereignisse</a></td>
+<td>60.000 Kombinationen aus Arena und Ereignis bis zum ersten Ereignisfenster, 32.187.488 Aufrufe. Zusätzlich 394 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/modi150Effekte.txt">direkte Effektprüfungen</a>. Die 200 hinzugekommenen Einträge bestehen aus 40 Effekten mit je fünf Varianten.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/modi150.txt">Kampagnen</a></td>
+<td>1.738 Kriterien bestanden, sechs Bücher mit insgesamt 181 Kapiteln jeweils mit zwei und vier Computerfiguren abgeschlossen. Acht Endvarianten an der Speicherlogik geprüft. Die Zweitlinie kopiert den Fortschritt von Buch VI.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/modi150Aktionen.txt">Sport</a></td>
+<td>Nach Korrektur des Basketball-Sprungwurfs erzielten alle 24 Basketballspiele Punkte. 764 Aktionskriterien, 312 CPU-Runden in zwölf Disziplinen und Zehnkampf sowie 923 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/modi150UI.txt">Oberflächenprüfungen</a> bestanden.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/Messreihe.csv">Ton</a></td>
+<td>55 Aufnahmen aus 21 Instrumentgruppen geprüft, 150 Arrangements gerendert. FFmpeg-Import mit je einer lokal erzeugten WAV-, MP3- und OGG-Probe ausgeführt. Die Jukebox bietet lokale Musikplätze. Für eigene Musik ist FFmpeg im Suchpfad erforderlich.</td>
+</tr>
+<tr>
+<td>Handbuch</td>
+<td>350 Seiten mit 1.145 geprüften internen Sprungzielen. Sichtprüfung ausgewählter Seiten nach dem Rendern. Die Stadtseiten verwenden Spielansichten und geben jeweils die Anschlussroute an.</td>
+</tr>
+</tbody>
+</table>
+<h2>TATARUS</h2>
+<p>Die <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/SDK.txt">Referenztests</a> decken das Nervensystem und sechs soziale Fälle ab. Die <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/Organismen.txt">Prüfung der Paket-DLL</a> führte 125.000 Schritte in 84,3451 Sekunden aus. Die Messung lief teilweise gleichzeitig mit weiteren Jobs. Der Test umfasst 100 individuelle Netze, die Wiederaufnahme aller Personen und die Rückfalllogik bei beschädigten Speicherständen. Alle 85 Dateien im mitgelieferten Quellarchiv entsprachen dem lokalen Ordner.</p>
+<p>Die <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/Zeitlinien.txt">Übernahme</a> setzte 80 bestehende Personen aus einem kopierten 1.4-Testprofil fort und initialisierte 20 weitere. Alle 100 konnten erneut geladen werden. Die <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/Archiv.txt">Sicherungsprobe</a> prüfte zwei Generationen mit jeweils 100 Archiven, Biografie und Sportakte einschließlich fehlender Dateien, konkurrierendem Zugriff und einem Schreibfehler.</p>
+<p>Der <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/Ablauf.csv">Kaffeeversuch</a> verwendet zwei unabhängige neue Populationen. Bei zweimaligem Aufruf mit Startwert 17 und Klaus stimmten die Reihen überein. Je Schicht wird ein Modellschritt pro Person berechnet. Die sozialen und physiologischen Messwerte stammen aus TATARUS. Der zusätzliche Kaffee und seine Auswirkungen auf die Schichtleistung sind <a href="Dokumentation-Leben150.md.html">Spielregeln</a>. Es handelt sich um synthetische Organismen.</p>
+<h2>Kampf und Balance</h2>
+<p>Die Figurentests <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/Figuren110.txt">110</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/Figuren120.txt">120</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/Figuren130.txt">130</a> und <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/Figuren150.txt">150 einschließlich 140</a> bestanden mit 5.218, 5.161, 7.951 und 2.168 Prüfungen. Hinzu kommen 3.048 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/Figurenprobe.txt">weitere Prüfungen</a> und 5.414 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/Atelier.txt">Atelierprüfungen</a> mit 4.000 unterschiedlichen Darstellungen.</p>
+<p>Der Pilot mit 207.600 Duellen lief vor den letzten Reichweitenkorrekturen. Zwei Fernfinales trafen im ersten Distanztest zu weit, zwei weitere im gespiegelten Aufbau. Nach der Korrektur bestand die Matrix. Die vier betroffenen Rollen wurden in 15.600 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/Reichweite.csv">gezielten Duellen</a> nachgeprüft. Die Sieganteile reichen dabei von 38,28 bis 60,38 Prozent. Eine vollständige Ausgewogenheit ist offen.</p>
+<p>Im separaten <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/Rita.csv">Rita-Vergleich</a> mit 28.800 Duellen gewann Rita 14.378 Mal, Torsten 14.285 Mal, 137 Duelle endeten unentschieden. Die gepaarte Gesamtauswertung ergibt p = 0,785. Nach Holm-Korrektur blieben zwei stufenspezifische Unterschiede. Auf Azubi gewann Torsten mit 807 zu 632, auf Praktikant Rita mit 851 zu 588.</p>
+<h2>Netz und Audio</h2>
+<p>Die <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/Paketnetz.txt">Paketprobe</a> umfasst Hostwechsel, Wiedereintritt, Sprachübertragung, acht aktive Plätze und 24 Zuschauer auf dem lokalen Rechner. Beim ersten Anlauf belegte die parallel gestartete Verzögerungsprobe den TCP-Port 47931. Der vollständige Paketlauf nach Freigabe des Ports bestand. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/Relay.txt">Relay</a> und <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/Antworten.txt">fünf Verzögerungsläufe</a> lieferten je 240 vollständige TLS-Antworten. Die nominellen Rundlaufzeiten betrugen 0, 40, 80 und 150 ms sowie 80 ms mit Schwankungen.</p>
+<p>Das <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/Netz.txt">Netzlabor</a> bestätigte 116.006 Netzwerkbilder und 204 bitgleiche Rückrechnungen. Rollback gilt für alle acht Großkampfvarianten sowie Klassik, Zeit und Teams. Weitere Vierermodi nutzen den Eingabepuffer. Der <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/Server.txt">Server</a> wurde nativ für Windows und Linux geprüft. Beim Linux-Bau kopierte ein Zwischenschritt vorübergehend einen älteren Quellstand ins Arbeitsverzeichnis. Nach Dateivergleich, Prüfung der zwischenzeitlichen Änderungen und dem isolierten Neubau der Server war kein Änderungsverlust erkennbar.</p>
+<p>Die <a href="Dokumentation-Netzabnahme150.md.html">Sprachprüfung</a> verwendete synthetische Sprache über die lokale Windows-Erkennung. Internetverbindungen, physische Headsets, unabhängige Endgeräte und der Einsatz in lauter Umgebung wurden nicht geprüft. Die englischen Ergänzungen wurden maschinell übersetzt und nur teilweise redaktionell geprüft.</p>
+<h2>Bildzeiten mit VSync</h2>
+<p>Jeder Lauf enthält 2.160 Bilder einschließlich Sprachlast und Replay. Die Zeiten messen die Rückkehr der Ausgabe im Programm. Einzelne Intervalle überschritten 16,67 ms. Eine durchgängige Obergrenze von 16,67 ms ist nicht nachgewiesen.</p>
+<table>
+<thead>
+<tr>
+<th>Lauf</th>
+<th style="text-align:right">Ausgaben pro Sekunde</th>
+<th style="text-align:right">Aktive Zeit p99</th>
+<th style="text-align:right">Intervall p99</th>
+<th style="text-align:right">Längstes Intervall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/Messung1.txt">1</a></td>
+<td style="text-align:right">59,9035</td>
+<td style="text-align:right">10,46 ms</td>
+<td style="text-align:right">17,34 ms</td>
+<td style="text-align:right">57,67 ms</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/Messung2.txt">2</a></td>
+<td style="text-align:right">59,9604</td>
+<td style="text-align:right">10,88 ms</td>
+<td style="text-align:right">17,85 ms</td>
+<td style="text-align:right">42,47 ms</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse150/Messung3.txt">3</a></td>
+<td style="text-align:right">59,9344</td>
+<td style="text-align:right">12,51 ms</td>
+<td style="text-align:right">19,73 ms</td>
+<td style="text-align:right">35,72 ms</td>
+</tr>
+</tbody>
+</table>
+</article></main></html>

@@ -1,6 +1,8 @@
 <h1 align="center">
-  <img src="docs/images/e-post-chaos.png" width="100%" alt="E-POST CHAOS – Feierabend oder Eskalation!">
+  <img src="Dokumentation/images/e-post-chaos.png" width="100%" alt="E-POST CHAOS – Feierabend oder Eskalation!">
 </h1>
+
+**[Spielanleitung in 20 Sprachen](https://kruemmel-python.github.io/E-POST-CHAOS/) · [Entwicklerhandbuch](https://kruemmel-python.github.io/E-POST-CHAOS/developer.html) · [Projektdokumente](Dokumentation/)**
 
 <p align="center">
   <strong>Plattformkampf für vier Personen · Großkampf für bis zu acht PCs</strong><br>
@@ -27,15 +29,15 @@ Mit **KR Virtual Network 2.0** findet ihr Mitspieler über eine gemeinsame Rauml
 
 **Linux** · Installiere Wine mit 64-Bit-Unterstützung. Öffne im entpackten Spielordner ein Terminal und starte das Spiel mit `bash Start.sh`. Der [Linux-Client](Linux/README.md) verwendet die Windows-EXE. Der KRVN-Server läuft nativ.
 
-**Handbuch** · Das [bebilderte Grundhandbuch 2.0.0](Spielanleitung.pdf) wird durch die [Online-Anleitung 2.1.0](docs/Freitag210.md) ergänzt. Die Offline-Tastenhilfe liegt in beiden Spielpaketen unter docs/Online210.html in 20 Sprachvarianten.
+**Handbuch** · Das [bebilderte Grundhandbuch 2.0.0](Spielanleitung.pdf) wird durch die [Online-Anleitung 2.1.0](Dokumentation/Freitag210.md) ergänzt. Die Offline-Tastenhilfe liegt in beiden Spielpaketen unter docs/Online210.html in 20 Sprachvarianten.
 
-[Release 2.1.0](https://github.com/kruemmel-python/E-POST-CHAOS/releases/tag/v2.1.0) · [Prüfbericht](docs/Abnahme210.md) · [Sprachen](docs/Sprachen180.md)
+[Release 2.1.0](https://github.com/kruemmel-python/E-POST-CHAOS/releases/tag/v2.1.0) · [Prüfbericht](Dokumentation/Abnahme210.md) · [Sprachen](Dokumentation/Sprachen180.md)
 
 ### Online spielen
 
 | Öffentliche Räume | Gemeinsame Firmenschicht |
 |---|---|
-| ![Raumsuche mit Schnellspiel und Favoriten](docs/images/Raumsuche210.png) | ![Abstimmung über Kaffee, Personal und Maschinen](docs/images/Firma210.png) |
+| ![Raumsuche mit Schnellspiel und Favoriten](Dokumentation/images/Raumsuche210.png) | ![Abstimmung über Kaffee, Personal und Maschinen](Dokumentation/images/Firma210.png) |
 
 **F5 → P** öffnet die Raumsuche. **F1** zeigt die Bedienung. Alle Spieler wählen denselben Vermittler. Wenn der Betreiber keine Adressliste mitgeliefert hat, kopiere seinen DNS-Namen samt Port und drücke **B**. Es ist kein öffentlicher Standardserver voreingestellt. Nur wer einen Vermittler betreibt, braucht eines der beiden Serverpakete.
 
@@ -51,7 +53,7 @@ Mit **KR Virtual Network 2.0** findet ihr Mitspieler über eine gemeinsame Rauml
 
 Direktverbindungen geben den Gegenstellen IP-Adressen preis. Die Vorgabe ist Relay. Anzeigenamen können mehrfach vorkommen. Für die Saisonwertung braucht es einen eingerichteten Saisonserver.
 
-[Spielanleitung für 2.1](docs/Freitag210.md) · [Dauerbetrieb](docs/DauerWM210.md) · [Netzwerk und Hostwechsel](krvn_adapter/README.md) · [Vermittler bereitstellen](KRVN/docs/Betrieb210.md) · [Protokoll](KRVN/docs/Verzeichnis.md)
+[Spielanleitung für 2.1](Dokumentation/Freitag210.md) · [Dauerbetrieb](Dokumentation/DauerWM210.md) · [Netzwerk und Hostwechsel](krvn_adapter/README.md) · [Vermittler bereitstellen](KRVN/docs/Betrieb210.md) · [Protokoll](KRVN/docs/Verzeichnis.md)
 
 ### Was wurde geprüft?
 
@@ -63,11 +65,11 @@ Im **KI-Marathon** übernimmt die KI die ganze Sendung. Drücke im Hauptmenü **
 
 In der Firmenstadt findest du Investitionen, E-POST TIMES und das autonome Training. Der Entwicklermonitor vergleicht jetzt auch Karrierewerte. **F8** öffnet die Anleitung mit den neuen Seiten 705–710.
 
-[Donnerstag spielen](docs/Donnerstag200.md) · [Alle neun TV-Serien](docs/TV200.md) · [Abnahme](docs/Abnahme200.md)
+[Donnerstag spielen](Dokumentation/Donnerstag200.md) · [Alle neun TV-Serien](Dokumentation/TV200.md) · [Abnahme](Dokumentation/Abnahme200.md)
 
 | KI-Marathon | Team-WM |
 |---|---|
-| ![Programmauswahl](docs/images/KI-Marathon200.png) | ![Mannschaftswertung](docs/images/Team-WM200.png) |
+| ![Programmauswahl](Dokumentation/images/KI-Marathon200.png) | ![Mannschaftswertung](Dokumentation/images/Team-WM200.png) |
 
 ## Private Interneträume mit KR Virtual Network
 
@@ -79,20 +81,20 @@ Spielt über einen eigenen [KRVN-Broker](KRVN/README.md) zusammen oder erkundet 
 
 | Parkbank · Tauben füttern | Eisbahn · Eis glätten |
 |---|---|
-| ![Klaus wirft Körner vor drei Tauben](docs/images/Tauben190.png) | ![Ein Roboter glättet das Eis mit einem Schaber](docs/images/Eis190.png) |
+| ![Klaus wirft Körner vor drei Tauben](Dokumentation/images/Tauben190.png) | ![Ein Roboter glättet das Eis mit einem Schaber](Dokumentation/images/Eis190.png) |
 
 ## Mittwoch – Die Firma lebt. Leider.
 
-**Mittwoch starten** · Im Hauptmenü mit **N**, **LB** oder per Klick öffnen. Der [Schnelleinstieg](docs/Mittwoch170.md) und die [Spielanleitung ab Seite 676](Spielanleitung.pdf#page=676) erklären die Bedienung.
+**Mittwoch starten** · Im Hauptmenü mit **N**, **LB** oder per Klick öffnen. Der [Schnelleinstieg](Dokumentation/Mittwoch170.md) und die [Spielanleitung ab Seite 676](Spielanleitung.pdf#page=676) erklären die Bedienung.
 
-- **Firmenstadt** mit 100 Beschäftigten, Beziehungen, Karriere, Chronik und Kameraregie. [Zur Stadt](docs/Stadt170.md)
+- **Firmenstadt** mit 100 Beschäftigten, Beziehungen, Karriere, Chronik und Kameraregie. [Zur Stadt](Dokumentation/Stadt170.md)
 - **Kampagne VII** mit 60 Kapiteln, zwölf Bossen und drei Ausgängen. Die Bundesliga bietet zwei Ligen, Transfermarkt, Pokal und sechs parallele KI-Partien in der Konferenz.
-- **Zukunftsfonds, Forschung, Weltmarkt und Jahresbericht** erweitern die Firmenleitung. [Zur Wirtschaft](docs/Wirtschaft170.md)
-- **Kampflabor** mit drei Stilen und Einzelbildtraining, Jukebox mit Arena-Zuordnung und **Developer Monitor** mit Datenexport. [Zum Labor](docs/Kampf170.md) · [Zum Monitor](docs/Control170.md)
+- **Zukunftsfonds, Forschung, Weltmarkt und Jahresbericht** erweitern die Firmenleitung. [Zur Wirtschaft](Dokumentation/Wirtschaft170.md)
+- **Kampflabor** mit drei Stilen und Einzelbildtraining, Jukebox mit Arena-Zuordnung und **Developer Monitor** mit Datenexport. [Zum Labor](Dokumentation/Kampf170.md) · [Zum Monitor](Dokumentation/Control170.md)
 
-![Firmenstadt mit Kameraregie](docs/images/stadt170.png)
+![Firmenstadt mit Kameraregie](Dokumentation/images/stadt170.png)
 
-[100 Figuren](docs/Figuren150.md) · [100 Spielmodi](docs/Modi150.md) · [Neurozentrum](docs/Leben150.md) · [Spielnetz](docs/Mehrspieler.md) · [Anleitung 2.0.0](Spielanleitung.pdf) · [Online-Ergänzung 2.1](docs/Freitag210.md) · [Prüfbericht](docs/Abnahme210.md)
+[100 Figuren](Dokumentation/Figuren150.md) · [100 Spielmodi](Dokumentation/Modi150.md) · [Neurozentrum](Dokumentation/Leben150.md) · [Spielnetz](Dokumentation/Mehrspieler.md) · [Anleitung 2.0.0](Spielanleitung.pdf) · [Online-Ergänzung 2.1](Dokumentation/Freitag210.md) · [Prüfbericht](Dokumentation/Abnahme210.md)
 
 Kaffee-Klaus setzt zum Koffein-Sprint an. Kerstins Brief trifft dich ein zweites Mal auf dem Rückweg. Und während du noch überlegst, wer den Papierstau behebt, wechselt das Förderband die Richtung.
 
@@ -100,21 +102,21 @@ In **E-POST CHAOS** treibst du mit jedem Treffer den Stress deiner Gegner hoch. 
 
 | Viererkampf in der Kuvertierhalle | Chefvisite in der Direktion |
 | :---: | :---: |
-| [![Vier Figuren kämpfen über dem Förderband. Unten stehen Stress und übrige Leben.](docs/images/kuvertierhalle.png)](docs/images/kuvertierhalle.png) | [![Zwei Spieler weichen dem Stempel des mechanischen Bürostuhls aus.](docs/images/chefvisite.png)](docs/images/chefvisite.png) |
+| [![Vier Figuren kämpfen über dem Förderband. Unten stehen Stress und übrige Leben.](Dokumentation/images/kuvertierhalle.png)](Dokumentation/images/kuvertierhalle.png) | [![Zwei Spieler weichen dem Stempel des mechanischen Bürostuhls aus.](Dokumentation/images/chefvisite.png)](Dokumentation/images/chefvisite.png) |
 
 ## Version 1.6.0 · Der Vorstand hat den Verstand verloren!
 
 Zwei Millionen Euro auf dem Konto und keine Bohne im Automaten? Drücke in **Firma sich selbst überlassen** oder **Firmenleitung** die Taste **B**. Die Konzernzentrale verbindet 100 persönliche Laufbahnen mit der Bilanz, dem Fuhrpark, der Bauverwaltung und sechs konkurrierenden Unternehmen. Mit **Q** und **E** wechselst du den Bereich. **F6** delegiert eines der zehn Bürospiele an die CPU.
 
-[Erste Schritte](docs/Konzern160.md) · [Investitionen und Aufträge](docs/Wirtschaft160.md) · [Campus](docs/Bau160.md) · [Personal und Minispiele](docs/Personal160.md) · [Gemeinsame Geschäftsführung](docs/Vorstand160.md) · [Handbuch ab Seite 611](Spielanleitung.pdf#page=611) · [Balance](docs/Balance160.md) · [Prüfbericht 1.6.0](docs/Abnahme160.md)
+[Erste Schritte](Dokumentation/Konzern160.md) · [Investitionen und Aufträge](Dokumentation/Wirtschaft160.md) · [Campus](Dokumentation/Bau160.md) · [Personal und Minispiele](Dokumentation/Personal160.md) · [Gemeinsame Geschäftsführung](Dokumentation/Vorstand160.md) · [Handbuch ab Seite 611](Spielanleitung.pdf#page=611) · [Balance](Dokumentation/Balance160.md) · [Prüfbericht 1.6.0](Dokumentation/Abnahme160.md)
 
-| [Lagebericht](docs/images/lagebericht160.png) | [Campus und Schichtbesetzung](docs/images/campus160.png) |
+| [Lagebericht](Dokumentation/images/lagebericht160.png) | [Campus und Schichtbesetzung](Dokumentation/images/campus160.png) |
 | :---: | :---: |
-| [![Lagebericht mit Moralziel, Kaffeevorrat und Firmenwert](docs/images/lagebericht160.png)](docs/images/lagebericht160.png) | [![Campus mit zwölf Gebäuden und 26 besetzten Stellen](docs/images/campus160.png)](docs/images/campus160.png) |
+| [![Lagebericht mit Moralziel, Kaffeevorrat und Firmenwert](Dokumentation/images/lagebericht160.png)](Dokumentation/images/lagebericht160.png) | [![Campus mit zwölf Gebäuden und 26 besetzten Stellen](Dokumentation/images/campus160.png)](Dokumentation/images/campus160.png) |
 
 **So kommt der Campus wieder in Gang.** Wähle unter **Autonomie** eine der sieben aktiven Strategien. Nach einem Ausbau und alle 30 Firmenminuten besetzt die Firma offene Stellen. Fehlen sechs Kräfte, kostet die Einstellung einmalig 2.100 € zuzüglich der laufenden Löhne. Mit **Wartung an** werden Gebäude ab 90 % Verschleiß repariert. Reserve, Tageslimit und Einzelgrenze gelten für beides.
 
-**Vor dem ersten Start** die Windows-ZIP vollständig entpacken und `EPostChaos.exe` öffnen. Das Handbuch erklärt die Zentrale ab [Seite 611](Spielanleitung.pdf#page=611). Für die gemeinsame Geschäftsführung gibt es einen [separaten Browserdienst](docs/Vorstand160.md). Für lokale Partien genügt das Spiel.
+**Vor dem ersten Start** die Windows-ZIP vollständig entpacken und `EPostChaos.exe` öffnen. Das Handbuch erklärt die Zentrale ab [Seite 611](Spielanleitung.pdf#page=611). Für die gemeinsame Geschäftsführung gibt es einen [separaten Browserdienst](Dokumentation/Vorstand160.md). Für lokale Partien genügt das Spiel.
 
 ### Update für 1.6.0 · Kampf und Zugänglichkeit
 
@@ -122,11 +124,11 @@ Zwei Millionen Euro auf dem Konto und keine Bohne im Automaten? Drücke in **Fir
 
 **F1 / rechter Stick** öffnet im Hauptmenü die Spielzentrale. Suche nach „Kaffee“, markiere einen Treffer mit **F2 / Y** und öffne deine Favoriten mit **F3 / RS**. Im Kampf bleibt F1 die Hilfe.
 
-[Training](docs/Tutorial-Kampf.md) · [Großkampf](docs/Grosskampf-Kampf.md) · [Suche](docs/Navigation-Kampf.md) · [Prüfbericht](docs/Kampf-und-Zugaenglichkeit.md) · [Aufbaukurs ab Seite 658](Spielanleitung.pdf#page=658)
+[Training](Dokumentation/Tutorial-Kampf.md) · [Großkampf](Dokumentation/Grosskampf-Kampf.md) · [Suche](Dokumentation/Navigation-Kampf.md) · [Prüfbericht](Dokumentation/Kampf-und-Zugaenglichkeit.md) · [Aufbaukurs ab Seite 658](Spielanleitung.pdf#page=658)
 
 | Spielzentrale mit Suche | Übungen direkt auswählen |
 | :---: | :---: |
-| [![Spielzentrale](docs/images/spielzentrale160.png)](docs/images/spielzentrale160.png) | [![24 Stationen mit Lernstand](docs/images/kurswahl160.png)](docs/images/kurswahl160.png) |
+| [![Spielzentrale](Dokumentation/images/spielzentrale160.png)](Dokumentation/images/spielzentrale160.png) | [![24 Stationen mit Lernstand](Dokumentation/images/kurswahl160.png)](Dokumentation/images/kurswahl160.png) |
 
 ### Dein erster Kampf
 
@@ -134,7 +136,7 @@ Zwei Millionen Euro auf dem Konto und keine Bohne im Automaten? Drücke in **Fir
 
 | Gerät auswählen und Tasten ändern | Erste Übung mit Tastatur 1 |
 | :---: | :---: |
-| [![Startauswahl mit Tastenbelegung und Eingabetest](docs/images/tutorial-wahl160.png)](docs/images/tutorial-wahl160.png) | [![Klaus läuft zur gelben Linie](docs/images/tutorial-start160.png)](docs/images/tutorial-start160.png) |
+| [![Startauswahl mit Tastenbelegung und Eingabetest](Dokumentation/images/tutorial-wahl160.png)](Dokumentation/images/tutorial-wahl160.png) | [![Klaus läuft zur gelben Linie](Dokumentation/images/tutorial-start160.png)](Dokumentation/images/tutorial-start160.png) |
 
 | Aktion | Tastatur | Controller |
 | --- | --- | --- |
@@ -149,13 +151,13 @@ Zwei Millionen Euro auf dem Konto und keine Bohne im Automaten? Drücke in **Fir
 
 [Zum bebilderten Kampftutorial ab Seite 643](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.0.0/Spielanleitung.pdf#page=643) · [Textfassung](Spielanleitung.txt)
 
-**Prüfstand 1.6.0** · Das aktualisierte Windows-Paket und der Build aus dem Entwicklerprojekt bestanden jeweils 965 integrierte Prüfungen. Dazu kamen 538 Tests der Kampfmechanik und 3.711 Großkampfprüfungen. Umfang und Grenzen stehen im [Prüfbericht](docs/Kampf-und-Zugaenglichkeit.md).
+**Prüfstand 1.6.0** · Das aktualisierte Windows-Paket und der Build aus dem Entwicklerprojekt bestanden jeweils 965 integrierte Prüfungen. Dazu kamen 538 Tests der Kampfmechanik und 3.711 Großkampfprüfungen. Umfang und Grenzen stehen im [Prüfbericht](Dokumentation/Kampf-und-Zugaenglichkeit.md).
 
 ## Version 1.5.3 · Faire Würfe und zwei Montage
 
 Im Startmenü führen **1** zur lokalen Runde, **2** zur Kampagne und **3** zu Ritas Testkopie. In der Montagsschleife zählt die Summe beider Minuten. Die Wurf-KI berücksichtigt Figur und Versuch. Torfahrten und Treffer werden auch im letzten Schritt des Zehnkampfs gewertet.
 
-[Neuerungen](docs/Neuerungen153.md) · [Meisterziele](docs/Meister153.tsv) · [Abnahme und offene Prüfungen](docs/Abnahme153.md)
+[Neuerungen](Dokumentation/Neuerungen153.md) · [Meisterziele](Dokumentation/Meister153.tsv) · [Abnahme und offene Prüfungen](Dokumentation/Abnahme153.md)
 
 **Online spielen** · Alle PCs brauchen dieselbe Spielversion mit Protokoll 14. Erstellt nach dem Update eine neue Einladung.
 
@@ -169,21 +171,21 @@ Unter **Firma sich selbst überlassen** kann sich die Moral auch bei leerem Kaff
 
 | Dienstwagen-Derby | Firma im Beobachtermodus |
 | --- | --- |
-| ![Beide Fahrer treffen sich im Derby](docs/images/derby152.png) | ![Moral und Kaffeevorrat nach der ersten Abrechnung](docs/images/moral152.png) |
+| ![Beide Fahrer treffen sich im Derby](Dokumentation/images/derby152.png) | ![Moral und Kaffeevorrat nach der ersten Abrechnung](Dokumentation/images/moral152.png) |
 
 Mit **F8** öffnest du das Handbuch. **FINDEN** führt zum [Wegweiser](Spielanleitung.pdf#page=355). Für alle 100 Figuren gibt es eigene Personalakten, für alle Campusorte eine bebilderte Anleitung.
 
 ## Version 1.5.1 · KR Developer Control Center
 
-Unter **Dienstag** oder mit **ADMIN** öffnest du das [Control Center](docs/Control151.md). Experimentiere in einer Kopie der 100 TATARUS-Organismen. Mit `person rita`, `lob` und `folgen` erlebst du die Reaktion direkt auf dem Campus. **F9** wechselt zwischen Testcampus und Steuerung. **Esc** im leeren Control Center verwirft den Versuch.
+Unter **Dienstag** oder mit **ADMIN** öffnest du das [Control Center](Dokumentation/Control151.md). Experimentiere in einer Kopie der 100 TATARUS-Organismen. Mit `person rita`, `lob` und `folgen` erlebst du die Reaktion direkt auf dem Campus. **F9** wechselt zwischen Testcampus und Steuerung. **Esc** im leeren Control Center verwirft den Versuch.
 
 Im Firmenrundgang öffnet **C** die ausgewählte Abteilung. Auf dem Campus warten 100 neu gestaltete Orte, Arbeitsstationen, Schichtpläne und Botengänge. **R** holt einen Auftrag. Ein Rechtsklick begleitet einen Kollegen. Die automatische Windows-Stimme entfällt. Dialoge, eigene Aufnahmen und Headset-Chat bleiben erhalten.
 
-![Control Center mit Ritas Messwerten](docs/images/control151.png)
+![Control Center mit Ritas Messwerten](Dokumentation/images/control151.png)
 
 | Personalabteilung | Betriebsrat |
 | :---: | :---: |
-| ![Urlaub beantragen](docs/images/personal151.png) | ![Pause durchsetzen](docs/images/betriebsrat151.png) |
+| ![Urlaub beantragen](Dokumentation/images/personal151.png) | ![Pause durchsetzen](Dokumentation/images/betriebsrat151.png) |
 
 ## Version 1.5.0 · Endlich Dienstag
 
@@ -191,13 +193,13 @@ Im Firmenrundgang öffnet **C** die ausgewählte Abteilung. Auf dem Campus warte
 
 | 100 Menschen im Betrieb | Zwei Firmen, ein zusätzlicher Kaffee |
 | :---: | :---: |
-| ![Neuronennetz einer Rolle](docs/images/neuro150.png) | ![Zehn Schichten im Vergleich](docs/images/kaffee150.png) |
+| ![Neuronennetz einer Rolle](Dokumentation/images/neuro150.png) | ![Zehn Schichten im Vergleich](Dokumentation/images/kaffee150.png) |
 
-- **[Dienstag](docs/Leben150.md)** bringt 100 eigene TATARUS-Organismen, einen Stadtplan mit 100 Orten, Lebensgeschichten und ein kontrolliertes Simulationsexperiment.
-- **[Kampagne VI](docs/Modi150.md)** hat 60 Kapitel, zwölf Bosse und acht Enden. Alle sechs Geschichten umfassen 181 Kapitel. In der Büro-Olympiade warten zwölf Sportarten und ein Zehnkampf.
-- **[Personal](docs/Figuren150.md)** umfasst 100 Figuren mit je 40 Outfits, 200 besondere Paare und 20 KI-Stufen.
-- **[Netzwerk](docs/Mehrspieler.md)** verwendet Protokoll 14 mit bis zu acht aktiven Plätzen und 24 Zuschauern. Im Großkampf und in drei Viererregeln korrigiert der Host verspätete Eingaben per Rollback.
-- **Sammlung** umfasst 1.500 Karten, 2.500 Erfolge, 250 Geheimnisse und 150 Musikarrangements. Für eigene Musik gibt es einen optionalen [Import mit FFmpeg](docs/Leben150.md#profil-und-eigene-musik).
+- **[Dienstag](Dokumentation/Leben150.md)** bringt 100 eigene TATARUS-Organismen, einen Stadtplan mit 100 Orten, Lebensgeschichten und ein kontrolliertes Simulationsexperiment.
+- **[Kampagne VI](Dokumentation/Modi150.md)** hat 60 Kapitel, zwölf Bosse und acht Enden. Alle sechs Geschichten umfassen 181 Kapitel. In der Büro-Olympiade warten zwölf Sportarten und ein Zehnkampf.
+- **[Personal](Dokumentation/Figuren150.md)** umfasst 100 Figuren mit je 40 Outfits, 200 besondere Paare und 20 KI-Stufen.
+- **[Netzwerk](Dokumentation/Mehrspieler.md)** verwendet Protokoll 14 mit bis zu acht aktiven Plätzen und 24 Zuschauern. Im Großkampf und in drei Viererregeln korrigiert der Host verspätete Eingaben per Rollback.
+- **Sammlung** umfasst 1.500 Karten, 2.500 Erfolge, 250 Geheimnisse und 150 Musikarrangements. Für eigene Musik gibt es einen optionalen [Import mit FFmpeg](Dokumentation/Leben150.md#profil-und-eigene-musik).
 
 ## Rückblick auf 1.4.0 · Montag – Die Hölle hat wieder geöffnet!
 
@@ -205,13 +207,13 @@ Im Firmenrundgang öffnet **C** die ausgewählte Abteilung. Auf dem Campus warte
 
 | Eine Schicht mit Ralf | Der Montag des Grauens |
 | :---: | :---: |
-| [![TATARUS-Monitor mit Ralfs Puls und Lernstand](docs/images/leben140.png)](docs/Leben140.md) | [![Fünfte Kampagne](docs/images/modi140-montag.png)](docs/Modi140.md) |
+| [![TATARUS-Monitor mit Ralfs Puls und Lernstand](Dokumentation/images/leben140.png)](Dokumentation/Leben140.md) | [![Fünfte Kampagne](Dokumentation/images/modi140-montag.png)](Dokumentation/Modi140.md) |
 
 - **Leben** bringt 80 getrennte Organismen aus [TATARUS Research](Tatarus/Herkunft.md) ins Spiel. Wähle im Live-Monitor einen Kollegen, erlebe seine Reaktion auf Hilfe oder Streit und folge ihm in einen der 40 Räume. Sein Zustand bleibt im lokalen Profil erhalten.
-- **[Kampagne V](docs/Modi140.md)** hat 40 Kapitel, zehn Bosse und vier Enden. Alle fünf Geschichten lassen sich auch mit Computerbesetzung spielen.
-- **[Kampfschule](docs/Figuren140.md)** zeigt die neuen Kollegen, 100 Team-Finales und Ralfs Forschungsformen. 80 Rollen haben je 30 Outfits.
+- **[Kampagne V](Dokumentation/Modi140.md)** hat 40 Kapitel, zehn Bosse und vier Enden. Alle fünf Geschichten lassen sich auch mit Computerbesetzung spielen.
+- **[Kampfschule](Dokumentation/Figuren140.md)** zeigt die neuen Kollegen, 100 Team-Finales und Ralfs Forschungsformen. 80 Rollen haben je 30 Outfits.
 - **Firmenleitung** lässt dich den Lohn, die Pausen und den Kaffeepreis festlegen. Schalte in den Beobachtermodus und verfolge, wie sich die nächste Schicht entwickelt.
-- **[Spielnetz](docs/Mehrspieler.md)** nutzt Protokoll 12. Verwende auf allen Rechnern dieselbe Spielversion. Für den lokalen Campus sind keine Server nötig.
+- **[Spielnetz](Dokumentation/Mehrspieler.md)** nutzt Protokoll 12. Verwende auf allen Rechnern dieselbe Spielversion. Für den lokalen Campus sind keine Server nötig.
 - **Sammlung** umfasst 800 Karten, 1.500 Erfolge, 102 Geheimnisse und 120 Musikarrangements.
 
 ## Rückblick auf 1.3.0 · Die Nachtschicht schlägt zurück!
@@ -220,19 +222,19 @@ Im Firmenrundgang öffnet **C** die ausgewählte Abteilung. Auf dem Campus warte
 
 | Projekt Nachtschicht | Ein ganz normaler Arbeitstag |
 | :---: | :---: |
-| ![Die vierte Kampagne](docs/images/modi130-projekt-nachtschicht.png) | ![Stefan bittet um fünf Minuten](docs/images/modi130-arbeitstag.png) |
+| ![Die vierte Kampagne](Dokumentation/images/modi130-projekt-nachtschicht.png) | ![Stefan bittet um fünf Minuten](Dokumentation/images/modi130-arbeitstag.png) |
 
-- **[Kampagne IV](docs/Modi130.md)** bringt zehn Bosse und zwölf Enden. Im Menü Operation Feierabend wechselt Tab zwischen vier Geschichten mit insgesamt 81 Kapiteln.
-- **[64 Figuren](docs/Figuren130.md)** haben jeweils 25 Outfits. Entdeckt 50 gemeinsame Angriffe, rettet eure Partner von der Kante und ruft nach dem Kampf mit F4 den KI-Trainer auf.
-- **[Nacht](docs/Studio130.md)** führt in 20 Räume. Liefert Pakete, forscht in Ralfs Büro und baut eigene Kampagnen mit Bühnenobjekten und verzweigten Kapitelplänen.
-- **[Spielnetz](docs/Mehrspieler.md)** unterstützt sieben Varianten für acht aktive Plätze und 16 Zuschauer. Sprachchat, lokale Untertitel und ein dedizierter Server sind optional.
+- **[Kampagne IV](Dokumentation/Modi130.md)** bringt zehn Bosse und zwölf Enden. Im Menü Operation Feierabend wechselt Tab zwischen vier Geschichten mit insgesamt 81 Kapiteln.
+- **[64 Figuren](Dokumentation/Figuren130.md)** haben jeweils 25 Outfits. Entdeckt 50 gemeinsame Angriffe, rettet eure Partner von der Kante und ruft nach dem Kampf mit F4 den KI-Trainer auf.
+- **[Nacht](Dokumentation/Studio130.md)** führt in 20 Räume. Liefert Pakete, forscht in Ralfs Büro und baut eigene Kampagnen mit Bühnenobjekten und verzweigten Kapitelplänen.
+- **[Spielnetz](Dokumentation/Mehrspieler.md)** unterstützt sieben Varianten für acht aktive Plätze und 16 Zuschauer. Sprachchat, lokale Untertitel und ein dedizierter Server sind optional.
 - **[Soundtrack](assets/Orchester.json)** spielte in 1.3.0 bereits 100 Arrangements aus 55 frei verfügbaren Aufnahmen. Die Musikbank läuft offline.
 
 ## Kampf und Bildtakt
 
 Das Spiel stimmt die Eingabeabfrage auf den Bildwechsel ab. VSync bleibt aktiv. Bei hohem Zeichenaufwand startet der nächste Durchlauf früher. Die Warnweste schützt jetzt auch nach dem ersten endgültigen Ausscheiden in einer Viererrunde volle 3,5 Sekunden.
 
-Sobald jemand bei Feierabend zu viert endgültig ausscheidet, kommen die übrigen Figuren schneller in die Runde zurück. Gleichzeitige Schläge können beide treffen. In freien Viererkämpfen werden die Startpunkte ausgelost. Jede Figur hat ein eigenes Finale mit Vorwarnung. Die Werkstatt bietet fünf benennbare Plätze und die Karriere merkt sich den nächsten Einsatz. [Änderungen und Gegenmittel](docs/Neuerungen.md)
+Sobald jemand bei Feierabend zu viert endgültig ausscheidet, kommen die übrigen Figuren schneller in die Runde zurück. Gleichzeitige Schläge können beide treffen. In freien Viererkämpfen werden die Startpunkte ausgelost. Jede Figur hat ein eigenes Finale mit Vorwarnung. Die Werkstatt bietet fünf benennbare Plätze und die Karriere merkt sich den nächsten Einsatz. [Änderungen und Gegenmittel](Dokumentation/Neuerungen.md)
 
 ## Die erste Runde
 
@@ -241,7 +243,7 @@ Sobald jemand bei Feierabend zu viert endgültig ausscheidet, kommen die übrige
 3. Unter **Spielen → Kampftutorial** findest du 24 praktische Übungen. Wähle mit **← →** eine Tastaturbelegung oder einen angeschlossenen Controller. **F12 / Y** öffnet die Tastenbelegung, **F2 / Start** speichert sie für das gesamte Spiel. Mit **F3 / X** kannst du die sieben Kampfaktionen vorab ausprobieren. **Esc / Back** führt aus dem Test zur Auswahl zurück. **Enter / A** startet den Kurs. Mit **Tab / Back** überspringst du eine Station. Zum Wiederholen drückst du **R** oder im Pausenmenü **X**. Der Fortschritt von **Erster Arbeitstag** bleibt erhalten.
 4. Wähle **Schnellspiel** und drücke im Schichtplan <kbd>Enter</kbd>. Du spielst Kaffee-Klaus gegen Techniker Torsten. Beide starten mit drei Leben.
 
-**Zu zweit an einem PC** wechselt ihr mit **→** zu P2 und wählt mit der Leertaste **Tastatur 2**. Für drei oder vier Personen aktiviert ihr weitere Plätze und weist Gamepads zu. [So sieht der Schichtplan aus.](docs/images/schichtplan110.png)
+**Zu zweit an einem PC** wechselt ihr mit **→** zu P2 und wählt mit der Leertaste **Tastatur 2**. Für drei oder vier Personen aktiviert ihr weitere Plätze und weist Gamepads zu. [So sieht der Schichtplan aus.](Dokumentation/images/schichtplan110.png)
 
 **Nur zuschauen?** Wähle mit <kbd>F2</kbd> einen der 100 Modi und starte mit <kbd>F6</kbd>. Der Computer übernimmt alle Plätze für diese Runde. Eure Gerätebelegung bleibt erhalten.
 
@@ -263,7 +265,7 @@ T1 und T2 sind die beiden Tastaturbelegungen. Die Gamepad-Tasten folgen der Xbox
 
 ## 100 Spielmodi
 
-Die [20 neuen Modi](docs/Modi150.md) reichen von „Feierabend-Royale“ bis „Der letzte Arbeitstag“. Wähle aus **100 Figuren** und **99 festen Arenen** oder baue in der **Werkstatt** mit <kbd>F3</kbd> deine eigene Bühne. In der Karriere sind die Schauplätze festgelegt.
+Die [20 neuen Modi](Dokumentation/Modi150.md) reichen von „Feierabend-Royale“ bis „Der letzte Arbeitstag“. Wähle aus **100 Figuren** und **99 festen Arenen** oder baue in der **Werkstatt** mit <kbd>F3</kbd> deine eigene Bühne. In der Karriere sind die Schauplätze festgelegt.
 
 | Gemeinsam oder gegeneinander | Ziel |
 | --- | --- |
@@ -311,7 +313,7 @@ Die [20 neuen Modi](docs/Modi150.md) reichen von „Feierabend-Royale“ bis „
 | **Weltraumschicht** | Kämpfe in Schwerelosigkeit. |
 | **Der letzte Azubi** | Überlebe als Azubi gegen alle! |
 
-[Kampagne VI](docs/Modi150.md) · [Kampagne V](docs/Modi140.md) · [Kampagne IV](docs/Modi130.md) · [Kampagne III](docs/Modi120.md) · [Grundregeln und Kampagne I](docs/Modi100.md) · [Neue Modi und Kampagne II](docs/Modi110.md)
+[Kampagne VI](Dokumentation/Modi150.md) · [Kampagne V](Dokumentation/Modi140.md) · [Kampagne IV](Dokumentation/Modi130.md) · [Kampagne III](Dokumentation/Modi120.md) · [Grundregeln und Kampagne I](Dokumentation/Modi100.md) · [Neue Modi und Kampagne II](Dokumentation/Modi110.md)
 
 | Neue Modi | Spielziel und Eingaben |
 | --- | --- |
@@ -345,7 +347,7 @@ Die [20 neuen Modi](docs/Modi150.md) reichen von „Feierabend-Royale“ bis „
 
 | Portojagd in der Servernacht | Eigene Arena in der Werkstatt |
 | :---: | :---: |
-| [![Goldene Marken schweben zwischen den Plattformen im Serverraum.](docs/images/portojagd.png)](docs/images/portojagd.png) | [![Die gelbe Plattform kann in der Werkstatt verschoben und in der Breite verändert werden.](docs/images/werkstatt.png)](docs/images/werkstatt.png) |
+| [![Goldene Marken schweben zwischen den Plattformen im Serverraum.](Dokumentation/images/portojagd.png)](Dokumentation/images/portojagd.png) | [![Die gelbe Plattform kann in der Werkstatt verschoben und in der Breite verändert werden.](Dokumentation/images/werkstatt.png)](Dokumentation/images/werkstatt.png) |
 
 ## Online spielen und sprechen
 
@@ -354,13 +356,13 @@ Die [20 neuen Modi](docs/Modi150.md) reichen von „Feierabend-Royale“ bis „
 
 **Privater Internetraum** · Richtet einen [eigenen Broker](KRVN/docs/Broker.md) ein. Es gibt keinen öffentlichen Standardbroker. Kopiere als Host die Brokeradresse mit Port und drücke unter **Online spielen** die Taste **I**. Prüfe die Adresse, bestätige mit **Enter** und kopiere die Einladung mit **C**. Gäste fügen sie mit **Strg+V** ein und prüfen den Broker vor dem Bestätigen. [Anleitung ab Seite 699](Spielanleitung.pdf#page=699)
 
-**LAN oder privates VPN** · Ein Host und bis zu drei Gäste spielen ohne Konto. Für den Großkampf öffnet der Host nach dem Raumstart mit **D → 8** acht Plätze und startet nach dem Beitritt mit **8**. Die Acht-Personen-Runde kann auf einem Spieler-PC oder dedizierten Server laufen. Für private Gruppen ist ein [eigenes Relay](docs/Mehrspieler.md#optionales-relay-für-private-gruppen) optional. Verwendet dieselbe Spielversion. Der Host muss über IPv4 und TCP-Port `47931` erreichbar sein.
+**LAN oder privates VPN** · Ein Host und bis zu drei Gäste spielen ohne Konto. Für den Großkampf öffnet der Host nach dem Raumstart mit **D → 8** acht Plätze und startet nach dem Beitritt mit **8**. Die Acht-Personen-Runde kann auf einem Spieler-PC oder dedizierten Server laufen. Für private Gruppen ist ein [eigenes Relay](Dokumentation/Mehrspieler.md#optionales-relay-für-private-gruppen) optional. Verwendet dieselbe Spielversion. Der Host muss über IPv4 und TCP-Port `47931` erreichbar sein.
 
 - **Raum eröffnen** – Freie Gastplätze auf **Aus** oder **Computer** stellen. Im Schichtplan <kbd>F5</kbd>, dann <kbd>H</kbd> drücken. Mit → die IPv4-Adresse wählen und mit **C** die Einladung kopieren.
 - **Beitreten** – <kbd>F5</kbd>, dann <kbd>Strg + V</kbd>. Ziel prüfen und mit Enter bestätigen. Manuell mit B, Adresse und Code den Fingerabdruck separat vergleichen.
 - **Headset testen** – Mit <kbd>O</kbd> die Einstellungen öffnen, mit <kbd>T</kbd> den Sprachtest starten und mit <kbd>P</kbd> die lokale Probe anhören. Im Raum schaltet <kbd>5</kbd> zwischen Sprechtaste und Automatik um.
 
-Bei Solo-Einsätzen, Firmenpokal und reinen Computerpartien schauen die Gäste zu. Der [Mehrspieler-Leitfaden](docs/Mehrspieler.md) erklärt Platzvergabe, Sprachaktivierung und Verbindungsprobleme.
+Bei Solo-Einsätzen, Firmenpokal und reinen Computerpartien schauen die Gäste zu. Der [Mehrspieler-Leitfaden](Dokumentation/Mehrspieler.md) erklärt Platzvergabe, Sprachaktivierung und Verbindungsprobleme.
 
 ## Handbuch und Entwicklung
 
@@ -371,7 +373,7 @@ Das bereinigte Quellpaket enthält das KR-Projekt, TATARUS, die Serverquellen, d
 SHA-256 der Developer-ZIP · `fb1e6cfa05846afa493b49e0f5786944f3ca04cfb238282d39aee72b4f85a3fb`
 
 - **[Bebildertes Handbuch](Spielanleitung.pdf)** · 710 Seiten mit [KI-Marathon](Spielanleitung.pdf#page=705), [Mittwoch](Spielanleitung.pdf#page=676), [Kampftutorial](Spielanleitung.pdf#page=643), [Wegweiser](Spielanleitung.pdf#page=355), [Sportarten](Spielanleitung.pdf#page=356), [100 Personalakten](Spielanleitung.pdf#page=436) und Registern für alle Modi, Arenen und Campusorte. Im Spiel öffnest du es mit <kbd>F8</kbd>. Eine [Textfassung](Spielanleitung.txt) liegt ebenfalls bei.
-- **[Projekt bauen und testen](docs/Entwicklung.md)** · KR Compiler IDE, C++20, Rust, Go und SDL3. Der Leitfaden beschreibt den Windows-Build, die Tests und die Erzeugung des Handbuchs.
+- **[Projekt bauen und testen](Dokumentation/Entwicklung.md)** · KR Compiler IDE, C++20, Rust, Go und SDL3. Der Leitfaden beschreibt den Windows-Build, die Tests und die Erzeugung des Handbuchs.
 
 ## Entwickler
 
@@ -382,17 +384,17 @@ Unter <kbd>F7</kbd> → **Forschung** stellt Ralf [TATARUS](https://github.com/K
 <!-- KR:BEGIN -->
 ## KR Language Analyzer
 
-![Quellcode nach Dateisprache](docs/kr-languages.svg)
+![Quellcode nach Dateisprache](Dokumentation/kr-languages.svg)
 
 | Dateisprache | Dateien | Bytes | Anteil | Zeilen | Funktionen |
 |---|---:|---:|---:|---:|---:|
-| C++ | 374 | 4249832 | 87,1748 % | 87865 | 3171 |
-| Python | 62 | 393773 | 8,0773 % | 6920 | 258 |
-| PowerShell | 42 | 124742 | 2,5588 % | 2248 | 18 |
-| Go | 19 | 95824 | 1,9656 % | 4024 | 130 |
-| KR | 3 | 5039 | 0,1034 % | 148 | 10 |
-| Shell | 5 | 3599 | 0,0738 % | 91 | 0 |
-| Rust | 1 | 968 | 0,0199 % | 29 | 4 |
+| C++ | 374 | 4249832 | 87,0328 % | 87865 | 3171 |
+| Python | 65 | 401650 | 8,2254 % | 7062 | 262 |
+| PowerShell | 42 | 124816 | 2,5561 % | 2249 | 18 |
+| Go | 19 | 95824 | 1,9624 % | 4024 | 130 |
+| KR | 3 | 5039 | 0,1032 % | 148 | 10 |
+| Shell | 5 | 3599 | 0,0737 % | 91 | 0 |
+| Rust | 1 | 968 | 0,0198 % | 29 | 4 |
 | C | 1 | 659 | 0,0135 % | 16 | 0 |
 | Java | 1 | 635 | 0,0130 % | 15 | 1 |
 
