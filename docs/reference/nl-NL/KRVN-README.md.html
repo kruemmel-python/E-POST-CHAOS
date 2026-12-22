@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="nl-NL" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KR Virtual Network 2.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=nl-NL">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a><a href="../../index.html?lang=nl-NL">Spelhandleiding</a></nav>
+<select id="lang" aria-label="Taal"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" selected>Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Nederlands · Automatische vertaling · <a href="../KRVN-README.md.html" lang="de">Deutsch</a></small><article><h1>KR Virtual Network 2.0</h1>
+<p>KRVN verbindt toepassingen via uitgaande verbindingen met een zelfbediende Broker. Versie 2.0 vult de particuliere uitnodiging met <a href="KRVN-docs-Verzeichnis.md.html">Openbare ruimtes, korte code en host-verandering</a>. peer 1 is de gastheer. De overige ID&#x27;s zijn geldig in de huidige ruimte. Niemand zal worden geschapen Windows-network adapter of routes.</p>
+<h2>Onafhankelijk bouwen</h2>
+<p>Mits PowerShell 7, de volledige Windows- Uitgifte van KR 4.3.2 met inbegrip van Rust- en Zig-Toolchain Go 1.27. De tests moeten worden uitgevoerd naast Python 3, OpenSSL en voor de Linux- Starten van Ubuntu x64. Er zal geen Go- modules van derden gedownload.</p>
+<pre><code class="language-powershell">$KR = 'H:/KR-Compiler/release-stage-v4.3.2/KR-Compiler-Windows-x64-v4.3.2'
+./scripts/Build.ps1 -KR $KR -Out H:/KRVN_Work/Windows
+./scripts/Build.ps1 -KR $KR -Out H:/KRVN_Work/Ubuntu -Linux
+python tests/abi.py H:/KRVN_Work/Windows/KRVN.dll
+python tests/smoke.py H:/KRVN_Work/Windows
+go test -count=1 -parallel 4 -timeout 8m ./udp ./transport
+</code></pre>
+<p>De bouw maakt twee aparte KR-Projecten van makelaar en voorbeelden onder de werkmap selecteren met -Work. De opmerkingen main.kr.in Ze zijn er als main.kr verstrekt. Dus de recursieve KR-Bronnen zoeken in het ouderspel geen verdere ingangspunten. De KR-CLI Geproduceerd C++20 met Rust- Border Testing en Inheems Python- AOT beleid. De broker core en de netwerkcliënt zijn Go Bibliotheken in hetzelfde proces. Windows vereist de respectieve DLL naast de EXE. Aan Linux De .so bestanden behoren naast de uitvoerbare bestanden. Na het uitpakken, indien nodig chmod +x KrvnBroker KrvnExample uitvoeren.</p>
+<h2>Snelle test</h2>
+<p>Im KRVN- Bronmap onder Linux <code>sh scripts/Linux.sh /pfad/zum/bin --selftest</code> uitvoeren. Het examen start echte processen met een lokaal tijdelijk certificaat. Host en gast verzenden per pad 16 MiB in beide richtingen. De uitnodiging wordt doorgegeven via anonieme proceslijnen. De test vereist geen externe diensten.</p>
+<p>Handmatig starten <code>KrvnExample host broker.example.org:47935 - tcp</code> de gastheer. Hij geeft de privé uitnodiging één keer uit op de console. De tegenhanger <code>KrvnExample guest broker.example.org:47935 - tcp</code> de uitnodiging overhandigen via de standaard invoer. Vervang de voorbeeldnaam door je eigen Broker. In plaats daarvan is een PEM-vertrouwen anker mogelijk. Het voorbeeld controleert alleen test bytes en geen onafhankelijke toepassing identiteit. Uitnodigingen delen via een vertrouwd kanaal.</p>
+<ul>
+<li><a href="KRVN-docs-Broker.md.html">Werking en certificaten</a></li>
+<li><a href="KRVN-docs-Transport.md.html">Ruimteprotocol en veiligheidslimieten</a></li>
+<li><a href="KRVN-docs-UDP.md.html">Rechtstreeks UDP- verbindingen en Relay</a></li>
+<li><a href="KRVN-docs-API.md.html">C-ABI en integratie</a></li>
+<li><a href="KRVN-docs-Bestand.md.html">Startpunt van het eerste testproject</a></li>
+</ul>
+<p>Het huidige bewijs geldt voor de lokale testomgeving. Er is geen vooraf ingestelde openbare dienst en er is geen zekerheid dat netwerkexploitanten van derden de verbindingen zullen toestaan.</p>
+</article>
+<a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a></main></body></html>

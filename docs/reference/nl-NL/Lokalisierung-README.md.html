@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="nl-NL" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>i18Token in E-POST CHAOS · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=nl-NL">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a><a href="../../index.html?lang=nl-NL">Spelhandleiding</a></nav>
+<select id="lang" aria-label="Taal"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" selected>Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Nederlands · Automatische vertaling · <a href="../Lokalisierung-README.md.html" lang="de">Deutsch</a></small><article><h1>i18Token in E-POST CHAOS</h1>
+<h2>Oorsprong</h2>
+<p>De map i18Token bevat de C++ kern van het project i18Token Motor-main van de ontwikkelaar. De geleverde <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Lokalisierung/i18Token/LICENSE">Licentiebestand</a> is de GNU AGPL v3. De originele README badge heet MIT. Deze integratie neemt de meegeleverde licentietekst ongewijzigd over. De verduidelijking van een eventuele afzonderlijke vrijgave is de verantwoordelijkheid van de rechthebbende.</p>
+<p>Am 20.12.2026 in dit exemplaar de toegang tot de actieve catalogus op C++20-Atomics geschakeld, lees vragen voor het examen aangevuld, plaatshouder indices en de recursiediepte van het examen beperkt, en de escape sequenties aangevuld voor procent en ruimte. De bronbestanden van de originele motor blijven gescheiden.</p>
+<h2>Tijd voor een start</h2>
+<p>Dat is het KR- Het project opsluiten core.hpp Eén keer in zijn enkele vertaaleenheid. De kop bevat de motor implementatie. Hiervoor is geen extra DLL-motor vereist.</p>
+<p>De epci18n::lastfunctiebelasting UTF-8- Catalogen uit de opgegeven map. Het controleert syntaxis, dubbele sleutels, UTF-8, referenties, cycli en bestaande taalidentificaties. Een mislukte wijziging zal de eerder actieve weergave krijgen. Een ongeldige of ontbrekende uitdrukkelijk gekozen catalogus geeft een foutmelding. Het Duits werkt rechtstreeks via de bronteksten als het catalogusbestand ontbreekt.</p>
+<p>In het geval van individuele ontbrekende vermeldingen geldt eerst Portugees uit Portugal voor Brazilië en daarna Brits Engels. Andere niet-Duitse talen gebruiken Brits Engels als reserve. Een optionele cataloguskop @meta fallback=xx-XX kan de volgorde wijzigen. Als er geen vertaling is, gebruikt lookup de Duitse brontekst. De functie lookupToken verwacht een ID en geeft een lege tekenreeks terug als het ID onbekend is.</p>
+<p>De Duitse string bepaalt de 16-digitale hexadecimale ID door middel van FNV-1a 64 over het ongewijzigde UTF-8- Bytes. Ook kapitalisering en lege ruimte zijn relevant. Het catalogusformaat maakt het mogelijk om na de ID optionele etiketten tussen haakjes te plaatsen. Voorbeeld van de uitvoersleutel hallo</p>
+<pre><code class="language-text">@meta locale=fr-FR
+a430d84680aabd0b: Bonjour
+</code></pre>
+<p>Plaatshouders %0, %1 enz. kan hun orde veranderen. Gepasseerde spelersnamen en andere argumenten zijn letterlijk. Een dubbel percentage teken geeft een percentage teken. Een dubbele @ is gelijk aan een enkele @. De spelling \s krijgt spaties aan de randen. Een dubbele backslash geeft een enkele backslash. De varianten {nul}, {één}, {twee}, {enkele}, {veel} en {andere} zijn beschikbaar voor integer meervoud.</p>
+<h2>Test</h2>
+<p>In het project stam met de C++20- Gereedschapsketen van de KR Compiler IDE uitvoeren.</p>
+<pre><code class="language-powershell">g++ -std=c++20 -Wall -Wextra -Werror Lokalisierung/test.cpp -o TestI18n.exe
+./TestI18n.exe
+g++ -std=c++20 -Wall -Wextra -Werror Lokalisierung/qa.cpp -o Katalogtest.exe
+./Katalogtest.exe Sprachen &gt; Kataloge.csv 2&gt; Katalogfehler.txt
+</code></pre>
+<p>De geïsoleerde motortest genereert zijn eigen steekproefbestanden in de tijdelijke map. De vraag is daarentegen of de feitelijke 20 Catalogussen vóór elke vervangende resolutie tegen de-DE. Het meldt ontbrekende en onverwachte ID&#x27;s, lege waarden, beschadigde tekens en defecte plaatshouders. Dezelfde strings worden apart geteld, als namen en sommige termen kunnen hetzelfde zijn in verschillende talen. Rendement 0 betekent dat de structurele test is geslaagd. De volledigheid van de Duitse broncatalogus, de taalkundige kwaliteit en de zichtbare tekstbreedtes vereisen aanvullende onderzoeken.</p>
+</article>
+<a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a></main></body></html>

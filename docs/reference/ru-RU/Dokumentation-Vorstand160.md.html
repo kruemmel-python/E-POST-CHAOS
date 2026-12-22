@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru-RU" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Совместное управление · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ru-RU">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ru-RU#d4">← Руководство разработчика</a><a href="../../index.html?lang=ru-RU">Руководство по игре</a></nav>
+<select id="lang" aria-label="Язык"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" selected>Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Русский · Машинный перевод · <a href="../Dokumentation-Vorstand160.md.html" lang="de">Deutsch</a></small><article><h1>Совместное управление</h1>
+<p>Открытие в E-POST CHAOS Штаб-квартира группы, начинающаяся по сценариям <strong>Совместное управление</strong> Оставьте штаб-квартиру открытой. Компания работает на игровом калькуляторе. Другие люди работают с вами через браузер. Все видят всех 19 Перенесенные районы. Для независимой компании с собственным сервером существует <a href="Dokumentation-Wirtschaft170.md.html">Непрерывная операция</a>.</p>
+<h2>Попробуйте локально</h2>
+<p>Начните с папки проекта Python из 3.10 Служба. Аргументом является папка активного счета, в которой игра подает <code>Vorstand.txt</code> произведенный.</p>
+<pre><code class="language-powershell">py -3 Online/Vorstand.py &quot;C:\Spiele\Mein Profil&quot;
+</code></pre>
+<p>Открыть <a href="http://127.0.0.1:8160/">Совет</a> Введите один из девяти ключей, выпущенных при запуске. Несколько ролей могут работать в отдельных вкладках. Сервис генерирует новые ключи каждый раз, когда он перезапускается.</p>
+<table>
+<thead>
+<tr>
+<th>Ключи</th>
+<th>Изменяемые области</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Управление</td>
+<td>Все разделяемые зоны</td>
+</tr>
+<tr>
+<td>Финансы</td>
+<td>Финансы, инвестиции, места, конкуренция, будущий фонд, мировой рынок</td>
+</tr>
+<tr>
+<td>IT</td>
+<td>KR Research Labs</td>
+</tr>
+<tr>
+<td>Исследования</td>
+<td>исследования и KR Research Labs</td>
+</tr>
+<tr>
+<td>Логистика</td>
+<td>Контракты, флот, места</td>
+</tr>
+<tr>
+<td>Спорт</td>
+<td>Компания Sport</td>
+</tr>
+<tr>
+<td>Совет по работе</td>
+<td>Совет по работе</td>
+</tr>
+<tr>
+<td>Производство</td>
+<td>Контракты, флот, исследования, кофе</td>
+</tr>
+<tr>
+<td>Штат сотрудников</td>
+<td>Персонал, частная жизнь, рабочий совет</td>
+</tr>
+</tbody>
+</table>
+<p>Выберите область в верхней части и подтвердите действие клавишами стрелки на экране. Их значение соответствует левому и правому в игре. Дисплей обновляется каждые три секунды. Игра проверяет заказ с помощью текущих данных и доступных денег. Проверьте результат, прежде чем принимать следующее решение. Поговорите с выбранным человеком при смене. Служба не пропускает приказы о ожидании. Если просмотр игры закончился 20 Если сервис не сработает секунды, он не будет принимать новые заказы.</p>
+<h2>В частной сети</h2>
+<p>Используйте действительное имя для хоста TLS Сертификат и связанный с ним закрытый ключ. Замените примерный адрес на LAN-адрес игрового компьютера.</p>
+<pre><code class="language-powershell">py -3 Online/Vorstand.py &quot;C:\Spiele\Mein Profil&quot; --host 192.168.1.25 --port 8160 --cert zertifikat.pem --key schluessel.pem
+</code></pre>
+<p>Игроки открывают браузер HTTPS Адрес с соответствующим именем хоста и портом. Передавайте ключ только через защищенный канал. Сервис предназначен для частного раунда в доверенной LAN или VPN. Заканчивай с ним Strg+C. Игра спасает компанию, как обычно.</p>
+</article>
+<a href="../../developer.html?lang=ru-RU#d4">← Руководство разработчика</a></main></body></html>

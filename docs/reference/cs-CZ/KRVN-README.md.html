@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="cs-CZ" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KR Virtual Network 2.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=cs-CZ">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a><a href="../../index.html?lang=cs-CZ">Návod ke hře</a></nav>
+<select id="lang" aria-label="Jazyk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" selected>Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Čeština · Strojový překlad · <a href="../KRVN-README.md.html" lang="de">Deutsch</a></small><article><h1>KR Virtual Network 2.0</h1>
+<p>KRVN spojuje aplikace pomocí odchozích spojení s vlastním - provozovaným Broker. Verze 2.0 Doplňuje soukromé pozvání <a href="KRVN-docs-Verzeichnis.md.html">Veřejné prostory, krátký kód a změna hostitelského místa</a>. Peer peer 1 je hostitel. Zbývající ID jsou platné v aktuálním pokoji. Nikdo nebude stvořen Windows- síťový adaptér nebo trasy.</p>
+<h2>Nezávisle na stavbě</h2>
+<p>Pokud  PowerShell 7, kompletní Windows- vydání KR 4.3.2 včetně  Rust- a Zig - Nástrojový řetěz, stejně jako Go 1.27. Zkoušky se provádějí vedle  Python 3, OpenSSL a pro Linux- Start Ubuntu x64. Nebude žádné Go- Třetí - párty moduly staženy.</p>
+<pre><code class="language-powershell">$KR = 'H:/KR-Compiler/release-stage-v4.3.2/KR-Compiler-Windows-x64-v4.3.2'
+./scripts/Build.ps1 -KR $KR -Out H:/KRVN_Work/Windows
+./scripts/Build.ps1 -KR $KR -Out H:/KRVN_Work/Ubuntu -Linux
+python tests/abi.py H:/KRVN_Work/Windows/KRVN.dll
+python tests/smoke.py H:/KRVN_Work/Windows
+go test -count=1 -parallel 4 -timeout 8m ./udp ./transport
+</code></pre>
+<p>Budova vytvoří dvě oddělené KR- Projekty z brokeru a příklady v pracovním adresáři volitelné - Práce. Předložení main.kr.in Jsou tam jako main.kr poskytnuté. Takže rekurzivní KR- Vyhledávání zdrojů v rodičovské hře žádné další vstupní body. V KR-CLI Vyrobeno C++20 s Rust- hraniční testování a domácí Python- AOT politika. Broker core a síťový klient jsou Go Knihovny ve stejném procesu. Windows vyžaduje příslušný DLL vedle EXE. Zapnout Linux Soubory patří vedle spustitelných souborů. Po vybalení, v případě potřeby chmod + x KrvnBroker KrvnExample Vykonávejte.</p>
+<h2>Rychlá zkouška</h2>
+<p>Im KRVN- Zdrojová složka pod Linux <code>sh scripts/Linux.sh /pfad/zum/bin --selftest</code> Vykonávejte. Zkouška začíná s reálnými procesy s místním dočasným certifikátem. Hostitel a host přenáší na cestu 16 MiB v obou směrech. Pozvánka je předávána prostřednictvím anonymních procesních linek. Zkouška nevyžaduje externí služby.</p>
+<p>Ručně začíná <code>KrvnExample host broker.example.org:47935 - tcp</code> hostitele. Jednou vydá soukromé pozvání na konzoli. Protějšek <code>KrvnExample guest broker.example.org:47935 - tcp</code> předejte pozvánku přes standardní vstup. Nahradit jméno příkladu vlastní Broker. Místo toho - je možné, aby se PEM důvěru kotvy. Příklad kontroluje pouze testovací byty a žádná nezávislá identita aplikace. Sdílet pozvánky prostřednictvím důvěryhodného kanálu.</p>
+<ul>
+<li><a href="KRVN-docs-Broker.md.html">Provoz a osvědčení</a></li>
+<li><a href="KRVN-docs-Transport.md.html">Mezní hodnoty prostorového protokolu a bezpečnosti</a></li>
+<li><a href="KRVN-docs-UDP.md.html">Přímé UDP- spojení a Relay</a></li>
+<li><a href="KRVN-docs-API.md.html">C - ABI a integrace</a></li>
+<li><a href="KRVN-docs-Bestand.md.html">Počáteční bod prvního testovacího projektu</a></li>
+</ul>
+<p>Současný důkaz platí pro místní zkušební prostředí. Neexistuje přednastavená veřejná služba a žádná záruka, že provozovatelé sítí třetích stran umožní připojení.</p>
+</article>
+<a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a></main></body></html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="da-DK" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ejer lag til E-POST CHAOS 1.3.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=da-DK">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=da-DK#d4">← Udviklerhåndbog</a><a href="../../index.html?lang=da-DK">Spilvejledning</a></nav>
+<select id="lang" aria-label="Sprog"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" selected>Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Dansk · Maskinoversættelse · <a href="../Dokumentation-Mods.md.html" lang="de">Deutsch</a></small><article><h1>Ejer lag til E-POST CHAOS 1.3.0</h1>
+<p>Åbn <strong>Selskabsledelse</strong>. med <strong>Enter</strong> Du spiller den valgte kampagne. med <strong>F6</strong> Computere kæmper alle steder. Og når det kommer til sejr Enter til næste kapitel. I tilfælde af et nederlag, gentager du runden. Præsentationen skal altid fortsætte med at gennemse. <strong>Esc</strong> og derefter <strong>Q</strong> føre tilbage til listen fra pausen.</p>
+<h2>Opret din egen pakke</h2>
+<ol>
+<li>Kopiér <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Mods/Nachtschalter.epmod">Nachtschalter.epmod</a> fra spilmappen. Mappen mod er enten ved siden af EXE eller i <code>%APPDATA%\KR\EPostChaos\Mods</code>.</li>
+<li>Åbn kopien i en teksteditor, såsom KR Compiler IDE. Ændre titlen, forfatteren Buds navn og de ønskede værdier. Oplagring som UTF-8 uden BOM med slutningen <code>.epmod</code>. Et kompileringstrin er udeladt.</li>
+<li>Forstyrrelser i administrationen <strong>Tab</strong>. En ugyldig pakke vises i nummeret Afvist. For et første forsøg, bare ændre den sidste runde til <code>RUNDE 0 5 1 2 &quot;Rita räumt den Serverraum auf!&quot;</code>.</li>
+</ol>
+<h2>Struktur og værdier</h2>
+<p>Rækkefølgen af afsnittene er fast. Mellemrum og linje bryder hver information. Brug bare dobbelte citater omkring teksten. Alle navne og dialoger har et maksimum af 40 UTF-8- Bytes, navnet på personen højst 20. Cresterne skal bruge to bytes hver.</p>
+<table>
+<thead>
+<tr>
+<th>Afdeling 1</th>
+<th>Information fra venstre til højre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EPC_MOD_1</code></td>
+<td>Titel, forfatter. Kombinationen skal være klar.</td>
+</tr>
+<tr>
+<td><code>FIGUR</code></td>
+<td>Grundtal 0–47, kaldenavn, Kosttilskud 0–12 og værktøj 0–48. Nul beholder standardværktøjet. Grundlæggende karakter og modstandere følger rækkefølgen i galleriet Klaus med 0.</td>
+</tr>
+<tr>
+<td><code>ARENA</code></td>
+<td>Workshop baggrund 0–22, bevægelse 0–3, fælde 0–3. Dette efterfølges af tre platforme, hver med X @-@ position, bredde og højde.</td>
+</tr>
+<tr>
+<td><code>CHAOS</code></td>
+<td>Begivenhed 0–149 i rækkefølge efter sandkasse, interval 6–60 Sekunder og annoncering.</td>
+</tr>
+<tr>
+<td><code>PAKET</code></td>
+<td>Formål 0–9 i overensstemmelse med vejledningen og dens egen indskrift. Leveringen vises i midten ved begivenheden tid.</td>
+</tr>
+<tr>
+<td><code>MUSIK</code></td>
+<td>Midlertidigt 72–172 BPM og otte halftone værdier af 0 til 36. Nul pauser melodien.</td>
+</tr>
+<tr>
+<td><code>RUNDE</code></td>
+<td>Tilstand 0–3 for arbejde, midlertidig kontrakt, skift duel eller porto jagt, modstander 0–47, tyngdekraft 0–2, liv 1–5 og dialog. En til 24 linier.</td>
+</tr>
+<tr>
+<td><code>ENDE</code></td>
+<td>Årsregnskaber uden yderligere detaljer.</td>
+</tr>
+</tbody>
+</table>
+<p>Platformerne er 120–360 pixels bredt. X er på 135–1050 pixels, den rigtige ende højst 1160. Højden er på 205–462 pixels fra toppen. Lodret naboplatforme kan være placeret på mindre end 62 Pixel overlapper ikke afstanden. Hver sektion anbringes fra jorden på en kæde af spring med højst  226 Pixel højdeforskel og mindre end 130 pixels af vandret mellemrum.</p>
+<h2>Begrænsninger</h2>
+<p>Administration er op til 32 forskellige pakninger, hver med højst  8192 Bytes. Definitionerne kombinerer de indbyggede - i regler for kamp, objekter og effekter. Pakker indeholder ikke eksekverbare kommandoer og ingen eksterne filer. De gælder kun for lokale spil. ID @-@ kort, AI læring, frimærker og online konkurrencer forbliver adskilt fra dette.</p>
+<h2>Format 2 fra Chaos Studio</h2>
+<p>Den <a href="Dokumentation-Studio120.md.html">grafisk editor</a> Eksporteret <code>EPC_MOD_2</code>. Den første format version forbliver læsbar. Format 2 Tillader kostume 0–19, kulisser 0–34 og i runde desuden værdien 4 til hovedbesøget. Efter MUSSIC følger en linje STUDIO med 16 Heltalsfelter.</p>
+<table>
+<thead>
+<tr>
+<th>Feltgruppe</th>
+<th>Rækkefølge og grænser</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scene</td>
+<td>Vejret 0–3, Lys 0–2, æsker 0–1, køretøj 0–2, modstandsprofil 0–3</td>
+</tr>
+<tr>
+<td>FIG</td>
+<td>Ansvarlig 0–4, hårfarve 0–6, Bart 0–3, krop 0–3, hud 0–6, briller 0–3</td>
+</tr>
+<tr>
+<td>Opførsel</td>
+<td>Specialiseret 0–3, endelig 0–1, Passive −1 til standarden, eller 0–47, Skål 0–4, Siegeston 0–3</td>
+</tr>
+</tbody>
+</table>
+<p>Hver runde modtager fire numre mere efter dialogen. De første to er kapitlerne i sejr og nederlag. Nul bruger den normale adfærd. Positive værdier tæller fra én og kan kun pege på senere, eksisterende kapitler. Det tredje nummer vælger sejr, sejr uden fald, sejr med fem hits eller sejr inden for et minut ( på tysk )0–3). Det fjerde nummer vælger indledningen ( )0–3).</p>
+<h2>Version 3</h2>
+<p>Den <a href="Dokumentation-Studio130.md.html">Stage management</a> gem med markøren <code>EPC_MOD_3</code>. Rolle og modstandere nå til 63, Værktøjet op til 64, - Det er kostumet indtil 24, Scenariet indtil 49 og begivenheden indtil 249. Mellem STUDIO og kapitlerne <code>REGIE 130 Persönlichkeit Anzahl</code>. 130 angiver den ønskede version af objektreglerne. Personligheden er −1 til automatisk eller 0 til 9. Derefter følge op på 29 Linjer <code>TEIL Typ X Y Breite Gruppe</code>.</p>
+<p>I rækkefølge efter 0 til 11 Platform, elevator, dør, lastbil, vand, lava, lys, glas kullet, udløser, kontakt, modstander og chef er tilgængelige. X er mellem 115 og 1100, mellem 161 og 533, bredden mellem 42 og 326. Den højre kant kan være  1165 højst. Fire grupper af 0 til 3 Forbind kontakter og døre. Duplikerede koordinater, dobbelte udgangspunkter, uegnede objektversioner og ugyldige grene forhindrer import. Eksportøren validerer før udskiftningen og opretter en kopi af den tidligere fil.</p>
+</article>
+<a href="../../developer.html?lang=da-DK#d4">← Udviklerhåndbog</a></main></body></html>

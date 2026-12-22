@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="tr-TR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Çok ve ses sohbet · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=tr-TR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a><a href="../../index.html?lang=tr-TR">Oyun kılavuzu</a></nav>
+<select id="lang" aria-label="Dil"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" selected>Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Türkçe · Makine çevirisi · <a href="../Dokumentation-Mehrspieler.md.html" lang="de">Deutsch</a></small><article><p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/README.md">← Back to E-POST CHAOS</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Spielanleitung.pdf">Oyun manuel</a></p>
+<h1>Çok ve ses sohbet</h1>
+<p>İki kişi bir klavyeyi paylaşabilir. Dört tur için, ek oyunpads&#x27;leri bağlanabilir veya ağ üzerinden üç PC&#x27;ye bağlanabilirsiniz. Değişim planında dört yer mevcuttur. Oyun ağı sekiz aktif oyuncu PC&#x27;ye kadar sekiz kural çeşidi sunuyor. Yukarıya 24 Diğer PC&#x27;ler izleyebilir.</p>
+<h2>Bir PC</h2>
+<ol>
+<li>Değişim planından seçin <strong>←</strong> ve <strong>→</strong> Bir yer dışarı.</li>
+<li>Baskılar bunu <strong>Spacecraft</strong>, İstenen aygıta kadar, <strong>Bilgisayar bilgisayar</strong> veya <strong>Excise</strong> Görünüşe göre. Fare ile, cihazın adına bir sonraki okları kullanabilirsiniz.</li>
+<li>Select with Select with <strong>↑</strong> ve <strong>↓</strong> Bir karakter veya portresine tıklayın.</li>
+<li>Açıkla açıkla <strong>F2</strong> Oyunun kuralları. <strong>Enter</strong> Sizi değişim planına geri götürün. İkinci bir <strong>Enter</strong> Yuvarlak başlar.</li>
+</ol>
+<p><img src="https://github.com/kruemmel-python/E-POST-CHAOS/raw/main/Dokumentation/images/schichtplan.png" alt="1&#x27;de Ralf ile geçiş planı, bilgisayar rakibi ve iki ücretsiz koltuk" /></p>
+<p>Patrona karşı ortak bir oyun için seçtiğiniz <strong>Head visit</strong>. Indicate <strong>Katman</strong> P1 ve P3 birlikte, P2 ve P4 olarak da bir araya gelir.</p>
+<h3>Özellikler</h3>
+<p>Açıkla açıkla <strong>F12</strong> Değişim planında veya kırılmada anahtar atama. Bir alan seçin ve istenen düğmeye basın. Çift bir ccupancy&#x27;de, eylemler anahtarlarını değiştirir. İki klavye yuvalarının kendi savaş anahtarlarına sahip. Tüm oyunpads bir ödev paylaşıyor. Stick ve kontrol haç sıkı bir şekilde işgal ediliyor. Menüler ve eğitim için kısaltmalar saklıdır.</p>
+<p><strong>F2</strong> Dükkanlar. <strong>Taslak Tasla Taslağı</strong> Onay için standart anahtarları yükler. <strong>Esc</strong> Mevcut girişi iptal eder veya taslakları reddeder. With With <strong>F1</strong> Kurtarılan savaş anahtarlarını görüyorsunuz.</p>
+<h2>Birkaç PC&#x27;den Fazla</h2>
+<blockquote>
+<p>[!IMPORTANT]
+TLS 1.3 Uzay kodu, oyun ve sesin bağlantı kurulumunu ve iletimini korur. Ev sahibi tüm sesler. Güvenilir bir LAN kullanın veya özel VPN paylaş. Sadece diğer oyuncularla adres ve oda kodu paylaşın.</p>
+</blockquote>
+<p>Tüm PC&#x27;lerin oyun versiyonu olması gerekir 1.5.3 protokol ile 14 Kullanımı. Yerel film dosyaları from the Local Film files from 1.0.0, 1.1.0, 1.2.0, 1.3.0 ve 1.4.0 Yeniden oyun stüdyosunda okunabilir kalır. Ev sahibinin misafir ulaşılamaz ihtiyacı var IPv4 adresi ve adresi TCP-Porta - <code>47931</code>. Oyun yönlendirici hisselerini açmaz ve güvenlik duvarı kurallarını değiştirmez.</p>
+<h3>Bir ev sahibi olarak</h3>
+<ol>
+<li>Misafir koltukları P2 to P4 <strong>Excise</strong> veya <strong>Bilgisayar bilgisayar</strong>.</li>
+<li>Açıkla açıkla <strong>F5</strong> Online menü ve basın <strong>H</strong>. Birkaç tane varsa IPv4-Addresses, ortak ağların bunları seçer.</li>
+<li>→ adresi seçersiniz. <strong>C</strong> Hedef, liman, kod ve SHA- dahil davet kopyaları256- Parmak. Onları gizli bir şekilde paylaşın ve sonra onları panboard&#x27;dan çıkarın. Return with with with Return with <strong>Esc</strong> Değişim planına geri dönün. Oda açık kalır.</li>
+<li>Tüm konuklar kendi figürlerini seçene kadar bekleyin. Entity with Entity with <strong>F2</strong> Kurallar ayarla ve değişim planında oyunu başlat <strong>Enter</strong>.</li>
+</ol>
+<h3>Bir misafir olarak</h3>
+<ol>
+<li>Açık Açık <strong>F5</strong> Ve daveti güvene teslim edin <strong>Strg + V</strong> Bir tane. Sonra işaretleri kontrol edin IPv4 Ve baskılar Enter. Yeni bir oda ile yeni bir davete ihtiyacınız var.</li>
+<li>Alternatif olarak, basına basın <strong>B</strong>, Onlara ver IPv4 Ve uzay kodu her biri ile Enter Bir tane. Tüm Karşılaştırma Karşılaştırma 64 Ekran parmak izlerinin ev sahibi ile bağımsız bir kanal aracılığıyla karakteri. Sadece tamamen koli ile birlikte <strong>J</strong> Onaylayın, aksi takdirde Esc. Beş başarısız denemeden sonra, oda en eski denemeye kadar daha fazla kayıt taşır 30 saniye önce.</li>
+<li>Karakter striptiz şeridi üzerinde veya onunla birlikte figürünüzü seçin <strong>↑</strong> ve <strong>↓</strong>. Ayrıca P2, P3 veya P4&#x27;te PC&#x27;nizde kullanılmaktadır <strong>Klavye 1</strong> veya <strong>Gamepad 1</strong>.</li>
+</ol>
+<h3>Odada birlikte</h3>
+<p>With With <strong>F5</strong> Online menüye ulaşabilirsiniz. Over Over <strong>L</strong> Ya da <strong>Spacecraft</strong> Katılmadan önce sunucu tarayıcısını açın ve sonra oda genel bakış. <strong>Esc</strong> Her durumda bir uçağa geri döner.</p>
+<table>
+<thead>
+<tr>
+<th>Görev Görevi</th>
+<th>Bu nasıl gidiyor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yerel ve Distant Oyuncular Mix</td>
+<td>Ek klavyeler veya oyunpads ilk önce ev sahibine imzalayın. Konuklar sadece P2&#x27;de P4&#x27;e ücretsiz veya AI koltuklarını işgal ederler. Her misafir PC&#x27;de, bir kişi oynar.</td>
+</tr>
+<tr>
+<td>Özel bir uzay kurmak</td>
+<td><strong>H</strong> Ev sahibine özel olarak başlayın. Sadece grubunızla daveti paylaşın.</td>
+</tr>
+<tr>
+<td>LAN odanızı tanımlayın</td>
+<td>Değişim planında ev sahibi olarak <strong>F5 → L → P</strong> Ve uyarı ile <strong>P</strong> Onay. Başka Bir Başka Bir <strong>P</strong> Ücretsiz erişim. Zaten bağlantılı PCs odada kalır.</td>
+</tr>
+<tr>
+<td>LAN için arama</td>
+<td><strong>F5 → L</strong>, with, with <strong>↑ ↓</strong> Seç, <strong>Enter</strong> Basın ve parmak izi ev sahibi ile karşılaştırın.</td>
+</tr>
+<tr>
+<td>Arkadaşlarınızı kurtarın</td>
+<td><strong>F</strong> Seçilenleri kurtarmak IPv4-Address. Tarayıcıda ele alın <strong>N</strong> Saçboard&#x27;tan kısa bir takma. <strong>Tab</strong> LAN ve arkadaşlar arasında alternatifler, <strong>Taslak Tasla Taslağı</strong> En sevdiğinizi çıkarın.</td>
+</tr>
+<tr>
+<td>Watching Watching</td>
+<td>Katılımtan önce <strong>Z</strong> &quot;Gerekmek&quot; üzerine koydu. 24 Galerideki yerler tam olarak bile özgür kalır. Büyük bir anlayış oyunu ve uzay genel bakışını görür. Savaş girişi ve oylama kapalıdır. Dil sadece serbest bırakılması ve kendi onayından sonra mümkündür.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Serbestleşmede önemli.</strong> LAN odalar değişim planı üzerinden gönder UDP-Porta - <code>47932</code> mode ile yerel bir gösteri, arena ve ücretsiz oyuncu koltukları. Ekran ne kodu veya parmak izi içeriyor. Serbestleşme sırasında <strong>Ağ erişimi olan herkes ev sahibine</strong> Oda kodu olmadan katılın. Ek bir şifre etkili kalır. Bunu sadece tanıdık bir ağda kullanın. Saf LAN aramasında, tarayıcı pasif bir şekilde dinliyor. Sadece bir geçiş adresine girdikten sonra bu diziye arama sorguları gönderir. Ayrı WLANs, misafir ağları ve birçok VPN&#x27;lerde, otomatik arama çalışmayabilir. Bu durumda, özel bir davet yardımcı olacaktır.</p>
+<p>Yukarıya 20 Adresler ve yerel takmalar içeride bulunmaktadır <code>Kontakte.txt</code> Bir sonraki damga pasaportuna. Bu, hesap ve varlık statüsü olmadan favori bir listedir. Özel odalar için, mevcut kodu veya davete hala ihtiyacınız var. Depolanan adres bir kimlik doğrulamaz.</p>
+<h3>Şekiller, başlayın ve oy</h3>
+<p>Genel bakış <strong>F5 → L</strong> Seçilmiş rakamları, koltuk başına durumu ve son ölçütlü geri dönüş zamanını milisaniyelerde eve gösterir. Over Over 150 ms zamanı kırmızı görünüyor. Ölçüm hem PC&#x27;lerde işlem içerir ve toplam giriş gecikmesinin bir ölçümünü değiştirmez.</p>
+<ul>
+<li><strong>R</strong> Ev sahibi hazır olacak. Odaklı rapor <strong>R</strong> veya <strong>Enter</strong> Hazır. Parçaların değiştirilmesi ve turun başlaması hazırlığı silir. Solo ve saf AI turları da konuklarla başlayabilir.</li>
+<li><strong>Q</strong> ve <strong>E</strong> veya <strong>Tab</strong> Tüm arenalar ve abstention aracılığıyla sesi değiştirin. Her bağlantılı oyuncu PC&#x27;nin bir sesi vardır. Ev sahibi devralın <strong>Enter</strong> Genel olarak, açık kazanan. Durum aynı kalırsa, önceki arena seçilir.</li>
+<li><strong>Esc</strong> İki kez ev sahibini değişim planına döndürür. Orada başlıyor <strong>Enter</strong> yuvarlak. Gerçek arena, mod tarafından önceden tanımlanabilir.</li>
+<li>Ev sahibi kontroller duraklama, intikam ve tekrarlama. In case of In case of <strong>Induction indüksiyon</strong>, <strong>Express check</strong>, <strong>Kariyer Kariyer</strong>, <strong>Persistent tabaka</strong> Ve bilgisayar başında <strong>F6</strong> Konuklara bakın. Pul sadece ev sahibi PC&#x27;deki insan oyuncularını değerlendiriyor.</li>
+</ul>
+<h3>Cut-off ve yeniden bağlantı</h3>
+<p>Aktif olarak oynanmış bir yuvarlak sırasında bağlantının gerçekleştiği etkinlikte, AI sona erdi. Yirmi saniye boyunca ev sahibi aynı yuvarlak alanı yeniden bağlantı için koruyacaktır. Oyun daha önce onaylanmış ev sahibine ulaşmak için beş kez çalışır. Erişim anahtarı ana bellekte kalır. <strong>Esc</strong> Dışarı çık. Eğer kesinti daha uzun sürerse, bir sonraki değişim planı bekleyin ve tekrar katılır.</p>
+<p>With With <strong>F5 → Ayrılma</strong> Bilinçli olarak dışarı çıkarsınız. Ev sahibi seansı oturumla sona eriyor <strong>F5 Odayı kapat</strong>. Ne zaman çıkıyor, otomatik bir geri dönüş yok. Beklenmeyen bir başarısızlık durumunda, daha önce kabul edilen bir yedek ev devralabilir.</p>
+<h3>Muting, kilitleme ve raporlama</h3>
+<p>Alt alt seçili <strong>F5 → L</strong> with with <strong>← →</strong> Bir yer. <strong>S</strong> Sizin için sesimi sil. Ev sahibi ile birlikte olabilir <strong>B</strong> Ve ikinci bir onay, mevcut oturum için alanın ağ adresini engeller. Herkes için herkes için 24 seyirci koltuklarının açılışı <strong>F5 → D → V → U</strong> Galeri. With With <strong>Ok tuşları</strong> Bir yer seçerseniz, <strong>B</strong> Onaytan sonra kilitle. Bir blok, interneti birlikte veya veya ortak olarak eriştiğinde de aynı IP&#x27;nin tüm bağlantıları için geçerlidir Relay. Ev sahibi odayı kapatabilir ve yeni bir özel davetle başlayabilir.</p>
+<p><strong>M</strong> Yerel bir giriş yazın <code>Meldungen.txt</code> Bir sonraki puana. UTC, Place, Şekil, Mode, Arena, Sahne ve Frame&#x27;da zaman içerir. Bir geçişten önce, ne olduğu ile kendinizi ekleyin. Oyun üçüncü taraflara bir mesaj göndermez ve herhangi bir ses kaydı, davet veya IP adresini saklamaz.</p>
+<h2>Oyun ağı, şirket dünyası ve sezon</h2>
+<p>Basın Basın <strong>F5 → D → V</strong> Veya kontrol merkezinde daha düşük bara tıklayın. Oyun ağının en önemli eylemleri içerir. <strong>Tab</strong> Bağlantılı sezon sunucusunun masasını açın.</p>
+<h3>Arkadaşlarla bir maç bulmak</h3>
+<p>Sunucu tarayıcısı başlar ve biter <strong>M</strong> Otomatik arama. With With <strong>+ / −</strong> Gerekli ücretsiz koltuklar ayarlayın. <strong>R</strong> Aramayı seçilen moda sınırlandırır, <strong>A</strong> Seçilen arenada, <strong>8</strong> Büyük ölçekli savaş ve <strong>B</strong> Depolama adreslerinde. <strong>W</strong> Tüm aşamalar, lobi ve devam eden oyunlar arasında alternatifler. hit ayrıca sonuncunun bağlantı kalitesini dikkate alır 15 Aynı PC&#x27;de Dakikalar. Okumalar önceki seanslardan ve oyunun sonunda kaybolur. Adrese ve parmak izi kontrol edin. With With <strong>Enter</strong> Katılın. Arama herhangi bir yer rezerve etmez.</p>
+<h3>Sekiz aktif oyuncu</h3>
+<p>Büyük savaşta, oyunun kuralları kompakt aşamalar ve ortak bir savaş sistemi ile kendi sekiz kişilik çekirdeğinde çalışır. Dört oyuncu için, ayrıntılı rol mekanikleri, hikaye, turnuva düümleri ve hepsi kalır 100 Değişim planında mevcut olan modlar.</p>
+<table>
+<thead>
+<tr>
+<th>Mode number</th>
+<th>Büyük Savaş</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Sınırlı yaşamla dolu</td>
+</tr>
+<tr>
+<td>1</td>
+<td>K.-o. zaman için derecelendirme</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Takım dövüşü</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Kollektif rekabet</td>
+</tr>
+<tr>
+<td>46</td>
+<td>Kahveyi kendi kampına getirin</td>
+</tr>
+<tr>
+<td>49</td>
+<td>Toplayan Beans</td>
+</tr>
+<tr>
+<td>60</td>
+<td>Yavaş hareket aşamaları ile mücadele etmek</td>
+</tr>
+<tr>
+<td>79</td>
+<td>Ralf Dünyanın geri kalanına karşı. P1 is Ralf, P2 to P8 diğer takımı oluşturur.</td>
+</tr>
+</tbody>
+</table>
+<p>Yediye karşı mücadelede başlamak Ralf İki kez hayat sayısı artı bir daha hayat, maksimum dokuz. Özel saldırısı daha büyük bir alanda vurur. Daha iyi vuruşlar attı ve enerjilerini vurmadan bile suçluyor. Zaman sona erirse, kalan yaşamın payı ilgili başlangıç stoklarında karar verir. Bağlanma söz konusu olduğunda, bir çizer vardır.</p>
+<ol>
+<li>Aşağıdan başlayarak başlayın <strong>F5 → H</strong> Özel bir oda. Açık Açık <strong>D</strong> Ve baskılar <strong>8</strong> Bir kez. Kontrol merkezi şimdi büyük dövüş için sekiz yer sunuyor. Ev sahibi P1&#x27;de oynuyor. Yedi daha PC oyuncu olarak oynayabilir ve 24 Bir seyirci olarak katılın.</li>
+<li>Daveti paylaşın. Guest PCs ilk klavye veya oyunpad kullanır. Herkes oyun ağında seçer <strong>Q</strong> ve <strong>E</strong> Onun karakteri. Ücretsiz yerler AI&#x27;yı işgal ediyor. Büyük savaşta, bir kişi ve bir ses kanalı PC&#x27;ye katılır.</li>
+<li>Ev sahibi ikinci bir basınla başlar <strong>8</strong>. Bundan önce, ev sahibi oyun ağı üzerinde el değiştirir <strong>R</strong> Sekiz kural arasında. <strong>T</strong> Team A, Team B ve Otomatik arasındaki işaretli yer için değişiklikler. Büyük dövüş sırasında açık <strong>F5</strong> Online menü. With With <strong>Esc</strong> Ev sahibi savaşı sona erdirir ve oyun ağına döner.</li>
+<li>Over Over <strong>0</strong> Ev sahibi dört normal koltuka geri döndü. İlk olarak, P5&#x27;te P8 misafirleri odayı terk eder.</li>
+</ol>
+<p><strong>J</strong> Oyun ağında, ev sahibi anahtarlar takipte. Şimdi konuklar, devam eden savaşlar sırasında orada mücadele eden karakterle ücretsiz bir AI yerine geçebilirler. Özellikler koltuklar yeniden bağlantı için kapalı kalır. Sabit bir turnuva programı ile Solo turları ve oyunlar bu işlev için dışlanır. Açık bir şekilde ev sahibi aynı zamanda takip ettiği zaman koşu odasını da gösterir.</p>
+<p>Oyun ağ ağlarından seçin <strong>↑ ↓</strong> Yer. <strong>S</strong> Sesi yerel olarak yok et, <strong>+ −</strong> Seviyelerini değiştirir. With With <strong>G</strong> Ev sahibi grubu tayin eder. <strong>B</strong> Onaydan sonra, IP adresini bu oturum için bloklar. Birinin durumunda Relay Bir blok birkaç kişiyi etkileyebilir. Aktif rakamlar, uzaysal olarak duyulabilir. seyirciler için ücretsiz kamera da büyük bir savaşta çalışıyor.</p>
+<h3>Gecikmiş Anahtar Baskılarda Ne Olur</h3>
+<p>Düzenli çalışma biçimleri, zaman sözleşmesi ve düelloyu tamamen sekiz büyük savaş çeşidi destek rollback olarak değiştiriyor. Değişen bir giriş durumunda, misafir oyun adımını gönderir. Host veya özel sunucu on iki adıma kadar yeniden hesaplayabilir. In case of In case of 60 İkinci başına adımlar en yüksek seviyededir 200 Millisaniyeler. Bir sonraki sunucu görüntüsü düzeltmeyi gösterir. Bu aynı zamanda yön, kalkan ve ağır saldırılar değiştirmek için de geçerlidir. Pozisyonları değiştirdikten sonra, kayıt tekrar başlar. Dört yönlü savaşta, bu da yavaş hareket için de geçerlidir. Sonuçlar hala kurulur. Diğer modlar giriş tamponunu kullanır.</p>
+<h3>Şirket dünyası aracılığıyla birlikte</h3>
+<p>Her oyuncu PC&#x27;de savaş başlamadan önce aynı odada açıklar <strong>F5 → D → V → W</strong> Tur için, ya da <strong>F5 → D → V → 9</strong> Kampüs için 100 İzinler. Aft odasında P1 to P8 ve tüm hepsi 24 Birlikte kavga etmeden önce keşifler. Konukları P1&#x27;den P8 ve Z1&#x27;den P8&#x27;e ve Z1&#x27;den tanıyabilirsiniz Z24. seyirciler galeride ve ayrı ses kanallarında yerlerini tutarlar. Aynı alanda, diğer katılımcıların pozisyonları ve rakamları ortaya çıkıyor. Bölge, pozisyon ve rakam transfer edilir. Kurtarılan tek oyuncu ilerleme yerel kalır. Alanı terk eden veya bağlantıyı kaybeden herkes kısa bir süre sonra kaybolur. Şirket dünyası, ses sohbetinde özel bir grup için başlangıç noktası olabilir.</p>
+<h3>Bölge ve Arkadaşları</h3>
+<p>Onda <strong>F5 → D → V → H</strong> Ev sahibi, bölge yayımlanmış hale getiriyor. Sunucu tarayıcısında <strong>F5 → L</strong> Değişiklikler Değişiklikler <strong>G</strong> Filtre. With With <strong>+</strong> ve <strong>−</strong> Grubun ihtiyaç duyduğu kaç ücretsiz yere karar veriyorsunuz. <strong>R</strong> Şu anda seçilmiş kuralın aramasını sınırlayın. <strong>M</strong> Bir hit olana kadar açık bir alana bakın veya sizinle birliktesiniz <strong>M</strong> Ayrılma. Arama, odalarda şifre ile atlar. Her kişi kendine katılır. Arama herhangi bir yer rezerve etmez. Mevcut mod, işgal edilmiş koltuklar ve bir oyuncu veya seyirci seçimi etkiliyor. Sadece adresi kontrol ettikten sonra doğrulayın <strong>Enter</strong>. Mevcut tüm bölgeler, Avrupa, Kuzey Amerika, Güney Amerika, Asya, Asya ve Afrika. Bölge operatöre bir göstergedir. Gerçek ping, katıldıktan sonra kontrol merkezinde gösterilir. With With <strong>F</strong> ve <strong>N</strong> Bir oda veya bilinen bir IP&#x27;yi bir arkadaş adı ile kurtar. Liste yereldir. Özel odalar için, hala mevcut bir davete veya mevcut oda koduna ihtiyacınız var.</p>
+<h3>Mevsim skorları</h3>
+<p>Her sezon işletim adanmış sunucuya aittir. Bu, etkinleştirilen bir sıralama ile bir sunucu gerektirir. Doğrulanmış bir parmak izi ile katılın ve değişim planında açık olun <strong>F5 → D → V → Tab</strong>.</p>
+<ul>
+<li><strong>I</strong> rastgele bir kişisel erişim kodu oluşturun ve kliplere kopyalayın. Özel olarak güvenli ve klip dolabı boş. Başkasıyla <strong>I</strong> Yeni bir kimlik başlarsınız.</li>
+<li><strong>K</strong> Daha sonra ziyarette klipten kendi kodu devralın. Kişisel değerlendirmenize erişim olarak kabul edilir. Bunu diğer insanlarla paylaşmayın ve operatörlerin kendi kodundan birini kullanın.</li>
+<li>Masa, oyunlarla sekiz profile kadar gösterir, kazanır ve puanlar. Bir derecelendirme için, en az iki farklı kayıtlı profiller zaten tur başında aktif olmalıydı. Bir kazan üç puan getirir, bir çizer. AI&#x27;nın Victoriess ve sadece izlemek herhangi bir puan getirmez.</li>
+<li>Puan yerli oyun çekirdeğinde oluşturulur ve sunucu tarafından depolanır. Oyun yerel bir puan iletmez. Güvensel sunucu operatörleri gerekli kalır. Sunucu dosyalarını ve sunucu sürecini tamamen kontrol eden herkes aynı zamanda sıralamayı değiştirebilir.</li>
+</ul>
+<h2>Koordinasyon merkezi ve oyuncu profilleri</h2>
+<p>Açık Açık <strong>F5 → D</strong>. With With <strong>↑ ↓</strong> Bir işlev seçerseniz, onunla <strong>Enter</strong> Onları idam edeceksin. <strong>← →</strong> veya bir oyuncu kartına bir tıklama, takım, grup ve bağlantı verileri için alanı değiştirir.</p>
+<table>
+<thead>
+<tr>
+<th>Anahtar Anahtar</th>
+<th>Fonksiyonlar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>N</strong></td>
+<td>kliplerden bir takma takmayı alın. En fazla maksimum maksimum maksimum 24 UTF-8-Bytes. İsim, karakter, takım, grup ve bağlantı statüsü ile birlikte seçilmiş oyuncunun profilinde görünür.</td>
+</tr>
+<tr>
+<td><strong>P</strong></td>
+<td>Katılmadan önce veya ev sahibinde klipten başka bir şifre ayarlar. Yenilendi <strong>P</strong> Onu kaldır. Use Use 4 tom için 48 UTF-8- dikey çizgi, çizgi mola veya sekme olmadan.</td>
+</tr>
+<tr>
+<td><strong>R</strong></td>
+<td>Sonra da devralın IPv4-Dörtücü bir sunucu dizinünün panodan. Başka Bir Başka Bir <strong>R</strong> Seçimi delete.</td>
+</tr>
+<tr>
+<td><strong>U</strong></td>
+<td>Ev sahibi, set kamu rehberinde onay aldıktan sonra bir oda zaten paylaşabiliyor.</td>
+</tr>
+<tr>
+<td><strong>G</strong></td>
+<td>Ev sahibi seçilmiş yere üç gruptan birini atar veya atamayı iptal eder.</td>
+</tr>
+<tr>
+<td><strong>T</strong></td>
+<td>Ev sahibi takım Team A, Team B veya otomatik dağıtım, seçilen yer için değişim planında.</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>Ses kanalını değiştirin. Galeride, düğme seyirci kanalını veya kapalı olarak kilitler.</td>
+</tr>
+<tr>
+<td><strong>A</strong></td>
+<td>Ev sahibi ayrı büyük sohbeti serbest bırakır veya çıkarır.</td>
+</tr>
+<tr>
+<td><strong>Y</strong></td>
+<td>Ev sahibi bir yedek ev sahibi için izin verir. Bir oyuncu PC raporları ile <strong>Y</strong> Böylece gönüllü olarak IP&#x27;yi odada yayınlar.</td>
+</tr>
+<tr>
+<td><strong>X</strong></td>
+<td>Ev sahibi, inaktivite gerçekleştiğinde otomatik AI yedekine veya dışarı çıkıyor.</td>
+</tr>
+<tr>
+<td><strong>F</strong></td>
+<td>Ev sahibi dört kısa şirketin bir sonraki radyo duyurularını sorgulayın.</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>Şirket kupasını ev sahibinden seçin. Sonra, değişim planı yol açar <strong>Enter</strong> Turnuva seçimi için.</td>
+</tr>
+</tbody>
+</table>
+<p>Profil adı yerel olarak yerel olarak <code>Onlineprofil.txt</code>. Üçüncü partiler sadece seçilmiş ismi ve halk bilgilerini çok görecekler. Şifre davette veya arkadaş arasında depolanmaz. Bunu bir kamu serbest bırakılmasından önce koyun ve ayrı olarak paylaş. Sonra orta depolamayı boş bırakın. Bir sonraki oda için, onu sıfırlamanız gerekir. Ev sahibi şifreyi bilir ve dili aktarır. Kendi oyun şifrenizi kullanın.</p>
+<p>Indicate <strong>Online kupa</strong> Ortak konuklar, tahsis etmeden önce koltuklarını işgal edecekler. Ev sahibi turnuva boyutunu seçer ve oyun planını doğrular. Hiç bir düelloya sahip olmayan herkes izliyor. Kontrol merkezi boyut gösterir ve düpedüzleri alır.</p>
+<h3>Bağlantı kalitesi, kamera ve inaktivite</h3>
+<p>Kontrol merkezinde, son ölçülen yanıt süresini görebilirsiniz, ölçümler arasındaki düzgün bir değişiklik, kullanıcı verilerinin aktarıldığı önceki en yüksek seviyedeki kargo kuyruğu ve yerel olarak atlanan dil paketlerini atlayabilirsiniz. Misafir için, ölçümler ev sahibine yol gösterir. Zero, henüz değer olmadığını ilk ölçümden önce anlamına gelir.</p>
+<p>AFK yardımı aktifse, o zaman 45 AI&#x27;ya girmeden ikinciler. Hareket veya bir eylem size tekrar kontrol verir. Eğer iki kişi bir cihazdaysa, test oyun başınadır.</p>
+<p>Galeride, tur sırasında birlikte değiştirirsiniz <strong>Tab</strong> Genel olarak, ücretsiz kamera ve bireysel rakamlar arasında. <strong>Ok tuşları</strong> Ücretsiz kameraya geçin, <strong>Resim ↑</strong> ve <strong>Resim ↓</strong> zoomi değiştirin. Oyuncular için normal savaş düğmeleri aktif kalır.</p>
+<h3>Seçmeli ev değişimi</h3>
+<p>Bu işlev, güvenilir bir ağdaki doğrudan erişilebilir PC için tasarlanmıştır. Ev sahibi ve en azından bir misafir her birini etkinleştirir <strong>Y</strong>. Birkaç gönüllü durumunda, ilk uygun oyuncu yer seçilir. Oyun IP&#x27;yi ve hazırlanan parmak izlerini taşır TLS Mevcut şifreli oturum içinde sertifika. Özel anahtar yedek PC&#x27;de kalır.</p>
+<p>Beklenmeyen bir ev sahibi başarısızlığından sonra, grup ilk önce daha önceki evlere ulaşmaya çalışır. Eğer bu başarısız olursa, yedek PC yeni bir özel oda açar. Kalan bağlı PC&#x27;ler ön onaylanmış parmaklarla katılmaya çalışır. Devam eden düveler ve büyük ölçekli savaşlar, yedek ev sahibi son doğrulanmış savaş statüsü üzerinde alır. AI yetimli ev sahibi alanı oynar. Kalan konuklar önceden ayrı, kısa ömürlü yer anahtarlarını alırlar. Simülasyon, devralındıktan sonra geri dönüşleri bekler. Kayıp bir güncelleme küçük bir geri dönüşe neden olabilir. Klasik simülasyon transfer edilen durumu yeniden yapılandırır ve yeni bir tekrar tarih başlar. Rastgele diziler ve etki parçacıkları değişebilir. Yedek kişi gizli bir yuvarlak veri alır, bir kapak rolü de dahil. Değişim sadece güvenilir bir grupla düzenlenmiştir. Kişisel kariyer ve dosya profilleri transfer edilmez. Lobi, şifre ve yerel yerleri ihtiyaç olduğu gibi yeniden kurdu. Bilinçli bir oda kapatma ev sahibi bir değişikliği tetiklemiyor.</p>
+<p>Değiştirilen PC TCP-Porta - <code>47931</code> Diğer konuklara kullanılabilir ve erişilebilir olabilir. NAT, Bir Bağlantılı Ağ bağlantısı veya bir bağlantı Relay Değişimi engelleyebilirler. Ağın bir ayrılması durumunda, birkaç oda oluşturulabilir. Bu durumda, hangi odada oynamaya devam ettiğiniz bir araya bakın.</p>
+<h2>Set up headset</h2>
+<p>Açıkla açıkla <strong>O</strong> ayarlar. Aşağıda aşağıdan aşağıya tıklayın <strong>Headset</strong> Çıktı ve kayıt ekipmanları üzerinde. <strong>Windows Standart Standart</strong> İlgili sistem seçimi takip edin. <strong>F5</strong> Bu menüde, cihazı listelerini güncelle.</p>
+<p><img src="https://github.com/kruemmel-python/E-POST-CHAOS/raw/main/Dokumentation/images/headset.png" alt="Local mikrofon, tanınmış ses sinyali ve seviye göstergesi ile test" /></p>
+<table>
+<thead>
+<tr>
+<th>ayarlardaki düğme</th>
+<th>Fonksiyonlar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>K</strong></td>
+<td>Seçilen çıktı cihazı aracılığıyla iki test tones oynayın</td>
+</tr>
+<tr>
+<td><strong>T</strong></td>
+<td>Altı saniyeye kadar ses aktivasyonunu kontrol edin veya erkenden testin sonlanmasını sonlandırır</td>
+</tr>
+<tr>
+<td><strong>P</strong></td>
+<td>Tanınmış bölümlere yerel olarak dinleyin</td>
+</tr>
+<tr>
+<td><strong>Tab</strong></td>
+<td>Başlangıcı, oyun, etkiler ve stüdyo arasında geçiş</td>
+</tr>
+<tr>
+<td><strong>F2</strong></td>
+<td>Kaydet değişiklikleri</td>
+</tr>
+<tr>
+<td><strong>Esc</strong></td>
+<td>Yakın seçim veya değişiklikleri reddetme</td>
+</tr>
+</tbody>
+</table>
+<p>Test çevrimdışı çalışır. ayarlar sırasında, ses sohbet duraklarınız. Örnek hafızada kalır ve menü kapalı olduğunda silinir. Seçilmiş çıktı cihazı sesleri, müzik ve etkiler oynar. Kendi kayıtları da seçilmiş cihazda çalışır.</p>
+<h2>Odada Konuşun</h2>
+<p>Her oyuncu PC&#x27;nin ortak bir ses anahtarı vardır. mola sırasında, uzay kanalı aktif kalır. Büyük bir anlayış ayrı, opsiyonel bir ses kanalına sahiptir. Ev sahibi ses verilerini sağlar. Over Over <strong>F5 → L</strong> You choose with with you choose with with you choose with you choose with you <strong>← →</strong> Bir yer ve bir yerle uyum sağlar <strong>↑ ↓</strong> On adımdaki tek ses. <strong>T</strong> Uzay ve takım kanalı arasında alternatifler. Bir taraf takım kanalını kullandığında, ikisi de aynı takımda birbirlerini yalnızca kaza, ofis futbolu veya meslektaşı combo&#x27;da duyuyor. Bu takım oyunlarının dışında, ekip kanalı duraklar.</p>
+<table>
+<thead>
+<tr>
+<th>Kontroller</th>
+<th>Etkileri</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C</strong> veya <strong>LT</strong> Keeping up</td>
+<td>Standart atama ile konuşun. Mikrofonun yakınlarına gidelim.</td>
+</tr>
+<tr>
+<td><strong>5</strong> Online menüde</td>
+<td>Konuşma anahtarı ve otomatik ses aktivasyonu arasındaki geçiş</td>
+</tr>
+<tr>
+<td><strong>6</strong> Online menüde</td>
+<td>Hassasiyet düşük, orta veya yüksek</td>
+</tr>
+<tr>
+<td><strong>F9</strong></td>
+<td>Kendi PC&#x27;niz için ses sohbeti veya kapalı</td>
+</tr>
+<tr>
+<td><strong>F10</strong></td>
+<td>Ses hacmini dört aşamada değiştirin</td>
+</tr>
+<tr>
+<td>Online menüde başka bir yere tıklayın</td>
+<td>Mute veya bu sesi sizin için serbest bırakmak</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Auto / Microphone hazır</strong> Bu, PC&#x27;nizin sinyali yerel olarak kontrol ettiği anlamına gelir. <strong>DU SENDEST</strong> Mevcut bir iletim gösterir. Diğer sesler ve yüksek gürültüler de otomatiki tetikleyebilir. Pencereleri değiştirirken, kayıt durur. Geri döndüğünde, otomatik sistem tekrar aktif hale gelir. Odayı terk ettiğinde, oyun konuşma anahtarına döner.</p>
+<h2>Frequent problemleri</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Ne yardımcı oluyor yardımcı oluyor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uzay erişilebilir değil</td>
+<td>Oyun versiyonunu kontrol edin, adresi, kodu ve ücretsiz koltuklar. Devam eden savaşlara katılmak için, ev sahibi ilerlemeye izin vermelidir. <code>127.0.0.1</code> Aynı PC&#x27;de sadece örnekleri birbirine bağlar.</td>
+</tr>
+<tr>
+<td>Guest sadece izleyebilir</td>
+<td>İzleyiciler yerine bir oyuncu olarak değişim planına katılın ve ortak bir modu ortak bir modla paylaşın <strong>Enter</strong> Başlayın.</td>
+</tr>
+<tr>
+<td>Misafir PC&#x27;de, yanlış klavye tepki verir</td>
+<td>Yer numarasına bakılmaksızın, klavye için occupancy 1 Kullanımı.</td>
+</tr>
+<tr>
+<td>Microphone eksik</td>
+<td>Connect cihazı, ayarlarda <strong>F5</strong> Basın ve seçimi kontrol edin. Gerekirse Windows Mikrofon masaüstü uygulamaları için erişim kontrol edin.</td>
+</tr>
+<tr>
+<td>Dil nadiren veya çok sık sık tetikler</td>
+<td>Yerel teste başlayın. Düşük bir seste, gürültü müdahalesi durumunda daha düşük hassasiyeti arttırır.</td>
+</tr>
+<tr>
+<td>Bilinçli, sesler çamur</td>
+<td><strong>F9</strong>, Bası ve bireysel muting kontrol edin. <strong>M</strong> ve <strong>V</strong> Kontrol oyun tone ve kendi duyuruları ayrı ayrı.</td>
+</tr>
+</tbody>
+</table>
+<h2>Works Council</h2>
+<p>Tüm PC&#x27;lerin protokole ihtiyacı var 14 Ve yeni bir davet. The The TLS- ve parmak izi doğrulama kalır.
+Geçen hayatını akşam kim kaybeder, çünkül veya baş ziyareti, kendi düğmeleriyle tepki verebilir.
+Saldırı alkışladı. Özel, atlayın, inme şarj edin ve blok dört sabit kelimeyi seçin. Sol veya sağ, bir sonraki standart arena için sesi değiştirir.
+Kişi başına bir yanıt var 180 Oyun ve toplam olarak bir 65 Adımlar. Ev sahibi yeri, yuvarlak ve aksiyon numarasını kontrol eder.
+F3 Ya da Y sonunda bir öneri devralır. Araç sürekli bir pozisyonda olduğunda, her hareket, bir sonraki cepheye değişir.
+Enter Hemen intikam kalır. Onda <strong>O → Etkileri → Çalışma Konseyi</strong> Yerel olarak tepkileri bırakın.</p>
+<p>Paylaşılan yerel dosya burada oynayan insanlara uygulanır. Konuk cihazlar istatistikler için dosyaları, profiller veya ses kayıtları almaz.</p>
+<h2>Dil Stüdyosu</h2>
+<p>ayarlar menüsünde dördüncü sekme açılır <strong>Studio Studio Studio</strong> Mikrofon ve ses efektleri. Değişiklikler sonra uygulanacaktır <strong>F2</strong>. Anahtarlar ve ölçülen quiescent seviyesi depolanır. Otomatik ses aktivasyonunun kendisi hala oda başına bilinçli bir seçim gerektirir.</p>
+<ol>
+<li>Mikrofonunuzu seçin. Basın Basın <strong>A</strong> Ve oyun tipik arka plan seviyesini ölçtüğü ve duyarlılığı ayarlarken iki saniye sakin kalır.</li>
+<li>Gürültü azaltımı, yankı azaltımı ve otomatik mikrofon hacmine ihtiyaç olduğu gibi dön. yankı azaltım mikrofonu son zamanlarda oynadığı seslerle eşleştirir. Yüksek sesleniciler için, güçlü yenidenberasyon veya gecikmiş cihazlar için, bir baş set önerilir.</li>
+<li>Select Select Select Select <strong>Normal Normal</strong>, <strong>Robotik Robot</strong>, <strong>Helium</strong>, <strong>Dev Dev Dev</strong> veya <strong>Office ekipman ekipmanı</strong>. <strong>T</strong> Yerel dil provası başlar, <strong>P</strong> Seçilen etkilerle oynar.</li>
+<li>Talep üzerine uzaysal oyun gerisi etkinleştirin. kulaklıklar ile, mesafe, yükseklik ve görüş yönü hem kulaklarda hem de timbre&#x27;yi değiştirir. Konum için, oyun sahnede rakamların pozisyonları kullanır. Konuşma balonları rakamlar üzerinde aktif sesler işaret ediyor.</li>
+</ol>
+<p>Kontrol merkezindeki değişiklikler <strong>C</strong> Mevcut ses kanalları arasında. The The <strong>Grup kanalı</strong> Ev sahibi tarafından atamayı gerektirir. Grup kanalını seçen aynı grubun üyeleri oy alacak. Ev sahibi dağıtım için ses verilerini gerçekleştirir. Canlı duyurular için, ev sahibi olabilir <strong>Şirketi radyo</strong> Seçim. Oyuncuya grubun bakılmaksızın ulaşır. Bireysel muting etkili kalır.</p>
+<p>With With <strong>F5 → D → C</strong> Ayrıca ulaşabilirsin <strong>viskiler</strong>. Konuştuğunuzda, uzay kanalında sadece oyuncular veya fısılda modunda sizi en çok duyacak 260 piksel mesafe. Kampüste ve turda, her ikisi de aynı alanda olmalıdır. Savaşta, rakam pozisyonları sayılıyor. Başkalarının normal sesini duymaya devam edersiniz. Ev sahibi işlemi alır ve dağıtır. Uzaktan kontrol, bir gizlilik koruması değildir. Uzaylı üreme, yön ve seviyeleri değişir ve bazı alanlarda kısa bir yeniden hayal kırıklığı duyduğunuz.</p>
+<p>Onda <strong>Grandstand</strong> Dil başlangıçta kapanıyor. Sadece ev sahibi tarafından serbest bırakıldıktan sonra <strong>A</strong> İzleyiciler bağımsız olarak da olabilir <strong>C</strong> Kontrol merkezinde, aynı fikirde. In <strong>F5 → D → V → U</strong> Bu yüzden ok anahtarlarıyla bir ses seçin. <strong>S</strong> Onları yok et, <strong>−</strong> ve <strong>+</strong> Onların hacmini değiştirir. Oyuncular ve seyirciler birbirlerini duymuyorlar.</p>
+<h3>Ses komutları kafa setleriyle</h3>
+<p>With With <strong>F5 → D → V → Y</strong> Mevcut oturum için komutları açın veya bırakın. Oyun sadece yerel olarak zaten mikrofon bloklarını analiz eder. <strong>Yani kanaldaki diğer insanlar da emirlerinizi duyacak.</strong> Ses anahtarını veya otomatik ses aktivasyonunu kullanabilirsiniz. Komutandan sonra kısa bir mola verin. Önlem uygun bir yüklü Windows-Speech tanıma. Arka plan gürültüsü ve ses sonucu etkileyebilir.</p>
+<table>
+<thead>
+<tr>
+<th>Mikrofona yemin et</th>
+<th>Etkileri</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Post ready / Post waiting</td>
+<td>Değişim planında misafir olarak onaylayın veya istekli geri çekilme</td>
+</tr>
+<tr>
+<td>Post Yüksek Lisans / Post sessiz</td>
+<td>10 puan puanı ile değişim oyları</td>
+</tr>
+<tr>
+<td>Post mute</td>
+<td>Ses sohbetini bırakın. With With F9 Yeniden dengeleme</td>
+</tr>
+<tr>
+<td>Postal Subtitles</td>
+<td>Anahtar Yerel Canlı Alt Başlıkları</td>
+</tr>
+</tbody>
+</table>
+<p>Terazi baskı aynı zamanda son ses çıkışıyla zaman alıcı gelen sinyalleri karşılaştırır. Gürültü filtresi, konuşma durakları sırasında fan gürültülerini yavaşça değiştirmeye adapte olabilir. Bir baş set geri bildirim azaltır.</p>
+<h3>Yerel canlı alt başlıklar ve sesboard</h3>
+<ul>
+<li><strong>F5 → D → V → X</strong> Anahtarlar Windows-Şu anki odada ses sohbetini almak için bir çalışma işlevi veya dışarıda. Savaştaki metni görmek için online menüyü kapatın. Gereklilik yerel olarak kurulmuş, işlevsel bir durumdur Windows Konuşma dilinde konuşma tanıma modülü.</li>
+<li>Oyun sadece çoktan serbest bırakıldı, hayal edilemez sesler ve hafızada yerel konuşma tanımaya kısa bölümlere geçer. Bir mikrofon açmayın, bir ses dosyası yazmıyor ve bir kopyasını göndermez. Sesin görüntülerini kırın. İşlev aynı anda bir ses çıkarır ve süperpozisyon, konuşma durakları veya ses efektlerinde kesinti veya yanlış geçişler yapabilir.</li>
+<li>With With <strong>1</strong> tom için <strong>4</strong> Oyun ağında yerel mola gong, yazıcı jam, hatırla ve akşam iş duyuyorsunuz. Hacim, duyuru hacmine bağlıdır. Dört sinyal ağa girmiyor.</li>
+</ul>
+<h3>Kendi ses kayıtları</h3>
+<p>Im <strong>Studio Studio Studio</strong> You choose with with you choose with with you choose with you choose with you <strong>1</strong> tom için <strong>4</strong> Bir tetikleyici. Mevcut koltuklar Matchstart, ilk K. O., Dahili ve Zafer.</p>
+<ol>
+<li>Basın Basın <strong>T</strong> Ve mikrofonla konuşun. Yenilendi <strong>T</strong> Örnek bitirmek. <strong>P</strong> Oyun dışarı.</li>
+<li>With With <strong>F3</strong> Tanınmış örneği yerel olarak WAV dosyası olarak kurtarın. Yazıyı ikinci bir baskı ile onaylayın. Bu eylem aynı zamanda terk edilmek üzere de devam ediyor <strong>Esc</strong> Etkili.</li>
+<li><strong>H</strong> Depolama kaydı oynar. <strong>V</strong> Seçilen tetikleyicileri aktive eder veya devre dışı bırakır. <strong>Taslak Tasla Taslağı</strong> İkinci bir onay dosyayı silecektir.</li>
+<li>Otomatik bir duyuru sadece yerel olarak oynanır. Seçilen kaydı oyunculara açıkça göndermek için, kontrol merkezinde ev sahibi olarak seçin <strong>C</strong> Şirket radyosu. Açıkla açıkla <strong>V</strong> Oyun ağı ve birlikte gönder <strong>F</strong>. Yenilendi <strong>F</strong> İletimi durdur.</li>
+</ol>
+<p>Dosya dosyaları <code>Durchsage-1.wav</code> tom için <code>Durchsage-4.wav</code> Yerel profilin yanındadır. Altı saniyenin maksimum süresi, 16 kHz, Ama, mono, 16-Bit PCM. Bir tetikleyicinin kaldırılması, kayıtlarını silmiyor. Sadece bir payınız olan kayıtları transfer kayıtları.</p>
+<h2>Public Register Kayıt</h2>
+<p>Bir grup kendi dizilerini kullanıcı hesabı olmadan çalıştırabilir. Başlangıç Start <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Online/Verzeichnis.py">Verzeichnis.py</a> with with Python 3.11 veya yeni. Varsayılan olarak, hizmet yalnızca kendi PC&#x27;nizde erişilebilir.</p>
+<pre><code class="language-powershell">python Online/Verzeichnis.py --bind 0.0.0.0
+</code></pre>
+<p>Servis kullanımları kullanır UDP-Porta - <code>47934</code>. Sadece dış erişilebilirliği istiyorsanız, hizmeti uygun sunucu IP ve kendi ağ yönetimi aracılığıyla sağlayın. Oyunda, her PC&#x27;nin altında <strong>F5 → D → R</strong> Daha önce kopyalananlar IPv4 Liste. Ev sahibi odasının altına verdiği gibi <strong>F5 → L → P</strong> Ücretsiz ve doğrulandı <strong>D → U</strong> Ek yayın. Ekran son güncellemeden birkaç saniye sonra sona erer.</p>
+<p>Tarayıcıda <strong>F5 → L</strong> Beş dijitali gösterir <strong>Kısa kod</strong> Bir yayınlanmış oda. Tarayıcıda kısa kodu ve basını kopyalayın <strong>K</strong>, Girişi seçmek için. Tekrarlanan kodların da IP ile karşılaştırın. Kısa kod halka açıktır. Parmak doğrulamasını veya ek bir şifreyi değiştirmez.</p>
+<p>Listeye devam edilecek 32 Bir kaynak IP, kısa kod, mod, arena, ücretsiz yer ve şifre statüsü ile ilgili. UDP-Advertisements, antaled. Bu nedenle, bağımsız bir kanal aracılığıyla katılmadan önce parmak izi kontrol edin. Kılavuz, uzaysal adresler sunar. Gerçek bağlantı için, ev sahibi ulaşılamaz olmalıdır. Özellik Relay-Bridge daha fazla aşağı doğrudan erişilebilirlik olmadan bağlantılar için tasarlanmıştır.</p>
+<h2>Özel oyun sunucusu altında Windows ve Linux</h2>
+<p>With With <code>python Online/Serververwaltung.py</code> Yerel sunucu yönetimi açın Python Ve Tk. Mode, Arena ve AI isimlerini temel alarak seçin. <strong>Başlangıç Start</strong> İlk başta, sadece kendi PC&#x27;nize bağlanır. LAN oyunları için, yerel kıyafetleri giyiyorsunuz IPv4 Ağ kartının. Sadece daveti özel olarak geç. Oyuncu listesinden tek bir yer kesebilir veya kesebilirsiniz. Değişiklikler bu bağlantının sonuna kadar geçerlidir. Sürekli modrasyon, şifre koruma ve mevsimsel sınıflandırma komut hattı aracılığıyla kurulur.</p>
+<p>Seçmeli sunucular ile birlikte çalışıyor Python 3.11 veya daha sonra, komut satırı programı OpenSSL Ve uygun yerli x64- OyununCorner. Sunucu programları açık oyun pencereleri değil. Onda Windows Anaksanat denir <code>Online/EPostServer.dll</code>, Aşağıda, aşağıda Linux <code>Online/libepostserver.so</code>. Simülasyon aynı dövüş ve modu oyunu olarak kullanır. The The Linux Paketde gerekli olan kütüphane x86-64 ve glibc 2.38. Ubuntu ile test edildi 24.04.1 WSL altında. Tüm kaynak kodundan, ilgili hedef sistemi ile bir araya gelerek temeli kullanabilirsiniz C++20- GCC&#x27;yi kendi başına inşa etme konusunda yetersiz. İlk komutu sadece kendi inşanız için kullanın. Sağlanan uygun kütüphane ile ikinci komut yeterlidir.</p>
+<pre><code class="language-powershell">python Online/Serverbau.py
+python Online/Server.py --minimum 2 --wartezeit 12 --bereit
+</code></pre>
+<p>Onda Linux Okunma Python-Komman sık sık <code>python3</code>. İlk başlangıç yerel olarak erişilebilir. Program geçici bir sertifika oluşturur ve özel daveti özel daveti yazar <code>Einladung.txt</code>. Mevcut bir davet yazmaz ve düzenli olarak terk edildiğinde dosyasını kaldırır. Sadece bu dosyayı katılımcılara geç ve oyundan sonra geride kalan herhangi bir kopyaları sil. Sertifika yedi gün boyunca geçerlidir. Daha uzun kullanım için yeni bir odaya başlayın.</p>
+<p>Örneğin LAN&#x27;daki bir grup için, bu sunucuya atanan belirli bir IP seçebilirsiniz. Kendin Kullanımını Kullanın IPv4 ve yerel olarak korunan bir şifre dosyası.</p>
+<pre><code class="language-powershell">python Online/Server.py --bind 192.168.10.25 --lan --passwort Raum.txt --modus 2 --arena 7 --teams BAB --gruppen 121 --tribuene
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parametreler</th>
+<th>Significance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--bind</code>, <code>--adresse</code></td>
+<td>Yerel bağlantı adresi ve isteğe bağlı olarak farklı erişilebilir IPv4 Davette. In case of In case of <code>0.0.0.0</code> Hedef adresi gereklidir.</td>
+</tr>
+<tr>
+<td><code>--minimum</code>, <code>--wartezeit</code>, <code>--bereit</code></td>
+<td>Klasik odada veya sekize kadar üç aktif konuk <code>--acht</code>, 2 tom için 120 Bekleme ve tüm oyuncuların hazırlığını talep etmeye karar verir.</td>
+</tr>
+<tr>
+<td><code>--modus</code>, <code>--arena</code>, <code>--ki</code></td>
+<td>Mode of Mode of 0 tom için 99, Arena of 0 tom için 99 ve AI seviyesi 0 tom için 19.</td>
+</tr>
+<tr>
+<td><code>--leben</code>, <code>--sekunden</code></td>
+<td>1 tom için 9 Yaşam ve Yaşam 30 tom için 180 İkincisi, mod bu kuralları kullanıyor olduğu sürece.</td>
+</tr>
+<tr>
+<td><code>--teams</code>, <code>--gruppen</code></td>
+<td>P2 için P4 veya P4 ile ilgili veriler <code>--acht</code> P1 için P8 için. A, B veya eksi takım için ve 0 tom için 3 Grup için. 0 Bir grup anlamına gelmez.</td>
+</tr>
+<tr>
+<td><code>--lan</code>, <code>--verzeichnis</code></td>
+<td>Belirtilen belirtilen yerel ekran veya yayın IPv4. Kamusal olarak listelenen odalar özel bir oda kodu olmadan katılmanıza izin verir. yapılandırılmış bir şifre hala gereklidir.</td>
+</tr>
+<tr>
+<td><code>--region</code></td>
+<td>Karakteristik sayılar 0 tom için 6. 0 Her şey için duruyor, 1 Avrupa için, 2 Kuzey Amerika için, 3 Güney Amerika için, 4 Asya için, 5 Asya ve Asya için 6 Afrika için.</td>
+</tr>
+<tr>
+<td><code>--turnier</code></td>
+<td>Bir şirket fincanı başlatın 4, 8, 16, 32 veya 64 Yerler.</td>
+</tr>
+<tr>
+<td><code>--nachruecken</code></td>
+<td>AI ile ücretsiz yerleri doldurun ve normal bir oyunda bir tur sırasında ilerlemeye izin verin.</td>
+</tr>
+<tr>
+<td><code>--rangliste</code>, <code>--saison</code></td>
+<td>Puanlama dosyasına ve opsiyonel sezon adı yukarı ton 20 ASCII mektupları, sayılar, eksi veya alt işaret.</td>
+</tr>
+<tr>
+<td><code>--acht</code></td>
+<td>Oyun ağı, modu için sekiz eş zamanlı koltuklarla etkinleştirin 0, 1, 2, 3, 46, 49, 60 veya 79.</td>
+</tr>
+<tr>
+<td><code>--zuschauer</code></td>
+<td>seyirci koltuklarının sayısı 0 tom için 24. Standart 24.</td>
+</tr>
+<tr>
+<td><code>--moderation</code></td>
+<td>Bir yol için UTF-8- Mevcut kilitler ve çamur devreleri ile Dosya.</td>
+</tr>
+<tr>
+<td><code>--tribuene</code></td>
+<td>Ayrı ses kanalına izin verin 24 Spekatörler.</td>
+</tr>
+<tr>
+<td><code>--einladung</code>, <code>--passwort</code></td>
+<td>Davet için kendi varış yolu ve opsiyonel olarak ek şifre ile bir dosya.</td>
+</tr>
+</tbody>
+</table>
+<p>Özel sunucunun klasik modunda, AI P1 devraldı. Misafir PCs P2&#x27;yi P4&#x27;e kullanıyor. Sunucu koşullar ulaştıktan sonra başlar, kesin olarak seçilmiş ve sonucun ardından tekrar değişim planını açarsa koordineli arenayı alır. Şirket kupası otomatik turnuva planını kullanır. Sunucu yerel bir profil kurulu veya oyuncu arayüzüne sahip değildir. Ev sahibi bir değişiklik için bir düzenleme yoktur.</p>
+<p>With With <code>python Online/Servertest.py</code> modları kontrol edin, dizi, TLS, Şifre koruması ve yeniden bağlantı. Onda Windows Ayrıca ekebilirsiniz <code>--spiel .\EPostChaos.exe</code> Oyun müşterisini özel sunucuya bağlamanın belirtilmesi.</p>
+<h3>Turnuva ve sezon operatör olarak</h3>
+<p>Sekiz dakikalık bir ağaçla yerel bir test örneği, hazır ve kendi mevsimdir</p>
+<pre><code class="language-powershell">python Online/Server.py --turnier 8 --minimum 2 --bereit --rangliste Wertung.json --saison Winter-2026 --region 1
+</code></pre>
+<p>Turnuva planı kullanılır 4, 8, 16, 32 veya 64 Katılımcılar, düellolar diğerinden sonra bir tane gerçekleşir. Turnuva programı ve aynı anda büyük savaş ayrı işletim modları.</p>
+<p>Sekiz aktif PC ve ayrı stand ile bir takım savaşı için, bu sunucuya başlayabilirsiniz. O, sekiz onay için tüm bekliyor <strong>A</strong> Onda <strong>F5 → D → V</strong>.</p>
+<pre><code class="language-powershell">python Online/Server.py --acht --modus 2 --minimum 8 --bereit --teams ABABABAB --zuschauer 24 --tribuene
+</code></pre>
+<p>moderasyon için, yerel bir dosya oluşturabilir ve ile <code>--moderation Moderation.txt</code> İsmini kanıtlayın. Bir çizgi gibi <code>mute 192.168.10.17</code> Sesin gönderilmesini durdurun. <code>ban 192.168.10.19</code> Belirtilen ifadenin tüm bileşikleri ayrıyor IPv4 Yeni kaydı bloke edin. Yorumlar start with with <code>#</code>. Run server her iki saniyede bir değişiklik göstermektedir. Dosyadan çıkarmanın bir kuralını kaldır. Başarısız değişiklikler durumunda, son geçerli kurallar uygulamaya devam eder. Hakkında yaygın Relay veya paylaşılan bir İnternet erişimi aynı IP&#x27;ye sahip olabilir.</p>
+<p>Sıralama sunucusu, seçilen yerel veri rehberi için yaz hakları gerektirir. İlk başlangıçta, sonuncu ile dosyanın yanında rastgele bir anahtar yer tutar <code>.key</code> Bir. Veri ve anahtarları üçüncü taraf erişimden koruyun ve birlikte güvende olun. Sadece tek bir çalışan örneği olan bir sıralama dosyasını kullanın. Veriler değiştirilirse veya yanlış anahtar değişirse, sunucu durur. Bu durumda, aynı güvenilir yedeklemeden her iki dosyayı geri yükleyin. Yeni bir sezon farklı bir isim ile başlar <code>--saison</code>. Eğer isim belirtilmese, sunucu başlangıçta yıl ve ay kullanır.</p>
+<p>Şifreler, erişim dosyaları, oyuncu davetleri, sıralama ve anahtarlar kaynak kodu ve oyun paketleri dışında kendi özel veri setlerine ait. Puan dosyası profil isimleri ve türevren oyun tanımaları içerir. Daha önce, intrinsically geçerli güvenlik standı bir operatör tarafından yeniden yüklenebilir. Dürüstlük koruması bu tür sıfırlamaları engellemez.</p>
+<h2>Seçmeli Seçmeli Relay Özel gruplar için</h2>
+<p>The The <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Online/Relay.py">Mediation</a> ayrı başlatılan bir başlatılmış Python-Program. Bu ihtiyaçlara ihtiyacı var Python 3.11 veya yeni TLS 1.3 Ek paketler yok. Merkezi bir hizmet yoktur. Bir grup üyesi için çalışır <strong>Bir oda</strong> Geçerli olan bir sunucu TLS-Certificate and private key. Ev sahibi PC ve misafir PC&#x27;ler oradan bağlantıya girer. Ev sahibinin parmak izi ile oyun bağlantısı tünelde muhafaza edilir.</p>
+<ol>
+<li>
+<p>Korumalı bir dizide sunucuda yeni erişimler oluşturun ve hizmete başlayın. Bağlayıcı adresi sunucuyu eşleştirmelidir. derinlemesine izin verin TCP port üzerinde <code>47933</code> Sadece grubunuz için. Olmadan <code>--bind</code> Programı sadece yerel olarak dinleyin.</p>
+<pre><code class="language-powershell">python Online/Relay.py zugang Raum
+python Online/Relay.py dienst Raum fullchain.pem privkey.pem --bind 0.0.0.0
+</code></pre>
+</li>
+<li>
+<p>Gizlilik olarak ev sahibini yalnızca gönderir <code>Host.txt</code>, Sadece konuklar <code>Gast.txt</code>. Özel sertifika anahtarı sunucuda kalır. Sertifikayı yerine eşleşen sunucu adını kullanın <code>relay.example.org</code>. Özel bir sertifikasyon gövdesi ile, aynı zamanda da yapabilirsiniz <code>--ca ca.pem</code> Bir.</p>
+</li>
+<li>
+<p>Ev sahibi köprüyü başlatır ve oyunda oyuna açılır <strong>F5 → H</strong> Özel bir oda. <strong>K</strong> Bir hedefle özel bir davet kopyalar <code>127.0.0.1</code> Ve ev sahibinin parmak izi. Sadece konuklarla paylaşın.</p>
+<pre><code class="language-powershell">python Online/Relay.py host relay.example.org Host.txt
+</code></pre>
+</li>
+<li>
+<p>Her misafir PC&#x27;de olması gerekir TCP-Porta - <code>47931</code> Yerel olarak özgür. Misafir köprüye başlayın, koşmaya ve oyuna katılmasına izin verin <strong>F5 → Strg + V → Enter</strong> (Yakahada) Relay- Davetiye.</p>
+<pre><code class="language-powershell">python Online/Relay.py gast relay.example.org Gast.txt
+</code></pre>
+</li>
+<li>
+<p>Turdan sonra köprüleri ve hizmeti bitireceksiniz <strong>Strg + C</strong>. Kaynak kodu dışındaki erişim dosyalarını tutun, bulut klasörleri ve sürüm paketleri. Yeni bir grup için yeni bir hizmet taze erişim dosyaları ile başlayın. Eğer uzlaşmalı bir dosya mevcutsa, hizmet derhal sona erecek.</p>
+</li>
+</ol>
+<p>Çiftleri maksimuma doğru 31 Ev sahibinin yerel oyununun misafir bağlantıları. Operatör ağ adreslerini, zaman ve veri hacmini görür. Ev sahibinde, tüm medyalı konuklar aynı yerel adresin altında görünürler. Bu nedenle bir IP kilit, bu köprü aracılığıyla herkesi ayırabilir. LAN araması ileri sürülmüyor.</p>
+<p>Bir geliştirme PC&#x27;sinde yerel test için OpenSSL ve Python Bir hizmet olarak hizmet <code>python Online/Relaytest.py</code>. With With <code>--spiel .\EPostChaos.exe</code> Ayrıca, bütünleşik oyun süreçleri köprünün üzerinde çalışır. Sadece geri dönüş adresleri kullanılır.</p>
+</article>
+<a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a></main></body></html>

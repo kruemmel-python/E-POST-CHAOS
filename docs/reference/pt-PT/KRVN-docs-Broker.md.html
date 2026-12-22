@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-PT" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Próprio KRVN-Broker operação · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=pt-PT">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=pt-PT#d4">← Guia de desenvolvimento</a><a href="../../index.html?lang=pt-PT">Manual do jogo</a></nav>
+<select id="lang" aria-label="Idioma"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" selected>Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Português (Portugal) · Tradução automática · <a href="../KRVN-docs-Broker.md.html" lang="de">Deutsch</a></small><article><h1>Próprio KRVN-Broker operação</h1>
+<p>O operador necessita do seu próprio endereço acessível e de um certificado válido com o endereço adequado DNS-Nomes ou IP apropriados no nome alternativo do assunto. O serviço funciona no contexto do usuário. A KR A aplicação e o núcleo da rede pertencem ao mesmo directório. Nenhuma chave privada pertence ao pacote de programas.</p>
+<h2>Iniciar</h2>
+<p>Ligado Windows are <code>KrvnBroker.exe</code> e <code>KrvnBrokerCore.dll</code> Juntos. Para um ensaio local com um certificado de ensaio preparado para 127.0.0.1 e separadamente familiar AC:</p>
+<pre><code class="language-powershell">.\KrvnBroker.exe -listen 127.0.0.1:47935 -cert .\cert.pem -key .\key.pem -limit 8 -ttl 2h
+</code></pre>
+<p>Ligado Linux estão incluídos <code>KrvnBroker</code> e <code>libkrvnbroker.so</code> Juntos. Este exemplo liga todos IPv4 interfaces. Requer o seu próprio certificado e um serviço autorizado pelo operador.</p>
+<pre><code class="language-sh">./KrvnBroker -listen 0.0.0.0:47935 -udp 0.0.0.0:47935 -cert /etc/krvn/fullchain.pem -key /etc/krvn/privkey.pem -limit 32 -ttl 2h
+</code></pre>
+<p>Um início bem- sucedido relata os endereços realmente vinculados com READY. Quando conectado ao porto 0 Atribui ao sistema operacional uma porta livre. Como endereço de corretor no cliente, use sempre o nome certificado específico com o TCP- Porto. Um card selvagem como 0.0.0.0 Não é um convite. Uma nova instalação não inicia automaticamente um serviço público.</p>
+<table>
+<thead>
+<tr>
+<th>Opção</th>
+<th>Efeitos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-listen</code></td>
+<td>TCP em vez de TLS controlo e TLS-Relay, por padrão :47935</td>
+</tr>
+<tr>
+<td><code>-udp</code></td>
+<td>O padrão é o mesmo endereço local e número da porta. <code>off</code> Desactivado UDP</td>
+</tr>
+<tr>
+<td><code>-cert</code>, <code>-key</code></td>
+<td>Cadeia pública de certificados e chave privada correspondente em arquivos PEM separados</td>
+</tr>
+<tr>
+<td><code>-limit</code></td>
+<td>2 para 32 Participantes, incluindo anfitriões, podem ser ainda mais limitados pela sala</td>
+</tr>
+<tr>
+<td><code>-ttl</code></td>
+<td>1 segundo a 24 Horas desde a criação do quarto, incluindo jogos ativos</td>
+</tr>
+</tbody>
+</table>
+<p>TCP e UDP Ser acessíveis na localização do operador, desde que ambos sejam utilizados. O software não cria regras de firewall. Para outro TCP- Número do porto aproximadamente 443 O operador deve fornecer um ponto de avaliação livre e autorizado. A mediação não é um serviço HTTP. Um proxy web comum não entende os quadros binários. Um puro TCP-Mode leva mais conexões de saída dos jogadores. Não garante que as redes restritivas permitam o protocolo.</p>
+<h2>Funcionamento e actualização</h2>
+<ol>
+<li>Use sua própria conta com cadeia de certificados e direitos de leitura de chaves. Limitar o ficheiro da chave ao contexto operacional. Distribua apenas material público da CA para clientes de teste explicitamente configurados.</li>
+<li>Verificar separadamente a acessibilidade de TCP e UDP através de conexões verdadeiramente independentes. Ativar Apenas Relay Antes de criar ou juntar-se, se o outro lado não for autorizado a experimentar candidatos. Os endereços que já foram revelados não podem ser retomados.</li>
+<li>Monitore o tempo de execução, memória e largura de banda do processo. Os limites fixos e as notícias estão em <a href="KRVN-docs-Transport.md.html">Transport.md</a>. A mensagem de stop conta o mediado TCP-Use bytes de ambas as direções sem externa TLS- e bytes de controlo.</li>
+<li>Informe os usuários antes da manutenção e aguarde o fim regular do jogo, se possível. Terminar o serviço de primeiro plano com Strg+C ou inferior Linux com SIGTERM. O núcleo fecha os ouvintes e as sessões, esperando os trabalhadores. Não há um estado persistente de espaço.</li>
+<li>Para uma atualização, sempre substitua o iniciador e o núcleo de rede juntos. Certificados de leitura Broker no início. Após a renovação, verifique a verificação do nome do host e um convite completo para teste. Para um retorno, inicie a versão anterior do programa juntamente com seu núcleo. Após cada reinicialização, novos quartos e convites são necessários.</li>
+</ol>
+<p>O teste de função local não substitui um teste de campo na Internet. Não publicar logs com dados de acesso ou convites completos. Gerenciar o público DNS-Atribuição, termo certificado e terminais externos em si.</p>
+</article>
+<a href="../../developer.html?lang=pt-PT#d4">← Guia de desenvolvimento</a></main></body></html>

@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多人和语音聊天 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=zh-CN">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a><a href="../../index.html?lang=zh-CN">游戏指南</a></nav>
+<select id="lang" aria-label="语言"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" selected>简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>简体中文 · 机器翻译 · <a href="../Dokumentation-Mehrspieler.md.html" lang="de">Deutsch</a></small><article><p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/README.md">回到 \ \ \ E-POST CHAOS</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Spielanleitung.pdf">游戏手册</a></p>
+<h1>多人和语音聊天</h1>
+<p>两个人可以共享一键盘. 对于一回合的四分,可以连接到额外的游戏板,也可以通过网络连接到最多再有三台PC. 轮班计划可提供四个名额. 游戏网络为最多8个活跃玩家PC提供8个规则变体. 最高 24 其他PC可以观看.</p>
+<h2>在个人电脑上</h2>
+<ol>
+<li>从班级计划中选择 <strong>←</strong> 财务报告和已审计财务报表 <strong>→</strong> 只有一个地方出去。</li>
+<li>压力 <strong>航天器</strong>, 直到想要的装置 <strong>计算机</strong> 或 减 减 <strong>货物税</strong> 出现。 用鼠标,您可以使用设备名称旁边的箭头.</li>
+<li>选择方式 <strong>↑</strong> 财务报告和已审计财务报表 <strong>↓</strong> 角色或点击她的肖像。</li>
+<li>打开方式 <strong>F2</strong> 游戏规则。 <strong>Enter</strong> 带你回到轮班计划。 来来来来来 <strong>Enter</strong> 圆起相相相.</li>
+</ol>
+<p><img src="https://github.com/kruemmel-python/E-POST-CHAOS/raw/main/Dokumentation/images/schichtplan.png" alt="键盘1上的Ralf的换行计划,Torsten作为计算机对手和两个免费座位" /></p>
+<p>和老板做一场普通的比赛,你选 <strong>头面访问</strong>. 显示 <strong>层决斗</strong> P1和P3属于一起,以及P2和P4。</p>
+<h3>调整按钮</h3>
+<p>打开方式 <strong>F12</strong> 轮班计划中的关键任务或休班时的任务。 选择一个字段并按下想要的按钮。 双人入住时,动作会交换钥匙. 两个键盘槽都有自己的战斗键. 所有游戏板都分担任务。 棒棒和控球十字架仍然被牢牢地占领. 菜单和训练的缩写是保留下来的。</p>
+<p><strong>F2</strong> 商店。 <strong>草案</strong> 装入标准密钥确认。 <strong>Esc</strong> 取消当前输入或丢弃草稿。 与 <strong>F1</strong> 你看到了保存的战斗钥匙。</p>
+<h2>超过几台个人电脑</h2>
+<blockquote>
+<p>[!IMPORTANT]
+TLS 1.3 保护空间代码,游戏和语音的连接设置和传输. 主机处理所有的声音. 使用可信赖的局域网或共享的私人VPN. 只能和你的同伴分享地址和房间代码</p>
+</blockquote>
+<p>所有个人电脑都必须有游戏版本 1.5.3 带协议 14 使用时。 本地电影文件来源 1.0.0, 1.1.0, 1.2.0, 1.3.0 财务报告和已审计财务报表 1.4.0 仍然可以在重播工作室读取。 主持人需要一位客人可以联系 IPv4 地址和地址 TCP- 端口( 端口) <code>47931</code>. 游戏不打开路由器股份,也不改变防火墙规则.</p>
+<h3>身为东道主</h3>
+<ol>
+<li>将预定的宾客座椅P2改为P4 <strong>货物税</strong> 或 减 减 <strong>计算机</strong>.</li>
+<li>打开方式 <strong>F5</strong> 在线菜单和按键 <strong>H</strong>. 如果有好几个 IPv4- 女演员们选择共同网络的</li>
+<li>和... 你选择地址 <strong>C</strong> 复制邀请,包括目的地、端口、代码和SHA-256- 指纹 保密共享, 然后从剪贴板上删除 。 带回 <strong>Esc</strong> 回到轮班计划 房间仍然开放。</li>
+<li>等所有宾客都选择了自己的身相. 实体为 <strong>F2</strong> 设定规则,并在换班计划中开始游戏 <strong>Enter</strong>.</li>
+</ol>
+<h3>做客时</h3>
+<ol>
+<li>打开 <strong>F5</strong> 并秘密地发出邀请 <strong>Strg + V</strong> 一个 那就检查一下标志 IPv4 压力 Enter. 有了新房间,你需要一个新的邀请函。</li>
+<li>或者,请按 <strong>B</strong>,给他们 IPv4 和空间代码,每个代码均带有 Enter 一个 比较所有 64 与主机通过一个独立的通道显示显示指纹的字符 。 只有在完全遵守的情况下 <strong>J</strong> 确定,否则 Esc. 5次失败后,房间会进一步堵住登记,直到最古老的尝试 30 几秒钟前。</li>
+<li>选择画像上或画上的照片 <strong>↑</strong> 财务报告和已审计财务报表 <strong>↓</strong>. 也是P2,P3或P4上你个人电脑用的 <strong>键盘 1</strong> 或 减 减 <strong>游戏板 1</strong>.</li>
+</ol>
+<h3>一起在房间里</h3>
+<p>与 <strong>F5</strong> 你可以在线菜单。 完毕 <strong>L</strong> 或 时间 <strong>航天器</strong> 在加入前打开服务器浏览器,然后打开房间概览. <strong>Esc</strong> 每一个案子都要带飞机回来</p>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>就是这样</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本地和远方玩家混合</td>
+<td>先为主机指定额外的键盘或游戏板. 来宾只担任P2至P4的免费或AI席位. 每位客人PC上,都会有一个人演奏.</td>
+</tr>
+<tr>
+<td>建立私人空间</td>
+<td><strong>H</strong> 私下开始主持人。 仅与您的团体分享邀请 。</td>
+</tr>
+<tr>
+<td>识别局域网房间</td>
+<td>作为轮班计划的东道主 <strong>F5 → L → P</strong> 和警告 <strong>P</strong> 证实。 再来 <strong>P</strong> 关闭免费访问。 已经连接的电脑仍然留在房间里。</td>
+</tr>
+<tr>
+<td>搜索局域网</td>
+<td><strong>F5 → L</strong>,与 <strong>↑ ↓</strong> 选择, <strong>Enter</strong> 按下并比较指纹与主机.</td>
+</tr>
+<tr>
+<td>救救你的朋友们</td>
+<td><strong>F</strong> 保存选中的 IPv4- 住持们 浏览器中接管 <strong>N</strong> 剪贴板上的短昵称 。 <strong>Tab</strong> 局域网和朋友之间的候补 <strong>草案</strong> 移除一个最爱 。</td>
+</tr>
+<tr>
+<td>观看</td>
+<td>加入前须提交 <strong>Z</strong> 将“观望”放在一边。 24 画廊内的位置即使在满地时仍然保持自由. 外公观出游戏和空间概况. 战斗投入和投票被关闭。 语言只有在释放和自己同意后才能使用。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>释放很重要</strong> 局域网房间发送换班计划 UDP- 端口( 端口) <code>47932</code> 本地显示器, 模式、 竞技场和免费的玩家座位。 显示中既无代码,也无指纹. 在释放期间 <strong>任何有网络访问主机的人</strong> 加入时没有房间密码 额外密码仍然有效。 仅在熟悉的网络上使用此选项 。 在纯局域网搜索中,浏览器被动地听取. 只有在输入了切换地址后,它才会向此目录发送搜索查询. 在独立的WLAN,来宾网络和许多VPN中,自动搜索可能行不通. 在这种情况下,私人邀请会有所帮助。</p>
+<p>最高 20 地址和本地昵称位于 <code>Kontakte.txt</code> 贴在印花护照旁边 这是一张没有账户和存在状态的最爱列表. 对于私人房间,你仍然需要当前代码或邀请函. 存储地址不能确认身份 。</p>
+<h3>数字、开始和投票</h3>
+<p>概览 <strong>F5 → L</strong> 显示选定的数字、每个座位的状况和以毫秒计的上次测量返回主机的时间。 完毕 150 时间是红色的。 测量包括两个个人计算机上的处理,并不取代总输入延迟的测量.</p>
+<ul>
+<li><strong>R</strong> 宿主即备. 客人到会议室去 <strong>R</strong> 或 减 减 <strong>Enter</strong> 准备好了 更改棋子并开始后, 开始删除准备状态 。 独奏和纯AI回合也可以由来宾开始.</li>
+<li><strong>Q</strong> 财务报告和已审计财务报表 <strong>E</strong> 或 减 减 <strong>Tab</strong> 改变声音通过所有竞技场和弃权。 每个被连接的玩家PC都有声音. 由主机接手 <strong>Enter</strong> 通览中明胜相. 如果情况不变,将选择前一个舞台。</li>
+<li><strong>Esc</strong> 两次返回主机到换班计划。 开始于那里 <strong>Enter</strong> 圆相相相 实际竞技场可以由模式预先定义.</li>
+<li>主机控制暂停,复仇和重复. 发生时 <strong>上岗</strong>, <strong>快速检查</strong>, <strong>履历</strong>, <strong>持久性层</strong> 电脑开始的时候 <strong>F6</strong> 观想来宾. 邮票传出后,只评价主机PC上的人类玩家.</li>
+</ul>
+<h3>断接和再连接</h3>
+<p>如果在一局积极打出一局时断绝了连接,AI就接手. 20秒内,主机会保留同一轮的空间进行再接. 游戏尝试了最多5次才能到达之前确认的主办方. 访问密钥仍保存在主内存中. <strong>Esc</strong> 断了. 如果中断持续时间更长,则等待下班计划再再次加入.</p>
+<p>与 <strong>F5 离开</strong> 你自觉地出去吧 主办方结束会话时 <strong>F5 关门</strong>. 退出时,没有自动返回. 如果出现出乎意料的失败,则先前商定的替换主机可以接手.</p>
+<h3>监听、锁定和报告</h3>
+<p>选择在 <strong>F5 → L</strong> 与 <strong>← →</strong> 一个地方。 <strong>S</strong> 让你的声音安静点 主人可以和我们在一起 <strong>B</strong> 并用第二个确认方式封锁本届会议空间的网络地址。 给大家 24 开放旁听席 <strong>F5 → D → V → U</strong> 画廊。 与 <strong>箭头键</strong> 如果你选择一个地方, <strong>B</strong> 确认后锁上 一个块适用于同一个IP的所有连接,包括联合访问互联网或 Relay. 主持人可以关闭房间,从新的私人邀请开始.</p>
+<p><strong>M</strong> 写入本地条目 <code>Meldungen.txt</code> 旁边的比分。 它包含时间在UTC, Place, Figure, Mode, Arena, Scene和Frame. 临终前,你应该好好补充一下 游戏不向第三方发送信息,也不存储任何录音,邀请或IP地址.</p>
+<h2>游戏网络、企业世界和季节</h2>
+<p>新闻 <strong>F5 → D → V</strong> 或者点击控制中心下方的栏. 游戏网络上行包含最重要的动作. <strong>Tab</strong> 打开连接的季服务器的表格。</p>
+<h3>找一个朋友的配对</h3>
+<p>在服务器浏览器中开始和结束 <strong>M</strong> 自动搜索 与 <strong>+ / −</strong> 设置所需的免费座位. <strong>R</strong> 将搜索限制在所选模式, <strong>A</strong> 在那所选的舞台上, <strong>8</strong> 大规模战斗和 <strong>B</strong> 存储地址。 <strong>W</strong> 各个阶段、大厅和进行中的游戏之间都有候补。 击中还考虑到上一个的连接质量 15 同一个人电脑的几分钟 读取取自前几会,并随游戏结束而消失. 检查地址和指纹 与 <strong>Enter</strong> 你加入我们吧 搜索没有保留任何位置 。</p>
+<h3>8名现役球员</h3>
+<p>在大战中,游戏规则在他们自己的八玩子核心中运行,具有紧凑的阶段和共同的战斗系统. 4名选手, 详细的角色力学,故事, 比赛决斗, 以及所有 100 换班计划中可用的模式.</p>
+<table>
+<thead>
+<tr>
+<th>模式编号</th>
+<th>伟大的战争</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>寿命有限的排泄</td>
+</tr>
+<tr>
+<td>1</td>
+<td>时间评分</td>
+</tr>
+<tr>
+<td>2</td>
+<td>团队战斗</td>
+</tr>
+<tr>
+<td>3</td>
+<td>集体竞争</td>
+</tr>
+<tr>
+<td>46</td>
+<td>带咖啡来你们自己的营地</td>
+</tr>
+<tr>
+<td>49</td>
+<td>收集豆类</td>
+</tr>
+<tr>
+<td>60</td>
+<td>缓慢运动阶段的战斗</td>
+</tr>
+<tr>
+<td>79</td>
+<td>Ralf 对抗后世. P1级为 Ralf, P2到P8组成了另一支队伍.</td>
+</tr>
+</tbody>
+</table>
+<p>开始对七人决斗 Ralf 生命的两倍,再多一个,最多九个 他的特别攻击击中了更大的区域。 他最好把打出 并充电他的能量,即使没有打出。 如果时间已过,则由各自起动库存中剩余寿命的份额决定。 领带时,会有平局。</p>
+<ol>
+<li>从下面开始 <strong>F5 → H</strong> 一个私人房间。 打开 <strong>D</strong> 压力 <strong>8</strong> 一次,我见过一次 控制中心现在为大战提供了8个位置. 主持人在P1上出道. 7个个人电脑可以玩游戏 24 入为观相.</li>
+<li>分享邀请。 客机PC使用第一个键盘或游戏板. 每个人都在游戏网络中选择 <strong>Q</strong> 财务报告和已审计财务报表 <strong>E</strong> 他的性格,他是个很聪明的人物 自由地占据了AI. 在大斗殴中,每个PC中一人和一声道参与.</li>
+<li>主持人从第二个媒体开始 <strong>8</strong>. 在此之前,主机在游戏网络上更换手 <strong>R</strong> 介于八道规则之间. <strong>T</strong> A组,B组和Automatic之间的标记位置的更改. 大战期间开门 <strong>F5</strong> 在线菜单。 与 <strong>Esc</strong> 主机结束战斗并返回游戏网络.</li>
+<li>完毕 <strong>0</strong> 主持人回换到四个正座. 首先,P5到P8的来宾离开房间.</li>
+</ol>
+<p><strong>J</strong> 在游戏网络中,主机会交换后续的. 现在客人可以接手一个免费的AI地段,与角色在进行中的战斗中在那里战斗. 保留座位仍然关闭,以便重新连接。 独奏回合和有固定联赛日程的比赛不在此列. 上市主机在分享后续时也会显示跑道室.</p>
+<p>从游戏网络中选择 <strong>↑ ↓</strong> 这个地方。 <strong>S</strong> 当地的声音被声优所压制 <strong>+ −</strong> 改变他们的水平。 与 <strong>G</strong> 由主机指定组. <strong>B</strong> 在确认后, 屏蔽此会话的 IP 地址 。 以一经为例 Relay 一个区块可能影响几个人。 活跃的人物可以在空间上被听到. 观众免费相机在大战中也起作用.</p>
+<h3>延迟按键时发生的情况</h3>
+<p>常规的工作方式、时间合同和轮班决斗以及所有八个主要的战斗变体都支持倒转。 如果输入有变化,由来宾发送游戏步骤的编号. 主机或专用服务器可以重新计算到最多十二个步骤. 发生时 60 每秒的步数为最大 200 毫秒,请说 下一个服务器图像显示校正. 这也适用于方向变化,盾牌和猛烈攻击. 改变位置后,录音重新开始. 在&quot;四道会&quot;战役中,这也适用于慢跑. 成果仍可确定。 其他模式使用输入缓冲.</p>
+<h3>共同通过公司世界</h3>
+<p>在对每个玩家的PC进行战斗前在同一间房内打开 <strong>F5 → D → V → W</strong> 参观,或 <strong>F5 → D → V → 9</strong> 校区使用 100 清关. 在船尾室,P1到P8,还有所有 24 相会前相相相相 可以从P1到P8,Z1到Z1 Z24. 观众们将自己的座位保留在画廊和单独的语音频道. 在同一领域,其他参与者的立场和数字也出现。 区域、位置和数字已转移。 保存的单玩家进度仍然为本地 。 任何离开该地区或失去连接的人都会在短时间内消失. 公司世界也可以是一私人集团在语音聊天中的起点.</p>
+<h3>区域和朋友</h3>
+<p>打开 <strong>F5 → D → V → H</strong> 主办方将区域设置为要发布. 在服务器浏览器中 <strong>F5 → L</strong> 变动 <strong>G</strong> 过滤器。 与 <strong>+</strong> 财务报告和已审计财务报表 <strong>−</strong> 由你决定你组需要多少空地 <strong>R</strong> 将搜索限制为当前选中的规则 。 <strong>M</strong> 寻找一个空地 直到有命中或你和 <strong>M</strong> 断取相. 搜索会用密码跳过房间 。 各各自参会. 搜索没有保留任何位置 。 目前的模式,占据的座位和作为玩家或观众的所期望的角色会影响选择. 仅在检查地址后确认 <strong>Enter</strong>. 所有区域、欧洲、北美、南美洲、亚洲、大洋洲和非洲都有。 该地区是操作者的一个标志。 实际的平分在加入后显示在控制中心. 与 <strong>F</strong> 财务报告和已审计财务报表 <strong>N</strong> 保存一个房间或已知IP,并有朋友的名字。 名单为当地人. 对于私人房间,你仍然需要一个当前的邀请或者当前的房间代码.</p>
+<h3>季节评分</h3>
+<p>每个赛季都属于运行中的专用服务器. 它需要有一个具有被启用的排名的服务器. 加入经核实的指纹,并开放换班计划 <strong>F5 → D → V → Tab</strong>.</p>
+<ul>
+<li><strong>I</strong> 创建随机个人访问代码并将其复制到剪贴板。 私下保管,并清空剪贴板。 和另一个 <strong>I</strong> 你开始一个新的身份。</li>
+<li><strong>K</strong> 稍后访问时从剪贴板上接管自己的代码。 这份申请被视为您个人评估的许可。 不要和别人分享,使用操作员之一拥有的代码.</li>
+<li>表格显示最多有8个配置图,包含游戏,取胜和分数. 对于评分,在赛道开始时至少已经有两张不同的已注册的剖面图已经活跃. 胜出能带来三分,一分取出. AI的胜利和仅仅观看并不能带来任何意义。</li>
+<li>评分在原生游戏核心中创建,由服务器存储. 游戏不传送本地分数. 值得信赖的服务器操作员仍然有必要. 任何人完全控制服务器文件和服务器进程,也可以改变排名.</li>
+</ul>
+<h2>协调中心和玩家简介</h2>
+<p>打开 <strong>F5 → D</strong>. 与 <strong>↑ ↓</strong> 如果您选择了函数, 则使用 <strong>Enter</strong> 你要处决他们 <strong>← →</strong> 或点击玩家卡会改变团队、组和连接数据的空间。</p>
+<table>
+<thead>
+<tr>
+<th>键</th>
+<th>函数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>N</strong></td>
+<td>从剪贴板取出昵称 。 最大值( O) 24 UTF-8- 贝特斯 名称随角色,团队,组和连接状态一起出现在被选中的玩家的配置图中.</td>
+</tr>
+<tr>
+<td><strong>P</strong></td>
+<td>加入前或主机时从剪贴板中设置额外的密码。 重新启用 <strong>P</strong> 把它拿开 使用 4 改为 48 UTF-8-没有垂直行,断行或分页的字节.</td>
+</tr>
+<tr>
+<td><strong>R</strong></td>
+<td>接过来 IPv4- 处理剪贴板上的自操作服务器目录。 再来 <strong>R</strong> 删除选择。</td>
+</tr>
+<tr>
+<td><strong>U</strong></td>
+<td>主机可以在设定的公共目录中确认后显示一个已经共享于局域网的房间.</td>
+</tr>
+<tr>
+<td><strong>G</strong></td>
+<td>主机将三个组中的一个指定给所选地点,或者取消任务.</td>
+</tr>
+<tr>
+<td><strong>T</strong></td>
+<td>主机设置了A组,B组或被选取地的班次计划中自动分布.</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>更出声道. 在画廊中,按钮开或关闭了观众频道.</td>
+</tr>
+<tr>
+<td><strong>A</strong></td>
+<td>主机发布单独外公站聊天或关闭.</td>
+</tr>
+<tr>
+<td><strong>Y</strong></td>
+<td>主机允许替换主机. 玩家 PC 报告 <strong>Y</strong> 自愿释放在房间里的IP。</td>
+</tr>
+<tr>
+<td><strong>X</strong></td>
+<td>发生不活动时,主机会打开或关闭自动AI替换.</td>
+</tr>
+<tr>
+<td><strong>F</strong></td>
+<td>触发主持人4个短公司电台公告的下个.</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>从主机中选择公司杯。 然后,班级计划导致 <strong>Enter</strong> 参加锦标赛的选拔</td>
+</tr>
+</tbody>
+</table>
+<p>配置文件名称为本地 <code>Onlineprofil.txt</code>. 第三方只见所选名和关于批量的公开信息. 密码不存储在邀请中或朋友之间. 放在公示前,单独分享. 然后把中间存储器清空. 下间房取取取取 主机知道密码,并传达语言. 使用自己的游戏口令.</p>
+<p>显示 <strong>在线杯</strong> 准来宾应在分配前就座。 由主机选择联赛规模,确认比赛计划. 没有决斗的人都在看 控制中心显示大小并打分决斗.</p>
+<h3>连接质量、相机和不活动</h3>
+<p>在控制中心,您可以看到上次测量到的反应时间、测量值之间的平滑变化、用户数据的传输量、之前最高的传输队列和本地跳过的语言包。 对于来宾,测量参考了去主机的道. 0表示在第一次测量之前还没有值.</p>
+<p>如果AFK的帮助是活跃的,那么 45 秒而入入于AI. 师曰. 动作或动作让你重新控制 如果两个人在一个装置上,测试是每个操场.</p>
+<p>在画廊里,你改变 在回合与 <strong>Tab</strong> 介于概览、免费相机和个别人物之间。 <strong>箭头键</strong> 移动免费相机, <strong>图像 QQ</strong> 财务报告和已审计财务报表 <strong>图像 QQ</strong> 换个缩放 对于玩家来说,正常的战斗按钮仍然活跃.</p>
+<h3>可选主机更改</h3>
+<p>此功能是为在可信任的网络中直接可访问的PC而设计的. 主持人和至少一名嘉宾 每人激活 <strong>Y</strong>. 以多名志愿者为例,选择了第一个合适的玩家位置. 游戏传送其IP和已准备的指纹 TLS 证书存在于已加密的会话中 。 私人钥匙留在更换的PC上。</p>
+<p>在出人意料的主机失败后,组合首先试图再次到达上个主机. 如果失败,更换的PC会打开一个新的私人房间. 其余的连接PC试图与预先确认的指纹相接. 在正在进行的决斗和大规模战斗中,替换主机接管了最后确认的战斗状态. AI扮演孤宿主空间. 其余的来宾提前收到单独而短命的位子钥匙. 模拟在接管后等待回归者. 失去更新会导致小回升. 古典模拟重建了被转移的地位并开始了新的重复历史. 随机序列和效应粒子可以改变. 被替换人接收保密的圆形数据,包括一个隐蔽角色. 仅与信任的组安排更改 。 个人职业和档案简介不转让。 必要时再建大堂,密码和本地场所. 意识室的关闭不会引发主机的改变.</p>
+<p>替换的PC应 TCP- 端口( 端口) <code>47931</code> 其能用而能通于相相相 NAT, 断开的网络连接或 Relay 他们可以阻止这种变化。 在网络分离的情况下,可以创建多间房间. 那样的话,请检查一下你们继续玩哪个房间</p>
+<h2>设置耳机</h2>
+<p>打开方式 <strong>O</strong> 设置。 点击以下 <strong>头盔</strong> 记录设备。 <strong>Windows 标准</strong> 遵循相应的系统选择。 <strong>F5</strong> 在此菜单中,更新设备列表 。</p>
+<p><img src="https://github.com/kruemmel-python/E-POST-CHAOS/raw/main/Dokumentation/images/headset.png" alt="带有公认的语音信号和级别指示器的当地麦克风测试" /></p>
+<table>
+<thead>
+<tr>
+<th>设置中的按钮</th>
+<th>函数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>K</strong></td>
+<td>通过选定的输出设备播放两个测试音符</td>
+</tr>
+<tr>
+<td><strong>T</strong></td>
+<td>检查语音激活时间最长为6秒或过早结束测试</td>
+</tr>
+<tr>
+<td><strong>P</strong></td>
+<td>当地听得到的章节</td>
+</tr>
+<tr>
+<td><strong>Tab</strong></td>
+<td>在耳机、游戏、效果和工作室之间切换</td>
+</tr>
+<tr>
+<td><strong>F2</strong></td>
+<td>保存更改</td>
+</tr>
+<tr>
+<td><strong>Esc</strong></td>
+<td>关闭选择或拒绝更改</td>
+</tr>
+</tbody>
+</table>
+<p>测试工作离线。 在设置中, 您的语音聊天暂停 。 样本留在了内存中,在菜单关闭后被删除. 所选输出设备播放声音,音乐和效果. 自己录制的录音也在所选设备上运行.</p>
+<h2>说在房间里</h2>
+<p>每个玩家PC都有共同的语音密钥. 休息期间,空间频道仍然活跃. 外公会有一个单独的,可选的语音频道. 主持人提供语音数据. 完毕 <strong>F5 → L</strong> 你选择 <strong>← →</strong> 一个地方,适合 <strong>↑ ↓</strong> 单声道入数十步. <strong>T</strong> 空间和团队频道之间的替代。 一旦一方使用球队频道,他们两人仅在同队中听到对方的轮班决斗,打包抢劫,办公室足球或同事组合. 在这些团队比赛之外,团队频道会暂停.</p>
+<table>
+<thead>
+<tr>
+<th>控制器</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C</strong> 或 减 减 <strong>LT</strong> 继续前进</td>
+<td>说出标准任务. 放下麦克风</td>
+</tr>
+<tr>
+<td><strong>5</strong> 在线菜单</td>
+<td>在语音密钥和自动语音激活之间切换</td>
+</tr>
+<tr>
+<td><strong>6</strong> 在线菜单</td>
+<td>设置低、中或高敏感度</td>
+</tr>
+<tr>
+<td><strong>F9</strong></td>
+<td>打开或关闭您的个人电脑进行语音聊天</td>
+</tr>
+<tr>
+<td><strong>F10</strong></td>
+<td>分四个阶段改变语音量</td>
+</tr>
+<tr>
+<td>点击在线菜单中的另一处</td>
+<td>静音或释放这个声音给你</td>
+</tr>
+</tbody>
+</table>
+<p><strong>自动/ 微机准备</strong> 这意味着你的电脑检查了本地的信号。 <strong>DU SENDEST</strong> 表示当前传输。 其他声音和响亮的噪音也能够触发自動. 换出窗户时,录音会停止. 返回后,自动系统再次被激活. 出房间时,游戏会回到说话键.</p>
+<h2>常见问题</h2>
+<table>
+<thead>
+<tr>
+<th>症状</th>
+<th>还有什么帮助</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空间无法访问</td>
+<td>请检查access-date=中的日期值 (帮助) 游戏版本,地址,代码和免费座位. 对于参加正在进行的战斗,东道方必须允许推进. <code>127.0.0.1</code> 仅在同一个PC上连接实例。</td>
+</tr>
+<tr>
+<td>客人只能看电视</td>
+<td>加入换班计划, 代替观众, 并共享一个共同模式 <strong>Enter</strong> 开始</td>
+</tr>
+<tr>
+<td>在来宾PC上,键盘反应错误</td>
+<td>不论地点号码,键盘的占用 1 使用时。</td>
+</tr>
+<tr>
+<td>麦克风不见了</td>
+<td>连接设备, 在设置中 <strong>F5</strong> 按下并检查选择. 必要时 Windows 请检查date=中的日期值 (帮助) 桌面应用程序的麦克风访问权限 。</td>
+</tr>
+<tr>
+<td>语言触发太少或太频繁</td>
+<td>开始本地测试. 在低音下,会增加灵敏度,在噪音干扰的情况下会降低.</td>
+</tr>
+<tr>
+<td>效果可听取,声音哑</td>
+<td><strong>F9</strong>, 检查音量和个人变种. <strong>M</strong> 财务报告和已审计财务报表 <strong>V</strong> 控制播放语气和单独发布。</td>
+</tr>
+</tbody>
+</table>
+<h2>工程理事会</h2>
+<p>所有个人电脑都需要协议 14 和一个新的邀请。 电话 TLS- 指纹验证也留下了
+晚上失去上生,轮班决斗或主客,可能用自己扣子来反应.
+攻击受到好评。 特别的,跳出,充电中风和阻断 选择四个固定的口号。 左右会改变下一个标准竞技场的声音.
+每人在以下网址中有一个答复 180 游戏和总共一个 65 阶梯. 主持人检查地点,圆和动作号.
+F3 或者Y在最后接手一个提案。 当车辆处于常态状态时,每起动都会被改变为下一位前跑者.
+Enter 立即复仇的还在 打开 <strong>O − 效果 − 工作理事会</strong> 本地关闭反应。</p>
+<p>共享的本地文件适用于在这里玩的人. 来宾设备不接受用于统计的文件,配置或录音.</p>
+<h2>语言工作室</h2>
+<p>在设置菜单中,第四分页打开 <strong>工作室</strong> 麦克风和语音效果 修正案应在下列情况后适用 <strong>F2</strong>. 开关和测量到的quiescent水平被存储. 自动语音活化本身仍然需要每个房间有意识地选择.</p>
+<ol>
+<li>选择你的麦克风。 新闻 <strong>A</strong> 并保持2秒的冷静,同时游戏测量出典型的背景级别并调整敏感度.</li>
+<li>必要时开启降噪,回声减音和自动麦克风音量. 复声减少与麦克风匹配 最近播放的声音。 对于扬声器,强震或延迟装置,建议使用耳机.</li>
+<li>选择 <strong>普通类</strong>, <strong>机器人学</strong>, <strong>氦</strong>, <strong>巨头</strong> 或 减 减 <strong>办公设备</strong>. <strong>T</strong> 开始本地语言排练, <strong>P</strong> 使用选中的效果来播放。</li>
+<li>应要求激活空间回放. 耳机的距离,高度和视向改变 音量,运行时间和两耳的发作。 对于位置,游戏使用舞台上人物的位置. 语音泡标注了活跃的声音 超过数字。</li>
+</ol>
+<p>控制中心的变动 <strong>C</strong> 介于可用的语音频道之间。 电话 <strong>分组频道</strong> 需要由主机指派任务 。 只有同一组同时选择了团体频道的成员才能获得投票. 主机处理音频数据进行分发. 现场直播,主机可以 <strong>公司电台</strong> 选择 他到达了玩家的地方,不管他们的团体。 个人的变异依然有效。</p>
+<p>与 <strong>F5 → D → C</strong> 也可以达到 <strong>低声</strong>. 当你说话时, 最多只能听到空间频道或低声模式的玩家在说话 260 像素距离. 在校园和巡演中,两者必须在同一区域. 在战斗中,数字位置数。 你继续听到别人的正常声音。 主机接收并分发传输. 远程检查不是保密措施。 随着空间复制,方向和水平的变化,在有些区域你听到一个短暂的反响.</p>
+<p>上场 <strong>长立台</strong> 语言最初是关闭的。 仅在主机发布后 <strong>A</strong> 查看器可独立使用 <strong>C</strong> 在控制中心,同意。 In <strong>F5 → D → V → U</strong> 所以你选择一个带有箭头键的声音. <strong>S</strong> 让他们安静点, <strong>−</strong> 财务报告和已审计财务报表 <strong>+</strong> 改变它们的体积。 玩家和观众不互相听。</p>
+<h3>带耳机的声音命令</h3>
+<p>与 <strong>F5 → D → V → Y</strong> 打开或关闭当前会话的命令 。 游戏只分析本地您已经发送的麦克风块 。 <strong>频道上的人也会听到你的命令</strong> 你可以使用语音键或自动语音活化. 令后暂出. 先决条件是安装适当的 Windows- 语音识别 背景噪音和声音可以影响结果.</p>
+<table>
+<thead>
+<tr>
+<th>说到麦克风</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>邮站准备就绪/ 邮站等待</td>
+<td>确定为班级计划的来宾 或撤回意愿</td>
+</tr>
+<tr>
+<td>后更响/ 后更安静</td>
+<td>投票数变动10%</td>
+</tr>
+<tr>
+<td>哑弹</td>
+<td>关掉语音聊天 与 F9 重新参与</td>
+</tr>
+<tr>
+<td>邮政字幕</td>
+<td>切换本地活字幕</td>
+</tr>
+</tbody>
+</table>
+<p>回声抑制还比较了被延迟的来入信号和上个语音输出. 噪声过滤器可以在语音暂停时适应缓慢变化的风扇噪声. 耳机减少反馈.</p>
+<h3>本地字幕和音板</h3>
+<ul>
+<li><strong>F5 → D → V → X</strong> 切换器 Windows- 用于在目前房间打开或关闭时接收语音聊天的口述功能。 关闭在线菜单以查看战斗中的文本. 要求是当地安装的,可操作 Windows 口语语音识别模块.</li>
+<li>游戏只处理已经发布的,可听取的声音,并传递记忆中短节给本地语音识别. 它不打开麦克风,不写音频文件,也不发送副本. 静音会丢弃语音显示. 函数同时处理一个语音,并且可以在出现叠加,缺失的语音暂停或语音效果时省略或误解段落.</li>
+<li>与 <strong>1</strong> 改为 <strong>4</strong> 在游戏网络中,你听到本地断层、打印机干扰、召回和晚间工作。 音量取决于宣布音量. 四个信号不入网.</li>
+</ul>
+<h3>拥有录音</h3>
+<p>Im <strong>工作室</strong> 你选择 <strong>1</strong> 改为 <strong>4</strong> 扳机 扳机 现有座位为Matchstart,先是K. O.,扩展和胜利。</p>
+<ol>
+<li>新闻 <strong>T</strong> 和麦克风说话。 重新启用 <strong>T</strong> 完成样本。 <strong>P</strong> 弹出它。</li>
+<li>与 <strong>F3</strong> 将本地识别的样本保存为 WAV 文件。 以第二个指纹确认覆写 。 行动也将继续,以便与 <strong>Esc</strong> 有效,但不会影响</li>
+<li><strong>H</strong> 播放存储的录音。 <strong>V</strong> 激活或解除选定的触发器。 <strong>草案</strong> 第二次确认会删除文件 。</li>
+<li>自动宣布只在当地播放. 要将选中的录音明确发送给玩家, 您选择在控制中心作为主机 <strong>C</strong> 公司电台。 打开方式 <strong>V</strong> 游戏网络并随游戏发送 <strong>F</strong>. 重新启用 <strong>F</strong> 停止传输。</li>
+</ol>
+<p>文件 <code>Durchsage-1.wav</code> 改为 <code>Durchsage-4.wav</code> 它位于当地概况的旁边。 最长为6秒, 16 kHz, 单数 16- 宾特PCM。 扳机的去功能不删除其录音. 只有你拥有股份的传输录音。</p>
+<h2>公共登记</h2>
+<p>一个组可以运行自己的目录,不用用户账户. 开始 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Online/Verzeichnis.py">Verzeichnis.py</a> 与 Python 3.11 或更新一点。 默认情况下,服务只能通过个人电脑访问。</p>
+<pre><code class="language-powershell">python Online/Verzeichnis.py --bind 0.0.0.0
+</code></pre>
+<p>服务使用 UDP- 端口( 端口) <code>47934</code>. 只有在您想要外部访问时,通过适当的服务器IP和您自己的网络管理来提供服务. 游戏中,每个PC都低于 <strong>F5 → D → R</strong> 之前被复制过的那些 IPv4 名单。 主持人在下面给他房间 <strong>F5 → L → P</strong> 自由确认完毕 <strong>D → U</strong> 补充出版物。 显示在上次更新后几秒钟后失效.</p>
+<p>在浏览器中 <strong>F5 → L</strong> 显示五位数 <strong>短码</strong> 出版室. 复制浏览器中的短码并按下 <strong>K</strong>,用于选择条目。 比较重复代码以及IP. 短码公开. 它不取代指纹验证或额外的密码。</p>
+<p>名单应保持以下内容 32 条目有源IP,短码,模式,竞技场,自由地数和密码状态. UDP-广告是没有真实性的 因此,在通过独立频道加入之前先检查指纹. 该目录提供了空间地址. 对于实际连接,主机必须可被接通. 私人 Relay- 更下方的桥是用来连接的,没有直接的可访问性。</p>
+<h2>专用游戏服务器在下面 Windows 财务报告和已审计财务报表 Linux</h2>
+<p>与 <code>python Online/Serververwaltung.py</code> 打开本地服务器管理 Python 和Tk(英语:Tk (film)). 根据自己的名字选择模式、竞技场和AI。 <strong>开始</strong> 一开始,只绑在自己的电脑上 局域网游戏时,您会使用本地语言 IPv4 网络卡。 只私下传邀请函 从玩家列表中可以对单个地方进行平声或断开. 更改有效, 直至此连接结束 。 永久节制,密码保护和季节分类通过命令行设置.</p>
+<p>可选服务器正在运行 Python 3.11 或稍后,命令行程序 OpenSSL 适当土著群体 x64- 游戏的主人公。 服务器程序不打开游戏窗口 。 打开 Windows 被称为核心 <code>Online/EPostServer.dll</code>,以下为 Linux <code>Online/libepostserver.so</code>. 模拟使用与游戏相同的战斗和模式代码. 电话 Linux 软件包所需的库 x86-64 和 glibc 组合 2.38. 后被与乌班图同试 24.04.1 在WSL下, 将使用WSL. 从完整的源代码中,您可以使用相应的目标系统中的核心,并使用一个 C++20- 有能力建立海合会本身。 只为自己的构建使用第一个命令 。 在提供了适当的库后,第二个命令就足够了。</p>
+<pre><code class="language-powershell">python Online/Serverbau.py
+python Online/Server.py --minimum 2 --wartezeit 12 --bereit
+</code></pre>
+<p>打开 Linux 全文如下 Python- 经常指挥 <code>python3</code>. 第一个开始是当地可以进入的。 程序生成临时证书, 并将私人邀请写入其中 <code>Einladung.txt</code>. 它不覆盖已有的邀请, 并且当它被定期退出时会删除它的文件 。 只将此文件传递给参与者并删除播放后留下的任何副本. 证书有效期为7日. 开始一个新的房间,供更长的时间使用。</p>
+<p>例如,对于局域网中的一组,您可以选择指定给此服务器的特定IP. 自己用,你用自己来 IPv4 和本地保护的密码文件。</p>
+<pre><code class="language-powershell">python Online/Server.py --bind 192.168.10.25 --lan --passwort Raum.txt --modus 2 --arena 7 --teams BAB --gruppen 121 --tribuene
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--bind</code>, <code>--adresse</code></td>
+<td>本地连接地址和可可选择的不同地址 IPv4 被邀请时。 发生时 <code>0.0.0.0</code> 需要目的地地址。</td>
+</tr>
+<tr>
+<td><code>--minimum</code>, <code>--wartezeit</code>, <code>--bereit</code></td>
+<td>经典房间的一到三名活跃嘉宾 或最多八名 <code>--acht</code>, 2 改为 120 等待秒数,所有玩家在请求时准备就绪.</td>
+</tr>
+<tr>
+<td><code>--modus</code>, <code>--arena</code>, <code>--ki</code></td>
+<td>类型 0 改为 99,竞技场 0 改为 99 和AI级 0 改为 19.</td>
+</tr>
+<tr>
+<td><code>--leben</code>, <code>--sekunden</code></td>
+<td>1 改为 9 生活和生活状况 30 改为 180 秒,就模式使用这些规则而言.</td>
+</tr>
+<tr>
+<td><code>--teams</code>, <code>--gruppen</code></td>
+<td>P2至P4的数据或与 <code>--acht</code> 用于P1至P8。 球队的A,B或减数,以及 0 改为 3 给大家的 0 并不意味着一个团体。</td>
+</tr>
+<tr>
+<td><code>--lan</code>, <code>--verzeichnis</code></td>
+<td>可选本地显示或发布于指定位置 IPv4. 公开上市的房间允许加入,没有私人房间代码. 仍然需要一个已配置的密码 。</td>
+</tr>
+<tr>
+<td><code>--region</code></td>
+<td>特征数 0 改为 6. 0 代表着所有人, 1 代表欧洲 2 北美, 3 南美洲, 4 代表亚洲 5 大洋洲和 6 非洲国家组。</td>
+</tr>
+<tr>
+<td><code>--turnier</code></td>
+<td>开始一个公司杯 4, 8, 16, 32 或 减 减 64 地点。</td>
+</tr>
+<tr>
+<td><code>--nachruecken</code></td>
+<td>以AI填充免费出场,允许在常规比赛中一轮比赛中晋级.</td>
+</tr>
+<tr>
+<td><code>--rangliste</code>, <code>--saison</code></td>
+<td>评分文件和可选季名的路径从上到下 20 ASCII 字母,数字,减或下划线.</td>
+</tr>
+<tr>
+<td><code>--acht</code></td>
+<td>激活游戏网络, 模式有八个同时的座位 0, 1, 2, 3, 46, 49, 60 或 减 减 79.</td>
+</tr>
+<tr>
+<td><code>--zuschauer</code></td>
+<td>出席大会的 0 改为 24. 标准是 24.</td>
+</tr>
+<tr>
+<td><code>--moderation</code></td>
+<td>路径 a UTF-8- 装有当前锁和哑弹电路的文件。</td>
+</tr>
+<tr>
+<td><code>--tribuene</code></td>
+<td>允许单独语音频道,最多可 24 观相相相</td>
+</tr>
+<tr>
+<td><code>--einladung</code>, <code>--passwort</code></td>
+<td>拥有邀请的目的地路径, 并可以选择附加密码的文件 。</td>
+</tr>
+</tbody>
+</table>
+<p>在专用服务器的经典模式下,AI P1接手. 来宾PC使用P2到P4. 服务器在条件达到后开始,如果明确选中的话,就接管协调竞技场,并在结果后再次打开换乘计划. 公司杯采用自动联赛计划. 服务器没有本地配置板或玩家界面. 没有关于东道方改变的规定。</p>
+<p>与 <code>python Online/Servertest.py</code> 检查模式、目录、 TLS, 密码保护与再接通. 打开 Windows 您也可以添加 <code>--spiel .\EPostChaos.exe</code> 指定将游戏客户端连接到专用服务器。</p>
+<h3>作为运营商的赛事和赛季</h3>
+<p>当地测试一个八行道树,准备和自己的季节的例子就是</p>
+<pre><code class="language-powershell">python Online/Server.py --turnier 8 --minimum 2 --bereit --rangliste Wertung.json --saison Winter-2026 --region 1
+</code></pre>
+<p>比赛计划是用在 4, 8, 16, 32 或 减 减 64 参会者,相接相接相接相 锦标赛的日程和同时期的大战是单独的操作模式.</p>
+<p>对于一支与8个有活性的PC和分站的团队战斗,你可以启动这个服务器. 他正在等待所有八项确认 <strong>A</strong> 打开 <strong>F5 → D → V</strong>.</p>
+<pre><code class="language-powershell">python Online/Server.py --acht --modus 2 --minimum 8 --bereit --teams ABABABAB --zuschauer 24 --tribuene
+</code></pre>
+<p>温和的,您可以创建本地文件,并使用 <code>--moderation Moderation.txt</code> 说出名字 一条线像 <code>mute 192.168.10.17</code> 停止发送声音。 <code>ban 192.168.10.19</code> 将所标化合物的所有化合物分离 IPv4 屏蔽新注册。 注释从 <code>#</code>. 运行中的服务器每两秒读取一次变化. 从文件中删除一条规则以删除它 。 如果出现无效的更改,则继续适用最后有效的规则. 有关一个常见的 Relay 或者共享互联网接入可以有多个相同的IP人.</p>
+<p>排名服务器要求选定本地数据目录的写入权限. 在第一个开始时, 它会将一个随机键放在文件旁边, 并带有结尾 <code>.key</code> a. 将一个P-4改为P-3; 保护数据和钥匙不被第三方访问,并共同保护。 仅使用一个运行中的实例的排名文件 。 如果数据被更改或错误的密钥被更改,服务器就会停止. 在这种情况下,从同一信任的备份中恢复两个文件. 新季节开始的时候,名字不同 <code>--saison</code>. 如果没有指定名称,服务器在发射时使用年月.</p>
+<p>密码,访问文件,玩家邀请,排名和密钥都属于源代码和游戏包外的自有私自数据目录. 评分文件包含配置名和衍生出游戏识别. 操作员可以重新安装较早、内在有效的安全台。 廉洁保护并不妨碍这种重新处理。</p>
+<h2>可选 Relay 私人团体</h2>
+<p>电话 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Online/Relay.py">调解</a> 是一个单独启动的 Python- 方案 - 计划 - Program. 需要这样 Python 3.11 或更新为 TLS 1.3 没有额外的包。 没有中央服务。 集团成员为 <strong>房间</strong> 有效的服务器 TLS- 证书和私人钥匙 主持人PC和来宾PC从那里连接到它. 游戏与主机指纹的连接在地道上保持.</p>
+<ol>
+<li>
+<p>在受保护目录中创建服务器上的新访问权限并启动服务. 连接地址必须匹配服务器 。 允许深入 TCP 端口时 <code>47933</code> 只能为你的人 无 <code>--bind</code> 完全听本地的节目</p>
+<pre><code class="language-powershell">python Online/Relay.py zugang Raum
+python Online/Relay.py dienst Raum fullchain.pem privkey.pem --bind 0.0.0.0
+</code></pre>
+</li>
+<li>
+<p>仅秘密提交主机 <code>Host.txt</code>, 只有客人才有 <code>Gast.txt</code>. 私人证书密钥仍然保留在服务器上 。 使用匹配证书的服务器名而非 <code>relay.example.org</code>. 私人认证机构也可以 <code>--ca ca.pem</code> a. 将一个P-4改为P-3;</p>
+</li>
+<li>
+<p>主持人开始他的桥并打开游戏 <strong>F5 → H</strong> 一个私人房间。 <strong>K</strong> 复制带有目标的特别邀请 <code>127.0.0.1</code> 和主机的指纹。 和客人分享吧,只给客人分享</p>
+<pre><code class="language-powershell">python Online/Relay.py host relay.example.org Host.txt
+</code></pre>
+</li>
+<li>
+<p>每个人的私人电脑都必须 TCP- 端口( 端口) <code>47931</code> 当地免费。 启动客桥,让它运行并加入游戏 <strong>F5 → Strg + V → Enter</strong> 自动调试 Relay-请问</p>
+<pre><code class="language-powershell">python Online/Relay.py gast relay.example.org Gast.txt
+</code></pre>
+</li>
+<li>
+<p>轮到你们就完成桥梁和仪式 <strong>Strg + C</strong>. 将访问文件保存在源代码,云文件夹和放行包之外. 为新组启动新服务, 并有新的访问文件 。 如果存在一个已损坏的文件,服务将立即终止。</p>
+</li>
+</ol>
+<p>换对夫妇最多 31 与主机本地游戏的来宾连接 。 操作员可以看到网络地址,时间和数据量. 在主持人中,所有被调解的来宾都以同名的当地地址出现. 因此IP锁可以通过这道桥将所有人分开. 局域网搜索没有转发。</p>
+<p>用于开发个人计算机的本地测试 OpenSSL 财务报告和已审计财务报表 Python 担任 <code>python Online/Relaytest.py</code>. 与 <code>--spiel .\EPostChaos.exe</code> 此外,综合游戏流程也贯穿了桥面. 仅使用回回回地址 。</p>
+</article>
+<a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a></main></body></html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="nl-NL" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eigen lagen voor E-POST CHAOS 1.3.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=nl-NL">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a><a href="../../index.html?lang=nl-NL">Spelhandleiding</a></nav>
+<select id="lang" aria-label="Taal"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" selected>Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Nederlands · Automatische vertaling · <a href="../Dokumentation-Mods.md.html" lang="de">Deutsch</a></small><article><h1>Eigen lagen voor E-POST CHAOS 1.3.0</h1>
+<p>Openen <strong>Beheer van de bedrijfsmod</strong>. Met <strong>Enter</strong> Je speelt de geselecteerde campagne. Met <strong>F6</strong> Computers vechten overal. En als het aankomt op de overwinning Enter In het volgende hoofdstuk. In geval van een nederlaag, herhaal je de ronde. De presentatie moet altijd blijven bladeren. <strong>Esc</strong> en daarna <strong>Q</strong> terug te leiden naar de lijst van de pauze.</p>
+<h2>Maak uw eigen pakket</h2>
+<ol>
+<li>Kopiëren <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Mods/Nachtschalter.epmod">Nachtschalter.epmod</a> uit de game map. De mod map is ofwel naast het EXE of in <code>%APPDATA%\KR\EPostChaos\Mods</code>.</li>
+<li>Open de kopie in een teksteditor, zoals de KR Compiler IDE. Wijzig de titel, de naam van de auteur en de gewenste waarden. Opslag als UTF-8 zonder BOM met het einde <code>.epmod</code>. Eén compilatiestap wordt weggelaten.</li>
+<li>Druk in de toediening <strong>Tab</strong>. Een ongeldig pakket verschijnt in het nummer ..Verworpen . Voor een eerste poging, verander gewoon de laatste ronde in <code>RUNDE 0 5 1 2 &quot;Rita räumt den Serverraum auf!&quot;</code>.</li>
+</ol>
+<h2>Structuur en waarden</h2>
+<p>De volgorde van de secties is vastgesteld. Ruimtes en lijn breekt scheiden de informatie. Gebruik gewoon dubbele citaten rond tekst. Alle namen en dialogen hebben een maximum van 40 UTF-8- Bytes, de karakternaam op zijn hoogst 20. De kresten hebben elk twee bytes nodig.</p>
+<table>
+<thead>
+<tr>
+<th>Afdeling 1</th>
+<th>Informatie van links naar rechts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EPC_MOD_1</code></td>
+<td>Titel, auteur. De combinatie moet duidelijk zijn.</td>
+</tr>
+<tr>
+<td><code>FIGUR</code></td>
+<td>Basiscijfer 0–47, Roepnaam, kostuum 0–12 en gereedschappen 0–48. Zero behoudt het standaard gereedschap. Basiskarakter en tegenstanders volgen de volgorde in de galerie Klaus met 0.</td>
+</tr>
+<tr>
+<td><code>ARENA</code></td>
+<td>De achtergrond van de workshop 0–22, beweging 0–3, val 0–3. Dit wordt gevolgd door drie platformen, elk met X-positie, breedte en hoogte.</td>
+</tr>
+<tr>
+<td><code>CHAOS</code></td>
+<td>Gebeurtenis 0–149 in de volgorde van zandbak, interval 6–60 Seconden en aankondiging.</td>
+</tr>
+<tr>
+<td><code>PAKET</code></td>
+<td>Doel 0–9 in de volgorde van de handleiding en zijn eigen opschrift. Levering verschijnt in het midden op het moment van het evenement.</td>
+</tr>
+<tr>
+<td><code>MUSIK</code></td>
+<td>Tijdelijk 72–172 BPM en acht halvetoonswaarden van 0 tot 36. Zero pauzeert de melodie.</td>
+</tr>
+<tr>
+<td><code>RUNDE</code></td>
+<td>Modusmodus 0–3 voor werk, tijdelijk contract, ploegenduel of postzegeljacht, tegenstander 0–47, zwaartekracht 0–2, leven 1–5 en dialoog. Eén tot 24 lijnen.</td>
+</tr>
+<tr>
+<td><code>ENDE</code></td>
+<td>Financiële overzichten zonder nadere bijzonderheden.</td>
+</tr>
+</tbody>
+</table>
+<p>De platforms zijn 120–360 pixels breed. X is op 135–1050 pixels, het juiste einde op zijn hoogst 1160. De hoogte is op 205–462 pixels vanaf de bovenkant. Verticale buurplatforms mogen zich op minder dan 62 Pixels overlappen afstand niet. Elk gedeelte wordt vanaf de grond op een springketting geplaatst met ten hoogste 226 Pixels hoogteverschil en minder dan 130 pixels van horizontale kloof.</p>
+<h2>Beperkingen</h2>
+<p>De administratie leest tot 32 verschillende verpakkingen, elk met een maximum van 8192 Bytes. De definities combineren de ingebouwde regels van gevecht, objecten en effecten. Pakketten bevatten geen uitvoerbare commando&#x27;s en geen externe bestanden. Ze zijn alleen van toepassing op lokale spelletjes. ID-kaarten, AI-leren, postzegels en online wedstrijden blijven hier gescheiden van.</p>
+<h2>Formaat 2 van Chaos Studio</h2>
+<p>De <a href="Dokumentation-Studio120.md.html">grafische editor</a> Exporteren <code>EPC_MOD_2</code>. De eerste versie van het formaat blijft leesbaar. Formaat 2 Hiermee kan kostuum 0–19, landschap 0–34 en in de rondte bovendien de waarde 4 voor het hoofd bezoek. Na MUSIC volgt een lijn STUDIO met 16 integer veld.</p>
+<table>
+<thead>
+<tr>
+<th>Veldgroep</th>
+<th>Orde en grenzen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scène</td>
+<td>Weer 0–3, Licht 0–2, dozen 0–1, voertuig 0–2, tegenstanderprofiel 0–3</td>
+</tr>
+<tr>
+<td>Vecht</td>
+<td>Hoofd 0–4, haarkleur 0–6, Bart 0–3, lichaam 0–3, huid 0–6, glazen 0–3</td>
+</tr>
+<tr>
+<td>Gedrag</td>
+<td>Gespecialiseerd 0–3, definitief 0–1, Passief −1 voor de norm, of 0–47, Proost 0–4, Siegeston 0–3</td>
+</tr>
+</tbody>
+</table>
+<p>Elke ronde krijgt vier meer nummers na de dialoog. De eerste twee zijn de hoofdstuknummers in overwinning en nederlaag. Zero gebruikt het normale gedrag. Positieve waarden tellen van één en kunnen alleen wijzen naar latere, bestaande hoofdstukken. Het derde nummer kiest voor overwinning, overwinning zonder val, overwinning met vijf hits of overwinning binnen een minuut (in het Duits)0–3). Het vierde nummer selecteert de inleiding ()0–3).</p>
+<h2>Versie 3</h2>
+<p>De <a href="Dokumentation-Studio130.md.html">Fasebeheer</a> opslaan met de markeerder <code>EPC_MOD_3</code>. Rol en tegenstanders bereiken 63, Het gereedschap tot 64, Het kostuum tot 24, Het landschap tot 49 en de gebeurtenis tot 249. Tussen STUDIO en de hoofdstukken <code>REGIE 130 Persönlichkeit Anzahl</code>. 130 geeft de vereiste versie van de objectregels aan. De persoonlijkheid is −1 voor automatische of 0 tot 9. Vervolgens volgt u op 29 Regels <code>TEIL Typ X Y Breite Gruppe</code>.</p>
+<p>In de volgorde van 0 tot 11 platform, lift, deur, vrachtwagen, water, lava, licht, glas kuif, trekker, schakelaar, tegenstander en baas zijn beschikbaar. X is tussen 115 en 1100, Y tussen 161 en 533, de breedte tussen 42 en 326. De rechterrand kan zijn 1165 niet hoger dan. Vier groepen van 0 tot 3 Sluit schakelaars en deuren aan. Coördinaten dupliceren, dubbele startpunten, ongeschikte objectversies en ongeldige branches verhinderen de import. De export valideert voordat u het bestand vervangt en maakt een kopie van het vorige bestand.</p>
+</article>
+<a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a></main></body></html>

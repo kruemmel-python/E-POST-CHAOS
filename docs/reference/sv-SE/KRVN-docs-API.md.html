@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="sv-SE" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KRVN 2.0 · Integration i ett andra projekt · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=sv-SE">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a><a href="../../index.html?lang=sv-SE">Spelhandbok</a></nav>
+<select id="lang" aria-label="Språk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" selected>Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Svenska · Maskinöversättning · <a href="../KRVN-docs-API.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · Integration i ett andra projekt</h1>
+<p>Kopiera api/krvn.h och api/krvn.hpp till innehållet katalog över din KR projekt. Användning #include &quot;krvn.hpp&quot; I den C++20 sektion av en main.kr. På Linux innan du inkluderar rubriken KRVN_DYNAMIC måste definieras, eller libkrvn.so måste vara kopplad. Plats KRVN.dll eller libkrvn.so bredvid avrättningsbar. På examples/main.kr.in Du kan hitta ett komplett exempel. Varken kunden eller Broker Import SDL eller spelkod.</p>
+<h2>Livscykel</h2>
+<p>En ägare per Context, Inga kopior. Innan du börjar ca, begränsa och läge set. Skapa tar emot mäklaren adress med TCP-port, applikationsidentifierare, värdidentitet, Relay- Policy och ett valfritt lösenord. Vid READY Inbjude finns tillgängligt. Först ringa upp församlingen på gästen och applikationsidentifieraren, fingeravtrycket och Broker Kontrollera. Samtal gå endast efter bekräftelse. Framgångsrikt samtal innebär accepterad ordning. Endast KONNECTED ger peer för I/O Gratis. Wrapper accepterar peer när du hämtar denna händelse. Kontrollera motsvarigheten med ett internt autentiserat protokoll innan du skickar in privat innehåll.</p>
+<p>omröstning ger ingen, READY, CONNECTED, CLOSED, ERROR_EVENT, LISTED eller STOPPED. Statistiken ger väg och den första tidsmätningen av transporter i millisekunder. Detta är inte en kontinuerlig latensmätning. Efter ett anslutningsfel, kassera strömmen. Ring ett stopp innan en ny session. Stanna och lämna är repeterbara. Ett nytt försök kräver ett giltigt bevis på åtkomst. DNS, TLS Och säckar springer i Go-Arbetare. Förstöraren kastar handtaget. Arbetare avslutar asynkront efter uppsägning.</p>
+<h2>C-ABI</h2>
+<p>krvn_v1 accepterar en pekare krvn_request enligt api/krvn.h. Den inhemska samtal som används uint64_t för monotont tilldelat handtag, fyra uint32_t för drift, peer, längd och kapacitet, och pekaren till caller buffert. NY skriver handtaget. Fri vilja ta bort honom. Maximalt 32 Kontexter per bibliotek, upp till 31 motsatser per rum. Inga pekare kvar efter samtalet till kunden. Den som API kräver giltigt minne som är exklusivt tillgängligt under samtalet.</p>
+<p>CREATE förväntar sig åtta noll-terminerade UTF-8-fält för order Broker, App, Pin, Relay-Bit, lösenord, CA-fil, läge, deltagaregräns. JOIN förväntar sig en inbjudan, Relay-Bit, lösenord, CA-fil och läge. Relay-bit är 0 eller 1 Som ett tecken. PARSE tar ett fält och svarar med Broker, Pin, App, Alias och Relay-bit. INVITE returnerar en noll-terminerad inbjudan. POLL och STATS använder typ, peer ID, väg, felkategori och millisekunder. Nummer är decimal text. Kontrollbuffertar som inte överstiger 8192 Byte. Utgifterna åsidosätter ingången. ACCEPT eller OPEN aktiverar en bidirectional ström av peer. Close eller Disconnect avbryter detta. Peer ID kan endast användas inom deras session.</p>
+<p>LÄS och READ arbetar med alla byte och tillåter partiell åtkomst. returnera positivt för antalet byte som överförts eller betygsatts, 0 för WOULD_BLOCK, −1 för EOF eller frånvarande peer2 för ogiltiga argument3 för kapacitetsgränser, −4 för fel tillstånd och −5 för en ostödd kanal. Upprepa tillfälligt blockerade samtal i nästa fästing. Ansökan sätter sin egen totala tidsgräns. TCP Datagram är inte tillgängliga. UDP SEND och RECEIVE använder som mest 1024 Application bytes. En mottagen buffert som är för liten kastar datagrammet.</p>
+<p>ABI buffers per peer per riktning upp till 16 Streamblocks à 32 KiB plus mer aktiv I/O och upp till 12 Datagram. Evenemanget kö ska 128 Platser per kontext. Överflödet slutar det drabbade sammanhanget. Anslutningsinställningar och filåtkomster för egna CA-filer körs utanför spelloopen. C++-kuvertet kontrollerar endast DLL i ansöknings- och systemkatalogen.</p>
+<h2>Tillägg till versionen 2.0</h2>
+<p>Samtliga samtal sker via samma ABI. Det är <a href="KRVN-docs-Verzeichnis.md.html">Lista över listor</a> Förklara processen och gränserna. Ingångarna är teckensträngar som avslutas av null byte.</p>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Ring för förslag</th>
+<th>Inträde eller retur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>19</td>
+<td>META</td>
+<td>Titel, region, läge nummer, spelstyrka, offentlig, åskådare tillåten, värd pin. Ställ in före Create.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>BROWSE</td>
+<td>Broker, App, reserverat fält, CA-fil, målstyrka, spelnummer eller −1. Resultat på event 6 (LISTED).</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ROOM</td>
+<td>Index off 0 i peerfältet. Ger kod, titel, region, lägesnummer, styrka, deltagare, gräns, lösenord krävs, Relay Tvingas, tillåtna åskådare, endast åskådare.</td>
+</tr>
+<tr>
+<td>22</td>
+<td>SHORT</td>
+<td>Broker, App, Pin eller tomt fält, kod, Relay-Bit, lösenord, CA-fil, transportläge.</td>
+</tr>
+<tr>
+<td>23</td>
+<td>SUCCESSOR</td>
+<td>Levererar värden den konfidentiella nyckeln för efterträdaren.</td>
+</tr>
+<tr>
+<td>24</td>
+<td>RECLAIM</td>
+<td>Space code, efterföljare nyckel. Ställ in mellan META och CREATE.</td>
+</tr>
+<tr>
+<td>25</td>
+<td>UPDATE</td>
+<td>Modenummer i peerfältet och ett fält för etiketten &quot;visare only&quot;.</td>
+</tr>
+</tbody>
+</table>
+</article>
+<a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a></main></body></html>

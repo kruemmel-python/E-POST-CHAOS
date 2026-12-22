@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.8.0 · 语文 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=zh-CN">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a><a href="../../index.html?lang=zh-CN">游戏指南</a></nav>
+<select id="lang" aria-label="语言"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" selected>简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>简体中文 · 机器翻译 · <a href="../Dokumentation-Sprachen180.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.8.0 · 语文</h1>
+<h2>更改语言</h2>
+<p>在主菜单中打开 <strong>公司 技术与安全 语文</strong>. 随箭头键而更改或点击语言选择。 修正案应立即适用。 与 F8 打开选定语言的游戏指南。 如果缺少相应的PDF,游戏会打开德文指令.</p>
+<p>比赛一开始就跟随 Windows- 沙面语 旧有的技术简介取代了他们以前对德文或英文的态度. 游戏会保存技术简介中的新选择. 网络游戏的不同参与者可以选择不同的语言. 免费聊天帖子,配置名和代码仍保留在原作中.</p>
+<table>
+<thead>
+<tr>
+<th>语言</th>
+<th>身份识别</th>
+<th>语言</th>
+<th>身份识别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>德语</td>
+<td>减减减值</td>
+<td>克什蒂纳</td>
+<td>零下层</td>
+</tr>
+<tr>
+<td>英语( UK)</td>
+<td>电子文本</td>
+<td>土 尔 其</td>
+<td>双转</td>
+</tr>
+<tr>
+<td>英语( 美国)</td>
+<td>en-US (美国)</td>
+<td>Українська</td>
+<td>乌阿语</td>
+</tr>
+<tr>
+<td>法 兰 国</td>
+<td>自由号</td>
+<td>Русский</td>
+<td>r-RU 语录</td>
+</tr>
+<tr>
+<td>西班牙语</td>
+<td>ES 语</td>
+<td>斯文斯卡语Name</td>
+<td>特别事务</td>
+</tr>
+<tr>
+<td>意大利语</td>
+<td>已经..</td>
+<td>丹斯克语Name</td>
+<td>达-德克</td>
+</tr>
+<tr>
+<td>波图瓜斯(葡萄牙)</td>
+<td>常规</td>
+<td>日本語</td>
+<td>是 - 副总裁</td>
+</tr>
+<tr>
+<td>波斯瓜斯(巴西)</td>
+<td>电话铃声</td>
+<td>简体中文</td>
+<td>日-CN(日语:日-CN (日语))</td>
+</tr>
+<tr>
+<td>尼德兰</td>
+<td>无 - NL</td>
+<td>한국어</td>
+<td>联合KR</td>
+</tr>
+<tr>
+<td>波尔斯基</td>
+<td>超低频</td>
+<td>العربية</td>
+<td>轨道-SA</td>
+</tr>
+</tbody>
+</table>
+<h2>语文考试</h2>
+<p>Im KR Developer Control Center 打开 <strong>F4</strong> 地情化工作室. 使用箭头键,您选择一个目录来与德文模板进行比较. <strong>F2</strong> 打开现场测试 离开风景,保持 Strg 上方的文本,用于比较符号、源文本和输出。 <strong>F5</strong> 重新装入选中的游戏语言, <strong>F6</strong> 导出本地 CSV 文件, 并 <strong>F7</strong> 检查可用的字符 。 宽度警告显示游戏必须将文本放入可用区域.</p>
+<h2>维持目录</h2>
+<p>可编辑的翻译内容在 <code>Sprachen/&lt;Kennung&gt;.json</code>. 一个关键是德国源文本包括其空格. 电话 JSON- 文件还服务手册和服务器接口。 打开 <code>Sprachen/Korrekturen</code> 是指已转入各语文版本的编辑译文。</p>
+<p>由更改创建 <code>python Lokalisierung/katalog.py</code> 从 JSON- 文件 UTF-8- 自己编的 <a href="Lokalisierung-README.md.html">i18Token- 引擎 - 引擎开关</a>. C++核心包含在游戏中. 文本显示,既不是翻译模型,也不是 API- 钥匙是必需的 安装使用额外 <code>Sprachen/Setup.json</code>.</p>
+<p>游戏文本是使用本地执行的翻译模式和编辑上创建的术语来创建的. 没有完全的本土语言衰落. 在进行修改时,检查单词游戏,短单词,密钥名和动态编译消息. 德文是参考版本.</p>
+<h2>编制手册</h2>
+<p>之后 KR- 创建了 <code>Handbuch/Erstellen.ps1 -Alle</code> 图片和各种语言的文件。 个人语言可以使用,例如,与 <code>-Sprachen fr-FR,ja-JP</code> 选取. 为此,应 Windows- 字体已经安装了。 用于PDF大楼 Python, ReportLab 需要PYPDF。 德文版在游戏中,更多版本在游戏中 <code>Handbuch/&lt;Kennung&gt;</code>. 一旦创建,一个重建包也会将这些文件复制到分发中.</p>
+<p>手册文本的增补 <code>python Handbuch/manual.py --extract</code> 然后是新条目。 <code>Handbuch/segmente.json</code> 语言文件中。 生成器报告缺失的片段和缺失的字符.</p>
+</article>
+<a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a></main></body></html>

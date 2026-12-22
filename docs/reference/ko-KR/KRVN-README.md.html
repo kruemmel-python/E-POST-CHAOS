@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko-KR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KR Virtual Network 2.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ko-KR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ko-KR#d4">← 개발자 안내서</a><a href="../../index.html?lang=ko-KR">게임 가이드</a></nav>
+<select id="lang" aria-label="언어"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" selected>한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>한국어 · 기계 번역 · <a href="../KRVN-README.md.html" lang="de">Deutsch</a></small><article><h1>KR Virtual Network 2.0</h1>
+<p>KRVN 연결과 연결이 자동 작동되는 방식 Broker. 의 의 의 2.0 개인 초대를 보충 <a href="KRVN-docs-Verzeichnis.md.html">공공 공간, 짧은 코드 및 호스트 변경</a>. Peer 동료 1 호스트입니다. 나머지 ID는 현재 방에서 유효합니다. 아무도 창조될 것 Windows-network 접합기 또는 노선.</p>
+<h2>자주적으로</h2>
+<p>그 제공 PowerShell 7, 완전한 Windows-수신 KR 4.3.2 다음을 포함 Rust- Zig-Toolchain 및 Zig-Toolchain 등 Go 1.27. 시험은 다음을 수행해야합니다 Python 3, OpenSSL 그리고 Linux- Ubuntu 출시 x64. 없습니다 Go-Third-party 모듈 다운로드.</p>
+<pre><code class="language-powershell">$KR = 'H:/KR-Compiler/release-stage-v4.3.2/KR-Compiler-Windows-x64-v4.3.2'
+./scripts/Build.ps1 -KR $KR -Out H:/KRVN_Work/Windows
+./scripts/Build.ps1 -KR $KR -Out H:/KRVN_Work/Ubuntu -Linux
+python tests/abi.py H:/KRVN_Work/Windows/KRVN.dll
+python tests/smoke.py H:/KRVN_Work/Windows
+go test -count=1 -parallel 4 -timeout 8m ./udp ./transport
+</code></pre>
+<p>빌드는 두 개의 별도를 만듭니다 KR- 브로커에서 투자하고 -Work로 선택 가능한 작업 디렉토리의 예. 제출 main.kr.in 그들은 거기에 main.kr ... 그래서 재발견 KR- 부모 게임의 소스 검색 더 항목 포인트가 없습니다. 의 의 의 의 KR-CLI 의제작품 C++20 으로 Rust- 국경 테스트 및 네이티브 Python-AOT 정책. 브로커 코어 및 네트워크 클라이언트는 Go 동일한 과정에서의 도서관. Windows EXE 옆에 있는 각각의 DLL을 요구합니다. 으로 Linux .so 파일은 실행 가능한 파일 옆에 있습니다. 포장 후, 필요한 chmod +x KrvnBroker KrvnExample ...</p>
+<h2>급속한 시험</h2>
+<p>Im KRVN- 소스 폴더 Linux <code>sh scripts/Linux.sh /pfad/zum/bin --selftest</code> ... 시험은 로컬 임시 인증서를 사용하여 실제 프로세스를 시작합니다. 호스트 및 게스트는 경로 당 전송 16 MiB 두 방향으로. 초대는 익명 프로세스 라인을 통해 전달됩니다. 시험은 외부 서비스가 필요하지 않습니다.</p>
+<p>수동으로 시작 <code>KrvnExample host broker.example.org:47935 - tcp</code> 의 위치 그는 콘솔에서 한 번 개인 초대를 문제. 의례 <code>KrvnExample guest broker.example.org:47935 - tcp</code> 표준 입력을 통해 초대를 통해 손. 예를 들어 이름을 자신의 이름으로 바꾸기 Broker. 대신 PEM 신뢰 앵커가 가능합니다. 예는 테스트 바이트와 독립적 인 응용 ID 만 확인합니다. 신뢰할 수있는 채널을 통해 초대를 공유합니다.</p>
+<ul>
+<li><a href="KRVN-docs-Broker.md.html">운영 및 인증서</a></li>
+<li><a href="KRVN-docs-Transport.md.html">공간 프로토콜 및 보안 제한</a></li>
+<li><a href="KRVN-docs-UDP.md.html">의 특징 UDP- 연결 및 Relay</a></li>
+<li><a href="KRVN-docs-API.md.html">C-ABI 및 통합</a></li>
+<li><a href="KRVN-docs-Bestand.md.html">첫 번째 테스트 프로젝트의 시작점</a></li>
+</ul>
+<p>현재 증거는 국부적으로 시험 환경에 적용합니다. 제3자 네트워크 사업자가 연결을 허용할 것이라는 보증이 사전 설정되지 않습니다.</p>
+</article>
+<a href="../../developer.html?lang=ko-KR#d4">← 개발자 안내서</a></main></body></html>

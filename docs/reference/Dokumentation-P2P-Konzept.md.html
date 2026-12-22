@@ -1,4 +1,11 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>P2P-Konzept · E-POST CHAOS</title><link rel="stylesheet" href="../style.css"><main class="reference"><a href="../developer.html">← E-POST CHAOS · Developer</a><article><h1>Öffentliche Räume ohne feste Spieler-IP</h1>
+<!doctype html>
+<html lang="de-DE" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Öffentliche Räume ohne feste Spieler-IP · E-POST CHAOS</title><link rel="stylesheet" href="../style.css">
+<script defer src="../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../index.html?lang=de-DE">E-POST <b>CHAOS</b></a>
+<nav><a href="../developer.html?lang=de-DE#d4">← Entwicklerhandbuch</a><a href="../index.html?lang=de-DE">Spielanleitung</a></nav>
+<select id="lang" aria-label="Sprache"><option value="de-DE" selected>Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Deutsch · Original</small><article><h1>Öffentliche Räume ohne feste Spieler-IP</h1>
 <p><strong>Ursprünglicher Entwurf vor 2.1.0.</strong> Den Stand der Umsetzung und die Grenzen erklären <a href="KRVN-docs-Verzeichnis.md.html">KRVN 2.0</a> und die <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/krvn_adapter/README.md">Spielintegration</a>. Version 2.0.0 verwendet für private Interneträume den <a href="KRVN-docs-Broker.md.html">KRVN-Broker</a>. Der <a href="https://github.com/kruemmel-python/E-POST-CHAOS/tree/f952f23/krvn_adapter">experimentelle Branch</a> tauscht pro Gast zwei kurzlebige Codes über einen privaten Kanal aus. Diese Codes enthalten Adressdaten und gehören nicht in öffentliche Raumlisten.</p>
 <h2>Was Spieler sehen</h2>
 <ol>
@@ -16,4 +23,5 @@
 </ul>
 <h2>Abnahme vor Freigabe</h2>
 <p>Mit unabhängigen Anschlüssen und echten Endgeräten prüfen. Jeweils IPv4, IPv6, Heimrouter, Mobilfunk mit CGNAT, UDP-Sperre, WLAN-Wechsel, ausgeschalteten Vermittler und Host-Abbruch abdecken. Verbindungszeit, Direktquote, Datenvolumen und Latenz getrennt messen. Im Relay-Modus dürfen sich Gäste auch durch die Signalisierung keine direkten IPs mitteilen. Abgelaufene Einladungen, doppelte Beitritte und blockierte Nutzer abweisen. Nach einem Leitungswechsel müssen alle verbleibenden Clients denselben Spielstand bestätigen.</p>
-</article></main></html>
+</article>
+<a href="../developer.html?lang=de-DE#d4">← Entwicklerhandbuch</a></main></body></html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KR Language Analyzer · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=zh-CN">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a><a href="../../index.html?lang=zh-CN">游戏指南</a></nav>
+<select id="lang" aria-label="语言"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" selected>简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>简体中文 · 机器翻译 · <a href="../tools-kr-language-analyzer-README.md.html" lang="de">Deutsch</a></small><article><h1>KR Language Analyzer</h1>
+<p>报告显示项目中使用了哪些语文。 文件概览将每个字节分配给一个文件语言。 用于 <code>.kr</code> 财务报告和已审计财务报表 <code>.kr.in</code> 第二个表格显示包含的语言部分。 电话 JSON 报告包含每个文件和片段的字节,物理行,以及被从策略上识别的函数定义. 最后一个没有换行符的行数 。 单个片段的行可以共享同源行.</p>
+<h2>本地人,来自 &quot; 项目部落 &quot;</h2>
+<p>你需要给, Python 3.12 和一个 JDK 从 17. 最好的一个是你自己的 Python- 利用环境 这些工具完全用于分析。</p>
+<pre><code class="language-sh">git clone --filter=blob:none --no-checkout https://github.com/kruemmel-python/KR-Compiler.git ../kr-analyzer-compiler
+git -C ../kr-analyzer-compiler sparse-checkout set windows/src/kr/compile
+git -C ../kr-analyzer-compiler checkout --detach 05b9bc107d8948ab23f38bb52104b4b511fc6c17
+python -m pip install --only-binary=:all: -r tools/kr-language-analyzer/requirements.txt
+python tools/kr-language-analyzer/test_analyzer.py ../kr-analyzer-compiler
+python tools/kr-language-analyzer/analyzer.py --compiler ../kr-analyzer-compiler --json ../kr-report.json --check
+</code></pre>
+<p>无 <code>--check</code> 该工具更新了README和SVG的标记部分. 与 <code>--build KR_BUILD</code> 它还审查当地产生的来源,包括 JSON. 建立产出和生成的在线指令仍然被排除在股份之外。 打开 GitHub 每次运行都会创建下载 <code>kr-language-report</code>. 只有主机上可以单独更新两个文档文件.</p>
+<h2>限制和可复制性</h2>
+<ul>
+<li>其基础是基特指数中未变的blobs. 本地更改在之后进行 <code>git add</code> 考虑进去。 源格式和标题任务列表在 <code>classify</code> 财务报告和已审计财务报表 <code>EXT</code>. 数据,介质,配置和文件不包含在源代码中. 统计还包括发展工具和测试。</li>
+<li><a href="https://github.com/kruemmel-python/KR-Compiler/tree/05b9bc107d8948ab23f38bb52104b4b511fc6c17/windows/src/kr/compile">KR- 解说</a> 用于 C++, Go 财务报告和已审计财务报表 Rust. 电话 KRVN- 模板使用额外的 Python- 职能与 <code>def</code> 从一栏。 树主和农夫早就知道 KR- 帕瑟隐身了 未分配间隔和评论仍与 KR.</li>
+<li>树保姆数不作宏扩展而命名的函数和方法定义. <code>recovery: true</code> 表示语法树可能存在的不确定性,例如在预处理器分支中. 数值不是关于语言持续时间或含义的说明.</li>
+<li>电话 <a href="https://github.com/kruemmel-python/kr-unified-grammar">TextMate 语法</a> 是单项对语法突出化的贡献。 GitHub 独立决定语言学家的录取。</li>
+</ul>
+</article>
+<a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a></main></body></html>

@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="es-ES" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual de combate E-POST CHAOS 1.1.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=es-ES">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=es-ES#d4">← Guía de desarrollo</a><a href="../../index.html?lang=es-ES">Manual del juego</a></nav>
+<select id="lang" aria-label="Idioma"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" selected>Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Español · Traducción automática · <a href="../Dokumentation-Figuren110.md.html" lang="de">Deutsch</a></small><article><h1>Manual de combate E-POST CHAOS 1.1.0</h1>
+<h2>En la primera ronda</h2>
+<p>Elige una de las 33 Papeles. Con <strong>Especializado</strong> Sólo usted realiza el truco profesional del personaje respectivo. Si el bar está lleno, la final comienza. Volando sobre el borde del escenario, su rescate único con <strong>Especializado</strong> Prioridad. Después de un aterrizaje, puedes salvarte.</p>
+<p>Todas las combinaciones utilizan las acciones de su propio teclado o asignación de gamepad. <strong>Dirección</strong> Significa izquierda o derecha. Compresa las acciones mencionadas. Sostenga ambos botones de ataque para cargar y continúe presionando el botón de huelga para agarrar. Im <strong>Editor de figuras</strong> Principales <strong>Tab</strong> a través de los comandos de Ralf, investigación, técnicas de combate y entrenamiento de IA. <strong>Esc</strong> Regresa al editor.</p>
+<table>
+<thead>
+<tr>
+<th>Tecnología</th>
+<th>Input</th>
+<th>Utilización del instrumento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ataque lateral especial</td>
+<td>Dirección + Especial</td>
+<td>Empuje hacia adelante. Mantenga una distancia en el borde de la plataforma.</td>
+</tr>
+<tr>
+<td>Especialmente arriba</td>
+<td>Salto + especial</td>
+<td>Corta el camino de un oponente saltante. Ralf También necesita una dirección.</td>
+</tr>
+<tr>
+<td>Especialmente baja</td>
+<td>Bloque + especial</td>
+<td>Cae al suelo y activa una ola de presión. Ralf Usa salto + golpe + dirección + especial.</td>
+</tr>
+<tr>
+<td>Cargo especial</td>
+<td>Especial + Mantener el cargo</td>
+<td>Cuando se deja ir, el rango y la fuerza aumentan con el tiempo de carga. Después 50 Los pasos de simulación activan el ataque automáticamente. Ralf Necesita una dirección adicional al principio.</td>
+</tr>
+<tr>
+<td>Huelgas aéreas</td>
+<td>En el aire golpe + dirección, salto o bloque</td>
+<td>Dirección late hacia adelante, saltar y bloquear hacia abajo. La huelga descendente empuja a un blanco hacia abajo en el aire.</td>
+</tr>
+<tr>
+<td>Tirado instantáneo</td>
+<td>En el bloque de tierra + golpe</td>
+<td>Sobreviene la cubierta de un oponente cercano.</td>
+</tr>
+<tr>
+<td>Grip</td>
+<td>En el bloque de tierra + golpe + dirección</td>
+<td>Mantenga el ritmo hasta un cuarto de segundo. Dejar ir con la dirección de lanzamiento deseada. Tú saltas.</td>
+</tr>
+<tr>
+<td>El bloque perfecto</td>
+<td>Inmediatamente antes del bloqueo de impacto</td>
+<td>Cuando la cubierta está fresca, los primeros tres pasos de simulación cuentan. Desbloquear el bloque y presionar la huelga para el mostrador inmediatamente.</td>
+</tr>
+<tr>
+<td>Evasión perfecta</td>
+<td>Inmediatamente antes del bloque de impacto + dirección</td>
+<td>Si el ataque ocurre en los tres primeros pasos de su papel, puede contrarrestar con el derrame inmediatamente después del papel.</td>
+</tr>
+<tr>
+<td>Salto de pared</td>
+<td>Salto + dirección lejos del borde de la plataforma</td>
+<td>Utilice el lado de la plataforma justo debajo del borde superior. Esto también funciona con saltos de aire usados.</td>
+</tr>
+<tr>
+<td>Finales del equipo</td>
+<td>Ambos miembros del equipo presionan especial al mismo tiempo</td>
+<td>Mantenerse unidos en alturas similares. Ambos necesitan un bar completo y acciones libres. La tarjeta de sello activa una sola final.</td>
+</tr>
+</tbody>
+</table>
+<p>Aproximación a la velocidad normal de juego 60 Pasos de simulación de un segundo. Una serie crece con cada éxito alcanzado, incluso si se encuentra con varios oponentes. Después 75 Pasos sin éxitos de seguimiento, la próxima serie comienza en uno.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">Golpes</th>
+<th>Citación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">3</td>
+<td>¡Buen trabajo!</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>¡De alto rendimiento!</td>
+</tr>
+<tr>
+<td style="text-align:right">8</td>
+<td>¡Empleado del Mes!</td>
+</tr>
+<tr>
+<td style="text-align:right">12</td>
+<td>¡Violencia de aranceles!</td>
+</tr>
+<tr>
+<td style="text-align:right">15</td>
+<td>¡Consejo de Obras informado!</td>
+</tr>
+<tr>
+<td style="text-align:right">20</td>
+<td>¡Despido inmediato!</td>
+</tr>
+<tr>
+<td style="text-align:right">30</td>
+<td>¡El Departamento de Recursos Humanos se intensifica!</td>
+</tr>
+</tbody>
+</table>
+<h2>Doce nuevas funciones</h2>
+<table>
+<thead>
+<tr>
+<th>Función y departamento</th>
+<th>Ataque especial</th>
+<th>Final</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monika · Secretaría</td>
+<td><strong>Terminal Collision</strong> Envíen dos calendarios entre sí.</td>
+<td>El Calendario de los Grises</td>
+</tr>
+<tr>
+<td>Uwe · Porter</td>
+<td><strong>Ascensor de barrido</strong> Tira oponentes con una barrera abierta hacia arriba.</td>
+<td>Definitivamente se negó el acceso</td>
+</tr>
+<tr>
+<td>Heinz · Electricistas</td>
+<td><strong>Cortocircuito</strong> Arrodíllense enemigos cercanos y cierren brevemente sus ataques especiales.</td>
+<td>Salto de energía</td>
+</tr>
+<tr>
+<td>Sabine · Control de calidad</td>
+<td><strong>Denuncia</strong> Regresa a mitad de camino.</td>
+<td>Retorno completo</td>
+</tr>
+<tr>
+<td>Günther · Protección contra incendios</td>
+<td><strong>Pistola de polvo</strong> Cubre tres alturas con una salva.</td>
+<td>Evacuación</td>
+</tr>
+<tr>
+<td>Olaf · Flota de vehículos</td>
+<td><strong>Tira de neumáticos</strong> Envía una rueda en un camino de vuelo plano.</td>
+<td>Carambola de masa</td>
+</tr>
+<tr>
+<td>Mandy · Recepción</td>
+<td><strong>Tráfico de visitantes</strong> Envía dos visitantes de forma diferente y rápida a la carrera.</td>
+<td>Día abierto</td>
+</tr>
+<tr>
+<td>Wolfgang · Seguridad en el trabajo</td>
+<td><strong>Cono de seguridad</strong> Volando en el arco a través del escenario.</td>
+<td>Evaluación de los riesgos</td>
+</tr>
+<tr>
+<td>Renate · Planificación del personal</td>
+<td><strong>Intercambio de capas</strong> Después de un golpe descubierto, cambia los lugares con el objetivo. En cambios competitivos, todos permanecen de su lado.</td>
+<td>Fin de semana obligatorio</td>
+</tr>
+<tr>
+<td>Jens · Administrador de redes</td>
+<td><strong>Pérdida del paquete</strong> Salta dos veces en el camino y perturba los ataques especiales del objetivo.</td>
+<td>Desplome de la red</td>
+</tr>
+<tr>
+<td>Herbert · Pensiones de personal temporario</td>
+<td><strong>Anteriormente, todo era mejor</strong> Tiene una larga deriva. El golpe se aturde y vuela hacia arriba.</td>
+<td>Los buenos tiempos</td>
+</tr>
+<tr>
+<td>Chat-Bert · AI corporativa</td>
+<td><strong>Alucinación</strong> Crea dos ventanas de chat fluctuantes. La pantalla móvil también distribuye instrucciones de funcionamiento cuestionables.</td>
+<td>Transformación digital</td>
+</tr>
+</tbody>
+</table>
+<h2>Medio ambiente de desarrollo de Ralf</h2>
+<p>Los nombres de comandos provienen de la rutina de oficina. Para <strong>Alt + F4</strong> Tira una ventana con las cuatro acciones del juego en la mesa. El mismo nombre Windows-Key combina el juego.</p>
+<table>
+<thead>
+<tr>
+<th>Presionar junto con especial</th>
+<th>Herramienta</th>
+<th>Efectos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No se han adoptado medidas adicionales</td>
+<td>Doble clic</td>
+<td>Ambos ratones de PC vuelan y pueden golpear de nuevo en el camino de regreso.</td>
+</tr>
+<tr>
+<td>Bloque + dirección</td>
+<td>Arrastre y suelte</td>
+<td>Dibuja una meta antes que tú.</td>
+</tr>
+<tr>
+<td>Bloque</td>
+<td>Haga clic derecho</td>
+<td>Contra un ataque atrapado en cubierta.</td>
+</tr>
+<tr>
+<td>Salto</td>
+<td>Strg + Z</td>
+<td>Regresa a tu posición hace tres segundos.</td>
+</tr>
+<tr>
+<td>Strike + dirección</td>
+<td>Administrador de tareas</td>
+<td>Prepárense y encierren brevemente el ataque especial del enemigo.</td>
+</tr>
+<tr>
+<td>Carga</td>
+<td>Pantalla azul</td>
+<td>Tira a los oponentes después de una advertencia.</td>
+</tr>
+<tr>
+<td>Scam</td>
+<td>Errores de compilación</td>
+<td>Dispara tres fragmentos de código como compartimentos.</td>
+</tr>
+<tr>
+<td>Bloqueo + golpe</td>
+<td>Copia y pega</td>
+<td>Copia el truco profesional del personaje cuyo ataque especial te llegó. Sin sumisión, el próximo oponente cuenta.</td>
+</tr>
+<tr>
+<td>Bloque + golpe + dirección</td>
+<td>Alt + F4</td>
+<td>Una ventana se desliza hacia adelante.</td>
+</tr>
+<tr>
+<td>Salto + bloque</td>
+<td>Git reset</td>
+<td>Recuperar la posición y la dirección de la vista desde hace tres segundos.</td>
+</tr>
+<tr>
+<td>Saltar + bloque + dirección</td>
+<td>Firewall</td>
+<td>Configura una pared durante unos dos segundos, que intercepta los proyectiles enemigos.</td>
+</tr>
+<tr>
+<td>Salto + cargador</td>
+<td>Desbordamiento de la cubierta</td>
+<td>Deja que tres ventanas llueven delante de ti.</td>
+</tr>
+<tr>
+<td>Salto + Cargador + Dirección</td>
+<td>Memoria Leak</td>
+<td>Lanza una burbuja de datos que crece y se hace más fuerte a lo largo del camino.</td>
+</tr>
+<tr>
+<td>Strike + Charger</td>
+<td>Debuggers</td>
+<td>Aminora las balas enemigas cerca de ti 35 % de su velocidad.</td>
+</tr>
+<tr>
+<td>Strike + Charger + Dirección</td>
+<td>El conflicto de fusión</td>
+<td>Dos cursores del ratón dibujan oponentes de golpe a usted.</td>
+</tr>
+<tr>
+<td>Salto + Beat</td>
+<td>KR Compiladores</td>
+<td>Convierta el extra cerca en una historia. Sin un extra alcanzable, el compilador está desaparecido.</td>
+</tr>
+</tbody>
+</table>
+<p>Strg + Z y Git Reset necesitan tres segundos de progreso después del inicio del juego y reingreso. Se mantiene la vida, el estrés y la barra de especialidades cuando se retrocede.</p>
+<h3>Formularios de investigación</h3>
+<p><strong>Salto + bloque + Beat</strong> cambia al siguiente formulario sin especial. Ella se quedará hasta que 15 Segundos activos. El rayo bajo Ralf muestra el tiempo restante. Cada nueva activación comienza durante la duración.</p>
+<ol>
+<li><strong>TATARUS</strong> Hace dos ratones rojos. Los ratones voladores se encuentran en una zona más grande.</li>
+<li><strong>AURELIS</strong> Un ataque intercepta automáticamente. El cartel azul cobra dos segundos. Las manos pasan.</li>
+<li><strong>KR Memoria de Mycelia</strong> pone trampas de nudo verde en el suelo a intervalos regulares.</li>
+<li><strong>Gravedad subquantum</strong> aumenta la gravedad para los oponentes cercanos en 1,7-Far.</li>
+<li><strong>KR Maestro del Compilador</strong> Los brazos mecánicos del ratón de Ralf se complementan con fragmentos de código dorado para los latidos estándar.</li>
+</ol>
+<p>Normalmente, un bar completo resuelve <strong>TATARUS</strong> Fuera. En la forma dorada, el final individual se abre en su lugar <strong>KR-IDE</strong>. Si Ralf compilado la noche del trabajo, la advertencia es seguida por una onda de presión y una ducha de bits y ratones.</p>
+<h2>Wardrobe and Figure Editor</h2>
+<p>Encendida <strong>Extras → Editor de Figuras</strong> Elige un estilo de lucha y diseña su apariencia para tu perfil local. El 33 Los originales tienen doce trajes adicionales cada uno. Juntos, estos <strong>396 variaciones de vestuario; y 33 Originales</strong>. Otra estatura, peinado o arma no cambia los valores de combate y zona de impacto. El 21 variantes guardadas de la versión 1.0 Puedes seguir utilizándolo. Los doce nuevos roles comienzan en su condición original.</p>
+<table>
+<thead>
+<tr>
+<th>Activación en el perfil actual</th>
+<th>Disfraz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inmediatamente</td>
+<td>Cambio de noche y oficina en casa</td>
+</tr>
+<tr>
+<td>1 Cerrado</td>
+<td>Viernes 15:59</td>
+</tr>
+<tr>
+<td>3 Rondas</td>
+<td>Servicio de invierno</td>
+</tr>
+<tr>
+<td>5 Rondas</td>
+<td>TATARUS</td>
+</tr>
+<tr>
+<td>10 Rondas</td>
+<td>héroes postales</td>
+</tr>
+<tr>
+<td>15 Rondas</td>
+<td>KR Maestro</td>
+</tr>
+<tr>
+<td>3 K. o.</td>
+<td>Vikingos</td>
+</tr>
+<tr>
+<td>8 K. o.</td>
+<td>neón</td>
+</tr>
+<tr>
+<td>20 K. o.</td>
+<td>Oro</td>
+</tr>
+<tr>
+<td>30 K. o.</td>
+<td>AURELIS</td>
+</tr>
+<tr>
+<td>Código secreto en el menú principal</td>
+<td>Hackers</td>
+</tr>
+</tbody>
+</table>
+<p>&lt;details&gt;
+&lt;summary&gt;Mostrando código secreto&lt;/summary&gt;</p>
+<p>Pulse en el menú principal <strong>1337</strong> arriba de la fila superior de numerales. Después de eso, el traje de hacker se puede crear en el editor de figuras.</p>
+<p>&lt;/details&gt;</p>
+<p>La vista previa muestra trajes cerrados junto con el progreso. <strong>Enter</strong> en un campo de texto comienza o termina la entrada. En otros campos se apodera de <strong>Enter</strong> sus cambios y elegir el papel actual para el lugar marcado. <strong>Proyecto</strong> restablecer la vista previa del rol actual. <strong>Esc</strong> Deja al editor sin guardar. Más detalles sobre voz, emote y animación se pueden encontrar en <a href="Dokumentation-Figuren100.md.html">Manual para la primera versión del editor</a>.</p>
+<h2>Opositores de computadora</h2>
+<p>Los diez niveles van desde la interna a la IA casera. En niveles más altos, las preferencias de los rodillos individuales son particularmente llamativas. Klaus Toma desvíos para el café. Torsten Cubiertas en caso de peligro mientras Rita Entonces, la salva girando. Ralf Busca la oportunidad de un contador. Stefan tiene en cuenta la vida, K. o. y estrés. Alex Prueba con saltos sorprendentes. Herbert Espera hasta que el oponente cierre la brecha.</p>
+<h3>Aprendizaje local</h3>
+<p>Abierto <strong>Extras → Editor de Figura → F2</strong>. Elija <strong>Aprendizaje local</strong> y confirmar con <strong>Enter</strong>. El aprendizaje se apaga inicialmente. Desde el siguiente juego local completo, el juego recuerda qué técnicas prefieren las personas en el ordenador. Las etapas <strong>Gestión de equipos</strong>, <strong>Junta de Directores</strong> y <strong>House AI</strong> utilizar estas experiencias en las luchas locales posteriores.</p>
+<p>Los que bloquean a menudo tienen que esperar más lanzamientos. Contra muchos saltos, la AI intenta interceptar al oponente en el aire. Puede elegir una dirección preferida de viaje, bloquear los golpes de carga y ataques especiales, cubrir el camino de regreso después de los rescates y luchar por extras populares. Los ajustes siguen reglas y frecuencias. Puedes estar equivocado.</p>
+<p>El archivo <code>KI-Training.txt</code> en el perfil activo almacena el ajuste, contadores resumidos y la tabla de liga. Los contadores incluyen juegos completos, tipos de ataque, movimiento izquierdo y derecho, saltos, intentos de bloque, rescates, tiempo de juego activo en pasos de simulación, y los diez tipos de extras. No incluye el juego, pulsaciones de teclas, identificadores de dispositivo y grabaciones de audio. Ab 128 Los juegos con azar se reducen regularmente contrarrestos mayores en un octavo. Así funcionan los hábitos cambiados.</p>
+<p>Juegos en línea, juegos abandonados, el curso, familiarización, caja de arena del caos y juegos de computadora puros no proporcionan ningún nuevo aprendizaje. Cuando se apaga, los contadores permanecen intactos. Con <strong>Eliminar los datos de aprendizaje</strong> Y luego una segunda confirmación, la restablecerás permanentemente. La liga se conservará.</p>
+<h3>AI Training League</h3>
+<p>En la misma página, puedes <strong>Ver un Duel de AI</strong> o <strong>16 Duelos en fila</strong> Empieza. Elige con <strong>↑ ↓</strong>, confirmar con <strong>Enter</strong> y hojas con <strong>← →</strong> a través de la mesa. <strong>Esc</strong> Rompe el lote de correr. Los duelos ya completados siguen marcados. Su ocupación y reglas del juego serán restauradas.</p>
+<p>Una temporada dura 33 Jugadores con cada 16 Los duelos y un papel libre de juegos. Cada uno de los 33 Los personajes se reúnen una vez por todas. Esto nos da 528 reuniones. Una vida, casa AI y seis espacios clásicos cambiantes sin objetos o eventos aleatorios se aplican. La liga no utiliza datos de aprendizaje personal y no acredita el éxito del jugador.</p>
+<p>Una victoria trae tres puntos, un sorteo. En el caso de la corbata de puntos, la diferencia cuenta de K. o. y caídas propias, entonces las victorias y finalmente el orden de los roles. <strong>Inicio de nueva temporada</strong> vacía sólo la tabla de liga después de la confirmación.</p>
+<h2>Prueba reproducible bajo Windows</h2>
+<p>Según una corriente KR-Arma en el directorio del proyecto PowerShell 7 Llamando.</p>
+<pre><code class="language-powershell">./Labor/Figuren110.ps1 -Balance -Seed 1627000
+</code></pre>
+<p>La primera ruta de salida apunta a su propia carpeta de prueba. Los programas de prueba ejecutables usan KR- Cabeza de traducción, cabecera de juego y perfiles temporales. Sin <code>-Balance</code> Las dos largas series de duelos se eliminan. Las siguientes pruebas se realizan independientemente.</p>
+<table>
+<thead>
+<tr>
+<th>Programa de ensayo</th>
+<th>Objetivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>figurenprobe</code></td>
+<td>Ataques especiales, tanto direcciones de mirada, orden de procesamiento inverso, bloqueo y falta, todos los roles y fortalezas del juego</td>
+</tr>
+<tr>
+<td><code>figuren110</code></td>
+<td>Comandos, formularios de investigación, ataques aéreos, lanzamientos, saltos de pared, tiempo de contracarga, final de equipo, serie, cinco canales de entrada, perfil de aprendizaje y plan de juego de liga</td>
+</tr>
+<tr>
+<td><code>schicht</code></td>
+<td>Archivos de personal, tareas maestras, límites, progreso, repetición y prioridad de anuncios</td>
+</tr>
+<tr>
+<td><code>matrix</code></td>
+<td>golpes y lanzamientos simultáneos, 288 Combinaciones de ocupación espacial, espejo y orden, advertencia y fin de todos 33 Finales, posiciones de inicio</td>
+</tr>
+<tr>
+<td><code>atelierprobe</code></td>
+<td>Ambas asignaciones de teclado en el paquete de invitados, editor, protección de perfil, toma de posesión 21 on 33 Rolls, 528 Juegos de la liga, previsualizaciones en SDL Rendidor de software</td>
+</tr>
+</tbody>
+</table>
+<p>El control de imagen compara los datos de píxel de las cifras renderizadas. No mide la velocidad de marco en el monitor ni la calidad de una salida de audio física. Las pruebas de entrada utilizan el código de juego para la asignación del teclado y el formato del paquete. No simulan una conexión a Internet.</p>
+<p>Con <code>-Balance</code> Todos entran 528 Parejas de roles en los seis escenarios clásicos y todos los diez niveles con asientos intercambiados. Hay tres vidas, sin objetos y sin eventos aleatorios. <code>Duelle.csv</code> contiene 63.360 lotes individuales; <code>Bilanz.csv</code> los resultados por función. Para cada figura, el resultado es 3.840 misiones.</p>
+<p>Una serie separada en <code>Rita.csv</code> Identifica Rita y Torsten directamente opuesto. Para cada uno de los valores de inicio 820001 a 820020 Ejecutar seis arenas, diez niveles y ambos cursos una vez con reglas estándar y una vez sin objetos y eventos. Estos son 4.800 Mucho. Además, la comparación de las once figuras originales con el mismo programa de matriz se puede hacer sobre todos los emparejamientos ordenados, los valores de inicio 1 a 20 y realizar las seis arenas clásicas en profesional.</p>
+<h3>Resultado local 19. Diciembre 2026</h3>
+<p>Todos 706 Comprobaciones de la figura, 721 - Comprobaciones técnicas y de entrada; 277 pruebas de cambio; y 921 Se aprobaron exámenes editoriales. La matriz tampoco reportó errores. Una trampa de nodos asignada incorrectamente <strong>KR Memoria de Mycelia</strong> ha sido corregido. La prueba adicional primero reprodujo la herencia de la fuerza final y luego confirmó el golpe independiente correcto 11 % de estrés.</p>
+<p>El revisor de editores distinguió todo 429 Representaciones originales y de vestuario basadas en sus datos de píxel. La liga entera de AI terminó con 32 Reuniones por figura. Se examinó el aborto de la temporada, continuación, restablecimiento y separación del progreso de los jugadores y stand de la liga.</p>
+<table>
+<thead>
+<tr>
+<th>Serie</th>
+<th style="text-align:right">Muchas</th>
+<th style="text-align:right">Residue</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>33 Rollers, diez pasos</td>
+<td style="text-align:right">63.360</td>
+<td style="text-align:right">30</td>
+<td>Las acciones de la victoria 42,29 % a 55,89 %. Ralf 45,05 %, Rita 51,33 %.</td>
+</tr>
+<tr>
+<td>Rita Resultado Torsten, estándar</td>
+<td style="text-align:right">2.400</td>
+<td style="text-align:right">6</td>
+<td>Rita 1.226 victorias, Torsten 1.168</td>
+</tr>
+<tr>
+<td>Rita Resultado Torsten, Sin extras y eventos</td>
+<td style="text-align:right">2.400</td>
+<td style="text-align:right">7</td>
+<td>Rita 1.166 victorias, Torsten 1.227</td>
+</tr>
+<tr>
+<td>Once figuras originales, profesionales, estándar</td>
+<td style="text-align:right">13.200</td>
+<td style="text-align:right">8</td>
+<td>Las acciones de la victoria 47,79 % a 54,17 %</td>
+</tr>
+<tr>
+<td>Once personajes originales, profesionales, sin extras y eventos</td>
+<td style="text-align:right">13.200</td>
+<td style="text-align:right">13</td>
+<td>Las acciones de la victoria 44,38 % a 57,33 %</td>
+</tr>
+</tbody>
+</table>
+<p>Todos 94.560 Los duelos terminaron dentro del límite de simulación. Las acciones ganadoras incluyen sorteos en el denominador. Rita Ganador en comparación de pares separados 2.392 de 4.800 - Lotes; Torsten 2.395. La fuerza del juego marca una diferencia en esta muestra. Ganando entre ambos conjuntos de reglas Rita en el aprendiz 214 de 480 Juegos, en el profesional 217 de 480 y a los aprendices 300 de 480. Por lo tanto, el resultado general no puede transferirse a cada etapa y arena.</p>
+<p>Después de corregir la trampa del nodo, toda la serie se repitió con el nuevo programa de matriz construido y los mismos valores de inicio. Los cuatro archivos de resultados eran similares a byte. La repetición sirve para la prueba de reproducibilidad y cuenta sólo una vez en la tabla.</p>
+</article>
+<a href="../../developer.html?lang=es-ES#d4">← Guía de desarrollo</a></main></body></html>

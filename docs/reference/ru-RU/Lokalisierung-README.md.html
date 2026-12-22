@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru-RU" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>i18Token в E-POST CHAOS · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ru-RU">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ru-RU#d4">← Руководство разработчика</a><a href="../../index.html?lang=ru-RU">Руководство по игре</a></nav>
+<select id="lang" aria-label="Язык"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" selected>Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Русский · Машинный перевод · <a href="../Lokalisierung-README.md.html" lang="de">Deutsch</a></small><article><h1>i18Token в E-POST CHAOS</h1>
+<h2>Происхождение</h2>
+<p>В папке i18Token Содержит ядро C++ из проекта i18Token Двигатель-основной разработчик. поставляемый <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Lokalisierung/i18Token/LICENSE">Лицензионный файл</a> GNU AGPL v3. Оригинальный значок README называется MIT. Эта интеграция принимает на себя текст предоставленной лицензии без изменений. Уточнение возможного отдельного выпуска является обязанностью правообладателя.</p>
+<p>Am 20.12.2026 в этом экземпляре доступ к активному каталогу по C++20- Атомики переключались, читали запросы на экзамен, индексы заполнителей и глубину рекурсии экзамена ограничивались, а последовательности выхода дополнялись процентами и пробелами. Исходные файлы исходного движка остаются отдельными.</p>
+<h2>Время выполнения</h2>
+<p>Это KR- Совмещение проекта core.hpp Один раз в своей переводческой группе. Заголовок включает в себя реализацию двигателя. Для этого не требуется дополнительный двигатель DLL.</p>
+<p>epci18n::load Функциональные нагрузки UTF-8 Каталоги из указанного каталога. Проверяет синтаксис, двойные ключи, UTF-8, ссылки, циклы и существующие языковые идентификаторы. Неудачные изменения приведут к ранее активному взгляду. Недействительный или отсутствующий специально выбранный каталог содержит ложные сведения. Немецкий язык работает непосредственно через исходные тексты, если файл каталога отсутствует.</p>
+<p>В случае отдельных пропущенных записей сначала португальский из Португалии применяется к Бразилии, а затем к британскому английскому языку. Другие ненемецкие языки используют английский как резерв. Дополнительный заголовок каталога @meta fallback=xx-XX может изменить порядок. Если перевод отсутствует, то в поисковой выдаче используется немецкий исходный текст. Функция lookupToken ожидает идентификатор и возвращает пустую строку, если идентификатор неизвестен.</p>
+<p>Немецкая струна определяет 16- цифровой шестнадцатеричный идентификатор с помощью FNV-1a 64 О неизмененном UTF-8-Байты. Капитализация и пустое пространство также актуальны. Формат каталога позволяет использовать дополнительные этикетки в скобках после идентификатора. Пример выходного ключа Hello</p>
+<pre><code class="language-text">@meta locale=fr-FR
+a430d84680aabd0b: Bonjour
+</code></pre>
+<p>Местонахождение %0, %1 и т.д. Может изменить свой порядок. Прошедшие имена игроков и другие аргументы являются буквальными. Знак с двойным процентом дает знак процента. Двойной @ равен одному @. Написание получает пространства на краях. Двойная обратная реакция дает один ответный удар. Варианты {zero}, {one}, {two}, {few}, {many} и {other} доступны для целых множественных чисел.</p>
+<h2>Тест</h2>
+<p>В проекте сплетение с C++20- Инструментарий KR Compiler IDE казнить.</p>
+<pre><code class="language-powershell">g++ -std=c++20 -Wall -Wextra -Werror Lokalisierung/test.cpp -o TestI18n.exe
+./TestI18n.exe
+g++ -std=c++20 -Wall -Wextra -Werror Lokalisierung/qa.cpp -o Katalogtest.exe
+./Katalogtest.exe Sprachen &gt; Kataloge.csv 2&gt; Katalogfehler.txt
+</code></pre>
+<p>Изолированный тест двигателя генерирует собственные файлы-образцы во временном каталоге. С другой стороны, QA проверяет фактическое 20 Каталоги перед каждой заменой резолюции против де-ДЕ. В нем сообщается о пропавших и неожиданных идентификаторах, пустых значениях, поврежденных персонажах и неисправных заполнителях. Одинаковые строки считаются отдельно, так как имена и некоторые термины могут быть одинаковыми на разных языках. Возвращаемая стоимость 0 Это означает, что структурный тест был пройден. Полнота каталога немецких источников, лингвистическое качество и видимая ширина текста требуют дополнительных исследований.</p>
+</article>
+<a href="../../developer.html?lang=ru-RU#d4">← Руководство разработчика</a></main></body></html>

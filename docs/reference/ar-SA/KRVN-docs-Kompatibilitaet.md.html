@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar-SA" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التوافق والاختبار الميداني · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ar-SA">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ar-SA#d4">← دليل المطور</a><a href="../../index.html?lang=ar-SA">دليل اللعبة</a></nav>
+<select id="lang" aria-label="اللغة"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" selected>العربية</option></select></header>
+<main class="reference"><small>العربية · ترجمة آلية · <a href="../KRVN-docs-Kompatibilitaet.md.html" lang="de">Deutsch</a></small><article><h1>التوافق والاختبار الميداني</h1>
+<table>
+<thead>
+<tr>
+<th>البيئة</th>
+<th>دائمة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows x64</td>
+<td>KR-Broker, :: اختبار العملاء غير المرئيين، واللعب والتركيب محليا</td>
+</tr>
+<tr>
+<td>Linux x64</td>
+<td>KR-Broker وزبون لا يُعرفون برأسه كعامل كهرباء تحت سيطرة أوبونتو في دبليو إس إل</td>
+</tr>
+<tr>
+<td>UDP ليس مقفلاً</td>
+<td>&quot;الأوتوماتيكي&quot; هو من يختار TCP. اللعبة تبث اللغة داخل TLS- حاليا</td>
+</tr>
+<tr>
+<td>فقط Relay</td>
+<td>لا إطلاق سراح مرشحين مباشرين UDP-Relay أو TCP</td>
+</tr>
+<tr>
+<td>LAN, EPOST14 و Python-Relay</td>
+<td>طرق قديمة منفصلة عدم قبول أي قبول KRVN تذاكر إلى البحث عن الشبكة المحلية</td>
+</tr>
+<tr>
+<td>EPOSTV1 بدون بيانات ثقة كاملة</td>
+<td>عدم الانضمام</td>
+</tr>
+<tr>
+<td>الجمهور Broker وعلاقتين</td>
+<td>قيد الاستحقاق</td>
+</tr>
+</tbody>
+</table>
+<p>للاستعداد W01 مأذون به، يمكن الوصول إليه Broker ابدأ الخدمة بشهادة خاصة بك المضيف والضيف في الواقع بحاجة إلى استخدام علاقات مختلفة. في مصدر اللعبة على الجهاز الأول، تنفيذ القيادة التالية. حاكم الضيف بدلاً من مضيف الجهاز الثاني Denomination DNS يستعاض عن أسماء المثال.</p>
+<pre><code class="language-powershell">./krvn_adapter/Feldversuch.ps1 -Game ./EPostChaos.exe -Role Host -Broker broker.example.org:47935 -Mode auto
+</code></pre>
+<p>مرة واحدة مع Relay و مع إطلاق سراح مزدوج من أجل TCP-مُعدّل نمط الإرسال . مدة الانضمام Enter حتى الردهة، الطريق الفعلي للضيف، تقدم اللعبة، تأكيد الوضع النهائي ودرجة الإشهار على الشاشة على كلا الجانبين اتركوا (والان) على جهاز اختبار وتحققوا من العودة بدعوة صحيحة لا شبكات أجنبية مزعجة ولا يحل هذا الدليل محل المحاكاة ونقل البيانات المحلية.</p>
+</article>
+<a href="../../developer.html?lang=ar-SA#d4">← دليل المطور</a></main></body></html>

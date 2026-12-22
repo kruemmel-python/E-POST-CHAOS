@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en-GB" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KR Virtual Network 2.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=en-GB">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=en-GB#d4">← Developer guide</a><a href="../../index.html?lang=en-GB">Game guide</a></nav>
+<select id="lang" aria-label="Language"><option value="de-DE" >Deutsch</option><option value="en-GB" selected>English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>English (UK) · Machine translation · <a href="../KRVN-README.md.html" lang="de">Deutsch</a></small><article><h1>KR Virtual Network 2.0</h1>
+<p>KRVN connects applications via outgoing connections to a self-operated Broker. Version 2.0 supplements the private invitation with <a href="KRVN-docs-Verzeichnis.md.html">Public spaces, short code and host change</a>. Peer peer 1 is the host. The remaining IDs are valid in the current room. No one shall be created Windows-network adapter or routes.</p>
+<h2>Building independently</h2>
+<p>Provided that PowerShell 7, the complete Windows-issuance of KR 4.3.2 including Rust- and Zig-Toolchain as well as Go 1.27. The tests shall be carried out in addition to Python 3, OpenSSL and for the Linux- Launch of Ubuntu x64. There will be no Go-Third-party modules downloaded.</p>
+<pre><code class="language-powershell">$KR = 'H:/KR-Compiler/release-stage-v4.3.2/KR-Compiler-Windows-x64-v4.3.2'
+./scripts/Build.ps1 -KR $KR -Out H:/KRVN_Work/Windows
+./scripts/Build.ps1 -KR $KR -Out H:/KRVN_Work/Ubuntu -Linux
+python tests/abi.py H:/KRVN_Work/Windows/KRVN.dll
+python tests/smoke.py H:/KRVN_Work/Windows
+go test -count=1 -parallel 4 -timeout 8m ./udp ./transport
+</code></pre>
+<p>The build creates two separate KR-Projects from broker and examples under the working directory selectable with -Work. The submissions main.kr.in They are there as main.kr provided. So the recursive KR-Source search in the parent game no further entry points. The KR-CLI Produced C++20 with Rust-Border Testing and Native Python-AOT policy. The broker core and the network client are Go Libraries in the same process. Windows requires the respective DLL next to the EXE. On Linux The .so files belong next to the executable files. After unpacking, if necessary chmod +x KrvnBroker KrvnExample execute.</p>
+<h2>Rapid test</h2>
+<p>Im KRVN- Source folder under Linux <code>sh scripts/Linux.sh /pfad/zum/bin --selftest</code> execute. The exam starts real processes with a local temporary certificate. Host and guest transmit per path 16 MiB in both directions. The invitation is passed on through anonymous process lines. The test does not require external services.</p>
+<p>Manually starts <code>KrvnExample host broker.example.org:47935 - tcp</code> the host. He issues the private invitation once on the console. The counterpart <code>KrvnExample guest broker.example.org:47935 - tcp</code> hand over the invitation via the standard input. Replace the example name with your own Broker. Instead - a PEM trust anchor is possible. The example only checks test bytes and no independent application identity. Share invitations through a trusted channel.</p>
+<ul>
+<li><a href="KRVN-docs-Broker.md.html">Operation and certificates</a></li>
+<li><a href="KRVN-docs-Transport.md.html">Space protocol and security limits</a></li>
+<li><a href="KRVN-docs-UDP.md.html">Direct UDP-connections and Relay</a></li>
+<li><a href="KRVN-docs-API.md.html">C-ABI and integration</a></li>
+<li><a href="KRVN-docs-Bestand.md.html">Starting point of the first test project</a></li>
+</ul>
+<p>The current proof applies to the local test environment. There is no pre-set public service and no assurance that third party network operators will allow the connections.</p>
+</article>
+<a href="../../developer.html?lang=en-GB#d4">← Developer guide</a></main></body></html>

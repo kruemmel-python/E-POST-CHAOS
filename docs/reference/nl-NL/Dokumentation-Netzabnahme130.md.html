@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="nl-NL" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Netwerkacceptatietests voor E-POST CHAOS 1.3.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=nl-NL">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a><a href="../../index.html?lang=nl-NL">Spelhandleiding</a></nav>
+<select id="lang" aria-label="Taal"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" selected>Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Nederlands · Automatische vertaling · <a href="../Dokumentation-Netzabnahme130.md.html" lang="de">Deutsch</a></small><article><h1>Netwerkacceptatietests voor E-POST CHAOS 1.3.0</h1>
+<p><strong>Staande 19. December 2026 · Protocol 11 · Evaluatie van de lokale ontwikkeling</strong></p>
+<p>De test gebruikte afzonderlijke processen op een ontwikkelpc. De Windows- en Linux-Server kernen werden geïnstalleerd na de balans correctie voor Rita en Torsten nieuw gebouwd uit dezelfde bron. De proeven onder Linux Ze waren actief op WSL in Ubuntu.</p>
+<h2>Resultaten</h2>
+<table>
+<thead>
+<tr>
+<th>Gebied</th>
+<th>Opmerkingen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dedicated servers</td>
+<td>Windows x64 en Linux x64 elk van de volgende elementen 746 nettobeeldtests in 64 de wijzen en 56 Arenas. Beiden verwerkten zeven grootschalige varianten, evenals 8 Actief actief TLS- verbindingen en 16 Toeschouwers tegelijk. Andere verbindingen boven de grens werden afgewezen.</td>
+</tr>
+<tr>
+<td>Kamers en seizoen</td>
+<td>Room directory, wachtwoord, gereedheid, hervatting met nieuwe ticket, AI vervanging, vooruitgang, toernooi plannen met 4, 8, 16, 32 en 64 Plaatsen, seizoensveranderingen, afwijzing van gewijzigde ratinggegevens en lopende IP-sloten en dempende circuits zijn doorgegeven. Het toernooi examen gecontroleerd het toernooi schema.</td>
+</tr>
+<tr>
+<td>Windows- Game client</td>
+<td>De testclient speelde tegen de bijgewerkte Windows Server in klassiek kamer en in acht-speler teamgevecht. Beiden gebruikten de laatste arena en de laatste speelbare rol.</td>
+</tr>
+<tr>
+<td>Hostwijziging in het spel</td>
+<td>In een ronde van vier en een ronde van acht, een andere speler aangesloten bij de lopende gevecht. Na de gedwongen TCP- Ancel nam een eerder bevestigde vervanger over. In de achtste ronde, alle bevestigd 16 Toeschouwers voor en na hun plaats te veranderen. De AI nam het karakter van de chique gastheer over.</td>
+</tr>
+<tr>
+<td>Netwerkafbeeldingen</td>
+<td>15.759 Klassieke afbeeldingen bedekt 64 de wijze van gebruik; 64 Cijfers, 56 arena&#x27;s; en 15 Al niveaus. De grootste was 1.909 Byte lang. Alles 250 De gebeurtenis-ID&#x27;s werden apart gecontroleerd. 47.469 Andere afbeeldingen opgenomen alles 392 Combinaties van zeven regels van de wedstrijd en 56 Arenae tot het resultaat.</td>
+</tr>
+<tr>
+<td>Archief</td>
+<td>19 EPC8-, 29 EPC9- en 44 EPC10-Afbeeldingen van vorige scores werden lokaal geplaatst in EPC11 Vertaal en herlees. De netwerklezer heeft de oude formaten afgewezen. Verkorte beelden werden weggegooid.</td>
+</tr>
+<tr>
+<td>Taal</td>
+<td>Testsignalen hadden betrekking op kalibratie, geluid en echoreductie, automatisch volume, vier stemfilters, stereo-runtime en richting. De vier lokale signalen, WAV aankondigingen, ondertitels stilte en het aparte kijkkanaal bestonden ook. Windows-Diktat herkende een Duitstalige testset 200 synthetisch gegenereerde audioframes.</td>
+</tr>
+<tr>
+<td>vertraging en Relay</td>
+<td>De ontwikkeling klant ontvangen 0, 40, 80 en 150 ms nominale ronde tijd en op 80 ms met jitter in elk geval 240 Voltooid TLS- Antwoorden. De afzonderlijke Relay-test van de toegezonden gegevens aan 23 parallelle gastenverbindingen. Een extra run gebruikt echte gaming processen.</td>
+</tr>
+</tbody>
+</table>
+<p>Twee leesfouten werden gevonden tijdens de netto-afbeeldingscontrole. In de Arena 42 de bovenste voetstuk mag tijdelijk nul in breedte zijn wanneer het wordt getrokken. In luchtcombo&#x27;s kunnen figuren boven de vorige hoogtelijn vliegen. Na de correcties werd de gehele nettobeeldtest doorstaan.</p>
+<h2>Verificatie</h2>
+<p>De belangrijkste herhaalbare tests zijn in het project. Ze hebben Python van 3.11, OpenSSL, de respectievelijke native server core en voor het spel tests de Windows- Versie met hun bibliotheken. Aan Windows De lokale speelhaven moet vrij zijn voor de tests. De tests beginnen de ene na de andere.</p>
+<pre><code class="language-powershell">pwsh -NoProfile -File ./Netztest.ps1
+python -B Online/Servertest.py
+python -B Online/Servertest.py --spiel ./EPostChaos.exe
+python -B Online/Relaytest.py
+python -B Online/Relaytest.py --spiel ./EPostChaos.exe
+</code></pre>
+<p>Aan Linux Test <code>python3 -B Online/Servertest.py</code> tot Linux- Core. Operatie en server opties zijn in de <a href="Dokumentation-Mehrspieler.md.html">Multiplayer-instructies</a>.</p>
+<h2>Beperkingen</h2>
+<p>De tests met spelprocessen liepen op Loopback. Kunstmatige latencies zijn geen meting van echte internetpaden. De stemtest gebruikte testsignalen en synthetische taal. Verschillende hoofdtelefoons, akoestiek in de kamer en de herkenning van spontaan gesproken zinnen werden niet praktisch getest. Er was geen openbare dienst en geen vier uur durende test.</p>
+<p>De metingen met de ontwikkelcliënt, de archiefcontrole en de netto beeldmatrix werden uitgevoerd voordat de eindbalanscorrectie plaatsvond. Daarna, zowel server controleert en de twee Windows Herhaalde clientverbindingen met de nieuw gebouwde serverkernen. De aanvaarding van het draagbare eindpakket is een afzonderlijke teststap.</p>
+</article>
+<a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a></main></body></html>

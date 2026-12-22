@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ko-KR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>공공 브로커 배포 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ko-KR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ko-KR#d4">← 개발자 안내서</a><a href="../../index.html?lang=ko-KR">게임 가이드</a></nav>
+<select id="lang" aria-label="언어"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" selected>한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>한국어 · 기계 번역 · <a href="../KRVN-docs-Betrieb210.md.html" lang="de">Deutsch</a></small><article><h1>공공 브로커 배포</h1>
+<p>서버 선택은 자신의 도메인 및 유효한 인증서 체인. 업데이트 DNS-주소 변경에 대한 문의 서비스 및 게임은 플레이어의 고정 주소를 필요로하지 않습니다. 직접 연결은 해당 카운터의 주소를 나타냅니다. Relay 사전 설정은 남아있다.</p>
+<h2>서버 시작</h2>
+<p>으로 Linux systemd 버전으로 247 은 KrvnBroker 의 의 libkrvnbroker.so 으로opt/krvn. 실행의 오른쪽 설정 Broker. 의 의 의 의 fullchain.pem 의 의 privkey.pem 으로etc/krvn 한정된 판독권 의향 krvn.service 동적 서비스 계정을 사용하고 체계화된 자격 증명을 통해 인증서를 읽습니다. 단위를 복사 /etc/systemd/system, 짐과 systemctl daemon-reload 새로운 시작 systemctl enable --now krvn.service. 의논문을 확인 -u krvn.service 의 의 READY. 유지 보수 창에서 인증서 갱신 후 서비스를 재시작합니다. 방을 재시작에 잃어 버립니다.</p>
+<p>으로 Windows 의 시작 KrvnBroker.exe 목록의 KrvnBrokerCore.dll 매개 변수 Broker.md. . 작업자 위치 입력 TCP 의 의 UDP 47935 무료 서비스, 제공 하는 경우. 차단된 경우 UDP 의 의 의 의 TCP-환불 가능 외부 테스트 포트를 사용하여 접근성을 확인합니다.</p>
+<h2>미리 설정된 목록으로 분산 게임</h2>
+<p>의 시작 Spielpaket.ps1 으로 PowerShell 7 unpacked 게임 복사 및 목록을위한 게임 폴더 DNS 이름과 항구. 각 주소의 스크립트 체크 TLS-연결 및 인증서 이름. 그것은 연산자 또는의 소유권을 확인하지 않습니다 KRVN-게임 프로토콜. 테스트 실행에 의해 별도의 반대를 검증합니다. 현재 목록은 overwritten이 아닙니다. 게임 복사본에서 나중에 KRVN-Broker.txt. 개인 키 또는 테스트 인증서를 공유하지 마십시오. F5 그리고 P는 그 때 방 명부를 위해 충분합니다. Tab 의문사항 플레이어 프로파일의 항목은 우선 순위를 가지고 있습니다.</p>
+<h2>의약</h2>
+<p>제3자 서비스에 대한 자동 출판이 없습니다. 새로운 룸 목록을 통해 다른 중급의 진행중인 게임을 할 수 없습니다. 공개 이름은 자유롭게 선택 가능합니다. 비밀 게임의 경우 추가 암호와 짧은 코드를 공유하는 별도의 기밀 방법을 가진 개인 공간을 사용하십시오.</p>
+</article>
+<a href="../../developer.html?lang=ko-KR#d4">← 개발자 안내서</a></main></body></html>

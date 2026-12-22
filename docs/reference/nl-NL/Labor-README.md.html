@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="nl-NL" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Windows-acceptatietest · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=nl-NL">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a><a href="../../index.html?lang=nl-NL">Spelhandleiding</a></nav>
+<select id="lang" aria-label="Taal"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" selected>Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Nederlands · Automatische vertaling · <a href="../Labor-README.md.html" lang="de">Deutsch</a></small><article><h1>Windows-acceptatietest</h1>
+<h2>Acceptatietests 1.6.0</h2>
+<p><a href="Dokumentation-Abnahme160.md.html">Testverslag</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Konzern160.ps1">Groep</a> · <a href="Dokumentation-Balance160.md.html">Saldo</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Verbund160.py">Browserrollen</a></p>
+<p>Na KR- Bouwen start in de projectmap PowerShell 7 Groepscontrole met drie lokale HTTP-rollen.</p>
+<pre><code class="language-powershell">$env:EPOST_PYTHON = 'python'
+./Labor/Konzern160.ps1
+python Online/Vorstandtest.py
+</code></pre>
+<p>De testbank stelt zijn eigen map in <code>tmp</code> a. Voor het extra profiel monster, u <code>EPOST_CAMPUS_FIXTURE</code> op een map met kopieën van <code>Firma.txt</code> en <code>Konzern160.bin</code>. De oproep <code>./Labor/Konzern160.ps1 -Job CampusProfil160</code> controleert de bemanning 30 Gezelschap minuten en herladen. Gebruik een profiel met een campus en genoeg budget voor de vacatures.</p>
+<h2>Acceptatietests 1.5.3</h2>
+<p><a href="Dokumentation-Abnahme153.md.html">Verificatierapport en oproepen</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse153">Meetwaarden</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.ps1">Windows</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.sh">Linux en WSL</a></p>
+<p>De Linux-Check vereist bovendien de afzonderlijke opgegeven referentiemap. De geïntegreerde Windows-Tests kunnen worden uitgevoerd met <code>./Bauen.ps1 -Test</code> uitvoeren.</p>
+<h2>Kantoorspelen</h2>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/derby.cpp">Derby</a> Test 32 Duels met de normale hit rating. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/sportprobe.cpp">Sportmonster</a> Test 24 Runs per discipline en decathlete evenals gerichte input voor alle twaalf sporten. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/modi150UI.cpp">Menumonster</a> start elke selectie over F6 in de sportmanager en in het disciplinemenu. De drie tests zijn in Abnahme150.ps1 inbegrepen.</p>
+<h2>Acceptatietests 1.5.2</h2>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/moral151.cpp">Moraaltest</a> Begin met lege voorraad en nul moraliteit. Het bekijkt drie bedrijfsdagen in vier snelheden, arbeidsomstandigheden, staking en herstel. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/control151.cpp">Controlecentrum</a> De staat registreert voor en na de eerste facturering. De <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/pruefen.py">PDF-verificatie</a> vereist pypdf en draait nadat de handleiding is gemaakt. De <a href="Dokumentation-Abnahme152.md.html">Acceptatietests</a> Documenteer de mate van test.</p>
+<h2>Acceptatietests 1.5.1</h2>
+<pre><code>./Labor/Abnahme150.ps1 -ServerBin ./Online -Balance -Vermittlung
+</code></pre>
+<p>Voor Windows x64 Leidend <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme150.ps1">Abnahme150.ps1</a> de bouw, kern, profiel, back-up en pakketcontroles, netwerkvertragingen en beeldmeting. Als..ServerBin is een map met EPostServer.dll en libepostserver.so van dezelfde bron. - Balance complements Piloot, Rita-Vergelijken en gerichte range testen. - Referencing test de lokale Relay. Voor de netwerkcontrolepoort 47931 Houd de runs vrij en start de runs na de andere.</p>
+<p>De spelversie maakt geen synthetische taal. De facultatieve taalmonster <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Sprachtest150.ps1">Sprachtest150.ps1</a> Heeft de Duitse nodig Windows-Voice Hedda en een lokale herkenner. Het migratiemonster <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/zeitlinien150.cpp">zeitlinien150.cpp</a> Een kopie van een geldig bestand nodig TATARUS-140 teststandaarden met 80 Personen op de werklijst. De lijst TATARUS-150 We moeten daar nog niet bestaan. Zoals in het geval van organismen150.cpp tegen de inheemse DLL links. Het monster evalueert twee experimenten, controleert de afzonderlijke profielen en laadt de nieuwe generatie met alle van hen 100 personen.</p>
+<p><a href="Dokumentation-Abnahme151.md.html">Testresultaten 1.5.1</a> · <a href="Dokumentation-Abnahme150.md.html">Eerdere acceptatietests</a></p>
+<h2>Windows-acceptatietest</h2>
+<h2>Acceptatietests 1.6.0</h2>
+<p><a href="Dokumentation-Abnahme160.md.html">Testverslag</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Konzern160.ps1">Groep</a> · <a href="Dokumentation-Balance160.md.html">Saldo</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Verbund160.py">Browserrollen</a></p>
+<p>Na KR- Bouwen start in de projectmap PowerShell 7 Groepscontrole met drie lokale HTTP-rollen.</p>
+<pre><code class="language-powershell">$env:EPOST_PYTHON = 'python'
+./Labor/Konzern160.ps1
+python Online/Vorstandtest.py
+</code></pre>
+<p>De testbank stelt zijn eigen map in <code>tmp</code> a. Voor het extra profiel monster, u <code>EPOST_CAMPUS_FIXTURE</code> op een map met kopieën van <code>Firma.txt</code> en <code>Konzern160.bin</code>. De oproep <code>./Labor/Konzern160.ps1 -Job CampusProfil160</code> controleert de bemanning 30 Gezelschap minuten en herladen. Gebruik een profiel met een campus en genoeg budget voor de vacatures.</p>
+<h2>Acceptatietests 1.5.3</h2>
+<p><a href="Dokumentation-Abnahme153.md.html">Verificatierapport en oproepen</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse153">Meetwaarden</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.ps1">Windows</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.sh">Linux en WSL</a></p>
+<p>De Linux-Check vereist bovendien de afzonderlijke opgegeven referentiemap. De geïntegreerde Windows-Tests kunnen worden uitgevoerd met <code>./Bauen.ps1 -Test</code> uitvoeren. voor 1.4.0</p>
+<p>De Windows- Bouw vereist de <a href="Dokumentation-Entwicklung.md.html">KR- Toolchain</a>, PowerShell 7, Python en welke <a href="Dokumentation-Mehrspieler.md.html">Serverkernen</a> voor Windows en Linux van dezelfde bron. De grafische meting maakt gebruik van VSync en vereist een Windows- Desktop sessie.</p>
+<pre><code class="language-powershell">./Labor/Abnahme140.ps1 -ServerBin ./Online -Balance -Vermittlung
+</code></pre>
+<p>Het script bundelt de individueel uitvoerbare examens voor spel, organismen, profielen, regels, cijfers, studio, muziek en netwerk. Elke run ontvangt zijn eigen directory. De balans optie start de proeftest en een onafhankelijke bevestiging voor Rita Resultaat Torsten. De overstap is optioneel. De run bevat geen vier uur durende test.</p>
+<p>De <a href="Dokumentation-Abnahme140.md.html">Verslag over de aanvaarding van het testrapport</a> beschrijft de individuele uitvoeringen en hun grenzen. De volgende historische processen verwijzen naar de respectievelijke bronstatus.</p>
+<h2>Windows-acceptatietest</h2>
+<h2>Acceptatietests 1.6.0</h2>
+<p><a href="Dokumentation-Abnahme160.md.html">Testverslag</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Konzern160.ps1">Groep</a> · <a href="Dokumentation-Balance160.md.html">Saldo</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Verbund160.py">Browserrollen</a></p>
+<p>Na KR- Bouwen start in de projectmap PowerShell 7 Groepscontrole met drie lokale HTTP-rollen.</p>
+<pre><code class="language-powershell">$env:EPOST_PYTHON = 'python'
+./Labor/Konzern160.ps1
+python Online/Vorstandtest.py
+</code></pre>
+<p>De testbank stelt zijn eigen map in <code>tmp</code> a. Voor het extra profiel monster, u <code>EPOST_CAMPUS_FIXTURE</code> op een map met kopieën van <code>Firma.txt</code> en <code>Konzern160.bin</code>. De oproep <code>./Labor/Konzern160.ps1 -Job CampusProfil160</code> controleert de bemanning 30 Gezelschap minuten en herladen. Gebruik een profiel met een campus en genoeg budget voor de vacatures.</p>
+<h2>Acceptatietests 1.5.3</h2>
+<p><a href="Dokumentation-Abnahme153.md.html">Verificatierapport en oproepen</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse153">Meetwaarden</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.ps1">Windows</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.sh">Linux en WSL</a></p>
+<p>De Linux-Check vereist bovendien de afzonderlijke opgegeven referentiemap. De geïntegreerde Windows-Tests kunnen worden uitgevoerd met <code>./Bauen.ps1 -Test</code> uitvoeren. voor 1.3.0</p>
+<p>De Windows- Bouw vereist de <a href="Dokumentation-Entwicklung.md.html">KR- Toolchain</a>, PowerShell 7 en Python. De <a href="Dokumentation-Mehrspieler.md.html">Serverkernen</a> voor Windows en Linux moet dezelfde status hebben. Voor grafische en VSync, de lokale Windows- Sessie nodig.</p>
+<pre><code class="language-powershell">./Labor/Abnahme130.ps1 -ServerBin ./Online -Balance -Vermittlung
+</code></pre>
+<p>Het proces creëert een nieuwe map, controleert het spel, oudere profielen, de modi, de campus, de studio, allemaal 100 Titel en het draagbare pakket. De Chaos Matrix begint 2.016 De heer Van der Waal (NI). - Mijnheer de Voorzitter, ik wil de heer Van der Waal danken voor zijn verslag 225.792 Duels en vergelijkt de uitgaven byte-byte. De afzonderlijke balanstest evalueert de moeilijkheidsgraad en het directe duel Rita Resultaat Torsten Uit. Een vier uur durende rit is er niet één van.</p>
+<h2>Archief van de examens</h2>
+<h3>Windows-acceptatietest</h3>
+<h2>Acceptatietests 1.6.0</h2>
+<p><a href="Dokumentation-Abnahme160.md.html">Testverslag</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Konzern160.ps1">Groep</a> · <a href="Dokumentation-Balance160.md.html">Saldo</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Verbund160.py">Browserrollen</a></p>
+<p>Na KR- Bouwen start in de projectmap PowerShell 7 Groepscontrole met drie lokale HTTP-rollen.</p>
+<pre><code class="language-powershell">$env:EPOST_PYTHON = 'python'
+./Labor/Konzern160.ps1
+python Online/Vorstandtest.py
+</code></pre>
+<p>De testbank stelt zijn eigen map in <code>tmp</code> a. Voor het extra profiel monster, u <code>EPOST_CAMPUS_FIXTURE</code> op een map met kopieën van <code>Firma.txt</code> en <code>Konzern160.bin</code>. De oproep <code>./Labor/Konzern160.ps1 -Job CampusProfil160</code> controleert de bemanning 30 Gezelschap minuten en herladen. Gebruik een profiel met een campus en genoeg budget voor de vacatures.</p>
+<h2>Acceptatietests 1.5.3</h2>
+<p><a href="Dokumentation-Abnahme153.md.html">Verificatierapport en oproepen</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse153">Meetwaarden</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.ps1">Windows</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.sh">Linux en WSL</a></p>
+<p>De Linux-Check vereist bovendien de afzonderlijke opgegeven referentiemap. De geïntegreerde Windows-Tests kunnen worden uitgevoerd met <code>./Bauen.ps1 -Test</code> uitvoeren. voor 1.2.0</p>
+<p>PowerShell 7, Python van 3.11 En bij hen die in de <a href="Dokumentation-Entwicklung.md.html">Ontwikkelingsrichtsnoeren</a> de hierboven genoemde instrumenten.</p>
+<pre><code class="language-powershell">./Labor/Abnahme120.ps1 -ServerBin ./Online -Balance -Vermittlung
+</code></pre>
+<p>Vóór de verpakking controleren beide <a href="Dokumentation-Mehrspieler.md.html">Serverbibliotheken</a> met Serverbau.py native under Windows en Linux het creëren en produceren van producten; en EPostServer.dll en libepostserver.so in de opgegeven servermap. Voor de normale game build, is deze stap optioneel. Labor/Alt100 en Labor/Alt110 de oude testkaarten voor de migratietest bevatten.</p>
+<p>De loop legt een nieuwe lijst in <code>Ergebnis</code> a. Het standaard examen bouwt het spel met KR, speelt modus, arena en figuur controles, neemt een 0.9.0-Test-bestand, een film geëxporteerd, herhaald 92.496 Duels en vergelijkt de twee CSV-bestanden byte-wise. De 1.128 Figuurparen spelen in beide positiessequenties 41 De Voorzitter. - Het woord is aan de heer Prag. Het AI-niveau draait per paar en per podium. Dit wordt gevolgd door pakket uitpakken, aparte installatie zonder koppeling, venster start, netwerk en metingen met VSync. De Echo test met de naam RTT81 Gebruikt 80 MS met fluctuerende vertraging. De andere benamingen geven de nominale totale looptijd zonder zenuwtrek aan.</p>
+<p><code>-Balance</code> vult de <a href="Dokumentation-Figuren120.md.html">Figuurcontrole</a>, <code>-Vermittlung</code> tot <a href="Dokumentation-Mehrspieler.md.html">Relay Test</a> met OpenSSL in het zoekpad. Deze daling heeft geen vier uur durende run. Voor PDF-aanmaak vóór acceptatie <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/Erstellen.ps1">Handbuch/Erstellen.ps1</a> Vraag om een eerste bouw.</p>
+<p>De secties van hier documenteren de historische tests van de vorige versie.</p>
+<h2>Windows-acceptatietest</h2>
+<h2>Acceptatietests 1.6.0</h2>
+<p><a href="Dokumentation-Abnahme160.md.html">Testverslag</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Konzern160.ps1">Groep</a> · <a href="Dokumentation-Balance160.md.html">Saldo</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Verbund160.py">Browserrollen</a></p>
+<p>Na KR- Bouwen start in de projectmap PowerShell 7 Groepscontrole met drie lokale HTTP-rollen.</p>
+<pre><code class="language-powershell">$env:EPOST_PYTHON = 'python'
+./Labor/Konzern160.ps1
+python Online/Vorstandtest.py
+</code></pre>
+<p>De testbank stelt zijn eigen map in <code>tmp</code> a. Voor het extra profiel monster, u <code>EPOST_CAMPUS_FIXTURE</code> op een map met kopieën van <code>Firma.txt</code> en <code>Konzern160.bin</code>. De oproep <code>./Labor/Konzern160.ps1 -Job CampusProfil160</code> controleert de bemanning 30 Gezelschap minuten en herladen. Gebruik een profiel met een campus en genoeg budget voor de vacatures.</p>
+<h2>Acceptatietests 1.5.3</h2>
+<p><a href="Dokumentation-Abnahme153.md.html">Verificatierapport en oproepen</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse153">Meetwaarden</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.ps1">Windows</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.sh">Linux en WSL</a></p>
+<p>De Linux-Check vereist bovendien de afzonderlijke opgegeven referentiemap. De geïntegreerde Windows-Tests kunnen worden uitgevoerd met <code>./Bauen.ps1 -Test</code> uitvoeren. voor 0.9.0</p>
+<p>PowerShell 7 en Python van 3.10 met NumPy gebruik. PDF-aanmaak vereist extra ReportLab. Voor de snelle test is dit genoeg GitHub- Repository met geïnstalleerde gereedschapsketen. De volledige vergelijkende test vereist ook het lokale testmateriaal uit het ontwikkelingspakket. Open daar de broncodemap als uw eigen project. De archieven die in de bespreking worden behandeld blijven buiten deze root. Het volledige basiskopie komt uit het Git archief 082.zip Commit 282d159.</p>
+<h2>Snelle steekproef</h2>
+<pre><code class="language-powershell">pwsh -NoProfile -File .\Labor\Abnahme090.ps1 -Modus Kurz
+</code></pre>
+<p>De oproep bouwt voort op KR, leiden de Windows-Product test en compileert de kern voor de leerstations, bestanden, tellers en toeschouwers. De tolk, indien nodig, over -Python Vermeld de naam. Zonder de standaard installatie KR 4.3.2 en OpenSSL De paden met..KR en -OpenSSL Overhandigt.</p>
+<h2>Volledige vervaldatum</h2>
+<p>Start in de uitgepakte broncodemap. Voor een nieuwe herhaling, gebruik een nieuwe uitvoermap en een nieuw uitgepakte basiskopie. De offsets 70000 en 80000 zijn reeds gebruikt. De gecorrigeerde versie die gebruikt wordt 70000 als regressie en 80000 als eigen eindinspectie. Voor het herhalen van bestaande metingen dient de modusvergelijking. Een nieuwe eindinspectie moet vóór elke wijziging een nog ongebruikte compensatie schriftelijk reserveren.</p>
+<pre><code class="language-powershell">$Paket = Split-Path (Get-Location).Path -Parent
+$Pruefung = Join-Path $Paket 'Prüfstand'
+$Basis = Join-Path $Paket ('Basis-' + [guid]::NewGuid().ToString('N'))
+Expand-Archive &quot;$Pruefung/082.zip&quot; -DestinationPath $Basis
+$Parameter = @{
+    Projekt = (Get-Location).Path
+    BasisProjekt = $Basis
+    Tools090 = &quot;$Pruefung/Codex090&quot;
+    Historie = &quot;$Pruefung/Quellen-0.7.0.zip&quot;
+    Ausgabe = &quot;$Paket/Messungen&quot;
+    Python = 'python'
+}
+./Labor/Abnahme090.ps1 @Parameter -Modus Komplett -Balance
+</code></pre>
+<p>De schakelaar <code>-Balance</code> Geactiveerd <code>vergleich090.py --balance</code> voor versievergelijking. Historische vergelijking zonder verandering blijft de gelijkheid van byte eisen. Beide manieren om de onveranderde A/B-Wiederholungen. In evenwicht vergelijking, sleutels, start staat en regels moeten overeenkomen. Wijzigingen worden aangebracht Rita of Torsten De Voorzitter. - Het woord is aan de heer Prag. Als de track hetzelfde is, kan alleen het aantal gevraagde speciale aanvallen verschillen. Een aanval geblokkeerd door een storing telt al als een eis in de input statistieken. Het monster moet spezialspur.cpp Registreert de zaak 70005. Aenderungen.csv bevat elk getroffen geval met oud en nieuw resultaat. De 55 tabellen bevatten standaard en schoon afzonderlijk. Torsten is vooruit Rita, Voor Rita zijn overwinningen, daarom, de nederlaag column van Torsten Lezen. De hertekening blijft in de noemer. Voor de eerder geleverde 0.9.0 Alle historische rekeningen zijn in overeenstemming met Windows- Raw data met 0.8.2 Consensus.</p>
+<p>De monstertest laat de facultatieve vier uur durende run achterwege. Gecheckt vanuit uitgepakte hoofdmap <code>pwsh -NoProfile -File .\Nachweise\Wiederholen.ps1 -Rohdaten</code> de bestaande metingen zonder nieuwe bouw- of testpartijen.</p>
+<p>Voor de opzettelijk geblokkeerde laatste vergelijking bovendien -FreigabeSchluss en offset met de vooraf gecontroleerde waarde. De oproep stelt een verbruiksmerk vast vóór de eerste lancering. De basis- en kandidaat-directories moeten afzonderlijke projecten zijn. In de modus afwerking of vergelijking bovendien -BasisLauf en -KandidatLauf De twee absolute acceptatiemappen, zoals gevalideerd, worden gebruikt. Daartoe moeten de bijbehorende matrixprogramma&#x27;s op dezelfde computer onder tmp aanwezig zijn. Voor de zuivere ruwe gegevens in het pakket vergleich090.py wordt direct gebruikt.</p>
+<table>
+<thead>
+<tr>
+<th>Modusmodus</th>
+<th>Toepassingsgebied</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Basis</td>
+<td>Ongewijzigde status, referentie, 40000 en 50000</td>
+</tr>
+<tr>
+<td>Kandidaat</td>
+<td>nieuwe status, inclusief product; Zusatz090, negatieve monsters, 40000 en 50000</td>
+</tr>
+<tr>
+<td>Vergelijking</td>
+<td>De twee bestaande hoofdvaten met de aanvullende ramen</td>
+</tr>
+<tr>
+<td>Conclusie</td>
+<td>Gekoppelde vergelijking en beschermde reserve</td>
+</tr>
+<tr>
+<td>Praktijk</td>
+<td>TCP- Latency profielen en beeldveranderingen van beide stands, optioneel vier uur real time</td>
+</tr>
+<tr>
+<td>Voltooid</td>
+<td>Alle rijen met de opgegeven releases</td>
+</tr>
+</tbody>
+</table>
+<p>0 middelen om alle gevraagde geautomatiseerde tests te doorstaan. 1 Rapporteert fouten of miste bindende doelen. 2 staat voor open voorwaarden of externe acceptatie zonder reeds gedetecteerde fouten. Gedeeltelijke modi staan geen verklaring toe over de nog open metingen. Validieren.ps1 behoudt zijn eigen rendementswaarden. Een vergelijking zonder historische bronnen blijft onafhankelijke criteria evalueren. De oude tests van de gevestigde serie blijven bestaan. Zonder oude bronstatus ontbreekt de historische bouw en de beginvergelijking.</p>
+<h2>De evaluatie lezen</h2>
+<ul>
+<li>In de 11×11-Tables is de regel voor ruimte 1, de kolom voor ruimte 2. De cellen geven overwinningen, nederlagen en tekenen aan. In de 55 Pairings is het eerste cijfer van de referentie. Voor 95 Percentage intervallen trekken NumPy 5.000 Monsters met zaad 20261219 uit volledige zaadblokken. De zes arena&#x27;s, beide zitplaatsen en beide versies blijven samen. De zoektocht is verkennend.</li>
+<li>In Kontakt.csv gebeurtenis betekent de volgorde van start, effect, blok, blokbreuk, val, sprong, landing off 0. Actie telt 0 voor lege, slag, zwaar, gooien, speciaal, finale, redding en object. Het serienummer is van de eigenaar. In geval van val vermeldt de eigenaar alleen de erkende toeschrijving. De plannen 0 tot 7 standaard, schoongemaakt, alleen items, alleen chaos, gespiegelde opnames, AI vs script, gespiegelde scripts en identieke opnames. Open input tracks na spiegelen en scripts kunnen de tijdslimieten bereiken. Dit zijn afzonderlijk geïdentificeerde diagnoses.</li>
+<li>De modelmonster gebruikt de frame klokklasse van beide projecten. De grondslag is taktprobe.cpp van Nachtest82. De adapter vult aan 120 en 144 Hz. In de echte beeldtest, de eerste 120 Stel je het begin voor. Tijden van lezen tot terugkerend heden en volledige intervallen blijven gescheiden. Het invoeren van het scherm vereist een externe synchrone meting.</li>
+<li>Het bestand <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Spielertest.md">Spielertest.md</a> Het beschrijft apparaten en mensen. De lege CSV geeft samen met spieler.py De status is weer open.</li>
+<li>Dauer.ps1 Start uitsluitend in een nieuwe testmap. Het EXE heeft een actieve desktopsessie nodig tijdens het uitvoeren. Ze draait modi en podia, speelt replays en wraak, en schrijft tijd, vooruitgang en buffer lezingen. Het script kijkt naar handvatten en geheugen elke vijf seconden. Meer dan 30 Seconden zonder log vooruitgang worden beschouwd als hangers. De eerste minuten zijn voor de opwarming. Een groei van de middelste particuliere opslag met meer dan 64 MiB of het handvatnummer met meer dan 50 moet een verificatie tot stand brengen.</li>
+</ul>
+<h2>Historische referentie 0.8.2</h2>
+<p>De meting maakt gebruik van de echte KR- Bouwen voor Windows x64, de C++ eenheid gegenereerd door de compiler en de statische Rust Bibliotheek met <code>launch_speed</code>. De kernadapter scheidt de eenheid onmiddellijk voor <code>spiel.hpp</code>. Alleen de geluidsuitgang wordt in de kern vervangen door een lege functie. De run van het product wordt gebruikt SDL en dezelfde invoerreeks van <code>spur.hpp</code>. De twee tracks moeten voor iedereen zijn 900 Telefoontjes zijn byte-achtig.</p>
+<h2>Beginnen met PowerShell 7</h2>
+<p>Pak de inhoud van het bronarchief uit in zijn eigen map. De map <code>Labor</code> is opgenomen in de broncode. Het testarchief bevat het bestand <code>Quellen-0.7.0.zip</code> Naast <code>main.kr</code> Lay. De historische bronkopie blijft in de ZIP. Niet meer uitgepakt KR- Projecten onder de projectstam plaatsen. De IDE zoekt ook submappen.</p>
+<pre><code class="language-powershell">$KR = 'H:\KR-Compiler\release-stage-v4.3.2\KR-Compiler-Windows-x64-v4.3.2'
+pwsh -NoProfile -File .\Labor\Validieren.ps1 -KR $KR -Historie .\Quellen-0.7.0.zip
+</code></pre>
+<p>In de bestaande werkmap herkent het script de geschiedenis onder <code>Ergebnis/Basis</code> Of in het niets. Bovendien Python 3.10 of nieuwer, die MinGW64-installatie met OpenSSL en een interactief Windows- Desktop is nodig. Met <code>-Python</code> en <code>-OpenSSL</code> Je kunt de paden kiezen. Voor de meting, de Python- Standaard modules. ReportLab Het is vereist voor PDF-aanmaak. Sluit een draaiende spel instantie in de doelmap vooraf.</p>
+<p>Het commando maakt een nieuwe map aan voor elke passage <code>Ergebnis/Abnahme-*</code>. Rubriek 1 Het betekent een vergissing. Rubriek 2 staat voor een onvolledige referentietest. Rubriek 0 betekent dat de automatische referentiestappen ook volledig zijn voltooid. Geen van deze codes certificeert de persoonlijke beoordeling van spelgevoel, audiokwaliteit of toegankelijkheid.</p>
+<h2>Oorspronkelijk geverifieerde referentie</h2>
+<p>Bij het begin herkent het script in de volgordemap zowel het volledige EPostChaos_Codex_Auftrag_mit_Pruefstand.zip en EPostChaos_0.7.0_Pruefstand.zip. De ongewijzigde interne ZIP wordt in het testarchief in gebruik genomen. Als een aparte bronmap wordt gebruikt, dan is dit de submap naast main.kr kopieer of specificeer de zip met -point.</p>
+<pre><code class="language-powershell">pwsh -NoProfile -File .\Labor\Validieren.ps1 -Pruefstand .\Auftrag\EPostChaos_Codex_Auftrag_mit_Pruefstand.zip
+</code></pre>
+<p>referenz.py Controleert de SHA256 het interne archief voordat u uitpakt. De verwachte waarde is f4231797641559c316214acedb78d93c77f05a8b6ced31a55ba60cff4f905b34. Het ongewijzigde originele script draait in zijn eigen map. Het controleert zes bestanden. De KR- Hermeting van 0.7.0 Controleer vervolgens elke datalijn opnieuw, inclusief de volgorde en output kolommen. Bij het vergelijken van tekstbestanden zijn CRLF en LF verenigd. Een afwijkende bronstatus of een verschil in inhoud wordt niet als een overeenkomst beschouwd.</p>
+<p>Het archief bevat zijn eigen C++ fragmenten. De aanvullende Windows Vergelijking maakt gebruik van afzonderlijke KR- Bouwt met de respectieve Rust- Function. De bestuurder voor inputs.txt rechtstreeks uit het geteste archief wordt genomen. De Include voor de gevechtskern verwijst naar de nieuw aangemaakte KR-Eenheid. Dan zijn de andere bestanden ingesteld referenz.py alleen de kolommen en volgorde van de werkelijk gemeten gevallen. Het veld in formaten komt overeen met de originele ankers. De werkelijke rechthoeken zijn in de kolom botsen onder A en B, de originele ankers daar onder rauw. De lokale tabel Originalgruppen.csv De zeven sleutelzuilen van four.csv afgeleid. Het bevat geen resultaten. Alles 2400 de bezetting wordt bij elke referentierit gecontroleerd.</p>
+<h2>Scenario&#x27;s</h2>
+<ul>
+<li><code>duels</code> en <code>clean</code> bestaan uit respectievelijk 13.200 Geordende paren met drie levens, professioneel en zaden 1 tot 20 Op alle zes de arena&#x27;s. Bij schoon, items en evenementen zijn uit. <code>intro</code> Gebruik beide zitplaatsen Klaus en Torsten, Zaden 1 tot 1000 en de envelophal.</li>
+<li><code>career</code> start elk van de zes missies afzonderlijk met Klaus Professioneel en zaad 1 tot 100. De omstandigheden van de overwinning worden regelmatig uitgespeeld. De oude snelle integratie testen in het product bepaalde specifieke doelen. Ze tellen niet mee voor een winnend percentage.</li>
+<li><code>mirror</code> omvat 3300 gelijke paringen per niveau, alle arena&#x27;s en zaden 1 tot 50. Alleen degenen met EPOST_LAB Vertaalde kandidaat kan de historische schema&#x27;s injecteren. <code>swap</code> en <code>sync</code> zijn 19.800 Diagnostische gevallen. <code>Altphase/old</code> een extra vat met originele offset. decision0/1 de besluiten te tellen, times0/1 de continue controles van hun werkelijke stappen bevatten. In de oude versie wordt de voorwaarde voor de controleplannen vervangen door een tijdelijke kopie. De productieve run van de oude versie gebruikt de ongewijzigde expressie.</li>
+<li><code>Kontrolle</code> Gebruik de vooraf bepaalde offset 60000 en de onafhankelijke selectie van viertallen 60711. <code>Diagnose</code> bevat bovendien 26.400 eenvoudige script- en volgduels, 900 wijzigingen van de vijfde inlegzool; en 400 Baas vecht. Script en tracking zijn opzettelijk eenvoudige invoerpatronen. Ze kunnen falen op de termijn.</li>
+<li>Elk spel krijgt een reset wereld en zijn eigen startwaarde. De grens is op 10.800 actieve frames en 25.000 Ik vraag om tic koop. Zes processen verwerken verdeelde toetsen elk met 900 De looptijd van de tweede tranche is beperkt. Een ontbrekende of dubbele sleutel eindigt de evaluatie met een fout. Geen stratificatie door winnaar. Langzame beweging zonder vooruitgang is langzaam. Het aftellen loopt regelmatig en is niet inbegrepen in de actieve tijd.</li>
+<li>De uitslagtijd is f/60. De wachttijd wordt gegeven door (f−eliminated) /60. Rauw en botsing zijn hoogstens één frame. Het quotiënt gebruikt de som van alle frames. Een markeerder wordt als zichtbaar beschouwd als de berekende rechthoek zich in het speelveld bevindt. Een geometrische bevinding vervangt een gebruikersstudie niet. Het kind bevat alleen de eerste gebeurtenis. <code>ereignisse.cpp</code> Telt alle triggers apart, zelfs later.</li>
+<li>De laatste scores omvatten leven, stress, timing en een lopende vingerafdruk van positie, strijd en projectiel ontwikkeling. Het is een vergelijkingshulp, geen complete serierij. A en B worden ook byte-wise vergeleken via hun bestandschecksums. Een ander geval kan worden gecreëerd door de matrix.exe met <code>Differenz.jobs Wiederholung.csv</code> Herhaal dit direct.</li>
+<li>Gegroepeerde gegevens en de twee 11×11- Mater tafels zijn onder <code>Statistik</code>. ID 0 tot 10 komt overeen met de volgorde in figuren.hpp. In de winstpercentages, trekt tellen in de noemer. Tijdinformatie P10, mediaan en P90 In seconden. Experimenten worden gerapporteerd als absolute gevalnummers en beschrijvende percentages. Er worden geen onafhankelijke monsters afgeleid van individuele beelden.</li>
+<li><code>Last.csv</code> afkomstig is van SDL Software maker. <code>Praxis/Bilderzeit.csv</code> bevat een tweede meting met Windows-Renderer, presentatie en synthetische audiobelasting. De aanvullende <code>kernzeit.cpp</code> Meting Windows draadtijd en -cycli voor 100 Voltijds contractrondes. De Windows- De CPU tijd is ruwweg gequantiseerd. Alleen in totaal per ronde.</li>
+</ul>
+<p>De Webbrobe maakt gebruik van echte processen en socketverbindingen via loopback. Host en gast maatregel met dezelfde QPC teller. Je 120 De wisselblokinvoer met en zonder synthetische spraakpakketten wordt gemeten tot aan de hostverwerking en het herleesbare statusbeeld. Het monster detecteert geen bewaking van latentie of WAN-interferentie. De taalmonsters en kamersleutels behoren niet tot het archief van de resultaten.</p>
+<h2>Vier plaatsen en baas volgende</h2>
+<p>Het algemene pakket 0.8.1 bevat reeds de beginwaarden van 50001. De groep van 40001 is voor 0.8.1 geconsumeerd. De groepen van de reservecompensaties 10000 en 20000 Zij zijn 0.8.0 gebruikt. Voor de definitieve inspectie van 0.8.2 is de offset 60000 Gereserveerd. De Linux- Na de test en de Windows- Ik heb een interim gehad 30000 reeds gebruikt. De vier fysieke startpunten worden getekend in de productieversie voor de ronde. Historische startposities zijn tweemaal gescheiden over FestePlaetze.ps1 is getest.</p>
+<ul>
+<li>De huidige versie verliest de vier fysieke startpunten voordat er gratis viervoudige. De spelstaat bevat nog steeds precies dezelfde bezetting met dezelfde cijfers. De eerste en de latere punten vormen één eenheid per spel. De opdracht wordt bepaald uit de ronde sleutel met zijn eigen generator. De andere willekeurige trekt blijven onafhankelijk van dit.</li>
+<li>platzprobe.cpp speelt de huidige zaak eerste en vergelijkt winnaar en eindtijd met de hoofdserie. Het herhaalt het dan met historisch vaste start- en retourposities en met omgekeerde startpunten voor vaste terugkeerposities. De extra bestanden Start-A.csv en Start-Kontrolle.csv opgenomen standaard en omgekeerd met de winnaars van deze twee extra pogingen. De indexcijfers 0 tot 3 P1 tot en met P4 aangeven. −1 Het is gelijkspel. De aparte hoofdreeks met een vaste opdracht bevat ook de originele detail kolommen in het archief onder Nachweise/Zusatz/Fest/A/four.csv.</li>
+<li>vierer.py berekent het verschil P 1 min P 4 met teken van de overwinningscomponenten. De beschrijvende 95 Gebruikte percentage-interval 5000 Herhaalt met rug. Alle groepen, arena&#x27;s en vier rotaties die tot een zaad behoren blijven samen. De rijen per arena kijken alleen naar de vier rotaties van deze arena per zaad. De intervallen worden gebruikt voor diagnose.</li>
+<li>bossfolge.cpp Start in gedefinieerde posities en vergelijkt inactiviteit met korte blokinvoer tegen twee opeenvolgende aanvallen. De eerste aanval en fase zijn gegeven. De volgende aanval wordt regelmatig bepaald. Alle zes toegestane sequenties zijn per fase en bezetting vereist.</li>
+</ul>
+<h2>Aanvullende monsters</h2>
+<ul>
+<li>Ergaenzen.ps1 Voor het schrijven en lezen van een synthetisch profiel, starten twee afzonderlijke processen. Het script ook maatregelen 120 TLS- Feedback met en zonder synthetische taalpakketten. Vertraagd verzoegerung.py Beide richtingen zijn lokaal rond elke 20 ms van de ontvangst van de gegevens. De doorsturen wordt beëindigd TLS Niet. De tijdwaarden bevatten ook de Windows- Scheduler en beide spelprocessen. Een internetverbinding is hiervoor niet vereist.</li>
+<li>FestePlaetze.ps1 gebruikt hetzelfde programma als de hoofdmeting met de switch voor de oorspronkelijke allocatie. Beide details worden vergeleken. De standaard kolom in Start-A.csv bevat de afzonderlijk herhaalde winnaars van deze vaste opdracht.</li>
+<li>De testbank start vensters en processen zonder echte spraakopname. Fysieke apparaten, zichtbare latentie op de monitor en een onder toezicht staande groep blijven afzonderlijke acceptatiepunten. Een leeg blad staat in het testarchief.</li>
+</ul>
+<h2>Volgende test 0.8.0 en tegentest 0.8.2</h2>
+<p>Nachtest.ps1 Bouwt twee extra programma&#x27;s voor de eindmeting zonder EPOST_LAB. Je controleert de zes reguliere rijen in A en Control winnaars, actieve duur en evenement begint. De sequenties van gebeurtenissen worden tegengetest als strings met vooropstaande nullen. De afzonderlijke carrièrerepetitie bestaat per figuur 100 Bestrijding Stefan met normale regels, 100 met een leven en 100 tegen de baas. Het overlapt met de hoofdrij. De toename van stress kan ook worden veroorzaakt door milieueffecten.</p>
+<p>In het uitgepakte testarchief worden de geleverde controlesums, originele groepen, scenariotoetsen en de volgende commando&#x27;s vergeleken met de geleverde controlesums Windows- Meetingen. Hij leest de ZIP uitsluitend als data. De tweede Linux- Repetition wordt alleen bevestigd door de bijgeleverde controlesums. Het eigen Windows- De A en B zijn er.</p>
+<pre><code class="language-powershell">python .\Labor\nachvergleich.py .
+</code></pre>
+<h2>VSync en volledige beeldafstand</h2>
+<p>De test maakt gebruik van dezelfde FrameClock Net als de lus. Ten eerste wordt het ploegenplan geopend en de tijd in Praxis.log opgenomen. Het gevecht begint daarna. Er wordt geen gevechtsbeeld van tevoren weergegeven. De 2.160 Stappen met de vorige fasen, de drie meetsecties en de limiet 1.000/60 MS wordt behouden. Als er een fout optreedt in SDL_SetRenderVSync, bij het testen van de modus of bij het uitvoeren, stopt de poging.</p>
+<ul>
+<li>Praxis/Zeiten.csv bevat de vorige serie alle vanaf het begin van de simulatie tot de terugkeer van SDL_RenderPresent. Het omvat de VSync wachttijd in dit gesprek.</li>
+<li>Praxis/Bildabstand.csv bovendien, in nanoseconden, detecteert de volledige afstand tussen twee rendementen ()interval_ns), de wachttijd voor het binnenkomen (pace_ns), de gebeurtenis en audioverwerking vóór de aanvink (input_ns), de duur van teken tot terugkeer (active_ns) en de daarin opgenomen aanbiedingsvorm (present_ns). De eerste afstand begint wanneer het laagplan wordt geopend. Tussen twee rendementen is er extra administratieve inspanning en logging.</li>
+<li>takt.py Past bij alle stappen met de oorspronkelijke tijdreeks. Praxis/Takt.csv beide verdelingen inclusief maxima en overschrijdingen. De meting eindigt in het proces. Een fysieke verandering van beeld op de monitor wordt niet gedetecteerd.</li>
+<li>Een lagere waarde voor allen alleen neemt geen hogere framesnelheid of permanent uniforme beeldafstanden in beslag. De schermfrequentie blijft ongewijzigd. In het geval van één 60-Hz monitor al de nominale periode is precies op de limiet.</li>
+</ul>
+<h2>Monster van het vest met hoge zichtbaarheid en verzoening</h2>
+<p>De automatische acceptatie bouwt weste.cpp Zonder EPOST_LAB en gecontroleerd 21 gevallen. Weste.csv geeft de tijd aan van de eerste effectieve hit. De laatste regel controleert de restbescherming na het opnieuw invoeren. De vijf data in de vier-party viering zijn ook in symmetrie.hpp Ingesloten.</p>
+<p>De niet-verpakte repository bevat de volledige gegevens van het totale pakket. De volgende call leest deze als gegevens en vergelijkt winnaars, duur, status sequenties en andere velden met de Windows Rennen. Hij heeft geen aparte nodig Linux- installatie.</p>
+<pre><code class="language-powershell">python .\Labor\vergleich081.py .
+</code></pre>
+<p>De vorige oproep nachvergleich.py verwijst verder naar 0.8.0 en 0.8.1. De Windows- Roeien voor beide stands zijn onder Nachweise/Zwischen Ondergeplaatst. Het programma vergleich081.py vergelijkt 0.8.1 en 0.8.2 met het nieuwe pakket. De serie 40000 en 50000 extra metingen zijn, de onafhankelijke eindcontrole heeft de offset 60000.</p>
+<p>In het uitgepakte testarchief genereert het commando <code>python .\Labor\zeitverlauf.py .\Nachweise</code> de ruwe tijdkaart. Hij test voor iedereen 2.160 Stappen van het toewijzen van scène, effectnummer en spraakbelasting aan de pre-versie.</p>
+</article>
+<a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a></main></body></html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-US" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>i18Token in E-POST CHAOS · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=en-US">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=en-US#d4">← Developer guide</a><a href="../../index.html?lang=en-US">Game guide</a></nav>
+<select id="lang" aria-label="Language"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" selected>English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>English (US) · Machine translation · <a href="../Lokalisierung-README.md.html" lang="de">Deutsch</a></small><article><h1>i18Token in E-POST CHAOS</h1>
+<h2>Origin</h2>
+<p>The folder i18Token contains the C++ core from the project i18Token Engine-main of the developer. The supplied <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Lokalisierung/i18Token/LICENSE">License file</a> is the GNU AGPL v3. The original README badge is called MIT. This integration takes over the supplied license text unchanged. The clarification of a possible separate release is the responsibility of the rightholder.</p>
+<p>Am 20.12.2026 in this copy the access to the active catalogue on C++20-Atomics switched, read queries for the exam supplemented, placeholder indices and the recursion depth of the exam limited, and the escape sequences supplemented for percent and spaces. The source files of the original engine remain separate.</p>
+<h2>Runtime</h2>
+<p>It is KR-Binding the project core.hpp One time in his single translation unit. The header includes the engine implementation. An additional engine DLL is not required for this.</p>
+<p>The epci18n::load function loads UTF-8-Catalogues from the specified directory. It checks syntax, double keys, UTF-8, references, cycles and existing language identifiers. A failed change will get the previously active view. An invalid or missing expressly chosen catalogue provides false. German works directly via the source texts if the catalogue file is missing.</p>
+<p>In the case of individual missing entries, first Portuguese from Portugal applies to Brazil and then British English. Other non-German languages use British English as a reserve. An optional catalog header @meta fallback=xx-XX can change the order. If there is no translation, lookup uses the German source text. The function lookupToken expects an ID and returns an empty string if the ID is unknown.</p>
+<p>The German string determines the 16-digit hexadecimal ID by means of FNV-1a 64 about the unchanged UTF-8-Bytes. Capitalization and empty space are also relevant. The catalogue format allows optional labels in brackets after the ID. Example of the output key hello</p>
+<pre><code class="language-text">@meta locale=fr-FR
+a430d84680aabd0b: Bonjour
+</code></pre>
+<p>Placeholders %0, %1 etc. may change their order. Passed player names and other arguments are literals. A double percentage sign gives a percentage sign. A double @ equals a single @. The spelling \s gets spaces on the edges. A double backslash gives a single backslash. The variants {zero}, {one}, {two}, {few}, {many} and {other} are available for integer plurals.</p>
+<h2>Test</h2>
+<p>In the project strain with the C++20-Toolchain of the KR Compiler IDE execute.</p>
+<pre><code class="language-powershell">g++ -std=c++20 -Wall -Wextra -Werror Lokalisierung/test.cpp -o TestI18n.exe
+./TestI18n.exe
+g++ -std=c++20 -Wall -Wextra -Werror Lokalisierung/qa.cpp -o Katalogtest.exe
+./Katalogtest.exe Sprachen &gt; Kataloge.csv 2&gt; Katalogfehler.txt
+</code></pre>
+<p>The isolated engine test generates its own sample files in the temporary directory. The QA, on the other hand, checks the actual 20 Catalogues before each replacement resolution against de-DE. It reports missing and unexpected IDs, empty values, damaged characters and faulty placeholders. The same strings are counted separately, as names and some terms can be the same across languages. Return value 0 means that the structural test has been passed. Completeness of the German source catalogue, linguistic quality and visible text widths require additional examinations.</p>
+</article>
+<a href="../../developer.html?lang=en-US#d4">← Developer guide</a></main></body></html>

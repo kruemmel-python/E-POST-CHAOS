@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr-FR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.9.0 et KRVN 1.0 · Procès-verbal d&#x27;essai local · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=fr-FR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=fr-FR#d4">← Guide de développement</a><a href="../../index.html?lang=fr-FR">Manuel du jeu</a></nav>
+<select id="lang" aria-label="Langue"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" selected>Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Français · Traduction automatique · <a href="../Dokumentation-Abnahme190.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.9.0 et KRVN 1.0 · Procès-verbal d&#x27;essai local</h1>
+<p>Windows x64, - Oui 5 5 600 H, Ubuntu x64 WSL sur le même ordinateur. Le point de départ était  1.8.0 dans le répertoire de travail avec Git base 6e63853. Les Linux-Le serveur de jeu est inchangé par rapport au paquet précédent. Les KRVN-Broker sont de nouveaux bâtiments.</p>
+<p>La charge de cinq minutes remplace la charge plus longue d&#x27;origine sur demande expresse L01- Courez. L&#x27;interruption de la première course continue n&#x27;a pas été considérée comme ayant été franchie. Pour le test final, les commandes individuelles ont été exécutées. L&#x27;appel combiné est joint comme un script répété et n&#x27;a pas été entièrement exécuté à nouveau. Les durées non couvertes et les graines non applicables sont dans le JSON zéro.</p>
+<p>Chaque chemin était en outre 100 Local 32-Les paires de réponses par demande d&#x27;octets sont mesurées. RTT p50/p95 en nous étaient les UDP 2042/2169 et dans UDP-Relay 2025/2333. TCP p95 était à 529 µs. La médiane de 0 était en dessous de la résolution du temps utilisable. Les mesures comprennent l&#x27;application et ne sont pas des latences du RE. Les données de mesure sur les jitters, les valeurs de base Goodput, les répétitions et les files d&#x27;attente sont dans le dossier de détection. Il n&#x27;y a pas de comparaison entre les SDL- séries d&#x27;images. CPU et mémoire ont été utilisés pour L01 ensemble au lieu de séparément par chemin.</p>
+<p>Les limites fonctionnelles ouvertes sont la préférence pour le chemin statique au lieu d&#x27;une évaluation continue des coûts avec hystérésis, aucun changement transparent prouvé dans le courant actuel et aucune évaluation indépendante de l&#x27;innocuité de la UDP Protocole. Une fois annulé, une nouvelle connexion de jeu est nécessaire. L&#x27;essai du rouleau est effectué dans le canal de jeu intérieur. Le code abrégé ne peut pas être utilisé uniquement pour l&#x27;adhésion. L&#x27;opération est dans les manuels de la page 699 et dans <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/krvn_adapter/README.md">Guide des espaces Internet</a> décrit.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>État</th>
+<th>Exigences</th>
+<th>Résultats</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B01</td>
+<td>PASS</td>
+<td>Référence, fin de construction, installation, KR- Les lapins commencent</td>
+<td>Je 974 Jouez aux tests. KR-Broker et exemple Windows et Ubuntu x64 a commencé. SDL OK.</td>
+</tr>
+<tr>
+<td>B02</td>
+<td>PASS</td>
+<td>Exportation indépendante dans le sentier avec espaces</td>
+<td>Construit et lancé séparément. Aucun accès aux sources de jeu dans la construction requise. Le dossier de jeu est resté sur l&#x27;ordinateur.</td>
+</tr>
+<tr>
+<td>P01</td>
+<td>PASS</td>
+<td>Codec, invitations, limites et durée de vie</td>
+<td>Rust- le test, Go- Tests protocolaires et chacun 32 Contextes ABI Windows et Linux. Les codes d&#x27;exploitation non valides sont rejetés après correction.</td>
+</tr>
+<tr>
+<td>P02</td>
+<td>PASS</td>
+<td>Adhésion, mot de passe, capacité et isolement</td>
+<td>Deux chambres, demandes simultanées, CA invalide et épingle déviante, 32 et le rejet de la 33. Participant.</td>
+</tr>
+<tr>
+<td>T01</td>
+<td>PASS</td>
+<td>16 MiB Par direction et par chemin</td>
+<td>TCP, directe UDP et UDP-Relay Accrue-octets dans des processus séparés sur les deux plateformes. Compteur en transport. TCP- Le budget freine le courant après correction.</td>
+</tr>
+<tr>
+<td>T02</td>
+<td>PASS</td>
+<td>1 MiB Par direction en 120 s sous troubles</td>
+<td>Les six courses et les deux courses de stress avec 10 % de perte et 3 s un échec est survenu. Retard, perte, duplication et réorganisation dans le transport d&#x27;essai local.</td>
+</tr>
+<tr>
+<td>T03</td>
+<td>PASS</td>
+<td>Décision jusqu&#x27;à 2 s et défaillance contrôlée</td>
+<td>bloquer le trafic direct; UDP-Relay Circulaire 1,87 s. UDP complètement bloqué, TCP dans le budget. Broker - Je ne suis pas sûr.</td>
+</tr>
+<tr>
+<td>D01</td>
+<td>PASS</td>
+<td>Pas de paquets directs ou de candidats à seulement Relay</td>
+<td>Hôte, invité, les deux, hall mixte et de rejoindre le test de transport. Vérifications de jeu sélectionnés des messages de lobby et de jeu décodés et désactivé l&#x27;annonce LAN. Pas d&#x27;enregistrement externe du WAN.</td>
+</tr>
+<tr>
+<td>G01</td>
+<td>PASS</td>
+<td>Lobby, combat, retour, voix et rejoins</td>
+<td>Quatre processus. Invité directement, invité et spectateur Relay et TCP- Référence. Correspondance des valeurs tiques, gagnantes et finales.</td>
+</tr>
+<tr>
+<td>G02</td>
+<td>PASS</td>
+<td>Régression et cessation</td>
+<td>Hôte et rejoignez avorter, redémarrer, LAN, EPOST14, ancien TLS-Relay, tests de lecteur unique et serveur dédié vérifié localement.</td>
+</tr>
+<tr>
+<td>G03</td>
+<td>PASS</td>
+<td>Données linguistiques avec client lent</td>
+<td>410 ms Pause invité et trafic de jeu supplémentaire. KRB rejeté 16 les cadres retardés dans l&#x27;essai mixte, et 128 dans TCP- Essai. Données synthétiques, pas un test auditif.</td>
+</tr>
+<tr>
+<td>L01</td>
+<td>PASS</td>
+<td>100 Cycles et cinq minutes comme spécifié</td>
+<td>300,001 s avec quatre invités, 28 Mesures avec 219 Les poignées. Atteinte RS 21.786.624 - Oui. Fin sans chambres, billets et connexions actives. Exécuter avant la dernière correction de flux en dessous des quotas. De courts tests et un détecteur de course ont été effectués après.</td>
+</tr>
+<tr>
+<td>L02</td>
+<td>BLOCKED</td>
+<td>Redémarrage, changement du réseau WLAN, expiration et reprise</td>
+<td>Broker-Redémarrage, expiration, annulation, re-joining et échange de données vérifié localement. Changements physiques du réseau WLAN et NAT-Changement ouvert sur le terrain.</td>
+</tr>
+<tr>
+<td>W01</td>
+<td>BLOCKED</td>
+<td>Deux connexions, externes Broker et chat vocal</td>
+<td>Il n&#x27;y a pas deux connexions indépendantes et aucun courtier public d&#x27;essai disponible. Pas de communiqué Internet.</td>
+</tr>
+</tbody>
+</table>
+<h2>Revue de la visite de l&#x27;entreprise</h2>
+<p>La construction finale élargit la précédente 974 Examens pour sept contrôles réussis, y compris deux images de jeu. Les KR-Construire et installer frais chaque passé 981 Essais. Les tests réseau ont été effectués avant cette correction finale de l&#x27;assurance-chômage.</p>
+<p>La chambre forte de l&#x27;ancien siège social paie pour 00:00 à 05:59 horloge 50 € Indemnité de nuit. Ab 06:00 L&#x27;horloge s&#x27;appelle la fenêtre du temps. Un deuxième paiement immédiatement après le premier est exclu. L&#x27;action jaune répond à Enter, bloc de nombreEnter et cliquez sur la souris. Dans la copie d&#x27;essai, pour tous 100 Les stations ont vérifié qu&#x27;une rétroaction ou un changement de zone a lieu. Les commentaires sont en tout 20 Des variantes linguistiques sont disponibles.</p>
+<h2>Instructions du jeu 1.9.0</h2>
+<p>Tous 20 Les variantes linguistiques sont disponibles en version PDF et texte. par PDF 704 côtés, 4.765 liens internes et 7.563 Les segments de texte sont vérifiés. Nouveaux chapitres de la page 699 à 704. Les images plus anciennes ont été réutilisées pour des zones de jeu inchangées. Les nouvelles vues et les changements ont été repris de la 1.9.0- Construction rendue.</p>
+</article>
+<a href="../../developer.html?lang=fr-FR#d4">← Guide de développement</a></main></body></html>

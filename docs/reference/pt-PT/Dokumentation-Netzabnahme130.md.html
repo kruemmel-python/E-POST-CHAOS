@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-PT" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ensaios de aceitação da rede para E-POST CHAOS 1.3.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=pt-PT">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=pt-PT#d4">← Guia de desenvolvimento</a><a href="../../index.html?lang=pt-PT">Manual do jogo</a></nav>
+<select id="lang" aria-label="Idioma"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" selected>Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Português (Portugal) · Tradução automática · <a href="../Dokumentation-Netzabnahme130.md.html" lang="de">Deutsch</a></small><article><h1>Ensaios de aceitação da rede para E-POST CHAOS 1.3.0</h1>
+<p><strong>Em pé 19. Dezembro 2026 · Protocolo 11 · Revisão do desenvolvimento local</strong></p>
+<p>O teste utilizou processos separados em um PC de desenvolvimento. A Windows- e Linux-Coros de servidor foram instalados após a correção de equilíbrio para Rita e Torsten recém-construídos da mesma fonte. Os testes em Linux Eles estavam em execução na WSL em Ubuntu.</p>
+<h2>Resultados</h2>
+<table>
+<thead>
+<tr>
+<th>Área</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Servidores dedicados</td>
+<td>Windows x64 e Linux x64 Cada uma das seguintes situações 746 testes de imagem em rede 64 modos e 56 Arenas. Ambos processados sete variantes em grande escala, bem como 8 Activo activo TLS- ligações e 16 Espectadores ao mesmo tempo. Foram rejeitadas outras ligações acima do limite.</td>
+</tr>
+<tr>
+<td>Quartos e estação</td>
+<td>Diretório de quarto, senha, prontidão, retomada com novo bilhete, substituição de IA, avanço, planos de torneios com 4, 8, 16, 32 e 64 Locais, mudanças sazonais, rejeição de dados de classificação alterados, bem como bloqueios IP em curso e circuitos mudos passaram. O exame do torneio controlou a programação do torneio.</td>
+</tr>
+<tr>
+<td>Windows- Cliente de jogo</td>
+<td>O cliente de teste jogou contra o atualizado Windows Servidor em sala clássica e em combate de equipe de oito jogadores. Ambos usaram a arena final e o último papel jogável.</td>
+</tr>
+<tr>
+<td>Mudança de máquina no jogo</td>
+<td>Em uma rodada de quatro e uma rodada de oito, outro jogador se juntou na luta em curso. Depois do forçado TCP- O Cancel assumiu um hospedeiro de substituição. Na oitava rodada, tudo confirmado 16 Espectadores antes e depois de mudarem de lugar. A IA assumiu o carácter do anfitrião chique.</td>
+</tr>
+<tr>
+<td>Imagens de rede</td>
+<td>15.759 Imagens clássicas cobertas 64 modos; 64 Figuras, 56 Arenas; e 15 Níveis de IA. O maior foi 1.909 Byte longo. Tudo 250 Os ID dos eventos foram verificados separadamente. 47.469 Outras imagens capturadas todas 392 Combinações de sete regras do concurso e 56 Arenae até o resultado.</td>
+</tr>
+<tr>
+<td>Arquivos</td>
+<td>19 EPC8-, 29 EPC9- e 44 EPC10-Imagens de escores anteriores foram colocadas localmente em EPC11 traduzir e reler. O leitor de rede rejeitou os formatos antigos. Imagens encurtadas foram descartadas.</td>
+</tr>
+<tr>
+<td>Idioma</td>
+<td>Os sinais de teste cobriram calibração, redução de ruído e eco, volume automático, quatro filtros de voz, tempo de execução e direção estéreo. Os quatro sinais locais, anúncios WAV, silêncio de legendas e o canal separado do espectador também existiam. Windows- Diktat reconheceu um conjunto de testes em alemão 200 Frames de áudio gerados sinteticamente.</td>
+</tr>
+<tr>
+<td>desaceleração e Relay</td>
+<td>O cliente de desenvolvimento recebeu 0, 40, 80 e 150 ms tempo nominal redondo e a 80 ms com jitter em cada caso 240 Completar TLS- Respostas. O Separado Relay- dados transmitidos pelo teste para 23 ligações paralelas de hóspedes. Uma execução adicional usou processos de jogo reais.</td>
+</tr>
+</tbody>
+</table>
+<p>Dois erros de leitura foram encontrados durante a verificação de imagem da rede. Na Arena 42 o pedestal mais alto pode ser temporariamente zero em largura quando puxado. Em combos de ar, figuras podem voar acima da faixa de altura anterior. Após as correções, passou-se todo o teste de imagem líquida.</p>
+<h2>Verificação</h2>
+<p>Os testes mais importantes estão no projeto. Eles precisam Python de 3.11, OpenSSL, o respectivo núcleo de servidor nativo e para o jogo testa o Windows-Versão com as bibliotecas. Ligado Windows O playport local deve ser livre para os testes. Os testes começam um após o outro.</p>
+<pre><code class="language-powershell">pwsh -NoProfile -File ./Netztest.ps1
+python -B Online/Servertest.py
+python -B Online/Servertest.py --spiel ./EPostChaos.exe
+python -B Online/Relaytest.py
+python -B Online/Relaytest.py --spiel ./EPostChaos.exe
+</code></pre>
+<p>Ligado Linux Ensaio <code>python3 -B Online/Servertest.py</code> para Linux- Core. As opções de operação e servidor estão no <a href="Dokumentation-Mehrspieler.md.html">Instruções multiplayer</a>.</p>
+<h2>Limitações</h2>
+<p>Os testes com processos de jogo foram executados no Loopback. As latências artificiais não são uma medida de vias reais da Internet. O teste de voz utilizou sinais de teste e linguagem sintética. Vários fones de ouvido, acústica na sala e o reconhecimento de sentenças faladas espontaneamente não foram praticamente testados. Não houve serviço público e não houve teste de quatro horas.</p>
+<p>As medidas com o cliente de desenvolvimento, a verificação do arquivo e a matriz de imagem líquida foram feitas antes da correção final do saldo. Depois disso, tanto as verificações do servidor como as duas Windows Ligações repetidas com os novos núcleos de servidores. A aceitação do pacote final portátil é uma etapa de teste separada.</p>
+</article>
+<a href="../../developer.html?lang=pt-PT#d4">← Guia de desenvolvimento</a></main></body></html>

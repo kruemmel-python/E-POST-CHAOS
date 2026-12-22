@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="da-DK" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Store kampe · Bekæmpelse og kontrol · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=da-DK">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=da-DK#d4">← Udviklerhåndbog</a><a href="../../index.html?lang=da-DK">Spilvejledning</a></nav>
+<select id="lang" aria-label="Sprog"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" selected>Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Dansk · Maskinoversættelse · <a href="../Dokumentation-Grosskampf-Kampf.md.html" lang="de">Deutsch</a></small><article><h1>Store kampe · Bekæmpelse og kontrol</h1>
+<h2>Kontrol</h2>
+<p>Til <strong>Studio - Grand Battle</strong> Ændringer <strong>R</strong> mellem de otte kendte regler. Enter Begynd med et menneske, F6 med otte botter. Online, værten vælger reglen med R. Den store kamp bruger det fælles input af tastaturet 1 og den første controller. Følgende eksempler vedrører standardopgaven.</p>
+<ul>
+<li><strong>S / B</strong> Forstoppet. Maksimum 42 Beskyttelse af aktive trin svarer til normal hastighed 0,7 sekunder. En blokeret kontakt bruger syv enheder mere. Flere hits i samme trin laster skjoldet sammen. Det sidste beskyttede trin vil afværge alle almindelige hits.</li>
+<li>Følgende blok vil vare 30 aktive trin, i. e. ved normal hastighed et halvt sekund. Bevægelsen er stadig mulig. Udløsning én gang for re - blokering, selv under låsen. Før en pause, hvert trin uden en blok regenererer præcis én enhed. Et næsten brugt skjold kan således ikke fyldes op straks ved kort at give slip.</li>
+<li><strong>S + F / B + X</strong> Kaster den næste nåelige modstander foran figuren, selv gennem en aktiv blok. Område 65 vandret 54 lodret. Team medlemmer og tegn med hit beskyttelse er ikke gyldige mål. Kildet har 34 Steps køler ned. Uden et opnåeligt mål forbliver input en blok. En uafhængig manøvrer er hidtil ikke blevet fordrevet.</li>
+<li><strong>G / Y</strong> Udgifter 50 Energi. Uden nok energi, bliver et chok udløst som før, når det frigives straks. Hvis der er for lidt energi, er der ikke afsat noget særligt. En superladning Ralf I udviklerkrigen, holder det sine egne regler.</li>
+<li>Baren under hvert navn viser energi. På scenen markeres de lyse parenteser som et hit, og syv segmenter markerer skjoldet. Under scenen er lasten reserve, et plus for nyttiggørelse, et udråbstegn på maksimalt syv enheder, brydningsbarrieren eller indkaldelse til frigivelse. Med hints på, små slag indikerer spring og et punkt indikerer angrebet beredskab. I den store kamp er der ingen særlig redning eller Ripostenstatus.</li>
+</ul>
+<h2>Tekniske beslutninger</h2>
+<p>Grænsen for 42 svarer til det foregående permanente vindue. Syv enheder svarer til en sjettedel af bestanden. Blokeringen begynder i det første ubeskyttede trin, hvorefter 29 Der er blokerede trin tilbage. Belastningen og det aktive tegndisplay er adskilt. 8 - Sædesimulation behandler input fra alle steder før kontaktopløsningen. Hits, genoptrædener og skifte til eller fra AI slette åbne hensigter.</p>
+<p>Den lokale bufferlængde fastsættes ved starten. Online, myndigheden tæller på fem aktive trin. Efter behandling af input trin, en hensigt forbliver gyldig til og med n + N på højst. Aktive trin uden inddata i langsom bevægelse ældes ikke bufferen. Det skippede input trin er gemt med sine modifikatorer. Der er nye flanker på vej. Et bundfald må kun anvende samme mål og samme synslinje. Blok, bevægelse og kraftige angreb er ikke yderligere bufferhandlinger.</p>
+<p>De tolv backlogge indeholder hele batch, herunder buffer, forsinket input og brud stater. Kanonisk eksport bruger eksplicitte felter uden polstring. Nye netværkspartnere forhandler udvidelsen via Q0 bekræftelsen. Billedtransmissionen sender ikke forudmarkerede nøgler eller planlagte mål. Den 35 Byte lang add - på indeholder identifikator, display format, bufferlængde og fire offentlige felter per plads. Gamle tællere og tilskuere modtager grundvisningen. Hvis der ikke er nogen udvidelse, lover annoncen ikke nye spilleregler. Gamle - fashionable billeder læse aktive skjolde som en belastning og starte uden buffer indhold. En ændring af vært udskifter lokale hensigter. Nye gæster kan bruge q og byte 8 Slet åbne indgange på værten eller serveren.</p>
+<h2>Bevismateriale</h2>
+<p>De historiske inputdata i rækkefølge forblev uændrede. Følgende kommandoer sætter KR- Kompiler i søgestien forude. Output og midlertidige filer er på H :.</p>
+<pre><code class="language-powershell">$env:TEMP = $env:TMP = 'H:/EPC160/gross'
+g++.exe -std=c++20 -Wall -Wextra -Werror -I. Auftrag/Pruefstand/Fokus.cpp -o H:/EPC160/gross/post.exe
+&amp; H:/EPC160/gross/post.exe
+g++.exe -std=c++20 -Wall -Wextra -Werror -I. Labor/grosskampf.cpp -o H:/EPC160/gross/check.exe
+&amp; H:/EPC160/gross/check.exe
+python -B Online/Serverbau.py --ausgabe H:/EPC160/gross
+python -B Online/Servertest.py --kern H:/EPC160/gross/EPostServer.dll --openssl C:/msys64/mingw64/bin/openssl.exe
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Område</th>
+<th>Formål og overvågning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fokus før og efter ændring</td>
+<td>Før 420 af 430 og på et trin 42 til 44 værdierne 42, 0, 1. Så, som ønsket 42 af 430 og 42, 0, 0. Standard kamp uforandret brud 90, fantastisk 32, udmattelse 47.</td>
+</tr>
+<tr>
+<td>Otte lokale steder</td>
+<td>Alle otte af dem 42 af 430. I tilfælde af 41 Derefter trin og gentagelse af 225 af 430. blok af 30, slip under låsen, bevægelse, flere kontakt og hit kontrolleret på grænsen.</td>
+</tr>
+<tr>
+<td>Labor/grosskampf.cpp</td>
+<td>3.711 Succesfulde individuelle test, herunder alle otte regler, bot færdiggørelse, team filtre, samtidige kast, hoppe ved landing, buffergrænser 0, 1, 5 og 8, abort, langsom bevægelse, energi, tilstand readback og sammenligning af det korrigerede med den rettidige input sekvens.</td>
+</tr>
+<tr>
+<td>Online/Servertest.py</td>
+<td>Windows- Server med 100 modes og 100 Arenaer 1.163 Net billeder, otte regler for store kamp og bagud beregning lykkes. TLS- Test på smutback med otte spillere og 24 Spektatorer, herunder blandet drift med og uden forhandling. Ingen uafhængige fysiske pc &amp;apos; er eller hardware controllere i denne anmeldelse.</td>
+</tr>
+<tr>
+<td>Præsentation</td>
+<td>Den integrerede test i test.hpp Produceret Grosskampf-Schild.png og Grosskampf-Bruch.png og sammenligner den kanoniske tilstand før og efter præsentationen.</td>
+</tr>
+</tbody>
+</table>
+<p>De ændrede stier omfatter  gross.hpp, achtkampf.hpp, meisterschule.hpp, netzliga.hpp, netzrunde.hpp, netz.hpp, spiel.hpp, Online/Serverkern.cpp og Online/Server.py. De særskilte undersøgelser foretages i  Labor/grosskampf.cpp, Online/Servertest.py og test.hpp.</p>
+</article>
+<a href="../../developer.html?lang=da-DK#d4">← Udviklerhåndbog</a></main></body></html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="uk-UA" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>i18Token в E-POST CHAOS · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=uk-UA">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=uk-UA#d4">← Посібник розробника</a><a href="../../index.html?lang=uk-UA">Інструкція до гри</a></nav>
+<select id="lang" aria-label="Мова"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" selected>Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Українська · Машинний переклад · <a href="../Lokalisierung-README.md.html" lang="de">Deutsch</a></small><article><h1>i18Token в E-POST CHAOS</h1>
+<h2>Походження</h2>
+<p>Теки i18Token містить ядро C++ від проекту i18Token Двигун-основник розробника. Постачання <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Lokalisierung/i18Token/LICENSE">Файл ліцензії</a> GNU AGPL v3. Оригінальний значок README називається MIT. Ця інтеграція бере на себе право на отримання ліцензії. Роз’яснення можливого окремого випуску – відповідальність правовласника.</p>
+<p>Am 20.12.2026 в цьому копіюванні доступу до активної каталогу C++20-Атоміка, що переключена, читають запити на іспит доповнені, затримані індекси та рецидивну глибину іспиту обмежена, а послідовності втечу доповнюється на відсотка і пробілів. Вихідного коду залишаються окремими.</p>
+<h2>РОБОТА</h2>
+<p>Це KR-Підбір проекту core.hpp Один раз в один переклад. У заголовку входить реалізація двигуна. Додатковий двигун DLL не потрібно для цього.</p>
+<p>epci18n: навантаження функції навантаження UTF-8-Каталоги з вказаного каталогу. Він перевіряє синтаксису, подвійний ключі, UTF-8, посилання, цикли та існуючі мовні ідентифікатори. Не вдалося змінити, що ви отримаєте раніше активний вигляд. Недійсний або відсутній експрес-обраний каталог забезпечує помилкове. Німецький працює безпосередньо через вихідні тексти, якщо файл каталогу відсутні.</p>
+<p>У разі відсутності окремих записів, спочатку португальська з Португалії відноситься до Бразилії, а потім британської англійської. Інша мова не німецька мовою використовує англійську мову як запас. Додатковий каталог заголовок @meta fallback=x-XX може змінити порядок. Якщо переклад не існує, пошук використовує текст німецького джерела. Функція lookupToken очікується, що ID і повертає порожній рядок, якщо ID невідомо.</p>
+<p>Німецький рядок визначає німецьку нитку 16-цифровий шестигранний ідентифікатор за допомогою FNV-1a 64 про неперервну UTF-8-Битес. Також є можливість залучення до капіталізації та порожнього простору. Формат каталогу дозволяє за бажанням етикетки в дужках після ідентифікатора. Приклад вихідного ключа hello</p>
+<pre><code class="language-text">@meta locale=fr-FR
+a430d84680aabd0b: Bonjour
+</code></pre>
+<p>Закупи хостинг »0, %1 і т.д. може змінити своє замовлення. Пропущені імена гравців та інші аргументи є літрами. Двомісний знак відсотка дає відсотковий знак. подвійна @ дорівнює одному @. Заклинання \s отримує пробіли на краях. Двомісний задняк дає єдиний задню частину. Ви можете придбати в магазині, щоб отримати безкоштовну тестову версію для вашого регіону.</p>
+<h2>Тестування</h2>
+<p>У проектному штамі з процідуванням C++20-Тоолчаїн KR Compiler IDE верстка.</p>
+<pre><code class="language-powershell">g++ -std=c++20 -Wall -Wextra -Werror Lokalisierung/test.cpp -o TestI18n.exe
+./TestI18n.exe
+g++ -std=c++20 -Wall -Wextra -Werror Lokalisierung/qa.cpp -o Katalogtest.exe
+./Katalogtest.exe Sprachen &gt; Kataloge.csv 2&gt; Katalogfehler.txt
+</code></pre>
+<p>Випробування виділеного двигуна створює власні зразки файлів в тимчасовому каталозі. QA, з іншого боку, перевіряє актуальну інформацію 20 Каталоги перед кожним заміною дозволу на де-де-ДЕ. Відсутні та несподівані ідентифікатори, порожні цінності, пошкоджені символи та непорушні особи. На тих же рядках розраховуються окремо, як імена та деякі умови можуть бути однаковими мовами. Повернення вартості 0 означає, що пропущено структурний тест. Повністю німецького каталогу, мовної якості та видимих текстів вимагає додаткових обстежень.</p>
+</article>
+<a href="../../developer.html?lang=uk-UA#d4">← Посібник розробника</a></main></body></html>

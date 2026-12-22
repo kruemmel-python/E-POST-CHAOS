@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="tr-TR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.8.0 · Diller · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=tr-TR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a><a href="../../index.html?lang=tr-TR">Oyun kılavuzu</a></nav>
+<select id="lang" aria-label="Dil"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" selected>Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Türkçe · Makine çevirisi · <a href="../Dokumentation-Sprachen180.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.8.0 · Diller</h1>
+<h2>Değişen diller</h2>
+<p>Ana menüde açık <strong>Şirket → Teknoloji ve Güvenlik → Dil</strong>. ok anahtarlarıyla değiştirin veya dil seçimine tıklayın. Değişiklikler hemen uygulanacaktır. With With F8 Seçilmiş dil için oyun kılavuzu açın. Uygun PDF eksikse, oyun Alman talimatları açar.</p>
+<p>İlk başlangıçta, oyun takip ediyor Windows-Surface dili. Eski teknik profiller Alman veya İngilizce için önceki tavırlarını devralır. Oyun teknik profildeki yeni seçimi kurtarır. Online bir oyunda farklı katılımcılar farklı diller seçebilir. Ücretsiz sohbet mesajları, profil isimleri ve kodları orijinal olarak kalır.</p>
+<table>
+<thead>
+<tr>
+<th>Dil</th>
+<th>Tanımlama</th>
+<th>Dil</th>
+<th>Tanımlama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alman Almanca</td>
+<td>de-DE</td>
+<td>Čeština</td>
+<td>cs-CZ</td>
+</tr>
+<tr>
+<td>İngilizce (UK)</td>
+<td>En-GB</td>
+<td>Türkiye Türkiye Türkiye</td>
+<td>tr-TR</td>
+</tr>
+<tr>
+<td>İngilizce (US)</td>
+<td>En-US</td>
+<td>Українська</td>
+<td>uk-UA</td>
+</tr>
+<tr>
+<td>Français</td>
+<td>FRE</td>
+<td>Русский</td>
+<td>ru-RU</td>
+</tr>
+<tr>
+<td>Español</td>
+<td>ES ES</td>
+<td>Svenska&#x27;nın</td>
+<td>sv-SE</td>
+</tr>
+<tr>
+<td>Italiano</td>
+<td>Bu-IT</td>
+<td>Dansk</td>
+<td>da-DK</td>
+</tr>
+<tr>
+<td>Português (Portugal)</td>
+<td>Pt-PT</td>
+<td>日本語</td>
+<td>evet-JP</td>
+</tr>
+<tr>
+<td>Português (Brazil)</td>
+<td>pt-BR</td>
+<td>简体中文</td>
+<td>zh-CN</td>
+</tr>
+<tr>
+<td>Nederlands</td>
+<td>nl-NL</td>
+<td>한국어</td>
+<td>Co- Co-KR</td>
+</tr>
+<tr>
+<td>Polski</td>
+<td>pl-PL</td>
+<td>العربية</td>
+<td>ar-SA</td>
+</tr>
+</tbody>
+</table>
+<h2>Dil sınavı</h2>
+<p>Im KR Developer Control Center Açık Açık <strong>F4</strong> Yerelleştirme Stüdyosu. Alman şablon ile karşılaştırma için bir katalog seçtiğiniz ok anahtarları ile. <strong>F2</strong> Canlı teste dönüş. Görmeyi bırakın ve tutun Strg Token, kaynak metin ve çıktıyı karşılaştırmak için bir metinden daha fazla. <strong>F5</strong> Seçilen oyun dilini yeniden yükler, <strong>F6</strong> Yerel bir CSV dosyasına ihracat ve <strong>F7</strong> Mevcut karakterleri kontrol edin. Bir genişlik uyarısı, oyunun mevcut alana metin sığması gerektiğini gösteriyor.</p>
+<h2>Katalogları korumak</h2>
+<p>Düzenleme edilebilir çeviriler <code>Sprachen/&lt;Kennung&gt;.json</code>. Bir anahtar, uzayları dahil Alman kaynak metnidir. The The JSON- dosyalar ayrıca manuel ve sunucu arayüzüne hizmet eder. Onda <code>Sprachen/Korrekturen</code> İlgili dil versiyonlarına transfer edilen editör çevirileridir.</p>
+<p>Değişiklikler tarafından oluşturulan değişiklikler <code>python Lokalisierung/katalog.py</code> (Buraya) JSON- Dosyalar UTF-8-Kendiniz için temaloglar <a href="Lokalisierung-README.md.html">i18Token-Mühendis</a>. C++ çekirdeği oyuna dahil edilir. Metin gösterimi için, ne bir çeviri modeli ne de API-Keys gereklidir. Kurulum ekileri kullanır <code>Sprachen/Setup.json</code>.</p>
+<p>Oyun metinleri yerel olarak uygulanan çeviri modelleri ve editörlük olarak yaratılan terimler kullanılarak oluşturuldu. Tamamlanmış bir yerli dil yok. Değişiklikler yaparken, kelime oyunları için kontrol edin, kısa tek kelimeler, anahtar isimler ve dinamik olarak oluşturulan mesajlar. Alman referans versiyonudur.</p>
+<h2>Bir el kitabı</h2>
+<p>After After KR- Oluşturulmuş olan <code>Handbuch/Erstellen.ps1 -Alle</code> Tüm dillerde resimler ve belgeler. Bireysel diller, örneğin, örneğin, kullanılabilir <code>-Sprachen fr-FR,ja-JP</code> Seçme. Bu amaçla, uygun olanı Windows- fontlar kuruldu. Gerçek PDF binası için Python, ReportLab PYPDF gereklidir. Alman baskı oyunda, daha fazla baskı altında <code>Handbuch/&lt;Kennung&gt;</code>. Bir kez oluşturulan bir yeniden inşa paketi de bu belgeleri dağıtıma kopyalar.</p>
+<p>Elli metinlere ek olarak ilk önce <code>python Handbuch/manual.py --extract</code> Ve sonra yeni girişler <code>Handbuch/segmente.json</code> Dil dosyalarında. Jeneratör eksik segmentler ve eksik karakterler bildiriyor.</p>
+</article>
+<a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a></main></body></html>

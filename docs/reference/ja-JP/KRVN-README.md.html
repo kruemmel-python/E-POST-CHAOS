@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja-JP" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KR Virtual Network 2.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ja-JP">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ja-JP#d4">← 開発者ガイド</a><a href="../../index.html?lang=ja-JP">ゲームガイド</a></nav>
+<select id="lang" aria-label="言語"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" selected>日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>日本語 · 機械翻訳 · <a href="../KRVN-README.md.html" lang="de">Deutsch</a></small><article><h1>KR Virtual Network 2.0</h1>
+<p>KRVN 外部接続を介してアプリケーションをセルフ操作に接続 Broker. コンテンツ 2.0 補助金 民間招待状 <a href="KRVN-docs-Verzeichnis.md.html">公共スペース、ショートコード、ホスト変更</a>. ピアピアピア 1 ホストです。 残りのIDは、現在の部屋で有効です。 誰も作成しない Windows-network アダプターかルート。</p>
+<h2>独立して建物を建てる</h2>
+<p>提供 PowerShell 7, 、完了して下さい Windows- 発行の KR 4.3.2 以下を含む Rust- およびジグツールチェーン、および Go 1.27. 試験は、以下のとおり実施します。 Python 3, OpenSSL と の の と の Linux- Ubuntuの起動 x64. ありません Go-サードパーティモジュールのダウンロード。</p>
+<pre><code class="language-powershell">$KR = 'H:/KR-Compiler/release-stage-v4.3.2/KR-Compiler-Windows-x64-v4.3.2'
+./scripts/Build.ps1 -KR $KR -Out H:/KRVN_Work/Windows
+./scripts/Build.ps1 -KR $KR -Out H:/KRVN_Work/Ubuntu -Linux
+python tests/abi.py H:/KRVN_Work/Windows/KRVN.dll
+python tests/smoke.py H:/KRVN_Work/Windows
+go test -count=1 -parallel 4 -timeout 8m ./udp ./transport
+</code></pre>
+<p>ビルドは2つの別々に作成します KR- - ブローカーや例から -Work で選択可能な作業ディレクトリの下のプロジェクト。 投稿について main.kr.in そこまで main.kr 提供しました。 なので、再帰的 KR-親ゲーム内のソース検索は、さらにエントリポイントはありません。 とりあえず KR-CLI プロデュース C++20 とりあえず Rust-ボーダーテストとネイティブ Python-AOTポリシー ブローカーのコアとネットワーククライアントは Go 同じプロセスのライブラリ。 Windows EXEの横にあるDLLが必要です。 オンリー Linux .so ファイルが実行ファイルの隣にあります。 解凍後、必要なchmod +xが必要な場合 KrvnBroker KrvnExample 実行します。</p>
+<h2>急速なテスト</h2>
+<p>Im KRVN- ソースフォルダの下 Linux <code>sh scripts/Linux.sh /pfad/zum/bin --selftest</code> 実行します。 試験は、ローカル一時証明書で実際のプロセスを開始します。 ホストとゲストはパスごとに送信 16 MiB 両方の方向で。 招待状は匿名の行線で渡されます。 外部サービスを必要としません。</p>
+<p>マニュアル開始 <code>KrvnExample host broker.example.org:47935 - tcp</code> ホスト。 コンソール上で、プライベートな招待状を発行します。 カウンターパーツ <code>KrvnExample guest broker.example.org:47935 - tcp</code> 標準的な入出力による招待状を渡して下さい。 自分の名前を自分の名前に置き換える Broker. 代わりに - PEMの信頼アンカーは可能です。 たとえば、テストバイトと独立したアプリケーション ID のみをチェックします。 信頼できるチャネルを通して招待状を共有して下さい。</p>
+<ul>
+<li><a href="KRVN-docs-Broker.md.html">運営・証明書</a></li>
+<li><a href="KRVN-docs-Transport.md.html">スペースプロトコルとセキュリティ制限</a></li>
+<li><a href="KRVN-docs-UDP.md.html">ダイレクト UDP-接続と接続 Relay</a></li>
+<li><a href="KRVN-docs-API.md.html">C-ABIと統合</a></li>
+<li><a href="KRVN-docs-Bestand.md.html">第一次テストプロジェクトの開始点</a></li>
+</ul>
+<p>ローカルテスト環境に現在の証拠が適用されます。 事前設定の公共サービスはありません。第三者ネットワーク事業者が接続を許可する保証はありません。</p>
+</article>
+<a href="../../developer.html?lang=ja-JP#d4">← 開発者ガイド</a></main></body></html>

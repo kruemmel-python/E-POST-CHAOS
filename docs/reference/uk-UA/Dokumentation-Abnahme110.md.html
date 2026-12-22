@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="uk-UA" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.1.0 · Тести місцевого прийняття на локальні результати 19. Грудень 2026 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=uk-UA">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=uk-UA#d4">← Посібник розробника</a><a href="../../index.html?lang=uk-UA">Інструкція до гри</a></nav>
+<select id="lang" aria-label="Мова"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" selected>Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Українська · Машинний переклад · <a href="../Dokumentation-Abnahme110.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.1.0 · Тести місцевого прийняття на локальні результати 19. Грудень 2026</h1>
+<p>Мистецтво Windows-x64 Версія була створена з KR Compiler IDE 4.3.2, C++20, Rust і SDL3. У програмі збудували гру та іспити UI пішли під Windows. Другий рідний сервер ядро ran на Ubuntu 24.04.1 в WSL. Приймання не включає в себе чотиригодинний тест.</p>
+<h2>Перевірити файли</h2>
+<table>
+<thead>
+<tr>
+<th>Письма</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.1.0/EPostChaos-1.1.0-Windows-x64.zip">EPostChaos-1.1.0-Windows-x64.zip</a></td>
+<td><code>3334f06f896af2b0da58029cd9038c579b064503db675edaa16aefe51b7bb3ae</code></td>
+</tr>
+<tr>
+<td>EPostChaosПроксимус AMD64</td>
+<td><code>369ad9c3c4b97a7c45d9bd29963dc77bb78c7310db17f5acb609eaf1884b2c4f</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Spielanleitung.pdf">Spielanleitung.pdf</a> · 73 Поза «Ложки»</td>
+<td><code>ba0c11d5bf8e1d4fb8d5d19823e3802f3bebbd806fb86e5af03f536782b49c50</code></td>
+</tr>
+</tbody>
+</table>
+<p>ЗІП містить 28 Файли та файли 18.820.423 Потес. Після розпакування, вказані файли були підібрані з вихідним пристроєм. Додатковий інсталятор ran в окремому каталозі призначення без посилання. Портативна транзакція EXE з одним на Windows Система посилена шлях пошуку. SDL Аудіо та Windows-Вихід на роботу в віконному тесті. Злітна доріжка EXE була байт-подібна з тим, що окремо побудована імітація тестової лавки.</p>
+<h2>Грати та зберігання</h2>
+<table>
+<thead>
+<tr>
+<th>Торгівля</th>
+<th>Випробувано в області тестування та результату</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KR-Будівництво</td>
+<td>422 успішні експертиза. Ре-розпакування 422, плюс вікно старту, розбиття, повернення та регулярний кінець.</td>
+</tr>
+<tr>
+<td>Гра світу</td>
+<td>29 Айни × 75 події; 1.166.400 Симулятори, не похибки в підборі, посадах, стресах і проекційних границях.</td>
+</tr>
+<tr>
+<td>Двомісна матриця</td>
+<td>528 Пейзаж 29 Етапи × обох послідовностей. 30.624 Помилки, десять змінних рівнів AI, не більше обмежень часу. Другий запуск виходу байтів, як CSV.</td>
+</tr>
+<tr>
+<td>Режими ігор</td>
+<td>128 Ігри попередніх серіалів і 51 Інші ігри з 490 Тестові критерії. Додатково 290 Грає на десять нових режимів на всіх етапах. Два серії UI з 321 і 221 успішні тести.</td>
+</tr>
+<tr>
+<td>Кампанія II</td>
+<td>Всі 15 Розділи та шість секретних архівів з двома та чотирма місцями AI. Змішана група також досягла прихованого кінця.</td>
+</tr>
+<tr>
+<td>Рис</td>
+<td>706 Фігурні перевірки, 721 інженерні експертиза; 921 Редакційна перевірка. 429 різні представництва, повна ліга AI з 528 зустрічі.</td>
+</tr>
+<tr>
+<td>Центральний</td>
+<td>133 успішні тести з старим профільом 0.9.0, етапи, мережеві зображення, студії та 25 Назва поштового відділення.</td>
+</tr>
+<tr>
+<td>Компанія</td>
+<td>125 чеки, в тому числі паспорти конфіденційності та штампів, з 1.0.0, карти, реальний бойовий запуск, ударна картка, тренажер, зміна профілю, експорт, відновлення, пошкоджені дані та моди.</td>
+</tr>
+<tr>
+<td>Архів новин</td>
+<td>19 Старі сцени з версії 1.0.0 локально читати і перенести в новий формат. Відхилено дані та старі мережеві пакети.</td>
+</tr>
+</tbody>
+</table>
+<p>Відокремлений <a href="Dokumentation-Figuren110.md.html">Фігурні рядки</a> Включений 94.560 Дуелі. Rita Виграш 2.392 з 4.800 прямі зустрічі, Torsten 2.395, 13 Вони закінчилися в краватці. Розподіл відрізняється за стадіями. Навігація професіоналами Rita 217 з 480 Внески, на поїзді 300 з 480. В цілому результат не займає баланс кожного окремого комбінування.</p>
+<p>Під час інтеграції було помітно подвійну модну папку, що скидається, що вдарив статистику, занадто короткі ручки та спеціальні навантаження, а також пастка з помилково прийнята кінцева міцність. Після виправлення, пов&#x27;язані перевірки знову забігалися. У статистичному тесті 22 вдарив на карті 22 Контакти в боротьбі.</p>
+<h2>Вимірювання з VSync</h2>
+<p>Кожен курс повинен містити 780 зображення без голосового навантаження, 780 з синтетичним голосовим навантаженням 600 Респлей зображень. Час роботи: вихідний, моделювання, креслення та час очікування в режимі реального часу SDL_RenderPresent. Фаза очікування, запланована до введення, додатково протікає в інтервал виведення.</p>
+<table>
+<thead>
+<tr>
+<th>Значення вимірювання</th>
+<th style="text-align:right">Розробка та розробка</th>
+<th style="text-align:right">Фінал стенд A</th>
+<th style="text-align:right">Фінал стенд B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Активний час, медіан в мс</td>
+<td style="text-align:right">8,978</td>
+<td style="text-align:right">8,980</td>
+<td style="text-align:right">8,991</td>
+</tr>
+<tr>
+<td>Час активного часу, 99. Персентіль в мс</td>
+<td style="text-align:right">12,805</td>
+<td style="text-align:right">10,646</td>
+<td style="text-align:right">9,673</td>
+</tr>
+<tr>
+<td>Час активного часу, максимум в мс</td>
+<td style="text-align:right">29,656</td>
+<td style="text-align:right">60,164</td>
+<td style="text-align:right">40,400</td>
+</tr>
+<tr>
+<td>Час роботи 16,67 кішки</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>Відстань виходу, медіан в мс</td>
+<td style="text-align:right">16,666</td>
+<td style="text-align:right">16,667</td>
+<td style="text-align:right">16,668</td>
+</tr>
+<tr>
+<td>відстань виходу, 99. Персентіль в мс</td>
+<td style="text-align:right">19,126</td>
+<td style="text-align:right">18,031</td>
+<td style="text-align:right">17,342</td>
+</tr>
+<tr>
+<td>Подарунок повертається в другий</td>
+<td style="text-align:right">59,94</td>
+<td style="text-align:right">59,82</td>
+<td style="text-align:right">59,84</td>
+</tr>
+</tbody>
+</table>
+<p>Активний час залишився на 99. відсотків в всіх трьох трасах під 16,67 мс. Індивідуальні зображення перекреслюють поріг. Тест-бенч запускає повернення з презентаційного виклику. Забезпечити час зображення або затримки на фізичному екрані не можна отримати з цього.</p>
+<h2>Мережа та голос</h2>
+<p>П&#x27;ять профілів місцевих затримок, які використовуються 120 Відповідає без 120 з синтетичним голосовим навантаженням. Використовуються ізольовані тести TCP 49289, Портативна версія регулярного порту 47931.</p>
+<table>
+<thead>
+<tr>
+<th>Специфікація</th>
+<th style="text-align:right">P95 без голосового навантаження в мс</th>
+<th style="text-align:right">P95 з голосовим навантаженням в мс</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 кішки</td>
+<td style="text-align:right">3,01</td>
+<td style="text-align:right">3,56</td>
+</tr>
+<tr>
+<td>40 кішки</td>
+<td style="text-align:right">44,88</td>
+<td style="text-align:right">44,14</td>
+</tr>
+<tr>
+<td>80 кішки</td>
+<td style="text-align:right">91,40</td>
+<td style="text-align:right">85,23</td>
+</tr>
+<tr>
+<td>150 кішки</td>
+<td style="text-align:right">157,59</td>
+<td style="text-align:right">154,35</td>
+</tr>
+<tr>
+<td>80 мс з коливанням</td>
+<td style="text-align:right">105,84</td>
+<td style="text-align:right">110,54</td>
+</tr>
+</tbody>
+</table>
+<p>Всі 1.200 TLS-Прибули прес-підбирачі. Найбільша черга вимірюється включена 423 Битт. Немає втратив мовний блок. Це Relay Доповнення 240 Відповідає. Нативні ядра сервера, які існували 341 Тести з мережевого зображення для 29 режими і 29 Аренас. Також перевірили номерний доступ, групова мова, чат аудиторії, розбиття підключення, заміна AI, новий чек-квиток та зміни ведучих.</p>
+<p>Замінний хост відкриває новий захищений лобі. Група перезапускає перерву гру. Випробування голосу використовуються віртуальні пристрої та тестові сигнали. Не було перевірено реальні заголовки, акустика приміщення, інтернет-тради і публічні сервери. У зв’язку з чим було зареєстровано дев’ять місцевих відповідей. У перекладі з англійської мови були перевантажені та частково редакційно редакційовані. У разі композитних текстів можуть залишатися німецькі фрагменти.</p>
+<h2>Повторити</h2>
+<p><a href="Labor-README.md.html">Тест-люкс</a> · <a href="Dokumentation-Entwicklung.md.html">Windows-Будівництво</a> · <a href="Dokumentation-Modi110.md.html">Режими ігор</a> · <a href="Dokumentation-Figuren110.md.html">Фігури та баланс</a> · <a href="Dokumentation-Mehrspieler.md.html">Сервери та мови</a></p>
+</article>
+<a href="../../developer.html?lang=uk-UA#d4">← Посібник розробника</a></main></body></html>

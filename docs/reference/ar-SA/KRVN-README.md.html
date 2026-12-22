@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar-SA" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KR Virtual Network 2.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ar-SA">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ar-SA#d4">← دليل المطور</a><a href="../../index.html?lang=ar-SA">دليل اللعبة</a></nav>
+<select id="lang" aria-label="اللغة"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" selected>العربية</option></select></header>
+<main class="reference"><small>العربية · ترجمة آلية · <a href="../KRVN-README.md.html" lang="de">Deutsch</a></small><article><h1>KR Virtual Network 2.0</h1>
+<p>KRVN يربط التطبيقات عبر الاتصالات الخارجية مع التشغيل الذاتي Broker. الدرس 2.0 تكمل الدعوة الخاصة مع <a href="KRVN-docs-Verzeichnis.md.html">الأماكن العامة، والرمز القصير، وتغيير المضيف</a>. الأقران 1 هو المضيف أما بطاقات الهوية المتبقية فهي صالحة في الغرفة الحالية. لا أحد يُنشأ Windows-مكيفة للشبكات أو طرق</p>
+<h2>البناء المستقل</h2>
+<p>شريطة أن PowerShell 7, &quot;الكل&quot; Windows- إصدار KR 4.3.2 بما في ذلك Rust- وزيغ تولشاين أيضا Go 1.27. وتجرى الاختبارات بالإضافة إلى ما يلي Python 3, OpenSSL و من أجل Linux- إطلاق أوبونتو x64. لن يكون هناك Go- تم تحميل وحدات الحزب الثالث.</p>
+<pre><code class="language-powershell">$KR = 'H:/KR-Compiler/release-stage-v4.3.2/KR-Compiler-Windows-x64-v4.3.2'
+./scripts/Build.ps1 -KR $KR -Out H:/KRVN_Work/Windows
+./scripts/Build.ps1 -KR $KR -Out H:/KRVN_Work/Ubuntu -Linux
+python tests/abi.py H:/KRVN_Work/Windows/KRVN.dll
+python tests/smoke.py H:/KRVN_Work/Windows
+go test -count=1 -parallel 4 -timeout 8m ./udp ./transport
+</code></pre>
+<p>البناية تخلق إثنين منفصلين KR- مشاريع من السمسرة وأمثلة في دليل العمل يمكن اختيارها مع - وورك. التقارير main.kr.in هم هناك كما main.kr قُدِّم. لذا التصحيح KR-بحثنا في لعبة الأباء لا مزيد من نقاط الدخول The KR-CLI مُنتجة C++20 مع Rust- اختبارات البودر والمسكن Python- سياسة &quot;أوت&quot; نواة السمسرة وزبون الشبكة Go المكتبات في نفس العملية Windows يتطلب من كل من الـ &quot;دي إل&quot; بجانب &quot;إكس إي&quot;. على Linux الملفات التي تخصّ الملفات القابلة للتنفيذ بعد تفريغ التعبئة، إذا لزم الأمر KrvnBroker KrvnExample أعدم</p>
+<h2>اختبار سريع</h2>
+<p>Im KRVN- ملف المصدر تحت Linux <code>sh scripts/Linux.sh /pfad/zum/bin --selftest</code> أعدم ويبدأ الامتحان عمليات حقيقية بشهادة مؤقتة محلية. المضيف والضيف ينتقلان إلى المسار 16 MiB في كلا الاتجاهين وتُوجَّه الدعوة عبر خطوط العمليات المجهولة. ولا يتطلب الاختبار خدمات خارجية.</p>
+<p>البداية اليدوية <code>KrvnExample host broker.example.org:47935 - tcp</code> المضيف إنه يُصدر الدعوة الخاصة مرة على لوحة القيادة النظير <code>KrvnExample guest broker.example.org:47935 - tcp</code> سلم الدعوة عبر المدخلات القياسية يستعاض عن الاسم المثالي باسمك Broker. بدلاً من ذلك، مُرسى ثقة بي إم ممكن والمثال على ذلك هو اختبار المقاييس وعدم وجود هوية مستقلة للتطبيق. نتشارك الدعوات من خلال قناة موثوق بها</p>
+<ul>
+<li><a href="KRVN-docs-Broker.md.html">العملية والشهادات</a></li>
+<li><a href="KRVN-docs-Transport.md.html">البروتوكولات الفضائية والحدود الأمنية</a></li>
+<li><a href="KRVN-docs-UDP.md.html">مباشرة UDP- الاتصالات والوصلات Relay</a></li>
+<li><a href="KRVN-docs-API.md.html">C-ABI and integration</a></li>
+<li><a href="KRVN-docs-Bestand.md.html">نقطة بدء من مشروع الاختبار الأول</a></li>
+</ul>
+<p>وينطبق الدليل الحالي على بيئة الاختبار المحلية. ولا توجد خدمة عامة سابقة للبدء ولا يوجد أي ضمان بأن المشغلين في شبكة أطراف ثالثة سيسمحون بالوصلات.</p>
+</article>
+<a href="../../developer.html?lang=ar-SA#d4">← دليل المطور</a></main></body></html>

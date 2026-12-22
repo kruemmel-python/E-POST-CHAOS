@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="cs-CZ" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.1.0 · Místní přijímací zkoušky na 19. prosinec 2026 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=cs-CZ">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a><a href="../../index.html?lang=cs-CZ">Návod ke hře</a></nav>
+<select id="lang" aria-label="Jazyk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" selected>Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Čeština · Strojový překlad · <a href="../Dokumentation-Abnahme110.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.1.0 · Místní přijímací zkoušky na 19. prosinec 2026</h1>
+<p>V Windows-x64 Verze byla vytvořena s KR Compiler IDE 4.3.2, C++20, Rust a SDL3. Hra a zkoušky na UI šly pod Windows. Druhé jádro serveru se spustilo na Ubuntu 24.04.1 ve WSL. Přijetí nezahrnuje čtyřhodinový test.</p>
+<h2>Kontrolované soubory</h2>
+<table>
+<thead>
+<tr>
+<th>Soubor</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.1.0/EPostChaos-1.1.0-Windows-x64.zip">EPostChaos-1.1.0-Windows-x64.zip</a></td>
+<td><code>3334f06f896af2b0da58029cd9038c579b064503db675edaa16aefe51b7bb3ae</code></td>
+</tr>
+<tr>
+<td>EPostChaos. exe AMD64</td>
+<td><code>369ad9c3c4b97a7c45d9bd29963dc77bb78c7310db17f5acb609eaf1884b2c4f</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Spielanleitung.pdf">Spielanleitung.pdf</a> · 73 Strany</td>
+<td><code>ba0c11d5bf8e1d4fb8d5d19823e3802f3bebbd806fb86e5af03f536782b49c50</code></td>
+</tr>
+</tbody>
+</table>
+<p>ZIP obsahuje  28 soubory a má 18.820.423 Bytes. Po vybalení byly přiložené soubory porovnány s výstupem. Volitelný instalátor běžel v samostatném adresáři určení bez propojení. Přenosný EXE běžel s jedním na Windows Systémová složka omezena vyhledávací cestu. SDL Audio a Windows- Hlasový výstup byl připraven k provozu při zkoušce oken. Běh - mimo trať EXE byl byte - jako s tím, že samostatně postavené simulační zkušební lavička.</p>
+<h2>Hrajte a skladujte</h2>
+<table>
+<thead>
+<tr>
+<th>Oblast</th>
+<th>Testovaný rozsah a výsledek</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KR- Budovat</td>
+<td>422 úspěšné zkoušky. Re - vybalování 422, plus start okna, zlom, návrat a pravidelný konec.</td>
+</tr>
+<tr>
+<td>Svět her</td>
+<td>29 Arenes × 75 události ; 1.166.400 Simulace volá, žádné chyby ve výběru, pozicích, stresu a projektilových hranicích.</td>
+</tr>
+<tr>
+<td>Duální matice</td>
+<td>528 Páry × 29 Stages × obě sekvence. 30.624 Duels, deset měnících se úrovní AI, žádný časový limit překročen. Druhý běh přinesl byte - jako CSV.</td>
+</tr>
+<tr>
+<td>Režimy hry</td>
+<td>128 Hry z předchozí série a 51 Ostatní hry s 490 Zkušební kritéria. Dodatečné 290 Hraje pro deset nových režimů na všech stupních. Dvě řady UI s 321 a 221 úspěšné testy.</td>
+</tr>
+<tr>
+<td>Kampaň II</td>
+<td>Všechny 15 Kapitoly a šest tajných archivů se dvěma a čtyřmi místy Al. Smíšená skupina se také dostala na skrytý konec.</td>
+</tr>
+<tr>
+<td>Číselné údaje</td>
+<td>706 Obrněnky, 721 technické zkoušky a 921 Redakční šeky. 429 různé reprezentace, kompletní Al liga s 528 setkání.</td>
+</tr>
+<tr>
+<td>centrální oblast</td>
+<td>133 úspěšné testy se starým profilem 0.9.0, pódia, síťové obrazy, studio a 25 Tituly Jukeboxu.</td>
+</tr>
+<tr>
+<td>Firma</td>
+<td>125 kontroly, včetně identifikačních a razítkových pasů, od  1.0.0, mapy, skutečný bojový běh, hit karty, simulátor, změna profilu, export, recovery, poškozená data a mods.</td>
+</tr>
+<tr>
+<td>Filmový archiv</td>
+<td>19 Staré scény z verze 1.0.0 lokálně čitelné a převedené do nového formátu. Vystřihla data a staré síťové pakety byly zamítnuty.</td>
+</tr>
+</tbody>
+</table>
+<p>Oddělená <a href="Dokumentation-Figuren110.md.html">Obrysové řady</a> Zahrnuto 94.560 Duels. Rita Vítězství 2.392 ze 4.800 přímé setkání, Torsten 2.395, 13 Skončili v kravatě. Rozdělení se liší podle stupně. Vyhráli profesionálové Rita 217 ze 480 Příspěvky na stáž 300 ze 480. Celkový výsledek není obsazen ani rovnováhou každé jednotlivé kombinace.</p>
+<p>Během integrace, mimo jiné, dvojitě čtená složka mod, reset hit statistika, příliš krátké rukojeti a speciální zatížení, stejně jako past s omylem přijaté konečné síly byly patrné. Po opravách byly kontroly znovu provedeny. Ve statistickém testu se 22 hit na mapě 22 Kontakty v boji.</p>
+<h2>Měření pomocí VSync</h2>
+<p>Každý test musí obsahovat  780 obrázky bez hlasové zátěže, 780 s obsahem syntetického hlasu a 600 Přehrajte si obrázky. Aktivní čas zahrnuje vstup, simulaci, kreslení a čekání v SDL_RenderPresent. Fáze čekání plánovaná před přečtením vstupu v dodatečném průtoku do výstupního intervalu.</p>
+<table>
+<thead>
+<tr>
+<th>Měřicí hodnota</th>
+<th style="text-align:right">Vývoj</th>
+<th style="text-align:right">Konečný stojan A</th>
+<th style="text-align:right">Konečný stojan B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aktivní doba, medián v ms</td>
+<td style="text-align:right">8,978</td>
+<td style="text-align:right">8,980</td>
+<td style="text-align:right">8,991</td>
+</tr>
+<tr>
+<td>Aktivní čas, 99. Percentile in ms</td>
+<td style="text-align:right">12,805</td>
+<td style="text-align:right">10,646</td>
+<td style="text-align:right">9,673</td>
+</tr>
+<tr>
+<td>Aktivní čas, maximální v ms</td>
+<td style="text-align:right">29,656</td>
+<td style="text-align:right">60,164</td>
+<td style="text-align:right">40,400</td>
+</tr>
+<tr>
+<td>Aktivní čas vypršel 16,67 ms</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>Výstupní vzdálenost, medián v ms</td>
+<td style="text-align:right">16,666</td>
+<td style="text-align:right">16,667</td>
+<td style="text-align:right">16,668</td>
+</tr>
+<tr>
+<td>výstupní vzdálenost, 99. Percentile in ms</td>
+<td style="text-align:right">19,126</td>
+<td style="text-align:right">18,031</td>
+<td style="text-align:right">17,342</td>
+</tr>
+<tr>
+<td>Současná návratnost za sekundu</td>
+<td style="text-align:right">59,94</td>
+<td style="text-align:right">59,82</td>
+<td style="text-align:right">59,84</td>
+</tr>
+</tbody>
+</table>
+<p>Aktivní doba trvala 99. percentil ve všech třech bězích pod 16,67 ms. Jednotlivé obrázky překročily práh. Zkušební stav měří návrat z prezentačního hovoru. Z toho nelze odvodit zaručený čas zobrazení nebo latenci na fyzické obrazovce.</p>
+<h2>Síť a hlas</h2>
+<p>Těchto pět místních profilů zpoždění, které se používají 120 Odpovědi bez a 120 se syntetickým hlasem. Použitý izolovaný testovací program TCP 49289, Přenosná verze běžného portu 47931.</p>
+<table>
+<thead>
+<tr>
+<th>Specifikace</th>
+<th style="text-align:right">P95 bez hlasové zátěže v ms</th>
+<th style="text-align:right">P95 s hlasovým zatížením v ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 ms</td>
+<td style="text-align:right">3,01</td>
+<td style="text-align:right">3,56</td>
+</tr>
+<tr>
+<td>40 ms</td>
+<td style="text-align:right">44,88</td>
+<td style="text-align:right">44,14</td>
+</tr>
+<tr>
+<td>80 ms</td>
+<td style="text-align:right">91,40</td>
+<td style="text-align:right">85,23</td>
+</tr>
+<tr>
+<td>150 ms</td>
+<td style="text-align:right">157,59</td>
+<td style="text-align:right">154,35</td>
+</tr>
+<tr>
+<td>80 ms s výkyvy</td>
+<td style="text-align:right">105,84</td>
+<td style="text-align:right">110,54</td>
+</tr>
+</tbody>
+</table>
+<p>Všechny 1.200 TLS- Dorazily odpovědi. Největší naměřená fronta 423 Byte. Nebyl započítán žádný ztracený jazykový blok. To je Relay Další 240 Odpovědi. Nativní server, který každý existoval 341 Síťové obrazové testy pro  29 režimy a 29 Arenas. Také ověřené byly přístup do místnosti, skupinový jazyk, publikum chat, členění připojení, výměna AI, nové obnovení vstupenky a změna hostitele.</p>
+<p>Náhradní hostitel otevírá novou chráněnou lobby. Skupina znovu začíná přerušenou hru tam. Hlasové testy používaly virtuální zařízení a testovací signály. Skutečné sluchátka, akustika místností, internetové trasy a veřejné servery nebyly prakticky testovány. Porovnání dobrovolné verze bylo zkontrolováno devíti lokálními odpověďmi. Anglické texty byly strojově přeloženy a částečně editoriálně revidovány. V případě složených textů mohou zůstat německé fragmenty.</p>
+<h2>Opakuji</h2>
+<p><a href="Labor-README.md.html">Zkušební souprava</a> · <a href="Dokumentation-Entwicklung.md.html">Windows- Budovat</a> · <a href="Dokumentation-Modi110.md.html">Režimy hry</a> · <a href="Dokumentation-Figuren110.md.html">Údaje a zůstatek</a> · <a href="Dokumentation-Mehrspieler.md.html">Server a jazyk</a></p>
+</article>
+<a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a></main></body></html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="da-DK" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.4.0 · Netværkstest · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=da-DK">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=da-DK#d4">← Udviklerhåndbog</a><a href="../../index.html?lang=da-DK">Spilvejledning</a></nav>
+<select id="lang" aria-label="Sprog"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" selected>Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Dansk · Maskinoversættelse · <a href="../Dokumentation-Netzabnahme140.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.4.0 · Netværkstest</h1>
+<h2>Anvendelsesområde</h2>
+<p>Testens protokol 12 og lokale forbindelser via smutback @-@ grænsefladen. C + + simulation, dens binære repræsentation og dedikeret Python- Server. Enhederne kører på samme computer. Testen viser ikke tilgængelighed over internettet eller talekvalitet med et fysisk headset. En fire @-@ timers kørsel er ikke en del af denne accept på anmodning af kunden.</p>
+<h2>Anerkendelse</h2>
+<p>til Windows med KR- Værktøjskæde og allerede bygget Rust- Udfør bibliotek i projektmappen.</p>
+<pre><code class="language-powershell">./Labor/Kern.ps1 -Job netz140 -Out ./tmp/labor
+./tmp/labor/netz140.exe
+python Online/Serverbau.py
+python Online/Servertest.py
+python Online/Servertest.py --spiel ./EPostChaos.exe
+./Netztest.ps1 -Exe ./EPostChaos.exe
+</code></pre>
+<p>Til laboratoriekørsel skal de leverede runtime @-@ biblioteker være i uddatalappen eller i søgestien. Til Linux Opførelse af en kørende server og servertest <code>python3</code>. Serveren har brug for OpenSSL. For kombinationen med en spilklient TCP- Port 47931 er lokalt fri. Testene med uafhængige serverinstanser anvender dynamisk tildelte porte.</p>
+<h2>Testens opførsel</h2>
+<ul>
+<li>
+<p>Den endelige optimerede laboratorietur blev testet 19.305 fire - portrætbilleder og 73.776 Efter billeder. Det største målte fire - vejbillede inkluderet 1.910 Byte. Laboratorieforløbet roterer tal, arena, regel og AI niveau over 80 Dele af fire. Det er en prøve af kombinationer. Alle 400 Begivenhedsnumre sendes separat gennem indkoderen og dekoderen. Det ugyldige nummer 400 er afvist.</p>
+</li>
+<li>
+<p>For otte - spiller kerne, alle otte regler er indstillet med alle 80 Arenas simuleret til resultatet. Testen afkoder regelmæssigt gameplayet, kontrol yderligere afskåret - off pakker og kontrol i kampen mod Ralf Hans karakter og de to hold.</p>
+</li>
+<li>
+<p>Den rollback sammenligning sætter et spring én gang til tiden for hver af de otte regler og når forsinket med en til otte spil trin. Alle 64 Korrigerede tilstande svarede til punktuelt. Laboratoriet kontrollerer også forkerte steder, gentagelser og devalueret historie efter AI ændring.</p>
+</li>
+<li>
+<p>Ved den første sammenligning var det korrigerede ur et skridt baglæns. Under genspillet havde C + + valgt den globale firevejefunktion for variable inputfelter. Nu er det udtrykkeligt <code>gross::tick</code> - Jeg ringede. Derefter blev sammenligningen foretaget.</p>
+</li>
+<li>
+<p>I arkivtesten 19 Billeder fra 1.0.0, 29 Af 1.1.0, 44 Af 1.2.0 og 64 Af 1.3.0 Læs fra den lokale replay import. Den 156 Konverterede billeder kunne bruges igen som protokol 12 Læser. De oprindelige pakker blev afvist på netværket. Afskæring - off arkivbilleder blev afvist.</p>
+</li>
+<li>
+<p>Servertesteren kontrollerer UDP- at finde service TLS- Tilslutning, adgangskode, annullering, ny genoptagelse billet, AI overtagelse, fem turnering størrelser, sæson ændring, rangering integritet og mådehold. Under tilslutningsprøvningen løste det simulerede tab først en fejl i TLS- Nedbrydelse. For forsætlig tab af forbindelse, er transporten nu annulleret. Når logning ud på en ordentlig måde, kunden læser til slutningen.</p>
+</li>
+<li>
+<p>Belastningssagen bruger otte samtidigt forbundne spillere og 16 Spektatorer. Den 16 Bevægelsesstederne kontrolleres i det sidste campus rum via deres egne forbindelser. For hvisken, en sprogpakke forventes direkte i nærheden og udelukket på en større afstand.</p>
+</li>
+<li>
+<p>Den Windows- Spilklienten er blevet testet mod den dedikerede server i begge driftsmåder. Den sidste karakter, den sidste arena, P1 i holdet kaffe konkurrence og TLS 1.3 Bekræftet.</p>
+</li>
+<li>
+<p>Prøvningen <code>Campus</code> flyttede fra lokaludviklingskontoret til den fælles taghave og kontrollerede tilbagelevering til lokalområdet efter flugt, start på den store kamp, slut og adskillelse. Alle fire sager blev godkendt. Den igangværende søgning filtreret password, gratis plads krav, regel og udløbne poster korrekt.</p>
+</li>
+<li>
+<p>Processen er kørt over <code>Netztest.ps1</code> Oversigt Windows. I rummet otte spillere og 16 - tilskuere. Efter TCP- Annullér på spiltrin 113 Den erstatning vært fortsatte spillet med de samme gæster. Den tidligere vært blev erstattet af AI. De fire - rummet også havde vært forandring.</p>
+</li>
+</ul>
+<h2>Kontrollerede serverfiler</h2>
+<p>Begge dele x64- Nøglerne bestod serverprøven bænk med 932 klassiske netværk billeder og de otte store - skala kampvarianter. Den Linux Exam løb i Ubuntu under WSL. WSL lanceringen advarsel via en ikke @-@ integreret GCC sti på drev G påvirkede Windows- Sti @-@ overtagelse. Bygningen med den indfødte Ubuntu compiler og testen endte med kode hver 0.</p>
+<table>
+<thead>
+<tr>
+<th>Fil</th>
+<th>SHA-256 for den binære kontrollerede</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EPostServer.dll</code></td>
+<td><code>4ec983b625dcf20daf096a993eec5b41ad1d24106c2c88e90b8598de6205f6d4</code></td>
+</tr>
+<tr>
+<td><code>libepostserver.so</code></td>
+<td><code>c25b0c867d9222f70692cf7f3e6bf6b2c6890538148fcea5de0c49f838c2e8ef</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Begrænsninger</h2>
+<p>Inddata rollback gælder for spring, slagtilfælde og særlige handlinger af otte - spiller kerne. I klassisk fire - måde kamp, den tidligere input buffer forbliver aktiv. Seriel overførsel TLS og TCP forbliver på plads. En offentlig mægling, en central ranking @-@ tjeneste og en reservation af alle sæder i en gruppe tilhører ikke spilpakken. Værelser med bagerst, søgetjeneste og sæsonstyring kører på de respektive operatører.</p>
+<p>Campus deler position og rolleidentifikator. Lokale resultater og personlige resultater TATARUS- Data overføres ikke til dette. En tilskuer på Z1 til Z8 kan løbe før kampen. Combat autoritet og stemme kanal forbliver adskilt.</p>
+<p><a href="Dokumentation-Mehrspieler.md.html">Operation, netværkssamarbejde og talekanaler</a></p>
+</article>
+<a href="../../developer.html?lang=da-DK#d4">← Udviklerhåndbog</a></main></body></html>

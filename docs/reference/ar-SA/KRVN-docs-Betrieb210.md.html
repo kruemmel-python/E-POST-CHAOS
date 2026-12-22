@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ar-SA" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نشر وسيط عام · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ar-SA">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ar-SA#d4">← دليل المطور</a><a href="../../index.html?lang=ar-SA">دليل اللعبة</a></nav>
+<select id="lang" aria-label="اللغة"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" selected>العربية</option></select></header>
+<main class="reference"><small>العربية · ترجمة آلية · <a href="../KRVN-docs-Betrieb210.md.html" lang="de">Deutsch</a></small><article><h1>نشر وسيط عام</h1>
+<p>اختيار خادم له مجاله الخاص وسلسلة شهادة صحيحة. تحديث DNS-مداخلات للتغيرات في معالجة الموضوع الخدمة واللعبة لا تتطلب عناوين ثابتة لللاعبين وتكشف الاتصالات المباشرة عن عناوين النظراء المعنيين. Relay الفرضية لا تزال.</p>
+<h2>بدء الخادم</h2>
+<p>على Linux مع نسخ نظامية 247 &quot; KrvnBroker و libkrvnbroker.so في /opt/krvn. تحديد حق الإعدام Broker. المكان fullchain.pem و privkey.pem في /etc/krvn مع حقوق القراءة المحدودة المرفق krvn.service (ب) استخدام حساب خدمة ديناميكي وتقرأ الشهادات عن طريق وثائق التفويض النظامية. نسخ الوحدة إلى /etc/systemd/system, مع حمولة systemctl daemon-reload جديد وبداية systemctl enable --now krvn.service. تدقيق في المجلة krvn.service و READY. أعيدي الخدمة بعد تجديد الشهادة في نافذة الصيانة غرف الهروب تضيع في وقت ما</p>
+<p>على Windows ابدأ KrvnBroker- في قائمة KrvnBrokerCore.dll مع المعايير من Broker-صباح الخير الدخول إلى موقع المشغل TCP و UDP 47935 مجاناً للخدمة، إذا قُدِّمت. إذا تمّ إيقافه UDP البقايا TCP-الانطلاق متاح استخدموا مدخل اختبار خارجي للتحقق من إمكانية الوصول</p>
+<h2>لعبة مُتَعَبَة مع قائمة مُسبقة</h2>
+<p>ابدأ Spielpaket.ps1 في PowerShell 7 مع ملف لعبة لنسخة اللعبة غير المكشوفة والقائمة DNS أسماء وميناء فحص السيناريو لكل عنوان TLS-التواصل واسم الشهادة ولا يفحص ملكية المشغل أو المشغل KRVN- بروتوكولات الزواج. تحقق من النظير بشكل منفصل عن طريق اختبار والقائمة القائمة ليست مكتظة. في نسخة اللعبة بعد ذلك KRVN-Broker.txt. لا تتشارك المفاتيح الخاصة أو شهادات الاختبار F5 و (بي) يكفيان لقائمة الغرف Tab غير القائمة. القيد في ملف اللاعبين له الأولوية</p>
+<h2>القيود</h2>
+<p>ولا يوجد منشور آلي عن خدمات الأطراف الثالثة. ولا يمكن لوسيط لا يمكن الوصول إليه أن يتولى اللعبة الجارية لوسطاء آخرين من خلال قائمة غرفة جديدة. وتُختار الأسماء العامة بحرية. للألعاب السرية، استخدام غرفة خاصة مع كلمة مرور إضافية وطريقة سرية منفصلة لتبادل الرمز القصير.</p>
+</article>
+<a href="../../developer.html?lang=ar-SA#d4">← دليل المطور</a></main></body></html>

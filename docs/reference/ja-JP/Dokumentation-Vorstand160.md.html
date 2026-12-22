@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja-JP" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>共同経営 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ja-JP">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ja-JP#d4">← 開発者ガイド</a><a href="../../index.html?lang=ja-JP">ゲームガイド</a></nav>
+<select id="lang" aria-label="言語"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" selected>日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>日本語 · 機械翻訳 · <a href="../Dokumentation-Vorstand160.md.html" lang="de">Deutsch</a></small><article><h1>共同経営</h1>
+<p>オープニング E-POST CHAOS グループ本社を拠点とし、シナリオからスタート <strong>共同経営</strong> 本社をオープン。 ゲーム計算機で会社が実行されます。 ブラウザで働く人 みんながみんなを見ている 19 転送エリア。 自社サーバを持つ独立系企業にとっては、 <a href="Dokumentation-Wirtschaft170.md.html">連続運転</a>.</p>
+<h2>ローカルで試してみてください</h2>
+<p>プロジェクトフォルダで起動 Python から 3.10 サービスの案内 引数は、ゲームファイルがゲームファイルでアクティブスコアのフォルダです <code>Vorstand.txt</code> 制作実績</p>
+<pre><code class="language-powershell">py -3 Online/Vorstand.py &quot;C:\Spiele\Mein Profil&quot;
+</code></pre>
+<p>営業部 <a href="http://127.0.0.1:8160/">ボード</a> 起動時に発行された9つのキーのいずれかを入力します。 複数のロールは、タブを別々に操作できます。 サービスは再起動時に新しいキーを生成します。</p>
+<table>
+<thead>
+<tr>
+<th>キーキーキーキー</th>
+<th>変更可能なエリア</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>経営管理</td>
+<td>共有エリア</td>
+</tr>
+<tr>
+<td>金融</td>
+<td>金融、投資、場所、競争、将来のファンド、世界市場</td>
+</tr>
+<tr>
+<td>IT</td>
+<td>KR Research Labs</td>
+</tr>
+<tr>
+<td>リサーチ</td>
+<td>研究・研究 KR Research Labs</td>
+</tr>
+<tr>
+<td>物流・物流</td>
+<td>契約、フリート、場所</td>
+</tr>
+<tr>
+<td>プロモーション</td>
+<td>会社のスポーツ</td>
+</tr>
+<tr>
+<td>作品評議会</td>
+<td>作品評議会</td>
+</tr>
+<tr>
+<td>産品展示</td>
+<td>契約、フリート、リサーチ、コーヒー</td>
+</tr>
+<tr>
+<td>スタッフ</td>
+<td>スタッフ、私生活、仕事評議会</td>
+</tr>
+</tbody>
+</table>
+<p>エリアをトップで選択し、画面の矢印キーでアクションを確認します。 ゲームの左と右に相当する意味 ディスプレイは3秒ごとに更新されます。 ゲームのチェックは、現在のデータと利用可能なお金で注文を確認できます。 次回の決定を下す前に結果を確認してください。 変更時に選択した人に話します。 サービスは待機注文をスキップしません。 ゲームビューが上回っている場合 20 サービスの秒数が失敗した場合は、新規注文は受け付けません。</p>
+<h2>プライベートネットワーク</h2>
+<p>ホスト名に有効な使用 TLS-認証と関連する秘密鍵。 ゲームのコンピューターのLANアドレスに、例のアドレスを置換します。</p>
+<pre><code class="language-powershell">py -3 Online/Vorstand.py &quot;C:\Spiele\Mein Profil&quot; --host 192.168.1.25 --port 8160 --cert zertifikat.pem --key schluessel.pem
+</code></pre>
+<p>プレイヤーはブラウザを開きます HTTPS 適切なホスト名とポートをアドレスします。 保護されたチャネルによって、それぞれのリールキーにのみパスします。 サービスは、信頼できるLANまたはVPNでプライベートラウンドを意図しています。 彼と終わりなさい Strg+C. いつも通り会社を節約するゲームです。</p>
+</article>
+<a href="../../developer.html?lang=ja-JP#d4">← 開発者ガイド</a></main></body></html>

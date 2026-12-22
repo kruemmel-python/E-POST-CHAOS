@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="sv-SE" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kompatibilitet och fälttest · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=sv-SE">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a><a href="../../index.html?lang=sv-SE">Spelhandbok</a></nav>
+<select id="lang" aria-label="Språk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" selected>Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Svenska · Maskinöversättning · <a href="../KRVN-docs-Kompatibilitaet.md.html" lang="de">Deutsch</a></small><article><h1>Kompatibilitet och fälttest</h1>
+<table>
+<thead>
+<tr>
+<th>Miljö Miljö</th>
+<th>Stående</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows x64</td>
+<td>KR-Broker, Headless klient, spel och installation testas lokalt</td>
+</tr>
+<tr>
+<td>Linux x64</td>
+<td>KR-Broker och huvudlös klient testad som ELF under Ubuntu i WSL</td>
+</tr>
+<tr>
+<td>UDP Inte låst</td>
+<td>Automatiskt är att välja för TCP. Spelet överför språk inuti TLS- Nuvarande</td>
+</tr>
+<tr>
+<td>Endast endast Relay</td>
+<td>Ingen direkt kandidat release. UDP-Relay eller TCP</td>
+</tr>
+<tr>
+<td>LAN, EPOST14 och Python-Relay</td>
+<td>Separata gamla vägar. Inget godkännande av en KRVN Biljetter till LAN-sökningen</td>
+</tr>
+<tr>
+<td>EPOSTV1 utan fullständiga förtroendedata</td>
+<td>Ingen anslutning</td>
+</tr>
+<tr>
+<td>Offentlig offentlig Broker och två anslutningar</td>
+<td>I väntan</td>
+</tr>
+</tbody>
+</table>
+<p>För W01 av en auktoriserad, tillgänglig Broker Starta tjänsten med ditt eget certifikat. Värd och gäst behöver faktiskt använda olika förbindelser. I spelkällan på den första enheten, kör följande kommando. Ange gäst istället för värd på den andra enheten. Denomination DNS Ersätt exempelnamn.</p>
+<pre><code class="language-powershell">./krvn_adapter/Feldversuch.ps1 -Game ./EPostChaos.exe -Role Host -Broker broker.example.org:47935 -Mode auto
+</code></pre>
+<p>En gång med bara Relay och med dubbel release. För TCP-Referensläge tcp. Anslutningstid bekräftad Enter upp till lobbyn, faktisk väg per gäst, spel progression, bekräftade slutlig status och hörbarhet på headsetetet på båda sidor dokument. Lämna WLAN på en testenhet och kontrollera återinträde med en giltig inbjudan. Inga störande utländska nätverk. Simuleringen och den lokala dataöverföringen ersätter inte detta bevis.</p>
+</article>
+<a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a></main></body></html>

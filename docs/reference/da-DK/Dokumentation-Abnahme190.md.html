@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="da-DK" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.9.0 og KRVN 1.0 · Lokal prøvningsrapport · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=da-DK">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=da-DK#d4">← Udviklerhåndbog</a><a href="../../index.html?lang=da-DK">Spilvejledning</a></nav>
+<select id="lang" aria-label="Sprog"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" selected>Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Dansk · Maskinoversættelse · <a href="../Dokumentation-Abnahme190.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.9.0 og KRVN 1.0 · Lokal prøvningsrapport</h1>
+<p>Windows x64, Ryzen 5 5600H, Ubuntu x64 WSL på samme computer. Udgangspunktet var 1.8.0 i arbejdsmappen med Git base 6e63853. Den separate Linux- Spilserver er uændret fra den forrige pakke. Den KRVN-Broker er nye bygninger.</p>
+<p>5 @-@ minutters belastning erstatter den oprindelige længere på udtrykkelig anmodning L01- Løb. Afbrydelsen af den første kontinuerlige kørsel blev ikke anset for at være bestået. Til den endelige test blev de enkelte kommandoer udført. Den kombinerede samtale er vedhæftet som et gentagende script og er ikke blevet fuldt udført igen. Udækkede varigheder og ikke @-@ anvendelige frø er i JSON 0.</p>
+<p>Hver sti var desuden 100 Lokal 32- Byte - anmodning - svar par måles. RTT p50/p95 i os var den direkte UDP 2042/2169 og UDP-Relay 2025/2333. TCP p95 var på 529 µs. Medianen af 0 var under den brugbare tidsopløsning. Målingerne omfatter anvendelsen og er ikke WAN latesser. Målingsdata om jitter, grundlæggende Goodput @-@ værdier, gentagelser og køer er i detektionsmappen. Der er ingen sammenligning SDL- Rammeserie. CPU og hukommelse blev brugt til L01 samlet i stedet for separat pr. sti.</p>
+<p>Åbne funktionelle grænser er den statiske vej præference i stedet for løbende omkostningsevaluering med hysterese, ingen bevist gennemsigtig ændring i den aktuelle strøm og ingen uafhængig sikkerhedsvurdering af egen UDP Protokol. Når aflysningen er en ny, fast spilforbindelse nødvendig. Rulleprøven udføres i den indre playkanal. Den korte kodeks kan ikke bruges til tiltrædelse alene. Operationen er i manualerne fra siden 699 og <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/krvn_adapter/README.md">Guide til internetrum</a> er beskrevet.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Status</th>
+<th>Krav</th>
+<th>Resultater</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B01</td>
+<td>PASS</td>
+<td>Reference, slutbuild, installation, KR- Binaries start</td>
+<td>Je 974 Spilleprøver. KR-Broker og eksempel under Windows og Ubuntu x64 - Det er begyndt. SDL OK.</td>
+</tr>
+<tr>
+<td>B02</td>
+<td>PASS</td>
+<td>Uafhængig eksport i stien med mellemrum</td>
+<td>- Opbygget og lanceret. Ingen adgang til spilkilder i bygningen kræves. Spilmappen forblev på computeren.</td>
+</tr>
+<tr>
+<td>P01</td>
+<td>PASS</td>
+<td>Codec, invitationer, begrænsninger og levetid</td>
+<td>Rust- test Go- Protokolundersøgelser og hver enkelt 32 ABI @-@ sammenhænge Windows og Linux. Ugyldige driftskoder afvises efter korrektion.</td>
+</tr>
+<tr>
+<td>P02</td>
+<td>PASS</td>
+<td>Tiltrædelse, passwords, kapacitet og isolation</td>
+<td>To værelser, samtidige anmodninger, ugyldig CA og afvigende pin, 32 og afvisning af behandling med Nespo bør undgås 33. Deltager.</td>
+</tr>
+<tr>
+<td>T01</td>
+<td>PASS</td>
+<td>16 MiB Per retning og sti</td>
+<td>TCP, direkte UDP og UDP-Relay Byte - præcis i separate processer på begge platforme. Counter in transport test. TCP- Budgettet bremser strømmen efter korrektion.</td>
+</tr>
+<tr>
+<td>T02</td>
+<td>PASS</td>
+<td>1 MiB pr. retning 120 s under forstyrrelser</td>
+<td>Alle seks løb og to stress kører med 10 % tab og 3 s tilfælde af svigt. Forsinkelse, tab, duplikater og reorganisering i den lokale testtransport.</td>
+</tr>
+<tr>
+<td>T03</td>
+<td>PASS</td>
+<td>Beslutning indtil 2 s og kontrolleret svigt</td>
+<td>blokere for direkte trafik UDP-Relay Cirkulære 1,87 s. UDP fuldstændig blokeret TCP inden for budgettet. Broker upåklagelig testet.</td>
+</tr>
+<tr>
+<td>D01</td>
+<td>PASS</td>
+<td>Ingen direkte pakker eller kandidater på Kun Relay</td>
+<td>Vært, gæst, begge, blandet lobby og igen deltage i transport test. Spilkontrol valgte dekodede lobby og spilbeskeder og deaktiveret LAN annoncering. Ingen ekstern WAN optagelse.</td>
+</tr>
+<tr>
+<td>G01</td>
+<td>PASS</td>
+<td>Lobby, Combat, Rollback, Voice and Rejoin</td>
+<td>Fire processer. Gæst direkte, gæst og tilskuer over Relay og TCP- Reference. Matching af kryds, vinder og endelige værdier.</td>
+</tr>
+<tr>
+<td>G02</td>
+<td>PASS</td>
+<td>Regression og opsigelse</td>
+<td>Vært og slutte sig til afbryd, genstart, LAN, EPOST14, tidligere TLS-Relay, enkeltspillertest og dedikeret server kontrolleres lokalt.</td>
+</tr>
+<tr>
+<td>G03</td>
+<td>PASS</td>
+<td>Sprogdata med langsom gæst</td>
+<td>410 ms Gæstepause og ekstra spiltrafik. KRB kasseret 16 med en længde på ikke over 10 mm 128 er TCP- Test. Syntetiske data, ikke en hørelsestest.</td>
+</tr>
+<tr>
+<td>L01</td>
+<td>PASS</td>
+<td>100 Cykler og fem minutter som angivet</td>
+<td>300,001 er med fire gæster 28 Målinger med 219 Håndtagene. Højde RS 21.786.624 Byte. Slut uden værelser, billetter og aktive forbindelser. Løbe før sidste strømkorrektion under kvoterne. Kort test og race detektor bestået bagefter.</td>
+</tr>
+<tr>
+<td>L02</td>
+<td>BLOCKED</td>
+<td>Genstart, WLAN ændring, udløb og genoptagelse</td>
+<td>Broker- Genstart, udløb, annullering, re @-@ tilmelding og dataudveksling kontrolleres lokalt. Fysisk ændring af WLAN og NAT- Skift åbent i marken.</td>
+</tr>
+<tr>
+<td>W01</td>
+<td>BLOCKED</td>
+<td>To forbindelser, eksterne Broker og stemme chat</td>
+<td>Ingen to uafhængige forbindelser og ingen frigivet offentlig test mægler til rådighed. Ingen Internet @-@ udgivelse.</td>
+</tr>
+</tbody>
+</table>
+<h2>Revision af rundvisningen i virksomheden</h2>
+<p>Den endelige bygning udvider den tidligere 974 Eksaminer for syv vellykkede kontroller, herunder to spilbilleder. Den KR- Byg og frisk installation hver bestået 981 Test. Netværkstestene blev udført før denne endelige korrektion for UI.</p>
+<p>Boksen i det gamle hovedkontor betaler for 00:00 til 05:59 ur 50 Nattevagt. Ab 06:00 Uret kaldes tidsvinduet. En anden udbetaling umiddelbart efter den første er udelukket. Den gule handling reagerer på Enter, talblokEnter og klik på musen. I testopien, for alle 100 Stationer kontrollerede at en feedback eller et ændret område finder sted. Den feedback er i alle 20 Der findes sprogvarianter.</p>
+<h2>Spilinstruktioner 1.9.0</h2>
+<p>Alle 20 Sprogvarianter er tilgængelige som PDF og tekst version. Per PDF 704 sider 4.765 interne forbindelser og 7.563 Tekstsegmenter er tjekket. Nye kapitler på side 699 til 704. De ældre billeder blev genbrugt til uændrede legeområder. De nye og ændrede synspunkter er blevet taget fra 1.9.0- Byg det ud.</p>
+</article>
+<a href="../../developer.html?lang=da-DK#d4">← Udviklerhåndbog</a></main></body></html>

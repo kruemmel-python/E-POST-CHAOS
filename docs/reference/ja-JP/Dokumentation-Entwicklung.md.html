@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ja-JP" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 開発実績 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ja-JP">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ja-JP#d4">← 開発者ガイド</a><a href="../../index.html?lang=ja-JP">ゲームガイド</a></nav>
+<select id="lang" aria-label="言語"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" selected>日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>日本語 · 機械翻訳 · <a href="../Dokumentation-Entwicklung.md.html" lang="de">Deutsch</a></small><article><p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/README.md">← 戻る E-POST CHAOS</a> · <a href="Dokumentation-Mehrspieler.md.html">複数競技者と音声チャット</a></p>
+<h1>E-POST CHAOS 開発実績</h1>
+<p>プロジェクトが結合する KR 統一された言語, C++20 とりあえず Rust. とりあえず KR Compiler IDE ビルド中に言語ブリッジを作成します。 SDL3 プレゼンテーション、入力、音声をおこないます。 ターゲットシステムは Windows x64.</p>
+<h2>前提条件</h2>
+<ul>
+<li><a href="https://github.com/kruemmel-python/KR-Compiler-IDE">KR Compiler IDE</a> のり Windows. バージョンについて 1.6.0 と、このことは、 Windows- パッケージ 4.3.2 ご使用にあたって</li>
+<li>完全なツールチェーンと JDK, 、貨物、 C++20-コンパイラと SDL3. ビルドスクリプトはサブフォルダを待っています <code>dist</code>, <code>runtime</code> とりあえず <code>toolchain</code> でん KR-installationディレクトリ。</li>
+<li>のために <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/TLS.ps1">TLS.ps1</a> に へ へ へ MSYS2-MinGW64-GCCと OpenSSL 3.6 静的ライブラリ。 標準パスはC:/msys64/mingw64, 、と過度にであることができる <code>-OpenSSL</code>. ポータブルDLLは含まれています OpenSSL オンラインゲームのみで必要です。 IDEが開始する前に、 PowerShell スクリプト Bauen.ps1 実行します。</li>
+<li>とりあえず Windows-インパクトとSegoe UIの書き込み。 マニュアルの制作のために、追加のコンソラ, Python 3, ReportLab と PYPDF.</li>
+</ul>
+<p>キャラクター、アリーナ、音楽、エフェクトはプログラムコードで作成されます。 コメントは、純粋な画面テキストです。 自分の録音、音楽、チャットを使用するか SDL. ローカル音声認識プロセスの入力を任意に処理します。 Python 研究室でのPDF作成・自動評価の必要がございます。</p>
+<h2>Windows- 建物</h2>
+<h3>IDEで</h3>
+<p>プロジェクトフォルダを で開く <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/EPostChaos.krproject">EPostChaos.krprojectの特長</a>. エントリーポイントは、次の点とします。 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/main.kr">main.kr</a>. おすすめ <strong>Windows x64</strong> ビルドを開始します。 生成された EXE と <code>SDL3.dll</code> 続いて配置されます <code>KR_BUILD</code>.</p>
+<h3>とりあえず PowerShell</h3>
+<p>プロジェクトのトランクでコマンドを実行します。 パスをパスに適応させる KR-インストール。 ビルド前に実行しているゲームインスタンスを閉じます。</p>
+<pre><code class="language-powershell">$KR = 'C:\Tools\KR-Compiler-Windows-x64-v4.3.2'
+.\Bauen.ps1 -KR $KR -Test
+</code></pre>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Bauen.ps1">Bauen.ps1</a> コールする KR-コンパイラとリード <code>-Test</code> プレイテスト。 パラメータ <code>-KR</code> スクリプトのローカルデフォルトパスを上書きします。 再生可能なバージョンはフォルダ内で作成されます <code>EPostChaos-1.6.0</code>. スクリプトは、EXE とランタイムファイルをプロジェクトルートにコピーします。</p>
+<table>
+<thead>
+<tr>
+<th>ファイル Windows- パッケージ</th>
+<th>目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EPostChaos.exe</code></td>
+<td>ゲーム開始</td>
+</tr>
+<tr>
+<td><code>EPostTatarus.dll</code></td>
+<td>労働力のための組織シミュレーション</td>
+</tr>
+<tr>
+<td><code>TATARUS-Quellen.zip</code></td>
+<td>統合モジュールとライセンスの完全なソース</td>
+</tr>
+<tr>
+<td><code>assets/Orchester.epc</code> とりあえず <code>Orchester.json</code></td>
+<td>ローカルミュージックバンクと参照リスト</td>
+</tr>
+<tr>
+<td><code>SDL3.dll</code></td>
+<td>SDL-リストタイムライブラリ</td>
+</tr>
+<tr>
+<td><code>libiconv-2.dll</code></td>
+<td>キャラクターセット変換用 SDL3</td>
+</tr>
+<tr>
+<td><code>libiconv-Lizenz.txt</code></td>
+<td>GNU の libiconv 免許証</td>
+</tr>
+<tr>
+<td><code>EPostTLS.dll</code></td>
+<td>TLS すべてのネットワークデータ</td>
+</tr>
+<tr>
+<td><code>OpenSSL-Lizenz.txt</code></td>
+<td>ライセンス TLS ビルブロック</td>
+</tr>
+<tr>
+<td><code>SDL3-Lizenz.txt</code></td>
+<td>ライセンステキスト SDL3</td>
+</tr>
+<tr>
+<td><code>Spielanleitung.pdf</code></td>
+<td>イラストマニュアル F8</td>
+</tr>
+<tr>
+<td><code>Spielanleitung.txt</code></td>
+<td>テキストバージョン</td>
+</tr>
+<tr>
+<td><code>Setup.ps1</code></td>
+<td>インストールのための対話 Windows</td>
+</tr>
+<tr>
+<td><code>Installieren.ps1</code></td>
+<td>現行のオプションコピー Windows-スタートメニューショートカットでユーザー</td>
+</tr>
+<tr>
+<td><code>Online/</code></td>
+<td>任意 Relay, ディレクトリ, サーバー, 各テスト</td>
+</tr>
+<tr>
+<td><code>Mods/</code></td>
+<td>キャンペーンナイトスイッチ 13</td>
+</tr>
+<tr>
+<td><code>docs/</code></td>
+<td>GitHub ゲームの説明と開発者マニュアルのページ</td>
+</tr>
+<tr>
+<td><code>Dokumentation/</code></td>
+<td>モード、文字、ネットワーク、音声チャットのメモ</td>
+</tr>
+</tbody>
+</table>
+<h3>完全なパッケージのサーバー</h3>
+<p>パラメータ <code>-ServerBin</code> のり Bauen.ps1 ディレクトリを2つのコンピュレーションされたサーバーライブラリで名前付けます。 ビル・ビル EPostServer.dll にほんご Windows とりあえず libepostserver.so にほんご Linux とりあえず Online/Serverbau.py 同じソースから。 詳細はこちら <a href="Dokumentation-Mehrspieler.md.html">多人数</a>. 通常のゲーム操作では、どちらも Python サーバモジュールは、まだ必要です。</p>
+<h2>試験テスト</h2>
+<p>とりあえず <code>$env:EPOST_PYTHON=&quot;python&quot;</code> とりあえず <code>./Labor/Konzern160.ps1</code> 独自のテストフォルダに3つのブラウザロールを含むグループをチェックします。 とりあえず <a href="Dokumentation-Abnahme153.md.html">受諾のテスト 1.5.3</a> 修正と修正が含まれています Windows-パッケージ。 とりあえず <a href="Dokumentation-Abnahme151.md.html">版テスト レポート 1.5.1</a> パケットチェック、ネットワーク測定、フレーム時間、テスト制限が含まれます。 とりあえず <a href="Labor-README.md.html">試験スイート</a> 繰り返しシーケンスを記述します。</p>
+<p>ビルドが成功すると、このコマンドは直接ネットワーク接続を確認します。</p>
+<pre><code class="language-powershell">.\Netztest.ps1
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>試験結果</th>
+<th>スコープ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>試しをプレイする <code>-Test</code></td>
+<td>戦闘、ルール、メニュー、ストレージ、ボタン、仮想オーディオデバイス、ゲームパッドを模倣</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Netztest.ps1">ネットテスト</a></td>
+<td>四・八部屋 <code>127.0.0.1</code>, 、結合し、入る、声伝達、ホストの変更およびAIの取り替え</td>
+</tr>
+<tr>
+<td>窓テスト</td>
+<td>プログラムの開始、ラウンド、ブレイク、リターンおよび終わりに変わります</td>
+</tr>
+</tbody>
+</table>
+<p>フォルダ <code>Tests</code> ゲーム検査をインクルード <code>Testbericht.txt</code>, ネットワークテストの結果 <code>Netztest.txt</code> スクリーンショット 次のウィンドウテストは補完します <code>Fenstertest.png</code> とりあえず <code>Audiotest.txt</code>.</p>
+<p>&lt;details&gt;
+&lt;summary&gt;窓テスト PowerShell 実行手順&lt;/summary&gt;</p>
+<pre><code class="language-powershell">$exe = (Resolve-Path .\EPostChaos.exe).Path
+$tests = New-Item -ItemType Directory -Force -Path .\Tests
+$env:EPOST_WINDOW_TEST = '1'
+try {
+    $prozess = Start-Process -FilePath $exe -WorkingDirectory $tests.FullName -WindowStyle Hidden -Wait -PassThru
+    if ($prozess.ExitCode -ne 0) { throw &quot;Fenstertest fehlgeschlagen ($($prozess.ExitCode))&quot; }
+} finally {
+    Remove-Item Env:EPOST_WINDOW_TEST
+}
+</code></pre>
+<p>&lt;/details&gt;</p>
+<p>コンテンツ 1.3.0 株式について 514 ユニット検証 Windows- パッケージを未作成パッケージにビルドして再インストールします。 ウィンドウテストとローカルネットワークテストも通過します。 ショートキャリア試験では、勝利のための特定の条件を設定しています。 実験室の測定シリーズは適用を完全に果たします。 音声テストでは、仮想デバイスと合成信号を使用します。 複数のPC、物理コントローラー、ゲームバランスの上でのサウンド、レイテンシも実際の条件下で評価する必要があります。</p>
+<h2>プロジェクト構造</h2>
+<table>
+<thead>
+<tr>
+<th>エリア</th>
+<th>エントリーポイント</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>遊びと入力</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/spiel.hpp">spiel.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/tasten.hpp">tasten.hpp</a></td>
+</tr>
+<tr>
+<td>戦闘とAI</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/main.kr">main.kr</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kampf.hpp">kampf.hpp</a></td>
+</tr>
+<tr>
+<td>ルールと目的</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/regeln.hpp">regeln.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/auftraege.hpp">auftraege.hpp</a></td>
+</tr>
+<tr>
+<td>フィギュアとステージ</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/grafik.hpp">grafik.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/figuren.hpp">figuren.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/halle.hpp">halle.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/welten.hpp">welten.hpp</a></td>
+</tr>
+<tr>
+<td>メニューとプロフィール</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/menue.hpp">menue.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/schichtbuch.hpp">schichtbuch.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/ueber.hpp">ueber.hpp</a></td>
+</tr>
+<tr>
+<td>通信ネットワーク</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/netz.hpp">netz.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/netzbild.hpp">netzbild.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/online_menue.hpp">online_menue.hpp</a></td>
+</tr>
+<tr>
+<td>オーディオオーディオオーディオ</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/audiogeraete.hpp">audiogeraete.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/einstellungen.hpp">einstellungen.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/durchsagen.hpp">durchsagen.hpp</a></td>
+</tr>
+<tr>
+<td>ボイスチャット</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/sprache.hpp">sprache.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/sprachaktivierung.hpp">sprachaktivierung.hpp</a></td>
+</tr>
+<tr>
+<td>試験テスト</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/test.hpp">test.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/netztest.hpp">netztest.hpp</a></td>
+</tr>
+</tbody>
+</table>
+<h3>シミュレーションとネットワーク</h3>
+<p>ゲームは計算されます 60 秒単位のシミュレーションステップ。 とりあえず Rust 機能 <code>launch_speed</code> でん <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/main.kr">main.kr</a> ストレス、攻撃力、体重から反動を計算します。 速い繰り返しの場合、スナップショットの8秒まではメモリに残ります。 スタジオは、ローカルで店舗を運営し、自家でゲームを運営する 54.000 最大の画像データセット 30 分岐時間 30 秒あたりの画像。 ローカルでリロードとビデオエクスポートを実行します。</p>
+<p>ホストはゲームの世界をシミュレートします。 送信先の入力を送受信し、スナップショットを受信します。 コンテンツ 1.6.0 使用されるプロトコル 14 オーバーオーバー TCP-ポート <code>47931</code>. ホストは同じ接続を介して他のPCに音声を転送します。 すべてのチャネルは上にあります TLS 1.3 個室とSHA-の新入自署名証明書付き256-ピンイン。 ホストは空間アイデンティティを提供します。 セッションは、プレーンテキストモードを持たない。</p>
+<h3>語学処理</h3>
+<p>SDL3 モノシグナルの比較を検知 16 kHz ブロック内 20 エムス μ-Law コーディングは、周りを要求します 128 kbit/s オーディオデータ。 ローカルボイス活性化は、アカウントレベル、バックグラウンドノイズ、定期的な情報にかかります。 ヘッダーは、以下を構成するものとします。 120 言葉の始まりを含むMS。 自動システム橋は、最大から 360 エムス 言語データは、繰り返しやプロファイルファイルの一部ではありません。</p>
+<h2>コントロールセンター 1.5.1</h2>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kontrollzentrum.hpp">kontrollzentrum.hpp</a> コマンド、インターフェイス、ログ、および前のスコアに戻る。 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kollegen.hpp">kollegen.hpp</a> 工事、休憩、連絡を計画します。 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/abteilungen.hpp">abteilungen.hpp</a> 駅を引く。 試験 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/control151.cpp">control151.cpp の</a> とりあえず <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/organismen150.cpp">organismen150.cpp の</a> ゲームインターフェイスを確認し、ネイティブサービスで元の状態に戻ります。</p>
+<h2>TATARUS でん 1.5.1</h2>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Bauen.ps1">Bauen.ps1</a> コール・コール <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Tatarus/Bauen.ps1">Tatarus/Bauen.ps1</a> に。 タタールスフォルダには、モジュール、ゲームブリッジ、ライセンス、文書変更に使用されるすべての元のソースが含まれています。 提供された参照テストは、 <code>./Tatarus/Bauen.ps1 -Tests</code>. ツールチェーンを変更する前に、空の出力ディレクトリを指定します。</p>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/leben.hpp">leben.hpp</a> プログラムはプログラムディレクトリからモジュールを読み、刺激を渡すと、mutex で測定値がかかる。 とりあえず 100 組織は4つの計算経路と並列して計算されます。 レンダースレッドは、常に最後のグループを処理します。 プロフィールの変更は、継続的記憶を待っている。 参照 <a href="Dokumentation-Leben150.md.html">ゲームプレイとデータ保護</a>.</p>
+<h2>拡張機能 1.3.0</h2>
+<p>クライアントとサーバーのステータスは、同じソースの状態に所属しなければなりません。 <code>gross.hpp</code> プレーヤーPCの8席のシミュレーションを同梱。 <code>netzrunde.hpp</code> 追加の座席を同期し、社内ツアーで調整します。 専用のサーバーは、通常のモードとトーナメントに残ります。 <code>fernsehen.hpp</code> 実際のAIゲームを評価し、 <code>chaosstudio.hpp</code> ローカルMODフォーマットの2番目のバージョンをエクスポートします。 制御はあります <a href="Dokumentation-Studio120.md.html">スタジオガイド</a> 説明する。</p>
+<h2>ローカルデータ</h2>
+<p>下記のファイルをゲームにインストールします。 <code>%APPDATA%\KR\EPostChaos</code> . . .</p>
+<table>
+<thead>
+<tr>
+<th>コンテンツ</th>
+<th>コンテンツ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Stempelpass.txt</code></td>
+<td>バッジ、レコード、キャリア、ファイブ・ワークショップの場所</td>
+</tr>
+<tr>
+<td><code>Tasten.txt</code></td>
+<td>キーボードとゲームパッドの割り当て</td>
+</tr>
+<tr>
+<td><code>Optionen.txt</code></td>
+<td>音声選択、感度、音量、ゲームオプション</td>
+</tr>
+<tr>
+<td><code>Anzeige.txt</code></td>
+<td>アクティブプロファイル、ウィンドウ、コメント、グラフィックオプション</td>
+</tr>
+<tr>
+<td><code>Ausweis.txt</code></td>
+<td>新聞、ランキング、成功のためのキャリアポイントとカウンター</td>
+</tr>
+<tr>
+<td><code>Stempelpass.txt.Figuren</code></td>
+<td>ローカル図バリアント</td>
+</tr>
+<tr>
+<td><code>Firma.txt</code></td>
+<td>統計、地図、注文、オフィス、才能、テレビの季節</td>
+</tr>
+<tr>
+<td><code>KI-Training.txt</code></td>
+<td>学習レベルとローカルリーグのオプション</td>
+</tr>
+<tr>
+<td><code>Technik.txt</code></td>
+<td>ディスプレイ、エフェクト、言語、および自主アップデートチェック</td>
+</tr>
+<tr>
+<td><code>Sicherung/1</code> に へ へ へ <code>Sicherung/3</code></td>
+<td>プロフィールの変更または開始時の自動ヒューズ</td>
+</tr>
+<tr>
+<td><code>Export</code>, <code>VorImport</code></td>
+<td>回復の前にバックアップと手動プロファイル転送</td>
+</tr>
+<tr>
+<td><code>Schichtfolge100.txt</code></td>
+<td>カップ・ナイトシフト・3つのストーリー</td>
+</tr>
+<tr>
+<td><code>Arena.epc</code>, <code>Film-*.epcr</code>, <code>Foto-*.png</code>, <code>Clip-*.avi</code></td>
+<td>明示的にエクスポートされたファイル</td>
+</tr>
+</tbody>
+</table>
+<p>初回IDカードは、以前の保存場所を使用します。 別の3つはサブフォルダを使用する <code>Profil-2</code> に へ へ へ <code>Profil-4</code>. キーボード、音、グラフィック、デバイスの設定は共通です。</p>
+<p>デバイスは、その名前で割り当てられ、注文によって同じ名前を持っている場合。 ゲームの保存が成功したら、そのほかの古いプロファイルを上回ります EPOST_BOOK_2 とりあえず EPOST_BOOK_3 フォーマットで EPOST_BOOK_4. 置換する前に、最後の状態は Stempelpass.txt.bak コピー 人事ファイルも含まれています。 以前のバージョンに戻りたい場合は、更新前のプロファイルフォルダを保存します。 充電後にマイクが自動的に起動しません。</p>
+<h2>マニュアルを再作成する</h2>
+<p>終了した <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Spielanleitung.pdf">ゲームマニュアル</a> プロジェクトのトランクです。 新規版では、まず最初にリードします KR- ビルドアウト。 同じように使う。 PowerShell- 目的のセッション Python-インストールした通訳者 ReportLab.</p>
+<pre><code class="language-powershell">.\Handbuch\Erstellen.ps1 -KR $KR -Python python
+</code></pre>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/illustrate.cpp">illustrate.cpp</a> ゲームシーンとサンプルデータをレンダリング SDL3. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/manual.py">manual.py</a> 設定する 73 ナビゲーションやブックマークを含むページ。 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/Erstellen.ps1">Erstellen.ps1</a> PDFを下に配置 <code>output\pdf</code> プロジェクトのルートや既存のビルドとバージョンのフォルダにコピーします。</p>
+<h2>アクセダンステスト 0.9.0</h2>
+<p>全て すべて 56 主な目的;および 108 統計的なグループ目標を達成しました。 ローカルテストが含まれています 2.160 アクティブフレーム時間VSyncを含む最大 10,87 エムス 費用が2回分の完全距離で最大 18,48 エムス バランスバージョンは4時間連続で行かない。</p>
+<h3>Rita 結果発表 Torsten</h3>
+<p>ライタス・ウィスサルト は、今では十分です 118 ピクセル幅が広く、より反動があります。 Torstenのキー渦は十分です 105 ピクセルは広く、原因を継続します 19 ストレスポイント。 これらは全ての数値に適用される。 両席アレンジ6段階のAIデュルで、リタの勝利を収めたテーブルです。 脱ノミエーターに残っているレドロー。</p>
+<table>
+<thead>
+<tr>
+<th>ルールルール</th>
+<th style="text-align:right">修正前の</th>
+<th style="text-align:right">コンテンツ 0.9.0</th>
+<th style="text-align:right">どの新しい制御グループが</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>スタンダード</td>
+<td style="text-align:right">586/1.440 (40,69 %)</td>
+<td style="text-align:right">730/1.440 (50,69 %)</td>
+<td style="text-align:right">110/240 (45,83 %)</td>
+</tr>
+<tr>
+<td>オブジェクトと混乱なし</td>
+<td style="text-align:right">537/1.440 (37,29 %)</td>
+<td style="text-align:right">707/1.440 (49,10 %)</td>
+<td style="text-align:right">119/240 (49,58 %)</td>
+</tr>
+</tbody>
+</table>
+<p>開発に使用する開始値も合計に含まれています。 別々のコントロールグループでは Rita 背後から簡単に標準ゲームで Torsten. バランスの取れたままの体験はいかがでしょうか。</p>
+<h3>フレームのクロック率;および Windows- パッケージ</h3>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/bildtakt.hpp">時間制御</a> アクティブVSyncと表示期間の待ち時間 12 に へ へ へ 18 入力クエリの前に ms を入力します。 シミュレーションと出力のために、少なくとも予約します。 9 エムス 最後の計算時間プラス 3 上記は、予約がすぐに増加し、徐々に減少します。 遅延出力後、制御はフェーズを修正します。 場合の 120 または 144 Hz は、追加の待ち時間が排除されます。 メインループの前の保護限界は残っています。 <a href="Labor-README.md.html">測定手順</a></p>
+<p>別の <a href="Labor-README.md.html">試験スイート</a> 繰り返しコマンド、キーの数字、6つの元のファイルとの完全一致を記述します。 現在のテスト図は <a href="Dokumentation-Abnahme153.md.html">受入試験報告書</a>. ポータブルテストのプロセスは検索パスのみで確認します Windows-システムフォルダ。 SDL3 供給される必要性 libiconv-2.dll. ライブラリは、 KR-Toolchain とインストールされたバイト単位で同意します <a href="https://packages.msys2.org/package/mingw-w64-x86_64-libiconv">MSYS2 GNU の libiconv のパッケージ</a> 1.19-1 合意。</p>
+<p>戦闘のステップはあります <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/simulation.hpp">simulation.hpp</a>, の接触の決断の <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kontakte.hpp">kontakte.hpp</a>, の印の <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/marken.hpp">marken.hpp</a> プロフィール管理 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/profil.hpp">profil.hpp</a>. とりあえず <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/tls.cpp">TLS-コネクション</a> 中古品 OpenSSL 3.6.3, 以下 TLS.ps1 静的で EPostTLS.dll はつまみです。 ソースレベルは、ローカルラウンドの外部サービスを使用しません。</p>
+<h2>背景</h2>
+<p>ゲームモード、トレーニングタスク、アリーナの建設、レトロスペクティブに提供されている提案として <a href="https://www.mariowiki.com/Super_Smash_Bros._Brawl">スーパーマリオウィキのゲームレビュー</a>. プログラミングコードで図とグラフィックを作成しました。 とりあえず <a href="Dokumentation-Studio130.md.html">検体検査</a> CC0 リリースで録画を再生します。</p>
+</article>
+<a href="../../developer.html?lang=ja-JP#d4">← 開発者ガイド</a></main></body></html>

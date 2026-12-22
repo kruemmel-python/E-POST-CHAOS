@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="cs-CZ" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zkoušky přijetí sítě pro E-POST CHAOS 1.3.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=cs-CZ">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a><a href="../../index.html?lang=cs-CZ">Návod ke hře</a></nav>
+<select id="lang" aria-label="Jazyk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" selected>Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Čeština · Strojový překlad · <a href="../Dokumentation-Netzabnahme130.md.html" lang="de">Deutsch</a></small><article><h1>Zkoušky přijetí sítě pro E-POST CHAOS 1.3.0</h1>
+<p><strong>Stojící 19. prosinec 2026 · Protokol 11 · Přezkum místního rozvoje</strong></p>
+<p>Test používal samostatné procesy na vývojovém PC. V Windows- a Linux- Po korekci rovnováhy byly instalovány jádra serveru Rita a Torsten nově postavené ze stejného zdroje. Zkoušky v rámci Linux Běželi na WSL v Ubuntu.</p>
+<h2>Výsledky</h2>
+<table>
+<thead>
+<tr>
+<th>Oblast</th>
+<th>Pozorování</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dedikované servery</td>
+<td>Windows x64 a Linux x64 každý z těchto prvků  746 zkouška čistého obrazu v  64 režimy a 56 Arenas. Obě zpracovány sedm velkých variant - rozsah stejně jako 8 Aktivní TLS- spojení a 16 Diváci ve stejnou dobu. Další spojení nad limit byla zamítnuta.</td>
+</tr>
+<tr>
+<td>Pokoje a sezóna</td>
+<td>Adresář pokojů, heslo, připravenost, obnovení s novou vstupenkou, AI náhrada, pokrok, turnajové plány s 4, 8, 16, 32 a 64 Místa, sezónní změny, odmítnutí změněných ratingových dat, jakož i probíhající IP zámky a němé obvody prošly. Turnaj zkoušky ovládal turnajový plán.</td>
+</tr>
+<tr>
+<td>Windows- Herní klient</td>
+<td>Zkušební klient hrál proti aktualizované Windows Server v klasickém pokoji a v osmi - hráč týmu boj. Oba použili poslední arénu a poslední hratelnou roli.</td>
+</tr>
+<tr>
+<td>Změna hostitele ve hře</td>
+<td>V kole čtyř a kolo osmi, další hráč se připojil k probíhajícímu boji. Po nuceném TCP- Zrušit převzal dříve potvrzený náhradní hostitel. V osmém kole, všichni potvrzeni 16 Diváci před a po změně místa. AI převzala charakter nóbl hostitele.</td>
+</tr>
+<tr>
+<td>Síťové obrázky</td>
+<td>15.759 Klasické obrázky 64 režimy ; 64 Čísla, 56 arény a 15 Hladina AI. Největší byl 1.909 Byte long. Všechny 250 Identifikace událostí byla ověřena odděleně. 47.469 Ostatní obrázky zachycené vše 392 Kombinace sedmi pravidel soutěže a 56 Až do výsledku.</td>
+</tr>
+<tr>
+<td>Archiv</td>
+<td>19 EPC8-, 29 EPC9 - a 44 EPC10- Obrázky z předchozích skóre byly umístěny lokálně v EPC11 Přeložit a re - číst. Čtenář sítě odmítl staré formáty. Krátké snímky byly zlikvidovány.</td>
+</tr>
+<tr>
+<td>Jazyk</td>
+<td>Zkušební signály pokryté kalibrací, redukcí hluku a echo, automatickým objemem, čtyřmi hlasovými filtry, stereo runtime a směr. Existovaly také čtyři lokální signály, WAV oznámení, subtitle silence a samostatný prohlížecí kanál. Windows- Diktat uznala německou testovací sadu 200 synteticky generované audio rámy.</td>
+</tr>
+<tr>
+<td>zpomalení a Relay</td>
+<td>Vývojový klient obdržel 0, 40, 80 a 150 ms jmenovitý čas zaokrouhlení a při 80 ms s jitter v každém případě 240 Kompletní TLS- Odpovědi. Oddělená Relay- test přenášených dat do 23 paralelní spojení hostů. Další běh použil skutečné herní procesy.</td>
+</tr>
+</tbody>
+</table>
+<p>Během kontroly čistého obrazu byly nalezeny dvě chyby ve čtení. V aréně 42 nejvyšší podstavec může být dočasně nulový na šířku, když je natažen. V vzdušných kombách mohou postavy letět nad předchozí výškovou vzdálenost. Po opravách byl proveden celý test čistého obrazu.</p>
+<h2>Ověřování</h2>
+<p>Nejdůležitější opakovatelné testy jsou v projektu. Potřebují Python od 3.11, OpenSSL, příslušný nativní server jádro a pro herní testy Windows- Verze s knihovnami. Zapnout Windows Místní playport musí být zdarma pro testy. Testy začínají jeden po druhém.</p>
+<pre><code class="language-powershell">pwsh -NoProfile -File ./Netztest.ps1
+python -B Online/Servertest.py
+python -B Online/Servertest.py --spiel ./EPostChaos.exe
+python -B Online/Relaytest.py
+python -B Online/Relaytest.py --spiel ./EPostChaos.exe
+</code></pre>
+<p>Zapnout Linux Zkouška <code>python3 -B Online/Servertest.py</code> do Linux- Jádro. Možnosti operace a serveru jsou v programu <a href="Dokumentation-Mehrspieler.md.html">Návod k použití více hráčů</a>.</p>
+<h2>Omezení</h2>
+<p>Testy s herními procesy proběhly na Loopback. Umělé latence nejsou měřítkem skutečných internetových cest. Hlasová zkouška použila testovací signály a syntetický jazyk. Různé sluchátka, akustika v místnosti a rozpoznání spontánně pronesených vět nebyly prakticky testovány. Žádná veřejná služba a žádný čtyřhodinový test.</p>
+<p>Měření s vývojovým klientem, kontrola archivu a čistá obrazová matice byla provedena před konečnou korekcí zůstatku. Potom, jak servery kontroly a dva Windows Opakované klientské spojení s nově vybudovanými jádry serveru. Přijetí přenosného koncového paketu je samostatným zkušebním krokem.</p>
+</article>
+<a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a></main></body></html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gestão conjunta · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=pt-BR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=pt-BR#d4">← Guia de desenvolvimento</a><a href="../../index.html?lang=pt-BR">Manual do jogo</a></nav>
+<select id="lang" aria-label="Idioma"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" selected>Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Português (Brasil) · Tradução automática · <a href="../Dokumentation-Vorstand160.md.html" lang="de">Deutsch</a></small><article><h1>Gestão conjunta</h1>
+<p>Abrindo em E-POST CHAOS O quartel-general do Grupo, comece sob cenários <strong>Gestão conjunta</strong> E deixe a sede aberta. A empresa funciona na calculadora de jogo. Outras pessoas trabalham com você através do navegador. Todo mundo vê todo mundo 19 Áreas transferidas. Para uma empresa independente com seu próprio servidor, há <a href="Dokumentation-Wirtschaft170.md.html">Operação contínua</a>.</p>
+<h2>Tente localmente</h2>
+<p>Comece na pasta do projeto Python De 3.10 O serviço. O argumento é a pasta da pontuação ativa em que o jogo registra o <code>Vorstand.txt</code> Produzido.</p>
+<pre><code class="language-powershell">py -3 Online/Vorstand.py &quot;C:\Spiele\Mein Profil&quot;
+</code></pre>
+<p>Abra <a href="http://127.0.0.1:8160/">O Conselho</a> Digite uma das nove chaves emitidas no lançamento. Vários papéis podem funcionar em separado. O serviço gera novas chaves toda vez que ele reinicia.</p>
+<table>
+<thead>
+<tr>
+<th>Chaves</th>
+<th>Áreas mutáveis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gestão</td>
+<td>Todas as áreas compartilhadas</td>
+</tr>
+<tr>
+<td>Finanças</td>
+<td>Finanças, investimentos, locais, concorrência, futuro fundo, mercado mundial</td>
+</tr>
+<tr>
+<td>IT</td>
+<td>KR Research Labs</td>
+</tr>
+<tr>
+<td>Pesquisa</td>
+<td>Pesquisa e.. KR Research Labs</td>
+</tr>
+<tr>
+<td>Logística</td>
+<td>Contratos, frota, locais</td>
+</tr>
+<tr>
+<td>-Esportivo</td>
+<td>-Esportismo da empresa</td>
+</tr>
+<tr>
+<td>Conselho de Trabalhos</td>
+<td>Conselho de Trabalhos</td>
+</tr>
+<tr>
+<td>Produção</td>
+<td>Contratos, frota, pesquisa, café</td>
+</tr>
+<tr>
+<td>Pessoal</td>
+<td>Pessoal, vida privada, conselho de trabalho</td>
+</tr>
+</tbody>
+</table>
+<p>Selecione a área no topo e confirme uma ação com as setas na tela. O significado deles corresponde à esquerda e direita no jogo. O display atualiza a cada três segundos. O jogo verifica a ordem com os dados atuais e o dinheiro disponível. Verifique o resultado antes de tomar a próxima decisão. Fale com a pessoa selecionada quando mudar. O serviço não falta ordens de espera. Se a visão do jogo acabou 20 Se o serviço falhar em segundos, não aceitará novas ordens.</p>
+<h2>Na rede privada</h2>
+<p>Use um válido para o nome do host TLS-Certificado e a chave privada associada. Substitua o endereço do exemplo pelo endereço do computador do jogo.</p>
+<pre><code class="language-powershell">py -3 Online/Vorstand.py &quot;C:\Spiele\Mein Profil&quot; --host 192.168.1.25 --port 8160 --cert zertifikat.pem --key schluessel.pem
+</code></pre>
+<p>Jogadores abram o navegador HTTPS Endereço com o nome do hospedeiro e porto. Só passe a respectiva chave de movimento cambaleante através de um canal protegido. O serviço é destinado a uma rodada privada na confiável LAN ou VPN. Acabe com ele Strg+C. O jogo salva a empresa como sempre.</p>
+</article>
+<a href="../../developer.html?lang=pt-BR#d4">← Guia de desenvolvimento</a></main></body></html>

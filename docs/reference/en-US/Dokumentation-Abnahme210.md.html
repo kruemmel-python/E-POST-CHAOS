@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-US" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 2.1.0 · Local acceptance tests · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=en-US">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=en-US#d4">← Developer guide</a><a href="../../index.html?lang=en-US">Game guide</a></nav>
+<select id="lang" aria-label="Language"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" selected>English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>English (US) · Machine translation · <a href="../Dokumentation-Abnahme210.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 2.1.0 · Local acceptance tests</h1>
+<h2>Play</h2>
+<p>Open <strong>F5 → P → F1</strong>. If no server is configured, copy the operator’s DNS name and port. In the directory use <strong>B</strong> to confirm. Private invitations of the previous kind remain possible. Players are responsible for sharing passwords or short codes.</p>
+<h2>Test results</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KR Compiler IDE 4.3.2 and Windows x64</td>
+<td>1.079 Passed integrated tests. The developer package was unpacked and combined with the separately built KRVN-Client and existing server core compiled. Then came the offline key help, distribution scripts and documentation. The compiled game and network sources were compared with the archive.</td>
+</tr>
+<tr>
+<td>Windows- Installation</td>
+<td>1.079 Passed tests. 172 Files from game folder, unpacked and installed version via SHA-256 compared.</td>
+</tr>
+<tr>
+<td>Linux-game</td>
+<td>1.079 checks in the unpacked package on Wine 9.0 Under Ubuntu 24.04 in WSL with virtual audio equipment. The Linux- Output of the game client uses the Windows-EXE. The Linux-Broker is native.</td>
+</tr>
+<tr>
+<td>Room list</td>
+<td>Three guests were looking for a public, password-protected room via the intermediary. One fighter used a direct connection, another and the spectator used Relay. One seat was restored after interruption. The four processes gave the same result.</td>
+</tr>
+<tr>
+<td>TV, World Cup and joint company class</td>
+<td>One host and three spectators per scenario. The TV tests also tested tips, tuning, reactions and synthetic sound. The group voted for a machine. After the first billing, all four processes reported 16.918 the euro; 20 staff; 69 Morality, four supplies, four machines and 238 sorted units.</td>
+</tr>
+<tr>
+<td>Failure of the line</td>
+<td>Later joining the audience, cancellation of the host in frame 198. Players and spectators from frame 214 Reconnected. Replacement host on seat 2 and AI for the fancy place to frame 244 observed. Measured TATARUS Values 0,06 and 0,095.</td>
+</tr>
+<tr>
+<td>Further tests</td>
+<td>Abortion and re-registration as well as artificially delayed guest passed through mixed paths. The region classification was with Online/Welttest.py checked.</td>
+</tr>
+<tr>
+<td>Nonstop championship</td>
+<td>181 simulated encounters and start of the next cycle. In the separate run with a short space transit time, a later guest observed the transmission. The station released a new room after expiration. Guests must rejoin the new room.</td>
+</tr>
+<tr>
+<td>Broker</td>
+<td>Windows and Ubuntu under WSL. The tests included IPv6, three parallel password applications, directory, forced Relay, direct path, port change and 16 MiB per direction per TCP, direct UDP and UDP-Relay. The separate load test on 100 Cycles ended after round 301 Seconds with zero rooms, active connections and tickets.</td>
+</tr>
+<tr>
+<td>Language</td>
+<td>20 Catalogues with each 22.570 Keys. The search was rendered in all language variants. The German and Arabic views were visually examined. A complete mother tongue review is pending.</td>
+</tr>
+<tr>
+<td>Provision</td>
+<td>Spielpaket.ps1 has local with a temporary certificate TLS-Connection checked and an address list for the game folder is generated.</td>
+</tr>
+</tbody>
+</table>
+<h2>Corrected in the test</h2>
+<p>Simultaneous joining could fail if the password check was used. The test now waits for free capacity. For dynamic ports, the intermediary takes into account reserved UDP-Blocks and checks alternative port pairs. The affected scenarios were successfully tested again. In the separate graphics test, the PDF was missing in the test folder. The repetition with PDF existed.</p>
+<h2>Scope of application</h2>
+<p>The contract includes the local examination and delivery of the self-operated intermediary. No permanent public server has been set up. No test over independent Internet connections, cellular CGNAT or real WLAN change. It is UDP-Proceedings of KRVN Use your own candidates and fallback paths. The STUN-Binding service is used for diagnosis. The implementation does not provide full ICE or TURN interoperability. A complete change of Internet access may require a re-establishment of the session.</p>
+<p>Each search shall include an intermediary. Favorites are local, unconfirmed display names. The game strength comes from the profile. A common company layer uses its own meeting balance. The world rankings include the seasonal files integrated by the operator. A replacement host requires a previously granted permission and an ongoing intermediary. The TATARUS Values are taken over when the profile is actively connected outside of the competition mode. Speech tests used a synthetic test tone. The four-hour test was omitted as agreed.</p>
+<p>The existing PDF 2.0.0 is retained. Explain the new functions Dokumentation/Freitag210.md, Dokumentation/DauerWM210.md and Dokumentation/Online210.html and integrated assistance. The server installation is in Betrieb210.md described in the respective broker package.</p>
+</article>
+<a href="../../developer.html?lang=en-US#d4">← Developer guide</a></main></body></html>

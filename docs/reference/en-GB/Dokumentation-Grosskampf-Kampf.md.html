@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-GB" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Large battles · Combat and controls · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=en-GB">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=en-GB#d4">← Developer guide</a><a href="../../index.html?lang=en-GB">Game guide</a></nav>
+<select id="lang" aria-label="Language"><option value="de-DE" >Deutsch</option><option value="en-GB" selected>English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>English (UK) · Machine translation · <a href="../Dokumentation-Grosskampf-Kampf.md.html" lang="de">Deutsch</a></small><article><h1>Large battles · Combat and controls</h1>
+<h2>Controls</h2>
+<p>On <strong>Studio - Grand Battle</strong> Changes <strong>R</strong> between the eight known rules. Enter Start with a human, F6 with eight bots. Online, the host chooses the rule with R. The big fight uses the common input of keyboard 1 and the first controller. The following examples relate to the standard assignment.</p>
+<ul>
+<li><strong>S / B</strong> blocked. Maximum 42 Active steps protection correspond to normal speed 0,7 seconds. A blocked contact consumes seven more units. Multiple hits in the same step load the shield together. The last protected step will ward off all regular hits.</li>
+<li>The following block will last 30 active steps, i.e. at normal speed half a second. Movement is still possible. Release once for re-blocking, even during the lock. Before a break, each step without a block regenerates exactly one unit. Thus, an almost used shield cannot be filled up immediately by briefly letting go.</li>
+<li><strong>S + F / B + X</strong> Throws the next reachable opponent in front of the figure, even through an active block. Range of range 65 horizontal, 54 vertical. Team members and characters with hit protection are not valid targets. The litter has 34 Steps cooldown. Without an achievable goal, the input remains a block. An independent maneuver so far has not been displaced.</li>
+<li><strong>G / Y</strong> Costs 50 Energy. Without enough energy, a shock is triggered as before when released immediately. If there is too little energy, no special is earmarked. A supercharged Ralf In the developer war, it keeps its own rules.</li>
+<li>The bar under each name shows energy. On stage, bright brackets mark the hit protection and seven segments mark the shield. Under the stage are the load reserve, a plus for recovery, an exclamation mark of a maximum of seven units, the breaking barrier or the call to release. With hints on, small strokes indicate jumps and one point indicates the attack readiness. In the big fight, there is no special rescue or Ripostenstatus.</li>
+</ul>
+<h2>Technical decisions</h2>
+<p>The limit of 42 corresponds to the previous permanent window. Seven additional units correspond to one sixth of the stock. The blocking begins in the first unprotected step, after which 29 blocked steps remain. The load value and the active sign display are separate. The eight-seat simulation processes the inputs of all places before the contact resolution. Hits, reappearances and switching to or from AI delete open intentions.</p>
+<p>The local buffer length is fixed at start. Online, the authority counts on five active steps. After processing the input step, an intention remains valid up to and including n + N at most. Active steps without input release in slow motion do not age the buffer. The skipped input step is stored with its modifiers. New flanks are emerging. A bound throw shall use only the same target and the same line of sight. Block, movement and held heavy attacks are not additional buffer actions.</p>
+<p>The twelve backlogs contain the entire batch including buffer, delayed input and breakage states. Canonical export uses explicit fields without padding. New network partners negotiate the extension via the Q0 confirmation. The image transmission does not send pre-marked keys or intended targets. The 35 Byte long add-on contains identifier, display format, buffer length and four public fields per space. Old counters and spectators receive the base view. If there is no enlargement, the advertisement does not promise any new rules of the game. Old-fashioned images read active shields as a load and start without buffer content. A change of host discards local intentions. New guests can use q and byte 8 Delete open inputs on the host or server.</p>
+<h2>Evidence</h2>
+<p>The historical input data under order remained unchanged. The following commands set the KR-Compiler in the search path ahead. The output and temporary files are on H:.</p>
+<pre><code class="language-powershell">$env:TEMP = $env:TMP = 'H:/EPC160/gross'
+g++.exe -std=c++20 -Wall -Wextra -Werror -I. Auftrag/Pruefstand/Fokus.cpp -o H:/EPC160/gross/post.exe
+&amp; H:/EPC160/gross/post.exe
+g++.exe -std=c++20 -Wall -Wextra -Werror -I. Labor/grosskampf.cpp -o H:/EPC160/gross/check.exe
+&amp; H:/EPC160/gross/check.exe
+python -B Online/Serverbau.py --ausgabe H:/EPC160/gross
+python -B Online/Servertest.py --kern H:/EPC160/gross/EPostServer.dll --openssl C:/msys64/mingw64/bin/openssl.exe
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Objective and monitoring</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Focus before and after change</td>
+<td>Before 420 of 430 and at a step 42 to 44 the values 42, 0, 1. Then, as requested 42 of 430 and 42, 0, 0. Standard combat unchanged break 90, stunning 32, exhaustion 47.</td>
+</tr>
+<tr>
+<td>Eight local places</td>
+<td>All eight of them 42 of 430. In case of 41 Then, the steps and the repetition of the 225 of 430. block of 30, release during the lock, movement, multiple contact and hit checked on the border.</td>
+</tr>
+<tr>
+<td>Labor/grosskampf.cpp</td>
+<td>3.711 Successful individual tests including all eight rules, bot completion, team filters, simultaneous throws, jump at landing, buffer limits 0, 1, 5 and 8, abort, slow motion, energy, state readback and comparison of the corrected with the timely input sequence.</td>
+</tr>
+<tr>
+<td>Online/Servertest.py</td>
+<td>Windows-Server with 100 modes and 100 arenas, 1.163 Net images, eight rules of big battle and backward calculation successful. TLS-Test on loopback with eight players and 24 Spectators including mixed operation with and without negotiated extension. No independent physical PCs or hardware controllers in this review.</td>
+</tr>
+<tr>
+<td>Presentation</td>
+<td>The integrated test in test.hpp Produced Grosskampf-Schild.png and Grosskampf-Bruch.png and compares the canonical state before and after the presentation.</td>
+</tr>
+</tbody>
+</table>
+<p>Changed paths include gross.hpp, achtkampf.hpp, meisterschule.hpp, netzliga.hpp, netzrunde.hpp, netz.hpp, spiel.hpp, Online/Serverkern.cpp and Online/Server.py. The separate examinations shall be carried out in Labor/grosskampf.cpp, Online/Servertest.py and test.hpp.</p>
+</article>
+<a href="../../developer.html?lang=en-GB#d4">← Developer guide</a></main></body></html>

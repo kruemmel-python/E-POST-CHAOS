@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="tr-TR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.0.0 · Yerel kabul testleri · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=tr-TR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a><a href="../../index.html?lang=tr-TR">Oyun kılavuzu</a></nav>
+<select id="lang" aria-label="Dil"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" selected>Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Türkçe · Makine çevirisi · <a href="../Dokumentation-Abnahme100.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.0.0 · Yerel kabul testleri</h1>
+<p><strong>19. Aralık Aralık 2026 · Windows x64 · KR Compiler IDE 4.3.2</strong></p>
+<p>İnceleme altındaki paket çağrılıştırılır <code>EPostChaos-1.0.0-Windows-x64.zip</code> ve içerir 17 dosyaları. SHA-256 ZIP&#x27;in değeridir <code>f3a4f50b0415c975a581545065798f076abf469f1c8d85af5e650a9e63a34321</code>. EXE&#x27;nin makine tipi tipi var AMD64 Ve SHA-256-değerlendirme - <code>3b905aab533469ba63b870e9d594f082f7d5cdac68dd4c2d37d571411f929291</code>.</p>
+<p>Arşiv tamamen paketlenmez. Başlangıç Start <code>EPostChaos.exe</code> ve seçin <strong>Hızlı oyun → Enter</strong> İlk tur için. Alternatif olarak, yerdeki senaryoyu kopyalar <code>Installieren.ps1</code> Yerel kullanıcı profili altındaki dosyalar ve bir bağlantı yaratır. Test için, yükleme hedefi yönlendirildi ve bağlantı ihmal edildi. Testler için mevcut kullanıcı profili kullanılmadı.</p>
+<h2>Testler Testler</h2>
+<table>
+<thead>
+<tr>
+<th>Alan Alanı</th>
+<th>Sonuç Sonuç Sonuç</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KR-Building -</td>
+<td>Windows-Yap ve katı C++20-Test with with <code>-Wall -Wextra -Werror</code> Contained</td>
+</tr>
+<tr>
+<td>Ürün ve paket</td>
+<td>354 Binadaki başarılı testler ve aynı zamanda 354 Yine de paketsiz ZIP&#x27;den. Daha düşük arama yolu ile başlayın, ana menü, dövüş, mola, geri dönün ve başarıyla bitirin. SDL Ve ilk SAPI. Bütün Bütün 17 Dosyalar gibi.</td>
+</tr>
+<tr>
+<td>Oyun merkezi</td>
+<td>Bağımsız olarak laboratuvar izlerini ve ambalajlanmamış oyun uyumlu</td>
+</tr>
+<tr>
+<td>Kampanya ve modlar</td>
+<td>118 Full Games and Full 195 UI testleri. Bütün Bütün 19 Modes per per Per F6, 10 bölüm, Ralf Epilog, 30 Dalgalar ve turnuvalar 4, 8, 16 ve 32 Katılımcılar.</td>
+</tr>
+<tr>
+<td>Şekiller Şekiller</td>
+<td>331 Savaş testleri; 205 Emisyonlar; ve 421 ← Eski kontroller. Bütün Bütün 168 Sunumlar 21 Her biri sekiz farklı olan roller, piksel karşılaştırmasında farklıydı.</td>
+</tr>
+<tr>
+<td>Oyun dünya</td>
+<td>Bütün Bütün 570 Kombinasyonlar 19 arenas; ve 30 Olaylar. 305.612 Simülasyon çağrıları. Diğer şeyler arasında, seçim, pozisyonlar, stres ve proje sınırları incelendi.</td>
+</tr>
+<tr>
+<td>Roller ve yerler</td>
+<td>7.980 Duels Of Of 210 çift, her iki yer ve emir 19 Arenas. 7.980 Durum test değerleri de dahil olmak üzere transseksüel sonuç dosyaları ile tekrarlar. Zaman sınırı ulaşmadı.</td>
+</tr>
+<tr>
+<td>Profiller ve Stüdyo</td>
+<td>82 Görüntü depolama dahil testler. Birinin İthalatı 0.9.0-Test programı oluşturulan dosya, yedekleme, profil ayrılması, ithal edilen veriler, 900 Yeniden oynat görüntüler, Ultrabreit in 2560 × 1080 Ve tüm on başlık için sanal akışta ses çıktı.</td>
+</tr>
+<tr>
+<td>Video Video</td>
+<td>Sessiz sekiz saniye. FF örneği tanınmış 240 Fotoğraflarla birlikte 640 × 360 piksel. FFmpeg tam akış hatasızlığı şifreledi.</td>
+</tr>
+<tr>
+<td>Kılavuz</td>
+<td>51 Pages, iç navigasyon, oyundan yeni görüntüler. Yaratılış herhangi bir metin aşırı akışları rapor etmedi.</td>
+</tr>
+</tbody>
+</table>
+<p>Bütünleme sırasında, fare Ralf&#x27;in yerinden edilmiş portreye tıklayın, uyarının TATARUS, Ancak rakam, tabaka ruletinde bir düşüşten sonra düzeltilebilir ve LAN ekranın test başlangıçları. Tanık testler tekrarlandı.</p>
+<h2>Denge dengesi</h2>
+<p>Ayrı bir şekilde <a href="Dokumentation-Figuren100.md.html">Denge testi</a> sona er sona ermişti 47.400 Zaman sınırı içinde Duels. İçinde 17.640 Tüm takımla Duels, rolün başına kazanan hisselerdir 42,02 ve 56,31 Yüzde Ralf Kazanan tam olarak tam olarak Kazanan 50 Yüzde Bu run, altı klasik arenas kullandı. Daha sonra genişletilmiş aralık ölçekleme kumbox ile sınırlıdır.</p>
+<p>Yedi aşamadan doğrudan karşılaştırmada kazanıldı Rita 1.772 Of of Of 3.360 Çok fazla; Torsten 1.585. Üçü bir kravatta sona erdi. Profesyonel düzeydeki daha küçük karşılaştırmalar ortaya çıktı 114 ve 116 Victories for Rita Her biri her biri 240 Duels. Ölçümlerden, herhangi bir seviyede veya insan oyuncuları için eşit olmayabilir.</p>
+<h2>Görüntü çıktısı 60 Hz</h2>
+<p>Her birini birlikte çalışır 2.160 Resimler, dört rakam, ses yükü ve yeniden oyun. VSync son resime kadar aktif kaldı. Aktif zaman, planlanan bekleme aşamasından sonra başlar ve giriş, simülasyon, gösteri ve bekleme süresi içerir SDL_RenderPresent. İki dönüş arasındaki aralık da planlı bekleme aşamasını içeriyor.</p>
+<table>
+<thead>
+<tr>
+<th>Ölçme ölçüm</th>
+<th style="text-align:right">Runway 1</th>
+<th style="text-align:right">Runway 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aktif zaman, medyan</td>
+<td style="text-align:right">9,00 ms m</td>
+<td style="text-align:right">8,99 ms m</td>
+</tr>
+<tr>
+<td>Aktif zaman, 99. Yüzde</td>
+<td style="text-align:right">9,64 ms m</td>
+<td style="text-align:right">9,37 ms m</td>
+</tr>
+<tr>
+<td>Aktif zaman, maksimum</td>
+<td style="text-align:right">19,22 ms m</td>
+<td style="text-align:right">10,82 ms m</td>
+</tr>
+<tr>
+<td>Aktif zaman Over Active time over 16,67 ms m</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Çıkış mesafe, medyan</td>
+<td style="text-align:right">16,66 ms m</td>
+<td style="text-align:right">16,66 ms m</td>
+</tr>
+<tr>
+<td>Çıktı mesafe, 99. Yüzde</td>
+<td style="text-align:right">17,28 ms m</td>
+<td style="text-align:right">17,02 ms m</td>
+</tr>
+<tr>
+<td>Çıkış mesafe, maksimum</td>
+<td style="text-align:right">26,89 ms m</td>
+<td style="text-align:right">18,51 ms m</td>
+</tr>
+<tr>
+<td>İkincil geri dönüşler</td>
+<td style="text-align:right">60,003</td>
+<td style="text-align:right">60,015</td>
+</tr>
+</tbody>
+</table>
+<p>Bu 99. Aktif zamanın sonları her iki yönde de aşağıdadır 16,67 ms. Sürekli üst limiti 16,67 Her bireysel görüntü için ms işgal edilmez.</p>
+<h2>Ağ Ağı</h2>
+<p>Ayrı ayrı Windows Aynı PC&#x27;deki süreçler yerel bağlantıyı kontrol etti, üç misafir, kendi yankıları olmadan ses çıktı, iki izleyici, hepsi, tüm 19 Modes, LAN tarafından görüntüleniyor UDP, Oylama, engelleme, AI değiştirilmesi ve aynı yerde yeniden bağlantı. Ayrı ayrı ayrı başlatılan özel özel Relay Gel geldi geldi 240 Tamam Complete TLS-Answers.</p>
+<p>Her bir dahil edilen beş yerel deneme 120 Cevaplar olmadan ve 120 sentetik ses yükü ile. Masa, ilgili durumu almak için giriş gönderme zamanı gösterir. protokollerin içinde kayıp ses bloğu sayıldı.</p>
+<table>
+<thead>
+<tr>
+<th>Toplam ek olgunluk</th>
+<th style="text-align:right">Dilsiz Medya</th>
+<th style="text-align:right">Dil ile Medya</th>
+<th style="text-align:right">95. Dil ile Yüzde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 ms m</td>
+<td style="text-align:right">1,54 ms m</td>
+<td style="text-align:right">1,43 ms m</td>
+<td style="text-align:right">2,93 ms m</td>
+</tr>
+<tr>
+<td>40 ms m</td>
+<td style="text-align:right">42,96 ms m</td>
+<td style="text-align:right">48,23 ms m</td>
+<td style="text-align:right">53,78 ms m</td>
+</tr>
+<tr>
+<td>80 ms m</td>
+<td style="text-align:right">82,90 ms m</td>
+<td style="text-align:right">92,54 ms m</td>
+<td style="text-align:right">101,49 ms m</td>
+</tr>
+<tr>
+<td>150 ms m</td>
+<td style="text-align:right">152,98 ms m</td>
+<td style="text-align:right">153,41 ms m</td>
+<td style="text-align:right">166,14 ms m</td>
+</tr>
+<tr>
+<td>80 dalgalanmalarla ms with changes</td>
+<td style="text-align:right">95,02 ms m</td>
+<td style="text-align:right">100,07 ms m</td>
+<td style="text-align:right">114,88 ms m</td>
+</tr>
+</tbody>
+</table>
+<h2>Limitler ve Tekrarlar</h2>
+<p>Testler izole yönetmenlerle ve birkaç ayrı test çağrısıyla yapıldı. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme100.ps1">Labor/Abnahme100.ps1</a> Gelecekteki tekrarlar için en önemli adımları toplayın. İki tarihi 13.200 serisi ve dış video decoder bir tane sınavdır. Çağrı bir bütün olarak yeniden düşünülmemiştir.</p>
+<p>Dört saatlik bir test dışlandı. Test edilmedi fiziksel kafa karıştırıcılar ve kontrolörler, oyun insan gruplarıyla, ayrı PC&#x27;ler, internet ve gerçek gerçek bilgisayarlarla hissediyorum 75-, 120- veya 144-Hz monitörler. Güncelleme düğmesine açılır GitHub- Tarayıcıda releases. Özellik Relay Kendi sunucuya ihtiyaç duyar. Hiçbir kamu hizmeti sağlanmadı.</p>
+</article>
+<a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a></main></body></html>

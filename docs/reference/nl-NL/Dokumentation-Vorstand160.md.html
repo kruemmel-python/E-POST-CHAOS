@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="nl-NL" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gezamenlijk beheer · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=nl-NL">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a><a href="../../index.html?lang=nl-NL">Spelhandleiding</a></nav>
+<select id="lang" aria-label="Taal"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" selected>Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Nederlands · Automatische vertaling · <a href="../Dokumentation-Vorstand160.md.html" lang="de">Deutsch</a></small><article><h1>Gezamenlijk beheer</h1>
+<p>Opening in E-POST CHAOS het hoofdkantoor van de groep, beginnen met scenario&#x27;s <strong>Gezamenlijk beheer</strong> En laat het hoofdkwartier open. Het bedrijf draait op de spel rekenmachine. Andere mensen werken met je via de browser. Iedereen ziet iedereen 19 overgedragen gebieden. Voor een onafhankelijk bedrijf met een eigen server is er <a href="Dokumentation-Wirtschaft170.md.html">Continu bedrijf</a>.</p>
+<h2>Lokaal proberen</h2>
+<p>Starten in de projectmap Python van 3.10 de dienst. Het argument is de map van de actieve score waarin het spel bestanden de <code>Vorstand.txt</code> geproduceerd.</p>
+<pre><code class="language-powershell">py -3 Online/Vorstand.py &quot;C:\Spiele\Mein Profil&quot;
+</code></pre>
+<p>Openen <a href="http://127.0.0.1:8160/">het bestuur</a> Geef een van de negen sleutels die zijn uitgegeven bij lancering. Meerdere rollen kunnen in aparte tabbladen werken. De service genereert nieuwe sleutels elke keer als het opnieuw wordt gestart.</p>
+<table>
+<thead>
+<tr>
+<th>Sleutels</th>
+<th>Veranderlijke gebieden</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Maatregelen</td>
+<td>Alle gedeelde gebieden</td>
+</tr>
+<tr>
+<td>Financiën</td>
+<td>Financiën, investeringen, locaties, concurrentie, toekomstig fonds, wereldmarkt</td>
+</tr>
+<tr>
+<td>IT</td>
+<td>KR Research Labs</td>
+</tr>
+<tr>
+<td>Onderzoek</td>
+<td>onderzoek en KR Research Labs</td>
+</tr>
+<tr>
+<td>Logistiek</td>
+<td>Contracten, vloot, locaties</td>
+</tr>
+<tr>
+<td>Sport</td>
+<td>Bedrijfssport</td>
+</tr>
+<tr>
+<td>Ondernemingsraad</td>
+<td>Ondernemingsraad</td>
+</tr>
+<tr>
+<td>Produktie</td>
+<td>Contracten, vloot, onderzoek, koffie</td>
+</tr>
+<tr>
+<td>Personeel</td>
+<td>Personeel, privéleven, ondernemingsraad</td>
+</tr>
+</tbody>
+</table>
+<p>Selecteer het gebied bovenaan en bevestig een actie met de pijltjestoetsen op het scherm. Hun betekenis komt overeen met links en rechts in het spel. De display updates elke drie seconden. Het spel controleert de volgorde met de toen huidige gegevens en het beschikbare geld. Controleer het resultaat voordat u de volgende beslissing neemt. Praat met de geselecteerde persoon bij het veranderen. De service slaat geen wachtorders over. Als het spel is afgelopen 20 Als de service niet werkt, accepteert hij geen nieuwe bestellingen.</p>
+<h2>In het particuliere netwerk</h2>
+<p>Een geldig voor de hostnaam gebruiken TLS-Certificaat en de bijbehorende privésleutel. Vervang het voorbeeldadres door het LAN-adres van de spelcomputer.</p>
+<pre><code class="language-powershell">py -3 Online/Vorstand.py &quot;C:\Spiele\Mein Profil&quot; --host 192.168.1.25 --port 8160 --cert zertifikat.pem --key schluessel.pem
+</code></pre>
+<p>Spelers openen de browser HTTPS Adres met de juiste hostnaam en poort. Alleen de desbetreffende haspelsleutel via een beschermd kanaal doorgeven. De service is bedoeld voor een privé-ronde in het vertrouwde LAN of VPN. Maak hem af met Strg+C. Het spel redt het bedrijf zoals gewoonlijk.</p>
+</article>
+<a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a></main></body></html>

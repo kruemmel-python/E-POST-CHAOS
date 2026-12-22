@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="nl-NL" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verenigbaarheid en veldtest · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=nl-NL">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a><a href="../../index.html?lang=nl-NL">Spelhandleiding</a></nav>
+<select id="lang" aria-label="Taal"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" selected>Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Nederlands · Automatische vertaling · <a href="../KRVN-docs-Kompatibilitaet.md.html" lang="de">Deutsch</a></small><article><h1>Verenigbaarheid en veldtest</h1>
+<table>
+<thead>
+<tr>
+<th>Milieu</th>
+<th>Staande</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows x64</td>
+<td>KR-Broker, Koploze klant, spel en installatie lokaal getest</td>
+</tr>
+<tr>
+<td>Linux x64</td>
+<td>KR-Broker en hoofdloze klant getest als ELF onder Ubuntu in WSL</td>
+</tr>
+<tr>
+<td>UDP Niet vergrendeld</td>
+<td>Automatisch kiest voor TCP. Het spel zendt taal binnen TLS- huidige</td>
+</tr>
+<tr>
+<td>Alleen Relay</td>
+<td>Geen directe kandidaat vrij. UDP-Relay of TCP</td>
+</tr>
+<tr>
+<td>LAN, EPOST14 en Python-Relay</td>
+<td>Oude paden gescheiden. Geen aanvaarding van een KRVN Tickets voor het LAN-zoekopdracht</td>
+</tr>
+<tr>
+<td>EPOSTV1 zonder volledige vertrouwensgegevens</td>
+<td>Geen toetreding</td>
+</tr>
+<tr>
+<td>Openbaar Broker en twee verbindingen</td>
+<td>In afwachting</td>
+</tr>
+</tbody>
+</table>
+<p>Voor W01 door een bevoegde, toegankelijke Broker Start de service met uw eigen certificaat. Host en gasten moeten eigenlijk verschillende verbindingen gebruiken. In de spelbron op het eerste apparaat, voer het volgende commando uit. Geef de gast in plaats van de gastheer op het tweede apparaat. Coupure DNS Voorbeeldnamen vervangen.</p>
+<pre><code class="language-powershell">./krvn_adapter/Feldversuch.ps1 -Game ./EPostChaos.exe -Role Host -Broker broker.example.org:47935 -Mode auto
+</code></pre>
+<p>Eenmaal met slechts Relay en met dubbele vrijlating. Voor de TCP-Referentiemodus tcp. Duur van de toetreding bevestigd Enter tot aan de lobby, het werkelijke pad per gast, spelprogressie, bevestigde eindstatus en hoorbaarheid op de headset aan beide zijden document. WLAN achterlaten op een testapparaat en opnieuw invoeren controleren met een geldige uitnodiging. Geen storende buitenlandse netwerken. De simulatie en de lokale gegevensoverdracht vervangen dit bewijs niet.</p>
+</article>
+<a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a></main></body></html>

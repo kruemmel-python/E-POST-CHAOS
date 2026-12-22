@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="it-IT" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KR Language Analyzer · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=it-IT">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=it-IT#d4">← Guida allo sviluppo</a><a href="../../index.html?lang=it-IT">Manuale di gioco</a></nav>
+<select id="lang" aria-label="Lingua"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" selected>Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Italiano · Traduzione automatica · <a href="../tools-kr-language-analyzer-README.md.html" lang="de">Deutsch</a></small><article><h1>KR Language Analyzer</h1>
+<p>Il rapporto mostra quali lingue sono nel progetto. La panoramica dei file assegna ogni byte a una lingua di file esattamente. Per <code>.kr</code> e <code>.kr.in</code> La seconda tabella mostra i segmenti linguistici contenuti. Il JSON Il rapporto contiene byte per file e segmento, righe fisiche e definizioni di funzioni riconosciute sintatticamente. Un&#x27;ultima linea senza interruzioni di linea conta. Le linee di singoli segmenti possono condividere la stessa linea di origine.</p>
+<h2>Locale della Tribù del Progetto</h2>
+<p>Devi andare, Python 3.12 e uno JDK da 17. Il meglio di tutti i vostri Python- Usa l&#x27;ambiente. Questi strumenti sono esclusivamente per l&#x27;analisi.</p>
+<pre><code class="language-sh">git clone --filter=blob:none --no-checkout https://github.com/kruemmel-python/KR-Compiler.git ../kr-analyzer-compiler
+git -C ../kr-analyzer-compiler sparse-checkout set windows/src/kr/compile
+git -C ../kr-analyzer-compiler checkout --detach 05b9bc107d8948ab23f38bb52104b4b511fc6c17
+python -m pip install --only-binary=:all: -r tools/kr-language-analyzer/requirements.txt
+python tools/kr-language-analyzer/test_analyzer.py ../kr-analyzer-compiler
+python tools/kr-language-analyzer/analyzer.py --compiler ../kr-analyzer-compiler --json ../kr-report.json --check
+</code></pre>
+<p>Senza <code>--check</code> Lo strumento aggiorna la sezione marcata del README e del SVG. Con <code>--build KR_BUILD</code> Esamina anche le fonti generate locali in JSON. Eseguite le uscite e le istruzioni generate online rimangono escluse dalle azioni. Su GitHub Ogni esecuzione crea il download <code>kr-language-report</code>. Solo su principale può un lavoro separato aggiornare i due file di documentazione.</p>
+<h2>Limiti e riproducibilità</h2>
+<ul>
+<li>La base è la base immutata dell&#x27;indice Git. Nuovi cambiamenti locali sono fatti dopo <code>git add</code> tenuto conto. L&#x27;elenco dei formati sorgente e delle assegnazioni di intestazione è in <code>classify</code> e <code>EXT</code>. Dati, media, configurazione e documentazione non sono inclusi nel codice sorgente. Le statistiche includono anche strumenti di sviluppo e test.</li>
+<li><a href="https://github.com/kruemmel-python/KR-Compiler/tree/05b9bc107d8948ab23f38bb52104b4b511fc6c17/windows/src/kr/compile">KR- Parsers</a> per C++, Go e Rust. Il KRVN- I modelli usano ulteriori Python-funzioni con <code>def</code> dalla colonna uno. Sono conosciuti in anticipo dal sitter dell&#x27;albero e per il KR-Parser nascosto in posizione. Intervalli e commenti non legati rimangono con KR.</li>
+<li>Tree-sitter conta funzioni e definizioni dei metodi denominate senza macroespansione. <code>recovery: true</code> indica possibili incertezze dell&#x27;albero della sintassi, per esempio nei rami preprocessori. I valori non sono una dichiarazione sulla durata o il significato di una lingua.</li>
+<li>Il <a href="https://github.com/kruemmel-python/kr-unified-grammar">TextMate Nonna</a> è un contributo separato per evidenziare la sintassi. GitHub decide indipendentemente circa l&#x27;ammissione in linguista.</li>
+</ul>
+</article>
+<a href="../../developer.html?lang=it-IT#d4">← Guida allo sviluppo</a></main></body></html>

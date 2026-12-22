@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Próprio KRVN-Broker Operação · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=pt-BR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=pt-BR#d4">← Guia de desenvolvimento</a><a href="../../index.html?lang=pt-BR">Manual do jogo</a></nav>
+<select id="lang" aria-label="Idioma"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" selected>Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Português (Brasil) · Tradução automática · <a href="../KRVN-docs-Broker.md.html" lang="de">Deutsch</a></small><article><h1>Próprio KRVN-Broker Operação</h1>
+<p>O operador precisa de seu próprio endereço acessível e um certificado válido com o apropriado DNS Nomes ou IP apropriado no nome alternativo do sujeito. O serviço funciona no contexto do usuário. O KR A aplicação e o núcleo da rede pertencem ao mesmo diretório. Nenhuma chave privada pertence ao pacote do programa.</p>
+<h2>Comecem</h2>
+<p>Adiante Windows são <code>KrvnBroker.exe</code> e <code>KrvnBrokerCore.dll</code> Juntos. Para um teste local com um certificado de teste preparado para 127.0.0.1 e separadamente familiar CA:</p>
+<pre><code class="language-powershell">.\KrvnBroker.exe -listen 127.0.0.1:47935 -cert .\cert.pem -key .\key.pem -limit 8 -ttl 2h
+</code></pre>
+<p>Adiante Linux estão incluídos <code>KrvnBroker</code> e <code>libkrvnbroker.so</code> Juntos. Este exemplo une todos IPv4 Interfaces. Requer seu próprio certificado e um serviço autorizado pela operadora.</p>
+<pre><code class="language-sh">./KrvnBroker -listen 0.0.0.0:47935 -udp 0.0.0.0:47935 -cert /etc/krvn/fullchain.pem -key /etc/krvn/privkey.pem -limit 32 -ttl 2h
+</code></pre>
+<p>Um começo bem sucedido relata os endereços realmente ligados com READY. Quando conectado ao porto 0 Atribui ao sistema operacional uma porta livre. Como um endereço corretor no cliente, sempre use o nome certificado específico com o aplicável TCP-Porto. Um card selvagem como 0.0.0.0 Não é um convite. Uma nova instalação não inicia automaticamente um serviço público.</p>
+<table>
+<thead>
+<tr>
+<th>Opção</th>
+<th>Efeitos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-listen</code></td>
+<td>TCP para TLS Controle e TLS-Relay, por padrão :47935</td>
+</tr>
+<tr>
+<td><code>-udp</code></td>
+<td>O padrão é o mesmo endereço local e número do porto. <code>off</code> Desativado UDP</td>
+</tr>
+<tr>
+<td><code>-cert</code>, <code>-key</code></td>
+<td>Cadeia de certificados públicos e chave privada combinando em arquivos PEM separados</td>
+</tr>
+<tr>
+<td><code>-limit</code></td>
+<td>2 para 32 Participantes, incluindo anfitriões, podem ser mais limitados pela sala</td>
+</tr>
+<tr>
+<td><code>-ttl</code></td>
+<td>1 Segundo a 24 Horas da criação do quarto, incluindo jogos ativos</td>
+</tr>
+</tbody>
+</table>
+<p>TCP e UDP ser acessível na localização do operador, desde que ambos sejam usados. O software não cria regras de firewall. Por outro TCP- Número do porto aproximadamente 443 O operador deve fornecer um ponto final livre e permitido. A mediação não é um serviço HTTP. Um web proxy comum não entende os quadros binários. Um puro TCP- A Mode pega conexões dos jogadores. Não garante que redes restritivas permitam o protocolo.</p>
+<h2>Operação e atualização</h2>
+<ol>
+<li>Use sua própria conta com a cadeia de certificados e direitos de leitura. Limite o arquivo chave ao contexto operacional. Só distribua material público da CA para clientes de teste explicitamente configurados.</li>
+<li>Verifique separadamente a acessibilidade de TCP e UDP através de conexões verdadeiramente independentes. Ativar somente Relay Antes de criar ou se juntar, se o outro lado não for permitido para experimentar candidatos. Endereços que já foram revelados não podem ser retomados.</li>
+<li>Monitore o tempo de execução, memória e largura de banda do processo. Os limites fixos e as notícias estão em <a href="KRVN-docs-Transport.md.html">Transport.md</a>. A mensagem de parada conta o mediado TCP- Use bytes de ambas as direções sem externa TLS- e bytes de controle.</li>
+<li>Informe os usuários antes da manutenção e espere o fim do jogo se possível. Termine o serviço de primeiro plano com Strg+C ou abaixo Linux com Sigterm. O núcleo fecha ouvintes e sessões, esperando os trabalhadores. Não há nenhum estado persistente do espaço.</li>
+<li>Para uma atualização, sempre substitua o motor e o núcleo de rede juntos. Lendo certificados Broker no início. Após renovação, verifique o nome do host e um convite completo para teste. Para uma retrocessão, comece a versão anterior do programa junto com seu núcleo. Após cada reiniciamento, novos quartos e convites são necessários.</li>
+</ol>
+<p>O teste de função local não substitui um teste de campo na Internet. Não publique registros com dados de acesso ou convites completos. Gerencie o público DNS- Atribuição, certificado e terminais externos.</p>
+</article>
+<a href="../../developer.html?lang=pt-BR#d4">← Guia de desenvolvimento</a></main></body></html>

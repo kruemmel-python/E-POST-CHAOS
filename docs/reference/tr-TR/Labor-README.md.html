@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="tr-TR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Windows- meceptance test · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=tr-TR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a><a href="../../index.html?lang=tr-TR">Oyun kılavuzu</a></nav>
+<select id="lang" aria-label="Dil"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" selected>Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Türkçe · Makine çevirisi · <a href="../Labor-README.md.html" lang="de">Deutsch</a></small><article><h1>Windows- meceptance test</h1>
+<h2>Kabul testi 1.6.0</h2>
+<p><a href="Dokumentation-Abnahme160.md.html">Test Raporları</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Konzern160.ps1">Grup Grubu Grup Grubu</a> · <a href="Dokumentation-Balance160.md.html">Denge dengesi</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Verbund160.py">Tarayıcı rolleri</a></p>
+<p>After After KR-Build, proje klasöründe başlıyor PowerShell 7 Grup, üç yerel HTTP rolü ile denetim.</p>
+<pre><code class="language-powershell">$env:EPOST_PYTHON = 'python'
+./Labor/Konzern160.ps1
+python Online/Vorstandtest.py
+</code></pre>
+<p>Test tezgahı kendi klasörünü ayarlar <code>tmp</code> Bir. Ek profil örneği için, sen <code>EPOST_CAMPUS_FIXTURE</code> Bir klasörde kopyaları ile <code>Firma.txt</code> ve <code>Konzern160.bin</code>. Çağrı <code>./Labor/Konzern160.ps1 -Job CampusProfil160</code> Mürettebatı kontrol edin 30 Şirket dakikaları ve yeniden yükleniyor. Bir yerleşik kampüs ve vacancies için yeterli bütçe ile bir profil kullanın.</p>
+<h2>Kabul testi 1.5.3</h2>
+<p><a href="Dokumentation-Abnahme153.md.html">Doğrulama raporu ve çağrıları</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse153">ölçüm değerleri</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.ps1">Windows</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.sh">Linux Ve WSL</a></p>
+<p>The The Linux-Check ayrıca ayrı olarak sunulan referans klasörü gerektirir. Bütünleşikler Windows-Testler ile yapılabilir <code>./Bauen.ps1 -Test</code> idam.</p>
+<h2>Ofis olimpiyatları</h2>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/derby.cpp">Derby Derby</a> Test Testi Test 32 Normal hit puanı ile Duels. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/sportprobe.cpp">Sport örnek</a> Test Testi Test 24 Disiplin ve decathlete&#x27;yi tüm on iki spor için hedeflenmiş giriş olarak çalıştırın. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/modi150UI.cpp">Menü örneği</a> Her seçim her seçimi her bir şekilde başlar F6 Spor yöneticisi ve disiplin menüsünde. Üç test içeridedir Abnahme150.ps1 dahil edildi.</p>
+<h2>Kabul testi 1.5.2</h2>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/moral151.cpp">Morale testi</a> Boş hisse ve sıfır ahlak ile başlayın. Dört hızda üç şirket günlerini, çalışma koşullarını, grevi ve kurtarmayı inceliyor. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/control151.cpp">Kontrol merkezi</a> Daha önce ve ilk faturadan sonra durumu kaydeder. The The <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/pruefen.py">PDF doğrulama</a> pypdf gerektirir ve manuel oluşturulduktan sonra çalışır. The The <a href="Dokumentation-Abnahme152.md.html">Kabul testi</a> Örnek olarak belge.</p>
+<h2>Kabul testi 1.5.1</h2>
+<pre><code>./Labor/Abnahme150.ps1 -ServerBin ./Online -Balance -Vermittlung
+</code></pre>
+<p>For For Windows x64 Lider Lider Lider <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme150.ps1">Abnahme150.ps1</a> Yapı, temel, profil, yedekleme ve paket kontrolleri, ağ gecikmeleri ve görüntü ölçümü. As - As - AsServerBin Bir klasördür ile EPostServer.dll ve libepostserver.so Aynı kaynaktan. -Balance Pilotu Tamamlıyor, Rita-Comparison ve hedefli aralık testleri. - Yerelleşme testleri Relay. Ağ kontrolü için port checks port 47931 İşi özgür tutun ve diğerinden sonra bir tane çalıştırın.</p>
+<p>Oyun versiyonu sentetik bir dil yaratmaz. Seçmeli dil örneği <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Sprachtest150.ps1">Sprachtest150.ps1</a> Almanlara ihtiyaç var Windows-Voice Hedda ve yerel bir tanıma. Göç örneği <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/zeitlinien150.cpp">zeitlinien150.cpp</a> Geçerli bir kopyasının bir kopyasına ihtiyaç var TATARUS-140 Test stand with with test stand with 80 İşçi listesindeki kişiler. Liste şöyle olacaktır TATARUS-150 Henüz orada bulunmamalıyız. As in the case of the organismen150DLL&#x27;ye karşı .cpp kaldı. Örnek iki deneyi değerlendirir, ayrı profilleri kontrol eder ve tüm bunlarla yeni nesli yükler 100 İnsanlar.</p>
+<p><a href="Dokumentation-Abnahme151.md.html">Test sonuçları 1.5.1</a> · <a href="Dokumentation-Abnahme150.md.html">Önceki kabul testleri</a></p>
+<h2>Windows- meceptance test</h2>
+<h2>Kabul testi 1.6.0</h2>
+<p><a href="Dokumentation-Abnahme160.md.html">Test Raporları</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Konzern160.ps1">Grup Grubu Grup Grubu</a> · <a href="Dokumentation-Balance160.md.html">Denge dengesi</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Verbund160.py">Tarayıcı rolleri</a></p>
+<p>After After KR-Build, proje klasöründe başlıyor PowerShell 7 Grup, üç yerel HTTP rolü ile denetim.</p>
+<pre><code class="language-powershell">$env:EPOST_PYTHON = 'python'
+./Labor/Konzern160.ps1
+python Online/Vorstandtest.py
+</code></pre>
+<p>Test tezgahı kendi klasörünü ayarlar <code>tmp</code> Bir. Ek profil örneği için, sen <code>EPOST_CAMPUS_FIXTURE</code> Bir klasörde kopyaları ile <code>Firma.txt</code> ve <code>Konzern160.bin</code>. Çağrı <code>./Labor/Konzern160.ps1 -Job CampusProfil160</code> Mürettebatı kontrol edin 30 Şirket dakikaları ve yeniden yükleniyor. Bir yerleşik kampüs ve vacancies için yeterli bütçe ile bir profil kullanın.</p>
+<h2>Kabul testi 1.5.3</h2>
+<p><a href="Dokumentation-Abnahme153.md.html">Doğrulama raporu ve çağrıları</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse153">ölçüm değerleri</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.ps1">Windows</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.sh">Linux Ve WSL</a></p>
+<p>The The Linux-Check ayrıca ayrı olarak sunulan referans klasörü gerektirir. Bütünleşikler Windows-Testler ile yapılabilir <code>./Bauen.ps1 -Test</code> idam. For for 1.4.0</p>
+<p>The The Windows-Build, gerektirir <a href="Dokumentation-Entwicklung.md.html">KR- Toolchain</a>, PowerShell 7, Python Ve hangisi ve <a href="Dokumentation-Mehrspieler.md.html">Server çekirdeği</a> For for Windows ve Linux Aynı kaynaktan. Grafik ölçüm VSync kullanır ve bir A gerektirir Windows-Desktop seansı.</p>
+<pre><code class="language-powershell">./Labor/Abnahme140.ps1 -ServerBin ./Online -Balance -Vermittlung
+</code></pre>
+<p>Senaryo oyun, organizmalar, profiller, kurallar, rakamlar, stüdyo, müzik ve ağ için bireysel olarak belirlenmiş sınavlara dönüşür. Her bir run kendi rehberini alır. Denge seçeneği pilot teste ve bağımsız bir onaya başlar Rita Sonuç Sonuç Sonuç Torsten. Geçiş isteğe bağlı. run dört saatlik bir test içermez.</p>
+<p>The The <a href="Dokumentation-Abnahme140.md.html">Kabul testi raporu</a> Bireysel eylemleri aslında ve sınırlarını açıklar. Aşağıdaki tarihsel süreçler ilgili kaynak durumuna atıfta bulunur.</p>
+<h2>Windows- meceptance test</h2>
+<h2>Kabul testi 1.6.0</h2>
+<p><a href="Dokumentation-Abnahme160.md.html">Test Raporları</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Konzern160.ps1">Grup Grubu Grup Grubu</a> · <a href="Dokumentation-Balance160.md.html">Denge dengesi</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Verbund160.py">Tarayıcı rolleri</a></p>
+<p>After After KR-Build, proje klasöründe başlıyor PowerShell 7 Grup, üç yerel HTTP rolü ile denetim.</p>
+<pre><code class="language-powershell">$env:EPOST_PYTHON = 'python'
+./Labor/Konzern160.ps1
+python Online/Vorstandtest.py
+</code></pre>
+<p>Test tezgahı kendi klasörünü ayarlar <code>tmp</code> Bir. Ek profil örneği için, sen <code>EPOST_CAMPUS_FIXTURE</code> Bir klasörde kopyaları ile <code>Firma.txt</code> ve <code>Konzern160.bin</code>. Çağrı <code>./Labor/Konzern160.ps1 -Job CampusProfil160</code> Mürettebatı kontrol edin 30 Şirket dakikaları ve yeniden yükleniyor. Bir yerleşik kampüs ve vacancies için yeterli bütçe ile bir profil kullanın.</p>
+<h2>Kabul testi 1.5.3</h2>
+<p><a href="Dokumentation-Abnahme153.md.html">Doğrulama raporu ve çağrıları</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse153">ölçüm değerleri</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.ps1">Windows</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.sh">Linux Ve WSL</a></p>
+<p>The The Linux-Check ayrıca ayrı olarak sunulan referans klasörü gerektirir. Bütünleşikler Windows-Testler ile yapılabilir <code>./Bauen.ps1 -Test</code> idam. For for 1.3.0</p>
+<p>The The Windows-Build, gerektirir <a href="Dokumentation-Entwicklung.md.html">KR- Toolchain</a>, PowerShell 7 ve Python. The The <a href="Dokumentation-Mehrspieler.md.html">Server çekirdeği</a> For for Windows ve Linux Aynı statüden olmalıdır. Grafikler ve VSync için, yerel Windows-Session gerekli.</p>
+<pre><code class="language-powershell">./Labor/Abnahme130.ps1 -ServerBin ./Online -Balance -Vermittlung
+</code></pre>
+<p>Süreç yeni bir klasör yaratır, oyunu kontrol eder, eski profiller, modlar, kampüs, stüdyo, hepsi 100 Başlık ve portatif paket. Kaos Matrix Başlıyor 2.016 Her iki tarafta da sahneler, tekrarlama 225.792 Duels ve harcamaları atte-bay ile karşılaştırır. Ayrı denge testi zorluk seviyelerini ve doğrudan düelloyu değerlendirir Rita Sonuç Sonuç Sonuç Torsten Off. Dört saatlik bir koşu onlardan biri değildir.</p>
+<h2>Sınavlar Archive of sınavs</h2>
+<h3>Windows- meceptance test</h3>
+<h2>Kabul testi 1.6.0</h2>
+<p><a href="Dokumentation-Abnahme160.md.html">Test Raporları</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Konzern160.ps1">Grup Grubu Grup Grubu</a> · <a href="Dokumentation-Balance160.md.html">Denge dengesi</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Verbund160.py">Tarayıcı rolleri</a></p>
+<p>After After KR-Build, proje klasöründe başlıyor PowerShell 7 Grup, üç yerel HTTP rolü ile denetim.</p>
+<pre><code class="language-powershell">$env:EPOST_PYTHON = 'python'
+./Labor/Konzern160.ps1
+python Online/Vorstandtest.py
+</code></pre>
+<p>Test tezgahı kendi klasörünü ayarlar <code>tmp</code> Bir. Ek profil örneği için, sen <code>EPOST_CAMPUS_FIXTURE</code> Bir klasörde kopyaları ile <code>Firma.txt</code> ve <code>Konzern160.bin</code>. Çağrı <code>./Labor/Konzern160.ps1 -Job CampusProfil160</code> Mürettebatı kontrol edin 30 Şirket dakikaları ve yeniden yükleniyor. Bir yerleşik kampüs ve vacancies için yeterli bütçe ile bir profil kullanın.</p>
+<h2>Kabul testi 1.5.3</h2>
+<p><a href="Dokumentation-Abnahme153.md.html">Doğrulama raporu ve çağrıları</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse153">ölçüm değerleri</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.ps1">Windows</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.sh">Linux Ve WSL</a></p>
+<p>The The Linux-Check ayrıca ayrı olarak sunulan referans klasörü gerektirir. Bütünleşikler Windows-Testler ile yapılabilir <code>./Bauen.ps1 -Test</code> idam. For for 1.2.0</p>
+<p>PowerShell 7, Python From from 3.11 Ve onlar <a href="Dokumentation-Entwicklung.md.html">Geliştirme rehberliği</a> Yukarıda bahsedilen araçlar.</p>
+<pre><code class="language-powershell">./Labor/Abnahme120.ps1 -ServerBin ./Online -Balance -Vermittlung
+</code></pre>
+<p>Paket kontrol etmeden önce her ikisini de kontrol edin <a href="Dokumentation-Mehrspieler.md.html">Server kütüphaneleri</a> with with Serverbau.py yerli alt altta Windows ve Linux Yaratıp üretmek; ve EPostServer.dll ve libepostserver.so Belirtilen sunucu klasöründe. Normal oyun için, bu adım isteğe bağlı. Labor/Alt100 ve Labor/Alt110 Göç testi için eski test kartları içerir.</p>
+<p>Satıcı yeni bir liste ortaya koyar <code>Ergebnis</code> Bir. Standart sınav oyunu oyunla birlikte inşa eder KR, Oyun modu, arena ve figür çekleri, bir sürü üzerinde ele alın 0.9.0-Test dosyası, bir film ihraç etti, tekrarladı 92.496 Duels ve iki CSV dosyalarını mümkün olduğunca karşılaştırır. The The 1.128 Şekil çiftleri her iki pozisyonda da oynar 41 aşamalar. AI seviyesi çift ve sahne başına döner. Bu, paket açmaz, bağlantı olmadan ayrı yükleme, pencere başla, VSync ile ağ ve ölçümler takip edilir. Echo testi adı ile RTT81 Kullanılan Kullanılmış kullanılır 80 MS, gecikme gecikme ile dalgalanıyor. Diğer tasarımlar, jitter olmadan nominal toplam olgunluğu gösterir.</p>
+<p><code>-Balance</code> Tamamlamalar The tamamlayıcılar <a href="Dokumentation-Figuren120.md.html">Şekil kontrol</a>, <code>-Vermittlung</code> tom için <a href="Dokumentation-Mehrspieler.md.html">Relay Test Testi Test</a> with with OpenSSL Arama yolunda. Bu azalma dört saatlik bir koşuya sahip değildir. PDF oluşturma için kabul etmeden önce <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/Erstellen.ps1">Handbuch/Erstellen.ps1</a> İlk inşa için çağrı.</p>
+<p>Buradaki bölümler önceki sürümin tarihsel testlerini belgeliyor.</p>
+<h2>Windows- meceptance test</h2>
+<h2>Kabul testi 1.6.0</h2>
+<p><a href="Dokumentation-Abnahme160.md.html">Test Raporları</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Konzern160.ps1">Grup Grubu Grup Grubu</a> · <a href="Dokumentation-Balance160.md.html">Denge dengesi</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Verbund160.py">Tarayıcı rolleri</a></p>
+<p>After After KR-Build, proje klasöründe başlıyor PowerShell 7 Grup, üç yerel HTTP rolü ile denetim.</p>
+<pre><code class="language-powershell">$env:EPOST_PYTHON = 'python'
+./Labor/Konzern160.ps1
+python Online/Vorstandtest.py
+</code></pre>
+<p>Test tezgahı kendi klasörünü ayarlar <code>tmp</code> Bir. Ek profil örneği için, sen <code>EPOST_CAMPUS_FIXTURE</code> Bir klasörde kopyaları ile <code>Firma.txt</code> ve <code>Konzern160.bin</code>. Çağrı <code>./Labor/Konzern160.ps1 -Job CampusProfil160</code> Mürettebatı kontrol edin 30 Şirket dakikaları ve yeniden yükleniyor. Bir yerleşik kampüs ve vacancies için yeterli bütçe ile bir profil kullanın.</p>
+<h2>Kabul testi 1.5.3</h2>
+<p><a href="Dokumentation-Abnahme153.md.html">Doğrulama raporu ve çağrıları</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse153">ölçüm değerleri</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.ps1">Windows</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.sh">Linux Ve WSL</a></p>
+<p>The The Linux-Check ayrıca ayrı olarak sunulan referans klasörü gerektirir. Bütünleşikler Windows-Testler ile yapılabilir <code>./Bauen.ps1 -Test</code> idam. For for 0.9.0</p>
+<p>PowerShell 7 ve Python From from 3.10 with with NumPy Kullanımı. PDF oluşturma ek gerektirir ReportLab. Hızlı test için, bu yeterli GitHub-Komisyon yüklü aletchain ile. Tamamlanan karşılaştırmalı test ayrıca gelişim paketinden yerel test materyali gerektirir. Orada, kaynak kodunu kendi projeniz olarak açın. İncelemedeki arşivler bu kökün dışında kalır. Tam temel kopya Git arşivinden geliyor 082.zip 282d159.</p>
+<h2>Hızlı örnek</h2>
+<pre><code class="language-powershell">pwsh -NoProfile -File .\Labor\Abnahme090.ps1 -Modus Kurz
+</code></pre>
+<p>Çağrı, üzerine inşa eder KR, Ama liderlik et Windows- Öğrenme istasyonları, dosyalar, karşıtlar ve seyirciler için temel testleri ve derler. tercüman, gerekirse, gerekirse -Python İsmini kanıtlayın. Standart yükleme olmadan KR 4.3.2 ve OpenSSL Yolun yolları -KR Ve -OpenSSL teslim oldu.</p>
+<h2>Full expiry</h2>
+<p>Unpacked kaynak kodu klasörüne başlayın. Yeni bir tekrar için, taze bir çıkış klasörü ve yeni bir paketlenmemiş bir temel kopya kullanın. The Balances 70000 ve 80000 Zaten kullanılmıştı. Kullanılan düzeltme versiyonu 70000 Regresyon ve Regresyon olarak 80000 Kendi son incelemesi olarak. Mevcut ölçümleri tekrarlamak için, mod karşılaştırması hizmet eder. Yeni bir son inceleme, her değişiklikten önce hala kullanılmayan bir dengeyi rezerve etmelidir.</p>
+<pre><code class="language-powershell">$Paket = Split-Path (Get-Location).Path -Parent
+$Pruefung = Join-Path $Paket 'Prüfstand'
+$Basis = Join-Path $Paket ('Basis-' + [guid]::NewGuid().ToString('N'))
+Expand-Archive &quot;$Pruefung/082.zip&quot; -DestinationPath $Basis
+$Parameter = @{
+    Projekt = (Get-Location).Path
+    BasisProjekt = $Basis
+    Tools090 = &quot;$Pruefung/Codex090&quot;
+    Historie = &quot;$Pruefung/Quellen-0.7.0.zip&quot;
+    Ausgabe = &quot;$Paket/Messungen&quot;
+    Python = 'python'
+}
+./Labor/Abnahme090.ps1 @Parameter -Modus Komplett -Balance
+</code></pre>
+<p>The switch <code>-Balance</code> Aktif aktif <code>vergleich090.py --balance</code> sürüm karşılaştırması için. Bir geçiş olmadan tarihsel karşılaştırma eşitlik talep etmeye devam ediyor. Her iki yol da değişmeden kalır A/B-Wiederholungen. Denge karşılaştırmasında anahtarlar, devlet ve kurallar maç olmalıdır. Değişiklikler yapılacaktır Rita veya Torsten Konuyla ilgili. Eğer takip aynıysa, sadece talep edilen özel saldırıların sayısı farklı olabilir. Bir arıza tarafından bloke edilen bir saldırı zaten giriş istatistiklerine bir ihtiyaç olarak sayılır. Örnek olacaktır spezialspur.cpp Davayı Kayıtlar 70005. Aenderungen.csv Eski ve yeni bir sonuçla etkilenen her davayı içerir. 55 tablo standart ve ayrı içerir. Torsten İleride Rita, Rita&#x27;nın zaferleri için, bu nedenle, yenge sütunu Torsten Okuma. Redraws, denominator&#x27;da kalır. Daha önce teslim edilen için 0.9.0 Tüm tarihi hesaplar paralel olarak Windows-Raw verileri ile 0.8.2 Konsül.</p>
+<p>Örnek test, isteğe bağlı dört saatlik bir koşuyu yapar. Kapalı ana klasörden kontrol edildi <code>pwsh -NoProfile -File .\Nachweise\Wiederholen.ps1 -Rohdaten</code> Yeni bir inşa veya daha fazla test parları olmadan mevcut ölçümler.</p>
+<p>Bilinçli olarak son karşılaştırmayı da engelledi -FreigabeSchluss ve ön kontrol edilen değerle dengelemek. Çağrı ilk fırlatmadan önce bir tüketim markası kuracak. Temel ve aday yönetmenler ayrı projeler olmalıdır. modda da aynı şekilde bitirilir veya karşılaştırmak -BasisLauf Ve -KandidatLauf İki mutlak kabul klasörleri, doğrulanan gibi, kullanılacaktır. Bu amaçla, ilişkili matrix programları aynı bilgisayarda tmp altında sunulmalıdır. Paketdeki saf çiğ veriler için vergleich090.py doğrudan kullanılır.</p>
+<table>
+<thead>
+<tr>
+<th>Mode mod modu</th>
+<th>Kapsam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base Base Base</td>
+<td>Değiştirilmiş statü, referans, 40000 ve 50000</td>
+</tr>
+<tr>
+<td>Candidate</td>
+<td>Ürün dahil olmak üzere yeni statü, Zusatz090, negatif örnekler, 40000 ve 50000</td>
+</tr>
+<tr>
+<td>Karşılaştırma Karşılaştırma</td>
+<td>Mevcut iki ana varil pencereleri ek pencerelerle</td>
+</tr>
+<tr>
+<td>Sonuç Sonuç</td>
+<td>Çift karşılaştırma ve korunan rezerv</td>
+</tr>
+<tr>
+<td>Uygulama Uygulaması</td>
+<td>TCP- Her iki tarafın da Latency profilleri ve görüntü değişiklikleri, isteğe bağlı olarak dört saat gerçek zaman</td>
+</tr>
+<tr>
+<td>Tamam Complete</td>
+<td>Belirtilen sürümlerle tüm satırlar</td>
+</tr>
+</tbody>
+</table>
+<p>0 Tüm talep edilen otomatik testleri geçmek anlamına gelir. 1 Raporlar hataları veya bağlayıcı hedefleri kaçırdı. 2 Açık koşullar veya önceden tespit edilen hatalar olmadan dış kabul için duruyor. Parti modları hala açık ölçümler hakkında herhangi bir açıklamaya izin vermez. Validieren.ps1 Kendi geri dönüş değerlerini korur. Tarihi kaynaklar olmadan karşılaştırma bağımsız kriterleri değerlendirmeye devam ediyor. Oluşturulan serinin eski testleri kalır. Eski kaynak statüsü olmadan, tarihsel inşa ve başlangıç karşılaştırması eksik.</p>
+<h2>Değerlendirmeyi Oku</h2>
+<ul>
+<li>İçinde 11×11-Tables uzay için çizgidir 1, Uzay için sütun 2. Hücreler zaferleri gösterir, yenilgiler ve çizerler. İçinde 55 Pairings, referansın ilk sözüdür. For For 95 Yüzde aralığı çeker NumPy 5.000 Tohum ile Örnekler 20261219 Tam tohum bloklarından. Altı arenas, hem oturma düzenlemeleri hem de her iki versiyon birlikte kalır. Arama açıklayıcıdır.</li>
+<li>In Kontakt.csv Olay, devralma siparişi, etki, blok, blok molası, atlama, atlanma anlamına gelir 0. Eylem sayılıyor 0 Boş, vuruş, ağır, at, özel, sone, kurtarma ve nesne için. Seri numarası sahibine aittir. Sonbahar durumunda, sahibi sadece kabul edilen alıntılardan söz eder. Planlar 0 tom için 7 Standart, temizlenmiş, sadece öğeler, sadece kaos, aynalı kayıt, AI vs senaryo, aynalı senaryolar ve aynı kayıt. Aynalama ve senaryolar sonra açık giriş parçaları zaman sınırlarına ulaşabilir. Bunlar ayrı ayrı teşhisler tespit edilir.</li>
+<li>Model örneği her iki projenin çerçeve saat sınıfını kullanır. Temel şöyle olacaktır taktprobe.cpp Of Of Nachtest82. adaptörü tamamlıyor 120 ve 144 Hz. Gerçek görüntü testinde ilk 120 Resim başlangıç. Bugün geri dönmek için okumaktan ve tam aralıklar ayrı kalır. Ekrana girmek, dış bir senkronizasyon gerektirir.</li>
+<li>Dosya <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Spielertest.md">Spielertest.md</a> Cihazları ve insanları tanımlar. Boş CSV birlikte verir spieler.py Açık olan durum geri döndü.</li>
+<li>Dauer.ps1 Sadece yeni bir test klasörüne başlayın. EXE&#x27;nin çalıştır sırasında aktif bir masaüstü seansına ihtiyacı var. modları ve aşamalarını döndürür ve intikamları oynar ve zaman yazar, ilerleme ve buffer okumalar. Senaryo her beş saniyede bir iş ve hafızayı izler. Daha Fazladan Daha Fazla Daha Fazla 30 Giriş ilerlemeden ikinciler asil olarak kabul edilir. İlk birkaç dakika ısınma içindir. Orta özel depolamanın bir büyümesi, daha fazlası tarafından 64 MiB veya iş sayısı daha fazla 50 Bir doğrulamayı tetikleyecek.</li>
+</ul>
+<h2>Tarihsel referans 0.8.2</h2>
+<p>Ölçüm gerçek olanı kullanır KR-Yapın Windows x64, derleyici ve statik statik tarafından üretilen C++ ünitesi Rust Kütüphane ile birlikte <code>launch_speed</code>. Ana adaptör hemen önce birimi ayrı tutar <code>spiel.hpp</code>. Sadece ses çıktısı, boş bir işlevle çekirdekte değiştirilir. Ürün çalışması kullanılır SDL ve aynı giriş dizisi and the same input serisinden <code>spur.hpp</code>. İki parça tüm için olmalıdır 900 Aramalar aste gibi.</p>
+<h2>Start with Start PowerShell 7</h2>
+<p>Kaynak arşivinin içeriği kendi rehberine paketle. klasörün klasörü <code>Labor</code> Kaynak koduna dahil edilir. Test arşivi dosyayı içerecektir <code>Quellen-0.7.0.zip</code> Sonraki ton <code>main.kr</code> (Yakalayın) Tarihi kaynak kopyası ZIP&#x27;de kalır. Daha fazla unpacked KR- Proje kökü altında projeler. IDE ayrıca alt yönlendirmeleri de arar.</p>
+<pre><code class="language-powershell">$KR = 'H:\KR-Compiler\release-stage-v4.3.2\KR-Compiler-Windows-x64-v4.3.2'
+pwsh -NoProfile -File .\Labor\Validieren.ps1 -KR $KR -Historie .\Quellen-0.7.0.zip
+</code></pre>
+<p>Mevcut iş klasöründe, senaryo tarihin tarihini aşağıda tanır <code>Ergebnis/Basis</code> Ya da içeri. Ayrıca Python 3.10 veya yeni, hangisi MinGW64- Yükleme ile OpenSSL ve interaktif Windows-Desktop gereklidir. With With <code>-Python</code> ve <code>-OpenSSL</code> Yolları seçebilirsiniz. Ölçüm için, ölçüm için Python-Standart modülleri. ReportLab PDF oluşturma için gereklidir. Daha önce varışta bir oyun örneği kapat.</p>
+<p>Komut her geçiş için yeni bir klasör yaratır <code>Ergebnis/Abnahme-*</code>. Kod Kodu 1 Bu bir hata anlamına gelir. Kod Kodu 2 Eksik bir referans testi için duruyor. Kod Kodu 0 Otomatik referans adımlarının da tamamen tamamlandığını ifade eder. Bu kodların hiçbiri, oyunun kişisel değerlendirmesini, ses kalitesini veya erişilebilirliğini doğrulamıyor.</p>
+<h2>Orijinal doğrulanmış referans</h2>
+<p>Başlangıçta, sipariş klasöründeki senaryo hem tam olarak tam olarak tanır EPostChaos_Codex_Auftrag_mit_Pruefstand.zip ve EPostChaos_0.7.0_Pruefstand.zip. Test arşivinde değişmemiş iç ZIP görevlendirildi. Ayrı bir kaynak klasörü kullanılırsa, ya bu alt kater bir sonraki main.kr kopya veya zip ile belirt - nokta.</p>
+<pre><code class="language-powershell">pwsh -NoProfile -File .\Labor\Validieren.ps1 -Pruefstand .\Auftrag\EPostChaos_Codex_Auftrag_mit_Pruefstand.zip
+</code></pre>
+<p>referenz.py SHA-S&#x27;i kontrol edin256 Kapalı olmadan önce iç arşiv. Beklenilen değerdir f4231797641559c316214acedb78d93c77f05a8b6ced31a55ba60cff4f905b34. Yok edilen orijinal senaryo kendi dizininde çalışır. Altı dosyayı kontrol eder. The The KR-Remeasurement of 0.7.0 Sonra sipariş ve çıktı sütunları da dahil olmak üzere her veri hattını tekrar kontrol edin. metin dosyaları karşılaştırırken, CRLF ve LF birleştirilir. Bir kaynak durumu veya içerikteki bir fark bir maç olarak sayılmıyor.</p>
+<p>Arşiv kendi C++ alıntılarını içeriyor. Ek olarak eki Windows Karşılaştırma kullanımları ayrı ayrı kullanımlar KR- İlgili ile ilgili Rust-işlev. Sürücü için inputs.txt Doğrudan test edilen arşivden alınır. Savaş çekirdeği için yer, yeni yaratılana ifade eder KR-Unit. Sonra diğer dosyalar ayarlanır referenz.py Sadece sütunlar ve aslında ölçülmüş vakaların siparişi. Formatlardaki çatışma alanı orijinal demirlere karşılık gelir. Gerçek dikdörtgenler A ve B altında sütun çatışmasında, orada çiğ altında orijinal demirler. Yerel masa Originalgruppen.csv Yedi anahtar sütunu four.csv Türbeler. Herhangi bir sonuç içermez. Bütün Bütün 2400 ccupancy her referans kontrolünde kontrol edilecektir.</p>
+<h2>Senaryolar</h2>
+<ul>
+<li><code>duels</code> ve <code>clean</code> sırasıyla, oluşur 13.200 Üç yaşamla çiftleşmeler, profesyonel ve tohumlar 1 tom için 20 Tüm altı arenas. Temiz, öğeler ve olaylar kapalıdır. <code>intro</code> Her iki oturma ayarını da kullanın Klaus ve Torsten, Tohumlar 1 tom için 1000 Ve zarf salonu.</li>
+<li><code>career</code> Altı görevin her birine ayrı ayrı olarak başlayın Klaus Profesyonel ve Tohumlar 1 tom için 100. Zafer koşulları düzenli olarak oynanır. Üründeki eski hızlı entegrasyon testleri özellikle bazı hedefler belirledi. Kazanan herhangi bir oran için saymıyorlar.</li>
+<li><code>mirror</code> içerir 3300 Seviye başına eşit çiftleştiriciler, tüm arenalar ve tohumlar 1 tom için 50. Sadece bunlarla olanlar EPOST_LAB Çeviri adayı tarihsel programları enjekte edebilir. <code>swap</code> ve <code>sync</code> sind 19.800 Tanık vakalar. <code>Altphase/old</code> Orijinal dengeleme ile ek bir varildir. decision0/1 Sayı kararları, times0/1 Gerçek adımlarının sürekli kontrollerini içerir. Eski versiyonda, kontrol planları için durum geçici bir kopyada değiştirildi. Eski versiyondaki üretken koşmak değişmemiş ifadeyi kullanır.</li>
+<li><code>Kontrolle</code> Ön vadeli dengelemeyi kullanın 60000 Ve dörtlülerin bağımsız seçimi 60711. <code>Diagnose</code> Ayrıca içinde bulunanlar da vardır 26.400 Basit senaryo ve düelloları takip edin, 900 Beşinci eklemenin varyasyonları; ve 400 Patron kavga eder. Senaryo ve takip kasıtlı olarak basit giriş kalıplarıdır. Zaman sınırında başarısız olabilirler.</li>
+<li>Her oyun sıfır bir dünya alır ve kendi başlangıç değeri. Sınırda 10.800 Aktif çerçeveler ve 25.000 tic satın almak için çağrı. Altı süreç her biri ile disjoint anahtarlarını ele geçiriyor 900 İkinci olgunluk sınırı. Eksik veya tekrarlanan bir anahtar, değerlendirmeyi hatayla sona erdirir. Kazanan tarafından stratejilendirme yok. Yavaş hareket ilerlemeden yavaştır. Sayım düzenli olarak çalışır ve aktif zamanda dahil değildir.</li>
+<li>Sonuç zamanı ise f/60. Bekleme süresi (f-hakk) /60. Raw ve çatışma en çok bir çerçevededir. quotient tüm çerçevelerin toplamını kullanır. Hesaplanan arkak kortun oyun alanında olduğu takdirde bir işaret görünür. Geometrik bir bulgu, bir kullanıcı çalışması yerini değiştirmiyor. Çocuk sadece ilk olayı içerir. <code>ereignisse.cpp</code> Her türlü tetikleyiciyi ayrı sayar, daha sonra bile.</li>
+<li>Son puanlar yaşam, stres, zamanlaması ve bir koşu parmak izi, savaş ve proje gelişimi içerir. Karşılaştırmalı bir yardım, tam bir serileştirme değil. A ve B ayrıca dosya çekleri aracılığıyla karşılaştırılmaktadır. Farklı bir durum, tarafından oluşturulabilir matrix.exe with with <code>Differenz.jobs Wiederholung.csv</code> Doğrudan tekrarlayın.</li>
+<li>Gruplanmış veriler ve iki 11×11-Katem masaları altında <code>Statistik</code>. ID 0 tom için 10 Siparişe karşılık gelir figuren.hpp. Kazanan yüzdelerinde, denominator&#x27;da sayılıyor. Zaman bilgisi P10, median ve P90 saniyeler içinde. Deneyler mutlak vaka numaraları ve tanımlayıcı oranları olarak rapor edilir. Bağımsız örnekler bireysel görüntülerden elde edilmez.</li>
+<li><code>Last.csv</code> Bunlardan kaynaklanmıştır SDL Yazılım dönüştürücü. <code>Praxis/Bilderzeit.csv</code> İkinci bir ölçüm içerir ile birlikte Windows-Renderer, sunum ve sentetik ses yükü. Ek olarak eki <code>kernzeit.cpp</code> Ölçme ölçüm Windows Zaman ve çevrimler 100 Tam zaman sözleşme turları. The The Windows-CPU zamanı kabaca ölçümleniyor. Sadece yuvarlak başına Aggregate.</li>
+</ul>
+<p>Webprobe gerçek süreçleri ve soket bağlantıları döngü yoluyla kullanır. Host ve misafir aynı QPC sayacı ile ölçür. Je 120 Blok girişlerini sentetik konuşma paketleri olmadan değiştirmek ev işleme ve yeniden hazır devlet imajına kadar ölçülür. Örnek geçncy veya WAN müdahalesini tespit etmiyor. Dil örnekleri ve oda anahtarları sonuçları arşive ait değildir.</p>
+<h2>Four-places and patron following</h2>
+<p>Genel paket 0.8.1 Zaten başlangıç değerleri zaten içerir 50001. Gruptan Grup 40001 Çünkü içindir 0.8.1 tüketildi. Boş rezerv grupları 10000 ve 20000 Zaten onlar çoktan olmuştur 0.8.0 kullanılmış. Son inceleme için 0.8.2 Boşluk ise 60000 Özellikler. The The Linux- After-test ve The Windows- Bir interimim vardı 30000 Zaten kullanılmıştı. Dört fiziksel başlangıç noktası, turdan önce üretim versiyonunda çizilir. Tarihi başlangıç pozisyonları iki kat daha fazla bölünmüş FestePlaetze.ps1 test edilir.</p>
+<ul>
+<li>Mevcut sürüm, ücretsiz kuuples&#x27;ten önce dört fiziksel başlangıç noktası gevşek. Oyun devleti hala aynı rakamlarla aynı meslekleri içerir. İlk ve daha sonra geri dönüş noktaları oyun başına bir birim oluşturur. Görev, kendi jeneratörü ile yuvarlak anahtardan belirlenir. Diğer rastgele çizer bu konudan bağımsız kalır.</li>
+<li>platzprobe.cpp Mevcut durumu ilk önce oynar ve kazananı karşılaştırır ve ana seri ile son kez. Daha sonra tarihsel olarak sabit başlangıç ve geri dönüş pozisyonları ile tekrarlar ve sabit geri dönüş pozisyonları için ters başlangıç noktalarıyla. Ek dosyalar Start-A.csv ve Start-Kontrolle.csv Bu iki ek girişimden kazananlarla standart ve tersine dahil. The indices 0 tom için 3 P1&#x27;i P4&#x27;e gösterir. −1 Bu bir çizer. Sabit bir görevle ayrı ana seri, arşivde orijinal detay sütunları da altında bulunan arşivde bulunur Nachweise/Zusatz/Fest/A/four.csv.</li>
+<li>vierer.py P 1 eksi P 4&#x27;ü zafer bileşenlerinden imzala hesaplar. Descriptive 95 Yüzde aralığı kullanılır 5000 Tekrar tekrarlar. Tüm gruplar, bir tohuma ait dört rotasyon birlikte kalır. Arena&#x27;nın başına gelen satırlar sadece bu arenanın dört rotasyonuna tohum başına bakıyor. Ayılar tanı için kullanılır.</li>
+<li>bossfolge.cpp Tanımlanmış pozisyonlarda başlayın ve iki ardına yapılan kısa blok girişleriyle tepkiyi karşılaştırın. İlk saldırı ve aşama verilir. Bir sonraki saldırı düzenli olarak belirlenir. Tüm altı izin verilen diziler faz ve ccupancy için gereklidir.</li>
+</ul>
+<h2>Ek örnekler</h2>
+<ul>
+<li>Ergaenzen.ps1 Bir sentetik profili yazmak ve okumak için, iki ayrı süreç başlar. Senaryo aynı zamanda önlemler alır 120 TLS- sentetik dil paketleri olmadan ve geri bildirim. Gecikmiş verzoegerung.py Her iki yol da her yerde yereldir 20 Verilerin makbuzundan ms. İlerici sona ermiş TLS Değil. Zaman değerleri de içerir Windows-Scheduler ve her iki oyun süreçleri. Bunun için bir internet bağlantısı gerekli değildir.</li>
+<li>FestePlaetze.ps1, orijinal tahsis için geçiş ile aynı programı kullanır. Her iki ayrıntı da karşılaştırılmaktadır. Standart sütun içinde Start-A.csv Bu sabit atamanın ayrı tekrarlanan kazananlarını içerir.</li>
+<li>Test tezgahları gerçek ses kaydı olmadan pencereler ve süreçler başlar. Fiziksel cihazlar, monitörde görünür gecikme ve denetimli bir grup ayrı kabul noktaları olarak kalır. Boş bir sayfa test arşivindedir.</li>
+</ul>
+<h2>Daha sonra test testi 0.8.0 ve karşı-test-test 0.8.2</h2>
+<p>Nachtest.ps1 Son ölçüm için iki ek program inşa etmeden EPOST_LAB. A ve Kontrol kazananları, aktif süresi ve etkinlik için altı düzenli satırları kontrol edersiniz. Olayların dizileri, lider sıfırlarla dizeler olarak karşılanır. Ayrı kariyer provası, rakam başına gelir 100 Mücadeleye karşı savaşmak Stefan Normal kurallarla, 100 Bir hayat ve bir hayatla 100 Patrona karşı. Ana sıra ile çakışıyor. Stresteki artışlar da çevresel etkilerden kaynaklanabilir.</p>
+<p>Unpacked test arşivinde, aşağıdaki komut teslim edilen çekleri, orijinal grupları, senaryo anahtarlarını ve senaryo anahtarlarını karşılaştırır Windows-Measures. ZIP&#x27;i yalnızca veriler olarak okur. İkincisi ikinci Linux-Repetition sadece dahil edilen çekler tarafından doğrulanır. Kendin Windows-Runs A ve B tamamen mevcut.</p>
+<pre><code class="language-powershell">python .\Labor\nachvergleich.py .
+</code></pre>
+<h2>VSync ve tam görüntü Spacing</h2>
+<p>Test aynı şeyi kullanır FrameClock Oyun döngüsü gibi. İlk olarak, değişim planı açıldı ve zamanında Praxis.log Kayıt. Savaş daha sonra başlar. Hiçbir savaş görüntüsü önceden verilir. The The 2.160 Önceki aşamalarla adımlar, üç ölçüm bölümü ve limit 1.000/60 MS korunmuştur. Bir hata meydana gelirse SDL_SetRenderVSync, Ancak, modu test ederken veya çıktıklarında, deneme durur.</p>
+<ul>
+<li>Praxis/Zeiten.csv Simülasyonun başlangıcından itibaren tüm önceki serileri içeren bir önceki seriyi içerir SDL_RenderPresent. VSync bu çağrıda zaman içeriyor.</li>
+<li>Praxis/Bildabstand.csv Ayrıca, nanosaniyelerde, iki geri dönüş arasındaki tam mesafeyi tespit eder ()interval_ns), girmeden önce bekleme zamanı (pace_ns), işaretten önce olay ve ses işleme (input_ns) Geri dönme süresi (dönüşümten geri dönme süresi)active_ns(Ve orada bulunanlar) vepresent_ns). İlk mesafe, katman planı açıldığında başlar. İki dönüş arasında ek idari çaba ve giriş vardır.</li>
+<li>takt.py Tüm adımları orijinal zaman serisi ile eşleştirin. Praxis/Takt.csv maxima ve aşırılık dahil olmak üzere her iki dağıtım. Ölçüm, süreçte sona erer. İzlemedeki görüntünün fiziksel bir değişimi tespit edilmez.</li>
+<li>Her tek başına daha düşük bir değer ne yüksek bir çerçeve oranı ne de kalıcı olarak üniforma görüntü mesafeler. Ekran frekansı değişmeden kalır. Birinin durumunda 60-Hz zaten nominal süre tam olarak sınırda.</li>
+</ul>
+<h2>Yüksek olasılık ve enst örnek ve uzlaşma</h2>
+<p>Otomatik kabul yapıları weste.cpp Olmadan EPOST_LAB kontrol ve kontrol kontrol 21 Vakalar. Weste.csv İlk etkili hit zamanını gösterir. Son satır re-entry sonra ikamet korumayı kontrol eder. Dört parti kutlamasında beş tarih de içeridedir symmetrie.hpp yer.</p>
+<p>Unpacked repository genel paketin tam verilerini içerir. Aşağıdaki çağrı bunları veri olarak okur ve kazananları, süresi, statü dizilerini ve diğer alanları karşılaştırır Windows-Run. -Run. Ayrı bir şeye ihtiyacı yok Linux- yükleme.</p>
+<pre><code class="language-powershell">python .\Labor\vergleich081.py .
+</code></pre>
+<p>Önceki çağrı nachvergleich.py Buna atıfta bulunmaya devam edin 0.8.0 ve 0.8.1. The The Windows- Her iki stand için deRows aşağıdadır Nachweise/Zwischen Filed under. Program programı vergleich081.py karşılaştırmaları 0.8.1 ve 0.8.2 Yeni paketle. Seri The serisi 40000 ve 50000 Ek ölçümler, bağımsız son kontrolin dengelemesi vardır 60000.</p>
+<p>Kapalı test arşivinde, komut üretir <code>python .\Labor\zeitverlauf.py .\Nachweise</code> Kaba zaman haritası. Herkes için test ediyor 2.160 Sahne atama, etki numarası ve ses yükü ön dönüşüme atfedin.</p>
+</article>
+<a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a></main></body></html>

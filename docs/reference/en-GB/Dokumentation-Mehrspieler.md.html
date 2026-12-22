@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en-GB" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multiplayer and voice chat · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=en-GB">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=en-GB#d4">← Developer guide</a><a href="../../index.html?lang=en-GB">Game guide</a></nav>
+<select id="lang" aria-label="Language"><option value="de-DE" >Deutsch</option><option value="en-GB" selected>English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>English (UK) · Machine translation · <a href="../Dokumentation-Mehrspieler.md.html" lang="de">Deutsch</a></small><article><p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/README.md">← Back to E-POST CHAOS</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Spielanleitung.pdf">Game manual</a></p>
+<h1>Multiplayer and voice chat</h1>
+<p>Two people can share a keyboard. For a round of four, you can connect additional gamepads or connect up to three more PCs over the network. Four places are available on the shift plan. The game network offers eight rule variants for up to eight active player PCs. Up to 24 Other PCs can watch.</p>
+<h2>On a PC</h2>
+<ol>
+<li>Choose from the shift plan <strong>←</strong> and <strong>→</strong> one place out.</li>
+<li>Pressures that <strong>Spacecraft</strong>, Until the desired device, <strong>Computer computers</strong> or <strong>Excise</strong> appears. With the mouse you can use the arrows next to the device name.</li>
+<li>Choose with <strong>↑</strong> and <strong>↓</strong> a character or click on her portrait.</li>
+<li>open with <strong>F2</strong> the rules of the game. <strong>Enter</strong> Take you back to the shift plan. A second <strong>Enter</strong> The round starts.</li>
+</ol>
+<p><img src="https://github.com/kruemmel-python/E-POST-CHAOS/raw/main/Dokumentation/images/schichtplan.png" alt="Shift plan with Ralf on keyboard 1, Torsten as computer opponent and two free seats" /></p>
+<p>For a common game against the boss you choose <strong>Head visits</strong>. Indicate <strong>Layer duel</strong> P1 and P3 belong together, as well as P2 and P4.</p>
+<h3>Adjust buttons</h3>
+<p>open with <strong>F12</strong> the key assignment in the shift plan or at break. Select a field and press the desired button. In a double occupancy, the actions exchange their keys. The two keyboard slots have their own combat keys. All gamepads share an assignment. Stick and control cross remain firmly occupied. The abbreviations for menus and training are reserved.</p>
+<p><strong>F2</strong> stores. <strong>Draft</strong> loads the standard keys for confirmation. <strong>Esc</strong> cancels the current input or discards the draft. With <strong>F1</strong> You see the saved combat keys.</p>
+<h2>Over several PCs</h2>
+<blockquote>
+<p>[!IMPORTANT]
+TLS 1.3 protects the connection setup and transmission of space code, game and voice. The host processes all the voices. Uses a trusted LAN or shared private VPN. Share address and room code only with your fellow players.</p>
+</blockquote>
+<p>All PCs must have game version 1.5.3 With protocol 14 use. Local film files from 1.0.0, 1.1.0, 1.2.0, 1.3.0 and 1.4.0 remain readable in the replay studio. The host needs a guest-reachable IPv4 address and TCP-Port <code>47931</code>. The game does not open router shares and does not change firewall rules.</p>
+<h3>As a host</h3>
+<ol>
+<li>Place the intended guest seats P2 to P4 <strong>Excise</strong> or <strong>Computer computers</strong>.</li>
+<li>open with <strong>F5</strong> the online menu and press <strong>H</strong>. If there are several IPv4-Addresses choose those of the common network.</li>
+<li>With → you choose the address. <strong>C</strong> copies the invitation including destination, port, code and SHA-256- Fingerprint. Share them confidentially and then remove them from your clipboard. Return with <strong>Esc</strong> back to the shift plan. The room remains open.</li>
+<li>Wait until all guests have chosen their figure. Entity with <strong>F2</strong> set the rules and start the game in the shift plan <strong>Enter</strong>.</li>
+</ol>
+<h3>As a guest</h3>
+<ol>
+<li>Open <strong>F5</strong> and give the invitation received in confidence <strong>Strg + V</strong> one. Then check the signs IPv4 and pressures Enter. With a new room, you need a new invitation.</li>
+<li>Alternatively, you press <strong>B</strong>, give them IPv4 and the space code each with Enter one. Compare all 64 Character of the displayed fingerprint via an independent channel with the host. Only if fully complied with <strong>J</strong> Confirm, otherwise Esc. After five failed attempts, the room blocks further registrations until the oldest attempt 30 seconds ago.</li>
+<li>Choose your figure over the portrait strip or with <strong>↑</strong> and <strong>↓</strong>. Also on P2, P3 or P4 you use on your PC <strong>Keyboard 1</strong> or <strong>Gamepad 1</strong>.</li>
+</ol>
+<h3>Together in the room</h3>
+<p>With <strong>F5</strong> You can reach the online menu. Over <strong>L</strong> or the <strong>Spacecraft</strong> Open the server browser before joining and then the room overview. <strong>Esc</strong> leads back a plane in each case.</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>This is how it goes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local and Distant Players Mix</td>
+<td>Assign additional keyboards or gamepads to the host first. Guests only occupy free or AI seats on P2 to P4. On each guest PC, a person plays.</td>
+</tr>
+<tr>
+<td>Setting up a private space</td>
+<td><strong>H</strong> Start the host privately. Share the invitation with your group only.</td>
+</tr>
+<tr>
+<td>Identify LAN room</td>
+<td>As a host in the shift plan <strong>F5 → L → P</strong> and the warning with <strong>P</strong> confirmation. Another <strong>P</strong> Closes free access. Already connected PCs remain in the room.</td>
+</tr>
+<tr>
+<td>Searching for the LAN</td>
+<td><strong>F5 → L</strong>, with <strong>↑ ↓</strong> selecting, <strong>Enter</strong> Press and compare the fingerprint with the host.</td>
+</tr>
+<tr>
+<td>Save your friends</td>
+<td><strong>F</strong> saves the selected IPv4-Address. Takes over in the browser <strong>N</strong> A short nickname from the clipboard. <strong>Tab</strong> alternates between LAN and friends, <strong>Draft</strong> Remove a favourite.</td>
+</tr>
+<tr>
+<td>Watching</td>
+<td>Before accession with <strong>Z</strong> put on “watching.” 24 Places in the gallery remain free even when full. The grandstand sees the game and the space overview. Combat input and voting are switched off. Language is only possible after release and own consent.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Important in release.</strong> LAN rooms send in shift plan over UDP-Port <code>47932</code> a local display with mode, arena and free player seats. The display contains neither code nor fingerprint. During release <strong>Anyone with network access to the host</strong> Join without a room code. An additional password remains effective. Use this only on a familiar network. In pure LAN search, the browser listens passively. Only after entering a switching address does it send search queries to this directory. In separate WLANs, guest networks and many VPNs, the automatic search may not work. In this case, a private invitation will help.</p>
+<p>Up to 20 Addresses and local nicknames are located in <code>Kontakte.txt</code> next to the stamp passport. This is a favourites list without accounts and presence status. For private rooms, you still need the current code or an invitation. The stored address does not confirm an identity.</p>
+<h3>Figures, start and vote</h3>
+<p>The overview <strong>F5 → L</strong> Shows the selected figures, the status per seat and the last measured return time to the host in milliseconds. Over 150 ms time appears red. The measurement includes processing on both PCs and does not replace a measurement of the total input delay.</p>
+<ul>
+<li><strong>R</strong> The host will be ready. Guests report to the room <strong>R</strong> or <strong>Enter</strong> Ready. Change of pieces and start of the lap delete the readiness. Solo and pure AI rounds can also be started with guests.</li>
+<li><strong>Q</strong> and <strong>E</strong> or <strong>Tab</strong> Change the voice through all arenas and abstention. Each connected player PC has a voice. The host takes over <strong>Enter</strong> In the overview, the clear winner. If the situation remains the same, the previous arena will be chosen.</li>
+<li><strong>Esc</strong> twice returns the host to the shift plan. It starts there <strong>Enter</strong> the round. The actual arena can be predefined by the mode.</li>
+<li>The host controls pause, revenge and repetition. In case of <strong>Induction</strong>, <strong>Express check</strong>, <strong>Career</strong>, <strong>Persistent layer</strong> and at the computer start <strong>F6</strong> Look at guests. The stamp pass only evaluates human players on the host PC.</li>
+</ul>
+<h3>Cut-off and reconnection</h3>
+<p>In the event of a connection being cut off during an actively played round, the AI takes over. For twenty seconds, the host will keep the same round’s space for reconnection. The game tries up to five times to reach the previously confirmed host. The access key remains in the main memory. <strong>Esc</strong> breaks off. If the interruption lasts longer, wait for the next shift plan and join again.</p>
+<p>With <strong>F5 → Leaving</strong> You consciously get out. The host ends the session with <strong>F5 Closing the room</strong>. When exiting, there is no automatic return. In the event of an unexpected failure, a previously agreed replacement host can take over.</p>
+<h3>Muting, locking and reporting</h3>
+<p>Select under <strong>F5 → L</strong> with <strong>← →</strong> one place. <strong>S</strong> mute the voice for you. The host can be with <strong>B</strong> and a second confirmation block the network address of the space for the current session. For everyone 24 Opening of spectator seats <strong>F5 → D → V → U</strong> the gallery. With <strong>Arrow keys</strong> If you choose a place, <strong>B</strong> lock it after confirmation. A block applies to all connections of the same IP, including when accessing the Internet jointly or Relay. The host can close the room and start with a new private invitation.</p>
+<p><strong>M</strong> Write a local entry in <code>Meldungen.txt</code> next to the score. It contains time in UTC, Place, Figure, Mode, Arena, Scene and Frame. Before a passing, supplement yourself with what happened. The game does not send a message to third parties and does not store any voice recordings, invitations or IP addresses.</p>
+<h2>Game network, corporate world and season</h2>
+<p>Press <strong>F5 → D → V</strong> Or click on the lower bar in the control centre. The top row of the game network contains the most important actions. <strong>Tab</strong> Opens the table of the connected season server.</p>
+<h3>Finding a match with friends</h3>
+<p>In the server browser starts and ends <strong>M</strong> The automatic search. With <strong>+ / −</strong> Set the required free seats. <strong>R</strong> restricts the search to the selected mode, <strong>A</strong> on the chosen arena, <strong>8</strong> in large-scale fighting and <strong>B</strong> on stored addresses. <strong>W</strong> alternates between all stages, lobby and ongoing games. The hit also takes into account the connection quality of the last 15 Minutes on the same PC. The readings are from previous sessions and disappear with the end of the game. Check the address and fingerprint. With <strong>Enter</strong> You join. The search does not reserve any places.</p>
+<h3>Eight active players</h3>
+<p>In the big fight, the rules of the game run in their own eight-player core with compact stages and a common combat system. For four players, the detailed role mechanics, story, tournament duels and all remain 100 Modes available in the shift plan.</p>
+<table>
+<thead>
+<tr>
+<th>Mode number</th>
+<th>Grand battle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Excretion with limited life</td>
+</tr>
+<tr>
+<td>1</td>
+<td>K.-o. rating for time</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Team fight</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Collective competition</td>
+</tr>
+<tr>
+<td>46</td>
+<td>Bringing coffee to your own camp</td>
+</tr>
+<tr>
+<td>49</td>
+<td>Collecting Beans</td>
+</tr>
+<tr>
+<td>60</td>
+<td>Fighting with slow motion phases</td>
+</tr>
+<tr>
+<td>79</td>
+<td>Ralf against the rest of the world. P1 is Ralf, P2 to P8 form the other team.</td>
+</tr>
+</tbody>
+</table>
+<p>Starting in the fight against seven Ralf with twice the number of lives plus one more life, maximum nine. His special attack hits in a larger area. He better put hits away and charges his energy even without hits. If the time expires, the share of the remaining lives in the respective starting stock decides. When it comes to tie, there is a draw.</p>
+<ol>
+<li>Starting below <strong>F5 → H</strong> A private room. Open <strong>D</strong> and pressures <strong>8</strong> once. The control centre now offers eight places for the big fight. The host plays on P1. Seven more PCs can play as players and 24 Join as a spectator.</li>
+<li>Share the invitation. Guest PCs use the first keyboard or gamepad. Everyone chooses in the game network <strong>Q</strong> and <strong>E</strong> his character. Free places occupy the AI. In the big fight, one person and one audio channel participate per PC.</li>
+<li>The host starts with a second press <strong>8</strong>. Before that, the host changes hands on the game network <strong>R</strong> between eight rules. <strong>T</strong> Changes for the marked place between Team A, Team B and Automatic. Open during the big fight <strong>F5</strong> the online menu. With <strong>Esc</strong> The host ends the battle and returns to the game network.</li>
+<li>Over <strong>0</strong> The host switches back to the four regular seats. First, guests on P5 to P8 leave the room.</li>
+</ol>
+<p><strong>J</strong> In the game network, the host switches on the follow-up. Now guests can take over a free AI place with the character fighting there during ongoing battles. Reserved seats remain closed for reconnection. Solo rounds and games with a fixed tournament schedule are excluded for this function. A publicly listed host also displays the running room when it shares follow-up.</p>
+<p>Choose from the game network <strong>↑ ↓</strong> the place. <strong>S</strong> mutes the voice locally, <strong>+ −</strong> Change their level. With <strong>G</strong> The host assigns the group. <strong>B</strong> After confirmation, blocks the IP address for this session. In the case of one Relay A block may affect several persons. Active figures can be heard spatially. The free camera for spectators also works in big fight.</p>
+<h3>What Happens at Delayed Key Presses</h3>
+<p>The regular modes of work, time contract and shift duel as well as all eight major combat variants support rollback. In the case of a changed input, the guest sends the number of the game step. Host or dedicated server can recalculate up to twelve steps. In case of 60 Steps per second are the maximum 200 Milliseconds. The next server image shows the correction. This also applies to change of direction, shield and heavy attacks. After changing positions, the recording begins again. In the four-way battle, this also applies to slow motion. The results are still established. The other modes use the input buffer.</p>
+<h3>Together through the corporate world</h3>
+<p>Opens within the same room before battle on each player PC involved <strong>F5 → D → V → W</strong> for the tour, or <strong>F5 → D → V → 9</strong> for the campus with 100 clearances. In the aft room, P1 to P8 and all 24 Spectators before the fight together. You can recognize the guests from P1 to P8 and Z1 to Z24. The spectators keep their seats in the gallery and their separate voice channel. In the same area, the positions and figures of the other participants appear. The area, position and figure are transferred. Saved single player progress remains local. Anyone who leaves the area or loses the connection disappears after a short time. The corporate world can also be the starting point for a private group in voice chat.</p>
+<h3>Region and Friends</h3>
+<p>On <strong>F5 → D → V → H</strong> The host sets the region to be published. In the server browser <strong>F5 → L</strong> Changes <strong>G</strong> the filter. With <strong>+</strong> and <strong>−</strong> You decide how many free places your group needs. <strong>R</strong> Limits the search to the currently selected rule. <strong>M</strong> Look for an open space until there is a hit or you are with <strong>M</strong> Breaking off. Search skips rooms with password. Each person joins himself. The search does not reserve any places. The current mode, occupied seats and the desired role as a player or spectator influence the selection. Only confirm after checking the address with <strong>Enter</strong>. Available are all regions, Europe, North America, South America, Asia, Oceania and Africa. The region is an indication of the operator. The actual ping is displayed in the control centre after joining. With <strong>F</strong> and <strong>N</strong> save a room or a known IP with the name of a friend. The list is local. For private rooms, you still need a current invitation or the current room code.</p>
+<h3>Seasonal scoring</h3>
+<p>Each season belongs to the operating dedicated server. It requires a server with an enabled ranking. Join with a verified fingerprint and open in shift plan <strong>F5 → D → V → Tab</strong>.</p>
+<ul>
+<li><strong>I</strong> Creates a random personal access code and copies it to the clipboard. Secure it privately and empty the clipboard. With another <strong>I</strong> You begin a new identity.</li>
+<li><strong>K</strong> takes over the own code from the clipboard on a later visit. It is considered as access to your personal evaluation. Do not share it with other people and use one of the operators own code.</li>
+<li>The table shows up to eight profiles with games, wins and points. For a rating, at least two different registered profiles must have already been active at the start of the lap. A win brings three points, a draw one. Victories of AI and mere watching do not bring any points.</li>
+<li>The rating is created in the native game core and is stored by the server. The game does not transmit a local score. Trustworthy server operators remain necessary. Whoever fully controls the server files and the server process can also change the ranking.</li>
+</ul>
+<h2>Coordination centre and player profiles</h2>
+<p>Open <strong>F5 → D</strong>. With <strong>↑ ↓</strong> If you choose a function, with <strong>Enter</strong> You&#x27;re going to execute them. <strong>← →</strong> or a click on a player card changes the space for team, group and connection data.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>N</strong></td>
+<td>Takes a nickname from the clipboard. Maximum 24 UTF-8-Bytes. The name appears in the profile of the selected player along with the character, team, group and connection status.</td>
+</tr>
+<tr>
+<td><strong>P</strong></td>
+<td>Sets an additional password from the clipboard before joining or at the host. Renewed <strong>P</strong> Remove it. Use 4 to 48 UTF-8-Bytes without vertical line, line break or tab.</td>
+</tr>
+<tr>
+<td><strong>R</strong></td>
+<td>Then take over the IPv4-Address of a self-operated server directory from the clipboard. Another <strong>R</strong> Delete the selection.</td>
+</tr>
+<tr>
+<td><strong>U</strong></td>
+<td>The host can display a room already shared in the LAN after confirmation in the set public directory.</td>
+</tr>
+<tr>
+<td><strong>G</strong></td>
+<td>The host assigns one of three groups to the selected place or cancels the assignment.</td>
+</tr>
+<tr>
+<td><strong>T</strong></td>
+<td>The host sets Team A, Team B or automatic distribution in the shift plan for the selected place.</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>Change the voice channel. In the gallery, the button switches the spectator channel on or off.</td>
+</tr>
+<tr>
+<td><strong>A</strong></td>
+<td>The host releases the separate grandstand chat or turns it off.</td>
+</tr>
+<tr>
+<td><strong>Y</strong></td>
+<td>The host allows for a replacement host. A player PC reports with <strong>Y</strong> voluntarily and thus releases its IP in the room.</td>
+</tr>
+<tr>
+<td><strong>X</strong></td>
+<td>The host turns on or off automatic AI replacement when inactivity occurs.</td>
+</tr>
+<tr>
+<td><strong>F</strong></td>
+<td>Triggers the next of four short company radio announcements at the host.</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>Select the company cup from the host. Then, the shift plan leads to <strong>Enter</strong> for the tournament selection.</td>
+</tr>
+</tbody>
+</table>
+<p>The profile name is locally in <code>Onlineprofil.txt</code>. Third parties will only see the chosen name and public information about the lot. The password is not stored in the invitation or among friends. Put it before a public release and share it separately. Then empty the intermediate storage. For the next room, you have to reset it. The host knows the password and conveys the language. Use your own game password.</p>
+<p>Indicate <strong>Online cup</strong> associate guests shall occupy their seats before the allocation. The host selects the tournament size and confirms the game plan. Anyone who has no duel is watching. The control centre shows size and scored duels.</p>
+<h3>Connection quality, camera and inactivity</h3>
+<p>In the control centre you can see the last measured response time, the smoothed change between measurements, the transmitted amount of user data, the previous highest level of the shipping queue and locally skipped language packets. For the guest, the measurements refer to the way to the host. Zero means before the first measurement that there is no value yet.</p>
+<p>If the AFK help is active, then 45 Seconds without entering the AI. Motion or an action gives you back control. If two people are on one device, the test is per playground.</p>
+<p>In the gallery you change during the round with <strong>Tab</strong> between overview, free camera and the individual figures. <strong>Arrow keys</strong> Move the free camera, <strong>Image ↑</strong> and <strong>Image ↓</strong> Change the zoom. For players, the normal combat buttons remain active.</p>
+<h3>Optional host change</h3>
+<p>This function is designed for directly accessible PCs in a trusted network. The host and at least one guest activate each with <strong>Y</strong>. In the case of several volunteers, the first suitable player place is chosen. The game transmits its IP and the fingerprint of the prepared TLS Certificate within the existing encrypted session. The private key remains on the replacement PC.</p>
+<p>After an unexpected host failure, the group first tries to reach the previous host again. If this fails, the replacement PC opens a new private room. The remaining connected PCs try to join with the pre-confirmed fingerprint. In ongoing duels and large-scale battles, the replacement host takes over the last confirmed combat status. The AI plays the orphaned host space. The remaining guests receive separate, short-lived place keys in advance. The simulation waits for returnees after the takeover. A lost update can cause a small rebound. The classical simulation reconstructs the transferred status and begins a new repeat history. Random sequences and effect particles can change. The substitute person receives confidential round data, including a covert role. Arranges the change only with a trusted group. Personal careers and file profiles are not transferred. Re-establish lobby, password and local places as needed. A conscious room closure does not trigger a host change.</p>
+<p>The replacement PC shall TCP-Port <code>47931</code> It can be used and accessible to the other guests. NAT, a disconnected network connection or an Relay They can prevent the change. In the case of a separation of the network, several rooms can be created. In this case, check together in which room you continue to play.</p>
+<h2>Setting up headset</h2>
+<p>open with <strong>O</strong> the settings. Click below <strong>Headset</strong> on the output and recording equipment. <strong>Windows Standard</strong> follows the respective system selection. <strong>F5</strong> In this menu, update the device list.</p>
+<p><img src="https://github.com/kruemmel-python/E-POST-CHAOS/raw/main/Dokumentation/images/headset.png" alt="Local microphone test with recognized voice signal and level indicator" /></p>
+<table>
+<thead>
+<tr>
+<th>The button in the settings</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>K</strong></td>
+<td>Play two test tones via the selected output device</td>
+</tr>
+<tr>
+<td><strong>T</strong></td>
+<td>Check voice activation for up to six seconds or prematurely end the test</td>
+</tr>
+<tr>
+<td><strong>P</strong></td>
+<td>Listen to the recognized sections locally</td>
+</tr>
+<tr>
+<td><strong>Tab</strong></td>
+<td>Switch between headset, game, effects and studio</td>
+</tr>
+<tr>
+<td><strong>F2</strong></td>
+<td>Save changes</td>
+</tr>
+<tr>
+<td><strong>Esc</strong></td>
+<td>Close selection or reject changes</td>
+</tr>
+</tbody>
+</table>
+<p>The test works offline. During the settings, your voice chat pauses. The sample remains in memory and is deleted when the menu is closed. The selected output device plays voices, music and effects. Own recordings also run on the selected device.</p>
+<h2>Speaking in the room</h2>
+<p>Each player PC has a common voice key. During the break, the space channel remains active. The grandstand has a separate, optional voice channel. The host provides the voice data. Over <strong>F5 → L</strong> You choose with <strong>← →</strong> a place and fits with <strong>↑ ↓</strong> The single voice in tens of steps. <strong>T</strong> alternates between space and team channel. As soon as one side uses the team channel, both of them only hear each other in the same team in shift duel, package robbery, office football or colleague combo. Outside of these team games, the team channel pauses.</p>
+<table>
+<thead>
+<tr>
+<th>Controls</th>
+<th>Effects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C</strong> or <strong>LT</strong> Keeping up</td>
+<td>Speak to the standard assignment. Let go of the microphone closes.</td>
+</tr>
+<tr>
+<td><strong>5</strong> In the online menu</td>
+<td>Switch between speech key and automatic voice activation</td>
+</tr>
+<tr>
+<td><strong>6</strong> In the online menu</td>
+<td>Set sensitivity low, medium or high</td>
+</tr>
+<tr>
+<td><strong>F9</strong></td>
+<td>Voice chat for your own PC on or off</td>
+</tr>
+<tr>
+<td><strong>F10</strong></td>
+<td>Change voice volume in four stages</td>
+</tr>
+<tr>
+<td>Click on another place in the online menu</td>
+<td>Mute or release this voice for you</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Auto / Microphone ready</strong> This means that your PC checks the signal locally. <strong>DU SENDEST</strong> indicates a current transmission. Other voices and loud noises can also trigger the automatic. When changing windows, the recording stops. Upon return, the automatic system becomes active again. When leaving the room, the game returns to the speaking key.</p>
+<h2>Frequent problems</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>What helps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Space not accessible</td>
+<td>Check the game version, address, code and free seats. For joining in ongoing battles, the host must allow advancement. <code>127.0.0.1</code> Connects only instances on the same PC.</td>
+</tr>
+<tr>
+<td>Guest can only watch</td>
+<td>Join the shift plan as a player instead of spectators and share a common mode with <strong>Enter</strong> start.</td>
+</tr>
+<tr>
+<td>On the guest PC, the wrong keyboard reacts</td>
+<td>Regardless of the place number, the occupancy for keyboard 1 use.</td>
+</tr>
+<tr>
+<td>Microphone is missing</td>
+<td>Connect device, in the settings <strong>F5</strong> Press and check the selection. If necessary Windows Check microphone access for desktop apps.</td>
+</tr>
+<tr>
+<td>Language triggers too rarely or too often</td>
+<td>Start the local test. In a low voice, increase sensitivity, lower in the case of noise interference.</td>
+</tr>
+<tr>
+<td>Effects audible, voices mute</td>
+<td><strong>F9</strong>, Check the volume and individual muting. <strong>M</strong> and <strong>V</strong> control play tone and own announcements separately.</td>
+</tr>
+</tbody>
+</table>
+<h2>Works Council</h2>
+<p>All PCs need protocol 14 And a new invitation. The TLS- and fingerprint verification remains.
+Who loses his last life in the evening, shift duel or the chief visit, may react with their own buttons.
+Attack applauded. Special, jump, charging stroke and block choose four fixed sayings. Left or right changes the voice for the next standard arena.
+There is one response per person in 180 The game and one in total 65 Steps. The host checks the place, round and action number.
+F3 or Y takes over a proposal at the end. When the vehicle is in a constant position, each actuation changes to the next front-runner.
+Enter The immediate revenge remains. On <strong>O → Effects → Works Council</strong> Turn off reactions locally.</p>
+<p>The shared local file applies to the people playing here. Guest devices do not receive files, profiles or voice recordings for statistics.</p>
+<h2>Language Studio</h2>
+<p>In the settings menu, the fourth tab opens <strong>Studio</strong> the microphone and voice effects. The amendments shall apply after <strong>F2</strong>. The switches and the measured quiescent level are stored. The automatic voice activation itself still requires a conscious selection per room.</p>
+<ol>
+<li>Select your microphone. Press <strong>A</strong> and stay calm for two seconds while the game measures the typical background level and adjusts sensitivity.</li>
+<li>Turn on noise reduction, echo reduction and automatic microphone volume as needed. The echo reduction matches the microphone with recently played voices. For loudspeakers, strong reverberation or delayed devices, a headset is recommended.</li>
+<li>Choose <strong>Normal</strong>, <strong>Robotics</strong>, <strong>Helium</strong>, <strong>Giant</strong> or <strong>Office equipment</strong>. <strong>T</strong> starts the local language rehearsal, <strong>P</strong> plays it with the selected effects.</li>
+<li>Activate spatial playback on request. With headphones, distance, height and direction of sight change the volume, runtime and timbre on both ears. For location, the game uses the positions of the figures on stage. Speech bubbles mark active voices over the figures.</li>
+</ol>
+<p>Changes in control centre <strong>C</strong> between the available voice channels. The <strong>Group channel</strong> Requires assignment by the host. Only members of the same group who also chose the group channel will receive the vote. The host processes the audio data for distribution. For live announcements, the host can <strong>Company radio</strong> Choice. He reaches the player places regardless of their group. Individual muting remains effective.</p>
+<p>With <strong>F5 → D → C</strong> You can also reach <strong>Whispers</strong>. When you speak, only players in the space channel or whisper mode will hear you in at most 260 pixels distance. In campus and on the tour, both must be in the same area. In combat, the figure positions count. You continue to hear the normal voice of others. The host receives and distributes the transmission. Distance checking is not a confidentiality protection. With spatial reproduction, direction and levels change and in some areas you hear a short reverberation.</p>
+<p>On the <strong>Grandstand</strong> Language is initially switched off. Only after release by the host with <strong>A</strong> Viewers can independently with <strong>C</strong> In the control centre, agree. In <strong>F5 → D → V → U</strong> So you choose a voice with the arrow keys. <strong>S</strong> mute them, <strong>−</strong> and <strong>+</strong> Change their volume. Players and spectators don’t hear each other.</p>
+<h3>Voice commands with the headset</h3>
+<p>With <strong>F5 → D → V → Y</strong> Turn on or off the commands for the current session. The game only analyzes locally your already sent microphone blocks. <strong>So other people on the channel will hear your orders as well.</strong> You can use the voice key or automatic voice activation. Let a short break after the command. Prerequisite is a suitable installed Windows-Speech recognition. Background noise and voice can affect the outcome.</p>
+<table>
+<thead>
+<tr>
+<th>Say into the microphone</th>
+<th>Effects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Post ready / Post waiting</td>
+<td>Confirm as a guest on the shift plan or withdraw willingness</td>
+</tr>
+<tr>
+<td>Post louder / Post quieter</td>
+<td>Change votes by ten percentage points</td>
+</tr>
+<tr>
+<td>Post mute</td>
+<td>Turn off voice chat. With F9 Re-engagement</td>
+</tr>
+<tr>
+<td>Postal Subtitles</td>
+<td>Switch Local Live Subtitles</td>
+</tr>
+</tbody>
+</table>
+<p>The echo suppression also compares time-delayed incoming signals with the last voice output. The noise filter can adapt to slowly changing fan noise during speech pauses. A headset reduces feedback.</p>
+<h3>Local live subtitles and soundboard</h3>
+<ul>
+<li><strong>F5 → D → V → X</strong> switches the Windows-Dictation function for receiving voice chat in the current room on or off. Close the online menu to see the text in battle. The requirement is a locally installed, functional Windows Speech recognition module in the spoken language.</li>
+<li>The game only processes already released, audible voices and passes short sections in the memory to the local speech recognition. It does not open a microphone, does not write an audio file and does not send a copy. Muting discards the display of voice. The function processes a voice at the same time and can omit or misunderstand passages in the event of superposition, missing speech pauses or voice effects.</li>
+<li>With <strong>1</strong> to <strong>4</strong> in the game network you hear local break gong, printer jam, recall and evening work. The volume depends on the announcement volume. The four signals do not go into the network.</li>
+</ul>
+<h3>Own voice recordings</h3>
+<p>Im <strong>Studio</strong> You choose with <strong>1</strong> to <strong>4</strong> a trigger. The available seats are Matchstart, first K. O., Extension and Victory.</p>
+<ol>
+<li>Press <strong>T</strong> And talk to the microphone. Renewed <strong>T</strong> Finish the sample. <strong>P</strong> Play it off.</li>
+<li>With <strong>F3</strong> save the recognized sample locally as a WAV file. Confirm the overwriting with a second print. This action also remains on leaving with <strong>Esc</strong> effective.</li>
+<li><strong>H</strong> plays the stored recording. <strong>V</strong> activates or deactivates the selected trigger. <strong>Draft</strong> A second confirmation will delete the file.</li>
+<li>An automatic announcement is only played locally. To send the selected recording explicitly to the players, you choose as host in the control centre <strong>C</strong> the company radio. open with <strong>V</strong> the game network and send with <strong>F</strong>. Renewed <strong>F</strong> stops the transmission.</li>
+</ol>
+<p>The files <code>Durchsage-1.wav</code> to <code>Durchsage-4.wav</code> It is next to the local profile. maximum duration of six seconds, 16 kHz, mono, 16-Bit PCM. Deactivation of a trigger does not delete its recording. Only transfer recordings for which you have a share.</p>
+<h2>Public register</h2>
+<p>A group can run its own directory without user accounts. Start <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Online/Verzeichnis.py">Verzeichnis.py</a> with Python 3.11 or newer. By default, the service is only accessible on your own PC.</p>
+<pre><code class="language-powershell">python Online/Verzeichnis.py --bind 0.0.0.0
+</code></pre>
+<p>The service uses UDP-Port <code>47934</code>. Only if you want external accessibility, provide the service via the appropriate server IP and your own network management. In the game, every PC under <strong>F5 → D → R</strong> The ones that were copied before IPv4 the list. The host gives his room under <strong>F5 → L → P</strong> Free and confirmed over <strong>D → U</strong> the additional publication. The display expires a few seconds after the last update.</p>
+<p>In the browser <strong>F5 → L</strong> shows the five-digit <strong>Short code</strong> A published room. Copy the short code and press in the browser <strong>K</strong>, to select the entry. Compare the duplicate codes also the IP. The short code is public. It does not replace fingerprint verification or an additional password.</p>
+<p>The list shall be kept up to 32 Entries with a source IP, short code, mode, arena, number of free places and password status. UDP-Advertisements are unauthenticated. Therefore, check the fingerprint before joining via an independent channel. The directory provides spatial addresses. For the actual connection, the host must be reachable. The Private Relay-Bridge further down is intended for connections without direct accessibility.</p>
+<h2>Dedicated game server under Windows and Linux</h2>
+<p>With <code>python Online/Serververwaltung.py</code> Open the local server management Python and Tk. Choose Mode, Arena and AI based on their names. <strong>Start</strong> At first, only binds to your own PC. For LAN games you wear the local IPv4 of the network card. Only pass the invitation privately. From the player list you can mute or disconnect a single place. The changes are valid until the end of this connection. Permanent moderation, password protection and seasonal classification are set up via the command line.</p>
+<p>The optional servers are running with Python 3.11 or later, the command line program OpenSSL and the appropriate native x64-Corner of the game. The server programs do not open game windows. On Windows is called the core <code>Online/EPostServer.dll</code>, below Linux <code>Online/libepostserver.so</code>. The simulation uses the same combat and mode code as the game. The Linux Library required in package x86-64 and glibc 2.38. It was tested with Ubuntu 24.04.1 under WSL. From the full source code you can use the core on the respective target system with a C++20-capable of building GCC itself. Use the first command only for your own build. With the appropriate library supplied, the second command is sufficient.</p>
+<pre><code class="language-powershell">python Online/Serverbau.py
+python Online/Server.py --minimum 2 --wartezeit 12 --bereit
+</code></pre>
+<p>On Linux reads Python-Command frequently <code>python3</code>. The first start is locally accessible. The program generates a temporary certificate and writes the private invitation in <code>Einladung.txt</code>. It does not overwrite an existing invitation and removes its file when it is quit regularly. Only pass this file to participants and delete any copies left behind after playing. The certificate is valid for seven days. Start a new room for longer use.</p>
+<p>For a group in the LAN, for example, you can choose a specific IP assigned to this server. Use your own IPv4 and a locally protected password file.</p>
+<pre><code class="language-powershell">python Online/Server.py --bind 192.168.10.25 --lan --passwort Raum.txt --modus 2 --arena 7 --teams BAB --gruppen 121 --tribuene
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameters</th>
+<th>Significance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--bind</code>, <code>--adresse</code></td>
+<td>Local connectivity address and optionally different reachable IPv4 in the invitation. In case of <code>0.0.0.0</code> The destination address is required.</td>
+</tr>
+<tr>
+<td><code>--minimum</code>, <code>--wartezeit</code>, <code>--bereit</code></td>
+<td>One to three active guests in the classic room or up to eight with <code>--acht</code>, 2 to 120 Seconds of waiting and on request readiness of all players.</td>
+</tr>
+<tr>
+<td><code>--modus</code>, <code>--arena</code>, <code>--ki</code></td>
+<td>Mode of 0 to 99, Arena of 0 to 99 and AI level of 0 to 19.</td>
+</tr>
+<tr>
+<td><code>--leben</code>, <code>--sekunden</code></td>
+<td>1 to 9 life and 30 to 180 Seconds, as far as the mode uses these rules.</td>
+</tr>
+<tr>
+<td><code>--teams</code>, <code>--gruppen</code></td>
+<td>data for P2 to P4 or with <code>--acht</code> for P1 to P8. A, B or minus for the team and 0 to 3 for the group. 0 does not mean a group.</td>
+</tr>
+<tr>
+<td><code>--lan</code>, <code>--verzeichnis</code></td>
+<td>Optional local display or publication at the specified IPv4. Publicly listed rooms allow joining without a private room code. A configured password is still required.</td>
+</tr>
+<tr>
+<td><code>--region</code></td>
+<td>Characteristic number of 0 to 6. 0 stands for all, 1 for Europe, 2 for North America, 3 for South America, 4 for Asia, 5 for Oceania and 6 for Africa.</td>
+</tr>
+<tr>
+<td><code>--turnier</code></td>
+<td>Start a company cup with 4, 8, 16, 32 or 64 Places.</td>
+</tr>
+<tr>
+<td><code>--nachruecken</code></td>
+<td>Fill up free places with AI and allow for advancement during a round in regular play.</td>
+</tr>
+<tr>
+<td><code>--rangliste</code>, <code>--saison</code></td>
+<td>Path to the scoring file and optional season name from up to 20 ASCII letters, numbers, minus or underscore.</td>
+</tr>
+<tr>
+<td><code>--acht</code></td>
+<td>Activates the game network with eight simultaneous seats for mode 0, 1, 2, 3, 46, 49, 60 or 79.</td>
+</tr>
+<tr>
+<td><code>--zuschauer</code></td>
+<td>Number of spectator seats of 0 to 24. Standard is 24.</td>
+</tr>
+<tr>
+<td><code>--moderation</code></td>
+<td>Path to a UTF-8- File with the current locks and mute circuits.</td>
+</tr>
+<tr>
+<td><code>--tribuene</code></td>
+<td>Allows the separate voice channel for up to 24 Spectators.</td>
+</tr>
+<tr>
+<td><code>--einladung</code>, <code>--passwort</code></td>
+<td>Own destination path for the invitation and optionally a file with the additional password.</td>
+</tr>
+</tbody>
+</table>
+<p>In the classic mode of the dedicated server, the AI P1 takes over. The guest PCs use P2 to P4. The server starts after the conditions have been reached, takes over the coordinated arena if it is clearly selected and opens the shift plan again after the result. The company cup uses the automatic tournament plan. The server does not have a local profile board or player interface. There is no provision for a host change.</p>
+<p>With <code>python Online/Servertest.py</code> check the modes, the directory, TLS, Password protection and reconnection. On Windows You can also add <code>--spiel .\EPostChaos.exe</code> specify to connect the game client to the dedicated server.</p>
+<h3>Tournament and season as operator</h3>
+<p>An example of a local test with an eight-tournament tree, readiness and own season is</p>
+<pre><code class="language-powershell">python Online/Server.py --turnier 8 --minimum 2 --bereit --rangliste Wertung.json --saison Winter-2026 --region 1
+</code></pre>
+<p>The tournament plan is used 4, 8, 16, 32 or 64 Participants, the duels take place one after the other. The tournament schedule and the simultaneous big fight are separate operating modes.</p>
+<p>For a team battle with eight active PCs and separate stands, you can start this server. He is waiting for all eight confirmations with <strong>A</strong> on <strong>F5 → D → V</strong>.</p>
+<pre><code class="language-powershell">python Online/Server.py --acht --modus 2 --minimum 8 --bereit --teams ABABABAB --zuschauer 24 --tribuene
+</code></pre>
+<p>For moderation, you can create a local file and with <code>--moderation Moderation.txt</code> Indicate the name. A line like <code>mute 192.168.10.17</code> Stops the sending of the voice. <code>ban 192.168.10.19</code> separates all compounds of the indicated IPv4 block the new registration. Comments start with <code>#</code>. The running server reads changes every two seconds. Remove a rule from the file to remove it. In the event of invalid changes, the last valid rules continue to apply. About a common Relay or a shared Internet access can have several people the same IP.</p>
+<p>The ranking server requires write rights for the selected local data directory. On the first start, it places a random key next to the file with the ending <code>.key</code> an. Protect data and keys from third-party access and secure them together. Use a ranking file only with a single running instance. If the data is changed or the wrong key is changed, the server stops. In this case, restore both files from the same trusted backup. A new season starts with a different name <code>--saison</code>. If no name is specified, the server uses year and month at launch.</p>
+<p>Passwords, access files, player invitations, rankings and keys belong in their own private data directory outside the source code and game packages. The rating file contains profile names and derived game recognitions. An earlier, intrinsically valid security stand can be re-installed by an operator. Integrity protection does not prevent such resets.</p>
+<h2>Optional Relay For private groups</h2>
+<p>The <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Online/Relay.py">Mediation</a> is a separately launched Python-Program. It needs Python 3.11 or newer with TLS 1.3 No additional packages. There is no central service. A group member operates for <strong>A room</strong> A server with valid TLS-Certificate and private key. The host PC and the guest PCs connect to it from there. The game connection with the fingerprint of the host is maintained in the tunnel.</p>
+<ol>
+<li>
+<p>Create new accesses on the server in a protected directory and start the service. The connective address must match the server. Allowing the in-depth TCP on port <code>47933</code> Only for your group. Without <code>--bind</code> Listen to the program exclusively locally.</p>
+<pre><code class="language-powershell">python Online/Relay.py zugang Raum
+python Online/Relay.py dienst Raum fullchain.pem privkey.pem --bind 0.0.0.0
+</code></pre>
+</li>
+<li>
+<p>Confidentially submit the host only <code>Host.txt</code>, Only the guests <code>Gast.txt</code>. The private certificate key remains on the server. Use the server name that matches the certificate instead of <code>relay.example.org</code>. With a private certification body, you can also <code>--ca ca.pem</code> an.</p>
+</li>
+<li>
+<p>The host starts his bridge and opens in the game with <strong>F5 → H</strong> A private room. <strong>K</strong> copies a special invitation with a goal <code>127.0.0.1</code> and the fingerprint of the host. Share it with guests only.</p>
+<pre><code class="language-powershell">python Online/Relay.py host relay.example.org Host.txt
+</code></pre>
+</li>
+<li>
+<p>On every guest PC must TCP-Port <code>47931</code> locally free. Start the guest bridge, let it run and join in the game <strong>F5 → Strg + V → Enter</strong> on the Relay-Invitation to.</p>
+<pre><code class="language-powershell">python Online/Relay.py gast relay.example.org Gast.txt
+</code></pre>
+</li>
+<li>
+<p>After the round you will finish the bridges and the service with <strong>Strg + C</strong>. Keep the access files outside of source code, cloud folders and release packages. Start a new service for a new group with fresh access files. If a compromised file is present, the service will terminate immediately.</p>
+</li>
+</ol>
+<p>The switching couples to a maximum 31 Guest connections to the host’s local game. The operator sees network addresses, time and data volume. At the host, all mediated guests appear under the same local address. An IP lock can therefore separate everyone via this bridge. The LAN search is not forwarded.</p>
+<p>For local testing on a development PC with OpenSSL and Python serves as a <code>python Online/Relaytest.py</code>. With <code>--spiel .\EPostChaos.exe</code> In addition, integrated game processes run over the bridge. Only loopback addresses are used.</p>
+</article>
+<a href="../../developer.html?lang=en-GB#d4">← Developer guide</a></main></body></html>

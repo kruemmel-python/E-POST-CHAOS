@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-GB" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KR Combat Laboratory · 1.7.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=en-GB">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=en-GB#d4">← Developer guide</a><a href="../../index.html?lang=en-GB">Game guide</a></nav>
+<select id="lang" aria-label="Language"><option value="de-DE" >Deutsch</option><option value="en-GB" selected>English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>English (UK) · Machine translation · <a href="../Dokumentation-Kampf170.md.html" lang="de">Deutsch</a></small><article><h1>KR Combat Laboratory · 1.7.0</h1>
+<p>Opening in the local shift plan <strong>J</strong> Or go to the combat lab on Wednesday. Choose a line with the top and bottom. Left and right change the value, Enter triggers the action. With the mouse, you change a value over the arrows. Esc Return.</p>
+<h2>Styles for P1 to P4</h2>
+<p>During this session, the selection is valid for each seat for local classic duels, time fights, teams and training. Figure and arena apply even after leaving the shift plan. The laboratory temporarily changes to modern techniques and then restores your rules. Net players, tournaments, tutorial and big fight keep their previous rules.</p>
+<table>
+<thead>
+<tr>
+<th>Style</th>
+<th>Starch</th>
+<th>Price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Classical</td>
+<td>Previous Timing and Unchanged AI</td>
+<td>No style bonuses</td>
+</tr>
+<tr>
+<td>Offensive</td>
+<td>The simple strike takes two steps earlier. Recovery is up to three steps shorter. Air strikes and connection in the air can begin earlier. AI uses recovery gaps.</td>
+<td>20 instead 16 Sign load per hit, 23 instead 19 Per roll</td>
+</tr>
+<tr>
+<td>Tactical</td>
+<td>More air control and edge range, one step more perfect dodge, stronger backward throw from the handle. AI prioritizes defense and counterattack.</td>
+<td>Two Steps Longer Recovery for Standard Strike and Directed Air Attacks</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Practice backward throwing.</strong> Start with modern techniques. Go towards the opponent and press block and stroke with direction. Hold the shot to the handle, then change direction and release the shot. A short standing throw without a held handle does not trigger the bonus.</p>
+<p><strong>Read hits.</strong> The directional lines in offensive or tactical style follow the recoil. The optional extended slow motion picks up on a particularly powerful hit on the last life 100 Percent of stress. Whether the hit actually to the knockout. Leads, stays open. With reduced movement, both effects are eliminated.</p>
+<h2>Laboratory training</h2>
+<p>The first place uses the selected control or, if the device is missing, keyboard 1. Second place stands still, blocks, beats periodically or uses the game AI. You can replay the same situation without career booking and AI training.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>Hide or hide hit zones. The yellow line shows the range of the standard beat, the small square the reference point on the foot. Red surfaces show close-up attacks, yellow rectangles projectiles. Mask, protection and teams can prevent hits.</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Pause or further</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>Perform and stop a simulation step</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>Speed in steps of ten between 10 and 100 Changes in percentage</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>Recognize the current situation in the memory</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>Recover the situation, start with the start. When left, the memory point expires.</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>Back to the Style Choice</td>
+</tr>
+</tbody>
+</table>
+<p>The fields show the last stress increase, the hit recoil speed in pixels per second, recovery (CD), hit protection (INV) and stunning (C)STUN) in game steps. The history on the left contains the most recent active commands with the number of the step. J, H, S, B and + stand for jump, stroke, special, block and loading. The actual key assignment still applies.</p>
+<h2>AI comparison</h2>
+<p>Choose the arena, the styles for the two opponents, a pair, P1 against all or all pairs as well as 1 to 10 Starting values. <strong>Measuring</strong> starts your own process with low priority. A run with all pairs includes 9.900 Duels per starting value on the selected arena. Each starting value is repeated with reversed places. Style A remains with figure A. There is a life for each duel, difficulty 2 (internal value), no objects, random events or hazards. End of maximum 18.000 Calling the simulation. The process continues even after the laboratory is closed.</p>
+<p><strong>Opening of the report</strong> opens the latest results folder in the profile under CombatLab. In Duelle.csv and Duelle.json The winner is the winner of A (A)0), B (1), a draw (-)1) or an unfinished fight (-2). The role and arena numbers begin at 1. side is the starting place from A 0. Matrix.html offline shows the point quota from the line’s point of view. A draw counts half. Unfinished battles are marked and removed from the quota. Through the file dialog you can JSON Select file of another build. The difference in percentage points appears only in the same order for complete, identically configured runs.</p>
+<h2>Reproduction</h2>
+<p>Labor/Kampflabor170.cpp will be as Handbuch/illustrate.cpp with the produced KR headers, Rust Library and the SDL- and Windows Libraries built. Start in a separate test folder with the runtime DLLs. The test generates two control images and starts four measurement duels from within the own process. He checks, among other things, the 100 Figures in three styles, beat time, reappearance, single image, slow motion, state retrieval and a re-simulated trajectory. Physical controllers are not used.</p>
+<h3>Measured status</h3>
+<p>Im Windows Passed the test 2.419 Tests. In the management ran with starting value 1 and classic style all 4.950 pairs on both sides. From 9.900 Duels ended 4.715 with victory of the lower figure number, 5.182 with victory of the higher and 3 Undecided. No time-off. CSV and JSON They match for each line. Two separate runs of the isolated and integrated combat core resulted in Duelle.csv each SHA-256 4f80275a581695bb13c70af904935d66c22c915ffd478ddd5bdfc6223182fed0. This sample covers an arena and a starting value.</p>
+</article>
+<a href="../../developer.html?lang=en-GB#d4">← Developer guide</a></main></body></html>

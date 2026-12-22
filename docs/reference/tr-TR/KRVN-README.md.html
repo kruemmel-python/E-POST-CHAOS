@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="tr-TR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KR Virtual Network 2.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=tr-TR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a><a href="../../index.html?lang=tr-TR">Oyun kılavuzu</a></nav>
+<select id="lang" aria-label="Dil"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" selected>Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Türkçe · Makine çevirisi · <a href="../KRVN-README.md.html" lang="de">Deutsch</a></small><article><h1>KR Virtual Network 2.0</h1>
+<p>KRVN Geçerli bağlantılar aracılığıyla kendi işlenmiş bir bağlantı ile uygulamaları birbirine bağlar Broker. Version Version 2.0 Özel daveti ile birlikte takviye edin <a href="KRVN-docs-Verzeichnis.md.html">Public fields, kısa kod ve ev sahibi değişim</a>. Peer a 1 Ev sahibi. Kalan kimlikler mevcut odada geçerlidir. Kimse yaratılmayacak Windows-network adaptörü veya rotalar.</p>
+<h2>Bina bağımsız olarak bağımsız olarak inşa etmek</h2>
+<p>Bunu sağlamak PowerShell 7, Tamam Windows- KR 4.3.2 Ayrıca Rust- ve Zig-Toolchain de Go 1.27. Testler ek olarak yapılacaktır Python 3, OpenSSL Ve için Linux- Ubuntu&#x27;dan başlayın x64. Orada olmayacak Go-Üçüncü taraf modülleri indirilmiştir.</p>
+<pre><code class="language-powershell">$KR = 'H:/KR-Compiler/release-stage-v4.3.2/KR-Compiler-Windows-x64-v4.3.2'
+./scripts/Build.ps1 -KR $KR -Out H:/KRVN_Work/Windows
+./scripts/Build.ps1 -KR $KR -Out H:/KRVN_Work/Ubuntu -Linux
+python tests/abi.py H:/KRVN_Work/Windows/KRVN.dll
+python tests/smoke.py H:/KRVN_Work/Windows
+go test -count=1 -parallel 4 -timeout 8m ./udp ./transport
+</code></pre>
+<p>Yapı iki ayrı ayrı yaratır KR-İş rehberi altında broker ve örneklerden projeler -Work. Teklifler main.kr.in Onlar orada olduğu gibi main.kr Sağda bulundu. Bu yüzden recursive KR- ebeveyn oyununda başka bir giriş noktası arama. The The KR-CLI Prodüksiyon Prodüksiyon Prodüksiyon C++20 with with Rust-Border Testi ve Yerli Python-AOT politikası. broker çekirdeği ve ağ müşterisidir Go Aynı süreçte kütüphaneler. Windows EXE&#x27;nin yanındaki ilgili DLL&#x27;yi gerektirir. Onda Linux .so dosyaları, eklenebilir dosyalara bir sonraki aittir. Unpacking sonra, gerekli chmod +x KrvnBroker KrvnExample idam.</p>
+<h2>Hızlı test</h2>
+<p>Im KRVN- Kaynak klasörü altında Linux <code>sh scripts/Linux.sh /pfad/zum/bin --selftest</code> idam. Sınav, yerel geçici bir sertifika ile gerçek süreçler başlar. Host ve misafir yol başına gönderir 16 MiB Her iki yönde. Davet anonim süreç hatlarıyla geçti. Test dış hizmetler gerektirmez.</p>
+<p>Manually başlar <code>KrvnExample host broker.example.org:47935 - tcp</code> Ev sahibi. Konsolda bir kez özel daveti sorun. Karşılık <code>KrvnExample guest broker.example.org:47935 - tcp</code> Daveti standart giriş aracılığıyla ele alın. Örnek adı kendi kendi ile değiştirin Broker. Bunun yerine - PEM güven çapası mümkündür. Örnek sadece testleri kontrol eder ve bağımsız uygulama kimliği yoktur. Güvenilir bir kanal aracılığıyla davetler paylaşın.</p>
+<ul>
+<li><a href="KRVN-docs-Broker.md.html">Operasyon ve sertifikalar</a></li>
+<li><a href="KRVN-docs-Transport.md.html">Uzay protokolü ve güvenlik sınırları</a></li>
+<li><a href="KRVN-docs-UDP.md.html">Doğrudan Doğrudan UDP- Bağlantılar ve Relay</a></li>
+<li><a href="KRVN-docs-API.md.html">C-ABI ve entegrasyon</a></li>
+<li><a href="KRVN-docs-Bestand.md.html">İlk test projesinin başlangıç noktası</a></li>
+</ul>
+<p>Mevcut kanıt yerel test ortamı için geçerlidir. Ön set kamu hizmeti yoktur ve üçüncü taraf ağ operatörlerinin bağlantılara izin vereceğini garanti yoktur.</p>
+</article>
+<a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a></main></body></html>

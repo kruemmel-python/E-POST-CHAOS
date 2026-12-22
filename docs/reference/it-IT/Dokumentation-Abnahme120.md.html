@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="it-IT" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prova di accettazione E-POST CHAOS 1.2.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=it-IT">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=it-IT#d4">← Guida allo sviluppo</a><a href="../../index.html?lang=it-IT">Manuale di gioco</a></nav>
+<select id="lang" aria-label="Lingua"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" selected>Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Italiano · Traduzione automatica · <a href="../Dokumentation-Abnahme120.md.html" lang="de">Deutsch</a></small><article><p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/README.md">Torna al progetto</a> · <a href="Labor-README.md.html">Suite di prova</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse120">Dati di misurazione</a></p>
+<h1>Prova di accettazione E-POST CHAOS 1.2.0</h1>
+<p>Am 19. Dicembre 2026 su Windows x64 con il KR Compiler IDE 4.3.2, SDL3 e i moduli di gioco nativi testati. La corsa di quattro ore è stata omessa su richiesta. Tutti i test hanno usato le proprie directory e i profili di prova.</p>
+<h2>Test tecnici</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Risultato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KR- Build</td>
+<td>514 Esami di successo in finale Windows- Build. Il Separato C++20-Syntax test con <code>-Wall -Wextra -Werror</code> C&#x27;era anche.</td>
+</tr>
+<tr>
+<td>Profili, controlli e ripetizione</td>
+<td>192 Test positivi con 0.9.0 Profilo di prova, compreso 60 Musica, AVI, cornice singola e presentazione ultra-wide. 140 test di successo con 1.0.0-Data.</td>
+</tr>
+<tr>
+<td><a href="Dokumentation-Studio120.md.html">Studio</a></td>
+<td>735 Test con i file di test 1.1.0. Compresi i più alti nuovi ID, copia di sicurezza, dati alterati, livelli di talento, sei livelli, esportazione e riimportazione, un ritorno scartato, 20 Una stagione di otto e una stagione 127 Giochi.</td>
+</tr>
+<tr>
+<td><a href="Dokumentation-Modi120.md.html">Campagne e modalità</a></td>
+<td>25 Capitolo con cambiamento cast. 516 criteri, 48 azioni mirate; e 393 Test della nuova superficie. I programmi di superficie precedenti erano con 522 e 238 Test. Il 615 Combinazioni di 15 Nuove modalità con tutti 41 Arenas ha raggiunto un accordo valido.</td>
+</tr>
+<tr>
+<td>Arena e evento</td>
+<td>41 × 150 combinazioni, 3.298.792 Chiamate, niente errori.</td>
+</tr>
+<tr>
+<td>Caos con oggetti</td>
+<td>92.496 Duelli e una ripetizione simile a byte. 1.128 coppie, ciascuna in entrambe le sequenze di posti a sedere per arena, oltre 15 rotazione delle fasi di intelligenza artificiale. 46.267 Vince su P1, 46.153 su P2 e 76 Disegnato. Median 1.804 Cornici. Tutti 150 Si sono verificati tipi di eventi.</td>
+</tr>
+<tr>
+<td><a href="Dokumentation-Figuren120.md.html">Figure</a></td>
+<td>2.509 Test estesi, due righe di ciascuna 1.336 prove; 375 prove di stratificazione; 1.660 esami di studio; e 960 rappresentazioni visivamente diverse.</td>
+</tr>
+<tr>
+<td><a href="Dokumentation-Netzabnahme120.md.html">Rete e lingua</a></td>
+<td>Quattro e otto camere, takeover dopo la disconnessione, AI sostituto, follow-up, quattro luoghi di annuncio locali e 48 Scene di rigioco più vecchie. E poi.. 11.975 immagini di gioco generate in modo nativo e tutte 150 ID eventi controllati separatamente.</td>
+</tr>
+<tr>
+<td>Server</td>
+<td>I core server corretti per Windows e Linux Sotto la WSL, erano ciascuno 44 modalità; 41 fasi; TLS-Risume, posizione mondiale, albero torneo e classificazione stagione testata. Gli otto campi di battaglia simultanei funzionano su un PC giocatore.</td>
+</tr>
+</tbody>
+</table>
+<h2>Comportamento dell&#x27;intelligenza</h2>
+<p>Il <a href="Dokumentation-Figuren120.md.html">Esame bilanciato</a> Esso comprende 203.040 Doppio rapporto 48 Figure e 15 livelli di intelligenza artificiale, e 7.200 raffronti diretti tra Rita e Torsten. Tutti erano entro il limite di tempo. 360 I lotti ri-simulati mirati con risultati modificati rispetto al run preliminare sono stati riproducibili.</p>
+<p>Rita Vincere 3.586 molti; Torsten 3.581. 33 Si sono finiti in una cravatta. In questa serie di misurazioni, nessun svantaggio generale per Rita prove. Il tirocinante ha Rita Un vantaggio statisticamente riconoscibile. Le proporzioni totali di tutti i rulli variano da 42,36 % per Sabine a 57,94 % per Marcel. La più grande durata su singoli passaggi mostra Alex con 28,55 % su apprendisti e 64,89 % sulla leggenda. Questi risultati descrivono l&#x27;IA nelle condizioni specificate. Dicono poco su come la gente usa i caratteri.</p>
+<h2>Tasso d&#x27;orario</h2>
+<p>Tre serie di misura, ciascuna delle quali 2.160 Immagini di cui 780 senza carico vocale, 780 con carico vocale e 600 in ripetizione. VSYN 1 È rimasto attivo fino all&#x27;ultima foto. Il tempo attivo include la simulazione, il disegno e la chiamata di presentazione. La distanza completa contiene input aggiuntivi e in attesa del tempo programmato.</p>
+<table>
+<thead>
+<tr>
+<th>Valore di misura</th>
+<th style="text-align:right">Via libera 1</th>
+<th style="text-align:right">Via libera 2</th>
+<th style="text-align:right">Via libera 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tempo attivo P99 In ms</td>
+<td style="text-align:right">12,498</td>
+<td style="text-align:right">9,570</td>
+<td style="text-align:right">11,126</td>
+</tr>
+<tr>
+<td>Tempo massimo attivo in ms</td>
+<td style="text-align:right">23,047</td>
+<td style="text-align:right">16,886</td>
+<td style="text-align:right">17,177</td>
+</tr>
+<tr>
+<td>Ore attive 1000/60 - Si&#x27;</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>Spaziatura completa dell&#x27;immagine P99 In ms</td>
+<td style="text-align:right">19,902</td>
+<td style="text-align:right">17,112</td>
+<td style="text-align:right">18,021</td>
+</tr>
+<tr>
+<td>Resi al secondo</td>
+<td style="text-align:right">59,957</td>
+<td style="text-align:right">60,009</td>
+<td style="text-align:right">60,003</td>
+</tr>
+</tbody>
+</table>
+<p>È 99. Percentuale di tempo attivo era sotto il 16,67 - Signora. Sette di 6.480 Le immagini singole hanno superato la soglia. La panca di prova misura la chiamata del software e non può confermare la latenza reale sul monitor. Per le misurazioni, il programma pratico è passato dal progetto sorgente con una finestra nascosta. Durante le misurazioni, ulteriori lavori locali erano attivi.</p>
+<h2>Errori e verifiche</h2>
+<ul>
+<li>Cinque duelli AI sul palco 34 e 36 Il limite di tempo è stato raggiunto. Una protezione più breve invece che una guarigione ripetuta e un ripieno più raro hanno eliminato questi casi. Il confronto completo è stato effettuato nuovamente dopo gli ultimi aggiustamenti di combattimento.</li>
+<li>Pacchetto Pong si è concluso prima in tutto 41 Le arene sono indecise. Dopo la correzione dell&#x27;IA, c&#x27;era un follow-up mirato 38 Decisioni. Nel turno di notte zombie, dopo aver eliminato gli avversari bloccanti, l&#x27;IA ha raggiunto il risveglio nel tempo. I test di modalità più vecchi sono stati ri-run.</li>
+<li>L&#x27;ospite sostitutivo ha riferito il posto sbagliato dopo un cambiamento. Entrambe le dimensioni delle camere sono state registrate dopo la riparazione con i processi di gioco in corso e un TCP- Cancellazione controllata.</li>
+<li>Il primo test della scuola di padrone si aspettava immediatamente l&#x27;energia del ramo completamente sviluppato. La panca di prova ora controlla il primo punto con cinque e l&#x27;estensione completa con 50 unità separatamente.</li>
+<li>Al primo controllo del pacchetto, la traccia di confronto era più vecchia dell&#x27;ultima modifica per gli input di combattimento. La panca di prova è stata ricostruita dalle sorgenti di gioco e la serie completa di duello ripetuta. La pista indipendente ha SHA-256 <code>7f9ca68ab1aee2f8858a4e788fd1ee802d935f2afcd65271d29d9200599228d5</code>.</li>
+</ul>
+<h2>Limiti di prova</h2>
+<p>Il test vocale utilizza segnali sintetici e dispositivi virtuali. La configurazione della rete era locale, compresi i profili di latenza simulati. In caso di 150 ms RTT e carico vocale P95 nel primo esperimento 226,21 ms e nella prova aggiuntiva 154,01 - Signora. Entrambi i risultati sono contenuti nei dati di misura. Non c&#x27;era alcun gioco internet esterno, nessuna accettazione acustica con cuffie reali e nessun controllo del controller fisico. I testi inglesi sono stati traslati in modo automatico e parzialmente revisionati. Nel caso di testi compositi, i frammenti tedeschi possono rimanere.</p>
+<h2>Test di accettazione del Windows Pacchetti</h2>
+<p>La ZIP deve contenere 33 file singolarmente rispetto alla directory di output. I test includevano l&#x27;installazione ripetuta in una cartella utente separata, la modalità di verifica della finestra di dialogo di installazione e la disinstallazione con un file deliberatamente modificato e il suo documento di prova. Entrambi erano conservati. Il collegamento interattivo nel menu Start reale è stato omesso.</p>
+<p>Nella directory non imballata, sono scappati 514 Prova di gioco, avvio finestra, pausa, ritorno e regolare smettere con uno sul Windows Le directory di sistema hanno ristretto il percorso di ricerca. Anche il test di rete, compreso il cambiamento continuo con quattro e otto posti, è passato. Il 240 Risposte da TLS Sono stati testati test e la traccia di simulazione simile a byte.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EPostChaos-1.2.0-Windows-x64.zip</code></td>
+<td><code>30062dcde95988264d76a2e44930f1f3cf635df938892f17065389a7a8bf688f</code></td>
+</tr>
+<tr>
+<td><code>Spielanleitung.pdf</code></td>
+<td><code>a1e1981f16c42f096b62f9290d9e7b530a841e250cd8f3bbb8761d8ed7872c67</code></td>
+</tr>
+<tr>
+<td><code>EPostChaos.exe</code></td>
+<td><code>6b3b44f560ec788e87fcf379c708ebb1d4136741668059274ef85b0def3a442c</code></td>
+</tr>
+</tbody>
+</table>
+</article>
+<a href="../../developer.html?lang=it-IT#d4">← Guida allo sviluppo</a></main></body></html>

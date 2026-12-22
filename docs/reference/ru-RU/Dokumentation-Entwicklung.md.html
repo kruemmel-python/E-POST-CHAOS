@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ru-RU" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS Развитие · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ru-RU">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ru-RU#d4">← Руководство разработчика</a><a href="../../index.html?lang=ru-RU">Руководство по игре</a></nav>
+<select id="lang" aria-label="Язык"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" selected>Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Русский · Машинный перевод · <a href="../Dokumentation-Entwicklung.md.html" lang="de">Deutsch</a></small><article><p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/README.md">← Назад к E-POST CHAOS</a> · <a href="Dokumentation-Mehrspieler.md.html">Мультиплеер и голосовой чат</a></p>
+<h1>E-POST CHAOS Развитие</h1>
+<p>Проект объединяет KR Единый язык, C++20 и Rust. The KR Compiler IDE Создает языковой мост во время строительства. SDL3 Он выполняет презентацию, ввод и аудио. Целевая система является Windows x64.</p>
+<h2>Предпосылки</h2>
+<ul>
+<li><a href="https://github.com/kruemmel-python/KR-Compiler-IDE">KR Compiler IDE</a> для Windows. Для версии 1.6.0 И это произошло Windows- Пакет 4.3.2 для использования.</li>
+<li>Полная инструментальная цепочка с JDK, Груз, C++20-Компилятор и SDL3. Строительный скрипт ждет подпапки <code>dist</code>, <code>runtime</code> и <code>toolchain</code> в KR- каталог установки.</li>
+<li>Для <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/TLS.ps1">TLS.ps1</a> то MSYS2-MinGW64-ГКК с OpenSSL 3.6 Статические библиотеки. Стандартный путь C:/msys64/mingw64, способным быть переписанным с <code>-OpenSSL</code>. Портативный DLL содержит OpenSSL Он нужен только для онлайн-игр. Перед началом IDE, когда PowerShell сценарий Bauen.ps1 казнить.</li>
+<li>The Windows-Взаимодействие с текстом и Segoe UI. Для изготовления руководства дополнительно Консолас, Python 3, ReportLab и PYPDF.</li>
+</ul>
+<p>Персонажи, арены, музыка и эффекты создаются в программном коде. Комментарии - это чистый текст на экране. Используйте свои собственные записи, музыку и чат SDL. Необязательное локальное распознавание голоса обрабатывает входные данные. Python Это необходимо для создания PDF и автоматизированной оценки в лаборатории.</p>
+<h2>Windows-Строительство</h2>
+<h3>В IDE</h3>
+<p>Откройте папку проекта с <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/EPostChaos.krproject">EPostChaos.krproject</a>. Точка входа должна быть <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/main.kr">main.kr</a>. Выбрать <strong>Windows x64</strong> И начать строительство. Сгенерированные EXE и <code>SDL3.dll</code> Впоследствии они были помещены в <code>KR_BUILD</code>.</p>
+<h3>С PowerShell</h3>
+<p>Запускайте команды в багажнике проекта. Приведите примерный путь к своему KR-Установка включена. Закройте игровой экземпляр, запущенный там перед новой сборкой.</p>
+<pre><code class="language-powershell">$KR = 'C:\Tools\KR-Compiler-Windows-x64-v4.3.2'
+.\Bauen.ps1 -KR $KR -Test
+</code></pre>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Bauen.ps1">Bauen.ps1</a> Звони мне KR-Компилятор и ведет с <code>-Test</code> Проверка игры. Параметр <code>-KR</code> Перезаписывает локальный путь по умолчанию сценария. Игровая версия создается в папке <code>EPostChaos-1.6.0</code>. Сценарий также копирует файлы EXE и время выполнения в корень проекта.</p>
+<table>
+<thead>
+<tr>
+<th>В файле Windows- Пакет</th>
+<th>Цель</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EPostChaos.exe</code></td>
+<td>Начало игры</td>
+</tr>
+<tr>
+<td><code>EPostTatarus.dll</code></td>
+<td>Моделирование организмов для рабочей силы</td>
+</tr>
+<tr>
+<td><code>TATARUS-Quellen.zip</code></td>
+<td>Полные источники интегрированного модуля и лицензии</td>
+</tr>
+<tr>
+<td><code>assets/Orchester.epc</code> и <code>Orchester.json</code></td>
+<td>Местный музыкальный банк и список литературы</td>
+</tr>
+<tr>
+<td><code>SDL3.dll</code></td>
+<td>SDL- Библиотека времени</td>
+</tr>
+<tr>
+<td><code>libiconv-2.dll</code></td>
+<td>Конверсия набора символов для SDL3</td>
+</tr>
+<tr>
+<td><code>libiconv-Lizenz.txt</code></td>
+<td>Лицензия GNU libiconv</td>
+</tr>
+<tr>
+<td><code>EPostTLS.dll</code></td>
+<td>TLS для всех сетевых данных</td>
+</tr>
+<tr>
+<td><code>OpenSSL-Lizenz.txt</code></td>
+<td>Лицензия The TLS Строительный блок</td>
+</tr>
+<tr>
+<td><code>SDL3-Lizenz.txt</code></td>
+<td>Лицензионный текст SDL3</td>
+</tr>
+<tr>
+<td><code>Spielanleitung.pdf</code></td>
+<td>Иллюстрированное руководство для F8</td>
+</tr>
+<tr>
+<td><code>Spielanleitung.txt</code></td>
+<td>Текстовая версия</td>
+</tr>
+<tr>
+<td><code>Setup.ps1</code></td>
+<td>Диалог по установке в рамках Windows</td>
+</tr>
+<tr>
+<td><code>Installieren.ps1</code></td>
+<td>Факультативная копия для текущего Windows Пользователи с ярлыком Start Menu</td>
+</tr>
+<tr>
+<td><code>Online/</code></td>
+<td>факультативный Relay, каталог, сервер и соответствующие тесты</td>
+</tr>
+<tr>
+<td><code>Mods/</code></td>
+<td>Пример кампании Night Switch 13</td>
+</tr>
+<tr>
+<td><code>docs/</code></td>
+<td>GitHub Страницы с инструкциями по игре и руководством для разработчиков</td>
+</tr>
+<tr>
+<td><code>Dokumentation/</code></td>
+<td>Заметки о режимах, персонажах, сети и голосовом чате</td>
+</tr>
+</tbody>
+</table>
+<h3>Серверы в полном пакете</h3>
+<p>Параметр <code>-ServerBin</code> из Bauen.ps1 Называет каталог с двумя отдельно собранными библиотеками серверов. Здание EPostServer.dll на Windows и libepostserver.so на Linux с Online/Serverbau.py из того же источника. Подробности находятся в <a href="Dokumentation-Mehrspieler.md.html">многопользовательский</a>. Для нормальной игры, как и для Python Серверные модули все еще необходимы.</p>
+<h2>Испытания</h2>
+<p>С <code>$env:EPOST_PYTHON=&quot;python&quot;</code> и <code>./Labor/Konzern160.ps1</code> Проверьте группу, включающую три роли браузера в своей тестовой папке. The <a href="Dokumentation-Abnahme153.md.html">Тестирование на приемлемость 1.5.3</a> Включает исправления и Windows- Пакет. The <a href="Dokumentation-Abnahme151.md.html">Версия тестового отчета 1.5.1</a> Включает проверку пакетов, измерения сети, время кадра и ограничения тестирования. The <a href="Labor-README.md.html">Тестовый пакет</a> Описывает последовательность повторения.</p>
+<p>После успешной сборки эта команда проверяет прямое сетевое соединение.</p>
+<pre><code class="language-powershell">.\Netztest.ps1
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Тест</th>
+<th>Сфера охвата</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Игровые тесты с <code>-Test</code></td>
+<td>Имитируемый бой, правила, меню, хранилище, кнопки, виртуальные аудиоустройства и геймпад</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Netztest.ps1">Чистый тест</a></td>
+<td>Четыре и восемь комнат <code>127.0.0.1</code>, присоединение, ввод, передача голоса, изменение хоста и замена ИИ</td>
+</tr>
+<tr>
+<td>Испытание окон</td>
+<td>Старт программы, переход в раунд, перерыв, возвращение и финиш</td>
+</tr>
+</tbody>
+</table>
+<p>В папке <code>Tests</code> Содержит игровые экзамены в <code>Testbericht.txt</code>, Результаты сетевого тестирования в <code>Netztest.txt</code> и скриншоты. Следующий тест окна дополняет <code>Fenstertest.png</code> и <code>Audiotest.txt</code>.</p>
+<p>&lt;details&gt;
+&lt;summary&gt;Тест на окна в PowerShell Казнь&lt;/summary&gt;</p>
+<pre><code class="language-powershell">$exe = (Resolve-Path .\EPostChaos.exe).Path
+$tests = New-Item -ItemType Directory -Force -Path .\Tests
+$env:EPOST_WINDOW_TEST = '1'
+try {
+    $prozess = Start-Process -FilePath $exe -WorkingDirectory $tests.FullName -WindowStyle Hidden -Wait -PassThru
+    if ($prozess.ExitCode -ne 0) { throw &quot;Fenstertest fehlgeschlagen ($($prozess.ExitCode))&quot; }
+} finally {
+    Remove-Item Env:EPOST_WINDOW_TEST
+}
+</code></pre>
+<p>&lt;/details&gt;</p>
+<p>Версия 1.3.0 запас 514 Проверки в подразделениях Windows- Построить и переупаковать неупакованный пакет. Также прошли оконный тест и тест локальной сети. Короткие экзамены по карьере задают конкретные условия для победы. Серия измерений в лаборатории полностью воспроизводит приложения. Голосовой тест использует виртуальные устройства и синтетические сигналы. Звук, задержка по нескольким ПК, физические контроллеры и игровой баланс также должны оцениваться в реальных условиях.</p>
+<h2>Структура проекта</h2>
+<table>
+<thead>
+<tr>
+<th>район</th>
+<th>Пункты въезда</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Играть и вводить</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/spiel.hpp">spiel.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/tasten.hpp">tasten.hpp</a></td>
+</tr>
+<tr>
+<td>Борьба и ИИ</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/main.kr">main.kr</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kampf.hpp">kampf.hpp</a></td>
+</tr>
+<tr>
+<td>Правила и цели</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/regeln.hpp">regeln.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/auftraege.hpp">auftraege.hpp</a></td>
+</tr>
+<tr>
+<td>Фигуры и этапы</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/grafik.hpp">grafik.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/figuren.hpp">figuren.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/halle.hpp">halle.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/welten.hpp">welten.hpp</a></td>
+</tr>
+<tr>
+<td>Меню и профили</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/menue.hpp">menue.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/schichtbuch.hpp">schichtbuch.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/ueber.hpp">ueber.hpp</a></td>
+</tr>
+<tr>
+<td>Сеть</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/netz.hpp">netz.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/netzbild.hpp">netzbild.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/online_menue.hpp">online_menue.hpp</a></td>
+</tr>
+<tr>
+<td>Аудио-аудио</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/audiogeraete.hpp">audiogeraete.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/einstellungen.hpp">einstellungen.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/durchsagen.hpp">durchsagen.hpp</a></td>
+</tr>
+<tr>
+<td>Голосовой чат</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/sprache.hpp">sprache.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/sprachaktivierung.hpp">sprachaktivierung.hpp</a></td>
+</tr>
+<tr>
+<td>Испытания</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/test.hpp">test.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/netztest.hpp">netztest.hpp</a></td>
+</tr>
+</tbody>
+</table>
+<h3>Моделирование и сеть</h3>
+<p>Игра рассчитывается 60 Шаги моделирования в секунду. The Rust Функция <code>launch_speed</code> в <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/main.kr">main.kr</a> вычисляет отдачу от стресса, атакует мощность и вес. Для быстрого повторения в памяти остается до восьми секунд снимков. Отдельно студия хранит в местных и самохостинговых играх до 54.000 наборы данных для изображения максимально 30 минута в 30 Изображения в секунду. Перезагрузка и экспорт видео осуществляются локально.</p>
+<p>Хозяин имитирует игровой мир. Гости отправляют вход и получают снимки. Версия 1.6.0 Используемый протокол 14 Сверху TCP- Порт <code>47931</code>. Хост пересылает голоса на другие ПК через то же соединение. Все каналы закончились TLS 1.3 с новым самоподписанным сертификатом на номер и SHA-256- Пиннинг. Хозяин обеспечивает пространственную идентичность. Сеанс не имеет простого текстового режима.</p>
+<h3>Языковая обработка</h3>
+<p>SDL3 обнаруживает моносигнал, содержащий 16 kHz в блоках 20 Мисс. μ-законное кодирование требует 128 kbit/s аудиоданные. Локальная голосовая активация учитывает уровни, фоновый шум и периодичность. Заголовок должен включать 120 МС, включая начало языка. Автоматическая система мостов прорывается от 360 Мисс. Языковые данные не являются частью повторений или файлов профиля.</p>
+<h2>Центр управления в 1.5.1</h2>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kontrollzentrum.hpp">kontrollzentrum.hpp</a> содержит команды, интерфейс, журнал и возврат к предыдущему счету. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kollegen.hpp">kollegen.hpp</a> Планы работы, перерывы и контакты. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/abteilungen.hpp">abteilungen.hpp</a> Нарисуйте станции. Испытания <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/control151.cpp">control151.cpp</a> и <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/organismen150.cpp">organismen150.cpp</a> Проверьте игровой интерфейс и вернитесь к оригиналу в нативном сервисе.</p>
+<h2>TATARUS в 1.5.1</h2>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Bauen.ps1">Bauen.ps1</a> Звонить <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Tatarus/Bauen.ps1">Tatarus/Bauen.ps1</a> Давай. В папке Татарус содержатся все оригинальные источники, используемые для модуля, Game Bridge, лицензии и документированных изменений. Приведенные справочные испытания проводятся с <code>./Tatarus/Bauen.ps1 -Tests</code>. Укажите пустой каталог вывода перед изменением цепочки инструментов.</p>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/leben.hpp">leben.hpp</a> загружает модуль из каталога программы, передает стимулы и принимает измеренные значения через мутекс. The 100 Организмы вычисляются параллельно с четырьмя вычислительными путями. Рендерная нить всегда обрабатывает последнюю полную группу. Изменения профиля ждут текущего хранения. См. также <a href="Dokumentation-Leben150.md.html">Геймплей и защита данных</a>.</p>
+<h2>Расширения в 1.3.0</h2>
+<p>Статус клиента и сервера должен принадлежать одному и тому же исходному статусу. <code>gross.hpp</code> Включает в себя моделирование для восьми мест на ПК-плеере. <code>netzrunde.hpp</code> Синхронизирует дополнительные места и координирует в компании тур. Выделенный сервер остается в обычных режимах и турнирах. <code>fernsehen.hpp</code> Оценить реальные игры, <code>chaosstudio.hpp</code> экспортирует вторую версию формата локального мода. Контроль находится в <a href="Dokumentation-Studio120.md.html">Студийный гид</a> описано.</p>
+<h2>Местные данные</h2>
+<p>Игра помещает следующие файлы в <code>%APPDATA%\KR\EPostChaos</code> Аб.</p>
+<table>
+<thead>
+<tr>
+<th>Файлы</th>
+<th>Контент</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Stempelpass.txt</code></td>
+<td>Значки, записи, карьера и пять мастерских</td>
+</tr>
+<tr>
+<td><code>Tasten.txt</code></td>
+<td>Задание клавиатуры и геймпада</td>
+</tr>
+<tr>
+<td><code>Optionen.txt</code></td>
+<td>Выбор аудио, чувствительность, громкость и варианты игры</td>
+</tr>
+<tr>
+<td><code>Anzeige.txt</code></td>
+<td>Активный профиль, окно, комментарий и графические опции</td>
+</tr>
+<tr>
+<td><code>Ausweis.txt</code></td>
+<td>Карьерные очки и счетчики для газеты, ранжирования и успеха</td>
+</tr>
+<tr>
+<td><code>Stempelpass.txt.Figuren</code></td>
+<td>Местные вариации фигур</td>
+</tr>
+<tr>
+<td><code>Firma.txt</code></td>
+<td>Статистика, карты, заказы, офис, таланты и телевизионный сезон</td>
+</tr>
+<tr>
+<td><code>KI-Training.txt</code></td>
+<td>Факультативный уровень обучения и местная лига</td>
+</tr>
+<tr>
+<td><code>Technik.txt</code></td>
+<td>Отображение, эффекты, язык и добровольная проверка обновлений</td>
+</tr>
+<tr>
+<td><code>Sicherung/1</code> то <code>Sicherung/3</code></td>
+<td>Автоматические предохранители при изменении или запуске профиля</td>
+</tr>
+<tr>
+<td><code>Export</code>, <code>VorImport</code></td>
+<td>Передача профиля вручную с резервным копированием перед восстановлением</td>
+</tr>
+<tr>
+<td><code>Schichtfolge100.txt</code></td>
+<td>Кубок, ночная смена и три истории</td>
+</tr>
+<tr>
+<td><code>Arena.epc</code>, <code>Film-*.epcr</code>, <code>Foto-*.png</code>, <code>Clip-*.avi</code></td>
+<td>Эксплицитно экспортируемые файлы</td>
+</tr>
+</tbody>
+</table>
+<p>Первая ID-карта использует предыдущее место хранения. Остальные три используют подпапки <code>Profil-2</code> то <code>Profil-4</code>. Клавиатура, звук, графика и настройки устройства остаются общими.</p>
+<p>Устройства присваиваются по их названию и, если они имеют одно и то же имя, по заказу. Когда игра впервые успешно сохранена, она берет на себя старые профили EPOST_BOOK_2 и EPOST_BOOK_3 в формате EPOST_BOOK_4. Перед заменой последнего состояния Stempelpass.txt.bak копирует В него также входят файлы персонала. Сохраните папку профиля перед обновлением, если вы хотите вернуться к более старой версии позже. Микрофон никогда не запускается автоматически после зарядки.</p>
+<h2>Восстановить руководство</h2>
+<p>Завершенный <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Spielanleitung.pdf">Руководство по игре</a> находится в стволе проекта. Для нового издания, сначала возглавьте KR- Выстроим. Используйте их для того же PowerShell- Сессия желаемого Python- Переводчик с установленным ReportLab.</p>
+<pre><code class="language-powershell">.\Handbuch\Erstellen.ps1 -KR $KR -Python python
+</code></pre>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/illustrate.cpp">illustrate.cpp</a> визуализирует игровые сцены и данные выборки с SDL3. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/manual.py">manual.py</a> устанавливает 73 Страницы, включая навигацию и закладки. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/Erstellen.ps1">Erstellen.ps1</a> Поставляет PDF под <code>output\pdf</code> и копирует его в корень проекта, а также в существующие папки сборки и версии.</p>
+<h2>Тестирование на прием 0.9.0</h2>
+<p>Все 56 основные цели; и 108 Были достигнуты цели статистической группы. Местный тест включает 2.160 время работы в режиме активного кадра, включая VSync, с максимальным 10,87 Мисс. Полное расстояние между двумя расходами достигло максимума 18,48 Мисс. Балансовая версия не прошла четырехчасовой пробежкой.</p>
+<h3>Rita Результат Torsten</h3>
+<p>Ритаса Вишсалто сейчас достаточно 118 Пиксель широк и имеет больше отдачи. Ключевой вихрь Торстена достаточно 105 Пиксели широкие и продолжают вызывать 19 Точки стресса. Эти значения относятся ко всем цифрам. В следующей таблице показаны победы Риты в дуэлях ИИ на шести этапах в обоих вариантах сидения. Перерисовки остаются в знаменателе.</p>
+<table>
+<thead>
+<tr>
+<th>Правила</th>
+<th style="text-align:right">Перед исправлением</th>
+<th style="text-align:right">Версия 0.9.0</th>
+<th style="text-align:right">какой контрольной группы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Стандартный стандарт</td>
+<td style="text-align:right">586/1.440 (40,69 %)</td>
+<td style="text-align:right">730/1.440 (50,69 %)</td>
+<td style="text-align:right">110/240 (45,83 %)</td>
+</tr>
+<tr>
+<td>Без объектов и хаоса</td>
+<td style="text-align:right">537/1.440 (37,29 %)</td>
+<td style="text-align:right">707/1.440 (49,10 %)</td>
+<td style="text-align:right">119/240 (49,58 %)</td>
+</tr>
+</tbody>
+</table>
+<p>В итоговые показатели также включены исходные значения, используемые для целей развития. В отдельной контрольной группе был Rita В стандартной игре легко отстает Torsten. Как люди воспринимают баланс остается открытым.</p>
+<h3>рамочный тактовый частот; и Windows- Пакет</h3>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/bildtakt.hpp">Контроль времени</a> ожидание активных VSync и периодов отображения 12 то 18 ms перед входным запросом. Для моделирования и вывода он сохраняет, по крайней мере 9 Мисс. Последний компьютерный час плюс 3 В этом случае резерв сразу увеличивается и уменьшается постепенно. После задержки выхода контроль корректирует фазу. В случае 120 или 144 Hz, дополнительное время ожидания исключается. Предыдущий предел защиты в основном цикле сохраняется. <a href="Labor-README.md.html">Процедура измерения</a></p>
+<p>Отдельный <a href="Labor-README.md.html">Тестовый пакет</a> Описывает команду повторения, ключевые фигуры и полное соответствие с шестью исходными файлами. Текущие показатели испытаний находятся в <a href="Dokumentation-Abnahme153.md.html">Отчет о приемке испытаний</a>. Процессы переносного теста видят только в поисковой траектории Windows-Системная папка. SDL3 Потребности в поставляемом libiconv-2.dll. Библиотека находится в KR-Toolchain и соглашается с установленными <a href="https://packages.msys2.org/package/mingw-w64-x86_64-libiconv">MSYS2 Пакет для GNU Libiconv</a> 1.19-1 Консенсус.</p>
+<p>Боевые шаги идут в <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/simulation.hpp">simulation.hpp</a>, Разрешение контакта в <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kontakte.hpp">kontakte.hpp</a>, маркировки в <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/marken.hpp">marken.hpp</a> и профильного менеджмента в <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/profil.hpp">profil.hpp</a>. The <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/tls.cpp">TLS- Связь</a> использованный OpenSSL 3.6.3, которые должны быть TLS.ps1 статический в EPostTLS.dll Это связано. Уровень исходного кода не использует внешние сервисы для локального раунда.</p>
+<h2>Справочная информация</h2>
+<p>В качестве предложения для игровых режимов, учебных задач, строительства арены и ретроспективно обслуживал игровой процесс <a href="https://www.mariowiki.com/Super_Smash_Bros._Brawl">Обзор игры в Super Mario Wiki</a>. Рисунки и графика создаются в программном коде. The <a href="Dokumentation-Studio130.md.html">Отбор проб</a> проигрывает записи с документированным релизом CC0.</p>
+</article>
+<a href="../../developer.html?lang=ru-RU#d4">← Руководство разработчика</a></main></body></html>

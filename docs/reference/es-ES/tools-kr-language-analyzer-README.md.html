@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es-ES" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KR Language Analyzer · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=es-ES">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=es-ES#d4">← Guía de desarrollo</a><a href="../../index.html?lang=es-ES">Manual del juego</a></nav>
+<select id="lang" aria-label="Idioma"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" selected>Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Español · Traducción automática · <a href="../tools-kr-language-analyzer-README.md.html" lang="de">Deutsch</a></small><article><h1>KR Language Analyzer</h1>
+<p>En el informe se indican los idiomas que figuran en el proyecto. La descripción del archivo asigna cada byte a exactamente un idioma de archivo. Para <code>.kr</code> y <code>.kr.in</code> En el segundo cuadro se muestran los segmentos de idiomas contenidos. El JSON El informe contiene bytes por archivo y segmento, filas físicas y definiciones de funciones sintacticamente reconocidas. Una última línea sin recuentos de ruptura. Las líneas de segmentos individuales pueden compartir la misma línea de origen.</p>
+<h2>Local de la Tribu del Proyecto</h2>
+<p>Tienes que git, Python 3.12 y uno JDK de 17. Lo mejor de todo lo tuyo Python- Usa el medio ambiente. Estas herramientas son exclusivamente para análisis.</p>
+<pre><code class="language-sh">git clone --filter=blob:none --no-checkout https://github.com/kruemmel-python/KR-Compiler.git ../kr-analyzer-compiler
+git -C ../kr-analyzer-compiler sparse-checkout set windows/src/kr/compile
+git -C ../kr-analyzer-compiler checkout --detach 05b9bc107d8948ab23f38bb52104b4b511fc6c17
+python -m pip install --only-binary=:all: -r tools/kr-language-analyzer/requirements.txt
+python tools/kr-language-analyzer/test_analyzer.py ../kr-analyzer-compiler
+python tools/kr-language-analyzer/analyzer.py --compiler ../kr-analyzer-compiler --json ../kr-report.json --check
+</code></pre>
+<p>Sin <code>--check</code> La herramienta actualiza la sección marcada de la README y el SVG. Con <code>--build KR_BUILD</code> También examina las fuentes generadas locales en JSON. Construir productos y las instrucciones generadas en línea siguen excluidas de las acciones. Encendida GitHub Cada ejecución crea la descarga <code>kr-language-report</code>. Sólo en la base puede un trabajo separado actualizar los dos archivos de documentación.</p>
+<h2>Límites y reproducibilidad</h2>
+<ul>
+<li>La base es los bloques inalterados en el índice Git. Nuevos cambios locales se hacen después <code>git add</code> tomada en cuenta. La lista de formatos fuente y asignaciones de encabezados está en <code>classify</code> y <code>EXT</code>. Los datos, medios de comunicación, configuración y documentación no están incluidos en el código fuente. Las estadísticas también incluyen herramientas y pruebas de desarrollo.</li>
+<li><a href="https://github.com/kruemmel-python/KR-Compiler/tree/05b9bc107d8948ab23f38bb52104b4b511fc6c17/windows/src/kr/compile">KR- parsers</a> para C++, Go y Rust. El KRVN- Las plantillas usan más Python- Funciones con <code>def</code> de la columna uno. Son conocidos de antemano por la niñera de árboles y por el KR- Más oculto en posición. Los intervalos y comentarios no asignados permanecen con KR.</li>
+<li>La niñera de árboles cuenta con definiciones de función y método nombradas sin macroexpansión. <code>recovery: true</code> indica posibles incertidumbres del árbol de sintaxis, por ejemplo en las ramas preprocesadoras. Los valores no son una declaración sobre la duración o significado de un idioma.</li>
+<li>El <a href="https://github.com/kruemmel-python/kr-unified-grammar">TextMate Grammar</a> es una contribución separada para resaltar la sintaxis. GitHub decide independientemente sobre la admisión en lingüista.</li>
+</ul>
+</article>
+<a href="../../developer.html?lang=es-ES#d4">← Guía de desarrollo</a></main></body></html>

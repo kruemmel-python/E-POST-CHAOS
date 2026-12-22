@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja-JP" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KRVN 2.0 · UDP-パス · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ja-JP">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ja-JP#d4">← 開発者ガイド</a><a href="../../index.html?lang=ja-JP">ゲームガイド</a></nav>
+<select id="lang" aria-label="言語"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" selected>日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>日本語 · 機械翻訳 · <a href="../KRVN-docs-UDP.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · UDP-パス</h1>
+<h2>献金と信頼</h2>
+<p>コントロールリンクは、次のとおりとします。 TLS ペアとトライアルごとの3つの独立した賞 32-Byteキー。 とりあえず Broker 全部3つ分かっている。 参加者は、個々のブローカーの秘密を1人だけ受け取る。 両方とも共通の直接キーを与えられます。 変更後、新しいキーを発行する必要があります。 鍵は2回目のセッションでは使用しないでください。 とりあえず UDP ・外部の第三者から保護する。 エンドツーエンドの保護のため Broker 出願には、ピン留めゲームなどの独自の認証チャネルが必要ですTLS 利用する。</p>
+<p>試験済み Go 1.27.0 にほんご Windows amd64. インストール済み Go-標準ライブラリ(BSD-)3-Clause オファー crypto/tls 彼らがいる TLS-QUICの層は、しかし、完全なQUICの輸送ではありません。 試験されたモジュールのキャッシュでは、quic-go は使用できません。 この実装は、新しいVPNサービス、ドライバ、パッケージのダウンロードなしで、標準ライブラリのみを使用します。 QUIC や QUIC なしの独自のデータプロトコルです。 STUN-互換性の主張。</p>
+<h2>建物・製本</h2>
+<p>全てのパッケージは最大 1.200 バイト UDP- ペイロードを含む 53 プロトコルの努力をバイトします。 IP および UDP-ヘッダーを追加 境界線は、フラグメンテーションの自由を保証するものではありません。 です。 UDP-ブローカーの目標は、 TLS- 制御チャネル。 ペアは1つしか持っていません UDP-登録、確認、送信のためにページごとに使用されるソケット。 DNS 決定時刻の前のIPファミリーの識別です。</p>
+<p>HKDF-SHA-256 デリベーションは、空の塩、各セッションキー、および UTF-8- テキスト krvn/udp/v1/ ブローカーリンクとホストまたは直接送信方向のゲストのために上下に続く。 初めての 32 バイトは AES- を継承します。256 鍵、次のキー 16 パブリックアサイン識別子をバイトします。 標準的な GCM は任意と 96-ビットノエンス(暗号)。NewGCMWithRandomNonce)すべてのパッケージを保護します。 各キーの後に出力端を最新で終えて下さい 2^31 パッケージ。 新しいペアは新しいキーを必要とします。</p>
+<table>
+<thead>
+<tr>
+<th>ポジション</th>
+<th>コンテンツ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–15</td>
+<td>セッションとディレクション識別子</td>
+</tr>
+<tr>
+<td>16</td>
+<td>メッセージの種類</td>
+</tr>
+<tr>
+<td>17–24</td>
+<td>ビッグエンドのカウンター 1, 、方向およびタイプによって</td>
+</tr>
+<tr>
+<td>25–36</td>
+<td>ランダムノンス</td>
+</tr>
+<tr>
+<td>37 に へ へ へ 16 終了前のバイト</td>
+<td>暗号化された有用なデータ</td>
+</tr>
+<tr>
+<td>最新記事 16 バイト</td>
+<td>GCM-Day(GCM-Day)の開催</td>
+</tr>
+</tbody>
+</table>
+<p>バイト 0–24 認証されたデータを追加。 有効な日が送信された後だけ、受取人が更新する 512 方向、セッション、タイプごとにパッケージ全体で繰り返します。 TCP-これらのパッケージでは、フラミングは発生しません。 以下各号 UDP-データグラムは正確に1フレームが含まれています。</p>
+<table>
+<thead>
+<tr>
+<th>種類の種類</th>
+<th>有用なデータとインパクト</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 HELLO</td>
+<td>1.147 充填をバイトします。 とりあえず Broker 認証が成功した後に観察されたソースアドレスを記憶します。</td>
+</tr>
+<tr>
+<td>2 CHALLENGE, 3 PROOF</td>
+<td>32 保護されたクエリとしてランダムバイトをし、同じアドレスで応答します。</td>
+</tr>
+<tr>
+<td>4 READY</td>
+<td>アドレスの両アドレスの確認後のみ。 空にしかない場合 Relay, それ以外の場合は、netipのバイナリ形式で候補を許可します。.AddrPort (IP は、リトルエンドーニポートの追従)</td>
+</tr>
+<tr>
+<td>5/6 RELAY PROBE/OK, 7/8 DIRECT PROBE/OK</td>
+<td>1.147 ローカルテスト開始および詰物以来の大きいエンドウ豆ナノ秒とバイトして下さい。 カウンターパーツは値を取り戻します。</td>
+</tr>
+<tr>
+<td>9 SEGMENT</td>
+<td>8 バイトセグメントインデックス、ビッグエンド 0, フォロー 1–1.139 データバイト。</td>
+</tr>
+<tr>
+<td>10 RECEIPT</td>
+<td>セグメントのインデックスと次の読み込み位置を2つの大文字で確認64-bit の値。</td>
+</tr>
+<tr>
+<td>11 MESSAGE</td>
+<td>までの流れ 1.147 独立した、信頼できるメッセージ。</td>
+</tr>
+<tr>
+<td>12/13 PING/PONG</td>
+<td>8 接続を維持するようにします。</td>
+</tr>
+<tr>
+<td>14/15 FINISH/FINISHED</td>
+<td>最後のセグメントの後ろのインデックス 64-Bit-Big-Endian 値。</td>
+</tr>
+</tbody>
+</table>
+<p>場合だけ Relay そこは Broker パートナーにアドレスがない場合、クライアントは候補者を評価することはありません。 とりあえず Broker 登録されたカウンターのみの対象として受け入れます。 場合の <a href="KRVN-docs-Verzeichnis.md.html">改正の改正 UDP 業務委託</a> 認証済みのチャレンジで、ソースポートを確認します。 制御チャンネルが失われた場合、新しい接続設定が必要です。 とりあえず Relay 限られたプロセス 1.024 ペアと秒 30.000 パッケージか 21 送信機ごとのMBおよび 250.000 フィグ 175 総合MB コントロールレイヤーのアップテークの制限は、追加で適用されます。</p>
+<h2>接続の動作</h2>
+<p>ハンドシェイクは最大でトライします 1.870 ms の間隔 100 ms 選択したパス。 以上 20 ページの直接チェックは可能です。 自動モードは平行を点検します Relay-ストリート。 確認された直進経路が優先順位を上げています。 確認が成功しない場合は、 Relay-テスト UDP-Relay 選択する。 制御層は音声をバランスよくし、失敗すると自動モードで使用できます。 TCP 利用する。 とりあえず 1.200 バイトチェックは多くのMTUの問題を検出しますが、正確なパスMTUを検出しません。 進行中の伝送の故障が発生した場合は、新しい接続設定が必要です。 パス間の透明スイッチングや継続的なコスト最適化はありません。</p>
+<p>セグメントインデックスは、バイトの一定のシーケンスを表します。 正規のデータグラムの長さのマイナスのヘッド サイズです。 繰り返しは同じインデックスと新しいパッケージ番号を使用します。 キューには、以下が含まれます。 256 方向ごとの区分。 完全接尾辞のみが届きます。 受信ウィンドウの外にセグメントが確認を受けません。 スペースがないとき、再送信されます。 送信機ブロックは、確認や期限までウィンドウが排気されるとブロックします。 インデックスが前の終了 2^60. 別のデータグラムのキューは破棄します 32 メッセージを待ち合わせる。</p>
+<p>積み過ぎ制御はで始まります 16 初めてのタイムアウト後、無添加に、指数関数的に成長するだけです。 損失が発生した場合は、窓は損失間隔ごとに最も一度に目立たない 80 少なくとも6つのセグメントにパーセント、パーセント。 送信機は出力をに制限します 24 RTT に依存する伝送クロックでパスごとのセグメント。 RTT の推定値は、再送信されていないセグメントのみを使用します。 フィルターは新しいRTTの価値をと重くします 1/8 と絶対的な偏差 1/4. タイマーはRTTと5つの偏差を、限られる使用します 45 ms から 2 s. アフター 20 s 待ちの区分のための確認なしで、または 40 s は接続を遮断しなくても。 アフター 15 s 伝達停止は、保護します送られます。</p>
+<p>CloseWrite すべてのセグメントの確認と確定した終了を待ちます。 筆記期限は、この待ち合わせを制限します。 接続をすぐに終了し、保留中のデータを破棄する場合があります。 EOFの受信には、発表されたプレフィックス全体が読み込まれている必要があります。 完全で受信されたエンドは、前任の成功したEOFの代わりにタイムアウトにつながります。</p>
+<h2>ローカルテスト</h2>
+<p>分離されたパッケージディレクトリに Go- 取締役および任期役員。</p>
+<pre><code class="language-powershell">go test -timeout 8m -parallel 4 -json -count=1 ./udp
+go test -timeout 80s -count=1 -json -run 'TestD01|TestT03Blackhole' ./transport
+</code></pre>
+<p>とりあえず UDP 実際のループバックソケットを使用してテストを行い、バイトの精度比較で両方の指示を確認します。 試験プログラムは、各々の外出先のクライアントソケットの前に伝達をと模倣します 10 Mbit/s, 40 msは対面減速と±を意味します15 msジッタ。 3 パッケージの割合が失敗しました、で 1 コピーをコピーしてコピーを送る割合 2 受入率 30 ms の追加遅延。 種子の種 4, 42 とりあえず 2026 反対方向の方向にシードプラス1を1つずつ塗ります。 ストレステストの使用 10 パーセントの故障と秒を中断 1 に へ へ へ 4. オペレーティングシステムのスケジューリングと実際のパッケージの数がランタイムに影響します。 プロセス内でのテストです。 データ保護チェックは、送信制限と暗号化された候補バイトの直接パケットをキャプチャします。 READY-ニュース 埋め込まれたゲームニュースの完全な分析を置き換えるだけでなく、二つのインターネット接続を経由して試みるものではありません。</p>
+</article>
+<a href="../../developer.html?lang=ja-JP#d4">← 開発者ガイド</a></main></body></html>

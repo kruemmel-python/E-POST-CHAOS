@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 发展 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=zh-CN">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a><a href="../../index.html?lang=zh-CN">游戏指南</a></nav>
+<select id="lang" aria-label="语言"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" selected>简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>简体中文 · 机器翻译 · <a href="../Dokumentation-Entwicklung.md.html" lang="de">Deutsch</a></small><article><p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/README.md">回到 \ \ \ E-POST CHAOS</a> · <a href="Dokumentation-Mehrspieler.md.html">多人和语音聊天</a></p>
+<h1>E-POST CHAOS 发展</h1>
+<p>这个项目结合 KR 统一语言, C++20 财务报告和已审计财务报表 Rust. 电话 KR Compiler IDE 构建期间创建语言桥. SDL3 它进行演示、输入和音频。 目标系统是 Windows x64.</p>
+<h2>先决条件</h2>
+<ul>
+<li><a href="https://github.com/kruemmel-python/KR-Compiler-IDE">KR Compiler IDE</a> 备忘 Windows. 版本 1.6.0 这件事情的发生 Windows- 包装 4.3.2 用于使用。</li>
+<li>完整的工具链 JDK, 货 C++20- 编译器和 SDL3. 构建符等待子文件夹 <code>dist</code>, <code>runtime</code> 财务报告和已审计财务报表 <code>toolchain</code> 内 KR- 安装目录。</li>
+<li>用于 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/TLS.ps1">TLS.ps1</a> 改为 MSYS2-MinGW64- GCC与(美国) OpenSSL 3.6 和静态图书馆。 标准路径为 C:/msys64/mingw64,可以被覆盖 <code>-OpenSSL</code>. 便携式DLL包含 OpenSSL 网络游戏只需要它。 在 IDE 启动之前 PowerShell 脚本 Bauen.ps1 执行。</li>
+<li>电话 Windows-写下&quot;撞击&quot;和&quot;Segoe UI&quot; 手册的制作,还有康索拉斯, Python 3, ReportLab 和PYPDF. 互联网档案馆的存檔,存档日期2013-12-02.</li>
+</ul>
+<p>字符,竞技场,音乐和效果在程序代码中被创建. 注释为纯屏幕文本. 使用自己的录音、音乐和聊天 SDL. 地方语音识别可选程序处理输入。 Python 用于实验室的PDF创建和自动评价。</p>
+<h2>Windows- 盖起</h2>
+<h3>在IDE中( 以 i</h3>
+<p>打开工程文件夹 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/EPostChaos.krproject">EPostChaos.krproject (英语)</a>. 入境点应为 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/main.kr">main.kr</a>. 选择 <strong>Windows x64</strong> 并起建会. 生成的EXE 和 <code>SDL3.dll</code> 之后被放置在 <code>KR_BUILD</code>.</p>
+<h3>与 PowerShell</h3>
+<p>在工程干线中运行命令 。 将示例路径适应到您的 KR- 安装上。 在新建之前关闭运行在那里的游戏实例 。</p>
+<pre><code class="language-powershell">$KR = 'C:\Tools\KR-Compiler-Windows-x64-v4.3.2'
+.\Bauen.ps1 -KR $KR -Test
+</code></pre>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Bauen.ps1">Bauen.ps1</a> 呼叫电话 KR- 编译器和线索 <code>-Test</code> 游戏测试。 参数 <code>-KR</code> 覆盖脚本的本地默认路径。 可播放版本创建于文件夹中 <code>EPostChaos-1.6.0</code>. 脚本还复制了EXE和运行时间文件到项目根.</p>
+<table>
+<thead>
+<tr>
+<th>文件在 Windows- 包装</th>
+<th>目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EPostChaos.exe</code></td>
+<td>游戏开始</td>
+</tr>
+<tr>
+<td><code>EPostTatarus.dll</code></td>
+<td>劳动力的活体模拟</td>
+</tr>
+<tr>
+<td><code>TATARUS-Quellen.zip</code></td>
+<td>综合模块和许可证的全部来源</td>
+</tr>
+<tr>
+<td><code>assets/Orchester.epc</code> 财务报告和已审计财务报表 <code>Orchester.json</code></td>
+<td>本地音乐库及参考文献列表</td>
+</tr>
+<tr>
+<td><code>SDL3.dll</code></td>
+<td>SDL- 时间表库</td>
+</tr>
+<tr>
+<td><code>libiconv-2.dll</code></td>
+<td>字符集转换 SDL3</td>
+</tr>
+<tr>
+<td><code>libiconv-Lizenz.txt</code></td>
+<td>GNU libiconv 许可证</td>
+</tr>
+<tr>
+<td><code>EPostTLS.dll</code></td>
+<td>TLS 用于所有网络数据</td>
+</tr>
+<tr>
+<td><code>OpenSSL-Lizenz.txt</code></td>
+<td>许可证 TLS 块块</td>
+</tr>
+<tr>
+<td><code>SDL3-Lizenz.txt</code></td>
+<td>许可证文本 SDL3</td>
+</tr>
+<tr>
+<td><code>Spielanleitung.pdf</code></td>
+<td>手册 F8</td>
+</tr>
+<tr>
+<td><code>Spielanleitung.txt</code></td>
+<td>文本</td>
+</tr>
+<tr>
+<td><code>Setup.ps1</code></td>
+<td>用于安装的对话框 Windows</td>
+</tr>
+<tr>
+<td><code>Installieren.ps1</code></td>
+<td>当前可选副本 Windows- 使用启动菜单快捷键的用户</td>
+</tr>
+<tr>
+<td><code>Online/</code></td>
+<td>可选 Relay, 、目录、服务器和相应的测试</td>
+</tr>
+<tr>
+<td><code>Mods/</code></td>
+<td>竞选的夜晚切换示例 13</td>
+</tr>
+<tr>
+<td><code>docs/</code></td>
+<td>GitHub 带有游戏指令和开发者手册的页面</td>
+</tr>
+<tr>
+<td><code>Dokumentation/</code></td>
+<td>关于模式、字符、网络和语音聊天的说明</td>
+</tr>
+</tbody>
+</table>
+<h3>完整软件包中的服务器</h3>
+<p>参数 <code>-ServerBin</code> 编 Bauen.ps1 将目录名称与两个单独编译的服务器库。 大楼 EPostServer.dll 打开 Windows 财务报告和已审计财务报表 libepostserver.so 打开 Linux 与 Online/Serverbau.py 同一来源。 详情见 <a href="Dokumentation-Mehrspieler.md.html">多人游戏</a>. 普通游戏操作中, 既不是 Python 服务器模块仍然需要.</p>
+<h2>测试</h2>
+<p>与 <code>$env:EPOST_PYTHON=&quot;python&quot;</code> 财务报告和已审计财务报表 <code>./Labor/Konzern160.ps1</code> 检查组中包含3个浏览器角色的自试文件夹。 电话 <a href="Dokumentation-Abnahme153.md.html">接受测试 1.5.3</a> 其中包括更正和 Windows- 包包 - 包包, 包 电话 <a href="Dokumentation-Abnahme151.md.html">版本测试报告 1.5.1</a> 包括包检查,网络测量,帧时间和测试限制. 电话 <a href="Labor-README.md.html">测试套件</a> 描述重复序列。</p>
+<p>在成功构建后,这个指令检查了直接的网络连接.</p>
+<pre><code class="language-powershell">.\Netztest.ps1
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>测试</th>
+<th>范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>播放测试 <code>-Test</code></td>
+<td>模拟战斗、规则、菜单、存储、按钮、虚拟音频设备和游戏板</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Netztest.ps1">净测试</a></td>
+<td>四间和八间房 <code>127.0.0.1</code>,加入,输入,语音传输,主机更改和AI替换</td>
+</tr>
+<tr>
+<td>窗口测试</td>
+<td>程序的启动、 更改为回合、 断开、 返回和结束</td>
+</tr>
+</tbody>
+</table>
+<p>文件夹 <code>Tests</code> 包含游戏考试内容 <code>Testbericht.txt</code>, 网络测试结果 <code>Netztest.txt</code> 和截图。 以下窗口测试补充 <code>Fenstertest.png</code> 财务报告和已审计财务报表 <code>Audiotest.txt</code>.</p>
+<p>&lt;details&gt;
+&lt;summary&gt;窗口测试 PowerShell 执行&lt;/summary&gt;</p>
+<pre><code class="language-powershell">$exe = (Resolve-Path .\EPostChaos.exe).Path
+$tests = New-Item -ItemType Directory -Force -Path .\Tests
+$env:EPOST_WINDOW_TEST = '1'
+try {
+    $prozess = Start-Process -FilePath $exe -WorkingDirectory $tests.FullName -WindowStyle Hidden -Wait -PassThru
+    if ($prozess.ExitCode -ne 0) { throw &quot;Fenstertest fehlgeschlagen ($($prozess.ExitCode))&quot; }
+} finally {
+    Remove-Item Env:EPOST_WINDOW_TEST
+}
+</code></pre>
+<p>&lt;/details&gt;</p>
+<p>版本 1.3.0 库存 514 单位核查 Windows- 装入了无包装的包裹 窗口测试和本地网络测试也都通过. 短期职业考试为取胜规定了具体条件. 实验室中的测量系列完全播放应用. 语音测试使用虚拟装置和合成信号. 声音,耐用性超过多台个人计算机,物理控制器和游戏平衡性也必须在真实条件下进行评估.</p>
+<h2>项目结构</h2>
+<table>
+<thead>
+<tr>
+<th>区域</th>
+<th>入场点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>播放和输入</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/spiel.hpp">spiel.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/tasten.hpp">tasten.hpp</a></td>
+</tr>
+<tr>
+<td>战斗和大赦国际</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/main.kr">main.kr</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kampf.hpp">kampf.hpp</a></td>
+</tr>
+<tr>
+<td>规则和目标</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/regeln.hpp">regeln.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/auftraege.hpp">auftraege.hpp</a></td>
+</tr>
+<tr>
+<td>数字和阶段</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/grafik.hpp">grafik.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/figuren.hpp">figuren.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/halle.hpp">halle.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/welten.hpp">welten.hpp</a></td>
+</tr>
+<tr>
+<td>菜单和简介</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/menue.hpp">menue.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/schichtbuch.hpp">schichtbuch.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/ueber.hpp">ueber.hpp</a></td>
+</tr>
+<tr>
+<td>网络</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/netz.hpp">netz.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/netzbild.hpp">netzbild.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/online_menue.hpp">online_menue.hpp</a></td>
+</tr>
+<tr>
+<td>音频</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/audiogeraete.hpp">audiogeraete.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/einstellungen.hpp">einstellungen.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/durchsagen.hpp">durchsagen.hpp</a></td>
+</tr>
+<tr>
+<td>语音聊天</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/sprache.hpp">sprache.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/sprachaktivierung.hpp">sprachaktivierung.hpp</a></td>
+</tr>
+<tr>
+<td>测试</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/test.hpp">test.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/netztest.hpp">netztest.hpp</a></td>
+</tr>
+</tbody>
+</table>
+<h3>模拟和网络</h3>
+<p>游戏是计算出来的 60 模拟步数每秒. 电话 Rust 函数 <code>launch_speed</code> 内 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/main.kr">main.kr</a> 计算后座力,攻击力和重量。 为了快速重复,最多有8秒的快照仍留在记忆中. 工作室在当地和自办游戏中分别储存,直到 54.000 最大图像数据集 30 分钟 30 图像每秒。 重新装入和视频导出在当地运行。</p>
+<p>主持人模拟游戏世界. 来宾发送出投入并收到快照. 版本 1.6.0 使用的协议 14 完毕 TCP- 端口( 端口) <code>47931</code>. 主机通过同一种连接将声音转发到其他PC上. 频道都结束了 TLS 1.3 每一个房间都有一份新的自签证书,SHA..256- 平宁 - 平宁, 平 主机提供空间特征. 会话没有纯文本模式 。</p>
+<h3>语言处理</h3>
+<p>SDL3 检测包含 16 kHz 以下列区块表示 20 m. μ- Law 编码需要左右 128 kbit/s 音频数据。 本地语音活化考虑音位,背景噪声和周期等. 标题应最多包括 120 MS包括语言的起步. 自动系统桥断裂,一直到 360 m. 语言数据不是重复文件或配置文件的一部分.</p>
+<h2>控制中心在 1.5.1</h2>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kontrollzentrum.hpp">kontrollzentrum.hpp</a> 包含命令、接口、日志并返回上一个分数。 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kollegen.hpp">kollegen.hpp</a> 计划工作、休息和接触。 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/abteilungen.hpp">abteilungen.hpp</a> 画出站台. 测试 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/control151.cpp">control151.cpp 语句</a> 财务报告和已审计财务报表 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/organismen150.cpp">organismen150.cpp 语句</a> 检查游戏界面,返回原版服务中原版.</p>
+<h2>TATARUS 内 1.5.1</h2>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Bauen.ps1">Bauen.ps1</a> 呼叫 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Tatarus/Bauen.ps1">Tatarus/Bauen.ps1</a> 继续 Tatarus文件夹包含模块,Game Bridge,许可证和所记录的更改所使用的全部原始出处. 提供的参考测试与 <code>./Tatarus/Bauen.ps1 -Tests</code>. 在更改工具链前指定一个空输出目录 。</p>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/leben.hpp">leben.hpp</a> 从程序目录中加载模块,通过刺激,并通过 mutex 获取测量值。 电话 100 活体与四个计算路径平行计算. 渲染线程总是处理最后一个完整的组. 配置变化正在等待进行中的存储. 另见 <a href="Dokumentation-Leben150.md.html">游戏和数据保护</a>.</p>
+<h2>扩展名 1.3.0</h2>
+<p>客户端和服务器状态必须属于同一源状态. <code>gross.hpp</code> 包括玩家PC上8个座位的模拟. <code>netzrunde.hpp</code> 同步增加的座位,并在公司巡演中进行坐标. 专用服务器仍然处于常规模式和锦标赛中. <code>fernsehen.hpp</code> 评估真正的AI游戏, <code>chaosstudio.hpp</code> 输出第二个版本的本地模式。 控制器在 <a href="Dokumentation-Studio120.md.html">工作室指南</a> 说明。</p>
+<h2>本地数据</h2>
+<p>游戏将以下文件置于下面 <code>%APPDATA%\KR\EPostChaos</code> 附录</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Stempelpass.txt</code></td>
+<td>徽章、记录、职业和五个车间地点</td>
+</tr>
+<tr>
+<td><code>Tasten.txt</code></td>
+<td>键盘和游戏板任务</td>
+</tr>
+<tr>
+<td><code>Optionen.txt</code></td>
+<td>音频选择、敏感性、音量和游戏选项</td>
+</tr>
+<tr>
+<td><code>Anzeige.txt</code></td>
+<td>活动配置、窗口、注释和图形选项</td>
+</tr>
+<tr>
+<td><code>Ausweis.txt</code></td>
+<td>报纸、排名和成绩的职业分数和计数器</td>
+</tr>
+<tr>
+<td><code>Stempelpass.txt.Figuren</code></td>
+<td>本地图的可变性</td>
+</tr>
+<tr>
+<td><code>Firma.txt</code></td>
+<td>统计、地图、命令、办公室、人才和电视季节</td>
+</tr>
+<tr>
+<td><code>KI-Training.txt</code></td>
+<td>选择性学习水平和地方联盟</td>
+</tr>
+<tr>
+<td><code>Technik.txt</code></td>
+<td>显示、效果、语言和自愿更新检查</td>
+</tr>
+<tr>
+<td><code>Sicherung/1</code> 改为 <code>Sicherung/3</code></td>
+<td>当配置文件更改或启动时自动引信</td>
+</tr>
+<tr>
+<td><code>Export</code>, <code>VorImport</code></td>
+<td>恢复前手动配置文件传输备份</td>
+</tr>
+<tr>
+<td><code>Schichtfolge100.txt</code></td>
+<td>杯会、夜行会和三个故事</td>
+</tr>
+<tr>
+<td><code>Arena.epc</code>, <code>Film-*.epcr</code>, <code>Foto-*.png</code>, <code>Clip-*.avi</code></td>
+<td>明确导出的文件</td>
+</tr>
+</tbody>
+</table>
+<p>首张身份证使用上一个存储位置. 其余三个用子文件夹 <code>Profil-2</code> 改为 <code>Profil-4</code>. 键盘,声音,图形和设备设置仍然很常见.</p>
+<p>设备由名称指定,如果名称相同,则由命令指定. 当游戏首次成功保存时,它会接管旧配置文件,包括 EPOST_BOOK_2 财务报告和已审计财务报表 EPOST_BOOK_3 格式中 EPOST_BOOK_4. 替换前,最后一个状态是 Stempelpass.txt. . 巴克复制。 还包括人事档案。 如果您想在稍后返回旧版本, 请在更新前保存配置文件夹 。 收起电筒后,麦克风不会自动启动.</p>
+<h2>重新创建手册</h2>
+<p>完成的( 完成的) <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Spielanleitung.pdf">游戏手册</a> 是在项目干线。 新版,首先领导 KR- 盖出。 那就用他们来换 PowerShell- 期望的会议 Python- 已安装的口译 ReportLab.</p>
+<pre><code class="language-powershell">.\Handbuch\Erstellen.ps1 -KR $KR -Python python
+</code></pre>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/illustrate.cpp">illustrate.cpp</a> 制作游戏场景和样本数据 SDL3. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/manual.py">manual.py</a> 设置 73 页面包括导航和书签. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/Erstellen.ps1">Erstellen.ps1</a> 它将PDF放在下面 <code>output\pdf</code> 复制到项目根以及现有的构建和版本文件夹。</p>
+<h2>验收测试 0.9.0</h2>
+<p>全部( A) 56 主要目标; 108 统计组的目标已经实现。 当地测试包括 2.160 活动帧时间,包括 VSync ,最多 10,87 m. 两项开支之间的完全距离达到最高 18,48 m. 平衡版没有经过4小时的运行.</p>
+<h3>Rita 结果 Torsten</h3>
+<p>丽塔斯·维克萨尔托已经足够了 118 像素宽而有较多后座力. 托斯腾的钥匙阀够了 105 像素宽度和继续引起 19 压力点。 这些数值适用于所有数字。 下表显示丽塔在AI决斗中两次座位安排的六个阶段的胜利. 复画相还入分母.</p>
+<table>
+<thead>
+<tr>
+<th>规则</th>
+<th style="text-align:right">更正前</th>
+<th style="text-align:right">版本 0.9.0</th>
+<th style="text-align:right">其中新的控制组</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标准</td>
+<td style="text-align:right">586/1.440 (40,69 %)</td>
+<td style="text-align:right">730/1.440 (50,69 %)</td>
+<td style="text-align:right">110/240 (45,83 %)</td>
+</tr>
+<tr>
+<td>没有物体和混乱</td>
+<td style="text-align:right">537/1.440 (37,29 %)</td>
+<td style="text-align:right">707/1.440 (49,10 %)</td>
+<td style="text-align:right">119/240 (49,58 %)</td>
+</tr>
+</tbody>
+</table>
+<p>总数还包括用于发展的起算值。 单独的控制组 Rita 在标准游戏中轻易落后 Torsten. 人们体验的平衡仍然开放。</p>
+<h3>帧时钟率;以及 Windows- 包装</h3>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/bildtakt.hpp">时间控制</a> 等待活动 VSync 和显示周期 12 改为 18 输入查询前的 ms。 对于模拟和输出,它至少保留 9 m. 是最后一个计算时间加 3 超过这个,储备立即增加并逐渐减少。 在延迟输出后,控制会纠正相位. 发生时 120 或 减 减 144 Hz,额外的等待时间被取消. 主回路中原有的保护限制还保留. <a href="Labor-README.md.html">计量程序</a></p>
+<p>单独 <a href="Labor-README.md.html">测试套件</a> 描述重复命令、关键数字以及与六个原始文件的完全匹配。 目前的测试数字为 <a href="Dokumentation-Abnahme153.md.html">验收报告</a>. 便携式测试的流程只见于搜索路径 Windows- 系统文件夹。 SDL3 需要所提供 libiconv-2.dll. 图书馆是来自 KR- 工具链,并按字节表示同意安装 <a href="https://packages.msys2.org/package/mingw-w64-x86_64-libiconv">MSYS2 GNU libiconv 软件包</a> 1.19-1 共识。</p>
+<p>战斗步骤在 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/simulation.hpp">simulation.hpp</a>, 中,联系解析度为 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kontakte.hpp">kontakte.hpp</a>,标记在 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/marken.hpp">marken.hpp</a> 和概况管理 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/profil.hpp">profil.hpp</a>. 电话 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/tls.cpp">TLS- 连接</a> 使用 OpenSSL 3.6.3,即 TLS.ps1 静态在 EPostTLS.dll 链接。 源层次不为本地回合使用外部服务.</p>
+<h2>背景情况</h2>
+<p>作为游戏模式的建议,培训任务、竞技场建设和追溯性服务于 <a href="https://www.mariowiki.com/Super_Smash_Bros._Brawl">超级马里奥维基游戏评论</a>. 数字和图形在程序代码中被创建. 电话 <a href="Dokumentation-Studio130.md.html">样本</a> 使用记录的CC0发布来播放录音.</p>
+</article>
+<a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a></main></body></html>

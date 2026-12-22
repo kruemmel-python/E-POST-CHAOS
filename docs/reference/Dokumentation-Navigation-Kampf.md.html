@@ -1,4 +1,11 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Navigation-Kampf · E-POST CHAOS</title><link rel="stylesheet" href="../style.css"><main class="reference"><a href="../developer.html">← E-POST CHAOS · Developer</a><article><h1>Spielzentrale, Suche und Favoriten</h1>
+<!doctype html>
+<html lang="de-DE" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spielzentrale, Suche und Favoriten · E-POST CHAOS</title><link rel="stylesheet" href="../style.css">
+<script defer src="../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../index.html?lang=de-DE">E-POST <b>CHAOS</b></a>
+<nav><a href="../developer.html?lang=de-DE#d4">← Entwicklerhandbuch</a><a href="../index.html?lang=de-DE">Spielanleitung</a></nav>
+<select id="lang" aria-label="Sprache"><option value="de-DE" selected>Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Deutsch · Original</small><article><h1>Spielzentrale, Suche und Favoriten</h1>
 <p>Im Hauptmenü öffnet <strong>F1</strong>, ein Druck auf den rechten Stick oder die Schaltfläche unter den drei Schnellwegen die Spielzentrale. Im Spiel bleibt F1 die Hilfe. Die bisherige Startansicht ist die Vorgabe. Mit F4 oder Start wechselt die Vorgabe für das aktuelle Profil. Die Schaltfläche zeigt einen Stern, wenn die Spielzentrale als Startansicht gewählt wurde.</p>
 <h2>Bedienung</h2>
 <ul>
@@ -14,4 +21,5 @@
 <p>Die Datei <code>Spielzentrale.txt</code> liegt im jeweiligen Profil. Das Format <code>NAV_1</code> enthält die Startansicht, gespeicherte Ziele, Verlauf und die zuletzt gültige lokale Konfiguration. Beim ersten Laden ohne neue Datei werden gültige Werte aus <code>Favoriten.txt</code> übernommen. Die alte Datei wird nicht verändert. Mod-Ziele sind über Autor und Paketname adressiert. Fehlende Pakete bleiben gespeichert und sind erst wieder abrufbar, wenn der Mod-Scanner sie akzeptiert. Eine erneute Suche führt weder Käufe noch Vertragsabschlüsse aus.</p>
 <p><code>navigator.hpp</code> enthält den Katalog und die Navigation. <code>menue.hpp</code>, <code>schichtstart.hpp</code>, <code>spiel.hpp</code> und <code>zentrale.hpp</code> verbinden sie mit der Geräteauswahl, dem Profil und den bisherigen Wegen. <code>schichtleben.hpp</code> und <code>lebensbild.hpp</code> behandeln die alte Suche. <code>grafik.hpp</code> erlaubt die unveränderte Anzeige eingegebener Begriffe auch bei englischer Oberfläche.</p>
 <p>Der integrierte Test in <code>navigationstest.hpp</code> läuft über <code>test.hpp</code> im separaten Testverzeichnis. Er prüft die Migration der drei bisherigen Favoriten, doppelte und ungültige Einträge, fehlende Mods, die zwei Profile, den Katalog, mehrdeutige Namen, Eingaben ohne Treffer, UTF-8-Korrektur, die Gerätewahl und die Wiederherstellung der Suche. Für die Sichtprüfung entstehen Spielzentrale.png, Suche-Kaffee.png, Navigation-English.png und Navigation-Keyboard.png. Controller-Tasten werden über die Zuordnung simuliert.</p>
-</article></main></html>
+</article>
+<a href="../developer.html?lang=de-DE#d4">← Entwicklerhandbuch</a></main></body></html>

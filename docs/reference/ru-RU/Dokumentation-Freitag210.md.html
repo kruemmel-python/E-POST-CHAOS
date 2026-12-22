@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru-RU" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Пятница – сейчас весь мир набирает обороты! · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ru-RU">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ru-RU#d4">← Руководство разработчика</a><a href="../../index.html?lang=ru-RU">Руководство по игре</a></nav>
+<select id="lang" aria-label="Язык"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" selected>Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Русский · Машинный перевод · <a href="../Dokumentation-Freitag210.md.html" lang="de">Deutsch</a></small><article><h1>Пятница – сейчас весь мир набирает обороты!</h1>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Dokumentation/Online210.html">Обзор клавиатуры в 20 Языковые варианты</a> · <a href="Dokumentation-DauerWM210.md.html">Непрерывный чемпионат</a></p>
+<h2>Играть рядом</h2>
+<ol>
+<li><strong>F5 → P</strong> Открытие общественных пространств. <strong>F1</strong> Показывает быструю помощь. Если в списке еще нет посредника, скопируйте адрес, предоставленный оператором, включая порт и пресс-конференцию <strong>B</strong>. С <strong>Tab</strong> Измените посредника. Посредник ведет свой список. Для этого не требуется фиксированный IP-адрес игрока или выпуск маршрутизатора у игрока.</li>
+<li><strong>F6</strong> Перезагрузите список. <strong>Q</strong> Поиск в открытом пространстве для игры силы из местного профиля. С <strong>↑ ↓</strong> и <strong>Enter</strong> Вы выбираете для себя. Звезда по имени обозначает фаворита, звезда перед заполнением пароля. Ценность времени, помимо силы игры, касается запроса посредника.</li>
+<li><strong>Z</strong> Перемежайте просмотр и игру. Используя зрителей Relay. <strong>R</strong> Позволяет прямые связи, если оба игрока согласились. Оба партнера видят соответствующие IP-адреса. Посредник также знает ваш адрес Relay.</li>
+<li><strong>F</strong> Отметьте выбранное имя как любимое. <strong>N</strong> Фильтр для этих имен. Список местный. Имена не проверяются. Для частных встреч сравните короткий код по знакомому каналу.</li>
+</ol>
+<h2>Вступление</h2>
+<ul>
+<li><strong>D</strong> Открывается центр управления. Перед публикацией, предоставьте <strong>N</strong> Общественное имя и, при необходимости <strong>P</strong> Пространственный пароль. Используйте свой собственный игровой пароль. Вернемся к соединению и снова <strong>P</strong>.</li>
+<li><strong>H</strong> Публикует комнату на выбранном медиаторе. <strong>K</strong> Создает отдельную комнату. Как хост, вы копируете короткий код с помощью <strong>C</strong>. Делитесь им конфиденциально. Гости выбирают одного и того же посредника и добавляют код с помощью <strong>V</strong> в регистре комнаты. После того, как комната истечет, группа должна использовать новый код.</li>
+<li><strong>D → Y</strong> контролирует передачу на замену хоста. Подходящий подключенный игрок должен быть доступен. Если у вас отключено соединение, проверьте дисплей переподключения перед выходом из комнаты.</li>
+</ul>
+<h2>Телевидение, чемпионат мира и решения компаний</h2>
+<p>Если все гости – зрители, то хозяин начинает с того, что <strong>F7</strong> Трансмиссия, с <strong>7</strong> непрерывный WM или с <strong>8</strong> Общий слой компании. Сдвиг проходит независимо от личных оценок. С <strong>7</strong>, <strong>8</strong> и <strong>9</strong> Голосуйте за кофе, персонал или машины. Компания считает все 15 Секунды назад. Расходы зависят от бюджета и возможностей.</p>
+<p><strong>F5 → W</strong> Открывает последний полученный мировой рейтинг. Рейтинг исходит от соответствующего настроенного сервера сезона. Космический посредник не сохраняет собственного мирового рейтинга.</p>
+<h2>Создать сервис для группы</h2>
+<p>The Broker Нуждается в достижимом DNS-Имена и подходящий сертификат. Оператор может UTF-8 Файл с именем <strong>KRVN-Broker.txt</strong> Рядом с игрой EXE. Каждая строка содержит имя службы с портом или адресом, таким как <strong>[::1]:47935</strong> Для чисто местного теста. Распределяйте только проверенные конечные точки. С <strong>B</strong> Адреса, хранящиеся в профиле, имеют приоритет. В общем 16 Входы возможны.</p>
+<p>Общественные места видны на совместном посреднике до тех пор, пока встреча продолжается. Игра не предоставляет данные доступа к централизованному интернет-сервису. Классический путь частного приглашения остается доступным.</p>
+<p>Подробнее об автоматическом передатчике в <a href="Dokumentation-DauerWM210.md.html">Непрерывный чемпионат</a>.</p>
+</article>
+<a href="../../developer.html?lang=ru-RU#d4">← Руководство разработчика</a></main></body></html>

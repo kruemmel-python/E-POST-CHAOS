@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-GB" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1.6.0 · Bernd Betriebsblind and Lothar Lagerbestand · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=en-GB">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=en-GB#d4">← Developer guide</a><a href="../../index.html?lang=en-GB">Game guide</a></nav>
+<select id="lang" aria-label="Language"><option value="de-DE" >Deutsch</option><option value="en-GB" selected>English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>English (UK) · Machine translation · <a href="../Dokumentation-Balance160.md.html" lang="de">Deutsch</a></small><article><h1>1.6.0 · Bernd Betriebsblind and Lothar Lagerbestand</h1>
+<p><strong>Improved, residual difference open.</strong> The isolated experiments show an influence of the special attack. The advantage of Lothar remains even with identical basic values for close combat range, running speed and weight. The exchange actions tested change the characters’ peculiarities and only partially explain the difference. The battle core therefore retains the two attack patterns and basic values. After the second attempt, only the reload time of the two special attacks was changed.</p>
+<h2>Construction</h2>
+<p>The sample follows the first three groups of the control series in Labor/Adapter153/duelle.py. The other roles were the others 98 Figures are used except for the two test figures. The direct comparison 80 Result 89 was removed from the evaluation so that the opponent remains unchanged in each comparison. The two roles fought the same opponents at the same starting values. The result is per variant and role 98 Opponent × 3 Take-off values × 2 Seating sequences × 2 Environment = 1.176 Fighting. Stage 1, three lives, Classic, with and without objects and chaos. For j of 0 to 2 and opponent k applies starting value 731001 + 100j + k and Arena (7k + 31j) modulo 100.</p>
+<p>In a separate copy of the matrix test bench, under MinGW GCC 16.1 role values per run were set and the calls of fire in technique::special varied. The experimental setup retained the roll-specific projectile data and subsequent trajectory control. The attack pattern includes number, launch height, vertical speed and speed factor. The columns show victories from each 1.176 Fighting.</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th style="text-align:right">Bernd</th>
+<th style="text-align:right">Lothar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unchanged</td>
+<td style="text-align:right">499</td>
+<td style="text-align:right">730</td>
+</tr>
+<tr>
+<td>Combat range 95</td>
+<td style="text-align:right">507</td>
+<td style="text-align:right">705</td>
+</tr>
+<tr>
+<td>Run-time 330</td>
+<td style="text-align:right">498</td>
+<td style="text-align:right">718</td>
+</tr>
+<tr>
+<td>Weight 100</td>
+<td style="text-align:right">482</td>
+<td style="text-align:right">700</td>
+</tr>
+<tr>
+<td>All three amendments</td>
+<td style="text-align:right">530</td>
+<td style="text-align:right">710</td>
+</tr>
+<tr>
+<td>Both with a shot from height 46, Vertical 0, factor 0,93</td>
+<td style="text-align:right">499</td>
+<td style="text-align:right">682</td>
+</tr>
+<tr>
+<td>Shot patterns reversed</td>
+<td style="text-align:right">545</td>
+<td style="text-align:right">682</td>
+</tr>
+<tr>
+<td>Shooting pattern and close combat range reversed</td>
+<td style="text-align:right">576</td>
+<td style="text-align:right">660</td>
+</tr>
+</tbody>
+</table>
+<p>Lothar&#x27;s double shot starts from height 29 and 77, Vertical, vertical49, factor 0,84. Takeover Bernd This pattern, increases its win rate 3,91 percentage points. Lothar loses when switching to single shot 4,08 percentage points. The range of the normal attack alone does not explain the result either. In the AI used at this level, for example, trajectories and the interaction between attack time and running movement remain different.</p>
+<p>This exploratory sample is not a substitute for the 4.752 Fighting for each figure from the decrease 1.5.3. The subsequent confirmation series checks for another change. Other AI levels and human players are not part of this measurement.</p>
+<h2>Second series with unchanged shot patterns</h2>
+<p>Bernd Realigns a single magnifying glass, Lothar reloads two boxes. Amendments to 4, 8 and 12 Frames were compared to an adjustment of normal attack recovery. Negative values apply to Bernd, Positive for Lothar. For each cell, it is again 1.176 Fighting. The normal baseline value is 22 Frames, the special 52.</p>
+<table>
+<thead>
+<tr>
+<th>Special / Normal in Frames</th>
+<th style="text-align:right">Wins Bernd</th>
+<th style="text-align:right">Wins by Lothar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 / 0</td>
+<td style="text-align:right">499</td>
+<td style="text-align:right">730</td>
+</tr>
+<tr>
+<td>0 / ±2</td>
+<td style="text-align:right">513</td>
+<td style="text-align:right">718</td>
+</tr>
+<tr>
+<td>±4 / 0</td>
+<td style="text-align:right">520</td>
+<td style="text-align:right">696</td>
+</tr>
+<tr>
+<td>±8 / 0</td>
+<td style="text-align:right">516</td>
+<td style="text-align:right">676</td>
+</tr>
+<tr>
+<td>±12 / 0</td>
+<td style="text-align:right">544</td>
+<td style="text-align:right">643</td>
+</tr>
+<tr>
+<td>±6 / ±2</td>
+<td style="text-align:right">525</td>
+<td style="text-align:right">678</td>
+</tr>
+</tbody>
+</table>
+<p>The closest distance in this limited search was found at ±12 Frames. In forschung.hpp sets technique::launch for special technology 80 the blocking time on 40 and for 89 on 64 Frames. This also applies to copying the respective technique. Keep all other techniques 52 Frames. The active attack remains 21 Frames long. In case of 60 Hz is the change of each of the following 0,2 seconds.</p>
+<h3>Confirmation with held-back starting situations</h3>
+<p>For each of them 98 The opponents became the groups j = 4 to 11 of the control plan, which did not occur in the parameter search. For direct comparison 400 Further starting situations with starting value 21719011 +j and Arena ()623 + 31j) modulo 100 for j = 0 to 399. Each situation again includes both seating sequences and both environments. The difference is the change in the win rate in percentage points. The approximations 95 Percent intervals are based on paired differences per opponent, in direct comparison per starting value, with mean ± 1,96 Standard errors.</p>
+<table>
+<thead>
+<tr>
+<th>Evaluation</th>
+<th style="text-align:right">So far</th>
+<th style="text-align:right">New</th>
+<th style="text-align:right">Amendment</th>
+<th style="text-align:right">Interval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bernd against field</td>
+<td style="text-align:right">1.300/3.136 (41,45 %)</td>
+<td style="text-align:right">1.403/3.136 (44,74 %)</td>
+<td style="text-align:right">+3,28</td>
+<td style="text-align:right">+1,48 to +5,09</td>
+</tr>
+<tr>
+<td>Lothar against the field</td>
+<td style="text-align:right">1.942/3.136 (61,93 %)</td>
+<td style="text-align:right">1.796/3.136 (57,27 %)</td>
+<td style="text-align:right">−4,66</td>
+<td style="text-align:right">−6,48 to −2,83</td>
+</tr>
+<tr>
+<td>Bernd against Lothar</td>
+<td style="text-align:right">470/1.600 (29,38 %)</td>
+<td style="text-align:right">579/1.600 (36,19 %)</td>
+<td style="text-align:right">+6,81</td>
+<td style="text-align:right">+3,96 to +9,67</td>
+</tr>
+</tbody>
+</table>
+<p>The direction of the change is confirmed in both figures. The direct pairing remains clearly in favor of Lothar. The new field quotas are also outside the range 45 to 55 Percentage</p>
+<h3>Cross-check on the installed stand</h3>
+<p>With unchanged Labor/matrix.cpp And the core was built 7.872 Confirmation battles are re-executed. During the first file comparison, only the group field deviated. The isolated parameter run used it for the lock time change and subsequently wrote Group 0. The original program wrote the entered 12. With regular input group 0 for the original program, all three CSV editions were byte-equal. The results were not post-processed.</p>
+<p>The control pairs 5/1, 8/10 and 77/64 Played additionally on all 100 Arenas, with both sequential seating and both environments. The 1.200 Results of the installed stand were byte-like to the control run with the original blocking time. This test does not cover other pairings or rule variants.</p>
+</article>
+<a href="../../developer.html?lang=en-GB#d4">← Developer guide</a></main></body></html>

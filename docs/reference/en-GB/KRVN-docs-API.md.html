@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-GB" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KRVN 2.0 · Integration into a second project · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=en-GB">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=en-GB#d4">← Developer guide</a><a href="../../index.html?lang=en-GB">Game guide</a></nav>
+<select id="lang" aria-label="Language"><option value="de-DE" >Deutsch</option><option value="en-GB" selected>English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>English (UK) · Machine translation · <a href="../KRVN-docs-API.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · Integration into a second project</h1>
+<p>Copy api/krvn.h and api/krvn.hpp to the include directory of your KR project. Use #include &quot;krvn.hpp&quot; in the C++20 section of a main.kr. On Linux before including the header KRVN_DYNAMIC must be defined, or libkrvn.so must be linked. Place KRVN.dll or libkrvn.so next to the executable. On examples/main.kr.in you can find a complete example. Neither the client nor the Broker Imports SDL or game code.</p>
+<h2>Lifecycle</h2>
+<p>One owner per Context, no copies. Before starting ca, limit and mode set. create receives the broker address with TCP-port, application identifier, host identity, Relay- Policy and an optional password. In case of READY Invite is available. First call up parse at the guest and the application identifier, fingerprint and Broker check. Call join only after confirmation. Successful call means accepted order. Only CONNECTED gives the peer for I/O Free. The wrapper accepts the peer when retrieving this event. Verify the counterpart with an internal authenticated protocol before submitting private content.</p>
+<p>poll provides NONE, READY, CONNECTED, CLOSED, ERROR_EVENT, LISTED or STOPPED. stats provides path and the initial time measurement of transport in milliseconds. This is not a continuous latency measurement. After a connection error, discard the stream. Call a stop before a new session. Stop and leave are repeatable. A new attempt requires a valid proof of access. DNS, TLS And sockets are running in Go-Workers. The destructor discards the handle. Workers terminate asynchronously after termination.</p>
+<h2>C-ABI</h2>
+<p>krvn_v1 accepts a pointer to krvn_request according to api/krvn.h. The native call used uint64_t for the monotonously awarded handle, four uint32_t for operation, peer, length and capacity, and the pointer to the caller buffer. NEW writes the handle. Free will take him away. Maximum 32 Contexts per library, up to 31 Opposites per room. No pointers remain after the call to the client. The API requires valid memory that is exclusively accessible during the call.</p>
+<p>CREATE expects eight zero-terminated UTF-8-fields in order Broker, App, Pin, Relay-Bit, password, CA file, mode, participant limit. JOIN is expecting an invitation, Relay-Bit, password, CA file and mode. Relay-bit is 0 or 1 as a sign. PARSE takes a field and answers with Broker, Pin, App, Alias and Relay-bit. INVITE returns a zero-terminated invitation. POLL and STATS use type, peer ID, path, error category, and milliseconds. Numbers are decimal text. Control buffers not exceeding 8192 Byte. Expenditure overrides the input. ACCEPT or OPEN activates the one bidirectional stream of the peer. CLOSE or DISCONNECT cancels this. Peer IDs may only be used within their session.</p>
+<p>READ and WRITE work with any bytes and allow partial accesses. return positive for the number of bytes transferred or graded; 0 for WOULD_BLOCK, −1 for EOF or absent peer, −2 for invalid arguments, −3 for capacity limits, −4 for wrong condition and −5 for an unsupported channel. Repeat temporarily blocked calls in the next tick. The application sets its own total time limit. TCP Datagrams are not available. UDP SEND and RECEIVE use at most 1024 Application bytes. A receiving buffer that is too small discards the datagram.</p>
+<p>The ABI buffers per peer per direction up to 16 Streamblocks à 32 KiB plus more active I/O and up to 12 Datagrams. The event queue shall 128 Places per context. Overflow ends the affected context. Connection setup and file accesses for own CA files run outside the game loop. The C++ envelope only checks the DLL in the application and system directory.</p>
+<h2>Additions to the version 2.0</h2>
+<p>All calls are made via the same ABI. It is <a href="KRVN-docs-Verzeichnis.md.html">List of lists</a> Explaining the process and limits. The inputs are character strings terminated by null bytes.</p>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Call for proposals</th>
+<th>Entry or return</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>19</td>
+<td>META</td>
+<td>Title, region, mode number, game strength, public, spectator allowed, host pin. Set before CREATE.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>BROWSE</td>
+<td>Broker, App, reserved field, CA file, target strength, game number or −1. Result on event 6 (LISTED).</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ROOM</td>
+<td>Index off 0 in the peer field. Provides code, title, region, mode number, strength, participant, limit, password required, Relay Forced, allowed spectators, only spectators.</td>
+</tr>
+<tr>
+<td>22</td>
+<td>SHORT</td>
+<td>Broker, App, Pin or empty field, Code, Relay-Bit, password, CA file, transport mode.</td>
+</tr>
+<tr>
+<td>23</td>
+<td>SUCCESSOR</td>
+<td>Delivers the host the confidential key for the successor.</td>
+</tr>
+<tr>
+<td>24</td>
+<td>RECLAIM</td>
+<td>Space code, successor key. Set between META and CREATE.</td>
+</tr>
+<tr>
+<td>25</td>
+<td>UPDATE</td>
+<td>Mode number in the peer field and one field for the ‘viewer only’ label.</td>
+</tr>
+</tbody>
+</table>
+</article>
+<a href="../../developer.html?lang=en-GB#d4">← Developer guide</a></main></body></html>

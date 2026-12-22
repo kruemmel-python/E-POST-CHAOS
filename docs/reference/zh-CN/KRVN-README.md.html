@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KR Virtual Network 2.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=zh-CN">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a><a href="../../index.html?lang=zh-CN">游戏指南</a></nav>
+<select id="lang" aria-label="语言"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" selected>简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>简体中文 · 机器翻译 · <a href="../KRVN-README.md.html" lang="de">Deutsch</a></small><article><h1>KR Virtual Network 2.0</h1>
+<p>KRVN 通过向外连接将应用程序连接到自操作 Broker. 版本 2.0 以下列方式补充私人邀请 <a href="KRVN-docs-Verzeichnis.md.html">公共空间、短码和主机更改</a>. 同行 1 是一个主机。 其余的身份证在现时房间有效. 任何人不得被创造 Windows-网络适配器或路线。</p>
+<h2>独立建筑</h2>
+<p>条件是 PowerShell 7,完整 Windows- 发放 KR 4.3.2 包括 Rust- 和Zig-Tools链以及 Go 1.27. 试验除应进行以下之外 Python 3, OpenSSL 和为 Linux- 乌本图发射 x64. 不会有的 Go- 第三方模块下载。</p>
+<pre><code class="language-powershell">$KR = 'H:/KR-Compiler/release-stage-v4.3.2/KR-Compiler-Windows-x64-v4.3.2'
+./scripts/Build.ps1 -KR $KR -Out H:/KRVN_Work/Windows
+./scripts/Build.ps1 -KR $KR -Out H:/KRVN_Work/Ubuntu -Linux
+python tests/abi.py H:/KRVN_Work/Windows/KRVN.dll
+python tests/smoke.py H:/KRVN_Work/Windows
+go test -count=1 -parallel 4 -timeout 8m ./udp ./transport
+</code></pre>
+<p>建筑会创造两个独立的 KR- 经纪人项目和工作目录下可选择的示例。 提交的材料 main.kr.in 他们在那里 main.kr 提供。 故取回脉相通 KR- 母游戏中来源搜索没有进一步的入场点。 电话 KR-CLI 生产 C++20 与 Rust- 边境测试和土著 Python- 保险单 经纪人核心和网络客户端是 Go 图书馆处于同一过程. Windows 需要EXE旁边相应的 DLL 。 打开 Linux .so 的文件属于可执行文件旁边. 拆开后,如有必要,为chmod +x KrvnBroker KrvnExample 执行。</p>
+<h2>快速试验</h2>
+<p>Im KRVN- 源文件夹, 下方 Linux <code>sh scripts/Linux.sh /pfad/zum/bin --selftest</code> 执行。 考试开始真正的过程,需要当地的临时证书. 每条路径的东道主和来宾传送 16 MiB 双向 这份邀请通过匿名程序线传递。 测试不需要外部服务。</p>
+<p>手动开始 <code>KrvnExample host broker.example.org:47935 - tcp</code> 主持人。 他曾经在控制台上发出私人邀请 对应方 <code>KrvnExample guest broker.example.org:47935 - tcp</code> 通过标准输入将邀请交接。 将示例名称替换为自己的 Broker. 相反,一个PEM信托主播是可能的。 示例只检查测试字节,没有独立的应用程序身份. 通过一个可信任的频道共享邀请 。</p>
+<ul>
+<li><a href="KRVN-docs-Broker.md.html">操作和证书</a></li>
+<li><a href="KRVN-docs-Transport.md.html">空间协议和安全限制</a></li>
+<li><a href="KRVN-docs-UDP.md.html">直接 UDP- 连接和 Relay</a></li>
+<li><a href="KRVN-docs-API.md.html">C-ABI 和一体化</a></li>
+<li><a href="KRVN-docs-Bestand.md.html">第一个测试项目的起点</a></li>
+</ul>
+<p>目前的证据适用于当地的测试环境. 没有预先设定的公共服务,也没有保证第三方网络运营商会允许这些连接.</p>
+</article>
+<a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a></main></body></html>

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="da-DK" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Windows- godkendelsesprøvning · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=da-DK">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=da-DK#d4">← Udviklerhåndbog</a><a href="../../index.html?lang=da-DK">Spilvejledning</a></nav>
+<select id="lang" aria-label="Sprog"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" selected>Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Dansk · Maskinoversættelse · <a href="../Labor-README.md.html" lang="de">Deutsch</a></small><article><h1>Windows- godkendelsesprøvning</h1>
+<h2>Acceptprøvning 1.6.0</h2>
+<p><a href="Dokumentation-Abnahme160.md.html">Prøvningsrapport</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Konzern160.ps1">Gruppe</a> · <a href="Dokumentation-Balance160.md.html">Balance</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Verbund160.py">Browserroller</a></p>
+<p>Efter KR- Byg starter i projektmappen PowerShell 7 Group audit med tre lokale HTTP @-@ roller.</p>
+<pre><code class="language-powershell">$env:EPOST_PYTHON = 'python'
+./Labor/Konzern160.ps1
+python Online/Vorstandtest.py
+</code></pre>
+<p>Prøvebænken sætter sin egen mappe <code>tmp</code> a. For den yderligere profilprøve, du <code>EPOST_CAMPUS_FIXTURE</code> på en mappe med kopier af <code>Firma.txt</code> og <code>Konzern160.bin</code>. Opkaldet <code>./Labor/Konzern160.ps1 -Job CampusProfil160</code> kontrollerer besætningen  30 Firmaminutter og genpålæsning. Brug en profil med en indbygget - op campus og nok budget til ledige stillinger.</p>
+<h2>Acceptprøvning 1.5.3</h2>
+<p><a href="Dokumentation-Abnahme153.md.html">Verifikationsrapport og indkaldelser</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse153">Måleværdier</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.ps1">Windows</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.sh">Linux og WSL</a></p>
+<p>Den Linux- Kontroller desuden kræver separat leveret reference mappe. Det integrerede Windows- Test kan udføres med <code>./Bauen.ps1 -Test</code> henrette.</p>
+<h2>Kontor-OL</h2>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/derby.cpp">Derby</a> Test 32 Dueller med normal hitrating. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/sportprobe.cpp">Sports @-@ prøve</a> Test 24 Kører per disciplin og dekathlete samt målrettet input til alle 12 sportsgrene. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/modi150UI.cpp">Menuprøve</a> starter hver markering over F6 i sportsforvaltningen og i disciplinemenuen. De tre prøver er i Abnahme150. PS1 inkluderet.</p>
+<h2>Acceptprøvning 1.5.2</h2>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/moral151.cpp">Moralprøve</a> Start med tom lager og nul moral. Den gennemgår tre selskabsdage i fire hastigheder, arbejdsvilkår, strejke og helbredelse. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/control151.cpp">Kontrolcenter</a> Optager staten før og efter den første fakturering. Den <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/pruefen.py">PDF @-@ verifikation</a> kræver pypdf og kører efter manualen er blevet oprettet. Den <a href="Dokumentation-Abnahme152.md.html">Acceptprøvning</a> Dokumentér den undersøgte udstrækning.</p>
+<h2>Acceptprøvning 1.5.1</h2>
+<pre><code>./Labor/Abnahme150.ps1 -ServerBin ./Online -Balance -Vermittlung
+</code></pre>
+<p>til Windows x64 Føring <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme150.ps1">Abnahme150. ps1</a> den indbyggede, kerne, profil, sikkerhedskontrol og pakkecheck, forsinkelser i netværket og billedmåling. Som..ServerBin er en mappe med EPostServer.dll og libepostserver.so fra samme kilde. - Balancekomplementære pilot Rita- Sammenligning og målrettet afstandstest. - Folkeprøver på lokalt plan Relay. Til netværkskontrolhavnen 47931 Hold løbene gratis og starte løbene den ene efter den anden.</p>
+<p>Spilversionen skaber ikke et syntetisk sprog. Den valgfrie sprogprøve <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Sprachtest150.ps1">Sprachtest150. ps1</a> Har brug for den tyske Windows- Stemme Hedda og en lokal genkender. Migrationsprøven <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/zeitlinien150.cpp">zeitlinien150. cpp</a> Har brug for en kopi af en gyldig TATARUS-140 teststande med 80 Personer på arbejdslisten. Listen skal  TATARUS-150 Vi må endnu ikke eksistere der. Som for organismen150. cpp mod den indfødte DLL venstre. Stikprøven evaluerer to forsøg, kontrollerer de separate profiler og belaster den nye generation med dem alle 100 personer.</p>
+<p><a href="Dokumentation-Abnahme151.md.html">Prøvningsresultater 1.5.1</a> · <a href="Dokumentation-Abnahme150.md.html">Tidligere godkendelsestest</a></p>
+<h2>Windows- godkendelsesprøvning</h2>
+<h2>Acceptprøvning 1.6.0</h2>
+<p><a href="Dokumentation-Abnahme160.md.html">Prøvningsrapport</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Konzern160.ps1">Gruppe</a> · <a href="Dokumentation-Balance160.md.html">Balance</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Verbund160.py">Browserroller</a></p>
+<p>Efter KR- Byg starter i projektmappen PowerShell 7 Group audit med tre lokale HTTP @-@ roller.</p>
+<pre><code class="language-powershell">$env:EPOST_PYTHON = 'python'
+./Labor/Konzern160.ps1
+python Online/Vorstandtest.py
+</code></pre>
+<p>Prøvebænken sætter sin egen mappe <code>tmp</code> a. For den yderligere profilprøve, du <code>EPOST_CAMPUS_FIXTURE</code> på en mappe med kopier af <code>Firma.txt</code> og <code>Konzern160.bin</code>. Opkaldet <code>./Labor/Konzern160.ps1 -Job CampusProfil160</code> kontrollerer besætningen  30 Firmaminutter og genpålæsning. Brug en profil med en indbygget - op campus og nok budget til ledige stillinger.</p>
+<h2>Acceptprøvning 1.5.3</h2>
+<p><a href="Dokumentation-Abnahme153.md.html">Verifikationsrapport og indkaldelser</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse153">Måleværdier</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.ps1">Windows</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.sh">Linux og WSL</a></p>
+<p>Den Linux- Kontroller desuden kræver separat leveret reference mappe. Det integrerede Windows- Test kan udføres med <code>./Bauen.ps1 -Test</code> henrette. til 1.4.0</p>
+<p>Den Windows- Bygning kræver <a href="Dokumentation-Entwicklung.md.html">KR- Værktøjskæde</a>, PowerShell 7, Python og som <a href="Dokumentation-Mehrspieler.md.html">Serverkerner</a> til Windows og Linux fra samme kilde. Grafikmålingen bruger VSync og kræver en Windows- Desktopmøde.</p>
+<pre><code class="language-powershell">./Labor/Abnahme140.ps1 -ServerBin ./Online -Balance -Vermittlung
+</code></pre>
+<p>Scriptet pakker de individuelt eksekverbare eksamener for spil, organismer, profiler, regler, figurer, studie, musik og netværk. Hvert løb modtager sin egen mappe. Balancemulighed starter pilottesten og en uafhængig bekræftelse for Rita Resultat Torsten. Skiftningen er valgfri. Løbet indeholder ikke en fire @-@ timers test.</p>
+<p>Den <a href="Dokumentation-Abnahme140.md.html">Acceptprøvningsrapport</a> beskriver de enkelte faktisk udførte kørsler og deres begrænsninger. Følgende historiske processer henviser til den respektive kildestatus.</p>
+<h2>Windows- godkendelsesprøvning</h2>
+<h2>Acceptprøvning 1.6.0</h2>
+<p><a href="Dokumentation-Abnahme160.md.html">Prøvningsrapport</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Konzern160.ps1">Gruppe</a> · <a href="Dokumentation-Balance160.md.html">Balance</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Verbund160.py">Browserroller</a></p>
+<p>Efter KR- Byg starter i projektmappen PowerShell 7 Group audit med tre lokale HTTP @-@ roller.</p>
+<pre><code class="language-powershell">$env:EPOST_PYTHON = 'python'
+./Labor/Konzern160.ps1
+python Online/Vorstandtest.py
+</code></pre>
+<p>Prøvebænken sætter sin egen mappe <code>tmp</code> a. For den yderligere profilprøve, du <code>EPOST_CAMPUS_FIXTURE</code> på en mappe med kopier af <code>Firma.txt</code> og <code>Konzern160.bin</code>. Opkaldet <code>./Labor/Konzern160.ps1 -Job CampusProfil160</code> kontrollerer besætningen  30 Firmaminutter og genpålæsning. Brug en profil med en indbygget - op campus og nok budget til ledige stillinger.</p>
+<h2>Acceptprøvning 1.5.3</h2>
+<p><a href="Dokumentation-Abnahme153.md.html">Verifikationsrapport og indkaldelser</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse153">Måleværdier</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.ps1">Windows</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.sh">Linux og WSL</a></p>
+<p>Den Linux- Kontroller desuden kræver separat leveret reference mappe. Det integrerede Windows- Test kan udføres med <code>./Bauen.ps1 -Test</code> henrette. til 1.3.0</p>
+<p>Den Windows- Bygning kræver <a href="Dokumentation-Entwicklung.md.html">KR- Værktøjskæde</a>, PowerShell 7 og Python. Den <a href="Dokumentation-Mehrspieler.md.html">Serverkerner</a> til Windows og Linux skal have samme status. For grafik og VSync, den lokale Windows- Det var nødvendigt.</p>
+<pre><code class="language-powershell">./Labor/Abnahme130.ps1 -ServerBin ./Online -Balance -Vermittlung
+</code></pre>
+<p>Processen skaber en ny mappe, kontrollerer spillet, ældre profiler, modes, campus, studiet, dem alle 100 Titel og den bærbare pakke. Chaos Matrix starter 2.016 Parring pr. trin på begge sider, gentager 225.792 Dueller og sammenligner udgifterne byte - byte. Den separate balanceprøve vurderer sværhedsgraden og den direkte duel Rita Resultat Torsten Af. En fire @-@ timers tur er ikke en af dem.</p>
+<h2>Arkiv af eksaminer</h2>
+<h3>Windows- godkendelsesprøvning</h3>
+<h2>Acceptprøvning 1.6.0</h2>
+<p><a href="Dokumentation-Abnahme160.md.html">Prøvningsrapport</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Konzern160.ps1">Gruppe</a> · <a href="Dokumentation-Balance160.md.html">Balance</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Verbund160.py">Browserroller</a></p>
+<p>Efter KR- Byg starter i projektmappen PowerShell 7 Group audit med tre lokale HTTP @-@ roller.</p>
+<pre><code class="language-powershell">$env:EPOST_PYTHON = 'python'
+./Labor/Konzern160.ps1
+python Online/Vorstandtest.py
+</code></pre>
+<p>Prøvebænken sætter sin egen mappe <code>tmp</code> a. For den yderligere profilprøve, du <code>EPOST_CAMPUS_FIXTURE</code> på en mappe med kopier af <code>Firma.txt</code> og <code>Konzern160.bin</code>. Opkaldet <code>./Labor/Konzern160.ps1 -Job CampusProfil160</code> kontrollerer besætningen  30 Firmaminutter og genpålæsning. Brug en profil med en indbygget - op campus og nok budget til ledige stillinger.</p>
+<h2>Acceptprøvning 1.5.3</h2>
+<p><a href="Dokumentation-Abnahme153.md.html">Verifikationsrapport og indkaldelser</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse153">Måleværdier</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.ps1">Windows</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.sh">Linux og WSL</a></p>
+<p>Den Linux- Kontroller desuden kræver separat leveret reference mappe. Det integrerede Windows- Test kan udføres med <code>./Bauen.ps1 -Test</code> henrette. til 1.2.0</p>
+<p>PowerShell 7, Python fra 3.11 og dem i <a href="Dokumentation-Entwicklung.md.html">Udviklingsvejledning</a> de ovennævnte værktøjer.</p>
+<pre><code class="language-powershell">./Labor/Abnahme120.ps1 -ServerBin ./Online -Balance -Vermittlung
+</code></pre>
+<p>Før pakken kontrolleres begge <a href="Dokumentation-Mehrspieler.md.html">Serverbiblioteker</a> med Serverbau.py native under Windows og Linux skabe og producere, og EPostServer.dll og libepostserver.so i den angivne servermappe. For den normale spil build, dette trin er valgfrit. Labor/Alt100 og Labor/Alt110 indeholde de gamle testkort til migrationstesten.</p>
+<p>Løbet udstikker en ny liste i <code>Ergebnis</code> a. Standard eksamen bygger spillet med KR, spiller mode, arena og figur kontrol, overtager en 0.9.0- Test fil, eksporteret en film, gentaget 92.496 Dueller og sammenligner de to CSV @-@ filer byte - klogt. Den 1.128 Figur par spiller i begge sekvenser af positioner 41 på stadier. AI niveau roterer per par og fase. Dette efterfølges af pakke udpakning, separat installation uden forbindelse, vinduesstart, netværk og målinger med VSync. Echo @-@ testen med navnet RTT81 Brugt 80 MS med svingende forsinkelse. De øvrige betegnelser angiver den nominelle samlede løbetid uden at sætte gang i en transaktion.</p>
+<p><code>-Balance</code> er <a href="Dokumentation-Figuren120.md.html">Figurekontrol</a>, <code>-Vermittlung</code> til <a href="Dokumentation-Mehrspieler.md.html">Relay Test</a> med OpenSSL på søgestien. Dette fald har ikke en fire @-@ timers kørsel. Til PDF @-@ oprettelse før accept <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/Erstellen.ps1">Handbuch/Erstellen.ps1</a> - Ring efter et første hus.</p>
+<p>Afsnittene herfra dokumenterer de historiske test af den tidligere version.</p>
+<h2>Windows- godkendelsesprøvning</h2>
+<h2>Acceptprøvning 1.6.0</h2>
+<p><a href="Dokumentation-Abnahme160.md.html">Prøvningsrapport</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Konzern160.ps1">Gruppe</a> · <a href="Dokumentation-Balance160.md.html">Balance</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Verbund160.py">Browserroller</a></p>
+<p>Efter KR- Byg starter i projektmappen PowerShell 7 Group audit med tre lokale HTTP @-@ roller.</p>
+<pre><code class="language-powershell">$env:EPOST_PYTHON = 'python'
+./Labor/Konzern160.ps1
+python Online/Vorstandtest.py
+</code></pre>
+<p>Prøvebænken sætter sin egen mappe <code>tmp</code> a. For den yderligere profilprøve, du <code>EPOST_CAMPUS_FIXTURE</code> på en mappe med kopier af <code>Firma.txt</code> og <code>Konzern160.bin</code>. Opkaldet <code>./Labor/Konzern160.ps1 -Job CampusProfil160</code> kontrollerer besætningen  30 Firmaminutter og genpålæsning. Brug en profil med en indbygget - op campus og nok budget til ledige stillinger.</p>
+<h2>Acceptprøvning 1.5.3</h2>
+<p><a href="Dokumentation-Abnahme153.md.html">Verifikationsrapport og indkaldelser</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse153">Måleværdier</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.ps1">Windows</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.sh">Linux og WSL</a></p>
+<p>Den Linux- Kontroller desuden kræver separat leveret reference mappe. Det integrerede Windows- Test kan udføres med <code>./Bauen.ps1 -Test</code> henrette. til 0.9.0</p>
+<p>PowerShell 7 og Python fra 3.10 med NumPy brug. PDF @-@ oprettelse kræver yderligere ReportLab. Til den hurtige test er det nok GitHub- Repository med installeret værktøjskæde. Den komplette sammenlignende test kræver også det lokale testmateriale fra udviklingspakken. Der, åbne kildekodemappen som dit eget projekt. Arkiverne i denne oversigt er fortsat uden for denne rod. Den fulde grundlæggende kopi kommer fra Git arkiv 082.zip Komite 282d159.</p>
+<h2>Hurtig prøve</h2>
+<pre><code class="language-powershell">pwsh -NoProfile -File .\Labor\Abnahme090.ps1 -Modus Kurz
+</code></pre>
+<p>Opkaldet bygger på KR, fører Windows- Produkt tests og kompilerer kernen til læringsstationerne, filer, tællere og tilskuere. om nødvendigt over -Python Angiv navnet. Uden standardinstallation KR 4.3.2 og OpenSSL Stierne med -KR og -OpenSSL - Jeg har givet ham det.</p>
+<h2>Fuldstændig udløb</h2>
+<p>Start i den udpakkede kildekodemappe. For en ny gentagelse, brug en frisk output mappe og en nyligt udpakket base kopi. Udbytterne 70000 og 80000 er allerede blevet anvendt. Den korrigerede udgave 70000 som regression og 80000 som sin egen endelige kontrol. For at gentage eksisterende målinger, den måde sammenligning tjener. En ny endelig kontrol skal forbeholde en stadig ubrugt forskudsbetaling skriftligt inden hver ændring.</p>
+<pre><code class="language-powershell">$Paket = Split-Path (Get-Location).Path -Parent
+$Pruefung = Join-Path $Paket 'Prüfstand'
+$Basis = Join-Path $Paket ('Basis-' + [guid]::NewGuid().ToString('N'))
+Expand-Archive &quot;$Pruefung/082.zip&quot; -DestinationPath $Basis
+$Parameter = @{
+    Projekt = (Get-Location).Path
+    BasisProjekt = $Basis
+    Tools090 = &quot;$Pruefung/Codex090&quot;
+    Historie = &quot;$Pruefung/Quellen-0.7.0.zip&quot;
+    Ausgabe = &quot;$Paket/Messungen&quot;
+    Python = 'python'
+}
+./Labor/Abnahme090.ps1 @Parameter -Modus Komplett -Balance
+</code></pre>
+<p>Skift <code>-Balance</code> Aktiveret <code>vergleich090.py --balance</code> til versionssammenligning. Historisk sammenligning uden en omskiftning fortsætter med at kræve byte ligestilling. Begge veje tester det uændrede A/B-Wiederholungen. I balance sammenligning, nøgler, start stat og regler skal matche. Der foretages ændringer  Rita eller Torsten om sagen. Hvis banen er den samme, kan kun antallet af særlige angreb, der ønskes, være forskelligt. Et angreb blokeret af en fejl tæller allerede som et krav i inputstatistikken. Prøven skal  spezialspur.cpp Indgiver sagen 70005. Aenderungen.csv indeholder hver berørt sag med gamle og nye resultat. 55 tabeller indeholder standard og Clean separat. Torsten er forward Rita, For Rita &amp;apos; s sejre, derfor nederlag kolonne af Torsten Læser. Tilbagetrækningen forbliver i nævneren. For de tidligere leverede 0.9.0 Alle historiske regnskaber er på linje med Windows- Rå data med 0.8.2 Konsensus.</p>
+<p>Prøvningen udelader den valgfrie firetimers kørsel. Markeret fra den udpakkede hovedmappe <code>pwsh -NoProfile -File .\Nachweise\Wiederholen.ps1 -Rohdaten</code> de eksisterende målinger uden nye bygge- eller yderligere testbatcher.</p>
+<p>For den bevidst blokerede sidste sammenligning derudover -FreigabeSchluss og forskudt med den forudkontrollerede værdi. Opkaldet skal sætte et forbrugsmærke før den første lancering. Basis- og kandidatlisterne skal være særskilte projekter. I tilstand finish eller sammenligning derudover -BasisLauf og -KandidatLauf De to absolutte acceptmapper, som validerede, skal anvendes. Til dette formål skal de tilhørende matrixprogrammer være til stede på samme computer under tmp. For de rene rå data i pakken vergleich090. py anvendes direkte.</p>
+<table>
+<thead>
+<tr>
+<th>Tilstand</th>
+<th>Anvendelsesområde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base</td>
+<td>Uændret status, reference 40000 og 50000</td>
+</tr>
+<tr>
+<td>Kandidat</td>
+<td>ny status, herunder produkt Zusatz090, negative prøver 40000 og 50000</td>
+</tr>
+<tr>
+<td>Sammenligning</td>
+<td>De to eksisterende hovedtønder med de supplerende vinduer</td>
+</tr>
+<tr>
+<td>Konklusion</td>
+<td>Sammenligning og beskyttet reserve</td>
+</tr>
+<tr>
+<td>Praksis</td>
+<td>TCP- Linearitet profiler og billede ændringer i begge stande, eventuelt fire timer real tid</td>
+</tr>
+<tr>
+<td>Fuldstændig</td>
+<td>Alle rækker med de angivne udgivelser</td>
+</tr>
+</tbody>
+</table>
+<p>0 betyder at bestå alle de krævede automatiske test. 1 Rapporterer fejl eller oversete bindende mål. 2 står for åbne forhold eller ekstern accept uden allerede opdagede fejl. Delvis modus tillader ikke nogen erklæring om de stadig åbne målinger. Validieren.ps1 bevarer sine egne afkast værdier. En sammenligning uden historiske kilder vurderer fortsat uafhængige kriterier. De gamle test af den etablerede serie er fortsat. Uden gammel kildestatus mangler den historiske opbygning og dens udgangspunkt.</p>
+<h2>Læsning af evalueringen</h2>
+<ul>
+<li>I 11×11- Tabellerne er linjen for rummet 1, kolonnen for plads 2. Cellerne viser sejre, nederlag og træk. I 55 Pailings er det første - nævnte tal i referencen. til 95 Procent intervaller træk NumPy 5.000 Prøver med frø 20261219 fra komplette frøblokke. De seks arenaer, både siddepladser og begge versioner forbliver sammen. Eftersøgningen er sonderende.</li>
+<li>In Kontakt.csv begivenhed betyder rækkefølgen af take - off, effekt, blok, blok pause, fald, hoppe, landing off 0. Handling tæller 0 for tomme, slagtilfælde, tunge, kaste, særlige, finale, redning og objekt. Serienummeret tilhører ejeren. I tilfælde af fald nævner ejeren kun den anerkendte tildeling. Planerne 0 til 7 er standard, renset, kun emner, kun kaos, spejlede optagelse, AI vs script, spejlede scripts og identiske optagelse. Åbne indgangsspor efter spejling og scripts kan nå tidsgrænser. Disse er separat identificerede diagnoser.</li>
+<li>Modelprøven bruger rammeklassen for begge projekter. Grundlaget er  taktprobe.cpp Af Nachtest82. Adapteren supplerer 120 og 144 Hz. I den virkelige billedtest, den første 120 Forestil dig starten. Timer fra læsning til returnering nuværende og komplette intervaller forbliver adskilt. Indtastning til skærmen kræver en ekstern synkron måling.</li>
+<li>Filen <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Spielertest.md">Spielertest.md</a> Det beskriver enheder og mennesker. Den tomme CSV giver sammen med spieler.py Den åbne status returneres.</li>
+<li>Dauer.ps1 Starter udelukkende i en ny testmappe. EXE har brug for en aktiv desktop session under løbet. Hun roterer i mode og trin, spiller spil og hævne, og skriver tid, fremskridt og buffer aflæsninger. Scriptet ser håndtag og hukommelse hvert femte sekund. Mere end 30 Sekunder uden log fremskridt betragtes som bøjler. De første minutter er for opvarmning. En vækst i den private mellemlager med mere end 64 MiB eller håndtagets nummer med mere end 50 skal udløse en verifikation.</li>
+</ul>
+<h2>Historisk reference 0.8.2</h2>
+<p>Målingen bruger den virkelige KR- Byg for Windows x64, C + + enheden genereret af compiler og statisk Rust Bibliotek med <code>launch_speed</code>. Kerneadapteren adskiller enheden umiddelbart før <code>spiel.hpp</code>. Kun lyduddata erstattes i kernen af en tom funktion. Produktforløbet anvendes SDL og den samme inputsekvens fra <code>spur.hpp</code>. De to spor skal være for alle 900 - Det er byte.</p>
+<h2>Start med PowerShell 7</h2>
+<p>Pak indholdet af kildearkivet ud i sin egen mappe. Mappen <code>Labor</code> er omfattet af kildekoden. Prøvningsarkivet skal indeholde følgende  <code>Quellen-0.7.0.zip</code> Ved siden af <code>main.kr</code> - Læg dig. Den historiske kildekopi forbliver i ZIP. Ikke mere pakket ud KR- Sæt projekter under projektstammen. IDE søger også undermapper.</p>
+<pre><code class="language-powershell">$KR = 'H:\KR-Compiler\release-stage-v4.3.2\KR-Compiler-Windows-x64-v4.3.2'
+pwsh -NoProfile -File .\Labor\Validieren.ps1 -KR $KR -Historie .\Quellen-0.7.0.zip
+</code></pre>
+<p>I den eksisterende arbejdsmappe, anerkender scriptet historien under <code>Ergebnis/Basis</code> Eller i det mindste. Desuden er der i Python 3.10 eller nyere, som MinGW64- installation med OpenSSL og en interaktiv Windows- Der er brug for skrivebordet. med <code>-Python</code> og <code>-OpenSSL</code> Du kan vælge stierne. Til måling af den samlede effekt Python- Standard moduler. ReportLab Det er nødvendigt for PDF @-@ oprettelse. Luk en kørende spilinstans i destinationsmappen på forhånd.</p>
+<p>Kommandoen opretter en ny mappe for hver passage <code>Ergebnis/Abnahme-*</code>. Kode 1 Det betyder en fejl. Kode 2 er en ufuldstændig referenceprøve. Kode 0 betyder, at de automatiserede referencetrin også var helt afsluttet. Ingen af disse koder bekræfter den personlige vurdering af spillets følelse, lydkvalitet eller tilgængelighed.</p>
+<h2>Oprindelig verificeret reference</h2>
+<p>I starten, kan scriptet i ordremappen genkende både den komplette EPostChaos_Codex_Auftrag_mit_Pruefstand.zip og EPostChaos_0.7.0_Pruefstand.zip. Den uændrede interne ZIP er bestilt i testarkivet. Hvis der bruges en separat kildemappe, enten denne undermappe ved siden af main.kr kopiere eller angive zip med - punkt.</p>
+<pre><code class="language-powershell">pwsh -NoProfile -File .\Labor\Validieren.ps1 -Pruefstand .\Auftrag\EPostChaos_Codex_Auftrag_mit_Pruefstand.zip
+</code></pre>
+<p>referenz.py kontrollerer SHA -256 det interne arkiv før udpakning. Den forventede værdi er f4231797641559c316214acedb78d93c77f05a8b6ced31a55ba60cff4f905b34. Det uændrede oprindelige script kører i sin egen mappe. Den tjekker seks filer. Den KR- godtgørelse af udgifter til 0.7.0 Derefter kontrolleres hver datolinje igen, herunder rækkefølge og output kolonner. Når man sammenligner tekstfiler, er CRLF og LF forenet. En afvigende kildestatus eller en forskel i indhold tælles ikke som en match.</p>
+<p>Arkivet indeholder sine egne C + + uddrag. Det Windows Sammenligning anvendes separat KR- Bygninger med de respektive Rust- funktion. Føreren af inputs.txt er taget direkte fra det testede arkiv. Include for kampkernen refererer til den nyoprettede KR- Enhed. Så er de andre filer sat referenz.py kun kolonnerne og rækkefølgen af de faktisk målte tilfælde. Sammenstødsfeltet i formater svarer til de oprindelige ankre. De faktiske rektangler er i kolonnen sammenstød under A og B, de oprindelige ankre der under rå. Det lokale bord Originalgruppen.csv De syv nøglesøjler i four.csv er afledt. Det indeholder ingen resultater. Alle 2400 Der kontrolleres belægning ved hver referencekørsel.</p>
+<h2>Scenarier</h2>
+<ul>
+<li><code>duels</code> og <code>clean</code> omfatter henholdsvis 13.200 Bestilte parringer med tre liv, professionel og frø 1 til 20 på alle seks arenaer. Ved ren, er ting og begivenheder off. <code>intro</code> Brug begge siddepladser Klaus og Torsten, Frø 1 til 1000 og konvolut hallen.</li>
+<li><code>career</code> starte hver af de seks missioner separat med Klaus Professionelle og frø 1 til 100. Sejrsbetingelserne udspilles regelmæssigt. De gamle hurtige integrationstest i produktet satte nogle mål specifikt. De tæller ikke med i nogen vindersats.</li>
+<li><code>mirror</code> omfatter  3300 lige parringer pr. niveau, alle arenaer og frø 1 til 50. Kun dem med EPOST_LAB Oversat kandidat kan injicere de historiske tidsplaner. <code>swap</code> og <code>sync</code> er  19.800 Diagnostiske tilfælde. <code>Altphase/old</code> er en ekstra tønde med original forskydning. decision0/1 antal beslutninger times0/1 indeholde de kontinuerlige checksummer for deres faktiske trin. I den gamle udgave erstattes betingelserne for kontrolplanerne i en midlertidig kopi. Den produktive kørsel af den gamle version bruger det uændrede udtryk.</li>
+<li><code>Kontrolle</code> Brug den forudbestemte forskydning 60000 og uafhængig udvælgelse af fire somer 60711. <code>Diagnose</code> indeholder desuden 26.400 simple script og tracking duel 900 ændringer af femte indsættelse, og 400 Chefen kæmper. Script og sporing er bevidst simple input mønstre. De kan fejle på den tid.</li>
+<li>Hvert spil får en nulstilling verden og sin egen startværdi. Grænsen er ved 10.800 aktive rammer og 25.000 - Jeg ringer for at købe. Seks processer håndterer dissocie nøgler hver med 900 Sekundærgrænse for løbetid. En manglende eller duplikeret nøgle afslutter evalueringen med fejl. Ingen stratificering af vinderen. Langsomt arbejde uden fremskridt er langsomt. Nedtællingen kører regelmæssigt og er ikke inkluderet i den aktive tid.</li>
+<li>Resultatet er, at f/60. Ventetiden er givet ved ( f - elimineret ) /60. Rå og sammenstød er højst én ramme. Kvotienten bruger summen af alle rammer. En markør anses for synlig, hvis det beregnede rektangel er i spillefeltet. Et geometrisk fund erstatter ikke en brugerundersøgelse. Barnet indeholder kun den første begivenhed. <code>ereignisse.cpp</code> tæller separat alle udløsere, selv senere.</li>
+<li>De sidste resultater omfatter liv, stress, timing og et løbende fingeraftryk af position, kamp og projektil udvikling. Det er en sammenligningsstøtte, ikke en fuldstændig serialisering. A og B sammenlignes også byte - klog via deres fil checkumes. En anden sag kan skabes af matrix.exe med <code>Differenz.jobs Wiederholung.csv</code> Gentag direkte.</li>
+<li>Grupperede data og de to 11×11- Parringsborde er under <code>Statistik</code>. ID 0 til 10 svarer til rækkefølgen i figuren.hpp. I vinderprocentsatserne tæller man i nævneren. Tidsoplysninger P10, median og P90 om få sekunder. Forsøg er angivet som absolutte tal og beskrivende rater. Der udtages ingen uafhængige prøver af individuelle billeder.</li>
+<li><code>Last.csv</code> har oprindelse SDL Software renderer. <code>Praxis/Bilderzeit.csv</code> indeholder en anden måling med Windows- Renderer, præsentation og syntetisk lydbelastning. Det <code>kernzeit.cpp</code> Måling Windows Trådtid og -cykler til 100 fuldtidskontrakter. Den Windows- CPU @-@ tiden er nogenlunde kvantiseret. Aggregat kun per runde.</li>
+</ul>
+<p>Webproben bruger rigtige processer og sokkel forbindelser via smutback. Værts- og gæsteforanstaltning med samme QPC @-@ tæller. Je 120 Varierende blokindgange med og uden syntetiske talepakker måles op til værtsbehandlingen og re - læs state image. Prøven detekterer ikke monitorlatens eller WAN @-@ interferens. Sprogprøverne og rumnøglerne tilhører ikke resultatarkivet.</p>
+<h2>Fire - steder og chef følgende</h2>
+<p>Den samlede pakke 0.8.1 indeholder allerede startværdierne fra 50001. Gruppen fra 40001 har været i 0.8.1 forbrugt. Reservekravskoncerner 10000 og 20000 De har allerede været 0.8.0 anvendes. Til den endelige inspektion af  0.8.2 er forskudt 60000 Reserveret. Den Linux- Efter - test og Windows- Har haft en midlertidig 30000 er allerede brugt. De fire fysiske udgangspunkter tegnes i produktionsversionen før runden. Historiske udgangspositioner adskilles to gange over FestePlaetze. PS1 er testet.</p>
+<ul>
+<li>Den nuværende version mister de fire fysiske udgangspunkter før frie firdobler. Spillestaten indeholder stadig nøjagtig det samme erhverv med de samme tal. Det første og det senere returpunkt udgør en enhed pr. spil. Opgaven er bestemt ud fra den runde nøgle med sin egen generator. De andre tilfældige træk forbliver uafhængige af dette.</li>
+<li>platzprobe.cpp spiller den aktuelle sag først og sammenligner vinder og sluttid med de vigtigste serier. Den gentager den med historisk faste start- og returpositioner og med omvendte udgangspunkter for faste returpositioner. De ekstra filer Start-A.csv og Start-Kontrolle.csv er blevet accepteret af de to vindere. Indekset 0 til 3 Angiver P1 til P4. −1 Det er en lodtrækning. Den separate hovedserie med en fast opgave indeholder også de originale detaljer kolonner i arkivet under Nachweise/Zusatz/Fest/A/four.csv.</li>
+<li>vierer.py beregner forskellen P 1 minus P 4 med tegn fra sejren komponenter. Det beskrivende 95 Procentinterval 5000 Gentager med ryggen. Alle grupper, arenaer og fire rotationer tilhørende et frø forbliver sammen. Rækkerne pr. arena ser kun på de fire rotationer af denne arena per frø. Intervallerne anvendes til diagnose.</li>
+<li>bossfolge.cpp Starter i definerede positioner og sammenligner passivitet med korte blokkomponenter mod to på hinanden følgende angreb. Det første angreb og fase er givet. Det næste angreb er regelmæssigt bestemt. Alle seks tilladte sekvenser er påkrævet pr. fase og belægning.</li>
+</ul>
+<h2>Yderligere prøver</h2>
+<ul>
+<li>Ergaenzen.ps1 Til skrivning og læsning af en syntetisk profil, to separate processer starter. Scriptet også måler 120 TLS- Feedback med og uden syntetiske sprogpakker. Forsinket verzoegerung.py Begge retninger er lokalt omkring hver 20 ms fra modtagelsen af dataene. Fremsendelsen afsluttes TLS Nej. Tidsværdierne indeholder også Windows- Schedulere og begge spilprocesser. Der kræves ikke internetforbindelse til dette.</li>
+<li>FestePlaetze. PS1 bruger det samme program som hovedmålingen med kontakten til den oprindelige tildeling. Begge detaljer sammenlignes. Standardkolonnen i Start-A.csv indeholder de særskilt gentagne vindere af denne faste opgave.</li>
+<li>Prøvebænken starter vinduer og processer uden rigtig stemmeoptagelse. Fysiske anordninger, synlig latens på monitoren og en overvåget gruppe forbliver separate acceptpunkter. Et tomt ark er i testarkivet.</li>
+</ul>
+<h2>Efterfølgende prøvning 0.8.0 og tæller - test 0.8.2</h2>
+<p>Nachtest.ps1 Bygger to ekstra programmer til den endelige måling uden EPOST_LAB. Du tjekker for de seks regelmæssige rækker i A og Control vindere, aktiv varighed og begivenhed starter. Begivenhedernes sekvenser er counter - testet som strenge med førende nuller. Den særskilte prøve omfatter pr. tal 100 Bekæmpelse af Stefan med normale regler 100 med et liv og 100 mod chefen. Det overlapper med den forreste række. Øget stress kan også skyldes miljøvirkninger.</p>
+<p>I det upakkede testarkiv sammenligner følgende kommando de leverede checksummer, oprindelige grupper, scenarienøgler og Windows- Målinger. Han læser kun ZIP &amp;apos; en som data. Den anden Linux- Gentagelse bekræftes kun af de medfølgende checksummer. The Ewn Windows- Run A og B er helt til stede.</p>
+<pre><code class="language-powershell">python .\Labor\nachvergleich.py .
+</code></pre>
+<h2>VSync og fuld billedafstand</h2>
+<p>Testen anvender det samme FrameClock Som i spilloop. For det første er skiftplanen åbnet, og dens tid i Praxis.log indspillet. Kampen begynder bagefter. Intet kampbillede er givet på forhånd. Den 2.160 Trin med de foregående faser, de tre måleafsnit og grænsen 1.000/60 MS bevares. Hvis der opstår en fejl i SDL_SetRenderVSync, når testtilstand eller udløsning, forsøget stopper.</p>
+<ul>
+<li>Praxis/Zeiten.csv indeholder den tidligere serie alle fra begyndelsen af simulationen til returnering fra SDL_RenderPresent. Det inkluderer VSync ventetiden i denne samtale.</li>
+<li>Praxis/Bildabstand.csv desuden, i nanosekunder, registrerer den komplette afstand mellem to returneringer ( )interval_ns), ventetiden før indrejsen (pace_ns), begivenheden og lydbehandling før kryds (input_ns), varigheden fra kryds til retur (active_ns) og præsentationen heraf (present_ns). Den første afstand begynder, når lagplanen åbnes. Mellem to afkast er der yderligere administrative indsats og logning.</li>
+<li>takt.py Matcher alle trin med den oprindelige tidsserie. Praxis/Takt.csv både fordelinger, herunder maxima og overskridelser. Målingen slutter i processen. Der kan ikke påvises en fysisk ændring af billedet på skærmen.</li>
+<li>En lavere værdi for alle alene optager hverken en højere rammehastighed eller permanent ensartede billedafstande. Skærmfrekvensen forbliver uændret. I tilfælde af en 60- Hz @-@ skærm allerede den nominelle varighed er præcis på grænsen.</li>
+</ul>
+<h2>Højvisitetsvest @-@ prøve og afstemning</h2>
+<p>Den automatiske accept bygger weste.cpp Uden EPOST_LAB og kontrolleret 21 sager. Weste.csv angiver tidspunktet for det første effektive hit. Den sidste linje kontrollerer den resterende beskyttelse efter re - indgang. De fem datoer i de fire - fest fest er også i symmetrie.hpp indesluttet.</p>
+<p>Det udpakkede arkiv indeholder de fuldstændige data for den samlede pakke. Følgende opkald lyder disse som data og sammenligner vindere, varighed, status sekvenser og andre felter med Windows Løb. Han behøver ikke en separat Linux- installation.</p>
+<pre><code class="language-powershell">python .\Labor\vergleich081.py .
+</code></pre>
+<p>Den foregående indkaldelse nachvergleich.py henviser fortsat til  0.8.0 og 0.8.1. Den Windows- Rækker til begge stande er under Nachweise/Zwischen Gemt under. Programmet vergleich081. py compares 0.8.1 og 0.8.2 med den nye pakke. Serien 40000 og 50000 er yderligere målinger, den uafhængige endelige kontrol har forskudt 60000.</p>
+<p>I det udpakkede testarkiv genererer kommandoen <code>python .\Labor\zeitverlauf.py .\Nachweise</code> det hårde tidskort. Han tester for alle 2.160 Skridt med tildeling scene, effekt nummer og stemme belastning til pre @-@ version.</p>
+</article>
+<a href="../../developer.html?lang=da-DK#d4">← Udviklerhåndbog</a></main></body></html>

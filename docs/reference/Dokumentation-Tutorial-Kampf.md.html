@@ -1,4 +1,11 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tutorial-Kampf · E-POST CHAOS</title><link rel="stylesheet" href="../style.css"><main class="reference"><a href="../developer.html">← E-POST CHAOS · Developer</a><article><h1>Kampftutorial und Aufbaukurs</h1>
+<!doctype html>
+<html lang="de-DE" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kampftutorial und Aufbaukurs · E-POST CHAOS</title><link rel="stylesheet" href="../style.css">
+<script defer src="../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../index.html?lang=de-DE">E-POST <b>CHAOS</b></a>
+<nav><a href="../developer.html?lang=de-DE#d4">← Entwicklerhandbuch</a><a href="../index.html?lang=de-DE">Spielanleitung</a></nav>
+<select id="lang" aria-label="Sprache"><option value="de-DE" selected>Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Deutsch · Original</small><article><h1>Kampftutorial und Aufbaukurs</h1>
 <p>Unter Spielen öffnet Kampftutorial die Gerätewahl. <strong>Enter / A</strong> beginnt Station 1, <strong>F4 / LB</strong> setzt die letzte Station fort, <strong>F5 / RB</strong> öffnet die Wahl aller 24 Übungen und <strong>F6 / LS</strong> beginnt den Aufbaukurs. F12 / Y und F3 / X öffnen Belegung bzw. Eingabetest. Tab / Back überspringt, R oder Pause und X wiederholt. Neu beginnen erhält die bereits bestandenen Übungen.</p>
 <p>Der Lernstand liegt im jeweiligen Profil unter Kampftutorial.txt. Das Format EPC_COURSE_1 speichert stabile Namen, die zuletzt geöffnete Station und je Übung 0 für offen, 1 für übersprungen oder 2 für bestanden. Überspringen überschreibt keinen Erfolg. Die Speicherung erfolgt bei Änderungen außerhalb der Simulation mit temporärer Datei und Profil-Sicherung. Der separate Erste Arbeitstag behält book.station. Die aktive Kurskennung sperrt die Karrierebuchung und die Erfassung des langfristigen Lernstands.</p>
 <h2>Aufbaukurs</h2>
@@ -7,4 +14,5 @@
 <p>Im Team rettet Block, Ladeschlag und Spezial einen nahen Partner. Bei Torsten und Ralf zusätzlich Angriff halten, um Reparatur bzw. Compiler zu umgehen. Das Teamfinale braucht zwei volle Leisten in Reichweite. Der KI-Partner macht automatisch mit. Die Abschlussprüfung fordert den Sieg auf KI-Stufe 1 und mindestens zwei verschiedene erfolgreiche Techniken. Der Grundkurs endet auf Stufe 0.</p>
 <h2>Prüfung</h2>
 <p>Die integrierten Tests in test.hpp und kursprobe.hpp laufen mit dem regulären Testprofil. Der isolierte Kopfversuch mit Online/Serverkern.cpp und steuergriffe.hpp bestätigte 24 Fehlversuche und 13 Erfolge der Stationen 12 bis 24. Die elf übrigen Erfolgsfälle sowie Gerätewahl und Profilwechsel werden in der Spieltestumgebung geprüft. Die beiden Duelltests nutzen die Entscheidungsfunktion als Eingabequelle, die Flankenerkennung und den produktiven Kampf bis zum Ergebnis. Kein direkt gesetztes Siegergebnis. Die Testfälle simulieren Eingaben und bestätigen keine physische Controllerprüfung.</p>
-</article></main></html>
+</article>
+<a href="../developer.html?lang=de-DE#d4">← Entwicklerhandbuch</a></main></body></html>

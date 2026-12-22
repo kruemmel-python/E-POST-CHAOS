@@ -1,4 +1,11 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>README · E-POST CHAOS</title><link rel="stylesheet" href="../style.css"><main class="reference"><a href="../developer.html">← E-POST CHAOS · Developer</a><article><h1>KR Virtual Network 2.0</h1>
+<!doctype html>
+<html lang="de-DE" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KR Virtual Network 2.0 · E-POST CHAOS</title><link rel="stylesheet" href="../style.css">
+<script defer src="../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../index.html?lang=de-DE">E-POST <b>CHAOS</b></a>
+<nav><a href="../developer.html?lang=de-DE#d4">← Entwicklerhandbuch</a><a href="../index.html?lang=de-DE">Spielanleitung</a></nav>
+<select id="lang" aria-label="Sprache"><option value="de-DE" selected>Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Deutsch · Original</small><article><h1>KR Virtual Network 2.0</h1>
 <p>KRVN verbindet Anwendungen über ausgehende Verbindungen zu einem selbst betriebenen Broker. Version 2.0 ergänzt die private Einladung um <a href="KRVN-docs-Verzeichnis.md.html">öffentliche Räume, Kurzcode und Hostwechsel</a>. Peer 1 ist der Host. Die übrigen IDs gelten im aktuellen Raum. Es entstehen keine Windows-Netzadapter oder Routen.</p>
 <h2>Eigenständig bauen</h2>
 <p>Vorausgesetzt sind PowerShell 7, die vollständige Windows-Ausgabe von KR 4.3.2 einschließlich Rust- und Zig-Toolchain sowie Go 1.27. Die Prüfungen verwenden zusätzlich Python 3, OpenSSL und für den Linux-Start Ubuntu x64. Es werden keine Go-Drittmodule heruntergeladen.</p>
@@ -21,4 +28,5 @@ go test -count=1 -parallel 4 -timeout 8m ./udp ./transport
 <li><a href="KRVN-docs-Bestand.md.html">Ausgangsstand des ersten Prüfprojekts</a></li>
 </ul>
 <p>Der aktuelle Nachweis gilt für die lokale Testumgebung. Es gibt keinen voreingestellten öffentlichen Dienst und keine Zusicherung, dass fremde Netzbetreiber die Verbindungen erlauben.</p>
-</article></main></html>
+</article>
+<a href="../developer.html?lang=de-DE#d4">← Entwicklerhandbuch</a></main></body></html>

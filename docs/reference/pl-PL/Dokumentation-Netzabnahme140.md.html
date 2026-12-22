@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pl-PL" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.4.0 · Testy sieciowe · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=pl-PL">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=pl-PL#d4">← Poradnik programisty</a><a href="../../index.html?lang=pl-PL">Instrukcja gry</a></nav>
+<select id="lang" aria-label="Język"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" selected>Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Polski · Tłumaczenie maszynowe · <a href="../Dokumentation-Netzabnahme140.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.4.0 · Testy sieciowe</h1>
+<h2>Zakres</h2>
+<p>Test wykorzystuje protokół 12 i lokalnych połączeń poprzez interfejs pętli. Symulacja C + +, jej reprezentacja binarna i dedykowana Python- Serwer. Urządzenia działają na tym samym komputerze. Test nie dowodzi dostępności przez Internet lub jakości głosu z fizycznym słuchawką. Czterogodzinna runda nie jest częścią tej akceptacji na wniosek klienta.</p>
+<h2>Uznawanie</h2>
+<p>Za Windows z KR- Łańcuch narzędziowy i już zbudowany Rust- Wykonaj bibliotekę w katalogu projektu.</p>
+<pre><code class="language-powershell">./Labor/Kern.ps1 -Job netz140 -Out ./tmp/labor
+./tmp/labor/netz140.exe
+python Online/Serverbau.py
+python Online/Servertest.py
+python Online/Servertest.py --spiel ./EPostChaos.exe
+./Netztest.ps1 -Exe ./EPostChaos.exe
+</code></pre>
+<p>Dla przebiegu laboratoryjnego dostarczone biblioteki runtime muszą znajdować się w katalogu wyjściowym lub ścieżce wyszukiwania. Włączone Linux uruchomiony proces budowy serwera i test serwera <code>python3</code>. Serwer potrzebuje OpenSSL. Dla połączenia z klientem gry TCP- Port 47931 Lokalnie za darmo. Testy z niezależnymi instancjami serwerów wykorzystują dynamicznie przypisane porty.</p>
+<h2>Zachowanie testowane</h2>
+<ul>
+<li>
+<p>Ostateczna zoptymalizowana operacja laboratoryjna została przetestowana 19.305 cztery - portrety i 73.776 Po zdjęciach. Największy zmierzony obraz czterodrogowy w tym 1.910 Byte. Bieg laboratoryjny obraca figury, arenę, zasady i poziom SI 80 Części czworo. To jest próbka kombinacji. Wszystkie 400 Numery zdarzeń są wysyłane oddzielnie przez koder i dekoder. Nieprawidłowy numer 400 zostaje odrzucony.</p>
+</li>
+<li>
+<p>Dla ośmiu - rdzeń gracza, wszystkie osiem zasad są ustawione ze wszystkimi 80 Arenas symulował wynik. Test regularnie odkodowuje grę, sprawdza dodatkowo odcinanie pakietów i kontroli w walce z Ralf Jego postać i dwie drużyny.</p>
+</li>
+<li>
+<p>Porównanie rollback ustawia skok raz na czas dla każdego z ośmiu zasad i raz opóźniony o jeden do ośmiu kroków gry. Wszystkie 64 Skorygowane stany odpowiadały w sposób poprzeczny stanowi punktualnemu. Laboratorium sprawdza również nieprawidłowe miejsca, powtórzenia i dewaluowane historii po zmianie AI.</p>
+</li>
+<li>
+<p>Przy pierwszym porównaniu, poprawiony zegar był krokiem wstecz. Podczas powtórki, C + + wybrał globalną funkcję czterech sposobów dla zmiennych pól wejściowych. Teraz jest wyraźnie <code>gross::tick</code> Dzwonili. Następnie dokonano porównania.</p>
+</li>
+<li>
+<p>W teście archiwalnym 19 Obrazy z 1.0.0, 29 Z 1.1.0, 44 Z 1.2.0 oraz 64 Z 1.3.0 Przeczytaj z lokalnego przywozu powtórki. W 156 Konwertowane obrazy mogą być ponownie wykorzystane jako protokół 12 Czytam. Oryginalne pakiety zostały odrzucone w sieci. Odcięto - odjęto archiwalne obrazy.</p>
+</li>
+<li>
+<p>Tester serwerów sprawdza UDP- znalezienie usług, TLS- Połączenie, hasło, anulowanie, nowy bilet wznowienia, przejęcie AI, pięć rozmiarów turniejów, zmiana sezonu, uczciwość rankingu i umiarkowanie. Podczas badania połączenia symulowana strata najpierw rozwiązała błąd w TLS- Degradacja. Za umyślne odłączenie się, transport zostaje odwołany. Wylogowując się w sposób uporządkowany, klient czyta do końca.</p>
+</li>
+<li>
+<p>Skrzynia obciążenia wykorzystuje osiem jednocześnie podłączonych graczy i 16 Spektatorzy. W 16 Miejsca na ruchy są sprawdzane w poprzednim pokoju kampusu przez ich własne połączenia. W przypadku szeptów, paczka językowa jest spodziewana bezpośrednio w pobliżu i wykluczona z większej odległości.</p>
+</li>
+<li>
+<p>W Windows- Klient gry został przetestowany na serwerze dedykowanym w obu trybach działania. Ostatni bohater, ostatnia arena, P1 w konkursie drużyny kawy i TLS 1.3 Potwierdzam.</p>
+</li>
+<li>
+<p>Badanie <code>Campus</code> Przeniesiony z lokalnego biura rozwoju do wspólnego ogrodu dachu i sprawdzał powrót do lokalnej przestrzeni po ucieczce, początek wielkiej walki, koniec i separacja. Wszystkie cztery sprawy zostały przepuszczone. Trwające wyszukiwanie filtrowane hasło, wymóg wolnej przestrzeni, zasady i wygasły wpisy poprawnie.</p>
+</li>
+<li>
+<p>Proces się skończył <code>Netztest.ps1</code> Spis pod Windows. W pokoju ośmiu graczy i 16 widzów. Po TCP- Anuluj na etapie gry 113 Zastępca hosta kontynuował grę z tymi samymi gośćmi. Były gospodarz został zastąpiony przez SI. Czwórka - pokój miał również zmianę gospodarza.</p>
+</li>
+</ul>
+<h2>Zameldowane pliki serwera</h2>
+<p>Oba x64- Klucze przeszły przez ławkę testową serwera z 932 klasyczne obrazy sieciowe i osiem dużych - skalowych wariantów walki. W Linux Egzamin prowadzony w Ubuntu pod WSL. Ostrzeżenie o uruchomieniu WSL poprzez niezintegrowaną ścieżkę GCC na napędzie G dotyczyło Windows- Przejęcie drogi. Budowa z rodzimym kompilatorem Ubuntu i test zakończył się kodem każdy 0.</p>
+<table>
+<thead>
+<tr>
+<th>Plik</th>
+<th>SHA-256 sprawdzone binarne</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EPostServer.dll</code></td>
+<td><code>4ec983b625dcf20daf096a993eec5b41ad1d24106c2c88e90b8598de6205f6d4</code></td>
+</tr>
+<tr>
+<td><code>libepostserver.so</code></td>
+<td><code>c25b0c867d9222f70692cf7f3e6bf6b2c6890538148fcea5de0c49f838c2e8ef</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Ograniczenia</h2>
+<p>Wstęp rollback dotyczy skoków, uderzeń i specjalnych działań z ośmiu - rdzeń gracza. W klasycznej walce czterech sposobów, poprzedni bufor wejściowy pozostaje aktywny. Przekazywanie seryjne TLS oraz TCP pozostaje na miejscu. Publicznie obsługiwana mediacja, centralna usługa rankingowa i rezerwacja wszystkich miejsc grupy nie należą do pakietu gier. Pokoje z tyłu, usługi wyszukiwania i zarządzania sezonowego uruchomić na odpowiednich operatorów.</p>
+<p>Kampus dzieli się identyfikatorem pozycji i roli. Lokalne wyniki i osobiste TATARUS- Dane nie są przekazywane w tym celu. Widz na Z1 do Z8 może biegać przed walką. Władza bojowa i kanał głosowy pozostają oddzielone.</p>
+<p><a href="Dokumentation-Mehrspieler.md.html">Kanały operacyjne, sieciowe i głosowe</a></p>
+</article>
+<a href="../../developer.html?lang=pl-PL#d4">← Poradnik programisty</a></main></body></html>

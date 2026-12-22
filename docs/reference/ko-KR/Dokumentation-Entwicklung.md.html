@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ko-KR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 의정부 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ko-KR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ko-KR#d4">← 개발자 안내서</a><a href="../../index.html?lang=ko-KR">게임 가이드</a></nav>
+<select id="lang" aria-label="언어"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" selected>한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>한국어 · 기계 번역 · <a href="../Dokumentation-Entwicklung.md.html" lang="de">Deutsch</a></small><article><p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/README.md">← 다시 E-POST CHAOS</a> · <a href="Dokumentation-Mehrspieler.md.html">멀티플레이어 및 음성 채팅</a></p>
+<h1>E-POST CHAOS 의정부</h1>
+<p>프로젝트는 KR 인증된 언어, C++20 의 의 Rust. 의 의 의 의 KR Compiler IDE 빌드 중에 언어 브리지를 만듭니다. SDL3 그것은 발표, 입력 및 오디오를 수행합니다. 대상 시스템은 Windows x64.</p>
+<h2>의약</h2>
+<ul>
+<li><a href="https://github.com/kruemmel-python/KR-Compiler-IDE">KR Compiler IDE</a> 의 의 의 Windows. 버전 1.6.0 그리고 이것은 Windows- 패키지 4.3.2 사용방법</li>
+<li>완전한 툴체인 JDK, 화물, C++20- 컴파일러 및 SDL3. Buildscript는 하위 폴더를 기다립니다 <code>dist</code>, <code>runtime</code> 의 의 <code>toolchain</code> 으로 KR-설치 디렉토리.</li>
+<li>의 의 의 의 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/TLS.ps1">TLS.ps1</a> 으로 MSYS2-MinGW64-GCC와 OpenSSL 3.6 그리고 정적 라이브러리. 표준 경로는 C:/msys64/mingw64, overwritten에 가능 <code>-OpenSSL</code>. 휴대용 DLL 포함 OpenSSL 그것은 온라인 게임에서만 필요합니다. IDE 시작 전에 PowerShell Script를 Bauen.ps1 ...</li>
+<li>의 의 의 의 Windows-Writing 충격과 Segoe UI. 수동의 생산을 위해 특별히 Consolas, Python 3, ReportLab PYPDF를 다운로드합니다.</li>
+</ul>
+<p>캐릭터, arenas, 음악 및 효과는 프로그램 코드에서 생성됩니다. 댓글은 순수한 화면 텍스트입니다. 자신의 녹음, 음악 및 채팅을 사용하여 SDL. 선택된 로컬 음성 인식 프로세스 입력. Python 실험실에서 PDF 생성 및 자동화 평가에 필요한 것입니다.</p>
+<h2>Windows- 건물</h2>
+<h3>IDE에서</h3>
+<p>프로젝트 폴더를 엽니다 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/EPostChaos.krproject">EPostChaos.krproject의 경우</a>. 입장은 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/main.kr">main.kr</a>. 의 특징 <strong>Windows x64</strong> 그리고 빌드를 시작합니다. 생성된 EXE 및 <code>SDL3.dll</code> 은 다음으로 <code>KR_BUILD</code>.</p>
+<h3>으로 PowerShell</h3>
+<p>프로젝트 트렁크에서 명령을 실행합니다. 여러분의 질문에 대한 답변 KR-설치에. 새로운 빌드 전에 실행되는 게임 인스턴스를 닫습니다.</p>
+<pre><code class="language-powershell">$KR = 'C:\Tools\KR-Compiler-Windows-x64-v4.3.2'
+.\Bauen.ps1 -KR $KR -Test
+</code></pre>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Bauen.ps1">Bauen.ps1</a> 전화 번호 KR-컴파일러와 리드 <code>-Test</code> 놀이 시험. 의 값 <code>-KR</code> 스크립트의 로컬 기본 경로를 덮습니다. 재생 가능한 버전은 폴더에 생성됩니다 <code>EPostChaos-1.6.0</code>. 스크립트는 EXE 및 실행 파일을 프로젝트 루트에 복사합니다.</p>
+<table>
+<thead>
+<tr>
+<th>의 의 의 의 Windows- 패키지</th>
+<th>의논하기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EPostChaos.exe</code></td>
+<td>게임 시작</td>
+</tr>
+<tr>
+<td><code>EPostTatarus.dll</code></td>
+<td>인력의 가장</td>
+</tr>
+<tr>
+<td><code>TATARUS-Quellen.zip</code></td>
+<td>통합 모듈 및 라이선스의 전체 소스</td>
+</tr>
+<tr>
+<td><code>assets/Orchester.epc</code> 의 의 <code>Orchester.json</code></td>
+<td>Local Music Bank 및 참조 목록</td>
+</tr>
+<tr>
+<td><code>SDL3.dll</code></td>
+<td>SDL-시간표</td>
+</tr>
+<tr>
+<td><code>libiconv-2.dll</code></td>
+<td>문자 설정 변환 SDL3</td>
+</tr>
+<tr>
+<td><code>libiconv-Lizenz.txt</code></td>
+<td>GNU 라이브러리</td>
+</tr>
+<tr>
+<td><code>EPostTLS.dll</code></td>
+<td>TLS 모든 네트워크 데이터</td>
+</tr>
+<tr>
+<td><code>OpenSSL-Lizenz.txt</code></td>
+<td>의 Licence TLS 건물 블록</td>
+</tr>
+<tr>
+<td><code>SDL3-Lizenz.txt</code></td>
+<td>관련 링크 SDL3</td>
+</tr>
+<tr>
+<td><code>Spielanleitung.pdf</code></td>
+<td>일러스트 매뉴얼 F8</td>
+</tr>
+<tr>
+<td><code>Spielanleitung.txt</code></td>
+<td>텍스트 버전</td>
+</tr>
+<tr>
+<td><code>Setup.ps1</code></td>
+<td>설치를 위한 Dialogue Windows</td>
+</tr>
+<tr>
+<td><code>Installieren.ps1</code></td>
+<td>현재 선택된 복사본 Windows-시작 메뉴 단축키로 사용자</td>
+</tr>
+<tr>
+<td><code>Online/</code></td>
+<td>의 특징 Relay, 디렉토리, 서버 및 각 테스트</td>
+</tr>
+<tr>
+<td><code>Mods/</code></td>
+<td>예시 캠페인 밤 스위치 13</td>
+</tr>
+<tr>
+<td><code>docs/</code></td>
+<td>GitHub 게임 지침 및 개발자 매뉴얼 페이지</td>
+</tr>
+<tr>
+<td><code>Dokumentation/</code></td>
+<td>모드, 문자, 네트워크 및 음성 채팅에 대한 메모</td>
+</tr>
+</tbody>
+</table>
+<h3>전체 패키지의 서버</h3>
+<p>의 값 <code>-ServerBin</code> 의 의 Bauen.ps1 두 개의 별도 컴파일된 서버 라이브러리와 디렉토리를 이름을 지정합니다. - 연혁 EPostServer.dll 의 의 Windows 의 의 libepostserver.so 의 의 Linux 으로 Online/Serverbau.py 같은 소스에서. 상세 정보 <a href="Dokumentation-Mehrspieler.md.html">멀티플레이어</a>. 일반 게임 작동을 위해 Python 서버 모듈은 여전히 필요합니다.</p>
+<h2>시험 시험</h2>
+<p>으로 <code>$env:EPOST_PYTHON=&quot;python&quot;</code> 의 의 <code>./Labor/Konzern160.ps1</code> 자체 테스트 폴더에 세 개의 브라우저 역할을 포함하여 그룹을 확인합니다. 의 의 의 의 <a href="Dokumentation-Abnahme153.md.html">합격 시험의 1.5.3</a> 그것은 개정 및 포함 Windows- 포장. 의 의 의 의 <a href="Dokumentation-Abnahme151.md.html">버전 테스트 보고서 1.5.1</a> 패킷 검사, 네트워크 측정, 프레임 시간 및 테스트 제한이 포함되어 있습니다. 의 의 의 의 <a href="Labor-README.md.html">시험 스위트</a> 반복 순서 설명.</p>
+<p>성공적인 빌드 후, 이 명령은 직접 네트워크 연결을 확인합니다.</p>
+<pre><code class="language-powershell">.\Netztest.ps1
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>의 특징</th>
+<th>의논하기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>테스트 재생 <code>-Test</code></td>
+<td>시뮬레이션 전투, 규칙, 메뉴, 저장, 버튼, 가상 오디오 장치 및 gamepad</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Netztest.ps1">순 시험</a></td>
+<td>4실 8실 <code>127.0.0.1</code>, 결합, 입력, 음성 전송, 호스트 변경 및 AI 교체</td>
+</tr>
+<tr>
+<td>창 시험</td>
+<td>프로그램의 시작, 라운드로 변경, 휴식, 반환 및 마무리</td>
+</tr>
+</tbody>
+</table>
+<p>폴더 <code>Tests</code> 게임 시험 포함 <code>Testbericht.txt</code>, 네트워크 테스트 결과 <code>Netztest.txt</code> 스크린 샷. 다음 창 테스트 보완 <code>Fenstertest.png</code> 의 의 <code>Audiotest.txt</code>.</p>
+<p>&lt;details&gt;
+&lt;summary&gt;창 테스트 PowerShell 의령&lt;/summary&gt;</p>
+<pre><code class="language-powershell">$exe = (Resolve-Path .\EPostChaos.exe).Path
+$tests = New-Item -ItemType Directory -Force -Path .\Tests
+$env:EPOST_WINDOW_TEST = '1'
+try {
+    $prozess = Start-Process -FilePath $exe -WorkingDirectory $tests.FullName -WindowStyle Hidden -Wait -PassThru
+    if ($prozess.ExitCode -ne 0) { throw &quot;Fenstertest fehlgeschlagen ($($prozess.ExitCode))&quot; }
+} finally {
+    Remove-Item Env:EPOST_WINDOW_TEST
+}
+</code></pre>
+<p>&lt;/details&gt;</p>
+<p>의 의 의 1.3.0 의 의 514 Unit 검증 Windows- 포장되지 않은 패키지에서 건물 및 재. 창 테스트 및 로컬 네트워크 테스트도 통과. 짧은 경력 시험은 승리에 대한 특정 조건을 설정. 실험실의 측정 시리즈는 응용 프로그램을 완전히 재생합니다. 음성 테스트는 가상 장치와 합성 신호를 사용합니다. 여러 PC, 물리적 컨트롤러 및 게임 밸런스를 통해 사운드, 대기시간도 실제 조건에서 평가해야 합니다.</p>
+<h2>프로젝트 구조</h2>
+<table>
+<thead>
+<tr>
+<th>의 지역</th>
+<th>관련 항목</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>놀이 및 입력</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/spiel.hpp">spiel.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/tasten.hpp">tasten.hpp</a></td>
+</tr>
+<tr>
+<td>전투 및 AI</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/main.kr">main.kr</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kampf.hpp">kampf.hpp</a></td>
+</tr>
+<tr>
+<td>규칙 및 목표</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/regeln.hpp">regeln.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/auftraege.hpp">auftraege.hpp</a></td>
+</tr>
+<tr>
+<td>그림과 단계</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/grafik.hpp">grafik.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/figuren.hpp">figuren.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/halle.hpp">halle.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/welten.hpp">welten.hpp</a></td>
+</tr>
+<tr>
+<td>메뉴 및 프로필</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/menue.hpp">menue.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/schichtbuch.hpp">schichtbuch.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/ueber.hpp">ueber.hpp</a></td>
+</tr>
+<tr>
+<td>의정부</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/netz.hpp">netz.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/netzbild.hpp">netzbild.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/online_menue.hpp">online_menue.hpp</a></td>
+</tr>
+<tr>
+<td>오디오 오디오</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/audiogeraete.hpp">audiogeraete.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/einstellungen.hpp">einstellungen.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/durchsagen.hpp">durchsagen.hpp</a></td>
+</tr>
+<tr>
+<td>음성 채팅</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/sprache.hpp">sprache.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/sprachaktivierung.hpp">sprachaktivierung.hpp</a></td>
+</tr>
+<tr>
+<td>시험 시험</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/test.hpp">test.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/netztest.hpp">netztest.hpp</a></td>
+</tr>
+</tbody>
+</table>
+<h3>시뮬레이션 및 네트워크</h3>
+<p>게임이 계산됩니다 60 초당 시뮬레이션 단계. 의 의 의 의 Rust 의 특징 <code>launch_speed</code> 으로 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/main.kr">main.kr</a> 응력, 공격력 및 무게에서 재 코일을 계산합니다. 빠른 반복을 위해, 스냅샷의 8 초까지 기억에 남아 있습니다. 별도의 스튜디오는 현지 및 자체 호스팅 게임에서 최대 54.000 최대를 위한 이미지 자료 세트 30 소요시간 30 초당 이미지. 재로드 및 비디오 수출은 로컬로 실행됩니다.</p>
+<p>호스트는 게임 세계를 시뮬레이션합니다. 입력을 보내고 스냅샷을 수신합니다. 의 의 의 1.6.0 관련 프로토콜 14 의 의 의 의 TCP- 포트 <code>47931</code>. 호스트는 같은 연결을 통해 다른 PC에 음성을 전달합니다. 모든 채널은 TLS 1.3 객실당 새로운 자기 위탁 인증서 및 SHA-256-Pinning.com에 대한 정보 호스트는 공간의 정체성을 제공합니다. 세션은 일반 텍스트 모드가 없습니다.</p>
+<h3>언어 처리</h3>
+<p>SDL3 단일 신호가 발생 16 kHz 블록의 20 의. μ-Law 코딩은 주변을 요구합니다 128 kbit/s 오디오 데이터. Local Voice 활성화는 계정 수준, 배경 소음 및 정기적 인 상태로 유지됩니다. 헤더는 구성한다 120 언어의 시작을 포함한 MS. 자동 시스템 교량은 최대에서 틈새 360 의. Language data는 반복 또는 프로파일 파일의 일부가 아닙니다.</p>
+<h2>제어 센터 1.5.1</h2>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kontrollzentrum.hpp">kontrollzentrum.hpp</a> 명령, 인터페이스, 로그 및 이전 점수로 반환합니다. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kollegen.hpp">kollegen.hpp</a> 계획 작업, 휴식 및 접촉. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/abteilungen.hpp">abteilungen.hpp</a> 역을 그릴. 시험 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/control151.cpp">control151.cpp의</a> 의 의 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/organismen150.cpp">organismen150.cpp의</a> 게임 인터페이스를 확인하고 네이티브 서비스에 원래로 돌아갑니다.</p>
+<h2>TATARUS 으로 1.5.1</h2>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Bauen.ps1">Bauen.ps1</a> 팟캐스트 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Tatarus/Bauen.ps1">Tatarus/Bauen.ps1</a> ... Tatarus 폴더에는 모듈, Game Bridge, 라이센스 및 문서화 된 변경에 사용되는 모든 원본 소스가 포함되어 있습니다. 제공된 참고 시험은 함께 실행됩니다 <code>./Tatarus/Bauen.ps1 -Tests</code>. toolchain을 변경하기 전에 빈 출력 디렉토리를 지정합니다.</p>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/leben.hpp">leben.hpp</a> 프로그램 디렉토리에서 모듈을로드하고 stimuli을 통과하고 mutex를 통해 측정 된 값을 걸립니다. 의 의 의 의 100 기관은 4개의 계산 통로와 평행으로 산출됩니다. 렌더링 스레드는 항상 마지막 전체 그룹을 처리. 프로필 변경은 지속적인 저장을 기다리고 있습니다. 의 의 의 <a href="Dokumentation-Leben150.md.html">Gameplay 및 데이터 보호</a>.</p>
+<h2>의 확장 1.3.0</h2>
+<p>클라이언트와 서버 상태는 동일한 소스 상태에 속하는 것입니다. <code>gross.hpp</code> 플레이어 PC에 8 석의 시뮬레이션을 포함합니다. <code>netzrunde.hpp</code> 추가 좌석과 회사 투어에 좌표를 동기화합니다. 전용 서버는 정규 모드 및 토너먼트에 남아 있습니다. <code>fernsehen.hpp</code> 실제 AI 게임을 평가, <code>chaosstudio.hpp</code> 로컬 mod 형식의 두 번째 버전을 수출합니다. 제어는 <a href="Dokumentation-Studio120.md.html">스튜디오 가이드</a> 기술.</p>
+<h2>지역 정보</h2>
+<p>게임은 아래의 파일을 넣어 <code>%APPDATA%\KR\EPostChaos</code> ...</p>
+<table>
+<thead>
+<tr>
+<th>의 의 의 의</th>
+<th>의 의</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Stempelpass.txt</code></td>
+<td>배지, 기록, 경력 및 다섯 워크샵 장소</td>
+</tr>
+<tr>
+<td><code>Tasten.txt</code></td>
+<td>키보드 및 gamepad 할당</td>
+</tr>
+<tr>
+<td><code>Optionen.txt</code></td>
+<td>오디오 선택, 감도, 양 및 게임 옵션</td>
+</tr>
+<tr>
+<td><code>Anzeige.txt</code></td>
+<td>Active profile, window, 댓글 및 그래픽 옵션</td>
+</tr>
+<tr>
+<td><code>Ausweis.txt</code></td>
+<td>신문, 순위 및 성공을위한 경력 포인트 및 카운터</td>
+</tr>
+<tr>
+<td><code>Stempelpass.txt.Figuren</code></td>
+<td>지역 그림 Variants</td>
+</tr>
+<tr>
+<td><code>Firma.txt</code></td>
+<td>통계, 지도, 주문, 사무실, 재능 및 TV 시즌</td>
+</tr>
+<tr>
+<td><code>KI-Training.txt</code></td>
+<td>선택 학습 수준 및 지역 리그</td>
+</tr>
+<tr>
+<td><code>Technik.txt</code></td>
+<td>표시, 효과, 언어 및 자발적인 갱신 검사</td>
+</tr>
+<tr>
+<td><code>Sicherung/1</code> 으로 <code>Sicherung/3</code></td>
+<td>자동 신관 때 단면도 변화 또는 시작</td>
+</tr>
+<tr>
+<td><code>Export</code>, <code>VorImport</code></td>
+<td>복구하기 전에 백업과 수동 프로파일 전송</td>
+</tr>
+<tr>
+<td><code>Schichtfolge100.txt</code></td>
+<td>컵, 야간 교대 및 3 이야기</td>
+</tr>
+<tr>
+<td><code>Arena.epc</code>, <code>Film-*.epcr</code>, <code>Foto-*.png</code>, <code>Clip-*.avi</code></td>
+<td>Explicitly 수출된 파일</td>
+</tr>
+</tbody>
+</table>
+<p>첫 번째 ID 카드는 이전 저장 위치를 사용합니다. 다른 세 가지는 하위 폴더를 사용합니다 <code>Profil-2</code> 으로 <code>Profil-4</code>. 키보드, 소리, 도표 및 장치 조정은 일반에서 남아 있습니다.</p>
+<p>디바이스는 이름과 같은 이름을 가지고 있다면, 순서로 지정됩니다. 게임이 성공적으로 저장되면, 그것은 이전 프로파일을 포함 EPOST_BOOK_2 의 의 EPOST_BOOK_3 형식에서 EPOST_BOOK_4. 대체하기 전에, 마지막 상태는 Stempelpass.txt.bak는 복사했습니다. 또한 인력 파일이 포함되어 있습니다. 이전 버전으로 돌아가려면 업데이트 전에 프로파일 폴더를 저장하십시오. 마이크는 충전 후 자동으로 시작되지 않습니다.</p>
+<h2>재창조 매뉴얼</h2>
+<p>완료된 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Spielanleitung.pdf">게임 설명서</a> 프로젝트 트렁크에 있습니다. 새 버전의 경우, 첫 번째 리드 KR-내부 그런 다음 그들을 사용 PowerShell- 원하는 세션 Python-설치시 ReportLab.</p>
+<pre><code class="language-powershell">.\Handbuch\Erstellen.ps1 -KR $KR -Python python
+</code></pre>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/illustrate.cpp">illustrate.cpp</a> 게임 장면과 샘플 데이터를 렌더링합니다 SDL3. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/manual.py">manual.py</a> 설정하기 73 내비게이션 및 북마크를 포함한 페이지. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/Erstellen.ps1">Erstellen.ps1</a> 아래 PDF를 넣는다 <code>output\pdf</code> 프로젝트 루트와 기존 빌드 및 버전 폴더에 복사합니다.</p>
+<h2>합격 시험 0.9.0</h2>
+<p>의 모든 56 주요 목적; 및 108 통계 그룹 목표 달성 현지 시험 포함 2.160 VSync를 포함한 활성 프레임 시간 최대 10,87 의. 두 가지 비용 사이의 완벽한 거리는 최대에 도달 18,48 의. 밸런스 버전은 4시간 실행을 통해 이동하지 않았습니다.</p>
+<h3>Rita 의 결과 Torsten</h3>
+<p>Ritas Wischsalto 은 이제 충분히 118 화소 넓게와 더 recoil가 있습니다. Torsten의 키 Vortex는 기침입니다 105 픽셀의 폭과 계속 원인 19 스트레스 포인트. 이 값은 모든 숫자에 적용됩니다. 다음 표는 좌석 배치에 6 단계에 AI 결점의 Rita의 골동품을 보여줍니다. 출금은 탈부하에서 남아 있습니다.</p>
+<table>
+<thead>
+<tr>
+<th>의정부</th>
+<th style="text-align:right">수정하기 전에</th>
+<th style="text-align:right">의 의 의 0.9.0</th>
+<th style="text-align:right">새로운 통제 그룹</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>의 의 의</td>
+<td style="text-align:right">586/1.440 (40,69 %)</td>
+<td style="text-align:right">730/1.440 (50,69 %)</td>
+<td style="text-align:right">110/240 (45,83 %)</td>
+</tr>
+<tr>
+<td>물체와 챠오 없이</td>
+<td style="text-align:right">537/1.440 (37,29 %)</td>
+<td style="text-align:right">707/1.440 (49,10 %)</td>
+<td style="text-align:right">119/240 (49,58 %)</td>
+</tr>
+</tbody>
+</table>
+<p>총은 개발에 사용되는 시작값을 포함합니다. 별도의 제어 그룹이되었습니다 Rita 뒤에도 표준 게임에서 Torsten. 사람들이 잔액을 어떻게 유지했는지.</p>
+<h3>구조 시계 비율; 및 Windows- 패키지</h3>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/bildtakt.hpp">시간 제어</a> Active VSync 및 디스플레이 기간 동안 기다립니다 12 으로 18 입력 쿼리의 앞에 ms. 시뮬레이션 및 출력에 대해서는 최소를 요구합니다 9 의. 마지막 컴퓨팅 시간 플러스 3 이 위의 ms, 예비 즉시 증가 및 점차 감소. 지연된 산출 후에, 통제는 단계를 정정합니다. 의 경우 120 또는 144 Hz, 추가 대기 시간은 제거됩니다. 메인 루프의 이전 보호 한계가 남아 있습니다. <a href="Labor-README.md.html">측정 절차</a></p>
+<p>다른 것 <a href="Labor-README.md.html">시험 스위트</a> 반복 명령, 키 숫자 및 6개의 원본 파일과 일치하는 완전한 일치를 설명합니다. 현재 시험 그림은 안으로 있습니다 <a href="Dokumentation-Abnahme153.md.html">합격 시험 보고서</a>. 휴대용 테스트의 프로세스는 검색 경로 만 볼 수 있습니다 Windows-시스템 폴더. SDL3 공급 업체 libiconv-2.dll. 도서관은 KR-Toolchain 및 설치와 바이트에 동의합니다 <a href="https://packages.msys2.org/package/mingw-w64-x86_64-libiconv">MSYS2 GNU 라이브러리</a> 1.19-1 의향.</p>
+<p>싸움 단계는 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/simulation.hpp">simulation.hpp</a>, 접촉 해결책 안으로 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kontakte.hpp">kontakte.hpp</a>, 안으로 표하기 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/marken.hpp">marken.hpp</a> 관련사이트 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/profil.hpp">profil.hpp</a>. 의 의 의 의 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/tls.cpp">TLS- 연결</a> 의 의 OpenSSL 3.6.3, 이는 TLS.ps1 의 의 의 의 EPostTLS.dll 관련사이트 소스 수준은 로컬 라운드에 대한 외부 서비스를 사용하지 않습니다.</p>
+<h2>의 의 의 의</h2>
+<p>게임 모드, 훈련 작업, 경기장 건설 및 복도에 대한 제안으로 <a href="https://www.mariowiki.com/Super_Smash_Bros._Brawl">슈퍼 마리오 Wiki에서 게임 검토</a>. 그림과 그래픽은 프로그램 코드에서 생성됩니다. 의 의 의 의 <a href="Dokumentation-Studio130.md.html">샘플러</a> CC0 릴리즈를 문서화한 녹음을 재생합니다.</p>
+</article>
+<a href="../../developer.html?lang=ko-KR#d4">← 개발자 안내서</a></main></body></html>

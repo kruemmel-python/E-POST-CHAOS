@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KR Developer Control Center 2.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=pt-BR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=pt-BR#d4">← Guia de desenvolvimento</a><a href="../../index.html?lang=pt-BR">Manual do jogo</a></nav>
+<select id="lang" aria-label="Idioma"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" selected>Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Português (Brasil) · Tradução automática · <a href="../Dokumentation-Control170.md.html" lang="de">Deutsch</a></small><article><h1>KR Developer Control Center 2.0</h1>
+<p>Toque no menu principal <strong>ADMIN</strong>. Espere até que a cópia do teste esteja pronta. Clique em cima <strong>F3 Monitor</strong> ou pressões <strong>F3</strong>. Os anteriores 30 Ferramentas e modo de comando permanecem acessíveis. Esc fecha o monitor primeiro, outro Esc deixa a cópia de teste quando a entrada está vazia. O monitor não executa transações.</p>
+<h2>Valores de medição</h2>
+<p>Escolha um cavaleiro com o mouse ou com Tab E então a imagem para cima e para baixo. Clique em uma das seis peças ou selecione-a com topo e fundo. Na linha de detalhes, o valor com maior precisão é mostrado. Uma linha indica que falta uma medição.</p>
+<table>
+<thead>
+<tr>
+<th>Cavaleiros</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Organismos</td>
+<td>Na esquerda e na direita, escolha um dos 100 Pessoal. O monitor mostra passos, pulso, oxigênio, carga, sinapses, interações, localização e atividade.</td>
+</tr>
+<tr>
+<td>Relacionamentos</td>
+<td>Esquerda e direita mudam o segundo empregado. Ajuda e conflitos vêm da crônica da cidade armazenada. Só é legível no teste. O valor é duas vezes ajudar menos três vezes disputa, limitado a -16 Para +16. Contatos A e B são as interações totais dos respectivos organismos de teste.</td>
+</tr>
+<tr>
+<td>Recursos</td>
+<td>Taxa de quadros, taxa de trabalho de Windows- Jogando no processo MiB, CPU parte da capacidade total, tempo de execução e tempo da empresa. A medição do processo requer duas janelas de tempo de pelo menos 750 Sra.</td>
+</tr>
+<tr>
+<td>Rede</td>
+<td>Última medição de uma conexão on-line contínua na mesma sessão de jogo com indicação de tempo. RTT e Jitter mostram maximas sobre os lugares, conjuntos de dados e pacotes de áudio omitidos são somas de conexões. A cópia de teste permanece offline. Sem endereços, chaves ou conversas na exportação.</td>
+</tr>
+<tr>
+<td>Economia</td>
+<td>Liquididade, dívidas, atraso, quantidade ordenada, moral e estoque da cópia de teste.</td>
+</tr>
+</tbody>
+</table>
+<h2>Comparações</h2>
+<ol>
+<li>Pressione <strong>F5</strong> Ou clicando <strong>- Notem o status</strong>. A base permanecerá na memória durante a sessão de teste.</li>
+<li>Feche o monitor com Esc. Escolha outro suprimento de café no Centro de Controle. Abra o monitor novamente.</li>
+<li>A diferença da linha de base aparece como Δ. Os quatro valores históricos imutáveis do par não mostram diferença.</li>
+<li><strong>F6</strong> Escrevendo KR- Monitor-&lt;runtime&gt;.csv na pasta de perfil. O CSV contém um cabeçalho e 30.318 Linhas de medição para 100 organismos; 4.950 Casais e três outros cavaleiros. A seção da coluna conta as abas 0. As identidades pessoais começam em 1. Campos vazios indicam dados indisponível. Mais uma F5- A pressão repõe a base.</li>
+</ol>
+<p>O comando existente <strong>Exportar</strong> para KR-Messwerte.csv, KR-Konzern.csv e KR-Protokoll.txt Também é utilizável independentemente disso. Testes em Labor/Control170.cpp Exigir o jogo como o KR Unidade de tradução, DLLs de corrida e um diretório de testes vazio.</p>
+</article>
+<a href="../../developer.html?lang=pt-BR#d4">← Guia de desenvolvimento</a></main></body></html>

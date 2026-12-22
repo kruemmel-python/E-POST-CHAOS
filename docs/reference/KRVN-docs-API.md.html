@@ -1,4 +1,11 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>API · E-POST CHAOS</title><link rel="stylesheet" href="../style.css"><main class="reference"><a href="../developer.html">← E-POST CHAOS · Developer</a><article><h1>KRVN 2.0 · Einbindung in ein zweites Projekt</h1>
+<!doctype html>
+<html lang="de-DE" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KRVN 2.0 · Einbindung in ein zweites Projekt · E-POST CHAOS</title><link rel="stylesheet" href="../style.css">
+<script defer src="../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../index.html?lang=de-DE">E-POST <b>CHAOS</b></a>
+<nav><a href="../developer.html?lang=de-DE#d4">← Entwicklerhandbuch</a><a href="../index.html?lang=de-DE">Spielanleitung</a></nav>
+<select id="lang" aria-label="Sprache"><option value="de-DE" selected>Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Deutsch · Original</small><article><h1>KRVN 2.0 · Einbindung in ein zweites Projekt</h1>
 <p>Kopiere api/krvn.h und api/krvn.hpp in den Include-Pfad deines KR-Projekts. Verwende #include &quot;krvn.hpp&quot; aus dem C++20-Teil einer main.kr. Unter Linux vor dem Include KRVN_DYNAMIC definieren oder libkrvn.so verlinken. Lege KRVN.dll beziehungsweise libkrvn.so neben das Programm. Unter examples/main.kr.in steht ein vollständiger Aufrufer. Weder der Client noch der Broker importieren SDL oder Spielcode.</p>
 <h2>Lebenszyklus</h2>
 <p>Ein Besitzer pro Context, keine Kopien. Vor dem Start ca, limit und mode festlegen. create erhält die Brokeradresse mit TCP-Port, Anwendungskennung, Identität des Hosts, Relay-Richtlinie und ein optionales Passwort. Bei READY ist invite verfügbar. Beim Gast zuerst parse aufrufen und die Anwendungskennung, den Fingerabdruck sowie den Broker prüfen. Erst nach Bestätigung join aufrufen. Erfolgreicher Aufruf bedeutet angenommenen Auftrag. Erst CONNECTED gibt den Peer für I/O frei. Der Wrapper akzeptiert den Peer beim Abruf dieses Ereignisses. Verifiziere die Gegenstelle mit einem inneren authentifizierten Protokoll vor der Übermittlung privater Inhalte.</p>
@@ -56,4 +63,5 @@
 </tr>
 </tbody>
 </table>
-</article></main></html>
+</article>
+<a href="../developer.html?lang=de-DE#d4">← Entwicklerhandbuch</a></main></body></html>

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="cs-CZ" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Znaky, speciální útoky a editor · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=cs-CZ">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a><a href="../../index.html?lang=cs-CZ">Návod ke hře</a></nav>
+<select id="lang" aria-label="Jazyk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" selected>Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Čeština · Strojový překlad · <a href="../Dokumentation-Figuren100.md.html" lang="de">Deutsch</a></small><article><h1>Znaky, speciální útoky a editor</h1>
+<h2>Vlastní kolegové</h2>
+<p>V hlavním menu pod <strong>Extra → Editor obrázků</strong> Vybíráš si bojový styl. Každému z nich 21 Ve svém profilu si můžete uložit vlastní variantu. Role určuje váhu, tempo, rozsah, speciální útok a finální. Další nástroj nebo větší tělo nemění hitovou zónu. Všechna sedadla se stejnou rolí ukazují na stejné varianty na vašem počítači. Přezdívky, vlastní rčení a oblečení zůstávají místní.</p>
+<p>S <strong>↑ ↓</strong> Vybereš si pole a s <strong>← →</strong> Ty to změníš. Kliknutím na šipku se také změní hodnota. V polích  <strong>Jméno volajícího</strong> a <strong>Rozsudek</strong> Spouštím Enter textový vstup. Enter potvrďte text, Esc odmítá vstup. Prázdné pole používá standardní text. Jméno volajícího může být až 20 UTF-8 Bytes a rčení až do 40 UTF-8- Bytes je zobrazen. Umlauti potřebují dva bajty.</p>
+<p><strong>Enter</strong> mimo textové pole nebo kliknutím na <strong>Převzetí</strong> uloží všechny editované varianty a vybere aktuální obrázek označeného místa. <strong>Návrh</strong> resetuje náhled aktuálního obrázku. <strong>Esc</strong> Nechte editora bez uložení. <strong>Tab</strong> otevře nápovědu pro klávesové zkratky Ralf Iron.</p>
+<ul>
+<li>Vlasy, barva vlasů, vousy, brýle, postava, pleti tón a nástroje mohou být zvoleny individuálně.</li>
+<li><strong>Siegeston</strong> Vyberte si publikum, nízké, světlé nebo vysoké tóny. Hlas chatu s sluchátky zůstává nezměněn.</li>
+<li><strong>Na zdraví</strong> Vyberte animaci na vítězném pódiu. <strong>Emote</strong> Při blokování ukazuje krátkou bublinu řeči.</li>
+<li>Výběr bude proveden vedle razítka pas v <code>Stempelpass.txt.Figuren</code> Smazaný. Při nahrávání hra kontroluje velikost souboru, pořadí válců, všechny hodnoty a texty. Poškozený soubor je zachován.</li>
+</ul>
+<h2>Kostýmy</h2>
+<p>Každá role má svůj originál a sedm dalších kostýmů. Takže tady je 147 Variabilita souprav pro 21 Roles. Editor také ukazuje blokované varianty. Při ukládání, to skočí na první zamčený výběr. Informace se vztahují k dokončeným hrám aktivního profilu, které jsou bodovány v průkazce razítka.</p>
+<table>
+<thead>
+<tr>
+<th>Koeficienty</th>
+<th>Uvolnit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Noční směna</td>
+<td>Okamžitě</td>
+</tr>
+<tr>
+<td>Ústřední úřad</td>
+<td>Okamžitě</td>
+</tr>
+<tr>
+<td>Pátek 15:59</td>
+<td>Jedna runda. Během útoků a v pátečním zápase, konfety padají.</td>
+</tr>
+<tr>
+<td>Vikingové</td>
+<td>Tři K. o.</td>
+</tr>
+<tr>
+<td>TATARUS</td>
+<td>Pět nábojů</td>
+</tr>
+<tr>
+<td>KR Mistře</td>
+<td>15 Oblouky</td>
+</tr>
+<tr>
+<td>Zlato</td>
+<td>20 K. o.</td>
+</tr>
+</tbody>
+</table>
+<p>Kromě toho zůstávají k dispozici tři úkoly každého souboru. Vstup vyžaduje standardní mrtvici, techniku speciální zásah. Hlavní úkol je v příslušné postavě. Noční uniforma, jmenovka a zlatý průkaz lze vytvořit odděleně v personálním souboru.</p>
+<h2>Deset nových rolí</h2>
+<table>
+<thead>
+<tr>
+<th>Úloha</th>
+<th>Hrát styl a speciální útok</th>
+<th>Konečné</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Horst, správce</td>
+<td><strong>Fraktura potrubí</strong> Vysílá vodní trysku těsně nad zemí dopředu.</td>
+<td>Přistaň!</td>
+</tr>
+<tr>
+<td>Dagmar, Ochrana údajů</td>
+<td><strong>GDPR tornádo</strong> Vyskočí a vrhá soupeře na obou stranách.</td>
+<td>Vymazání období!</td>
+</tr>
+<tr>
+<td>Bernd, pracovní rada</td>
+<td><strong>Povinné období</strong> Po krátkém startu zasáhne oblast a prodlouží to ohromující.</td>
+<td>Strike!</td>
+</tr>
+<tr>
+<td>Karin, Canteen</td>
+<td><strong>Déšť currywurstu</strong> Letí v oblouku nad zemí.</td>
+<td>Velká kuchyň!</td>
+</tr>
+<tr>
+<td>Pascal, stáž</td>
+<td><strong>Nesprávná kopie</strong> odešle dvě kopie různých rychlostí.</td>
+<td>Kopírování!</td>
+</tr>
+<tr>
+<td>Siggi, Ochrana pracovních sil</td>
+<td><strong>Zamítnutý přístup</strong> Začíná s krátkým krytím a končí s boulí.</td>
+<td>Vylučovací zóna!</td>
+</tr>
+<tr>
+<td>Bodo, účetnictví</td>
+<td><strong>Exploze nákladů</strong> Hodí minci na vlnu - tvarovaná trajektorie.</td>
+<td>ÚKOLÍ KOŘE!</td>
+</tr>
+<tr>
+<td>Petra, zaměstnanci</td>
+<td><strong>Varovná vlna</strong> Vyplňte dopisy ve dvou výškách.</td>
+<td>Vlna rezignace!</td>
+</tr>
+<tr>
+<td>Fred, Doprava</td>
+<td><strong>Expresní dodávka</strong> Pohání vozík s pytlem dopředu. Buď opatrný na hraně.</td>
+<td>Expresní náklad!</td>
+</tr>
+<tr>
+<td>Kevin, digitalizace</td>
+<td><strong>Automatizace</strong> Pošlete dron. Napraví si výšku, dokud neproletí kolem soupeře.</td>
+<td>Převzetí AI!</td>
+</tr>
+</tbody>
+</table>
+<p>Salvo může zasáhnout několik protivníků. Stejný protivník dostane ze salva nanejvýš jeden hit. Stejně jako u předchozích znaků, i finále varuje 18 Simulace je krok před jeho prvním úderem.</p>
+<h2>Ráfková krabice na nářadí</h2>
+<p>Stiskněte současně zmíněná opatření. Na tyto kombinace se vztahují také osobní tlačítka a herní zásuvky.</p>
+<table>
+<thead>
+<tr>
+<th>Vstup</th>
+<th>Účinky</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Specializovaná</td>
+<td><strong>Double - klikni</strong> Hoď obě myši. Na cestě zpátky se můžou znovu setkat.</td>
+</tr>
+<tr>
+<td>Speciální + blok + směr</td>
+<td><strong>Přetáhnout a odhodit</strong> Přiveď před sebe protivníka. Pokrytí chrání.</td>
+</tr>
+<tr>
+<td>Speciální + blok</td>
+<td><strong>Pravý - klepněte na tlačítko</strong> čítače, když blok zachytí zásah v krátkém časovém okně.</td>
+</tr>
+<tr>
+<td>Speciální + skok</td>
+<td><strong>Strg + Z</strong> Přesunout se do pozice 180 Simulační kroky, i. E. 3 sekundy při normální rychlosti hry. Stres, život a specialita jsou udržovány. Po startu a po každém re @-@ vstupu, kurz je přestavěn.</td>
+</tr>
+<tr>
+<td>Speciální + Fouk + Direction</td>
+<td><strong>Správce úloh</strong> brzdí cíl a krátce blokuje jeho speciální útok.</td>
+</tr>
+<tr>
+<td>Speciální + nabíječka</td>
+<td><strong>Bluescreen</strong> Po krátkém varování hází soupeře nahoru.</td>
+</tr>
+<tr>
+<td>Zvláštní mrtvice</td>
+<td><strong>Chyby při sestavování</strong> Vystřelí tři fragmenty kódu jako ventilátor.</td>
+</tr>
+<tr>
+<td>Speciální s plnou tyčí nebo razítkem karty</td>
+<td><strong>TATARUS</strong> Ztlumí scénu, přeruší hudbu a oznámí šokovou vlnu. Šokující vlna způsobuje.. 14 - Jo. Myši létají oběma směry. Myši letí ven a šoková vlna zasáhla každý cíl najednou.</td>
+</tr>
+</tbody>
+</table>
+<p>Záchrana mimo jeviště je prioritou. Nabité finále má přednost před kombinací klíčů. Pokud jste aktivovali snížený pohyb, pole pohyblivého kódu je eliminováno.</p>
+<h2>Počítačové odpůrce</h2>
+<p>Výběr se pohybuje od stážisty až po stážistu, profesionála, profesionála, vedoucího směny a ředitele na trvalou. Uložené hodnoty tří předchozích fází jsou zachovány. Profesionální, vedoucí směny a stálý dohled opakované standardní a nabíjecí tahy. V závislosti na bojovém stylu hledají boj zblízka, udržují si odstup nebo reagují s krytím a protiútoky. Pohybový vodič a neoddělitelně detekují blížící se projektily podle jejich polohy a rychlosti. AI nečte vstupy z jiných míst. Simulace zpracovává své akce za použití stejných pravidel pro útoky, chlady a pokrytí jako lidské vstupy.</p>
+<h2>Reprodukovatelná zkouška podle Windows</h2>
+<p>Podle proudu KR- Sestavit v adresáři projektu s PowerShell 7 Volám.</p>
+<pre><code class="language-powershell">./Labor/Figuren100.ps1 -Balance -Seed 824301
+</code></pre>
+<p>První výstupní cesta ukazuje na vlastní testovací složku. Zkouška zahrnuje kombinace, oba směry pohledu, pořadí obráceného zpracování, blokování a chybějící, všech sedm úrovní, personální soubory, simultánní hity a všechny finále. Editor test používá SDL- Software předává, ukládá náhled a porovnává pixely 168 Originální a kostýmové prezentace. Používá dočasný profil.</p>
+<p>S <code>-Balance</code> Následující 17.640 Automatické souboje. Každý z nich 210 Dva různé páry soutěží na šesti klasických arénách a všech sedmi úrovních s obrácenými sedadly. Nastavení jsou tři životy, žádné objekty a žádné náhodné události. <code>Duelle.csv</code> musí obsahovat každou šarži : <code>Bilanz.csv</code> Výhry a losování za roli. Samostatná epizoda v <code>Rita.csv</code> Zkouška Rita Výsledek Torsten n 3.360 Hodně. Na úrovni a klasické arény, startovní hodnoty běží 820001 do 820020 v obou sekvencích sedadel jednou za standardních podmínek a jednou bez objektů a událostí. Rozvaha popíše tento vzorek. Nezabírá stejnou šanci na vítězství v každém páru.</p>
+<h3>Výsledky místního pohybu údajů o 19. prosinec 2026</h3>
+<p>S výše uvedenou výchozí hodnotou, všechny 331 Zkoušky na čísla a AI, všechny 205 Přemísťovací zkoušky a všechny 421 Zkoušky na editora, skladování a prezentaci. Matrice také zkontrolovala všechny 21 Konečné zkoušky na předvolání, zásah, netrefa, konec a reset. V 168 Procento originálních variant a variant kostýmů poskytuje různé obrazové sekce. Software předává nekontroluje fyzický audio výstup a obnovuje rychlost monitoru.</p>
+<table>
+<thead>
+<tr>
+<th>Zkušební série</th>
+<th style="text-align:right">Souboje</th>
+<th style="text-align:right">Kreslení</th>
+<th>Výsledek</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Všechny 21 Čísla, sedm etap</td>
+<td style="text-align:right">17.640</td>
+<td style="text-align:right">9</td>
+<td>Vítězné podíly na trhu 42,02 % až 56,31 %, Ralf 50,00 %</td>
+</tr>
+<tr>
+<td>Rita Výsledek Torsten, sedm etap</td>
+<td style="text-align:right">3.360</td>
+<td style="text-align:right">3</td>
+<td>Rita 1.772 Výhry a Torsten 1.585 Výhry</td>
+</tr>
+<tr>
+<td>Jedenáct původních číslic, profesionál, standardní pravidla</td>
+<td style="text-align:right">13.200</td>
+<td style="text-align:right">8</td>
+<td>Vítězné podíly na trhu 43,79 % až 55,88 %</td>
+</tr>
+<tr>
+<td>Jedenáct originálních znaků, profesionálních, bez objektů a akcí</td>
+<td style="text-align:right">13.200</td>
+<td style="text-align:right">8</td>
+<td>Vítězné podíly na trhu 45,04 % až 58,13 %</td>
+</tr>
+</tbody>
+</table>
+<p>Všechny 47.400 Duels skončil v rámci simulačního limitu. Poslední dva řádky byly spuštěny se stejným maticovým programem po všech objednaných párech jedenácti původních figurek, šesti klasických arén a počátečních hodnot 1 do 20. V těchto dvou menších přímých srovnání vyhrál Rita 114 ze 240 nebo 116 ze 240 Hodně proti Torsten. V průběhu všech sedmi fází vyhrála 52,74 % z porovnání jednotlivých párů. V celkové statistice, čerpá počítat ke všem hraným hrám.</p>
+</article>
+<a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a></main></body></html>

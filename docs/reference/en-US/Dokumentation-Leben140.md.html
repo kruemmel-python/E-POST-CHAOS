@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-US" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Life in E-POST CHAOS 1.4.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=en-US">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=en-US#d4">← Developer guide</a><a href="../../index.html?lang=en-US">Game guide</a></nav>
+<select id="lang" aria-label="Language"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" selected>English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>English (US) · Machine translation · <a href="../Dokumentation-Leben140.md.html" lang="de">Deutsch</a></small><article><h1>Life in E-POST CHAOS 1.4.0</h1>
+<p>There is no coffee on Monday morning. Klaus sits in the canteen, the company has three working lines and the first shift already has an opinion on the price of coffee. Open in the main menu <strong>Live life</strong>.</p>
+<h2>Accompanying an employee</h2>
+<ol>
+<li>Open <strong>TATARUS • Live monitor</strong>. Choose a person with left and right. Up and down, eight places jump further.</li>
+<li>Observe pulse and breathing. Press <strong>X</strong> for disputes, <strong>C</strong> for clarification or <strong>G</strong> for help. These inputs are stored as actual social events. The reaction depends on the previous state.</li>
+<li><strong>Tab</strong> shows the character traits and relationships of the same person. <strong>Enter</strong> Visit her. Opens on campus <strong>L</strong> the monitor; and <strong>M</strong> the company management.</li>
+<li><strong>S</strong> The monitor requests a backup. Wait for “Secured”. When changing the profile and when finishing, it is also stored.</li>
+</ol>
+<p><img src="https://github.com/kruemmel-python/E-POST-CHAOS/raw/main/Dokumentation/images/leben140.png" alt="TATARUS with pulse progression and measured values from the game" /></p>
+<p>The curve shows the last 80 pulse values taken over by the game. It scales with the displayed area. The millisecond indication among the measured values applies to the last computation step of the entire group on the background thread. The frame rate can be set with <strong>Strg + F9</strong> show up.</p>
+<h2>Controlling the shift</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>What you can do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Company management</td>
+<td>Above and below choose a position. Increase to the right, decrease to the left. Enter invested. The amounts on the right are one-off costs. Wages work in the accounting.</td>
+</tr>
+<tr>
+<td>Leaving the company to itself</td>
+<td>Follow the chosen figure on the plan. The number per room is the occupancy. The space key takes over the figure, Enter Visit her.</td>
+</tr>
+<tr>
+<td>Research worlds</td>
+<td>Choose an experiment and start with Enter or F6 for computers. Tab Opens the associated campus space.</td>
+</tr>
+<tr>
+<td>Finding colleagues</td>
+<td>The ten characteristics and the last friendship or dispute stand next to the figure.</td>
+</tr>
+<tr>
+<td>The shift-show</td>
+<td>Choose from ten departments with the arrow keys. Enter Opens the sports editorial office. H starts existing highlights.</td>
+</tr>
+<tr>
+<td>Game Search &amp; Favorites</td>
+<td>Type a part of the name. Remove the search. Tab Changes the category, F2 And remember a hit, F3 Call him. Enter takes over, F6 Start with computers.</td>
+</tr>
+</tbody>
+</table>
+<p>On campus, one second is equivalent to one company minute. In the company management, watching and in the shift show <strong>F6</strong> It&#x27;s between a simple, ten-fold and sixty-fold speed. <strong>G</strong> Changes the weather. After seven company days, the next season begins. The accelerated speed applies to the operation. An organism step further comprises 0,1 simulated seconds.</p>
+<p>Every five company minutes an encounter can arise. All 30 Minutes are paid by the company. Each working production line offers space for five work units. Maintenance repairs failures. A thunderstorm costs a quarter of production. At zero morality, they go on strike. Coffee, breaks, wages and canteens influence the mood. A company trip brings morale up immediately 100.</p>
+<p>On <strong>Leaving the company to itself</strong> The line below the morale shows the coffee stock and the company minutes until the next evaluation. In case of 60- times the speed corresponds to half an hour of a company half a second. With <strong>M</strong> Open the line.</p>
+<p>From version 1.5.2 morale approaches the value of any billing that fits current working conditions. It changes by a maximum of six percentage points per accounting. In addition to wages, breaks, canteens and coffee, disturbances, exhaustion and actually used recovery times of the divided shift count. An empty supply strains the mood, but does not exclude recovery in normal working conditions. If the strike continues, check breaks, coffee price and wages first.</p>
+<h2>What TATARUS Calculated</h2>
+<p>The native module is used for each of the 80 fixed roles a separate instance of <a href="https://github.com/KR-Research-Labs/TATARUS-Research/tree/399f7ceae98c94a5b98337b4cf2cf74923813c36">SyntheticOrganism Of TATARUS Research and research</a> and its own context-dependent learning memory. The simulation works with 96 Neurons and six microsteps per observation. Other components include NERVUS, heart, lungs, circulation, kidneys, metabolism and social evaluation. The measured values describe the simulation.</p>
+<ul>
+<li>Motion, position, proximity, hits, lighting and noise levels come from the game world. The simulation does not receive microphone recordings.</li>
+<li>Caution and initiative can change the decision between bloc and attack in a local struggle. In the company, the internal state and social experiences influence the paths and cooperation. The ten character traits are additional game values.</li>
+<li>A team wins together. If the same role is played by both sides, no contradictory result is recorded. Skins and copies are the same role.</li>
+<li>While online games, replays, breaks and mod previews rest the local organism simulation. The profile of a player is not exchanged. The measurement in the test laboratory and the competition remain separate from the personal AI decisions.</li>
+</ul>
+<h2>Where the data are</h2>
+<p>The first score is below <code>%APPDATA%\KR\EPostChaos</code>. Other profiles use the subfolders <code>Profil-2</code> to <code>Profil-4</code>. The folder <code>TATARUS-140</code> contains two alternately described generations. A complete safeguard covers all 80 staff. Two generations needed in the short test together around 135 MiB. The actual space requirement depends on the learning level.</p>
+<p>Automatic storage occurs approximately every five minutes during the simulation. If the youngest generation cannot be loaded, the game tries the older one. If both stored generations are unreadable, the existing stock is protected from overwriting. A second process must not simultaneously change the organism data of the same profile.</p>
+<p><strong>Moving to another computer</strong> – Finish the game and copy the entire profile folder including <code>TATARUS-140</code>. The compact export function in technology &amp; security includes the classic profile files and the favorites. The large organism files remain separate. Close the game before changing versions and keep a copy of the previous profile folder.</p>
+<p>The holding shall include <code>EPostTatarus.dll</code> and the other runtime libraries besides the EXE. The source status of the module with building instructions, license and origin is in <code>TATARUS-Quellen.zip</code>.</p>
+</article>
+<a href="../../developer.html?lang=en-US#d4">← Developer guide</a></main></body></html>

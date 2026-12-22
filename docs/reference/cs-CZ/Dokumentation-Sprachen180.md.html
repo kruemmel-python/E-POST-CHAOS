@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="cs-CZ" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.8.0 · Jazyky · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=cs-CZ">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a><a href="../../index.html?lang=cs-CZ">Návod ke hře</a></nav>
+<select id="lang" aria-label="Jazyk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" selected>Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Čeština · Strojový překlad · <a href="../Dokumentation-Sprachen180.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.8.0 · Jazyky</h1>
+<h2>Změna jazyků</h2>
+<p>Otevřít v hlavním menu <strong>Společnost → Technologie a bezpečnost → Jazyk</strong>. Změna pomocí kláves se šipkami nebo klikněte na výběr jazyka. Změna se použije okamžitě. S F8 Otevřete herní průvodce pro vybraný jazyk. Pokud chybí odpovídající PDF, hra otevírá německé instrukce.</p>
+<p>Na prvním startu následuje hra Windows- Jazyk povrchu. Starší technické profily převezmou svůj předchozí postoj k němčině nebo angličtině. Hra ušetří nový výběr v profilu techniky. Různé účastníky online hry si mohou vybrat různé jazyky. Bezplatné chat příspěvky, jména a kódy profilu zůstávají v originále.</p>
+<table>
+<thead>
+<tr>
+<th>Jazyk</th>
+<th>Identifikace</th>
+<th>Jazyk</th>
+<th>Identifikace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Německý</td>
+<td>de - DE</td>
+<td>Čeština</td>
+<td>cs - CZ</td>
+</tr>
+<tr>
+<td>Anglicky ( UK )</td>
+<td>en - GB</td>
+<td>Turecko</td>
+<td>tr - TR</td>
+</tr>
+<tr>
+<td>Anglicky ( US )</td>
+<td>en - US</td>
+<td>Українська</td>
+<td>uk - UA</td>
+</tr>
+<tr>
+<td>Français</td>
+<td>FRE</td>
+<td>Русский</td>
+<td>RU - RU</td>
+</tr>
+<tr>
+<td>Español</td>
+<td>ES</td>
+<td>Svenska</td>
+<td>sv - SE</td>
+</tr>
+<tr>
+<td>Italiano</td>
+<td>IT</td>
+<td>Dansk</td>
+<td>da - DK</td>
+</tr>
+<tr>
+<td>Português ( Portugalsko )</td>
+<td>Pt - PT</td>
+<td>日本語</td>
+<td>ano - JP</td>
+</tr>
+<tr>
+<td>Português ( Brazílie )</td>
+<td>pt - BR</td>
+<td>简体中文</td>
+<td>zh - CN</td>
+</tr>
+<tr>
+<td>Nederlands</td>
+<td>nl - NL</td>
+<td>한국어</td>
+<td>Co..KR</td>
+</tr>
+<tr>
+<td>Polski</td>
+<td>pl - PL</td>
+<td>العربية</td>
+<td>ar - SA</td>
+</tr>
+</tbody>
+</table>
+<h2>Jazykové zkoušky</h2>
+<p>Im KR Developer Control Center Otevřít <strong>F4</strong> Lokalizační studio. Pomocí kláves se šipkami si vyberete katalog pro porovnání s německou šablonou. <strong>F2</strong> zapněte živý test. Nechte výhled a držte se Strg nad textem pro porovnání tokenu, zdrojového textu a výstupu. <strong>F5</strong> znovu načíst zvolený herní jazyk, <strong>F6</strong> exportuje místní soubor CSV a <strong>F7</strong> Zkontrolujte dostupné znaky. Výstraha šířky ukazuje, že hra musí být vhodně zabudována do dostupné oblasti.</p>
+<h2>Vedení katalogů</h2>
+<p>Editable překlady jsou v <code>Sprachen/&lt;Kennung&gt;.json</code>. Jedním z klíčů je německý zdrojový text včetně jeho mezer. V JSON- Soubory také slouží manuálu a serveru rozhraní. Zapnout <code>Sprachen/Korrekturen</code> jsou redakční překlady, které byly převedeny do příslušných jazykových verzí.</p>
+<p>Vytvořil změny <code>python Lokalisierung/katalog.py</code> od JSON- Soubory UTF-8- Katalogy pro vaše vlastní <a href="Lokalisierung-README.md.html">i18Token- Motor</a>. Jádro C + + je součástí hry. Pro zobrazení textu, ani překlad modelu ani API- Klíče jsou potřeba. Zařízení používá dodatečný <code>Sprachen/Setup.json</code>.</p>
+<p>Herní texty byly vytvořeny pomocí lokálně provedených překladových modelů a editoriálně vytvořených pojmů. Neexistuje žádný úplný úpadek rodné řeči. Při provádění změn zkontrolujte slovní hry, krátká slova, klíčová jména a dynamicky složené zprávy. Němec je referenční verze.</p>
+<h2>Vytváření manuálu</h2>
+<p>Po KR- Vytvořit vytvořený <code>Handbuch/Erstellen.ps1 -Alle</code> obrázky a dokumenty ve všech jazycích. Jednotlivé jazyky lze použít například s <code>-Sprachen fr-FR,ja-JP</code> Výběr. Za tímto účelem, vhodné Windows- Písma jsou nainstalována. Pro aktuální PDF budovu Python, ReportLab a PYPDF je nutný. Německé vydání je na hře, další vydání jsou pod <code>Handbuch/&lt;Kennung&gt;</code>. Po vytvoření rekonstruovaného balíčku tyto dokumenty také kopíruje do distribuce.</p>
+<p>Pro doplnění k manuálním textům <code>python Handbuch/manual.py --extract</code> a pak nové záznamy <code>Handbuch/segmente.json</code> v jazykových souborech. Generátor hlásí chybějící segmenty a chybějící znaky.</p>
+</article>
+<a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a></main></body></html>

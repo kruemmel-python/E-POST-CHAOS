@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>i18Token 内 E-POST CHAOS · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=zh-CN">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a><a href="../../index.html?lang=zh-CN">游戏指南</a></nav>
+<select id="lang" aria-label="语言"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" selected>简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>简体中文 · 机器翻译 · <a href="../Lokalisierung-README.md.html" lang="de">Deutsch</a></small><article><h1>i18Token 内 E-POST CHAOS</h1>
+<h2>来源</h2>
+<p>文件夹 i18Token 包含项目中的 C++ 核心 i18Token 开发商的主引擎. 供应的 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Lokalisierung/i18Token/LICENSE">许可证文件</a> 是 GNU AGPL v3 的缩写 。 最初的README徽章被称作&quot;麻省理工&quot;. 合并后,将原样不动地取代所提供的许可证文本。 澄清可能单独释放是权利人的责任。</p>
+<p>Am 20.12.2026 使用该目录的链接 C++20- 动漫切换,读取考试补充的查询,占位指数和考试的复录深度有限,逃生序列补充了百分比和空格. 原引擎的源文件仍然分开.</p>
+<h2>运行时间</h2>
+<p>就是这样 KR- 开始计划 core.hpp 在他的单人翻译单位里有一次. 头部包括引擎执行. 不需要为此再加一个引擎 DLL.</p>
+<p>epci18n: 负载函数负载 UTF-8- 指定目录中的目录。 检查语法,双键 UTF-8,引用,循环和已存在的语言标识符. 失败的更改将获得先前的活跃视图 。 无效或缺失的明选目录提供虚假内容。 如果目录文件缺失,德国语直接通过源文本工作.</p>
+<p>在个人条目缺失的情况下,首先来自葡萄牙的葡萄牙语适用于巴西,后适用于英国英语. 其他非德文语言则以英式英语为保留地. 一个可选目录头@meta fallback=xx-XX可以更改顺序. 如果没有翻译,则使用德文源文本进行查找. 职能 lookupToken 如果身份不明,则需要一个ID并返回一个空字符串。</p>
+<p>德国字符串决定 16-通过FNV-1a 来表示十六进制数字的ID 64 关于未更改的 UTF-8- 贝特斯 资本化和空地也具有相关性。 目录格式允许在ID后括号内可选标签. 输出密钥的示例</p>
+<pre><code class="language-text">@meta locale=fr-FR
+a430d84680aabd0b: Bonjour
+</code></pre>
+<p>占位者%0, %1 等 语 文 可能改变他们的秩序。 传出玩家名等参数为字面. 双百分数表示百分数. 双相 @ 等同为一相 @. 拼写\s 的边上有空格 。 双回击会给予一回击. 变体{零},{一},{二},{few},{多}和{其他}可用于整数复数.</p>
+<h2>测试</h2>
+<p>与项目压力 C++20- 工具链 KR Compiler IDE 执行。</p>
+<pre><code class="language-powershell">g++ -std=c++20 -Wall -Wextra -Werror Lokalisierung/test.cpp -o TestI18n.exe
+./TestI18n.exe
+g++ -std=c++20 -Wall -Wextra -Werror Lokalisierung/qa.cpp -o Katalogtest.exe
+./Katalogtest.exe Sprachen &gt; Kataloge.csv 2&gt; Katalogfehler.txt
+</code></pre>
+<p>被孤立的引擎测试在临时目录中生成自己的样本文件. 质检局则检查实际 20 用于对已删除的每个替换解析度前的目录 。 它报告缺少和出乎意料的ID,空值,被损坏的字符和错误的占位符. 相同的字符串被单独计算,因为名称和一些名词在语言上可以相同. 返回值 0 表示结构测试已经通过. 德国源目录的完整性,语言质量和可见文本宽度需要额外的检查.</p>
+</article>
+<a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a></main></body></html>

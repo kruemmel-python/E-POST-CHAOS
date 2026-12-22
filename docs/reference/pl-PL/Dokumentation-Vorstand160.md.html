@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pl-PL" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wspólne zarządzanie · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=pl-PL">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=pl-PL#d4">← Poradnik programisty</a><a href="../../index.html?lang=pl-PL">Instrukcja gry</a></nav>
+<select id="lang" aria-label="Język"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" selected>Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Polski · Tłumaczenie maszynowe · <a href="../Dokumentation-Vorstand160.md.html" lang="de">Deutsch</a></small><article><h1>Wspólne zarządzanie</h1>
+<p>Otwarcie E-POST CHAOS kwatera główna Grupy, rozpocząć w ramach scenariuszy <strong>Wspólne zarządzanie</strong> I zostaw otwartą kwaterę główną. Firma działa na kalkulatorze gry. Inni ludzie pracują z tobą przez przeglądarkę. Każdy widzi każdego 19 obszary przeniesione. Dla niezależnej firmy z własnym serwerem, istnieje <a href="Dokumentation-Wirtschaft170.md.html">Funkcjonowanie ciągłe</a>.</p>
+<h2>Spróbuj lokalnie</h2>
+<p>Uruchom w folderze projektu Python od 3.10 Serwis. Argument jest folderem aktywnego wyniku, w którym gra files <code>Vorstand.txt</code> wyprodukowany.</p>
+<pre><code class="language-powershell">py -3 Online/Vorstand.py &quot;C:\Spiele\Mein Profil&quot;
+</code></pre>
+<p>Otwórz <a href="http://127.0.0.1:8160/">Rada </a> Wprowadź jeden z dziewięciu kluczy wydanych przy starcie. Wielokrotne role mogą działać w oddzielnych zakładkach. Usługa generuje nowe klucze za każdym razem, gdy się uruchamia.</p>
+<table>
+<thead>
+<tr>
+<th>Klucze</th>
+<th>Obszary podlegające wymianie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zarządzanie</td>
+<td>Wszystkie obszary dzielone</td>
+</tr>
+<tr>
+<td>Finansowanie</td>
+<td>Finanse, inwestycje, lokalizacje, konkurencja, przyszły fundusz, rynek światowy</td>
+</tr>
+<tr>
+<td>IT</td>
+<td>KR Research Labs</td>
+</tr>
+<tr>
+<td>Badania naukowe</td>
+<td>badania naukowe i KR Research Labs</td>
+</tr>
+<tr>
+<td>Logistyka</td>
+<td>Umowy, flota, lokalizacje</td>
+</tr>
+<tr>
+<td>Sport</td>
+<td>Sport firmowy</td>
+</tr>
+<tr>
+<td>Rada zakładowa</td>
+<td>Rada zakładowa</td>
+</tr>
+<tr>
+<td>Produkcja</td>
+<td>Umowy, flota, badania, kawa</td>
+</tr>
+<tr>
+<td>Personel</td>
+<td>Personel, życie prywatne, rada pracy</td>
+</tr>
+</tbody>
+</table>
+<p>Wybierz obszar na górze i potwierdzić akcję z klawiszami strzałek na ekranie. Ich znaczenie odpowiada lewej i prawej w grze. Wyświetlacz aktualizuje się co trzy sekundy. Gra sprawdza zamówienie z danych i dostępnych pieniędzy. Sprawdź wynik przed podjęciem następnej decyzji. Porozmawiaj z wybraną osobą podczas zmiany. Usługa nie pomija zamówień oczekujących. Jeśli widok gry został zakończony 20 Jeśli usługa zawiedzie sekundy, nie przyjmie nowych zamówień.</p>
+<h2>W sieci prywatnej</h2>
+<p>Użyj poprawnej nazwy hosta TLS- Certyfikat i związany z nim klucz prywatny. Zastąpić przykładowy adres adresem LAN komputera gry.</p>
+<pre><code class="language-powershell">py -3 Online/Vorstand.py &quot;C:\Spiele\Mein Profil&quot; --host 192.168.1.25 --port 8160 --cert zertifikat.pem --key schluessel.pem
+</code></pre>
+<p>Gracze otwierają przeglądarkę HTTPS Adres z odpowiednią nazwą i portem. Przekazywać na odpowiedni klawisz bębna tylko przez kanał chroniony. Usługa jest przeznaczona do prywatnej rundy w zaufanej sieci LAN lub VPN. Wykończ go Strg+C. Gra oszczędza firmę jak zwykle.</p>
+</article>
+<a href="../../developer.html?lang=pl-PL#d4">← Poradnik programisty</a></main></body></html>

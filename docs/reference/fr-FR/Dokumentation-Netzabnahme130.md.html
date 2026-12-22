@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr-FR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Essais d&#x27;acceptation du réseau pour E-POST CHAOS 1.3.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=fr-FR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=fr-FR#d4">← Guide de développement</a><a href="../../index.html?lang=fr-FR">Manuel du jeu</a></nav>
+<select id="lang" aria-label="Langue"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" selected>Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Français · Traduction automatique · <a href="../Dokumentation-Netzabnahme130.md.html" lang="de">Deutsch</a></small><article><h1>Essais d&#x27;acceptation du réseau pour E-POST CHAOS 1.3.0</h1>
+<p><strong>En position debout 19. Décembre 2026 · Protocole 11 · Examen du développement local</strong></p>
+<p>Le test a utilisé des processus distincts sur un PC de développement. Les Windows- et Linux-Les cœurs de serveur ont été installés après la correction de la balance pour Rita et Torsten nouvellement construit à partir de la même source. Les essais effectués sous Linux Ils couraient sur WSL à Ubuntu.</p>
+<h2>Résultats</h2>
+<table>
+<thead>
+<tr>
+<th>Domaine</th>
+<th>Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Serveurs dédiés</td>
+<td>Windows x64 et Linux x64 chacune des activités suivantes 746 essais d&#x27;image nette dans 64 et 56 Des arènes. Les deux ont traité sept variantes à grande échelle ainsi que 8 Actifs TLS- les connexions et 16 Des spectateurs en même temps. D&#x27;autres connexions au-dessus de la limite ont été rejetées.</td>
+</tr>
+<tr>
+<td>Chambres et saison</td>
+<td>Répertoire de salle, mot de passe, préparation, reprise avec nouveau ticket, remplacement AI, avancement, plans de tournoi avec 4, 8, 16, 32 et 64 Places, changements saisonniers, rejet des données de notation modifiées ainsi que des verrouillages IP et des circuits mutés en cours. L&#x27;examen du tournoi a contrôlé le calendrier du tournoi.</td>
+</tr>
+<tr>
+<td>Windows- C&#x27;est un client</td>
+<td>Le client de test joué contre la mise à jour Windows Serveur dans la salle classique et dans le combat d&#x27;équipe huit joueurs. Tous deux ont utilisé l&#x27;arène finale et le dernier rôle jouable.</td>
+</tr>
+<tr>
+<td>Changement d&#x27;hôte dans le jeu</td>
+<td>En quatre et huit, un autre joueur s&#x27;est joint à la lutte en cours. Après les forces TCP- Annuler a pris un hôte de remplacement confirmé. Au huitième tour, tous confirmés 16 Les spectateurs avant et après avoir changé de siège. L&#x27;IA a repris le personnage de l&#x27;hôte.</td>
+</tr>
+<tr>
+<td>Images réseau</td>
+<td>15.759 Images classiques couvertes 64 les modes de fonctionnement; 64 Chiffres 56 les arènes; et 15 Niveaux d&#x27;IA. Le plus gros était 1.909 - Oui. Tous 250 Les identifiants des événements ont été vérifiés séparément. 47.469 Autres images capturées toutes 392 Combinaisons de sept règles du concours et 56 Arenae jusqu&#x27;au résultat.</td>
+</tr>
+<tr>
+<td>Archives</td>
+<td>19 EPC8-, 29 EPC9- et 44 EPC10-Les images des scores précédents ont été placées localement dans EPC11 traduire et relire. Le lecteur réseau a rejeté les anciens formats. Les images raccourcies ont été rejetées.</td>
+</tr>
+<tr>
+<td>Langue</td>
+<td>Les signaux d&#x27;essai couvraient l&#x27;étalonnage, la réduction du bruit et de l&#x27;écho, le volume automatique, quatre filtres vocaux, le temps d&#x27;exécution stéréo et la direction. Les quatre signaux locaux, les annonces WAV, le silence sous-titre et le canal de visionneur séparé existaient également. Windows-Diktat a reconnu un ensemble de tests en langue allemande 200 les cadres audio générés synthétiquement.</td>
+</tr>
+<tr>
+<td>décélération et Relay</td>
+<td>Le client de développement reçu 0, 40, 80 et 150 ms temps nominal de rotation et à 80 ms avec des jitters dans chaque cas 240 Complétée TLS- Des réponses. Les Relay- les données transmises par essai à 23 des connexions parallèles avec les invités. Un autre exercice a utilisé des processus de jeu réels.</td>
+</tr>
+</tbody>
+</table>
+<p>Deux erreurs de lecture ont été trouvées lors de la vérification de l&#x27;image nette. Dans l&#x27;aréna 42 le piédestal le plus haut peut être temporairement de largeur nulle lorsqu&#x27;il est tiré. Dans les combos à air, les chiffres peuvent voler au-dessus de la gamme de hauteur précédente. Après les corrections, le test d&#x27;image nette a été passé.</p>
+<h2>Vérification</h2>
+<p>Les essais les plus importants sont reproductibles dans le projet. Ils ont besoin de Python à partir de 3.11, OpenSSL, le noyau de serveur natif respectif et pour le jeu teste Windows- La version avec leurs bibliothèques. À Windows Le port de jeu local doit être gratuit pour les tests. Les tests commencent l&#x27;un après l&#x27;autre.</p>
+<pre><code class="language-powershell">pwsh -NoProfile -File ./Netztest.ps1
+python -B Online/Servertest.py
+python -B Online/Servertest.py --spiel ./EPostChaos.exe
+python -B Online/Relaytest.py
+python -B Online/Relaytest.py --spiel ./EPostChaos.exe
+</code></pre>
+<p>À Linux Essai <code>python3 -B Online/Servertest.py</code> à Linux- C&#x27;est bon. Les options d&#x27;exploitation et de serveur sont dans le <a href="Dokumentation-Mehrspieler.md.html">Instructions pour multijoueur</a>.</p>
+<h2>Limites</h2>
+<p>Les tests avec les processus de jeu ont été exécutés sur Loopback. Les latences artificielles ne sont pas une mesure des voies réelles d&#x27;Internet. Le test de la voix a utilisé des signaux de test et un langage synthétique. Divers casques, acoustiques dans la pièce et reconnaissance des phrases prononcées spontanément n&#x27;ont pas été testés. Il n&#x27;y avait pas de service public ni de test de quatre heures.</p>
+<p>Les mesures avec le client de développement, la vérification des archives et la matrice d&#x27;image nette ont été faites avant la correction finale de la balance. Après cela, le serveur vérifie et les deux Windows Connexions client répétées avec les cœurs de serveur nouvellement construits. L&#x27;acceptation du paquet d&#x27;extrémité portable est une étape de test séparée.</p>
+</article>
+<a href="../../developer.html?lang=fr-FR#d4">← Guide de développement</a></main></body></html>

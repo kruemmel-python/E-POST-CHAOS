@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-GB" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acceptance testing of E-POST CHAOS 1.2.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=en-GB">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=en-GB#d4">← Developer guide</a><a href="../../index.html?lang=en-GB">Game guide</a></nav>
+<select id="lang" aria-label="Language"><option value="de-DE" >Deutsch</option><option value="en-GB" selected>English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>English (UK) · Machine translation · <a href="../Dokumentation-Abnahme120.md.html" lang="de">Deutsch</a></small><article><p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/README.md">Back to the project</a> · <a href="Labor-README.md.html">Test suite</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse120">Measurement data</a></p>
+<h1>Acceptance testing of E-POST CHAOS 1.2.0</h1>
+<p>Am 19. December 2026 on Windows x64 with the KR Compiler IDE 4.3.2, SDL3 and the native game modules tested. The four-hour run was omitted on request. All tests used their own directories and test profiles.</p>
+<h2>Technical tests</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KR-Build</td>
+<td>514 Successful exams in the final Windows-Build. The Separate C++20-Syntax test with <code>-Wall -Wextra -Werror</code> There was also.</td>
+</tr>
+<tr>
+<td>Profiles, controls and replay</td>
+<td>192 Positive tests with the 0.9.0 Test profile, including 60 Music, AVI, single frame and ultra-wide presentation. 140 successful tests with 1.0.0-Data.</td>
+</tr>
+<tr>
+<td><a href="Dokumentation-Studio120.md.html">Studio</a></td>
+<td>735 Testing with the test files 1.1.0. Including the highest new IDs, security copy, altered data, talent levels, six levels, export and reimport, a discarded return, 20 A season of eights and a season 127 Games.</td>
+</tr>
+<tr>
+<td><a href="Dokumentation-Modi120.md.html">Campaigns and modes</a></td>
+<td>25 Chapter with changing cast. 516 criteria, 48 targeted actions; and 393 Testing of the new surface. The previous surface programs were with 522 and 238 Tests. The 615 Combinations of 15 New modes with all 41 Arenas reached a valid settlement.</td>
+</tr>
+<tr>
+<td>Arena and event</td>
+<td>41 × 150 combinations, 3.298.792 Calls, no mistakes.</td>
+</tr>
+<tr>
+<td>Chaos with Objects</td>
+<td>92.496 Duels and a byte-like repetition. 1.128 pairs, each in both seating sequences per arena, over 15 rotating AI stages. 46.267 Wins on P1, 46.153 on P2 and 76 Drawn. Median 1.804 Frames. All 150 Event types occurred.</td>
+</tr>
+<tr>
+<td><a href="Dokumentation-Figuren120.md.html">Figures</a></td>
+<td>2.509 Extended tests, two rows of each 1.336 tests; 375 stratification tests; 1.660 studio examinations; and 960 visually different representations.</td>
+</tr>
+<tr>
+<td><a href="Dokumentation-Netzabnahme120.md.html">Network and Language</a></td>
+<td>Four- and eight-rooms, takeover after disconnection, AI replacement, follow-up, four local announcement places and 48 Older replay scenes. Besides 11.975 natively generated game images and all 150 Event IDs checked separately.</td>
+</tr>
+<tr>
+<td>Servers</td>
+<td>The corrected server cores for Windows and Linux Under WSL, they were each 44 modes; 41 stages; TLS-Resume, world position, tournament tree and season classification tested. The eight simultaneous battlefields run on a player PC.</td>
+</tr>
+</tbody>
+</table>
+<h2>AI behaviour</h2>
+<p>The <a href="Dokumentation-Figuren120.md.html">Balance test</a> It shall include 203.040 Dual relations over 48 Figures and 15 AI levels, and 7.200 direct comparisons between Rita and Torsten. All of them were within the time limit. 360 Targeted re-simulated batches with changed results compared to the preliminary run were reproducible.</p>
+<p>Rita Winning 3.586 lots; Torsten 3.581. 33 They ended in a tie. In this series of measurements, no general disadvantage for Rita evidence. The trainee has Rita A statistically recognizable advantage. The total proportions of all rolls range from 42,36 % for Sabine to 57,94 % for Marcel. The largest span over individual steps shows Alex with 28,55 % on trainees and 64,89 % on legend. These results describe the AI under the specified conditions. They say little about how people use the characters.</p>
+<h2>Clock rate</h2>
+<p>Three measurement series, each of which 2.160 Pictures of which 780 without voice load, 780 with voice load and 600 in replay. VSync 1 He remained active until the last picture. Active time includes simulation, drawing and presentation call. The complete distance contains additional input and waiting for the scheduled time.</p>
+<table>
+<thead>
+<tr>
+<th>Measurement value</th>
+<th style="text-align:right">Runway 1</th>
+<th style="text-align:right">Runway 2</th>
+<th style="text-align:right">Runway 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Active time P99 In ms</td>
+<td style="text-align:right">12,498</td>
+<td style="text-align:right">9,570</td>
+<td style="text-align:right">11,126</td>
+</tr>
+<tr>
+<td>Maximum active time in ms</td>
+<td style="text-align:right">23,047</td>
+<td style="text-align:right">16,886</td>
+<td style="text-align:right">17,177</td>
+</tr>
+<tr>
+<td>Active hours over 1000/60 ms</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>Full image spacing P99 In ms</td>
+<td style="text-align:right">19,902</td>
+<td style="text-align:right">17,112</td>
+<td style="text-align:right">18,021</td>
+</tr>
+<tr>
+<td>Returns per second</td>
+<td style="text-align:right">59,957</td>
+<td style="text-align:right">60,009</td>
+<td style="text-align:right">60,003</td>
+</tr>
+</tbody>
+</table>
+<p>It is 99. Percentile of active time was below the 16,67 ms. Seven of 6.480 Single images crossed the threshold. The test bench measures the software call and cannot confirm the actual latency on the monitor. For the measurements, the practical program ran from the source project with a hidden window. During the measurements, further local work was active.</p>
+<h2>Errors and verifications</h2>
+<ul>
+<li>Five AI duels on stage 34 and 36 The time limit has been reached. Shorter protection instead of repeated healing and rarer replenishment eliminated these cases. The full comparison was carried out again after the last combat adjustments.</li>
+<li>Package Pong ended first in all 41 Arenas are undecided. After the AI correction, there was targeted follow-up 38 Decisions. In the zombie night shift, after eliminating the blocking opponents, AI reached revival in time. The older mode tests were re-run.</li>
+<li>The replacement host reported the wrong place after a change. Both room sizes were recorded after repair with ongoing game processes and a TCP-Cancellation checked.</li>
+<li>The first test of the master school immediately expected the energy of the fully developed branch. The test bench now checks the first point with five and the complete extension with 50 units separately.</li>
+<li>At the first package check, the comparison track was older than the last change to the combat inputs. The test bench was rebuilt from the game sources and the complete duel series repeated. The independent track has SHA-256 <code>7f9ca68ab1aee2f8858a4e788fd1ee802d935f2afcd65271d29d9200599228d5</code>.</li>
+</ul>
+<h2>Test limits</h2>
+<p>The voice test uses synthetic signals and virtual devices. The network setup was local, including the simulated latency profiles. In case of 150 ms RTT and voice load P95 in the first experiment 226,21 ms and in the additional test 154,01 ms. Both results are contained in the measurement data. There was no external internet game, no acoustic acceptance with real headsets and no physical controller checking. The English texts were machine-translated and partially editorially revised. In the case of composite texts, German fragments may remain.</p>
+<h2>Acceptance testing of the Windows Packages</h2>
+<p>The ZIP shall contain 33 files individually compared with the output directory. The tests included repeated installation in a separate user folder, the verification mode of the installation dialog and uninstallation with a deliberately modified file and its own test document. Both were preserved. The interactive link in the real Start Menu was omitted.</p>
+<p>In the unpacked directory, they ran 514 Play exams, window start, break, return and regular quit with one on the Windows System directories restricted search path. The network test, including ongoing change with four and eight places, also passed. The 240 Replies from the TLS Tests and the byte-like simulation track were tested.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EPostChaos-1.2.0-Windows-x64.zip</code></td>
+<td><code>30062dcde95988264d76a2e44930f1f3cf635df938892f17065389a7a8bf688f</code></td>
+</tr>
+<tr>
+<td><code>Spielanleitung.pdf</code></td>
+<td><code>a1e1981f16c42f096b62f9290d9e7b530a841e250cd8f3bbb8761d8ed7872c67</code></td>
+</tr>
+<tr>
+<td><code>EPostChaos.exe</code></td>
+<td><code>6b3b44f560ec788e87fcf379c708ebb1d4136741668059274ef85b0def3a442c</code></td>
+</tr>
+</tbody>
+</table>
+</article>
+<a href="../../developer.html?lang=en-GB#d4">← Developer guide</a></main></body></html>

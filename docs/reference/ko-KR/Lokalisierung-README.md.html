@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko-KR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>i18Token 으로 E-POST CHAOS · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ko-KR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ko-KR#d4">← 개발자 안내서</a><a href="../../index.html?lang=ko-KR">게임 가이드</a></nav>
+<select id="lang" aria-label="언어"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" selected>한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>한국어 · 기계 번역 · <a href="../Lokalisierung-README.md.html" lang="de">Deutsch</a></small><article><h1>i18Token 으로 E-POST CHAOS</h1>
+<h2>의 의 의</h2>
+<p>폴더 i18Token 프로젝트에서 C++ 코어를 포함 i18Token 개발자의 엔진-main. 공급 업체 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Lokalisierung/i18Token/LICENSE">관련 파일</a> GNU AGPL v3입니다. README 배지는 MIT라고 합니다. 이 통합은 공급된 라이선스 텍스트를 변경하지 않습니다. 가능한 별도의 릴리스의 명확성은 주주의 책임입니다.</p>
+<p>Am 20.12.2026 이 복사에서 Active Catalog에 대한 액세스 C++20-Atomics는 시험 보충, 위주 지수 및 시험의 반복 깊이 제한 및 탈출 시퀀스에 대한 쿼리를 읽고, %와 공간에 보충. 원래 엔진의 소스 파일은 분리되어 있습니다.</p>
+<h2>런타임</h2>
+<p>은 KR-프로젝트 core.hpp 한 번에 한 번의 번역 단위. 헤더는 엔진 구현을 포함한다. 추가 엔진 DLL은이에 대해 필요하지 않습니다.</p>
+<p>epci18n::load 기능 짐 UTF-8- 지정된 디렉토리에서 대화. 그것은 문법, 더블 키, UTF-8, 참고, 주기 및 기존 언어 식별자. 실패한 변화는 이전에 활동적 인 전망이 될 것입니다. 잘못된 또는 잘못된 선택된 카탈로그를 누락. 독일어는 카탈로그 파일이 누락된 경우 소스 텍스트를 통해 직접 작동합니다.</p>
+<p>개별 누락 된 항목의 경우, 포르투갈의 첫 번째 포르투갈어는 브라질과 영국 영어에 적용됩니다. 다른 비 독일 언어는 영국 영어를 예약으로 사용합니다. 선택 카탈로그 헤더 @meta fallback=xx-XX 주문 변경할 수 있습니다. 번역이 없다면, 독일 소스 텍스트를 사용합니다. 기능 lookupToken ID가 알 수 없는 경우 빈 문자열을 반환합니다.</p>
+<p>독일 문자열은 결정한다 16-디지털 6진수 ID는 FNV-1a의 뜻으로 64 의논하기 UTF-8-Bytes. 자본화 및 빈 공간도 관련이 있습니다. 카탈로그 형식은 ID 후괄호에 선택 라벨을 허용합니다. 출력 키의 예 hello</p>
+<pre><code class="language-text">@meta locale=fr-FR
+a430d84680aabd0b: Bonjour
+</code></pre>
+<p>주주 %0, %1 기타 주문 변경 플레이어 이름과 다른 인수는 리터럴입니다. 두 배 백분율 표시는 백분율 표시를 줍니다. 더블 @는 싱글 @와 동일합니다. 철자 \s는 가장자리에 공간을 가져옵니다. 더블 백슬래시는 단일 백슬래시를 제공합니다. 변형 {zero}, {one}, {two}, {few}, {many} 및 {other}는 정수 복수에 사용할 수 있습니다.</p>
+<h2>의 특징</h2>
+<p>프로젝트의 변형에서 C++20-Toolchain의 KR Compiler IDE ...</p>
+<pre><code class="language-powershell">g++ -std=c++20 -Wall -Wextra -Werror Lokalisierung/test.cpp -o TestI18n.exe
+./TestI18n.exe
+g++ -std=c++20 -Wall -Wextra -Werror Lokalisierung/qa.cpp -o Katalogtest.exe
+./Katalogtest.exe Sprachen &gt; Kataloge.csv 2&gt; Katalogfehler.txt
+</code></pre>
+<p>격리된 엔진 테스트는 임시 디렉토리에 자체 샘플 파일을 생성합니다. QA, 다른 한편으로는 실제를 확인 20 de-DE에 대한 각 교체 해상도의 앞에 카탈로그. 누락된 예기치 않은 ID, 빈 값, 손상된 문자 및 잘못된 위주자를 보고합니다. 동일한 문자열은 별도로 계산되며 이름과 일부 용어는 언어와 동일 할 수 있습니다. 반환 값 0 구조 시험이 통과 된 것을 의미합니다. 독일 소스 카탈로그, 언어 품질 및 눈에 보이는 텍스트 너비의 완성은 추가 검사를 필요로합니다.</p>
+</article>
+<a href="../../developer.html?lang=ko-KR#d4">← 개발자 안내서</a></main></body></html>

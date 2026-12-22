@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="sv-SE" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.3 · Projekt Night skift · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=sv-SE">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a><a href="../../index.html?lang=sv-SE">Spelhandbok</a></nav>
+<select id="lang" aria-label="Språk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" selected>Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Svenska · Maskinöversättning · <a href="../Dokumentation-Modi130.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.3 · Projekt Night skift</h1>
+<p><strong>Fredag, 21:59 Klocka.</strong> Ralf Installera en experimentell forskningsuppdatering. Sekunder senare låser dörrarna. Kaffemaskinen kräver administratörsrättigheter.</p>
+<blockquote>
+<p><strong>SYSTEMMELDUNG</strong></p>
+<p>Medarbetarna digitaliserades framgångsrikt. Efterarbetet inaktiverades av effektivitetsskäl. Tack för ditt samarbete.</p>
+</blockquote>
+<h2>Lansering av kampanj IV</h2>
+<p>Öppnar i huvudmenyn <strong>Operativt arbete</strong>. Med <strong>Tab</strong>, med <strong>Y</strong> på gamepad eller genom att klicka på titeln du växlar mellan de fyra historierna. I skiftplanen går det också med <strong>B</strong>. Rösta <strong>IV · Projekt Night skift</strong>. Ställ in upp till fyra platser för co-op i förväg. Människor och datorer kan spela tillsammans.</p>
+<p>Välj på kapitelkortet med <strong>Vänstern</strong> och <strong>Rätten till rätta</strong> ett förslag. <strong>Enter</strong> Starta uppdraget. Efter en seger förblir valet och de framgångsrikt slutförda sidoordern lagrade. <strong>N</strong> och därefter <strong>Enter</strong> Börja den utvalda historien från början. <strong>Esc</strong> Avbryt valet. Upptäckta ändar förblir olåsta under en omstart. Med <strong>F</strong> Öppna slutgalleriet.</p>
+<p>Kapitletkorten visar dialogen, en animerad förhandsvisning och jobbet. Dialogerna visas som text.</p>
+<p><strong>F6</strong> startar en demonstration med datorer. AI kan också fatta beslut, upprepa kapitel och spela till slut. Demonstrationen leder till en separat, tillfällig progression. För platser som ockuperas uteslutande med datorer är följande tillräcklig <strong>Enter</strong>.</p>
+<p><img src="https://github.com/kruemmel-python/E-POST-CHAOS/raw/main/Dokumentation/images/modi130-projekt-nachtschicht.png" alt="Första kapitlet kortet med Ralf i utvecklarkontoret och de två besluten" /></p>
+<h3>Fem återkommande beslut</h3>
+<p>I varje block av fem förekommer alla fem ämnen en gång. Effekten lägger till genom historien. Det nuvarande valet fungerar redan på det första försöket.</p>
+<table>
+<thead>
+<tr>
+<th>Kapitlen per block</th>
+<th>Vänster val</th>
+<th>Rättigheter att välja</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Att spara anställda minskar regelbundet stressen hos alla aktiva kollegor.</td>
+<td>Byta av maskiner ökar skadorna mot chefer.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Ledningens förtroende accelererar leveranser.</td>
+<td>Arbetsrådet ger teamskyddet i början av verksamheten.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>AI-övertygelsen minskar från tredje omröstningen antalet vissa skal.</td>
+<td>Upproret ökar skadan mot chefer.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Ralfs programvara ger ett annat hopp efter landning.</td>
+<td>Isoleringen av experimentet förkortas störningar.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Delningssäkringar fyller den slutliga displayen i början.</td>
+<td>Tomma kraftfokusering förkortar pausen mellan två switchar.</td>
+</tr>
+</tbody>
+</table>
+<p>Det femte beslutet har endast taktisk effekt. För de tolv ändarna räknas de fyra första temana. Sex beslut är möjliga i varje ämne.</p>
+<p>&lt;details&gt;
+&lt;summary&gt;Visa villkoren för alla tolv ändar&lt;/summary&gt;</p>
+<p>Från fyra röster för ledningen bestämmer hon. Annars kommer arbetsrådet att ta över. Från fyra mjukvaruröster kommer Ralfs uppdatering till finalen. Annars kommer det att förbli isolerat. Ett uppror lyckas med minst fyra röster för upproret. En AI-pakt kräver minst fyra röster för förståelse och fyra för räddning. I alla andra fall är systemet avstängt.</p>
+<table>
+<thead>
+<tr>
+<th>Management och ingenjörs</th>
+<th>Switch Off</th>
+<th>AI Pact</th>
+<th>Uppror</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ledning, isolerad</td>
+<td>Analog på måndag</td>
+<td>Första AI-brytningen</td>
+<td>Stolen är tom</td>
+</tr>
+<tr>
+<td>Arbetsrådet, isolerat</td>
+<td>Den sista stämpeln</td>
+<td>Skiftavtal 2.0</td>
+<td>Bryt för alla</td>
+</tr>
+<tr>
+<td>Management, Update</td>
+<td>Offline Company</td>
+<td>Vanlig källkod</td>
+<td>En uppdatering för många</td>
+</tr>
+<tr>
+<td>Arbetsrådet, uppdatering</td>
+<td>Rätten att stänga av</td>
+<td>Det är TATARUS Protokoll</td>
+<td>Efter arbete för alltid</td>
+</tr>
+</tbody>
+</table>
+<p>&lt;/details&gt;</p>
+<h3>Allt allt allt 30 Kapitel 1</h3>
+<p>Hit de markerade växlarna med dina attacker. När du levererar, hämta sändningen i mitten och ta det alternativt till båda portarna. De violetta stjärnorna kvar 30 Andra uppnåeliga. De fyller den sista baren. I varje andra kapitel i ett block av tre öppnas ett hemligt arkiv. Blockera på portalen och slå tre nycklar på tio sekunder för att lindra stress och ladda den slutliga energin.</p>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Kapitel 1</th>
+<th>Uppgift</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>21:59 Klockan</td>
+<td>Möt fem stationer i utvecklarkontoret.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Endast med administratörsrättigheter</td>
+<td>Skicka tre ID-kort.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Espresso med system</td>
+<td>Hoppa över espresso vågorna i den autonoma kaffemaskinen.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Pappersplanet</td>
+<td>Sex stationer på tarmacen möts.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Hall utan exit</td>
+<td>Leverera tre säkringar.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Det längsta uttrycket</td>
+<td>Pappers lavin av PRINTOS 9000 Undvika.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Byta förbjudet</td>
+<td>Sju stationer på stationen.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>En gång till måndag</td>
+<td>Leverera fyra timmars paket.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Dubbla redovisning</td>
+<td>Den digitala skiftledaren fördubblar övertid. Blockering skyddar mot ytterligare stress.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Prislapp istället för namn</td>
+<td>Sju stationer i stormarknaden.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>felaktigt inlämnad</td>
+<td>Ta med fyra mappar till museet.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Sista varningen</td>
+<td>Blockera personalfilen titan. Var tredje varning är en hit.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Frukosten buffé</td>
+<td>Åtta lås öppna på hotellet.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Förhandlad massa</td>
+<td>Skicka fyra förfrågningar om pauser.</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Pausa på kommando</td>
+<td>Använda bryta av arbetsrådet golem för att undvika. Attacks leder till blockeringen.</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Flytande lager</td>
+<td>Åtta lås på pontonen.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Vänligen buckle up</td>
+<td>Ta med fyra reservdelar till bergskusten.</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Kartong för kartong</td>
+<td>Snap leveransen från paketet kolossus innan det reparerar sig själv.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Konstgjord snö</td>
+<td>Separata nio linjer på julmarknaden.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Fem goda skäl</td>
+<td>Fem argument till AI.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Nya villkor och villkor</td>
+<td>Chat-Bert Ultra förändrar gravitationen, den slutliga energin eller hoppar plikten. Annonsen anger den nuvarande regeln.</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Den mörka sidan</td>
+<td>Nio stationer på månen.</td>
+</tr>
+<tr>
+<td>23</td>
+<td>En fråga om kylning</td>
+<td>Leverera fem kalla celler.</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Plattformen inte hittades</td>
+<td>BUG-404 Omega tar bort det röda markerade däcket. Förändra snabbt till säker mark.</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Ralfs backup copy</td>
+<td>Lås upp 10 kvarter i laboratoriet.</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Post från framtiden</td>
+<td>Leverera fem delar av programmet.</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Ett fel i linje noll</td>
+<td>Den korrupta kompilatorn skiftar plattformar och trades punch och special.</td>
+</tr>
+<tr>
+<td>28</td>
+<td>hjärtat av saken</td>
+<td>Elva datakanaler i TATARUS Öppna kärnan.</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Sista anmälan</td>
+<td>Anslut sex datorer på taket.</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Den oändliga lager</td>
+<td>NIGHT HISTORY.EXE kallar upp programmen för de nio tidigare cheferna. Se efter den föränderliga varningen.</td>
+</tr>
+</tbody>
+</table>
+<h2>Den normala arbetsdagen</h2>
+<p>Det oberoende speciallagret är under huvudmenyn <strong>Natt natt</strong>. Den har sin egen utgångspunkt utanför 64 Regler för spelet. <strong>Enter</strong> Ta över platserna. <strong>F6</strong> Låt AI börja. Arbetsdagen ändrar inte en kapitelstatus.</p>
+<p>Den första 18 Minuter av spel passerar för andra. Um 06:01 Kaffet är tomt klockan 06:03 Skrivaren är på strejk och runt 06:07 Klockan är torka Rita Den enda utgången. Stefan rapporterade till 06:12 Klocka på övertid. Um 06:15 Klocka uppdaterad Ralf programvaran. Um 06:16 Klockan är helt offline. Um 06:17 Klocka förklarad Chat-Bert drift för problemfri drift. Um 06:18 Den första chefen visas.</p>
+<p>Besegra kaffemaskinen och aktivera sex stationer. Klockan hoppar i tidsfördröjning till kvällen. Kör till höger dörr med det gröna exittecknet. Det väntar Stefan.</p>
+<blockquote>
+<p>&quot;Oh, där jag ser dig just nu.&quot; Skulle du ha fem minuter?</p>
+</blockquote>
+<p><img src="https://github.com/kruemmel-python/E-POST-CHAOS/raw/main/Dokumentation/images/modi130-arbeitstag.png" alt="Stefan blockerar utgången efter det speciella skiftet" /></p>
+<h2>20 Ytterligare regler för spelet</h2>
+<p>Öppnar i skiftplan <strong>F2</strong>. Alla nya lägen fungerar utan mänsklig input. Beskrivningarna använder åtgärdsnamn. Dina personliga nycklar är under <strong>F12</strong>.</p>
+<p><img src="https://github.com/kruemmel-python/E-POST-CHAOS/raw/main/Dokumentation/images/modi130-kuendigungsroyale.png" alt="64 kontorsstolar kämpar samtidigt för ett kontrakt" /></p>
+<table>
+<thead>
+<tr>
+<th>Mode Mode</th>
+<th>Spelprincip och kontroll</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Den stora företagsresan</td>
+<td>I laget träffade fem räknare bussen, sex markerade kollegor samlar in och levererar tre delar bagage till grindarna.</td>
+</tr>
+<tr>
+<td>Termination Royale</td>
+<td>64 Sökande samtidigt, ett kontrakt. Stål vänster och höger, hopp ger upphov, blockera ner. Ett slag med riktning ramar andra stolar. Upp till fyra platser är direkt kontrollerbara.</td>
+</tr>
+<tr>
+<td>Kaffeets fångar</td>
+<td>Ta upp kaffe på fiendens maskin och returnera det till din egen färg. Hits avbryter transporten. Fyra avkastningar vinner.</td>
+</tr>
+<tr>
+<td>Den galna pakettjänsten</td>
+<td>Plocka upp paketet i mitten och släppa det på den glödande porten. En hit på transportören tar över leveransen. Fem leveranser vinner.</td>
+</tr>
+<tr>
+<td>Office imperium</td>
+<td><strong>Block + Beat</strong> investerar i sjöfart och ökar försäljningen. <strong>Block + Charger</strong> expanderar forskning för hårdare träffar. <strong>Block + Special</strong> Investera i personal och minska stress. Varje investering kostar tre euro. En förändrad boom industrin fördubblar sitt värde bidrag. Hits kan överföra pengar.</td>
+</tr>
+<tr>
+<td>Det sista kaffet böna</td>
+<td>Ta bönan och totalt 60 Håll sekunderna. En hit kan överföra dem till angriparen.</td>
+</tr>
+<tr>
+<td>Ghost lager</td>
+<td>Den som lämnar, kontrollerar en ande med vänster och höger. På den gyllene maskinen utlöser en stroke en paketattack. Endast den sista överlevande kan vinna.</td>
+</tr>
+<tr>
+<td>Den stora inventeringen</td>
+<td>Räkna lådorna ovanför ditt eget statuskort. <strong>Block + Beat</strong> Och sedan på rätt hylla, de sortera det. Ett fel kostar en punkt. På den röda hyllan omfördelar samma åtgärd motståndarnas lager. Tio riktiga leveranser vinner.</td>
+</tr>
+<tr>
+<td>Office Kart Racing</td>
+<td>Upp och ner väljer en plats. Till vänster och höger, byt fordonet. Kontorsstolen ändrar körfält snabbt, liftbilen rör sig snabbare och gaffeltrucken kommer bättre genom att låsa. Tre rundor med gas till höger, hoppa och blockera för spåret, stroke för genvägen och special för hittade objekt.</td>
+</tr>
+<tr>
+<td>Jorden försvinner</td>
+<td>Inbäddade golvplattor och övre plattformar blir röda och bryts bort efter en kort tid. Ändra till ett annat område tills återväxten.</td>
+</tr>
+<tr>
+<td>Chef mot arbetsrådet</td>
+<td>På startkortet bestämmer du linjen eller triggern. Vid 100 % med <strong>Block + Special</strong> Som chefen, blockera andras speciella attacker. Verkstadsrådet kan istället kalla en helande strejk och kort stoppa chefen.</td>
+</tr>
+<tr>
+<td>Utvecklare mot buggar</td>
+<td>Ralf Led teamet genom fem felvågor. De små programmen attackerar, eldar och stör dina speciella handlingar.</td>
+</tr>
+<tr>
+<td>Infektion – måndagsvirus</td>
+<td>Den första smittade personen är markerad grön. Touch sprider viruset. Nyinfekterade människor får en kort fördröjning innan de själva är smittsamma. Minst en hälsosam plats måste hålla ut tills utgången.</td>
+</tr>
+<tr>
+<td>Office golf</td>
+<td>Välj riktningen vänster och höger. Håll beat och låt gå. Den gyllene indikatorn visar makten. Special spelar en kort putt. Tre hål vinner med så få slag som möjligt. Om det finns ett slips räknas den tidigare ankomsten.</td>
+</tr>
+<tr>
+<td>Det perfekta laget</td>
+<td>Två lag av två spelar med elastiska nätverkskablar. På ett stort avstånd, reträtt partnerna från varandra. I närheten av den slutliga barbelastningen. Fria platser upptar AI.</td>
+</tr>
+<tr>
+<td>Osynliga kollegor</td>
+<td>Steg lämnar korta intryck och ljud. Attacks och hits avslöjar positionen. K. o. Greve positivt, faller negativt.</td>
+</tr>
+<tr>
+<td>Långsamt kaos</td>
+<td>Varje träff som kommer genom saktar ner tiden. Det räknar K. o. Minus faller.</td>
+</tr>
+<tr>
+<td>Maskinoperatörer</td>
+<td>Stål vänster och höger, hoppa och blockera flytta maskinen upp och ner. Strejken brinner vid nästa motståndare. Spezial suger motståndare i rengöringsroboten, reparerar tanken eller ramarna med lastningsroboten.</td>
+</tr>
+<tr>
+<td>Den längsta nattskiftet</td>
+<td>En pågående co-op serie av leveranser, räknare och kontrollzoner. Var fjärde dörr leder in i en chefskammare. Efter en vinst ökar deras takt, återhämtning, skydd eller livskonto. I händelse av nederlag slutar serien. Den bästa prestandan förblir lagrad.</td>
+</tr>
+<tr>
+<td>Det stora företagskriget</td>
+<td>Välj ett gratis område på kartan. I strid räknas tiden med sin egen majoritet i den markerade zonen. Varje vinnande spel säkrar divisionen. Den som kontrollerar fem av de nio områdena tar först över företaget.</td>
+</tr>
+</tbody>
+</table>
+<h2>Turnering och poäng</h2>
+<p>Företagskoppen erbjuder nu 4, 8, 16, 32 eller 64 Platser. 64 Platser betyder 63 Beslut. Med <strong>Tab</strong> Byt mellan listan och turneringsträdet. Listan visar åtta par vardera. Vid 64 Turneringsträdet visar två grupper med varje 32 Deltagarna och den gemensamma finalen. Med upp och ner du vänder genom sidorna.</p>
+<p><img src="https://github.com/kruemmel-python/E-POST-CHAOS/raw/main/Dokumentation/images/modi130-pokal64.png" alt="Andra halvan av turneringen med platser 33 till 64" /></p>
+<p>Lagersekvensen förblir per profil i <code>Schichtfolge100.txt</code>. Spelet läser formaten 1, 2 och 3 och skriver format 4 under lagring. Den innehåller också den fjärde historien, dess olåsta ändar, processuella rymdutvecklingen och företagets karta. En ogiltig lagersekvens förblir oförändrad. Innan du återvänder till en äldre version rekommenderas en kopia av profilen.</p>
+<h2>Lokal undersökning under Windows x64</h2>
+<p>De fyra testprogrammen för 1.3.0 sprang på 19. december december 2026 återanvändning av den slutliga balansjusteringen för Rita och Torsten. Det bakåtsträvande testet tas från den tidigare utvecklingsperioden. Testerna använder spelkoden och KR-verktygsuppsättning. De kör med separata utgångskataloger och skriver inte permanenta ändringar i en spelares profil.</p>
+<h3>3.584 Inställningar, av vilka 1.120 Med nya regler</h3>
+<p><code>Labor/modi130Matrix.cpp</code> Börja var och en av 64 Regler med var och en av 56 möjliga stegval i skiftplanen. Ockupationen roterar mellan två, tre och fyra AI-platser. De roller som 15 AI-nivåer och tre gravitationsinställningar ändras efter val. Det slumpmässiga startvärdet är <code>2301 + Bühne × 79 + Regel × 173</code>. Varje kombination går med en gjutning. En fullständig korsning av alla siffror och steg täcks alltså inte.</p>
+<ul>
+<li>Slutpasset efter balansjusteringen för Rita och Torsten Inkluderad <strong>9.699.746 Simuleringssteg och inget tekniskt fel</strong>. Positionen, rollen, scenen, projektilen, skicket och slutproven sprang i varje spel.</li>
+<li>3.363 Passagen tog över det valda stadiet. In 221 Fall var karriär, kampanj, kontinuerlig nattskift eller företagskrig valet ersatt av scenen som tillhandahålls i respektive ordning. Körlägen och golf använder sina egna lekplatser.</li>
+<li>3.528 Rundor nådde resultatdisplayen. Den som 56 Öppna träningsrundor sprang till ram 1.800. För längre tävlingar räknas en duell, ett rum eller ett uppdrag här.</li>
+<li>Resultaträkningarna registrerades 3.362 Beslut med en vinnare, 90 Dra och 76 Inga vinnare i aktivitetslägen. Av dessa var de inte 56 till den vanliga änden av det eviga skiftet, fem till zombie nattskiftet, fem till tidsresor, sju till maskinuppror och tre till utvecklare mot buggar.</li>
+<li>Den som 20 Nya lägen uppnådda ensam 1.088 Beslut med en vinnare, 29 Drag och tre misslyckade gemensamma operationer. Resultaträkningarna kontrollerar faktureringen. Från dessa siffror kan inga individuella chanser att segra av siffrorna härledas.</li>
+</ul>
+<p>Vid första omgången slutade alla 56 Golfspel bundna. AI spelade för uniform. Det mäter nu stansstyrkan med en scatter beroende på poäng och svårighet. Dessutom korrigerades banor och slipskor. I andra och sista omgångarna erhölls samma startvärden för Golf i varje enskilt fall 55 Beslut och en dragning.</p>
+<h3>Kampanjer, serier och inlämningar</h3>
+<p><code>Labor/modi130.cpp</code> I rerun 902 Tester. Två och fyra datorer tog examen separat alla 80 regelbundna kapitel och tillägg av den första historien. Var och en av de två grupperna behövde 81 Experiment. Testet sparar och laddar efter varje försök. Han kontrollerar tio chefsmöten i den fjärde historien, tillgängligheten av alla tolv ändar baserat på 8.192 Beslutsmönster, överföring av en poäng från version 1.2 och avslag på en skadad fil.</p>
+<p>Och alla kom tillsammans 13 faser av arbetsdagen med Stefan, ett företagskrig till det femte området, åtta på varandra följande rum inklusive två chefsstrider och en 64-cup till det femte området 63. Beslut.</p>
+<p><code>Labor/modi130Aktionen.cpp</code> Lager 47 riktade tester. Här anges definierade positioner, ingångar eller träffar för enskilda situationer. Bland annat, paketövertagande, försäljningsintäkter, spökmaskiner, lager sabotage, spröda plattformar inklusive reparation, smitta, tee och de nio attackprogrammen i den sista kampanjchefen undersöks. Dessa korta scenarier kompletterar de vanliga rundorna.</p>
+<h3>Operation, display och överföring</h3>
+<p>Det första grafiktestet visade en 64-cup-vy märkt för tätt. De två halvorna kan nu läsas separat. På arbetsdagen är dialogen synlig även om ett kaosevenemang upptar huvudannonsen.</p>
+<p>Vid överföringen av de fyra senaste kampanjkapitlen avvisade nätverkets numeriska kontroll giltiga framstegsfält. Dessa tre bitar läses nu som två ord vardera och kontrolleras på grundval av det faktiska antalet kapitel. Dataformatet är oförändrat. Gränskontrollen accepterar lite 29 och kastar bit 30.</p>
+<p>Upprepningen var <code>Labor/modi130UI.cpp</code> <strong>514 Tester</strong>. Testet som producerats 106 skärminspelning med SDL-Software renderer. Fyra av dem illustrerar denna guide. Han gick igenom dem alla 30 Kapitel med en oaktiverad lokal plats och tre AI-hjälpare. Valet av dialog ändrades i varje kapitel. Efter avslutad, sparande och lastning följde, galleri, avbokning av återställningen och en separat AI-demonstration. Sedan var det början på 20 Nya lägen per F6 och arbetsdagen via båda menyvägarna.</p>
+<p>Testet styr dialogtexterna och lokal kodning och avkodning av spelstaterna. Ljud, mikrofon och riktiga nätverksanslutningar kräver separata tester. Det fanns ingen fyra timmars körning.</p>
+<h3>Omvänd test</h3>
+<p>De sex äldre testprogrammen kördes också i 1.3-Projekt framgångsrikt. <code>modi100</code> examen 163 spel; <code>modi110</code> Övriga 121 Spel med 910 Kriterier och <code>modi120</code> Testad 539 Kriterier. Yttester <code>modiUI</code>, <code>modi110UI</code> och <code>modi120UI</code> Var och en av följande 787, 256 och 493 Tester. Programmen täcker delvis samma spelåtgärder.</p>
+<h3>Upprepa testet</h3>
+<p>Testprogrammen ska användas med KR Compiler IDE producerat <code>KR_BUILD/kr_cpp.cpp</code>, som byggdes Rust Bibliotek och matchningsspelet KR-verktyget som ligger framför. Följande PowerShell-Exempel på anpassning av installationsbanan till den lokala miljön. Utför projektstammar. Programmen körs i följd. Loggar och bilder hamnar i den tillfälliga checkkatalogen.</p>
+<pre><code class="language-powershell">$kr = 'H:\KR-Compiler\release-stage-v4.3.2\KR-Compiler-Windows-x64-v4.3.2'
+$out = Join-Path $env:TEMP ('EPost-Modi130-' + [guid]::NewGuid())
+$env:PATH = &quot;$kr\toolchain\bin;$env:PATH&quot;
+foreach ($job in 'modi130', 'modi130Aktionen', 'modi130Matrix', 'modi130UI') {
+    $target = Join-Path $out $job
+    &amp; .\Labor\Kern.ps1 -KR $kr -Out $target -Job $job
+    Push-Location $target
+    try {
+        &amp; &quot;.\$job.exe&quot; 2&gt;&amp;1 | Tee-Object -FilePath 'run.log'
+        if ($LASTEXITCODE -ne 0) { throw &quot;$job fehlgeschlagen&quot; }
+    }
+    finally { Pop-Location }
+}
+</code></pre>
+</article>
+<a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a></main></body></html>

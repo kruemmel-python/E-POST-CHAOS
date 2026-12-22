@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-PT" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KRVN 2.0 · Quartos e casamenteiros · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=pt-PT">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=pt-PT#d4">← Guia de desenvolvimento</a><a href="../../index.html?lang=pt-PT">Manual do jogo</a></nav>
+<select id="lang" aria-label="Idioma"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" selected>Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Português (Portugal) · Tradução automática · <a href="../KRVN-docs-Transport.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · Quartos e casamenteiros</h1>
+<h2>Limites de confiança</h2>
+<p>Um convite é uma prova de acesso. Compartilhe apenas através de um canal confiável. Qualquer pessoa que os conheça pode participar até a expiração ou fechamento da sala, se não houver senha adicional. Re-criar o quarto dá ao anfitrião um novo segredo. Cada membro, incluindo a re-ajuntamento, obtém uma nova identificação por pares e novos segredos de transporte. O identificador curto sozinho nunca lhe dá o direito de participar.</p>
+<p>O operador autentica-se com TLS 1.3, mais adequado DNS- identidade IP e uma cadeia de certificados válida. Sem um arquivo CA explícito, as raízes do sistema operacional se aplicam. Com o arquivo CA, apenas as âncoras públicas de confiança depositadas nele se aplicam. O arquivo não contém uma chave privada. Nunca aceites uma âncora de confiança estrangeira de um convite. O operador vê os endereços de origem, o identificador da aplicação, o tempo de entrada, o volume de tráfego, o segredo de espaço e a senha opcional ao iniciar sessão. A saída chave para UDP é feito através do operador. E os exteriores também TCP/TLS-Verbindungen Acaba por aí. Por conseguinte, o tráfego de aplicações confidenciais requer um protocolo de protecção interna independente. O aplicativo verifica a identidade do host a partir do convite recebido independentemente. Não pode substituí-los por informações fornecidas pelo corretor.</p>
+<p>A máquina é igual 1. Outras identidades são monotona por quarto 2 Não mais do que 4294967295 premiado. Nenhum par determina o alvo através de dados de carga útil ou um parâmetro de socket livre. A Broker Permite apenas a estrela entre um membro confirmado e o anfitrião da mesma sala. Funções de desempenho, como espectadores verifica a aplicação dentro de seu próprio canal.</p>
+<h2>Convite</h2>
+<p>Prefixo <code>KRVN1.</code>, posteriormente desacolchoado Base64url de acordo com RFC 4648, combinados, no máximo, com 1536 bytes ASCII. O decodificado UTF-8-JSON- Texto tem exatamente os campos da estrutura <code>Invitation</code> na seguinte ordem, sem espaços entre campos. A codificação de referência é Go encoding/json.Marshal. Desvios ao codificar novamente, campos adicionais, chaves duplicadas, tipos errados e versões desconhecidas são rejeitados.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Conteúdo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Broker</td>
+<td>DNS Nome, canónico IPv4 ou IPv6 Entre parênteses rectos com dois pontos e decimais TCP- Porto 1 para 65535</td>
+</tr>
+<tr>
+<td>UDPPort</td>
+<td>UDP- porto do mesmo anfitrião, 1 para 65535</td>
+</tr>
+<tr>
+<td>Aplicativo, Pino</td>
+<td>letras, numerais, pontos, sublinhados ou hífens ASCII, respectivamente; 1 para 64 FIG. 128 Entidades. A aplicação define e verifica o formato do pino de concreto</td>
+</tr>
+<tr>
+<td>Código</td>
+<td>5 bytes aleatórios em Base32 sem estofamento e 2 Base32 Sinais da SHA256-Checksum dos primeiros oito caracteres. As colisões estão em curso Broker Excluido</td>
+</tr>
+<tr>
+<td>Token</td>
+<td>32 bytes criptograficamente aleatórios como 43 Sinal Base64url sem enchimento</td>
+</tr>
+<tr>
+<td>Termo</td>
+<td>Tempo UTC Unix em segundos inteiros, máximo 24 Validade das horas. Os clientes toleram um minuto de vantagem ao verificar o limite superior</td>
+</tr>
+<tr>
+<td>RelayOnly</td>
+<td>Directiva Espacial Booleana. Um hóspede pode ativá-los localmente</td>
+</tr>
+</tbody>
+</table>
+<p>Em modo privado 1.0 O código curto é apenas um nome falso. Para configurar explicitamente com metadados <a href="KRVN-docs-Verzeichnis.md.html">Quartos da versão 2.0</a> é o código curto junto com o configurado Broker e, se aplicável, a senha, prova de acesso. A senha nunca faz parte do convite. Após a análise, as aplicações devem verificar o operador e confirmar antes de estabelecer a conexão. <code>Open</code> é o mandato expresso para a adesão. <code>Parse</code> Não abrir as tomadas.</p>
+<h2>TLS- Protocolo de controle</h2>
+<p>Cada mensagem começa com os octets <code>4b 52 01 00</code> em vez de KR, versão 1 e reservado nulo byte. E há um sinal sem sinal 16- campo comprimento do bit em ordem de bytes de rede e exata 1 para 4096 Bytes UTF-8-JSON. O comprimento conta apenas o corpo da mensagem. Em caso de desvio, o canal é encerrado. A versão é aceita exclusivamente através do cabeçalho, sem desclassificação. A JSON- O corpo é canónico como no convite. Ordem e tipos também se aplicam a campos não utilizados que o transmissor usa como uma cadeia em branco, zero ou zero. Escreveu mal.</p>
+<pre><code class="language-json">{&quot;Type&quot;:&quot;ping&quot;,&quot;App&quot;:&quot;&quot;,&quot;Mode&quot;:&quot;&quot;,&quot;Policy&quot;:false,&quot;Code&quot;:&quot;&quot;,&quot;Token&quot;:&quot;&quot;,&quot;Password&quot;:&quot;&quot;,&quot;Limit&quot;:0,&quot;Peer&quot;:0,&quot;Session&quot;:&quot;&quot;,&quot;Expiry&quot;:0}
+</code></pre>
+<p>Tipo, App, Modo, Código, Token, Senha e Sessão são strings, Política é Boolean. O limite é um inteiro, na criação do espaço 2 para 32. O companheiro é um sinal sem sinal 32- Um número pequeno. A expiração é um sinal de ligação 64- Um número pequeno. Os papéis decorrem exclusivamente da ligação e do registo.</p>
+<ol>
+<li>A primeira mensagem é <code>create</code>, <code>join</code> ou <code>data</code> permitido. Os dois primeiros são chamados de App, Mode, Policy, Password and Limit. Junte-se também chama código e tokens. Um papel ocupado é inserido sob uma fechadura comum. A Broker Resposta <code>ready</code> com o Peer, Código, Token e Expiração ou recusa-se a aderir <code>full</code>, <code>denied</code>, <code>path</code> ou <code>busy</code>.</li>
+<li>O corte entre ambos os desejos de modo decide para cada hóspede. <code>tcp</code> executado TCP, <code>relay</code> UDP-Relay, <code>direct</code> DirectoUDP e <code>auto</code> deixa aberta a escolha disponível. Os modos forçados contraditórios são rejeitados. Uma vez pelo menos uma página Relay Em seguida, o tráfego direto é chamado antes de UDP O registo foi excluído.</li>
+<li><code>offer</code> Nome do ID do convidado, o negociado UDP-modo, a política, um novo comum 256-Bit chaves par em fichas e um separado 256- Segredo por página em sessão. Endereço e porto são do convite. Os hóspedes não recebem um endereço de outros participantes através do canal de controlo. Ambas as partes relatam as suas tentativas sobre <code>vote</code> com ID do convidado e modo determinado. A fonte é a seguinte TLS- Canal. Permanecer até ao resultado mútuo UDP Dados bloqueados para a aplicação. <code>commit</code> abre o caminho confirmado conjuntamente. A UDP-Probe e esperando pelos votos, incluindo o tráfego de controle têm prazos separados. O segundo é de seis segundos.</li>
+<li>Em caso de TCP ou falhou o automático UDP- Prémios de selecção <code>link</code> Dois tipos diferentes de um 256- Bilhetes de bit em fichas, um cada canal e parceiro. Cada página abre outra marcada TLS- Conexão com o mesmo Broker e envia <code>data</code> Com o bilhete. A missão é consumida atómicamente. Após ambas as aplicações, o Broker um em cada canal de dados <code>ok</code>-Frame. O fluxo de byte bidirecional inalterado começa então ali. Quando a conexão é perdida, ambas as direções são encerradas. TCP não oferece um canal de datagram separado.</li>
+<li>O cliente envia tudo 15 Secundário <code>ping</code>, que Broker Resposta <code>pong</code>. O limite de inactividade é 45 segundos. <code>drop</code> separa um convidado, só o anfitrião ou o próprio convidado pode desencadear isto. <code>leave</code>, Um fim ou expiração do canal remove a associação. O anfitrião recebe <code>left</code> com identificação de convidado. A perda do hospedeiro acaba com a sala. Em uma nova junção, a aplicação começará novamente com seu processo de autenticação e sincronização completo. Forma de manga TLS- As correntes não são religadas.</li>
+</ol>
+<h2>Recursos</h2>
+<p>Não mais do que um processo 256 quartos e 1024 TCP- ligações. Por IP de origem 128 ligações abertas. Janelas fixas limitam as hipóteses de ligação a um segundo 512 globalmente e 128 por IP, registros em 48 por IP e mensagens de controle em 100 por membro. Por canal de controlo 128 canais de mensagens de saída estão disponíveis. Os clientes mantêm no máximo 128 acontecimentos anteriores. A sobrecarga leva à rejeição ou ao encerramento do processo afetado. O aperto de mão e o registro são limitados a oito segundos. O pareamento requer ambos os canais de dados em dez segundos.</p>
+<p>TCP- Os buffets têm cada direcção 32 KiB. Os acessos de escrita expiram após dez segundos. Cada direcção pode ser estendida por uma janela de um segundo até 16 MiB transferido. Os limites superiores por IP e espaço de origem são cada um 128 MiB, global 512 MiB. Se os orçamentos estão esgotados, o casal afetado espera com um máximo de um 32-KiB Leia buffers cada direção para a próxima versão compartilhada. Se isto for deixado por dez segundos, a ligação é desligada. Trata-se de limites de protecção e não de uma garantia de uma taxa de dados.</p>
+<p>As senhas não são mais do que 128 UTF-8- Há muito tempo. A Broker apenas na memória principal o valor de ensaio derivado com fresco 32- Sal de Byte. O perfil v1 usa PBKDF2-HMAC-SHA256 com 600000 iterações e 32 Resultado do Byte. No máximo dois cálculos estão em execução simultaneamente. Até 16 Os ensaios adicionais devem ser autorizados durante um máximo de quatro segundos. Quando sobrecarregado, o ocupado segue. Não existe valor de verificação de senhas exportável no protocolo do cliente.</p>
+<h2>Reprodução</h2>
+<p>A partir da raiz do módulo com Go 1.26 Ou começar nova e biblioteca padrão. Os testes geram certificados próprios temporários sem uma entrada permanente no sistema.</p>
+<pre><code class="language-powershell">go test ./transport -run 'Test(P01|P02|T01TCP|L02)$' -count=1 -json
+powershell -NoProfile -File scripts/L01.ps1
+</code></pre>
+<p>L01 Inicia primeiro 100 isolado TCP Ciclos de corretores. Depois disso, quatro convidados se conectam a um anfitrião através de um novo Broker e trocar tudo por cinco minutos 250 ms em cada caso 1024 Bytes por direcção. Cada resposta é comparada bytes-byte-wise. O barril usa o mesmo Go- Processar conexões separadas e tomadas loopback reais. Fechar a memória e as manipulações do processo Broker, Programa de teste e clientes. É sim Windows-O Script também captura todos os locais IPv4- LoopbackTIME_WAIT- Entradas do computador. Processos estrangeiros podem afetar este número. Não corresponde ao número de alças abertas. Para uma integração pura encurtada sem medição de carga, o ensaio normal de marcha sem KRVN_L01 utilizar.</p>
+</article>
+<a href="../../developer.html?lang=pt-PT#d4">← Guia de desenvolvimento</a></main></body></html>

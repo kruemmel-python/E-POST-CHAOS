@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-PT" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.1.0 · Testes locais de aceitação em 19. Dezembro 2026 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=pt-PT">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=pt-PT#d4">← Guia de desenvolvimento</a><a href="../../index.html?lang=pt-PT">Manual do jogo</a></nav>
+<select id="lang" aria-label="Idioma"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" selected>Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Português (Portugal) · Tradução automática · <a href="../Dokumentation-Abnahme110.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.1.0 · Testes locais de aceitação em 19. Dezembro 2026</h1>
+<p>A Windows-x64 A versão foi criada com o KR Compiler IDE 4.3.2, C++20, Rust e SDL3. O jogo de construção e os exames de UI foram abaixo Windows. O segundo núcleo de servidor nativo foi executado no Ubuntu 24.04.1 em WSL. A aceitação não inclui um teste de quatro horas.</p>
+<h2>Ficheiros verificados</h2>
+<table>
+<thead>
+<tr>
+<th>Ficheiro</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.1.0/EPostChaos-1.1.0-Windows-x64.zip">EPostChaos-1.1.0-Windows-x64.zip</a></td>
+<td><code>3334f06f896af2b0da58029cd9038c579b064503db675edaa16aefe51b7bb3ae</code></td>
+</tr>
+<tr>
+<td>EPostChaos.exe AMD64</td>
+<td><code>369ad9c3c4b97a7c45d9bd29963dc77bb78c7310db17f5acb609eaf1884b2c4f</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Spielanleitung.pdf">Spielanleitung.pdf</a> · 73 Lados</td>
+<td><code>ba0c11d5bf8e1d4fb8d5d19823e3802f3bebbd806fb86e5af03f536782b49c50</code></td>
+</tr>
+</tbody>
+</table>
+<p>O ZIP deve conter 28 arquivos e tem 18.820.423 Bytes. Após desempacotar, os arquivos incluídos foram combinados com a saída de compilação. O instalador opcional foi executado em um diretório de destino separado sem vinculação. O EXE portátil correu com um ligado Windows A pasta do sistema restringiu o caminho de pesquisa. SDL Áudio e Windows- A saída de voz estava pronta para ser operada no teste da janela. A faixa de escoamento do EXE foi tipo byte com a do banco de testes de simulação construído separadamente.</p>
+<h2>Reproduzir e armazenar</h2>
+<table>
+<thead>
+<tr>
+<th>Área</th>
+<th>Âmbito e resultado testados</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KR- Construir</td>
+<td>422 Exames de sucesso. Re-desembalar 422, mais início da janela, quebra, retorno e fim regular.</td>
+</tr>
+<tr>
+<td>Mundo de jogo</td>
+<td>29 Arenés × 75 acontecimentos; 1.166.400 Chamadas de simulação, sem erros na seleção, posições, estresse e limites de projéteis.</td>
+</tr>
+<tr>
+<td>Matriz dupla</td>
+<td>528 Pares × 29 Estágios × ambas as sequências. 30.624 Duels, dez níveis de IA em mudança, nenhum limite de tempo excedido. A segunda execução produziu um CSV tipo byte.</td>
+</tr>
+<tr>
+<td>Modos de jogo</td>
+<td>128 Jogos da série anterior e 51 Outros jogos com 490 Critérios de teste. Adicional 290 Joga para dez novos modos em todos os palcos. Duas séries de UI com 321 e 221 testes de sucesso.</td>
+</tr>
+<tr>
+<td>Campanha II</td>
+<td>Tudo 15 Capítulos e seis arquivos secretos com dois e quatro lugares de IA. O grupo misto também atingiu o fim oculto.</td>
+</tr>
+<tr>
+<td>Figuras</td>
+<td>706 Controlos de figura, 721 Exames de engenharia; e 921 Verificações editoriais. 429 várias representações, completa liga de IA com 528 reuniões.</td>
+</tr>
+<tr>
+<td>Central</td>
+<td>133 testes bem sucedidos com perfil antigo 0.9.0, etapas, imagens de rede, estúdio e 25 Títulos da Jukebox.</td>
+</tr>
+<tr>
+<td>Empresa</td>
+<td>125 Controlos, incluindo passaportes de identidade e carimbo, a partir de 1.0.0, mapas, real corrida de combate, cartão de sucesso, simulador, mudança de perfil, exportação, recuperação, dados corrompidos e mods.</td>
+</tr>
+<tr>
+<td>Arquivo de filmes</td>
+<td>19 Cenas antigas da versão 1.0.0 lidos e transferidos localmente para o novo formato. Os dados de corte e os pacotes antigos da rede foram rejeitados.</td>
+</tr>
+</tbody>
+</table>
+<p>O Separado <a href="Dokumentation-Figuren110.md.html">Filas de figuras</a> Incluído 94.560 Duels. Rita Vencer 2.392 de 4.800 encontros directos, Torsten 2.395, 13 Acabaram em empate. A distribuição difere por estágio. Vencedo por profissionais Rita 217 de 480 Contribuições relativas ao estágio 300 de 480. O resultado global não ocupa um equilíbrio uniforme de cada combinação individual.</p>
+<p>Durante a integração, entre outras coisas, uma pasta de mod de leitura dupla, uma estatística de reset hit, alças muito curtas e cargas especiais, bem como uma armadilha com força final adotada erroneamente foram perceptíveis. Após as correções, as verificações associadas foram novamente executadas. No teste estatístico, o 22 bater no mapa o 22 Contactos em combate.</p>
+<h2>Medições com VSync</h2>
+<p>Cada ensaio deve conter 780 imagens sem carga vocal, 780 com uma carga vocal sintética, e 600 Reproduz imagens. O tempo ativo inclui entrada, simulação, desenho e tempo de espera em SDL_RenderPresent. A fase de espera planeada antes da entrada ser lida em fluxos adicionais para o intervalo de saída.</p>
+<table>
+<thead>
+<tr>
+<th>Valor da medição</th>
+<th style="text-align:right">Processo de desenvolvimento</th>
+<th style="text-align:right">Posição final A</th>
+<th style="text-align:right">Posição final B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tempo ativo, mediana em ms</td>
+<td style="text-align:right">8,978</td>
+<td style="text-align:right">8,980</td>
+<td style="text-align:right">8,991</td>
+</tr>
+<tr>
+<td>Tempo de atividade, 99. Percentil em ms</td>
+<td style="text-align:right">12,805</td>
+<td style="text-align:right">10,646</td>
+<td style="text-align:right">9,673</td>
+</tr>
+<tr>
+<td>Tempo de atividade, máximo em ms</td>
+<td style="text-align:right">29,656</td>
+<td style="text-align:right">60,164</td>
+<td style="text-align:right">40,400</td>
+</tr>
+<tr>
+<td>Tempo ativo decorrido 16,67 ms</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>Distância de saída, mediana em ms</td>
+<td style="text-align:right">16,666</td>
+<td style="text-align:right">16,667</td>
+<td style="text-align:right">16,668</td>
+</tr>
+<tr>
+<td>distância de saída, 99. Percentil em ms</td>
+<td style="text-align:right">19,126</td>
+<td style="text-align:right">18,031</td>
+<td style="text-align:right">17,342</td>
+</tr>
+<tr>
+<td>Apresentar as devoluções por segundo</td>
+<td style="text-align:right">59,94</td>
+<td style="text-align:right">59,82</td>
+<td style="text-align:right">59,84</td>
+</tr>
+</tbody>
+</table>
+<p>O tempo ativo permaneceu em 99. percentil em todas as três corridas abaixo 16,67 Sra. As imagens individuais atravessaram o limiar. O banco de testes mede o retorno da chamada de apresentação. Um tempo de imagem garantido ou a latência na tela física não podem ser derivados disso.</p>
+<h2>Rede e Voz</h2>
+<p>Os cinco perfis de atraso locais cada um usado 120 Respostas sem e 120 com carga vocal sintética. O programa de teste isolado utilizado TCP 49289, A versão portátil da porta regular 47931.</p>
+<table>
+<thead>
+<tr>
+<th>Especificação</th>
+<th style="text-align:right">P95 sem carga de voz em ms</th>
+<th style="text-align:right">P95 com carga vocal em ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 ms</td>
+<td style="text-align:right">3,01</td>
+<td style="text-align:right">3,56</td>
+</tr>
+<tr>
+<td>40 ms</td>
+<td style="text-align:right">44,88</td>
+<td style="text-align:right">44,14</td>
+</tr>
+<tr>
+<td>80 ms</td>
+<td style="text-align:right">91,40</td>
+<td style="text-align:right">85,23</td>
+</tr>
+<tr>
+<td>150 ms</td>
+<td style="text-align:right">157,59</td>
+<td style="text-align:right">154,35</td>
+</tr>
+<tr>
+<td>80 ms com flutuações</td>
+<td style="text-align:right">105,84</td>
+<td style="text-align:right">110,54</td>
+</tr>
+</tbody>
+</table>
+<p>Tudo 1.200 TLS-Respostas chegaram. A maior fila medida inclui 423 Byte. Não foi contado nenhum bloco de linguagem perdido. É sim Relay Administrado adicional 240 Respostas. Os núcleos nativos do servidor existiram 341 Testes de imagem em rede para 29 modos e 29 Arenas. Também foram verificados acesso à sala, linguagem de grupo, chat do público, quebra de conexão, substituição de IA, nova passagem de retomada e mudança de host.</p>
+<p>O hospedeiro de substituição abre um novo lobby protegido. O grupo reinicia o jogo interrompido lá. Os testes de voz utilizaram dispositivos virtuais e sinais de teste. Os fones de ouvido reais, a acústica da sala, as rotas da Internet e os servidores públicos não foram praticamente testados. A comparação da versão voluntária foi verificada com nove respostas locais. Os textos em inglês foram traduzidos por máquina e parcialmente revisados editorialmente. No caso de textos compostos, podem permanecer fragmentos alemães.</p>
+<h2>Repetir</h2>
+<p><a href="Labor-README.md.html">Conjunto de testes</a> · <a href="Dokumentation-Entwicklung.md.html">Windows- Construir</a> · <a href="Dokumentation-Modi110.md.html">Modos de jogo</a> · <a href="Dokumentation-Figuren110.md.html">Figuras e equilíbrio</a> · <a href="Dokumentation-Mehrspieler.md.html">Servidor e Língua</a></p>
+</article>
+<a href="../../developer.html?lang=pt-PT#d4">← Guia de desenvolvimento</a></main></body></html>

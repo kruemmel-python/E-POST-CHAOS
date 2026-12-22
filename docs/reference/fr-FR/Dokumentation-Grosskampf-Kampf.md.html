@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr-FR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grandes batailles · Combat et contrôles · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=fr-FR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=fr-FR#d4">← Guide de développement</a><a href="../../index.html?lang=fr-FR">Manuel du jeu</a></nav>
+<select id="lang" aria-label="Langue"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" selected>Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Français · Traduction automatique · <a href="../Dokumentation-Grosskampf-Kampf.md.html" lang="de">Deutsch</a></small><article><h1>Grandes batailles · Combat et contrôles</h1>
+<h2>Contrôles</h2>
+<p>À <strong>Studio - Grande bataille</strong> Changements <strong>R</strong> entre les huit règles connues. Enter Commence par un humain, F6 avec huit robots. En ligne, l&#x27;hôte choisit la règle avec R. Le grand combat utilise l&#x27;entrée commune du clavier 1 et le premier contrôleur. Les exemples suivants se rapportent à l&#x27;affectation standard.</p>
+<ul>
+<li><strong>S / B</strong> bloqué. Maximum 42 Protection active des marches correspondant à la vitesse normale 0,7 secondes. Un contact bloqué consomme sept unités de plus. Plusieurs coups dans la même étape chargent le bouclier ensemble. La dernière étape protégée va empêcher tous les coups réguliers.</li>
+<li>Le bloc suivant durera 30 marches actives, c&#x27;est-à-dire à vitesse normale une demi-seconde. Le mouvement est encore possible. Relâchez une fois pour le blocage, même pendant la serrure. Avant une pause, chaque étape sans bloc régénère exactement une unité. Ainsi, un bouclier presque utilisé ne peut pas être rempli immédiatement en laissant brièvement partir.</li>
+<li><strong>S + F / B + X</strong> Lance le prochain adversaire accessible devant la figure, même à travers un bloc actif. Portée 65 horizontale, 54 verticale. Les membres de l&#x27;équipe et les personnages avec une protection contre les coups ne sont pas des cibles valides. La litière a 34 Refroidissement des marches. Sans objectif réalisable, l&#x27;apport reste un bloc. Jusqu&#x27;à présent, une manœuvre indépendante n&#x27;a pas été déplacée.</li>
+<li><strong>G / Y</strong> Coûts 50 Énergie. Sans assez d&#x27;énergie, un choc est déclenché comme avant lorsqu&#x27;il est libéré immédiatement. Si l&#x27;énergie est trop faible, aucune affectation spéciale n&#x27;est faite. Un surfacturé Ralf Dans la guerre des développeurs, il garde ses propres règles.</li>
+<li>La barre sous chaque nom montre de l&#x27;énergie. Sur scène, des crochets lumineux marquent la protection contre les coups et sept segments marquent le bouclier. Sous l&#x27;étape sont la réserve de charge, un plus pour la récupération, une marque d&#x27;exclamation d&#x27;un maximum de sept unités, la barrière de rupture ou l&#x27;appel à la libération. Avec des conseils, de petites coups indiquent des sauts et un point indique la préparation à l&#x27;attaque. Dans le grand combat, il n&#x27;y a pas de sauvetage spécial ou Ripostenstatus.</li>
+</ul>
+<h2>Décisions techniques</h2>
+<p>La limite de 42 correspond à la fenêtre permanente précédente. Sept unités supplémentaires correspondent à un sixième du stock. Le blocage commence dans la première étape non protégée, après quoi 29 Les marches bloquées restent. La valeur de charge et l&#x27;affichage actif du signe sont séparés. La simulation de huit places traite les entrées de tous les endroits avant la résolution de contact. Les coups, les réapparitions et le passage à ou de l&#x27;IA suppriment les intentions ouvertes.</p>
+<p>La longueur du tampon local est fixée au début. En ligne, l&#x27;autorité compte cinq étapes actives. Après traitement de l&#x27;étape d&#x27;entrée, une intention reste valable jusqu&#x27;à n + N au maximum. Les étapes actives sans libération d&#x27;entrée en mouvement lent ne vieillissent pas le tampon. L&#x27;étape d&#x27;entrée en panne est stockée avec ses modificateurs. De nouveaux flancs émergent. Un lancer lié n&#x27;utilise que la même cible et la même ligne de vue. Les attaques lourdes en bloc, en mouvement et retenues ne sont pas des actions tampons supplémentaires.</p>
+<p>Les douze arriérés contiennent le lot entier, y compris le tampon, les états d&#x27;entrée et de rupture retardés. L&#x27;exportation canonique utilise des champs explicites sans rembourrage. Les nouveaux partenaires du réseau négocient l&#x27;extension par la confirmation Q0. La transmission d&#x27;image n&#x27;envoie pas de clés prémarquées ni de cibles prévues. Les 35 Byte long add-on contient un identifiant, un format d&#x27;affichage, une longueur de tampon et quatre champs publics par espace. Les anciens comptoirs et spectateurs reçoivent la vue de base. S&#x27;il n&#x27;y a pas d&#x27;élargissement, la publicité ne promet aucune nouvelle règle du jeu. Les images anciennes lisent les boucliers actifs comme une charge et démarrent sans contenu tampon. Un changement d&#x27;hôte rejette les intentions locales. Les nouveaux clients peuvent utiliser q et octet 8 Supprimer les entrées ouvertes sur l&#x27;hôte ou le serveur.</p>
+<h2>Preuves</h2>
+<p>Les données historiques en cours de traitement sont demeurées inchangées. Les commandes suivantes définissent la KR- Compilateur sur le chemin de recherche. Les fichiers de sortie et temporaires sont sur H:.</p>
+<pre><code class="language-powershell">$env:TEMP = $env:TMP = 'H:/EPC160/gross'
+g++.exe -std=c++20 -Wall -Wextra -Werror -I. Auftrag/Pruefstand/Fokus.cpp -o H:/EPC160/gross/post.exe
+&amp; H:/EPC160/gross/post.exe
+g++.exe -std=c++20 -Wall -Wextra -Werror -I. Labor/grosskampf.cpp -o H:/EPC160/gross/check.exe
+&amp; H:/EPC160/gross/check.exe
+python -B Online/Serverbau.py --ausgabe H:/EPC160/gross
+python -B Online/Servertest.py --kern H:/EPC160/gross/EPostServer.dll --openssl C:/msys64/mingw64/bin/openssl.exe
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Domaine</th>
+<th>Objectif et suivi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Focus avant et après le changement</td>
+<td>Avant 420 des 430 et à un pas 42 à 44 les valeurs 42, 0, 1. Puis, comme demandé 42 des 430 et 42, 0, 0. Coupe de combat standard inchangée 90, superbe 32, épuisement 47.</td>
+</tr>
+<tr>
+<td>Huit lieux locaux</td>
+<td>Tous les huit 42 des 430. En cas de 41 Puis, les pas et la répétition de la 225 des 430. bloc de 30, relâchez pendant la serrure, le mouvement, le contact multiple et le coup vérifié à la frontière.</td>
+</tr>
+<tr>
+<td>Labor/grosskampf.cpp</td>
+<td>3.711 Tests individuels réussis incluant les huit règles, la réalisation de bot, les filtres d&#x27;équipe, les lancers simultanés, le saut à l&#x27;atterrissage, les limites tampons 0, 1, 5 et 8, avorter, ralentir le mouvement, l&#x27;énergie, le retour de l&#x27;état et la comparaison de la correction avec la séquence d&#x27;entrée en temps opportun.</td>
+</tr>
+<tr>
+<td>Online/Servertest.py</td>
+<td>Windows- Serveur avec 100 et 100 les arènes, 1.163 Net images, huit règles de grande bataille et calcul en arrière réussi. TLS-Test sur loopback avec huit joueurs et 24 Spectateurs, y compris les opérations mixtes avec et sans extension négociée. Aucun PC physique indépendant ou contrôleur matériel dans cette revue.</td>
+</tr>
+<tr>
+<td>Présentation</td>
+<td>L&#x27;essai intégré test.hpp Produit Grosskampf-Schild.png et Grosskampf-Bruch.png et compare l&#x27;état canonique avant et après la présentation.</td>
+</tr>
+</tbody>
+</table>
+<p>Les chemins modifiés comprennent  gross.hpp, achtkampf.hpp, meisterschule.hpp, netzliga.hpp, netzrunde.hpp, netz.hpp, spiel.hpp, Online/Serverkern.cpp et Online/Server.py. Les examens distincts sont effectués dans les domaines suivants Labor/grosskampf.cpp, Online/Servertest.py et test.hpp.</p>
+</article>
+<a href="../../developer.html?lang=fr-FR#d4">← Guide de développement</a></main></body></html>

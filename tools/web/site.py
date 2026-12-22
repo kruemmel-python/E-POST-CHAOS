@@ -43,11 +43,12 @@ for p in files:
     (out/ref[p.as_posix()]).write_text(f'<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{p.stem} · E-POST CHAOS</title><link rel="stylesheet" href="../style.css"><main class="reference"><a href="../developer.html">← E-POST CHAOS · Developer</a><article>{body}</article></main></html>',encoding='utf8')
 (root/'refs.js').write_text('const references='+json.dumps(ref),encoding='utf8')
 for mode in ['index','developer']:
+    titles='<script defer src="titles.js"></script>' if mode=='developer' else ''
     (root/(mode+'.html')).write_text(f'''<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>E-POST CHAOS · {"Spielanleitung" if mode=="index" else "Developer"}</title>
 <link rel="stylesheet" href="style.css"><script defer src="locales.js"></script>
-<script defer src="refs.js"></script><script defer src="app.js"></script></head>
+<script defer src="refs.js"></script>{titles}<script defer src="app.js"></script></head>
 <body data-mode="{mode}"><header><a id="brand" href="./">E-POST <b>CHAOS</b></a><nav></nav><select id="lang" aria-label="Language"></select></header>
 <main><div class="cover"><img src="e-post-chaos.png" alt="E-POST CHAOS"></div><div id="content"></div></main>
 <footer>E-POST CHAOS · 2.1.0 &nbsp; / &nbsp; Ralf Krümmel &nbsp; · &nbsp; <a href="{repo}">GitHub ↗</a></footer>

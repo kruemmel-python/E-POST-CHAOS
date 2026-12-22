@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="fr-FR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chat multijoueur et voix · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=fr-FR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=fr-FR#d4">← Guide de développement</a><a href="../../index.html?lang=fr-FR">Manuel du jeu</a></nav>
+<select id="lang" aria-label="Langue"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" selected>Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Français · Traduction automatique · <a href="../Dokumentation-Mehrspieler.md.html" lang="de">Deutsch</a></small><article><p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/README.md">← Retour à E-POST CHAOS</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Spielanleitung.pdf">Manuel du jeu</a></p>
+<h1>Chat multijoueur et voix</h1>
+<p>Deux personnes peuvent partager un clavier. Pour un tour de quatre, vous pouvez connecter des gamepads supplémentaires ou connecter jusqu&#x27;à trois PC supplémentaires sur le réseau. Quatre places sont disponibles sur le plan de travail. Le réseau de jeu offre huit variantes de règles pour jusqu&#x27;à huit PC de joueurs actifs. Jusqu&#x27;à 24 D&#x27;autres PC peuvent regarder.</p>
+<h2>Sur un PC</h2>
+<ol>
+<li>Choisissez parmi le plan de travail <strong>←</strong> et <strong>→</strong> Un endroit dehors.</li>
+<li>Pressions qui <strong>Véhicule spatial</strong>, Jusqu&#x27;à ce que le dispositif désiré, <strong>Ordinateurs</strong> ou <strong>Accise</strong> apparaît. Avec la souris, vous pouvez utiliser les flèches à côté du nom de l&#x27;appareil.</li>
+<li>Choisissez avec <strong>↑</strong> et <strong>↓</strong> un personnage ou cliquez sur son portrait.</li>
+<li>ouvert avec <strong>F2</strong> les règles du jeu. <strong>Enter</strong> Je te ramène au plan de travail. Une seconde <strong>Enter</strong> La ronde commence.</li>
+</ol>
+<p><img src="https://github.com/kruemmel-python/E-POST-CHAOS/raw/main/Dokumentation/images/schichtplan.png" alt="Plan de changement avec Ralf sur clavier 1, Torsten comme adversaire de l&#x27;ordinateur et deux sièges libres" /></p>
+<p>Pour un jeu commun contre le patron que vous choisissez <strong>Visites en tête</strong>. Indiquer <strong>Calque duel</strong> Les P1 et les P3 sont des éléments communs, ainsi que les P2 et les P4.</p>
+<h3>Régler les boutons</h3>
+<p>ouvert avec <strong>F12</strong> l&#x27;affectation clé dans le plan de travail ou en pause. Sélectionnez un champ et appuyez sur le bouton désiré. En occupation double, les actions échangent leurs clés. Les deux machines à sous du clavier ont leurs propres clés de combat. Tous les jeux-pads partagent une mission. La croix de bâton et de contrôle reste fermement occupée. Les abréviations des menus et de la formation sont réservées.</p>
+<p><strong>F2</strong> - Des magasins. <strong>Projet</strong> charge les clés standard pour confirmation. <strong>Esc</strong> annule la saisie courante ou rejette le projet. Avec <strong>F1</strong> Vous voyez les clés de combat enregistrées.</p>
+<h2>Sur plusieurs PC</h2>
+<blockquote>
+<p>[!IMPORTANT]
+TLS 1.3 protège la configuration de connexion et la transmission du code d&#x27;espace, jeu et voix. L&#x27;hôte traite toutes les voix. Utilise un réseau local de confiance ou un VPN privé partagé. Partagez l&#x27;adresse et le code de chambre uniquement avec vos collègues joueurs.</p>
+</blockquote>
+<p>Tous les PC doivent avoir la version de jeu 1.5.3 Avec protocole 14 Utilisation. Fichiers de films locaux à partir 1.0.0, 1.1.0, 1.2.0, 1.3.0 et 1.4.0 rester lisible dans le studio de replay. L&#x27;hôte a besoin d&#x27;un invité-atteint IPv4 adresse et TCP-Port <code>47931</code>. Le jeu n&#x27;ouvre pas les parts du routeur et ne modifie pas les règles du pare-feu.</p>
+<h3>En tant qu&#x27;hôte</h3>
+<ol>
+<li>Placez les sièges d&#x27;invités prévus P2 à P4 <strong>Accise</strong> ou <strong>Ordinateurs</strong>.</li>
+<li>ouvert avec <strong>F5</strong> le menu en ligne et appuyez <strong>H</strong>. S&#x27;il y en a plusieurs IPv4-Les adresses choisissent celles du réseau commun.</li>
+<li>Avec → vous choisissez l&#x27;adresse. <strong>C</strong> copie l&#x27;invitation, y compris la destination, le port, le code et SHA-256- Empreinte. Partagez-les de façon confidentielle et retirez-les de votre presse-papiers. Retour avec <strong>Esc</strong> retour au plan de travail. La pièce reste ouverte.</li>
+<li>Attendez que tous les invités aient choisi leur silhouette. Entité <strong>F2</strong> définir les règles et commencer le jeu dans le plan de changement de direction <strong>Enter</strong>.</li>
+</ol>
+<h3>En tant qu&#x27;invité</h3>
+<ol>
+<li>Ouvrir <strong>F5</strong> et de donner l &#x27; invitation reçue à titre confidentiel <strong>Strg + V</strong> Un. Alors, vérifie les signes IPv4 et les pressions Enter. Avec une nouvelle chambre, vous avez besoin d&#x27;une nouvelle invitation.</li>
+<li>Sinon, vous appuyez sur <strong>B</strong>, donnez-leur IPv4 et le code spatial avec Enter Un. Comparer tous 64 Caractère de l&#x27;empreinte digitale affichée via un canal indépendant avec l&#x27;hôte. Seulement si elle est pleinement respectée <strong>J</strong> Confirmer, sinon Esc. Après cinq tentatives ratées, la salle bloque les inscriptions jusqu&#x27;à la plus ancienne tentative 30 Il y a quelques secondes.</li>
+<li>Choisissez votre silhouette sur la bande de portrait ou avec <strong>↑</strong> et <strong>↓</strong>. Aussi sur P2, P3 ou P4 que vous utilisez sur votre PC <strong>Clavier 1</strong> ou <strong>Jeu 1</strong>.</li>
+</ol>
+<h3>Ensemble dans la salle</h3>
+<p>Avec <strong>F5</strong> Vous pouvez accéder au menu en ligne. À vous <strong>L</strong> ou les <strong>Véhicule spatial</strong> Ouvrez le navigateur du serveur avant de rejoindre puis la salle. <strong>Esc</strong> Il ramène un avion dans chaque cas.</p>
+<table>
+<thead>
+<tr>
+<th>Tâche</th>
+<th>C&#x27;est comme ça que ça se passe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mélange de joueurs locaux et éloignés</td>
+<td>Attribuer d&#x27;abord des claviers ou des gamepads supplémentaires à l&#x27;hôte. Les clients occupent uniquement des sièges libres ou AI sur P2 à P4. Sur chaque PC invité, une personne joue.</td>
+</tr>
+<tr>
+<td>Création d&#x27;un espace privé</td>
+<td><strong>H</strong> Démarrez l&#x27;hôte en privé. Partagez l&#x27;invitation avec votre groupe seulement.</td>
+</tr>
+<tr>
+<td>Identifier la salle du réseau local</td>
+<td>En tant qu&#x27;hôte du plan de travail <strong>F5 → L → P</strong> et l&#x27;avertissement avec <strong>P</strong> - Oui. Un autre <strong>P</strong> Ferme l&#x27;accès gratuit. Les PC déjà connectés restent dans la pièce.</td>
+</tr>
+<tr>
+<td>Recherche du réseau local</td>
+<td><strong>F5 → L</strong>, avec <strong>↑ ↓</strong> sélection, <strong>Enter</strong> Appuyez sur et comparez l&#x27;empreinte digitale avec l&#x27;hôte.</td>
+</tr>
+<tr>
+<td>Sauvez vos amis</td>
+<td><strong>F</strong> enregistre la sélection IPv4- Bonjour. Prend le relais dans le navigateur <strong>N</strong> Un court surnom du presse-papiers. <strong>Tab</strong> alterne entre le LAN et les amis, <strong>Projet</strong> Enlevez un favori.</td>
+</tr>
+<tr>
+<td>Regarder</td>
+<td>Avant l&#x27;adhésion avec <strong>Z</strong> mis sur -&quot;observation. 24 Les places dans la galerie restent libres même quand elles sont pleines. La tribune voit le jeu et l&#x27;espace. Les entrées et les votes de combat sont désactivés. La langue n&#x27;est possible qu&#x27;après la libération et le consentement.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Important en liberté.</strong> Les salles du réseau local envoient le plan de travail UDP-Port <code>47932</code> un affichage local avec mode, arène et sièges de joueur gratuits. L&#x27;affichage ne contient ni code ni empreinte digitale. Pendant la libération <strong>Toute personne ayant accès au réseau de l&#x27;hôte</strong> Rejoignez sans code de chambre. Un mot de passe supplémentaire reste efficace. Utilisez ceci uniquement sur un réseau familier. Dans la recherche LAN pure, le navigateur écoute passivement. Ce n&#x27;est qu&#x27;après avoir entré une adresse de commutation qu&#x27;elle envoie des requêtes de recherche dans ce répertoire. Dans des réseaux WLAN séparés, des réseaux invités et de nombreux VPN, la recherche automatique peut ne pas fonctionner. Dans ce cas, une invitation privée vous aidera.</p>
+<p>Jusqu&#x27;à 20 Adresses et surnoms locaux sont situés dans <code>Kontakte.txt</code> à côté du passeport. Il s&#x27;agit d&#x27;une liste de favoris sans comptes et statut de présence. Pour les chambres privées, vous avez toujours besoin du code actuel ou d&#x27;une invitation. L&#x27;adresse enregistrée ne confirme pas une identité.</p>
+<h3>Chiffres, début et vote</h3>
+<p>Aperçu général <strong>F5 → L</strong> Affiche les chiffres sélectionnés, l&#x27;état par siège et le dernier temps de retour mesuré à l&#x27;hôte en millisecondes. À vous 150 Le temps semble rouge. La mesure comprend le traitement sur les deux PC et ne remplace pas une mesure du retard total d&#x27;entrée.</p>
+<ul>
+<li><strong>R</strong> L&#x27;hôte sera prêt. Les invités se rendent à la chambre <strong>R</strong> ou <strong>Enter</strong> Prêt. Changement de pièces et début du tour supprimer la préparation. Des rondes d&#x27;IA simples et pures peuvent également être lancées avec les invités.</li>
+<li><strong>Q</strong> et <strong>E</strong> ou <strong>Tab</strong> Changez de voix à travers toutes les arènes et l&#x27;abstention. Chaque PC de lecteur connecté a une voix. L&#x27;hôte prend le relais <strong>Enter</strong> Dans l&#x27;aperçu, le gagnant clair. Si la situation reste la même, l&#x27;arène précédente sera choisie.</li>
+<li><strong>Esc</strong> deux fois retourne l&#x27;hôte au plan de quart. Ça commence là <strong>Enter</strong> la ronde. L&#x27;arène réelle peut être prédéfinie par le mode.</li>
+<li>Les contrôles de l&#x27;hôte s&#x27;arrêtent, se venger et se répéter. En cas de <strong>Induction</strong>, <strong>Vérification rapide</strong>, <strong>Carrière</strong>, <strong>Couche persistante</strong> et au démarrage de l&#x27;ordinateur <strong>F6</strong> Regardez les invités. Le timbre passe n&#x27;évalue que les joueurs humains sur le PC hôte.</li>
+</ul>
+<h3>Découpe et reconnection</h3>
+<p>En cas de coupure de connexion lors d&#x27;un tour joué activement, l&#x27;IA prend le relais. Pendant vingt secondes, l&#x27;hôte gardera le même espace de ronde pour la reconnection. Le jeu essaie jusqu&#x27;à cinq fois d&#x27;atteindre l&#x27;hôte précédemment confirmé. La clé d&#x27;accès reste dans la mémoire principale. <strong>Esc</strong> Ça se casse. Si l&#x27;interruption dure plus longtemps, attendez le prochain plan de travail et rejoins-nous.</p>
+<p>Avec <strong>F5 → Départ</strong> Tu sors consciemment. L&#x27;hôte termine la session avec <strong>F5 Fermeture de la salle</strong>. Lors de la sortie, il n&#x27;y a pas de retour automatique. En cas d&#x27;échec inattendu, un hôte de remplacement précédemment convenu peut prendre le relais.</p>
+<h3>Mutation, verrouillage et rapports</h3>
+<p>Sélectionner sous <strong>F5 → L</strong> avec <strong>← →</strong> Un seul endroit. <strong>S</strong> Mettons la voix en silence pour vous. L&#x27;hôte peut être avec <strong>B</strong> et une seconde confirmation bloque l&#x27;adresse réseau de l&#x27;espace pour la session en cours. Pour tous 24 Ouverture des sièges du spectateur <strong>F5 → D → V → U</strong> la galerie. Avec <strong>Clés flèche</strong> Si vous choisissez un endroit, <strong>B</strong> Verrouillez-le après confirmation. Un bloc s&#x27;applique à toutes les connexions d&#x27;une même IP, y compris lors de l&#x27;accès à Internet en commun ou Relay. L&#x27;hôte peut fermer la chambre et commencer par une nouvelle invitation privée.</p>
+<p><strong>M</strong> Écrivez une entrée locale dans <code>Meldungen.txt</code> à côté du score. Il contient du temps en UTC, Place, Figure, Mode, Arena, Scène et Cadre. Avant de passer, ajoutez-vous à ce qui s&#x27;est passé. Le jeu n&#x27;envoie pas de message à des tiers et ne stocke aucun enregistrement vocal, invitation ou adresse IP.</p>
+<h2>Réseau de jeux, monde d&#x27;entreprise et saison</h2>
+<p>Appuyez sur <strong>F5 → D → V</strong> Ou cliquez sur la barre inférieure dans le centre de contrôle. La rangée supérieure du réseau de jeu contient les actions les plus importantes. <strong>Tab</strong> Ouvre la table du serveur de saison connecté.</p>
+<h3>Trouver un match avec des amis</h3>
+<p>Dans le navigateur du serveur commence et se termine <strong>M</strong> La recherche automatique. Avec <strong>+ / −</strong> Réglez les sièges libres requis. <strong>R</strong> limite la recherche au mode sélectionné, <strong>A</strong> sur l&#x27;arène choisie, <strong>8</strong> dans les combats à grande échelle et <strong>B</strong> sur les adresses stockées. <strong>W</strong> alterne entre toutes les étapes, les lobbys et les jeux en cours. Le succès tient également compte de la qualité de connexion de la dernière 15 Minutes sur le même PC. Les lectures sont des sessions précédentes et disparaissent avec la fin du jeu. Vérifiez l&#x27;adresse et les empreintes digitales. Avec <strong>Enter</strong> Vous vous joignez. La recherche ne réserve aucun endroit.</p>
+<h3>Huit joueurs actifs</h3>
+<p>Dans le grand combat, les règles du jeu courent dans leur propre noyau de huit joueurs avec des étapes compactes et un système de combat commun. Pour quatre joueurs, la mécanique de rôle détaillée, histoire, duels tournoi et tous restent 100 Modes disponibles dans le plan de travail.</p>
+<table>
+<thead>
+<tr>
+<th>Numéro de mode</th>
+<th>Grande bataille</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Excrétion à durée de vie limitée</td>
+</tr>
+<tr>
+<td>1</td>
+<td>K.-o. pour le temps</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Lutte d&#x27;équipe</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Concours collectif</td>
+</tr>
+<tr>
+<td>46</td>
+<td>Apporter du café dans votre propre camp</td>
+</tr>
+<tr>
+<td>49</td>
+<td>Collecte de haricots</td>
+</tr>
+<tr>
+<td>60</td>
+<td>Combattre avec les phases de ralenti</td>
+</tr>
+<tr>
+<td>79</td>
+<td>Ralf contre le reste du monde. P1 est Ralf, Les P2 à P8 forment l&#x27;autre équipe.</td>
+</tr>
+</tbody>
+</table>
+<p>Commençant dans la lutte contre sept Ralf avec deux fois plus de vie, un maximum de neuf. Son attaque spéciale frappe dans une zone plus grande. Il ferait mieux de mettre des coups et de charger son énergie même sans coups. Si le temps expire, la part de la vie restante dans le stock de départ respectif décide. Quand il s&#x27;agit de lier, il y a un tirage.</p>
+<ol>
+<li>À partir de ce qui suit <strong>F5 → H</strong> Une chambre privée. Ouvrir <strong>D</strong> et les pressions <strong>8</strong> Une fois. Le centre de contrôle offre maintenant huit places pour le grand combat. L&#x27;hôte joue sur P1. Sept autres PC peuvent jouer comme des joueurs et 24 Rejoignez-nous en tant que spectateur.</li>
+<li>Partagez l&#x27;invitation. Les PC invités utilisent le premier clavier ou un gamepad. Tout le monde choisit dans le réseau de jeu <strong>Q</strong> et <strong>E</strong> son caractère. Des places libres occupent l&#x27;IA. Dans le grand combat, une personne et une chaîne audio participent par PC.</li>
+<li>L&#x27;hôte commence par une seconde presse <strong>8</strong>. Avant cela, l&#x27;hôte change de mains sur le réseau de jeu <strong>R</strong> entre huit règles. <strong>T</strong> Changements pour la place marquée entre l&#x27;équipe A, l&#x27;équipe B et Automatic. Ouvert pendant le grand combat <strong>F5</strong> le menu en ligne. Avec <strong>Esc</strong> L&#x27;hôte termine la bataille et retourne au réseau de jeu.</li>
+<li>À vous <strong>0</strong> L&#x27;hôte retourne aux quatre sièges ordinaires. D&#x27;abord, les invités sur P5 à P8 quittent la chambre.</li>
+</ol>
+<p><strong>J</strong> Dans le réseau de jeu, l&#x27;hôte bascule sur le suivi. Maintenant, les invités peuvent prendre une place gratuite de l&#x27;IA avec le personnage se battant là pendant les batailles en cours. Les sièges réservés restent fermés pour la reconnection. Les tours et les matchs solos avec un calendrier de tournoi fixe sont exclus pour cette fonction. Un hôte coté en bourse affiche également la salle de course lorsqu&#x27;il partage le suivi.</p>
+<p>Choisissez parmi le réseau de jeux <strong>↑ ↓</strong> L&#x27;endroit. <strong>S</strong> Met la voix en silence localement, <strong>+ −</strong> Changez de niveau. Avec <strong>G</strong> L&#x27;hôte assigne le groupe. <strong>B</strong> Après confirmation, bloque l&#x27;adresse IP pour cette session. Dans le cas d&#x27;une Relay Un bloc peut affecter plusieurs personnes. Les figures actives peuvent être entendues spatialement. La caméra gratuite pour les spectateurs fonctionne également dans le grand combat.</p>
+<h3>Ce qui se passe à la presse à clé retardée</h3>
+<p>Les modes de travail réguliers, le contrat de temps et le duel de quart ainsi que les huit principales variantes de combat soutiennent le retour. Dans le cas d&#x27;une entrée modifiée, l&#x27;invité envoie le numéro de l&#x27;étape du jeu. L&#x27;hôte ou le serveur dédié peut recalculer jusqu&#x27;à douze étapes. En cas de 60 Les étapes par seconde sont les maximums 200 Mille secondes. L&#x27;image du serveur suivant montre la correction. Cela vaut également pour le changement de direction, de bouclier et d&#x27;attaques lourdes. Après avoir changé de position, l&#x27;enregistrement recommence. Dans la bataille à quatre sens, cela vaut aussi pour le ralenti. Les résultats sont encore établis. Les autres modes utilisent le tampon d&#x27;entrée.</p>
+<h3>Ensemble, à travers le monde des entreprises</h3>
+<p>Ouvre dans la même pièce avant la bataille sur chaque PC de joueur impliqué <strong>F5 → D → V → W</strong> pour la visite, ou <strong>F5 → D → V → 9</strong> pour le campus avec 100 les dégagements. Dans la chambre arrière, P1 à P8 et tous 24 Les spectateurs avant le combat ensemble. Vous pouvez reconnaître les invités de P1 à P8 et Z1 à Z24. Les spectateurs gardent leurs sièges dans la galerie et leur canal vocal séparé. Dans le même domaine, les positions et les chiffres des autres participants apparaissent. La zone, la position et le chiffre sont transférés. Le progrès enregistré du joueur unique reste local. Quiconque quitte la zone ou perd la connexion disparaît après un court laps de temps. Le monde des entreprises peut également être le point de départ d&#x27;un groupe privé dans le chat vocal.</p>
+<h3>Région et amis</h3>
+<p>À <strong>F5 → D → V → H</strong> L&#x27;hôte établit la région à publier. Dans le navigateur du serveur <strong>F5 → L</strong> Changements <strong>G</strong> le filtre. Avec <strong>+</strong> et <strong>−</strong> Vous décidez combien de lieux gratuits votre groupe a besoin. <strong>R</strong> Limite la recherche à la règle actuellement sélectionnée. <strong>M</strong> Cherchez un espace ouvert jusqu&#x27;à ce qu&#x27;il y ait un coup ou vous êtes avec <strong>M</strong> C&#x27;est parti. Rechercher saute les chambres avec mot de passe. Chaque personne se joint à elle. La recherche ne réserve aucun endroit. Le mode actuel, les sièges occupés et le rôle souhaité en tant que joueur ou spectateur influencent la sélection. Confirmez seulement après avoir vérifié l&#x27;adresse avec <strong>Enter</strong>. Disponibles dans toutes les régions, Europe, Amérique du Nord, Amérique du Sud, Asie, Océanie et Afrique. La région est une indication de l&#x27;opérateur. Le ping réel est affiché dans le centre de contrôle après l&#x27;assemblage. Avec <strong>F</strong> et <strong>N</strong> enregistrer une pièce ou une IP connue avec le nom d&#x27;un ami. La liste est locale. Pour les chambres privées, vous avez toujours besoin d&#x27;une invitation ou du code de chambre actuel.</p>
+<h3>Note saisonnière</h3>
+<p>Chaque saison appartient au serveur dédié à l&#x27;exploitation. Il nécessite un serveur avec un classement activé. Rejoindre avec une empreinte digitale vérifiée et ouvrir dans le plan de quart <strong>F5 → D → V → Tab</strong>.</p>
+<ul>
+<li><strong>I</strong> Crée un code d&#x27;accès personnel aléatoire et le copie dans le presse-papiers. Sécurisez-le en privé et videz le presse-papiers. Avec un autre <strong>I</strong> Vous commencez une nouvelle identité.</li>
+<li><strong>K</strong> reprend le code propre du presse-papiers lors d&#x27;une visite ultérieure. Il est considéré comme un accès à votre évaluation personnelle. Ne le partagez pas avec d&#x27;autres personnes et utilisez un des opérateurs propre code.</li>
+<li>Le tableau montre jusqu&#x27;à huit profils avec des jeux, des victoires et des points. Pour une notation, au moins deux profils différents enregistrés doivent avoir déjà été actifs au début du tour. Une victoire apporte trois points, un tirage au sort. Les victoires de l&#x27;IA et le simple fait de regarder n&#x27;apportent aucun point.</li>
+<li>La note est créée dans le noyau de jeu natif et est stockée par le serveur. Le jeu ne transmet pas de score local. Des opérateurs de serveur fiables restent nécessaires. Celui qui contrôle complètement les fichiers du serveur et le processus du serveur peut également changer le classement.</li>
+</ul>
+<h2>Profils des centres de coordination et des joueurs</h2>
+<p>Ouvrir <strong>F5 → D</strong>. Avec <strong>↑ ↓</strong> Si vous choisissez une fonction, avec <strong>Enter</strong> Tu vas les exécuter. <strong>← →</strong> ou un clic sur une carte de joueur modifie l&#x27;espace pour les données d&#x27;équipe, de groupe et de connexion.</p>
+<table>
+<thead>
+<tr>
+<th>Clé</th>
+<th>Fonction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>N</strong></td>
+<td>Il prend un surnom du presse-papiers. Maximum 24 UTF-8- Des octets. Le nom apparaît dans le profil du joueur sélectionné avec le caractère, l&#x27;équipe, le groupe et le statut de connexion.</td>
+</tr>
+<tr>
+<td><strong>P</strong></td>
+<td>Définit un mot de passe supplémentaire depuis le presse-papiers avant de rejoindre ou à l&#x27;hôte. Renouvelé <strong>P</strong> Enlevez-la. Utilisation 4 à 48 UTF-8- Bytes sans ligne verticale, ligne de rupture ou onglet.</td>
+</tr>
+<tr>
+<td><strong>R</strong></td>
+<td>Alors prenez le contrôle de la IPv4-Adresse d&#x27;un répertoire de serveur auto-exploité à partir du presse-papiers. Un autre <strong>R</strong> Supprimer la sélection.</td>
+</tr>
+<tr>
+<td><strong>U</strong></td>
+<td>L&#x27;hôte peut afficher une pièce déjà partagée dans le réseau local après confirmation dans l&#x27;annuaire public défini.</td>
+</tr>
+<tr>
+<td><strong>G</strong></td>
+<td>L&#x27;hôte assigne un des trois groupes au lieu sélectionné ou annule l&#x27;affectation.</td>
+</tr>
+<tr>
+<td><strong>T</strong></td>
+<td>L&#x27;hôte définit l&#x27;équipe A, l&#x27;équipe B ou la distribution automatique dans le plan de changement pour l&#x27;endroit choisi.</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>Changez la chaîne vocale. Dans la galerie, le bouton allume ou désactive le canal du spectateur.</td>
+</tr>
+<tr>
+<td><strong>A</strong></td>
+<td>L&#x27;hôte sort le chat de grand stand séparé ou l&#x27;éteint.</td>
+</tr>
+<tr>
+<td><strong>Y</strong></td>
+<td>L&#x27;hôte permet un hôte de remplacement. Un PC de lecteur rapporte avec <strong>Y</strong> volontairement et ainsi libère son IP dans la pièce.</td>
+</tr>
+<tr>
+<td><strong>X</strong></td>
+<td>L&#x27;hôte allume ou désactive le remplacement automatique de l&#x27;IA lorsque l&#x27;inactivité survient.</td>
+</tr>
+<tr>
+<td><strong>F</strong></td>
+<td>Déclenche la prochaine annonce radio de quatre petites entreprises à l&#x27;hôte.</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>Sélectionnez la tasse de l&#x27;entreprise à partir de l&#x27;hôte. Ensuite, le plan de changement conduit à <strong>Enter</strong> pour la sélection du tournoi.</td>
+</tr>
+</tbody>
+</table>
+<p>Le nom du profil est local dans <code>Onlineprofil.txt</code>. Les tiers ne verront que le nom choisi et l&#x27;information publique sur le lot. Le mot de passe n&#x27;est pas stocké dans l&#x27;invitation ou entre amis. Mettez-le avant une publication et partagez-la séparément. Ensuite videz le stockage intermédiaire. Pour la pièce d&#x27;à côté, vous devez la remettre à zéro. L&#x27;hôte connaît le mot de passe et transmet la langue. Utilisez votre propre mot de passe de jeu.</p>
+<p>Indiquer <strong>Coupe en ligne</strong> Les invités associés occuperont leur siège avant l&#x27;attribution. L&#x27;hôte sélectionne la taille du tournoi et confirme le plan de jeu. Quiconque n&#x27;a pas de duel regarde. Le centre de contrôle montre la taille et les duels marqués.</p>
+<h3>Qualité de connexion, caméra et inactivité</h3>
+<p>Dans le centre de contrôle, vous pouvez voir le dernier temps de réponse mesuré, le changement lissé entre les mesures, la quantité transmise de données utilisateur, le niveau précédent le plus élevé de la file d&#x27;expédition et les paquets de langue locale sautés. Pour l&#x27;invité, les mesures se réfèrent au chemin vers l&#x27;hôte. Zéro signifie avant la première mesure qu&#x27;il n&#x27;y a pas encore de valeur.</p>
+<p>Si l&#x27;aide AFK est active, alors 45 Secondes sans entrer dans l&#x27;IA. Motion ou action vous donne le contrôle de retour. Si deux personnes sont sur un seul appareil, le test est par aire de jeux.</p>
+<p>Dans la galerie vous changez pendant le tour avec <strong>Tab</strong> entre aperçu, caméra gratuite et les figures individuelles. <strong>Clés flèche</strong> Déplacez la caméra libre, <strong>Image ↑</strong> et <strong>Image ↓</strong> Changez le zoom. Pour les joueurs, les boutons de combat normaux restent actifs.</p>
+<h3>Changement d&#x27;hôte facultatif</h3>
+<p>Cette fonction est conçue pour les PC directement accessibles dans un réseau de confiance. L&#x27;hôte et au moins un invité activent chacun avec <strong>Y</strong>. Dans le cas de plusieurs volontaires, la première place de joueur appropriée est choisie. Le jeu transmet son IP et l&#x27;empreinte digitale de la préparation TLS Certificat dans la session cryptée existante. La clé privée reste sur le PC de remplacement.</p>
+<p>Après un échec inattendu, le groupe tente d&#x27;abord de rejoindre l&#x27;hôte précédent. Si cela échoue, le PC de remplacement ouvre une nouvelle salle privée. Les autres PC connectés essaient de se joindre à l&#x27;empreinte pré-confirmée. Dans les duels en cours et les batailles à grande échelle, l&#x27;hôte de remplacement reprend le dernier statut de combat confirmé. L&#x27;IA joue l&#x27;espace d&#x27;accueil orphelin. Les autres invités reçoivent à l&#x27;avance des clés séparées et de courte durée. La simulation attend les rapatriés après la prise de contrôle. Une mise à jour perdue peut provoquer un petit rebond. La simulation classique reconstitue le statut transféré et commence une nouvelle histoire répétée. Les séquences aléatoires et les particules d&#x27;effet peuvent changer. La personne de remplacement reçoit des données rondes confidentielles, y compris un rôle secret. Regroupe le changement seulement avec un groupe de confiance. Les carrières personnelles et les profils de dossiers ne sont pas transférés. Rétablir le lobby, le mot de passe et les lieux locaux au besoin. Une fermeture consciente de la pièce ne déclenche pas un changement d&#x27;hôte.</p>
+<p>Le PC de remplacement doit TCP-Port <code>47931</code> Il peut être utilisé et accessible aux autres clients. NAT, une connexion réseau déconnectée ou Relay Ils peuvent empêcher le changement. Dans le cas d&#x27;une séparation du réseau, plusieurs salles peuvent être créées. Dans ce cas, vérifiez ensemble dans quelle pièce vous continuez à jouer.</p>
+<h2>Configuration du casque</h2>
+<p>ouvert avec <strong>O</strong> les paramètres. Cliquez ci-dessous <strong>Casque</strong> sur le matériel de sortie et d&#x27;enregistrement. <strong>Windows Norme</strong> suit la sélection du système. <strong>F5</strong> Dans ce menu, mettez à jour la liste des appareils.</p>
+<p><img src="https://github.com/kruemmel-python/E-POST-CHAOS/raw/main/Dokumentation/images/headset.png" alt="Test de microphone local avec signal vocal et indicateur de niveau reconnus" /></p>
+<table>
+<thead>
+<tr>
+<th>Le bouton dans les paramètres</th>
+<th>Fonction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>K</strong></td>
+<td>Jouer deux tonalités de test via le périphérique de sortie sélectionné</td>
+</tr>
+<tr>
+<td><strong>T</strong></td>
+<td>Vérifier l&#x27;activation vocale pendant jusqu&#x27;à six secondes ou terminer prématurément le test</td>
+</tr>
+<tr>
+<td><strong>P</strong></td>
+<td>Écoutez les sections reconnues localement</td>
+</tr>
+<tr>
+<td><strong>Tab</strong></td>
+<td>Interrupteur entre casque, jeu, effets et studio</td>
+</tr>
+<tr>
+<td><strong>F2</strong></td>
+<td>Enregistrer les modifications</td>
+</tr>
+<tr>
+<td><strong>Esc</strong></td>
+<td>Fermer la sélection ou rejeter les modifications</td>
+</tr>
+</tbody>
+</table>
+<p>Le test fonctionne hors ligne. Pendant les réglages, votre conversation vocale s&#x27;arrête. L&#x27;échantillon reste en mémoire et est supprimé lorsque le menu est fermé. L&#x27;appareil de sortie sélectionné joue des voix, de la musique et des effets. Les enregistrements personnels sont également exécutés sur l&#x27;appareil sélectionné.</p>
+<h2>Dans la chambre</h2>
+<p>Chaque PC de lecteur a une clé vocale commune. Pendant la pause, le canal spatial reste actif. La tribune a une chaîne vocale séparée, facultative. L&#x27;hôte fournit les données vocales. À vous <strong>F5 → L</strong> Vous choisissez avec <strong>← →</strong> un endroit et s&#x27;adapte avec <strong>↑ ↓</strong> La voix unique en dizaines de pas. <strong>T</strong> alterne entre l&#x27;espace et le canal de l&#x27;équipe. Dès qu&#x27;un camp utilise la chaîne d&#x27;équipe, les deux se font entendre dans la même équipe en duel de quart, vol à forfait, football de bureau ou combo de collègue. En dehors de ces jeux d&#x27;équipe, le canal d&#x27;équipe s&#x27;arrête.</p>
+<table>
+<thead>
+<tr>
+<th>Contrôles</th>
+<th>Effets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C</strong> ou <strong>LT</strong> Le maintien</td>
+<td>Parlez à l&#x27;affectation standard. Lâche le micro se ferme.</td>
+</tr>
+<tr>
+<td><strong>5</strong> Dans le menu en ligne</td>
+<td>Interrupteur entre la clé vocale et l&#x27;activation vocale automatique</td>
+</tr>
+<tr>
+<td><strong>6</strong> Dans le menu en ligne</td>
+<td>Régler la sensibilité faible, moyenne ou élevée</td>
+</tr>
+<tr>
+<td><strong>F9</strong></td>
+<td>Chat vocal pour votre propre PC sur ou hors</td>
+</tr>
+<tr>
+<td><strong>F10</strong></td>
+<td>Changer le volume de la voix en quatre étapes</td>
+</tr>
+<tr>
+<td>Cliquez sur un autre endroit dans le menu en ligne</td>
+<td>Mute ou relâche cette voix pour toi</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Auto / Microphone prêt</strong> Cela signifie que votre PC vérifie le signal localement. <strong>DU SENDEST</strong> indique une transmission courante. D&#x27;autres voix et bruits forts peuvent également déclencher l&#x27;automatique. Lorsque vous changez de fenêtre, l&#x27;enregistrement s&#x27;arrête. À son retour, le système automatique reprend ses activités. En sortant de la pièce, le jeu revient à la clé de parole.</p>
+<h2>Problèmes fréquents</h2>
+<table>
+<thead>
+<tr>
+<th>Symptôme</th>
+<th>Ce qui aide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Espace non accessible</td>
+<td>Vérifiez la version du jeu, l&#x27;adresse, le code et les sièges libres. Pour s&#x27;engager dans des batailles en cours, l&#x27;hôte doit permettre l&#x27;avancement. <code>127.0.0.1</code> Connecte uniquement des instances sur le même PC.</td>
+</tr>
+<tr>
+<td>L&#x27;invité peut seulement regarder</td>
+<td>Rejoignez le plan de changement de rôle en tant que joueur au lieu de spectateurs et partagez un mode commun avec <strong>Enter</strong> Commence.</td>
+</tr>
+<tr>
+<td>Sur le PC invité, le mauvais clavier réagit</td>
+<td>Peu importe le numéro de place, l&#x27;occupation pour le clavier 1 Utilisation.</td>
+</tr>
+<tr>
+<td>Le micro est manquant</td>
+<td>Connectez l&#x27;appareil dans les paramètres <strong>F5</strong> Appuyez et vérifiez la sélection. Si nécessaire Windows Vérifiez l&#x27;accès au microphone pour les applications de bureau.</td>
+</tr>
+<tr>
+<td>Le langage déclenche trop rarement ou trop souvent</td>
+<td>Démarre le test local. Dans une voix basse, augmenter la sensibilité, plus faible en cas d&#x27;interférences sonores.</td>
+</tr>
+<tr>
+<td>Effets audibles, voix muettes</td>
+<td><strong>F9</strong>, Vérifiez le volume et le mutage individuel. <strong>M</strong> et <strong>V</strong> contrôler le ton de jeu et les annonces propres séparément.</td>
+</tr>
+</tbody>
+</table>
+<h2>Comité d&#x27;entreprise</h2>
+<p>Tous les PC ont besoin de protocole 14 Et une nouvelle invitation. Les TLS- et la vérification des empreintes digitales reste.
+Qui perd sa dernière vie le soir, le duel de quart ou la visite en chef, peut réagir avec leurs propres boutons.
+L&#x27;attaque applaudit. Spécial, saut, course de charge et bloc choisir quatre mots fixes. Gauche ou droite change la voix pour la prochaine arène standard.
+Il y a une réponse par personne dans 180 Le jeu et un au total 65 Des pas. L&#x27;hôte vérifie le lieu, le tour et le numéro d&#x27;action.
+F3 ou Y reprend une proposition à la fin. Lorsque le véhicule est en position constante, chaque actionnement change pour le prochain avant-coureur.
+Enter La vengeance immédiate reste. À <strong>O → Effets → Comité d&#x27;entreprise</strong> Éteignez les réactions localement.</p>
+<p>Le fichier local partagé s&#x27;applique aux personnes qui jouent ici. Les appareils invités ne reçoivent pas de fichiers, de profils ou d&#x27;enregistrements vocaux pour les statistiques.</p>
+<h2>Studio linguistique</h2>
+<p>Dans le menu Paramètres, le quatrième onglet s&#x27;ouvre <strong>Studio</strong> le microphone et les effets de la voix. Les modifications s&#x27;appliquent après <strong>F2</strong>. Les interrupteurs et le niveau de quiescent mesuré sont stockés. L&#x27;activation automatique de la voix nécessite toujours une sélection consciente par pièce.</p>
+<ol>
+<li>Sélectionnez votre microphone. Appuyez sur <strong>A</strong> et rester calme pendant deux secondes pendant que le jeu mesure le niveau de fond typique et ajuste la sensibilité.</li>
+<li>Allumez la réduction du bruit, la réduction de l&#x27;écho et le volume automatique du microphone au besoin. La réduction de l&#x27;écho correspond au microphone avec des voix jouées récemment. Pour les haut-parleurs, les dispositifs de réverbération ou de retard, un casque est recommandé.</li>
+<li>Choisir <strong>Normal</strong>, <strong>Robotique</strong>, <strong>Hélium</strong>, <strong>Géant</strong> ou <strong>Matériel de bureau</strong>. <strong>T</strong> commence la répétition de la langue locale, <strong>P</strong> joue avec les effets sélectionnés.</li>
+<li>Activer la lecture spatiale sur demande. Avec casque, la distance, la hauteur et la direction de la vue changent le volume, l&#x27;exécution et le timbre sur les deux oreilles. Pour l&#x27;emplacement, le jeu utilise les positions des figures sur scène. Les bulles de discours marquent les voix actives sur les chiffres.</li>
+</ol>
+<p>Changements dans le centre de contrôle <strong>C</strong> entre les canaux vocaux disponibles. Les <strong>Chaîne de groupe</strong> Nécessite une affectation par l&#x27;hôte. Seuls les membres du même groupe qui ont également choisi la chaîne de groupe recevront le vote. L&#x27;hôte traite les données audio pour distribution. Pour les annonces en direct, l&#x27;hôte peut <strong>Radio de l&#x27;entreprise</strong> Le choix. Il atteint les places du joueur quel que soit leur groupe. Le mutage individuel reste efficace.</p>
+<p>Avec <strong>F5 → D → C</strong> Vous pouvez également atteindre <strong>Des fouets</strong>. Lorsque vous parlez, seuls les joueurs du canal spatial ou du mode chuchot vous entendront au plus 260 Distance de pixels. Sur le campus et sur la tournée, les deux doivent être dans la même zone. Au combat, les positions sont comptées. Vous continuez à entendre la voix normale des autres. L&#x27;hôte reçoit et distribue la transmission. Le contrôle à distance n&#x27;est pas une protection de la confidentialité. Avec la reproduction spatiale, direction et niveaux changent et dans certains domaines vous entendez une courte réverbération.</p>
+<p>Sur le <strong>Grand stand</strong> La langue est initialement désactivée. Seulement après la sortie par l&#x27;hôte avec <strong>A</strong> Les téléspectateurs peuvent indépendamment avec <strong>C</strong> Dans le centre de contrôle, d&#x27;accord. In <strong>F5 → D → V → U</strong> Donc vous choisissez une voix avec les touches fléchées. <strong>S</strong> les muter, <strong>−</strong> et <strong>+</strong> Changez leur volume. Les joueurs et les spectateurs ne s&#x27;entendent pas.</p>
+<h3>Commandes vocales avec le casque</h3>
+<p>Avec <strong>F5 → D → V → Y</strong> Activez ou désactivez les commandes de la session en cours. Le jeu analyse seulement localement vos blocs de microphone déjà envoyés. <strong>D&#x27;autres personnes sur la chaîne entendront vos ordres aussi.</strong> Vous pouvez utiliser la clé vocale ou l&#x27;activation vocale automatique. Laissez une petite pause après la commande. Prérequis est un installé approprié Windows- Reconnaissance de la parole. Le bruit de fond et la voix peuvent affecter le résultat.</p>
+<table>
+<thead>
+<tr>
+<th>Dites dans le micro</th>
+<th>Effets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Poste prêt / Post en attente</td>
+<td>Confirmer en tant qu&#x27;invité sur le plan de quart ou retirer la volonté</td>
+</tr>
+<tr>
+<td>Poste plus fort / Poste plus silencieux</td>
+<td>Changer les voix de dix points de pourcentage</td>
+</tr>
+<tr>
+<td>Après mute</td>
+<td>Éteignez le chat vocal. Avec F9 Réengagement</td>
+</tr>
+<tr>
+<td>Sous-titres postaux</td>
+<td>Changer de sous-titres locaux en direct</td>
+</tr>
+</tbody>
+</table>
+<p>La suppression de l&#x27;écho compare également les signaux entrants retardés par le temps avec la dernière sortie vocale. Le filtre à bruit peut s&#x27;adapter au bruit du ventilateur qui change lentement pendant les pauses de parole. Un casque réduit la rétroaction.</p>
+<h3>Sous-titres locaux en direct et tableau sonore</h3>
+<ul>
+<li><strong>F5 → D → V → X</strong> change la Windows-Fonction de dictation pour recevoir le chat vocal dans la pièce actuelle. Fermez le menu en ligne pour voir le texte dans la bataille. L&#x27;exigence est une installation locale, fonctionnelle Windows Module de reconnaissance vocale dans la langue parlée.</li>
+<li>Le jeu ne traite que des voix déjà libérées, audibles et passe de courtes sections dans la mémoire à la reconnaissance locale de la parole. Il n&#x27;ouvre pas de microphone, n&#x27;écrit pas de fichier audio et n&#x27;envoie pas de copie. Muting rejette l&#x27;affichage de la voix. La fonction traite une voix en même temps et peut omettre ou mal comprendre des passages en cas de superposition, de pauses vocales manquantes ou d&#x27;effets vocaux.</li>
+<li>Avec <strong>1</strong> à <strong>4</strong> dans le réseau de jeu vous entendez le gong de pause local, la confiture d&#x27;imprimante, le rappel et le travail du soir. Le volume dépend du volume de l&#x27;annonce. Les quatre signaux ne vont pas dans le réseau.</li>
+</ul>
+<h3>Enregistrements de voix propres</h3>
+<p>Im <strong>Studio</strong> Vous choisissez avec <strong>1</strong> à <strong>4</strong> une détente. Les sièges disponibles sont Matchstart, premier K. O., Extension et Victoire.</p>
+<ol>
+<li>Appuyez sur <strong>T</strong> Et parle au micro. Renouvelé <strong>T</strong> Finissez l&#x27;échantillon. <strong>P</strong> Arrête.</li>
+<li>Avec <strong>F3</strong> enregistrer l&#x27;échantillon reconnu localement comme un fichier WAV. Confirmez l&#x27;écrasement avec une seconde impression. Cette action reste également en cours de <strong>Esc</strong> efficace.</li>
+<li><strong>H</strong> joue l&#x27;enregistrement stocké. <strong>V</strong> active ou désactive le déclencheur sélectionné. <strong>Projet</strong> Une seconde confirmation supprimera le fichier.</li>
+<li>Une annonce automatique n&#x27;est jouée que localement. Pour envoyer l&#x27;enregistrement sélectionné explicitement aux joueurs, vous choisissez comme hôte dans le centre de contrôle <strong>C</strong> la radio de la compagnie. ouvert avec <strong>V</strong> le réseau de jeu et envoyer avec <strong>F</strong>. Renouvelé <strong>F</strong> arrête la transmission.</li>
+</ol>
+<p>Les fichiers <code>Durchsage-1.wav</code> à <code>Durchsage-4.wav</code> Il est à côté du profil local. durée maximale de six secondes, 16 kHz, mono, 16- P.M.T. - Oui. La désactivation d&#x27;un déclencheur ne supprime pas son enregistrement. Transférer uniquement les enregistrements pour lesquels vous avez une part.</p>
+<h2>Registre public</h2>
+<p>Un groupe peut exécuter son propre répertoire sans comptes utilisateurs. Démarrer <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Online/Verzeichnis.py">Verzeichnis.py</a> avec Python 3.11 ou plus récent. Par défaut, le service n&#x27;est accessible que sur votre propre PC.</p>
+<pre><code class="language-powershell">python Online/Verzeichnis.py --bind 0.0.0.0
+</code></pre>
+<p>Utilisations du service UDP-Port <code>47934</code>. Seulement si vous voulez l&#x27;accessibilité externe, fournir le service via l&#x27;IP du serveur approprié et votre propre gestion de réseau. Dans le jeu, chaque PC sous <strong>F5 → D → R</strong> Ceux qui ont été copiés avant IPv4 la liste. L&#x27;hôte donne sa chambre sous <strong>F5 → L → P</strong> Libre et confirmé <strong>D → U</strong> la publication supplémentaire. L&#x27;affichage expire quelques secondes après la dernière mise à jour.</p>
+<p>Dans le navigateur <strong>F5 → L</strong> montre les cinq chiffres <strong>Code abrégé</strong> Une salle publiée. Copier le code court et appuyez sur le navigateur <strong>K</strong>, pour sélectionner l&#x27;entrée. Comparez les codes dupliqués aussi la IP. Le code court est public. Il ne remplace pas la vérification des empreintes digitales ni un mot de passe supplémentaire.</p>
+<p>La liste est tenue à jour jusqu&#x27;à 32 Entrées avec une IP source, un code court, un mode, un arène, un nombre de places libres et un statut de mot de passe. UDP- Les annonces sont non authentifiées. Par conséquent, vérifiez l&#x27;empreinte digitale avant de vous joindre par un canal indépendant. Le répertoire fournit des adresses spatiales. Pour la connexion réelle, l&#x27;hôte doit être accessible. Le privé Relay-Bridge plus bas est destiné aux connexions sans accès direct.</p>
+<h2>Serveur de jeu dédié sous Windows et Linux</h2>
+<p>Avec <code>python Online/Serververwaltung.py</code> Ouvrez la gestion du serveur local Python et Tk. Choisissez Mode, Arena et AI en fonction de leurs noms. <strong>Démarrer</strong> Au début, il ne se lie qu&#x27;à votre propre PC. Pour les jeux LAN, vous portez le local IPv4 de la carte réseau. Passez l&#x27;invitation en privé. À partir de la liste des joueurs, vous pouvez muter ou déconnecter un seul endroit. Les modifications sont valables jusqu&#x27;à la fin de cette connexion. La modération permanente, la protection par mot de passe et la classification saisonnière sont définies via la ligne de commande.</p>
+<p>Les serveurs optionnels sont en cours d&#x27;exécution avec Python 3.11 ou plus tard, le programme en ligne de commande OpenSSL et le natif approprié x64- Le corner du jeu. Les programmes serveur n&#x27;ouvrent pas les fenêtres de jeu. À Windows est appelé le noyau <code>Online/EPostServer.dll</code>, ci-dessous Linux <code>Online/libepostserver.so</code>. La simulation utilise le même code de combat et de mode que le jeu. Les Linux Bibliothèque requise en paquet x86-64 et glibc 2.38. Il a été testé avec Ubuntu 24.04.1 dans le cadre de la LSW. À partir du code source complet, vous pouvez utiliser le noyau sur le système cible respectif avec un C++20- capable de construire le CCG lui-même. Utilisez la première commande uniquement pour votre propre construction. La bibliothèque appropriée étant fournie, la deuxième commande est suffisante.</p>
+<pre><code class="language-powershell">python Online/Serverbau.py
+python Online/Server.py --minimum 2 --wartezeit 12 --bereit
+</code></pre>
+<p>À Linux se lit comme suit  Python- Commandez fréquemment <code>python3</code>. Le premier départ est accessible localement. Le programme génère un certificat temporaire et écrit l&#x27;invitation privée dans <code>Einladung.txt</code>. Il n&#x27;écrase pas une invitation existante et supprime son fichier lorsqu&#x27;il est arrêté régulièrement. Passez ce fichier aux participants et supprimez les copies laissées après la lecture. Le certificat est valide pendant sept jours. Commencez une nouvelle salle pour une utilisation plus longue.</p>
+<p>Pour un groupe dans le LAN, par exemple, vous pouvez choisir une IP spécifique attribuée à ce serveur. Utilisez votre propre IPv4 et un fichier de mot de passe protégé localement.</p>
+<pre><code class="language-powershell">python Online/Server.py --bind 192.168.10.25 --lan --passwort Raum.txt --modus 2 --arena 7 --teams BAB --gruppen 121 --tribuene
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Paramètres</th>
+<th>Importance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--bind</code>, <code>--adresse</code></td>
+<td>Adresse de connectivité locale et possibilité d&#x27;accès différente IPv4 dans l&#x27;invitation. En cas de <code>0.0.0.0</code> L&#x27;adresse de destination est requise.</td>
+</tr>
+<tr>
+<td><code>--minimum</code>, <code>--wartezeit</code>, <code>--bereit</code></td>
+<td>Un à trois invités actifs dans la chambre classique ou jusqu&#x27;à huit avec <code>--acht</code>, 2 à 120 Secondes d&#x27;attente et sur demande de tous les joueurs.</td>
+</tr>
+<tr>
+<td><code>--modus</code>, <code>--arena</code>, <code>--ki</code></td>
+<td>Mode de 0 à 99, Aréna de 0 à 99 et niveau d&#x27;IA 0 à 19.</td>
+</tr>
+<tr>
+<td><code>--leben</code>, <code>--sekunden</code></td>
+<td>1 à 9 et de la vie 30 à 180 Deuxièmement, pour autant que le mode utilise ces règles.</td>
+</tr>
+<tr>
+<td><code>--teams</code>, <code>--gruppen</code></td>
+<td>données pour P2 à P4 ou avec <code>--acht</code> pour P1 à P8. A, B ou moins pour l&#x27;équipe et 0 à 3 pour le groupe. 0 ne signifie pas un groupe.</td>
+</tr>
+<tr>
+<td><code>--lan</code>, <code>--verzeichnis</code></td>
+<td>Affichage ou publication locale optionnelle au IPv4. Les chambres publiques permettent de se joindre sans code de chambre privé. Un mot de passe configuré est toujours requis.</td>
+</tr>
+<tr>
+<td><code>--region</code></td>
+<td>Nombre caractéristique 0 à 6. 0 représente pour tous, 1 pour l&#x27;Europe, 2 pour l &#x27; Amérique du Nord, 3 pour l &#x27; Amérique du Sud, 4 pour l &#x27; Asie, 5 pour l &#x27; Océanie et 6 pour l &#x27; Afrique.</td>
+</tr>
+<tr>
+<td><code>--turnier</code></td>
+<td>Commencez une tasse d&#x27;entreprise avec 4, 8, 16, 32 ou 64 - Endroits.</td>
+</tr>
+<tr>
+<td><code>--nachruecken</code></td>
+<td>Remplissez les places libres avec l&#x27;IA et permettre l&#x27;avancement pendant une ronde en jeu régulier.</td>
+</tr>
+<tr>
+<td><code>--rangliste</code>, <code>--saison</code></td>
+<td>Chemin vers le fichier de notation et nom de saison optionnel de jusqu&#x27;à 20 Lettres, chiffres, moins ou soulignement ASCII.</td>
+</tr>
+<tr>
+<td><code>--acht</code></td>
+<td>Active le réseau de jeu avec huit sièges simultanés pour le mode 0, 1, 2, 3, 46, 49, 60 ou 79.</td>
+</tr>
+<tr>
+<td><code>--zuschauer</code></td>
+<td>Nombre de sièges de spectateurs 0 à 24. La norme est  24.</td>
+</tr>
+<tr>
+<td><code>--moderation</code></td>
+<td>Voie vers une UTF-8- Fichier avec les serrures et les circuits muets.</td>
+</tr>
+<tr>
+<td><code>--tribuene</code></td>
+<td>Permet le canal vocal séparé jusqu&#x27;à 24 Des spectateurs.</td>
+</tr>
+<tr>
+<td><code>--einladung</code>, <code>--passwort</code></td>
+<td>Votre propre chemin de destination pour l&#x27;invitation et en option un fichier avec le mot de passe supplémentaire.</td>
+</tr>
+</tbody>
+</table>
+<p>Dans le mode classique du serveur dédié, l&#x27;IA P1 prend le relais. Les PC invités utilisent P2 à P4. Le serveur démarre après que les conditions ont été atteintes, reprend l&#x27;arène coordonnée si elle est clairement sélectionnée et ouvre le plan de changement de poste après le résultat. La coupe de la compagnie utilise le plan de tournoi automatique. Le serveur n&#x27;a pas de carte de profil ni d&#x27;interface de lecteur locale. Il n&#x27;y a pas de disposition pour un changement d&#x27;hôte.</p>
+<p>Avec <code>python Online/Servertest.py</code> vérifier les modes, le répertoire, TLS, Protection par mot de passe et reconnection. À Windows Vous pouvez également ajouter <code>--spiel .\EPostChaos.exe</code> spécifiez pour connecter le client de jeu au serveur dédié.</p>
+<h3>Tournoi et saison comme opérateur</h3>
+<p>Un exemple d&#x27;essai local avec un arbre à huit tournants, préparation et propre saison est</p>
+<pre><code class="language-powershell">python Online/Server.py --turnier 8 --minimum 2 --bereit --rangliste Wertung.json --saison Winter-2026 --region 1
+</code></pre>
+<p>Le plan du tournoi est utilisé 4, 8, 16, 32 ou 64 Les participants, les duels ont lieu l&#x27;un après l&#x27;autre. Le calendrier du tournoi et le grand combat simultané sont des modes d&#x27;exploitation distincts.</p>
+<p>Pour une bataille d&#x27;équipe avec huit PC actifs et stands séparés, vous pouvez démarrer ce serveur. Il attend les huit confirmations avec <strong>A</strong> sur <strong>F5 → D → V</strong>.</p>
+<pre><code class="language-powershell">python Online/Server.py --acht --modus 2 --minimum 8 --bereit --teams ABABABAB --zuschauer 24 --tribuene
+</code></pre>
+<p>Pour la modération, vous pouvez créer un fichier local et avec <code>--moderation Moderation.txt</code> Indiquez le nom. Une ligne comme <code>mute 192.168.10.17</code> Ça arrête l&#x27;envoi de la voix. <code>ban 192.168.10.19</code> sépare tous les composés des composés indiqués IPv4 bloquer la nouvelle immatriculation. Les commentaires commencent par <code>#</code>. Le serveur en cours d&#x27;exécution lit les changements toutes les deux secondes. Supprimez une règle du fichier pour la supprimer. En cas de modification non valide, les dernières règles valides continuent de s&#x27;appliquer. À propos d&#x27;un commun Relay ou un accès Internet partagé peut avoir plusieurs personnes de la même IP.</p>
+<p>Le serveur de classement nécessite des droits d&#x27;écriture pour le répertoire local sélectionné. Au premier départ, il place une clé aléatoire à côté du fichier avec la fin <code>.key</code> Une. Protéger les données et les clés de l&#x27;accès par des tiers et les sécuriser ensemble. Utilisez un fichier de classement uniquement avec une instance en cours d&#x27;exécution. Si les données sont modifiées ou si la mauvaise clé est changée, le serveur s&#x27;arrête. Dans ce cas, restaurer les deux fichiers à partir de la même sauvegarde de confiance. Une nouvelle saison commence avec un nom différent <code>--saison</code>. Si aucun nom n&#x27;est spécifié, le serveur utilise année et mois au lancement.</p>
+<p>Les mots de passe, les fichiers d&#x27;accès, les invitations de joueurs, les classements et les clés appartiennent à leur propre répertoire de données privé en dehors du code source et des paquets de jeu. Le fichier de notation contient les noms de profil et les reconnaissances de jeu dérivées. Un stand de sécurité plus tôt, intrinsèquement valide, peut être réinstallé par un opérateur. La protection de l&#x27;intégrité n&#x27;empêche pas ces réinitialisations.</p>
+<h2>Facultatif Relay Pour les groupes privés</h2>
+<p>Les <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Online/Relay.py">Médiation</a> est un lancement séparé Python- Programme. Il faut que ça se passe Python 3.11 ou plus récent avec TLS 1.3 Pas de colis supplémentaires. Il n&#x27;y a pas de service central. Un membre du groupe est <strong>Une chambre</strong> Un serveur avec valide TLS- Certificat et clé privée. Le PC hôte et les PC invités se connectent à partir de là. La connexion de jeu avec l&#x27;empreinte digitale de l&#x27;hôte est maintenue dans le tunnel.</p>
+<ol>
+<li>
+<p>Créez de nouveaux accès sur le serveur dans un répertoire protégé et démarrez le service. L&#x27;adresse de connexion doit correspondre au serveur. Permettre l&#x27;examen approfondi TCP sur le port <code>47933</code> Seulement pour votre groupe. Sans <code>--bind</code> Écoutez le programme exclusivement localement.</p>
+<pre><code class="language-powershell">python Online/Relay.py zugang Raum
+python Online/Relay.py dienst Raum fullchain.pem privkey.pem --bind 0.0.0.0
+</code></pre>
+</li>
+<li>
+<p>Soumettre en toute confidentialité l&#x27;hôte seulement <code>Host.txt</code>, Seulement les invités <code>Gast.txt</code>. La clé de certificat privée reste sur le serveur. Utilisez le nom du serveur qui correspond au certificat au lieu de <code>relay.example.org</code>. Avec un organisme de certification privé, vous pouvez également <code>--ca ca.pem</code> Une.</p>
+</li>
+<li>
+<p>L&#x27;hôte commence son pont et s&#x27;ouvre dans le jeu avec <strong>F5 → H</strong> Une chambre privée. <strong>K</strong> copie une invitation spéciale avec un but <code>127.0.0.1</code> et l&#x27;empreinte de l&#x27;hôte. Partagez-le avec les invités seulement.</p>
+<pre><code class="language-powershell">python Online/Relay.py host relay.example.org Host.txt
+</code></pre>
+</li>
+<li>
+<p>Sur chaque PC invité doit TCP-Port <code>47931</code> - Sans frais. Démarrez le pont invité, laissez-le courir et rejoignez le jeu <strong>F5 → Strg + V → Enter</strong> sur la Relay- Invitation à.</p>
+<pre><code class="language-powershell">python Online/Relay.py gast relay.example.org Gast.txt
+</code></pre>
+</li>
+<li>
+<p>Après la ronde, vous finirez les ponts et le service avec <strong>Strg + C</strong>. Gardez les fichiers d&#x27;accès en dehors du code source, des dossiers cloud et des paquets de libération. Commencez un nouveau service pour un nouveau groupe avec de nouveaux fichiers d&#x27;accès. Si un fichier compromis est présent, le service se terminera immédiatement.</p>
+</li>
+</ol>
+<p>Les couples qui changent de couple au maximum 31 Connexions des invités au jeu local host. L&#x27;opérateur voit les adresses réseau, le temps et le volume de données. Chez l&#x27;hôte, tous les invités médiatisés apparaissent sous la même adresse locale. Un verrou IP peut donc séparer tout le monde via ce pont. La recherche LAN n&#x27;est pas transmise.</p>
+<p>Pour des tests locaux sur un PC de développement avec OpenSSL et Python sert comme un <code>python Online/Relaytest.py</code>. Avec <code>--spiel .\EPostChaos.exe</code> De plus, les processus de jeu intégrés passent par le pont. Seules les adresses loopback sont utilisées.</p>
+</article>
+<a href="../../developer.html?lang=fr-FR#d4">← Guide de développement</a></main></body></html>

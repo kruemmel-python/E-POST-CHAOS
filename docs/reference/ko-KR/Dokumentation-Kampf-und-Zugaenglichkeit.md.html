@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko-KR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Combat 및 접근성 · 로컬 버전 1.6.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ko-KR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ko-KR#d4">← 개발자 안내서</a><a href="../../index.html?lang=ko-KR">게임 가이드</a></nav>
+<select id="lang" aria-label="언어"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" selected>한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>한국어 · 기계 번역 · <a href="../Dokumentation-Kampf-und-Zugaenglichkeit.md.html" lang="de">Deutsch</a></small><article><h1>Combat 및 접근성 · 로컬 버전 1.6.0</h1>
+<p>출발점이 KR- 소스 4feb1c08 12 자습서 스테이션. 관련 개발자 아카이브는 SHA-를 가지고256 a25f80e8d1a41511798427984bad2e984df0297599732c8762a9340bc28f96cb. 모든 실행은 H 및 테스트 프로파일에 별도의 감독을 사용. 공개 버전은 변경되지 않습니다.</p>
+<h2>게임의 핵심에 일치</h2>
+<p>데이터의 변경 Auftrag/Pruefstand 으로 치료 pruefen.py 옵션 및 옵션 --umfang 참고, --altstand 소스 복사본에서, 초점은 변경된 소스에 실행하고 --umfang 비교 확인. 각 판은 자체 디렉토리를 받았습니다. 예를 들어, 프로젝트 변형의 포스트 테스트에 대한, 그것은 충분하다</p>
+<pre><code class="language-powershell">$cc = &quot;$env:KR_HOME/toolchain/bin/g++.exe&quot;
+python Auftrag/Pruefstand/pruefen.py . --compiler $cc --ausgabe H:/FokusNeu
+python Auftrag/Pruefstand/pruefen.py . --compiler $cc --umfang vergleich --ausgabe H:/VergleichNeu
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>제품정보</th>
+<th>* 이름</th>
+<th>의제한</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>대규모 전투; 430 의붓기</td>
+<td>자동 재시작</td>
+<td>의 전 420 지금 구매 42 8개의 각 곳에서. 의 의 의 의 42–44 의 전 42 / 0 / 1, 지금 42 / 0 / 0</td>
+</tr>
+<tr>
+<td>의 특징 41 단계; 1 단계 해결</td>
+<td>즉시 replenishment 없음</td>
+<td>225 의 의 430 의 특징</td>
+</tr>
+<tr>
+<td>표준 구획</td>
+<td>국경과 장벽을 넓히기</td>
+<td>전후 90 의, 멋진 32, 회복 47</td>
+</tr>
+<tr>
+<td>완벽한 블록</td>
+<td>창 및 입력을 수신</td>
+<td>15, 출시 된 Riposte 60, Litter 개최 15. 일반 히트 보호 12</td>
+</tr>
+<tr>
+<td>남은 시간의 1-off 스트로크 2 FIG. 1</td>
+<td>표준 버퍼로 시작</td>
+<td>의 전 0 / 1, 지금 1 / 1</td>
+</tr>
+<tr>
+<td>역사 비교</td>
+<td>계정 만들기</td>
+<td>1.200 모드 실행, 9.900 결심; 4 드로잉. 8개의 숫자와 함께, Lothar +를 포함하여 승리의 변경된 수5. 이전 참조에는 다른 가격 수준이 있습니다</td>
+</tr>
+</tbody>
+</table>
+<h3>개인 반복성 시험</h3>
+<p>프로젝트의 변형에서 C++20. 실험실 프로그램은 독립적입니다. 스튜디오 검사는 또한 생성을 요구합니다 KR-번역 단위, Rust 도서관 및 SDL Libraries와 같은 Handbuch/illustrate.cpp. 빈 테스트 폴더에 배치됩니다 Mods/Nachtschalter.epmod 실행.</p>
+<pre><code class="language-powershell">foreach ($name in 'Kampfprobe','grosskampf','Kampfbalance') {
+    &amp; $cc -std=c++20 -Wall -Wextra -Werror -I. &quot;Labor/$name.cpp&quot; -o &quot;H:/$name.exe&quot;
+    if ($LASTEXITCODE) { throw $name }
+    &amp; &quot;H:/$name.exe&quot;
+    if ($LASTEXITCODE) { throw $name }
+}
+</code></pre>
+<ul>
+<li><strong>웅대한 전투</strong> 으로 gross.hpp 의 의 achtkampf.hpp. 3.711 8가지 규칙, 여러 개의 조회, 팀, 던짐, 느린 동작, 에너지, 봇, 보호, 한계 및 보정을 포함한 결함 검사가 없습니다. 선택된 것은 30 자물쇠 도중 1개의 방출을 가진 활동적인 단계 자물쇠, 7 차단된 접촉 당 추가 단위; 그리고 1 무료 단계 당 회복. 운동은 여전히 가능합니다. 가까운 지구는 이전에 무료 조합을 점유합니다. 특별 비용 50, 아래는 정상의 비트를 남아있다. 세부 사항 및 네트워크 형식은 <a href="Dokumentation-Grosskampf-Kampf.md.html">웅대한 전투</a>.</li>
+<li><strong>의 특징</strong> 으로 steuergriffe.hpp, kampfpuffer.hpp, kampf.hpp, simulation.hpp 의 의 kontakte.hpp. 538 오류없이 테스트. 분리 된 인간 장소, 고전적이고 현대적인 제어, 밀어 및 유지, 착륙, 조회, 행동 변화, 버퍼 0, 1, 5 의 의 8. 즉시 또는 n + N을 포함 하 여, 그 후 만료. 채용 정보 0 이전 입력을 통해 하자. 작업이 독립적으로 유지됩니다. AI는 새로운 큐를받지 않습니다.</li>
+<li><strong>의 특징</strong> 으로 halle.hpp, kampfanzeige.hpp, achtkampf.hpp 의 의 tasten.hpp. 방패 세그먼트, 파손 기간, 카운터, 점프, 구조 및 윤곽 1 으로 12 보호 단계. F4, F5 의 의 F6 점유 메뉴 변경 버퍼, 힌트 및 교육 피드백에서. F2 의 역사 테스트 이미지는 두, 4 및 8개의 장소, 겹쳐 쌓이는 숫자, 큰 글꼴, 색깔 시각 원조 및 감소된 운동을 보여줍니다. 성공적으로 렌더링 한 후, 국가의 비교. 영어 시각 검사에서, 2개의 사전 오류가 발견되었습니다 lexikon.hpp ...</li>
+<li><strong>의 의 의</strong> 으로 lehrgang.hpp, aufbaukurs.hpp, kursanzeige.hpp, kursprofil.hpp, kursprobe.hpp 의 의 test.hpp. 진정한 성공과 실패의 각 24 역, 장비 할당, 자신의 직업, 교환, 철거, 선택, 건너뛰기 및 재로드가 검사됩니다. 8단계 첫 작업 일은 진행 상황을 유지한다. <a href="Dokumentation-Tutorial-Kampf.md.html">절차 및 기준</a>.</li>
+<li><strong>의 특징</strong> 으로 navigator.hpp, navigationstest.hpp, schichtstart.hpp, spiel.hpp 의 의 zentrale.hpp. 300 게임 카탈로그 및 목표 55 체크된 메뉴 목적지, 독일 및 영어 인터페이스, 온 스크린 키보드, 검색 변종, 빈 히트 목록, 좋아하는 마이그레이션, 정렬, 누락 된 모드 및 별도의 프로파일. 표준은 이전 항목에 남아있다. <a href="Dokumentation-Navigation-Kampf.md.html">의 특징</a>.</li>
+<li><strong>Mod 호환성</strong> 으로 Labor/StudioKampf.cpp. 야간 스위치는, 2개의 장, 장, 단계 및 수동적인으로 스캐너에 의해 찾아낸 둘 다 포장 후에 비교된 Chaos 스튜디오에서 읽었습니다.</li>
+<li><strong>의 의 의 의</strong> 으로 kampf.hpp, kampftechnik.hpp 의 의 Labor/Kampfbalance.cpp. Lothars AI는 동일한 요인에 의하여 선반 속도를 예상합니다 0,84 projectile처럼. 거리에서 350 안타, 에서 케이스의 351 의 의 360 실패. In 72 대상 결산 40 의 의 의 41 승리. 손상 또는 무게에 있는 변화 없음. 의 의 의 의 <a href="Dokumentation-Kampfbalance.md.html">5개의 그림의 평가</a> 변환하기 전에 이미 풀 매트릭스에서 이러한 측정을 분리합니다.</li>
+</ul>
+<h2>저장, 네트워킹 및 재생산</h2>
+<ul>
+<li>Kampfhilfe.txt, Kampftutorial.txt 의 의 Spielzentrale.txt 프로필과는 sicherung.hpp 이전 파일 목록에 Appended. 데이터가 버퍼를 의미합니다 5, 도움에, 입력 진단 떨어져, 열린 운동 및 고전적인 시작. 오래된 즐겨 찾기는 이전의 소스로 보존됩니다.</li>
+<li>Snapshot 및 프로젝트는 문자로 입력 의도를 복사합니다. netzrollback.hpp 이 상태에 기대합니다. Labor/Kampfprobe.cpp 시간 및 이후의 입력을 수정한 후 숨겨진 마감일을 포함한 명시된 필드를 비교합니다. 두 배 개정은 거절됩니다. 큰 싸움에서, backlog는 또한 방패 짐, 자물쇠를 포함하고 갑니다.</li>
+<li>netz.hpp, netzbild.hpp, netzlobby.hpp, netzliga.hpp, schnitt.hpp, Online/Serverkern.cpp 의 의 Online/Server.py. 게임 라인 버퍼 만 새로운 네트워크 작업 제복 5 단계. 새로운 파트너는 Q0에 대한 확장을 확인합니다. 이전 파트너는 기본보기를 얻을. 이전 규칙에 대한 오래된 호스트가 책임집니다. 이 조회는 열려있는 입력 의도를 전달하지 않습니다. 피로 타이머없이 오래된 표준 이미지로드, 새로운 것들은 옵션으로 타이머를 포함합니다. 컷오프 첨가제는 거절되었습니다, 재생산은 타이머로 시험되었습니다. 재생 이미지는 전시를 위해 사용되고 구부리기 기억 국가는 아닙니다.</li>
+</ul>
+<h2>합격 시험에 Windows x64</h2>
+<table>
+<thead>
+<tr>
+<th>의 특징</th>
+<th>예상 결과</th>
+<th>의 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bauen.ps1 -시험 KR 4.3.2, C++20, Rust 의 의 SDL3</td>
+<td>엄격한 시험 및 놀이 시험</td>
+<td>965 OK, 실수 없음. 작업 프로젝트의 경우, 설명서는 별도로 생성됩니다. 개발자 버전도 지원 -Python</td>
+</tr>
+<tr>
+<td>Netztest.ps1 -예금 Windows- 건물</td>
+<td>일반 놀이, 변화, 실패 및 큰 싸움</td>
+<td>의정부 0, 3명의 손님, 관찰자, 언어, 예비 주인, 4개 및 8개의 좌석, 24 spectators, 게임 실행 및 참여 TCP-캐셀</td>
+</tr>
+<tr>
+<td>Online/Serverbau.py 의 의 Online/Servertest.py --kern 으로 Windows-DLL 및 Linux-SO</td>
+<td>게임과 백패킹의 신분 규칙</td>
+<td>서버 모두 존재, 각 100 모드와 arenas, 1.163 Network 이미지, 보정 12 단계, 모든 8개의 변종, TLS 으로 8 + 24 제품정보</td>
+</tr>
+<tr>
+<td>Servertest.py 더 많은 정보 --spiel 의 의 Windows-EXE</td>
+<td>실제 고객 및 TLS 1.3</td>
+<td>의정부 0, 마지막으로 arena와 마지막 역할과 일반 및 헌신적인 큰 싸움</td>
+</tr>
+<tr>
+<td>Handbuch/Erstellen.ps1, manual.py 의 의 pruefen.py</td>
+<td>전체 크로스 참조 및 그림</td>
+<td>675 측, 4.573 내부 링크, 100 인원 파일; 300 등록 항목; 및 76 실제적인 지시. Einstieg.txt, kampf.txt, play.txt, illustrate.cpp, 독서 및 F1/F8-Hinweise 의 특징</td>
+</tr>
+</tbody>
+</table>
+<p>서버는 별도의 프로세스와 임시 인증서를 사용하여 루프백을 사용합니다. 소프트웨어 입력 및 컨트롤러 할당이 테스트되었습니다. 물리적 컨트롤러와 함께 작동, 헤드셋에 대한 감사 테스트 및 독립 컴퓨터를 통해 인터넷 부분은 열려. 호환성 체크는 연장 없이 오래된 체재 및 연결 덮었습니다. 과거의 고객들과 함께 풀 게임 밤이 실시되지 않았습니다. 4시간 실행이 없고 새로운 풀매니릭스가 수정 후 없습니다.</p>
+</article>
+<a href="../../developer.html?lang=ko-KR#d4">← 개발자 안내서</a></main></body></html>

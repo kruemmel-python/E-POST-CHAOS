@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr-FR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.8.0 · Langues · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=fr-FR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=fr-FR#d4">← Guide de développement</a><a href="../../index.html?lang=fr-FR">Manuel du jeu</a></nav>
+<select id="lang" aria-label="Langue"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" selected>Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Français · Traduction automatique · <a href="../Dokumentation-Sprachen180.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.8.0 · Langues</h1>
+<h2>Changement de langues</h2>
+<p>Ouvrir dans le menu principal <strong>Société → Technologie et sécurité → Langue</strong>. Changez avec les touches fléchées ou cliquez sur la sélection de langue. L&#x27;amendement s&#x27;applique immédiatement. Avec F8 Ouvrez le guide de jeu pour la langue sélectionnée. Si le PDF approprié est manquant, le jeu ouvre les instructions allemandes.</p>
+<p>Au premier départ, le jeu suit Windows- Le langage de la surface. Les profils techniques plus anciens reprennent leur attitude antérieure pour l&#x27;allemand ou l&#x27;anglais. Le jeu enregistre la nouvelle sélection dans le profil technique. Les différents participants à un jeu en ligne peuvent choisir différentes langues. Les messages de chat gratuits, les noms de profil et les codes restent dans l&#x27;original.</p>
+<table>
+<thead>
+<tr>
+<th>Langue</th>
+<th>Identification</th>
+<th>Langue</th>
+<th>Identification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Allemand</td>
+<td>de-DE</td>
+<td>Čeština</td>
+<td>cs-CZ</td>
+</tr>
+<tr>
+<td>Anglais (Royaume-Uni)</td>
+<td>en-GB</td>
+<td>Turquie</td>
+<td>Tr-TR</td>
+</tr>
+<tr>
+<td>Anglais (É.-U.)</td>
+<td>en-US</td>
+<td>Українська</td>
+<td>uk-UA</td>
+</tr>
+<tr>
+<td>Français</td>
+<td>FRE</td>
+<td>Русский</td>
+<td>ru-RU</td>
+</tr>
+<tr>
+<td>Espagne</td>
+<td>ES</td>
+<td>Svenska</td>
+<td>Sv-SE</td>
+</tr>
+<tr>
+<td>PAYS</td>
+<td>C&#x27;est un peu..</td>
+<td>Dansk</td>
+<td>DK-DK</td>
+</tr>
+<tr>
+<td>Português (Portugal)</td>
+<td>Pt-PT</td>
+<td>日本語</td>
+<td>Oui-JP</td>
+</tr>
+<tr>
+<td>Português (Brésil)</td>
+<td>pt-BR</td>
+<td>简体中文</td>
+<td>Z-CN</td>
+</tr>
+<tr>
+<td>Pays-Bas</td>
+<td>NL-NL</td>
+<td>한국어</td>
+<td>PaysKR</td>
+</tr>
+<tr>
+<td>Polski</td>
+<td>pl-PL</td>
+<td>العربية</td>
+<td>ar-SA</td>
+</tr>
+</tbody>
+</table>
+<h2>Examen de langues</h2>
+<p>Im KR Developer Control Center Ouvrir <strong>F4</strong> Le Studio de localisation. Avec les touches fléchées, vous sélectionnez un catalogue pour la comparaison avec le modèle allemand. <strong>F2</strong> allumez le test en direct. Laissez la vue et maintenez Strg au-dessus d&#x27;un texte pour comparer le jeton, le texte source et la sortie. <strong>F5</strong> recharge la langue de jeu sélectionnée, <strong>F6</strong> exporte un fichier CSV local et <strong>F7</strong> Vérifiez les caractères disponibles. Un avertissement de largeur indique que le jeu doit s&#x27;intégrer au texte dans la zone disponible.</p>
+<h2>Tenue de catalogues</h2>
+<p>Les traductions modifiables sont dans <code>Sprachen/&lt;Kennung&gt;.json</code>. Une des clés est le texte source allemand, y compris ses espaces. Les JSON- Les fichiers servent également le manuel et l&#x27;interface du serveur. À <code>Sprachen/Korrekturen</code> sont les traductions rédactionnelles qui ont été transférées aux versions linguistiques respectives.</p>
+<p>Créé par les changements <code>python Lokalisierung/katalog.py</code> de la JSON- Fichiers UTF-8- Des catalogues pour votre propre <a href="Lokalisierung-README.md.html">i18Token- Moteur</a>. Le noyau C++ est inclus dans le jeu. Pour l&#x27;affichage du texte, ni un modèle de traduction ni un API- Les clés sont nécessaires. L&#x27;installation utilise des <code>Sprachen/Setup.json</code>.</p>
+<p>Les textes du jeu ont été créés à l&#x27;aide de modèles de traduction exécutés localement et de termes créés par la rédaction. Il n&#x27;y a pas de déclin complet de la langue maternelle. Lorsque vous apportez des changements, vérifiez les jeux de mots, les mots simples courts, les noms de clés et les messages composés dynamiquement. L&#x27;allemand est la version de référence.</p>
+<h2>Construction d&#x27;un manuel</h2>
+<p>Après KR-Construire créé <code>Handbuch/Erstellen.ps1 -Alle</code> les photos et documents dans toutes les langues. Les langues individuelles peuvent être utilisées, par exemple, avec <code>-Sprachen fr-FR,ja-JP</code> Sélection. À cette fin, les Windows- les polices sont installées. Pour le bâtiment PDF actuel Python, ReportLab et PYPDF est nécessaire. L&#x27;édition allemande est au jeu, d&#x27;autres éditions sont sous <code>Handbuch/&lt;Kennung&gt;</code>. Une fois créé, un paquet de reconstruction copie également ces documents dans la distribution.</p>
+<p>Pour les ajouts aux textes manuels d&#x27;abord <code>python Handbuch/manual.py --extract</code> et puis les nouvelles entrées <code>Handbuch/segmente.json</code> dans les fichiers linguistiques. Le générateur signale des segments manquants et des caractères manquants.</p>
+</article>
+<a href="../../developer.html?lang=fr-FR#d4">← Guide de développement</a></main></body></html>

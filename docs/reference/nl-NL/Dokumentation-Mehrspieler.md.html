@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="nl-NL" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multiplayer en voice chat · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=nl-NL">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a><a href="../../index.html?lang=nl-NL">Spelhandleiding</a></nav>
+<select id="lang" aria-label="Taal"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" selected>Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Nederlands · Automatische vertaling · <a href="../Dokumentation-Mehrspieler.md.html" lang="de">Deutsch</a></small><article><p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/README.md">← Terug naar E-POST CHAOS</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Spielanleitung.pdf">Spelhandleiding</a></p>
+<h1>Multiplayer en voice chat</h1>
+<p>Twee mensen kunnen een toetsenbord delen. Voor een ronde van vier, kunt u extra gamepads verbinden of verbinding maken tot drie meer PC&#x27;s over het netwerk. Vier plaatsen zijn beschikbaar op het ploegenplan. Het spel netwerk biedt acht regelvarianten voor maximaal acht actieve speler pc&#x27;s. Tot 24 Andere pc&#x27;s kunnen kijken.</p>
+<h2>Op een PC</h2>
+<ol>
+<li>Kies uit het ploegenplan <strong>←</strong> en <strong>→</strong> Eén plek buiten.</li>
+<li>Drukt dat <strong>Ruimtevaartuigen</strong>, Tot het gewenste apparaat, <strong>Computercomputers</strong> of <strong>Accijnzen</strong> verschijnt. Met de muis kunt u de pijlen naast de naam van het apparaat gebruiken.</li>
+<li>Kies met <strong>↑</strong> en <strong>↓</strong> een personage of klik op haar portret.</li>
+<li>open met <strong>F2</strong> de spelregels. <strong>Enter</strong> Terug naar het ploegenplan. Een seconde <strong>Enter</strong> De ronde begint.</li>
+</ol>
+<p><img src="https://github.com/kruemmel-python/E-POST-CHAOS/raw/main/Dokumentation/images/schichtplan.png" alt="Schakel het plan uit met Ralf op toetsenbord 1, Torsten als computer tegenstander en twee vrije stoelen" /></p>
+<p>Voor een gemeenschappelijk spel tegen de baas die je kiest <strong>Bezoeken aan het bureau</strong>. Aangeven <strong>Laagduel</strong> P1 en P3 behoren samen, evenals P2 en P4.</p>
+<h3>Aanpassen van knoppen</h3>
+<p>open met <strong>F12</strong> de sleutelopdracht in het ploegenplan of bij pauze. Selecteer een veld en druk op de gewenste knop. Bij een dubbele bezetting wisselen de acties hun sleutels uit. De twee toetsenbord slots hebben hun eigen gevechtstoetsen. Alle gamepads delen een opdracht. Stick en controlekruis blijven stevig bezet. De afkortingen voor menu&#x27;s en trainingen zijn voorbehouden.</p>
+<p><strong>F2</strong> winkels. <strong>Ontwerp</strong> laadt de standaardsleutels voor bevestiging. <strong>Esc</strong> annuleer de huidige invoer of gooit de conceptversie weg. Met <strong>F1</strong> Je ziet de bewaarde gevechtssleutels.</p>
+<h2>Over meerdere pc&#x27;s</h2>
+<blockquote>
+<p>[!IMPORTANT]
+TLS 1.3 beschermt de verbinding setup en transmissie van ruimtecode, spel en stem. De gastheer verwerkt alle stemmen. Gebruikt een vertrouwde LAN of gedeelde privé VPN. Deel adres en kamercode alleen met uw medespelers.</p>
+</blockquote>
+<p>Alle PC&#x27;s moeten spelversie hebben 1.5.3 Met protocol 14 gebruik. Lokale filmbestanden van 1.0.0, 1.1.0, 1.2.0, 1.3.0 en 1.4.0 in de replay studio leesbaar blijven. De gastheer heeft een gast-bereikbare nodig IPv4 adres en TCP- Port <code>47931</code>. Het spel opent geen router-aandelen en verandert de regels van de firewall niet.</p>
+<h3>Als gastheer</h3>
+<ol>
+<li>Plaats de beoogde gaststoelen P2 tot en met P4 <strong>Accijnzen</strong> of <strong>Computercomputers</strong>.</li>
+<li>open met <strong>F5</strong> het online menu en druk op <strong>H</strong>. Als er meerdere IPv4-Adres kiezen die van het gemeenschappelijke netwerk.</li>
+<li>Met → kies je het adres. <strong>C</strong> kopieert de uitnodiging inclusief bestemming, haven, code en SHA-256- Vingerafdruk. Deel ze vertrouwelijk en verwijder ze vervolgens van uw klembord. Teruggeven met <strong>Esc</strong> Terug naar het ploegenplan. De kamer blijft open.</li>
+<li>Wacht tot alle gasten hun figuur hebben gekozen. Entiteit met <strong>F2</strong> stel de regels in en start het spel in het ploegenplan <strong>Enter</strong>.</li>
+</ol>
+<h3>Als gast</h3>
+<ol>
+<li>Openen <strong>F5</strong> en de ontvangen uitnodiging in vertrouwen te geven <strong>Strg + V</strong> Eén. Controleer dan de borden IPv4 en druk Enter. Met een nieuwe kamer heb je een nieuwe uitnodiging nodig.</li>
+<li>Als alternatief drukt u op <strong>B</strong>, Geef ze IPv4 en de ruimtecode elk met Enter Eén. Alles vergelijken 64 Teken van de weergegeven vingerafdruk via een onafhankelijk kanaal met de host. Alleen indien volledig aan de eisen is voldaan <strong>J</strong> Bevestigen, anders Esc. Na vijf mislukte pogingen blokkeert de kamer verdere registraties tot de oudste poging 30 - Een paar seconden geleden.</li>
+<li>Kies uw figuur over de portretstrip of met <strong>↑</strong> en <strong>↓</strong>. Ook op P2, P3 of P4 die u gebruikt op uw PC <strong>Toetsenbord 1</strong> of <strong>Spelpad 1</strong>.</li>
+</ol>
+<h3>Samen in de kamer</h3>
+<p>Met <strong>F5</strong> U kunt het online menu bereiken. Over <strong>L</strong> of de <strong>Ruimtevaartuigen</strong> Open de server browser voordat u zich aanmeldt en vervolgens het room overzicht. <strong>Esc</strong> leidt in elk geval een vliegtuig terug.</p>
+<table>
+<thead>
+<tr>
+<th>Taak</th>
+<th>Zo gaat het</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lokale en verafgelegen spelers Mix</td>
+<td>Geef eerst extra toetsenborden of gamepads aan de host. Gasten hebben alleen vrije of AI zitplaatsen op P2 tot P4. Op elke gast PC, een persoon speelt.</td>
+</tr>
+<tr>
+<td>Een privéruimte instellen</td>
+<td><strong>H</strong> Start de gastheer privé. Deel de uitnodiging met uw groep alleen.</td>
+</tr>
+<tr>
+<td>Identificeer LAN-ruimte</td>
+<td>Als gastheer in het ploegenplan <strong>F5 → L → P</strong> En de waarschuwing met <strong>P</strong> bevestiging. Nog een <strong>P</strong> Sluit gratis toegang. Er zijn al aangesloten pc&#x27;s in de kamer.</td>
+</tr>
+<tr>
+<td>Zoeken naar het LAN</td>
+<td><strong>F5 → L</strong>, met <strong>↑ ↓</strong> selectie; <strong>Enter</strong> Druk en vergelijk de vingerafdruk met de gastheer.</td>
+</tr>
+<tr>
+<td>Red je vrienden</td>
+<td><strong>F</strong> slaat de geselecteerde IPv4-Adres. Neemt over in de browser <strong>N</strong> Een korte bijnaam van het klembord. <strong>Tab</strong> LAN en vrienden wisselen elkaar af. <strong>Ontwerp</strong> Verwijder een favoriet.</td>
+</tr>
+<tr>
+<td>Kijken</td>
+<td>Vóór de toetreding met <strong>Z</strong> Zet op ..watching. 24 Plaatsen in de galerie blijven vrij, zelfs wanneer vol. De tribune ziet het spel en het ruimteoverzicht. Gevechtsinvoer en stemmen zijn uitgeschakeld. Taal is alleen mogelijk na vrijlating en eigen toestemming.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Belangrijk in de vrijlating.</strong> LAN-kamers sturen ploegendienstplan over UDP- Port <code>47932</code> een lokaal display met modus, arena en gratis zitplaatsen. Het display bevat geen code of vingerafdruk. Tijdens de vrijlating <strong>Iedereen met netwerktoegang tot de host</strong> Doe mee zonder een kamercode. Een extra wachtwoord blijft effectief. Gebruik dit alleen op een bekend netwerk. In pure LAN-zoekopdracht luistert de browser passief. Pas na het invoeren van een schakeladres stuurt het zoekopdrachten naar deze map. In aparte WLAN&#x27;s, gastnetwerken en veel VPN&#x27;s werkt het automatisch zoeken niet. In dit geval zal een privé uitnodiging helpen.</p>
+<p>Tot 20 Adressen en lokale bijnamen bevinden zich in <code>Kontakte.txt</code> naast het postzegel paspoort. Dit is een favorietenlijst zonder accounts en aanwezigheidsstatus. Voor privékamers heb je nog steeds de huidige code of een uitnodiging nodig. Het opgeslagen adres bevestigt geen identiteit.</p>
+<h3>Cijfers, begin en stem</h3>
+<p>Het overzicht <strong>F5 → L</strong> Toont de geselecteerde cijfers, de status per stoel en de laatst gemeten retourtijd in milliseconden. Over 150 Ms tijd lijkt rood. De meting omvat de verwerking op beide PC&#x27;s en vervangt geen meting van de totale invoervertraging.</p>
+<ul>
+<li><strong>R</strong> De gastheer zal klaar zijn. Gasten naar de kamer <strong>R</strong> of <strong>Enter</strong> Klaar. Verandering van stukken en begin van de ronde verwijderen de gereedheid. Solo en pure AI rondes kunnen ook met gasten worden gestart.</li>
+<li><strong>Q</strong> en <strong>E</strong> of <strong>Tab</strong> Verander de stem via alle arena&#x27;s bij onthouding. Elke aangesloten speler PC heeft een stem. De gastheer neemt het over <strong>Enter</strong> In het overzicht, de duidelijke winnaar. Als de situatie hetzelfde blijft, wordt de vorige arena gekozen.</li>
+<li><strong>Esc</strong> Twee keer geeft de gastheer terug aan het ploegenplan. Het begint daar <strong>Enter</strong> De ronde. De werkelijke arena kan vooraf worden gedefinieerd door de modus.</li>
+<li>De gastheer controleert pauze, wraak en herhaling. In geval van <strong>Inductie</strong>, <strong>Express check</strong>, <strong>Carrière</strong>, <strong>Persistente laag</strong> en bij de computer start <strong>F6</strong> Kijk naar de gasten. De stempelpas evalueert alleen menselijke spelers op de host-pc.</li>
+</ul>
+<h3>Afsluiting en herverbinding</h3>
+<p>In het geval van een verbinding tijdens een actief gespeelde ronde wordt afgesloten, neemt de AI het over. Gedurende twintig seconden, zal de gastheer dezelfde ronde spatie voor herverbinding houden. Het spel probeert tot vijf keer om de eerder bevestigde gastheer te bereiken. De toegangssleutel blijft in het hoofdgeheugen. <strong>Esc</strong> Stoppen. Als de onderbreking langer duurt, wacht dan op het volgende ploegenplan en doe opnieuw mee.</p>
+<p>Met <strong>F5 → Vertrekken</strong> Je gaat bewust weg. De host eindigt de sessie met <strong>F5 De kamer sluiten</strong>. Bij het afsluiten is er geen automatische terugkeer. In geval van een onverwachte mislukking kan een eerder overeengekomen vervanger het overnemen.</p>
+<h3>Muteren, vergrendeling en rapportage</h3>
+<p>Selecteer onder <strong>F5 → L</strong> met <strong>← →</strong> Eén plek. <strong>S</strong> Demp de stem voor je. De host kan met <strong>B</strong> en een tweede bevestiging blokkeert het netwerkadres van de ruimte voor de huidige sessie. Voor iedereen 24 Opening van de toeschouwersstoelen <strong>F5 → D → V → U</strong> De galerie. Met <strong>Pijltjestoetsen</strong> Als je een plaats kiest, <strong>B</strong> Sluit het na bevestiging. Een blok is van toepassing op alle verbindingen van hetzelfde IP, ook wanneer het toegang tot het internet gezamenlijk of Relay. De gastheer kan de kamer sluiten en beginnen met een nieuwe privé uitnodiging.</p>
+<p><strong>M</strong> Een lokaal item schrijven in <code>Meldungen.txt</code> naast de score. Het bevat tijd in UTC, Plaats, Figuur, Mode, Arena, Scene en Frame. Voor een overlijden, vul je jezelf aan met wat er gebeurd is. Het spel stuurt geen bericht naar derden en slaat geen spraakopnames, uitnodigingen of IP-adressen op.</p>
+<h2>Game netwerk, corporate wereld en seizoen</h2>
+<p>Pers <strong>F5 → D → V</strong> Of klik op de onderste balk in het controlecentrum. De bovenste rij van het spel netwerk bevat de belangrijkste acties. <strong>Tab</strong> Opent de tabel van de verbonden seizoenserver.</p>
+<h3>Een match vinden met vrienden</h3>
+<p>In de server browser start en eindigt <strong>M</strong> De automatische zoektocht. Met <strong>+ / −</strong> Stel de gewenste vrije stoelen in. <strong>R</strong> beperkt de zoekopdracht tot de geselecteerde modus; <strong>A</strong> op de gekozen arena, <strong>8</strong> in grootschalige gevechten en <strong>B</strong> op opgeslagen adressen. <strong>W</strong> wisselt af tussen alle stadia, lobby en lopende games. De hit houdt ook rekening met de verbindingskwaliteit van de laatste 15 Minuten op dezelfde pc. De lezingen zijn van vorige sessies en verdwijnen aan het einde van het spel. Controleer het adres en de vingerafdruk. Met <strong>Enter</strong> Doe jij mee. De zoekopdracht behoudt zich geen plaatsen voor.</p>
+<h3>Acht actieve spelers</h3>
+<p>In de grote strijd, de regels van het spel lopen in hun eigen acht-speler kern met compacte stadia en een gemeenschappelijk gevechtssysteem. Voor vier spelers, de gedetailleerde rol mechanica, verhaal, toernooi duels en alle blijven 100 Modi beschikbaar in het ploegenplan.</p>
+<table>
+<thead>
+<tr>
+<th>Modusnummer</th>
+<th>Grote strijd</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Uitscheiding met beperkte levensduur</td>
+</tr>
+<tr>
+<td>1</td>
+<td>K.-o. beoordeling voor tijd</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Teamgevecht</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Collectieve concurrentie</td>
+</tr>
+<tr>
+<td>46</td>
+<td>Koffie meenemen naar je eigen kamp</td>
+</tr>
+<tr>
+<td>49</td>
+<td>Bonen verzamelen</td>
+</tr>
+<tr>
+<td>60</td>
+<td>Vechten met slow motion fasen</td>
+</tr>
+<tr>
+<td>79</td>
+<td>Ralf tegen de rest van de wereld. P1 is Ralf, P2 tot P8 vormen het andere team.</td>
+</tr>
+</tbody>
+</table>
+<p>Beginnend in de strijd tegen zeven Ralf met twee keer zoveel levens plus nog één leven, maximaal negen. Zijn speciale aanval slaat toe in een groter gebied. Hij kan beter hits wegdoen en zijn energie opladen, zelfs zonder hits. Als de tijd verstrijkt, beslist het aandeel van de resterende levens in de respectieve uitgangsvoorraad. Als het om gelijkspel gaat, is er een gelijkspel.</p>
+<ol>
+<li>Beginnend onder <strong>F5 → H</strong> Een privékamer. Openen <strong>D</strong> en druk <strong>8</strong> Eén keer. Het controlecentrum biedt nu acht plaatsen voor het grote gevecht. De host speelt op P1. Nog zeven pc&#x27;s kunnen spelen als spelers en 24 Doe mee als toeschouwer.</li>
+<li>Deel de uitnodiging. Gastenpc&#x27;s gebruiken het eerste toetsenbord of gamepad. Iedereen kiest in het spelnetwerk <strong>Q</strong> en <strong>E</strong> Zijn karakter. Vrije plaatsen bezetten de AI. In de grote strijd, een persoon en een audiokanaal deelnemen per PC.</li>
+<li>De host begint met een tweede druk <strong>8</strong>. Daarvoor verandert de host van hand op het spel netwerk <strong>R</strong> tussen acht regels. <strong>T</strong> Wijzigingen voor de gemarkeerde plaats tussen Team A, Team B en Automatic. Open tijdens het grote gevecht <strong>F5</strong> het online menu. Met <strong>Esc</strong> De host eindigt de strijd en keert terug naar het spel netwerk.</li>
+<li>Over <strong>0</strong> De gastheer schakelt terug naar de vier gewone stoelen. Eerst vertrekken de gasten van P5 tot P8 uit de kamer.</li>
+</ol>
+<p><strong>J</strong> In het spelnetwerk schakelt de host over op de follow-up. Nu kunnen gasten een gratis AI plaats overnemen met het personage vechten daar tijdens lopende gevechten. Gereserveerde stoelen blijven gesloten voor herverbinding. Solo rondes en spellen met een vast toernooischema zijn uitgesloten voor deze functie. Een publiek beursgenoteerde host toont ook de running room wanneer het deelt follow-up.</p>
+<p>Kies uit het spelnetwerk <strong>↑ ↓</strong> de plaats. <strong>S</strong> de stem lokaal tempert, <strong>+ −</strong> Verander hun niveau. Met <strong>G</strong> De host wijst de groep aan. <strong>B</strong> Na bevestiging blokkeert het IP-adres voor deze sessie. In het geval van één Relay Een blok kan verschillende personen treffen. Actieve figuren kunnen ruimtelijk worden gehoord. De gratis camera voor toeschouwers werkt ook in grote strijd.</p>
+<h3>Wat gebeurt er bij vertraagde toets Drukt</h3>
+<p>De reguliere arbeidsmodi, het tijdcontract en het ploegenduel alsmede alle acht grote strijdvarianten ondersteunen terugrol. In het geval van een veranderde input, stuurt de gast het nummer van de spelstap. Host of dedicated server kan tot twaalf stappen herberekenen. In geval van 60 Stappen per seconde zijn het maximum 200 Milliseconden. De volgende serverafbeelding toont de correctie. Dit geldt ook voor verandering van richting, schild en zware aanvallen. Na het veranderen van positie begint de opname opnieuw. In de vierwegslag geldt dit ook voor slow motion. De resultaten zijn nog steeds vastgesteld. De andere modi gebruiken de invoerbuffer.</p>
+<h3>Samen door de bedrijfswereld</h3>
+<p>Opent in dezelfde ruimte voor de strijd op elke speler PC betrokken <strong>F5 → D → V → W</strong> voor de tour, of <strong>F5 → D → V → 9</strong> voor de campus met 100 Toegangen. In de achterkamer, P1 tot P8 en alle 24 Toeschouwers voor de ruzie. U kunt de gasten van P1 tot P8 en Z1 te herkennen Z24. De toeschouwers houden hun zetels in de galerij en hun aparte stemkanaal. Op hetzelfde gebied verschijnen de posities en cijfers van de andere deelnemers. Het gebied, de positie en het cijfer worden overgedragen. Opgeslagen single player voortgang blijft lokaal. Iedereen die het gebied verlaat of de verbinding verliest verdwijnt na korte tijd. De bedrijfswereld kan ook het uitgangspunt zijn voor een privégroep in voice chat.</p>
+<h3>Regio&#x27;s en vrienden</h3>
+<p>Aan <strong>F5 → D → V → H</strong> De host stelt de regio vast die gepubliceerd moet worden. In de serverbrowser <strong>F5 → L</strong> Wijzigingen <strong>G</strong> het filter. Met <strong>+</strong> en <strong>−</strong> U bepaalt hoeveel vrije plaatsen uw groep nodig heeft. <strong>R</strong> Beperkt de zoekopdracht tot de geselecteerde regel. <strong>M</strong> Zoek naar een open ruimte tot er een hit is of je bent met <strong>M</strong> Afbreken. Zoeken slaat kamers over met wachtwoord. Iedereen komt bij zichzelf. De zoekopdracht behoudt zich geen plaatsen voor. De huidige modus, bezette zitplaatsen en de gewenste rol als speler of toeschouwer beïnvloeden de selectie. Alleen bevestigen na controle van het adres met <strong>Enter</strong>. Beschikbaar zijn alle regio&#x27;s, Europa, Noord-Amerika, Zuid-Amerika, Azië, Oceanië en Afrika. De regio is een indicatie van de exploitant. De werkelijke ping wordt weergegeven in het controlecentrum na de aansluiting. Met <strong>F</strong> en <strong>N</strong> sla een kamer of een bekend IP-adres op met de naam van een vriend. De lijst is lokaal. Voor privékamers heb je nog steeds een actuele uitnodiging of de huidige kamercode nodig.</p>
+<h3>Seizoensgebonden scores</h3>
+<p>Elk seizoen behoort tot de operationele dedicated server. Het vereist een server met een actieve ranking. Sluit je aan bij een geverifieerde vingerafdruk en open in ploegendienst <strong>F5 → D → V → Tab</strong>.</p>
+<ul>
+<li><strong>I</strong> Maakt een willekeurige persoonlijke toegangscode en kopieert deze naar het klembord. Beveilig het privé en leg het klembord leeg. Met een ander <strong>I</strong> Je begint een nieuwe identiteit.</li>
+<li><strong>K</strong> neemt de eigen code van het klembord over bij een later bezoek. Het wordt beschouwd als toegang tot uw persoonlijke evaluatie. Deel het niet met andere mensen en gebruik een van de operators eigen code.</li>
+<li>De tabel toont tot acht profielen met games, wint en punten. Voor een rating moeten ten minste twee verschillende geregistreerde profielen al actief zijn geweest bij het begin van de ronde. Een overwinning brengt drie punten, een gelijkspel. Overwinningen van AI en enkel kijken brengen geen punten.</li>
+<li>De rating wordt gemaakt in de native game core en wordt opgeslagen door de server. Het spel stuurt geen lokale score. Betrouwbare serveroperators blijven noodzakelijk. Wie de serverbestanden en het serverproces volledig bestuurt, kan ook de ranking wijzigen.</li>
+</ul>
+<h2>Coördinatiecentrum en spelersprofielen</h2>
+<p>Openen <strong>F5 → D</strong>. Met <strong>↑ ↓</strong> Als u een functie kiest, met <strong>Enter</strong> Je gaat ze executeren. <strong>← →</strong> of een klik op een spelerkaart verandert de ruimte voor team-, groep- en verbindingsgegevens.</p>
+<table>
+<thead>
+<tr>
+<th>Sleutel</th>
+<th>Functie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>N</strong></td>
+<td>Neemt een bijnaam van het klembord. Maximum 24 UTF-8- Bytes. De naam verschijnt in het profiel van de geselecteerde speler samen met het karakter, team, groep en verbindingsstatus.</td>
+</tr>
+<tr>
+<td><strong>P</strong></td>
+<td>Stelt een extra wachtwoord in van het klembord voordat u zich bij de host aansluit. Vernieuwd <strong>P</strong> Haal het weg. Gebruik 4 tot 48 UTF-8-Bytes zonder verticale lijn, lijn break of tab.</td>
+</tr>
+<tr>
+<td><strong>R</strong></td>
+<td>Neem dan de IPv4-Adres van een zelf bediende server directory vanaf het klembord. Nog een <strong>R</strong> Verwijder de selectie.</td>
+</tr>
+<tr>
+<td><strong>U</strong></td>
+<td>De host kan een kamer weergeven die al in het LAN is gedeeld na bevestiging in de openbare map.</td>
+</tr>
+<tr>
+<td><strong>G</strong></td>
+<td>De host wijst een van de drie groepen toe aan de geselecteerde plaats of annuleert de opdracht.</td>
+</tr>
+<tr>
+<td><strong>T</strong></td>
+<td>De host stelt Team A, Team B of automatische distributie in het shiftplan voor de geselecteerde plaats.</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>Verander het stemkanaal. In de galerie schakelt de knop het toeschouwerkanaal in of uit.</td>
+</tr>
+<tr>
+<td><strong>A</strong></td>
+<td>De gastheer geeft de aparte tribune chat of zet het uit.</td>
+</tr>
+<tr>
+<td><strong>Y</strong></td>
+<td>De host staat een vervangende host toe. Een speler PC rapporteert met <strong>Y</strong> vrijwillig en dus geeft zijn IP in de kamer.</td>
+</tr>
+<tr>
+<td><strong>X</strong></td>
+<td>De host schakelt automatische AI-vervanging in of uit wanneer er inactiviteit optreedt.</td>
+</tr>
+<tr>
+<td><strong>F</strong></td>
+<td>Hij haalt de volgende vier korte bedrijfsradio aankondigingen uit.</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>Selecteer de bedrijfsbeker van de gastheer. Vervolgens leidt het ploegenplan tot <strong>Enter</strong> voor de toernooi selectie.</td>
+</tr>
+</tbody>
+</table>
+<p>De profielnaam is lokaal in <code>Onlineprofil.txt</code>. Derden zullen alleen de gekozen naam en de openbare informatie over de partij te zien. Het wachtwoord wordt niet opgeslagen in de uitnodiging of onder vrienden. Zet het voor een publieke release en deel het apart. Dan leg de tussenopslag leeg. Voor de volgende kamer, moet je het resetten. De host kent het wachtwoord en brengt de taal over. Gebruik je eigen spelwachtwoord.</p>
+<p>Aangeven <strong>Online beker</strong> de gasten die hun gasten hebben ontvangen, moeten vóór de toewijzing hun plaats innemen. De host selecteert de toernooigrootte en bevestigt het spelplan. Iedereen die geen duel heeft kijkt toe. Het controlecentrum toont grootte en gescoorde duels.</p>
+<h3>Verbindingskwaliteit, camera en inactiviteit</h3>
+<p>In het controlecentrum kunt u de laatst gemeten responstijd zien, de gladde verandering tussen metingen, de verzonden hoeveelheid gebruikersgegevens, het vorige hoogste niveau van de verzendwachtrij en lokaal overgeslagen taalpakketten. Voor de gast verwijzen de metingen naar de weg naar de gastheer. Nul betekent voor de eerste meting dat er nog geen waarde is.</p>
+<p>Als de AFK-hulp actief is, dan 45 Seconden zonder de AI binnen te gaan. Motion of een actie geeft je weer controle. Als twee personen op één apparaat zitten, is de test per speeltuin.</p>
+<p>In de galerie wissel je tijdens de ronde met <strong>Tab</strong> tussen overzicht, vrije camera en de individuele figuren. <strong>Pijltjestoetsen</strong> Verplaats de vrije camera, <strong>Afbeelding ↑</strong> en <strong>Afbeelding ↓</strong> Verander de zoom. Voor spelers blijven de normale gevechtsknoppen actief.</p>
+<h3>Optionele host-wijziging</h3>
+<p>Deze functie is ontworpen voor direct toegankelijke pc&#x27;s in een vertrouwd netwerk. De gastheer en minstens één gast activeren elk met <strong>Y</strong>. Bij verschillende vrijwilligers wordt de eerste geschikte speelplaats gekozen. Het spel zendt zijn IP en de vingerafdruk van de voorbereide TLS Certificaat binnen de bestaande versleutelde sessie. De privé sleutel blijft op de vervangende PC.</p>
+<p>Na een onverwachte hostfout probeert de groep eerst de vorige host opnieuw te bereiken. Als dit mislukt, opent de vervangende PC een nieuwe privé-ruimte. De overige aangesloten pc&#x27;s proberen zich te verbinden met de vooraf bevestigde vingerafdruk. In lopende duels en grootschalige gevechten neemt de vervangende gastheer de laatst bevestigde gevechtsstatus over. De AI speelt de weesgast ruimte. De overige gasten ontvangen aparte, van korte duur geplaatste sleutels van tevoren. De simulatie wacht op repatrianten na de overname. Een verloren update kan een kleine rebound veroorzaken. De klassieke simulatie reconstrueren de overgedragen status en begint een nieuwe herhalingsgeschiedenis. Willekeurige sequenties en effectdeeltjes kunnen veranderen. De vervangende persoon ontvangt vertrouwelijke ronde gegevens, waaronder een geheime rol. Regelt de verandering alleen met een vertrouwde groep. Persoonlijke carrières en bestandsprofielen worden niet overgedragen. Herstel de lobby, wachtwoord en lokale plaatsen waar nodig. Een bewuste kamersluiting leidt niet tot een verandering van gastheer.</p>
+<p>De vervangingspc moet TCP- Port <code>47931</code> Het kan worden gebruikt en toegankelijk voor de andere gasten. NAT, een niet-gekoppelde netwerkverbinding of een Relay Ze kunnen de verandering voorkomen. In het geval van een scheiding van het netwerk kunnen meerdere kamers worden gecreëerd. Controleer in dit geval samen in welke kamer je blijft spelen.</p>
+<h2>Instellen van de hoofdset</h2>
+<p>open met <strong>O</strong> de instellingen. Klik hieronder <strong>Hoofdtelefoon</strong> op het uitgangs- en controleapparaat. <strong>Windows Standaard</strong> volgt de respectieve systeemselectie. <strong>F5</strong> In dit menu, de lijst met apparaten bijwerken.</p>
+<p><img src="https://github.com/kruemmel-python/E-POST-CHAOS/raw/main/Dokumentation/images/headset.png" alt="Lokale microfoontest met herkende spraaksignaal- en niveauindicator" /></p>
+<table>
+<thead>
+<tr>
+<th>De knop in de instellingen</th>
+<th>Functie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>K</strong></td>
+<td>Speel twee testtonen af via het geselecteerde uitvoerapparaat</td>
+</tr>
+<tr>
+<td><strong>T</strong></td>
+<td>Voice activation controleren gedurende maximaal zes seconden of voortijdig beëindigen van de test</td>
+</tr>
+<tr>
+<td><strong>P</strong></td>
+<td>Luister naar de erkende secties lokaal</td>
+</tr>
+<tr>
+<td><strong>Tab</strong></td>
+<td>Schakelen tussen headset, spel, effecten en studio</td>
+</tr>
+<tr>
+<td><strong>F2</strong></td>
+<td>Wijzigingen opslaan</td>
+</tr>
+<tr>
+<td><strong>Esc</strong></td>
+<td>Selectie sluiten of wijzigingen verwerpen</td>
+</tr>
+</tbody>
+</table>
+<p>De test werkt offline. Tijdens de instellingen, pauzeert je spraakchat. Het monster blijft in het geheugen en wordt verwijderd wanneer het menu wordt gesloten. Het geselecteerde uitvoerapparaat speelt stemmen, muziek en effecten. Eigen opnames draaien ook op het geselecteerde apparaat.</p>
+<h2>Spreken in de kamer</h2>
+<p>Elke speler PC heeft een gemeenschappelijke stemsleutel. Tijdens de pauze blijft het ruimtekanaal actief. De tribune heeft een apart, optioneel stemkanaal. De host biedt de spraakgegevens. Over <strong>F5 → L</strong> Je kiest met <strong>← →</strong> een plaats en past met <strong>↑ ↓</strong> De stem in tientallen stappen. <strong>T</strong> wisselt tussen ruimte en teamkanaal. Zodra één kant het teamkanaal gebruikt, horen ze elkaar alleen in hetzelfde team in ploegenduel, pakketroof, office football of collega combo. Buiten deze teamspellen pauzeert het teamkanaal.</p>
+<table>
+<thead>
+<tr>
+<th>Controles</th>
+<th>Effecten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C</strong> of <strong>LT</strong> Bijblijven</td>
+<td>Praat met de standaard opdracht. Laat de microfoon los.</td>
+</tr>
+<tr>
+<td><strong>5</strong> In het online menu</td>
+<td>Schakelen tussen spraaktoets en automatische stemactivering</td>
+</tr>
+<tr>
+<td><strong>6</strong> In het online menu</td>
+<td>Stel gevoeligheid laag, middelhoog of hoog in</td>
+</tr>
+<tr>
+<td><strong>F9</strong></td>
+<td>Spraakchat voor je eigen PC aan of uit</td>
+</tr>
+<tr>
+<td><strong>F10</strong></td>
+<td>Verander het spraakvolume in vier fasen</td>
+</tr>
+<tr>
+<td>Klik op een andere plaats in het online menu</td>
+<td>Dempen of deze stem voor je loslaten</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Auto / Microfoon klaar</strong> Dit betekent dat uw PC het signaal lokaal controleert. <strong>DU SENDEST</strong> geeft een stroomsignaal aan. Andere stemmen en luide geluiden kunnen ook de automatische trigger. Bij het wisselen van vensters stopt de opname. Bij terugkeer wordt het automatische systeem weer actief. Bij het verlaten van de kamer, het spel keert terug naar de sprekende sleutel.</p>
+<h2>Vaak voorkomende problemen</h2>
+<table>
+<thead>
+<tr>
+<th>Symptoom</th>
+<th>Wat helpt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ruimte niet toegankelijk</td>
+<td>Controleer de spelversie, het adres, de code en de gratis stoelen. Voor deelname aan lopende gevechten, moet de gastheer vooruitgang toestaan. <code>127.0.0.1</code> Verbindt alleen instanties op dezelfde PC.</td>
+</tr>
+<tr>
+<td>Gast kan alleen kijken</td>
+<td>Sluit je aan bij het shiftplan als speler in plaats van toeschouwers en deel een gemeenschappelijke modus met <strong>Enter</strong> Begin.</td>
+</tr>
+<tr>
+<td>Op de gasten PC reageert het verkeerde toetsenbord</td>
+<td>Ongeacht het plaatsnummer, de bezetting voor toetsenbord 1 gebruik.</td>
+</tr>
+<tr>
+<td>Microfoon ontbreekt</td>
+<td>Verbind apparaat, in de instellingen <strong>F5</strong> Druk en controleer de selectie. Indien nodig Windows Controleer microfoon toegang voor desktop apps.</td>
+</tr>
+<tr>
+<td>Taalstarters te zelden of te vaak</td>
+<td>Begin met de lokale test. Bij een lage stem, verhogen gevoeligheid, lager in het geval van geluidsstoring.</td>
+</tr>
+<tr>
+<td>Effecten hoorbaar, stemmen dempen</td>
+<td><strong>F9</strong>, Controleer het volume en individuele muting. <strong>M</strong> en <strong>V</strong> controle van de toon en eigen aankondigingen afzonderlijk.</td>
+</tr>
+</tbody>
+</table>
+<h2>Ondernemingsraad</h2>
+<p>Alle PC&#x27;s hebben protocol nodig 14 En een nieuwe uitnodiging. De TLS- en vingerafdruk controle blijft.
+Wie &#x27;s avonds zijn laatste leven verliest, of een duel of het hoofdbezoek, kan reageren met hun eigen knoppen.
+Aanval geapplaudisseerd. Speciaal, springen, opladen slag en blok kiezen vier vaste gezegdes. Links of rechts verandert de stem voor de volgende standaardarena.
+Er is één reactie per persoon in 180 Het spel en één in totaal 65 Stappen. De gastheer controleert de plaats, ronde en actie nummer.
+F3 of Y neemt een voorstel over aan het einde. Wanneer het voertuig zich in een constante positie bevindt, verandert elke beweging naar de volgende voorste rijder.
+Enter De onmiddellijke wraak blijft. Aan <strong>O → Effecten → Ondernemingsraad</strong> Schakel de reacties lokaal uit.</p>
+<p>Het gedeelde lokale bestand is van toepassing op de mensen die hier spelen. Gastapparaten ontvangen geen bestanden, profielen of spraakopnames voor statistieken.</p>
+<h2>Taalstudio</h2>
+<p>In het instellingenmenu opent het vierde tabblad <strong>Studio</strong> de microfoon en de stemeffecten. De wijzigingen zijn van toepassing na <strong>F2</strong>. De schakelaars en het gemeten rustniveau worden opgeslagen. De automatische stemactivering zelf vereist nog steeds een bewuste selectie per kamer.</p>
+<ol>
+<li>Selecteer uw microfoon. Pers <strong>A</strong> en blijf twee seconden kalm terwijl het spel het typische achtergrondniveau meet en de gevoeligheid aanpast.</li>
+<li>Schakel geluidsreductie, echoreductie en automatisch microfoonvolume in indien nodig. De echo reductie komt overeen met de microfoon met recent gespeelde stemmen. Voor luidsprekers, sterke nagalm of vertraagde apparaten wordt een headset aanbevolen.</li>
+<li>Kies <strong>Normaal</strong>, <strong>Robotica</strong>, <strong>Helium</strong>, <strong>Reuzen</strong> of <strong>Kantooruitrusting</strong>. <strong>T</strong> begint de lokale taalrepetitie, <strong>P</strong> speelt het met de geselecteerde effecten.</li>
+<li>Activeer ruimtelijk afspelen op verzoek. Met koptelefoon, afstand, hoogte en richting van het zicht veranderen het volume, runtime en timbre op beide oren. Voor de locatie, het spel maakt gebruik van de posities van de figuren op het podium. Spraakbellen markeren actieve stemmen over de cijfers.</li>
+</ol>
+<p>Wijzigingen in het controlecentrum <strong>C</strong> tussen de beschikbare spraakkanalen. De <strong>Groepskanaal</strong> Vereist opdracht door de gastheer. Alleen leden van dezelfde groep die ook het groepskanaal hebben gekozen, zullen de stemming ontvangen. De host verwerkt de audio data voor distributie. Voor live aankondigingen, de gastheer kan <strong>Bedrijfsradio</strong> Keuze. Hij bereikt de spelersplaatsen ongeacht hun groep. Individuele muting blijft effectief.</p>
+<p>Met <strong>F5 → D → C</strong> U kunt ook bereiken <strong>Fluisteraars</strong>. Als je spreekt, zullen alleen spelers in het ruimtekanaal of fluistermodus je horen 260 pixels afstand. Op de campus en op de tournee moeten beide in hetzelfde gebied zijn. In de strijd telt de positie van de figuur. Je blijft de normale stem van anderen horen. De host ontvangt en verspreidt de transmissie. Afstandscontrole is geen vertrouwelijkheid. Met ruimtelijke voortplanting, richting en niveaus veranderen en op sommige gebieden hoor je een korte nagalm.</p>
+<p>Op de <strong>Grootse stand</strong> Taal wordt in eerste instantie uitgeschakeld. Pas na release door de host met <strong>A</strong> Viewers kunnen onafhankelijk met <strong>C</strong> In het controlecentrum, akkoord. In <strong>F5 → D → V → U</strong> Dus kies je een stem met de pijltjestoetsen. <strong>S</strong> Ze stil maken. <strong>−</strong> en <strong>+</strong> Verander hun volume. Spelers en toeschouwers horen elkaar niet.</p>
+<h3>Voice commando&#x27;s met de headset</h3>
+<p>Met <strong>F5 → D → V → Y</strong> Zet de commando&#x27;s voor de huidige sessie aan of uit. Het spel analyseert alleen lokaal uw reeds verzonden microfoonblokken. <strong>Dus andere mensen op het kanaal zullen ook je orders horen.</strong> U kunt de stemtoets of automatische stemactivering gebruiken. Laat een korte pauze na het commando. Vereiste is een geschikte geïnstalleerd Windows- Spraakherkenning. Achtergrondgeluid en -stem kunnen de uitkomst beïnvloeden.</p>
+<table>
+<thead>
+<tr>
+<th>Zeg in de microfoon</th>
+<th>Effecten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Post klaar / Post wacht</td>
+<td>Bevestig als gast op het ploegenplan of trek de bereidheid in</td>
+</tr>
+<tr>
+<td>Post luider / Post stiller</td>
+<td>Stemmingen met tien procentpunten wijzigen</td>
+</tr>
+<tr>
+<td>Post-dempen</td>
+<td>Zet het gesprek uit. Met F9 Herinnering</td>
+</tr>
+<tr>
+<td>Postondertiteling</td>
+<td>Live ondertiteling wijzigen</td>
+</tr>
+</tbody>
+</table>
+<p>De echo-onderdrukking vergelijkt ook tijd-vertraging inkomende signalen met de laatste voice output. Het geluidsfilter kan zich aanpassen aan het langzaam wisselende ventilatorgeluid tijdens spraakpauzes. Een headset vermindert de feedback.</p>
+<h3>Lokale live ondertiteling en soundboard</h3>
+<ul>
+<li><strong>F5 → D → V → X</strong> schakelt de Windows-Dictation functie voor het ontvangen van voice chat in de huidige kamer aan of uit. Sluit het online menu om de tekst te zien in de strijd. De eis is een lokaal geïnstalleerde, functionele Windows Spraakherkenningsmodule in de gesproken taal.</li>
+<li>Het spel verwerkt alleen al vrijgegeven, hoorbare stemmen en geeft korte secties in het geheugen door aan de lokale spraakherkenning. Het opent geen microfoon, schrijft geen audiobestand en stuurt geen kopie. Muteren gooit het weergeven van de stem weg. De functie verwerkt een stem tegelijkertijd en kan passages weglaten of verkeerd begrijpen in het geval van superpositie, ontbrekende spraakpauzes of stemeffecten.</li>
+<li>Met <strong>1</strong> tot <strong>4</strong> in het spel netwerk hoor je lokale break gong, printerjam, terugroepen en avondwerk. Het volume hangt af van het aankondigingsvolume. De vier signalen gaan niet het netwerk in.</li>
+</ul>
+<h3>Eigen stemopnames</h3>
+<p>Im <strong>Studio</strong> Je kiest met <strong>1</strong> tot <strong>4</strong> Een trekker. De beschikbare stoelen zijn Matchstart, eerste K. O., Extension and Victory.</p>
+<ol>
+<li>Pers <strong>T</strong> En praat met de microfoon. Vernieuwd <strong>T</strong> Maak het monster af. <strong>P</strong> Speel het af.</li>
+<li>Met <strong>F3</strong> sla het erkende monster lokaal op als een WAV-bestand. Bevestig het overschrijven met een tweede afdruk. Deze actie blijft ook van kracht op het moment dat de <strong>Esc</strong> effectief.</li>
+<li><strong>H</strong> speelt de opgeslagen opname. <strong>V</strong> activeert of deactiveert de geselecteerde trekker. <strong>Ontwerp</strong> Een tweede bevestiging zal het bestand verwijderen.</li>
+<li>Een automatische aankondiging wordt alleen lokaal afgespeeld. Om de geselecteerde opname expliciet naar de spelers te sturen, kiest u als host in het controlecentrum <strong>C</strong> de bedrijfsradio. open met <strong>V</strong> het spel netwerk en verzenden met <strong>F</strong>. Vernieuwd <strong>F</strong> Stop de transmissie.</li>
+</ol>
+<p>De bestanden <code>Durchsage-1.wav</code> tot <code>Durchsage-4.wav</code> Het ligt naast het lokale profiel. maximaal zes seconden, 16 kHz, mono, 16- Bet PCM. Deactivering van een trigger verwijdert de opname niet. Alleen opnames overzetten waarvoor je een aandeel hebt.</p>
+<h2>Openbaar register</h2>
+<p>Een groep kan zijn eigen map draaien zonder gebruikersaccounts. Begin <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Online/Verzeichnis.py">Verzeichnis.py</a> met Python 3.11 of nieuwer. Standaard is de service alleen toegankelijk op uw eigen PC.</p>
+<pre><code class="language-powershell">python Online/Verzeichnis.py --bind 0.0.0.0
+</code></pre>
+<p>De service maakt gebruik van UDP- Port <code>47934</code>. Alleen als u externe toegankelijkheid wilt, kunt u de service via het juiste IP-adres van de server en uw eigen netwerkbeheer aanbieden. In het spel, elke PC onder <strong>F5 → D → R</strong> Degenen die eerder gekopieerd zijn IPv4 de lijst. De gastheer geeft zijn kamer onder <strong>F5 → L → P</strong> Vrij en bevestigd <strong>D → U</strong> de aanvullende publicatie. Het scherm verloopt enkele seconden na de laatste update.</p>
+<p>In de browser <strong>F5 → L</strong> toont de vijfcijferige <strong>Korte code</strong> Een gepubliceerde kamer. Kopieer de korte code en druk in de browser <strong>K</strong>, om de ingang te selecteren. Vergelijk de dubbele codes ook het IP. De korte code is openbaar. Het vervangt geen vingerafdrukverificatie of een extra wachtwoord.</p>
+<p>De lijst wordt bijgehouden tot 32 Inzendingen met een bron IP, korte code, modus, arena, aantal vrije plaatsen en wachtwoordstatus. UDP- Advertenties zijn niet geverifieerd. Controleer daarom de vingerafdruk voordat u via een onafhankelijk kanaal gaat. De map geeft ruimtelijke adressen. Voor de werkelijke verbinding moet de host bereikbaar zijn. De privé Relay-Bridge verder naar beneden is bedoeld voor verbindingen zonder directe toegankelijkheid.</p>
+<h2>Dedicated game server onder Windows en Linux</h2>
+<p>Met <code>python Online/Serververwaltung.py</code> Het lokale serverbeheer openen Python En Tk. Kies Mode, Arena en AI op basis van hun namen. <strong>Begin</strong> In het begin bindt alleen aan uw eigen PC. Voor LAN games draag je de lokale IPv4 van de netwerkkaart. Alleen de uitnodiging onder vier ogen doorgeven. Vanuit de spelerslijst kunt u een enkele plaats dempen of loskoppelen. De wijzigingen zijn geldig tot het einde van deze verbinding. Permanente matiging, wachtwoordbeveiliging en seizoensclassificatie worden ingesteld via de commandoregel.</p>
+<p>De optionele servers draaien met Python 3.11 of later, het commandoregelprogramma OpenSSL en de juiste inheemse x64- Corner van het spel. De serverprogramma&#x27;s openen geen spelvensters. Aan Windows wordt de kern genoemd <code>Online/EPostServer.dll</code>, beneden Linux <code>Online/libepostserver.so</code>. De simulatie gebruikt dezelfde gevechts- en modecode als het spel. De Linux Bibliotheek vereist in pakket x86-64 en glibc 2.38. Het werd getest met Ubuntu 24.04.1 onder WSL. Vanuit de volledige broncode kunt u de kern op het respectieve doelsysteem gebruiken met een C++20- in staat is om GCC zelf te bouwen. Gebruik het eerste commando alleen voor je eigen bouw. Met de betreffende bibliotheek is het tweede commando voldoende.</p>
+<pre><code class="language-powershell">python Online/Serverbau.py
+python Online/Server.py --minimum 2 --wartezeit 12 --bereit
+</code></pre>
+<p>Aan Linux leest Python- Vaak <code>python3</code>. De eerste start is lokaal toegankelijk. Het programma genereert een tijdelijk certificaat en schrijft de privé uitnodiging in <code>Einladung.txt</code>. Het overschrijft geen bestaande uitnodiging en verwijdert het bestand wanneer het regelmatig wordt afgesloten. Geef dit bestand alleen door aan deelnemers en verwijder eventuele kopieën die na het spelen zijn achtergelaten. Het certificaat is zeven dagen geldig. Start een nieuwe ruimte voor langer gebruik.</p>
+<p>Voor een groep in het LAN bijvoorbeeld, kunt u een specifiek IP-adres kiezen dat aan deze server is toegewezen. Gebruik je eigen IPv4 en een lokaal beveiligd wachtwoordbestand.</p>
+<pre><code class="language-powershell">python Online/Server.py --bind 192.168.10.25 --lan --passwort Raum.txt --modus 2 --arena 7 --teams BAB --gruppen 121 --tribuene
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameters</th>
+<th>Betekenis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--bind</code>, <code>--adresse</code></td>
+<td>Plaatselijk connectiviteitsadres en optioneel verschillend bereikbaar IPv4 in de uitnodiging. In geval van <code>0.0.0.0</code> Het bestemmingsadres is vereist.</td>
+</tr>
+<tr>
+<td><code>--minimum</code>, <code>--wartezeit</code>, <code>--bereit</code></td>
+<td>Een tot drie actieve gasten in de klassiek of tot acht met <code>--acht</code>, 2 tot 120 Seconden van wachten en op verzoek gereed voor alle spelers.</td>
+</tr>
+<tr>
+<td><code>--modus</code>, <code>--arena</code>, <code>--ki</code></td>
+<td>Wijze van 0 tot 99, Arena van 0 tot 99 en AI niveau van 0 tot 19.</td>
+</tr>
+<tr>
+<td><code>--leben</code>, <code>--sekunden</code></td>
+<td>1 tot 9 leven en 30 tot 180 Seconden, voor zover de modus deze regels gebruikt.</td>
+</tr>
+<tr>
+<td><code>--teams</code>, <code>--gruppen</code></td>
+<td>gegevens voor P2 tot en met P4 of met <code>--acht</code> voor P1 tot en met P8. A, B of min voor het team en 0 tot 3 voor de groep. 0 betekent niet een groep.</td>
+</tr>
+<tr>
+<td><code>--lan</code>, <code>--verzeichnis</code></td>
+<td>Facultatief lokaal scherm of publicatie op de aangegeven plaats IPv4. In het openbaar gerangschikte kamers kunnen zonder privé-kamercode worden aangesloten. Een geconfigureerd wachtwoord is nog steeds vereist.</td>
+</tr>
+<tr>
+<td><code>--region</code></td>
+<td>Kenmerkend aantal 0 tot 6. 0 staat voor iedereen, 1 voor Europa, 2 voor Noord-Amerika, 3 voor Zuid-Amerika, 4 voor Azië, 5 voor Oceanië en 6 voor Afrika.</td>
+</tr>
+<tr>
+<td><code>--turnier</code></td>
+<td>Start een bedrijfsbeker met 4, 8, 16, 32 of 64 Op je plaatsen.</td>
+</tr>
+<tr>
+<td><code>--nachruecken</code></td>
+<td>Vul gratis plaatsen met AI en laat vooruitgang tijdens een ronde in regelmatig spelen.</td>
+</tr>
+<tr>
+<td><code>--rangliste</code>, <code>--saison</code></td>
+<td>Pad naar het scorebestand en de optionele seizoensnaam van tot 20 ASCII letters, nummers, min of underscore.</td>
+</tr>
+<tr>
+<td><code>--acht</code></td>
+<td>Activeert het spelnetwerk met acht gelijktijdige stoelen voor modus 0, 1, 2, 3, 46, 49, 60 of 79.</td>
+</tr>
+<tr>
+<td><code>--zuschauer</code></td>
+<td>Aantal toeschouwers van 0 tot 24. Standaard is 24.</td>
+</tr>
+<tr>
+<td><code>--moderation</code></td>
+<td>Pad naar een UTF-8- Bestand met de huidige sloten en dempen circuits.</td>
+</tr>
+<tr>
+<td><code>--tribuene</code></td>
+<td>Hiermee kan het aparte spraakkanaal voor tot 24 Toeschouwers.</td>
+</tr>
+<tr>
+<td><code>--einladung</code>, <code>--passwort</code></td>
+<td>Eigen bestemmingspad voor de uitnodiging en eventueel een bestand met het extra wachtwoord.</td>
+</tr>
+</tbody>
+</table>
+<p>In de klassieke modus van de dedicated server neemt de AI P1 het over. De gasten PC&#x27;s gebruiken P2 tot P4. De server start nadat de voorwaarden zijn bereikt, neemt de gecoördineerde arena over als deze duidelijk is geselecteerd en opent het ploegplan opnieuw na het resultaat. De bedrijfsbeker gebruikt het automatische toernooi plan. De server heeft geen lokale profielbord of spelerinterface. Er is geen voorziening voor een gast wijziging.</p>
+<p>Met <code>python Online/Servertest.py</code> controleer de modi, de directory, TLS, Wachtwoordbeveiliging en herverbinding. Aan Windows U kunt ook toevoegen <code>--spiel .\EPostChaos.exe</code> geef aan dat de spelclient met de dedicated server moet worden verbonden.</p>
+<h3>Toernooi en seizoen als exploitant</h3>
+<p>Een voorbeeld van een lokale test met een acht-toernooi boom, gereedheid en eigen seizoen is</p>
+<pre><code class="language-powershell">python Online/Server.py --turnier 8 --minimum 2 --bereit --rangliste Wertung.json --saison Winter-2026 --region 1
+</code></pre>
+<p>Het toernooiplan wordt gebruikt 4, 8, 16, 32 of 64 Deelnemers, het duel vindt plaats na elkaar. Het toernooi schema en de gelijktijdige grote strijd zijn aparte operationele modi.</p>
+<p>Voor een teamgevecht met acht actieve pc&#x27;s en aparte stands, kunt u deze server starten. Hij wacht op alle acht bevestigingen met <strong>A</strong> op <strong>F5 → D → V</strong>.</p>
+<pre><code class="language-powershell">python Online/Server.py --acht --modus 2 --minimum 8 --bereit --teams ABABABAB --zuschauer 24 --tribuene
+</code></pre>
+<p>Voor matiging kunt u een lokaal bestand aanmaken en met <code>--moderation Moderation.txt</code> Vermeld de naam. Een regel als <code>mute 192.168.10.17</code> Stopt het versturen van de stem. <code>ban 192.168.10.19</code> scheidt alle verbindingen van de aangegeven IPv4 Blokkeer de nieuwe registratie. Opmerkingen beginnen met <code>#</code>. De draaiende server leest elke twee seconden wijzigingen. Verwijder een regel uit het bestand om het te verwijderen. In geval van ongeldige wijzigingen blijven de laatste geldige regels van toepassing. Over een veelvoorkomende Relay of een gedeelde internettoegang kan meerdere mensen hetzelfde IP hebben.</p>
+<p>De rankingserver vereist schrijfrechten voor de geselecteerde lokale data directory. Bij de eerste start plaatst het een willekeurige sleutel naast het bestand met het einde <code>.key</code> a. Bescherm gegevens en sleutels tegen toegang van derden en beveilig ze samen. Gebruik een rankingbestand alleen met één enkele lopende instantie. Als de gegevens worden gewijzigd of de verkeerde sleutel wordt gewijzigd, stopt de server. In dit geval, herstellen beide bestanden van dezelfde vertrouwde back-up. Een nieuw seizoen begint met een andere naam <code>--saison</code>. Als er geen naam is opgegeven, gebruikt de server jaar en maand bij het opstarten.</p>
+<p>Wachtwoorden, toegang tot bestanden, uitnodigingen voor spelers, rankings en sleutels behoren in hun eigen privédata directory buiten de broncode en spelpakketten. Het ratingbestand bevat profielnamen en afgeleide spelherkenningen. Een eerder, intrinsiek geldige beveiligingsstand kan door een exploitant opnieuw worden geïnstalleerd. Bescherming van integriteit verhindert dergelijke resets niet.</p>
+<h2>Facultatief Relay Voor particuliere groepen</h2>
+<p>De <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Online/Relay.py">Bemiddeling</a> is een apart gestart Python- Programma. Het heeft Python 3.11 of nieuwer met TLS 1.3 Geen extra pakketten. Er is geen centrale dienst. Een groepslid werkt voor <strong>Een kamer</strong> Een server met geldige TLS- Certificaat en privésleutel. De host PC en de gastpc&#x27;s verbinden er vanaf daar mee. De spelverbinding met de vingerafdruk van de host wordt onderhouden in de tunnel.</p>
+<ol>
+<li>
+<p>Maak nieuwe toegangen op de server in een beveiligde directory en start de service. Het verbonden adres moet overeenkomen met de server. De diepte toestaan TCP aan de haven <code>47933</code> Alleen voor je groep. Zonder <code>--bind</code> Luister uitsluitend lokaal naar het programma.</p>
+<pre><code class="language-powershell">python Online/Relay.py zugang Raum
+python Online/Relay.py dienst Raum fullchain.pem privkey.pem --bind 0.0.0.0
+</code></pre>
+</li>
+<li>
+<p>Alleen de host vertrouwelijk verzenden <code>Host.txt</code>, Alleen de gasten <code>Gast.txt</code>. De private certificaatsleutel blijft op de server staan. Gebruik de servernaam die overeenkomt met het certificaat in plaats van <code>relay.example.org</code>. Met een privé certificeringsinstantie, kunt u ook <code>--ca ca.pem</code> a.</p>
+</li>
+<li>
+<p>De gastheer begint zijn brug en opent in het spel met <strong>F5 → H</strong> Een privékamer. <strong>K</strong> kopieert een speciale uitnodiging met een doel <code>127.0.0.1</code> En de vingerafdruk van de gastheer. Deel het met alleen gasten.</p>
+<pre><code class="language-powershell">python Online/Relay.py host relay.example.org Host.txt
+</code></pre>
+</li>
+<li>
+<p>Op elke gast PC moet TCP- Port <code>47931</code> lokaal vrij. Start de gastenbrug, laat het lopen en doe mee aan het spel <strong>F5 → Strg + V → Enter</strong> over de Relay- Uitnodiging tot.</p>
+<pre><code class="language-powershell">python Online/Relay.py gast relay.example.org Gast.txt
+</code></pre>
+</li>
+<li>
+<p>Na de ronde maak je de bruggen en de service af met <strong>Strg + C</strong>. Houd de toegang bestanden buiten de broncode, cloudmappen en release pakketten. Start een nieuwe service voor een nieuwe groep met nieuwe toegangsbestanden. Als er een gecompromitteerd bestand aanwezig is, zal de service onmiddellijk worden beëindigd.</p>
+</li>
+</ol>
+<p>De koppels worden naar een maximum gebracht 31 Gastverbindingen met de lokale speler. De exploitant ziet netwerkadressen, tijd en datavolume. Op de gastheer, alle gemedieerde gasten verschijnen onder hetzelfde lokale adres. Een IP-slot kan dus iedereen via deze brug scheiden. De zoekopdracht LAN wordt niet doorgestuurd.</p>
+<p>Voor lokale testen op een ontwikkelcomputer met OpenSSL en Python dient als een <code>python Online/Relaytest.py</code>. Met <code>--spiel .\EPostChaos.exe</code> Daarnaast lopen geïntegreerde spelprocessen over de brug. Alleen loopback adressen worden gebruikt.</p>
+</article>
+<a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a></main></body></html>

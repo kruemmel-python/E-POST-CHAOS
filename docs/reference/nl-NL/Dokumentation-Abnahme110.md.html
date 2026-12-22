@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="nl-NL" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.1.0 · Lokale acceptatietests op 19. December 2026 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=nl-NL">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a><a href="../../index.html?lang=nl-NL">Spelhandleiding</a></nav>
+<select id="lang" aria-label="Taal"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" selected>Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Nederlands · Automatische vertaling · <a href="../Dokumentation-Abnahme110.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.1.0 · Lokale acceptatietests op 19. December 2026</h1>
+<p>De Windows-x64 De versie is gemaakt met de KR Compiler IDE 4.3.2, C++20, Rust en SDL3. Het spel bouw en de UI examens ging onder Windows. De tweede native server core liep op Ubuntu 24.04.1 in WSL. De aanvaarding omvat geen vier uur durende test.</p>
+<h2>Gecontroleerde bestanden</h2>
+<table>
+<thead>
+<tr>
+<th>Bestand</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.1.0/EPostChaos-1.1.0-Windows-x64.zip">EPostChaos-1.1.0-Windows-x64.zip</a></td>
+<td><code>3334f06f896af2b0da58029cd9038c579b064503db675edaa16aefe51b7bb3ae</code></td>
+</tr>
+<tr>
+<td>EPostChaos.exe AMD64</td>
+<td><code>369ad9c3c4b97a7c45d9bd29963dc77bb78c7310db17f5acb609eaf1884b2c4f</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Spielanleitung.pdf">Spielanleitung.pdf</a> · 73 Zijdelen</td>
+<td><code>ba0c11d5bf8e1d4fb8d5d19823e3802f3bebbd806fb86e5af03f536782b49c50</code></td>
+</tr>
+</tbody>
+</table>
+<p>Het ZIP bevat 28 bestanden en heeft 18.820.423 Bytes. Na het uitpakken werden de meegeleverde bestanden gekoppeld aan de build output. Het optionele installatieprogramma liep in een aparte bestemmingsmap zonder te koppelen. De draagbare EXE liep met een op Windows Systeemmap beperkt zoekpad. SDL Audio en Windows-Voice uitgang was klaar voor werking in de venster test. De uitloopbaan van de EXE was byte-achtig met die van de afzonderlijk gebouwde simulatietestbank.</p>
+<h2>Afspelen en opslaan</h2>
+<table>
+<thead>
+<tr>
+<th>Gebied</th>
+<th>Geteste reikwijdte en resultaat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KR- Bouwen</td>
+<td>422 geslaagde examens. Herverpakking 422, plus venster start, break, return en regelmatige einde.</td>
+</tr>
+<tr>
+<td>Spelwereld</td>
+<td>29 Arenes × 75 gebeurtenissen; 1.166.400 Simulatieoproepen, geen fouten in selectie, posities, stress en projectiele grenzen.</td>
+</tr>
+<tr>
+<td>Dubbele matrix</td>
+<td>528 Paren × 29 Stages × beide sequenties. 30.624 Duels, tien veranderende AI niveaus, geen tijdslimiet overschreden. De tweede rit leverde een byte-achtige CSV op.</td>
+</tr>
+<tr>
+<td>Spelmodi</td>
+<td>128 Spelletjes van de vorige serie en 51 Andere Games met 490 Testcriteria. Aanvullend 290 Speelt voor tien nieuwe modi op alle stadia. Twee UI series met 321 en 221 geslaagde tests.</td>
+</tr>
+<tr>
+<td>Campagne II</td>
+<td>Alles 15 Hoofdstukken en zes geheime archieven met twee en vier AI plaatsen. De gemengde groep bereikte ook het verborgen einde.</td>
+</tr>
+<tr>
+<td>Cijfers</td>
+<td>706 Figuurcontroles; 721 technische onderzoeken; en 921 Redactiecontrole. 429 diverse vertegenwoordigingen, volledige AI competitie met 528 vergaderingen.</td>
+</tr>
+<tr>
+<td>Centraal</td>
+<td>133 succesvolle tests met oud profiel 0.9.0, podia, netwerkbeelden, studio en 25 Jukebox titels.</td>
+</tr>
+<tr>
+<td>Bedrijf</td>
+<td>125 controles, met inbegrip van identiteits- en stempelpaspoorten, van 1.0.0, kaarten, echte gevechtsloop, hit kaart, simulator, profielverandering, export, herstel, beschadigde gegevens en mods.</td>
+</tr>
+<tr>
+<td>Filmarchief</td>
+<td>19 Oude scènes uit versie 1.0.0 lokaal gelezen en overgebracht naar het nieuwe formaat. Snijden van gegevens en oude netwerkpakketten werden afgewezen.</td>
+</tr>
+</tbody>
+</table>
+<p>De afzonderlijke <a href="Dokumentation-Figuren110.md.html">Figuurrijen</a> Inclusief 94.560 Duels. Rita Winnen 2.392 van 4.800 rechtstreekse ontmoetingen; Torsten 2.395, 13 Ze eindigden in een stropdas. De verdeling verschilt per stadium. Gewonnen door professionals Rita 217 van 480 Bijdragen voor stages 300 van 480. Het totale resultaat heeft geen even evenwicht van elke individuele combinatie.</p>
+<p>Tijdens de integratie, onder andere, een dubbel-lees mod map, een reset hit statistiek, te korte handgrepen en speciale belastingen evenals een val met ten onrechte aangenomen uiteindelijke kracht waren merkbaar. Na de correcties werden de controles opnieuw uitgevoerd. In de statistische test, de 22 hit op de kaart de 22 Contacten in de strijd.</p>
+<h2>Metingen met VSync</h2>
+<p>Elke rit bevat 780 beelden zonder spraakbelasting, 780 met een synthetische spraakbelasting, en 600 Herhaling van afbeeldingen. Actieve tijd omvat input, simulatie, tekening en wachttijd in SDL_RenderPresent. De wachtfase die gepland is voordat de input wordt gelezen, stroomt bovendien in het outputinterval.</p>
+<table>
+<thead>
+<tr>
+<th>Meetwaarde</th>
+<th style="text-align:right">Ontwikkelingsproces</th>
+<th style="text-align:right">Eindstand A</th>
+<th style="text-align:right">Eindstand B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Actieve tijd, mediaan in ms</td>
+<td style="text-align:right">8,978</td>
+<td style="text-align:right">8,980</td>
+<td style="text-align:right">8,991</td>
+</tr>
+<tr>
+<td>Actieve tijd, 99. Percentiel in ms</td>
+<td style="text-align:right">12,805</td>
+<td style="text-align:right">10,646</td>
+<td style="text-align:right">9,673</td>
+</tr>
+<tr>
+<td>Actieve tijd, maximum in ms</td>
+<td style="text-align:right">29,656</td>
+<td style="text-align:right">60,164</td>
+<td style="text-align:right">40,400</td>
+</tr>
+<tr>
+<td>Actieve tijd over 16,67 ms</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>Outputafstand, mediaan in ms</td>
+<td style="text-align:right">16,666</td>
+<td style="text-align:right">16,667</td>
+<td style="text-align:right">16,668</td>
+</tr>
+<tr>
+<td>uitgangsafstand; 99. Percentiel in ms</td>
+<td style="text-align:right">19,126</td>
+<td style="text-align:right">18,031</td>
+<td style="text-align:right">17,342</td>
+</tr>
+<tr>
+<td>Present rendement per seconde</td>
+<td style="text-align:right">59,94</td>
+<td style="text-align:right">59,82</td>
+<td style="text-align:right">59,84</td>
+</tr>
+</tbody>
+</table>
+<p>De actieve tijd bleef aan 99. percentiel in alle drie de punten onder 16,67 Ms. Individuele beelden zijn de drempel overgestoken. De testbank meet de terugkeer van de presentatieoproep. Een gegarandeerde beeldtijd of de latentie op het fysieke scherm kan hier niet van afgeleid worden.</p>
+<h2>Netwerk en stem</h2>
+<p>De vijf lokale vertragingsprofielen die elk gebruikt worden 120 Antwoorden zonder en 120 met synthetische spraakbelasting. Het gebruikte geïsoleerde testprogramma TCP 49289, De draagbare versie van de reguliere poort 47931.</p>
+<table>
+<thead>
+<tr>
+<th>Specificatie</th>
+<th style="text-align:right">P95 zonder spraakbelasting in ms</th>
+<th style="text-align:right">P95 met spraakbelasting in ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 ms</td>
+<td style="text-align:right">3,01</td>
+<td style="text-align:right">3,56</td>
+</tr>
+<tr>
+<td>40 ms</td>
+<td style="text-align:right">44,88</td>
+<td style="text-align:right">44,14</td>
+</tr>
+<tr>
+<td>80 ms</td>
+<td style="text-align:right">91,40</td>
+<td style="text-align:right">85,23</td>
+</tr>
+<tr>
+<td>150 ms</td>
+<td style="text-align:right">157,59</td>
+<td style="text-align:right">154,35</td>
+</tr>
+<tr>
+<td>80 ms met schommelingen</td>
+<td style="text-align:right">105,84</td>
+<td style="text-align:right">110,54</td>
+</tr>
+</tbody>
+</table>
+<p>Alles 1.200 TLS-Antwoorden zijn er. De grootste wachtrij die meegeleverd is 423 Byte. Er is geen verloren taalblok geteld. Dat is het Relay Extra geleverd 240 Antwoorden. De native server cores bestaan elk 341 Netwerkbeeldtesten voor 29 de wijzen en 29 Arenas. Ook gecontroleerd waren kamer toegang, groepstaal, publiek chat, verbinding inzinking, AI vervanging, nieuwe hervatting ticket en host verandering.</p>
+<p>De vervanger opent een nieuwe beveiligde lobby. De groep start het onderbroken spel daar op. De stemtests gebruikten virtuele apparaten en testsignalen. Echte headsets, kamerakoestiek, internetroutes en openbare servers werden niet praktisch getest. De vergelijking met de vrijwillige versie werd gecontroleerd met negen lokale reacties. De Engelse teksten werden door de machine vertaald en gedeeltelijk redactioneel herzien. Voor samengestelde teksten kunnen Duitse fragmenten blijven bestaan.</p>
+<h2>Herhaal</h2>
+<p><a href="Labor-README.md.html">Testruimte</a> · <a href="Dokumentation-Entwicklung.md.html">Windows- Bouwen</a> · <a href="Dokumentation-Modi110.md.html">Spelmodi</a> · <a href="Dokumentation-Figuren110.md.html">Cijfers en evenwicht</a> · <a href="Dokumentation-Mehrspieler.md.html">Server en taal</a></p>
+</article>
+<a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a></main></body></html>

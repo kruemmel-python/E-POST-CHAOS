@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr-TR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.5.0 · Ağ ve Dil · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=tr-TR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a><a href="../../index.html?lang=tr-TR">Oyun kılavuzu</a></nav>
+<select id="lang" aria-label="Dil"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" selected>Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Türkçe · Makine çevirisi · <a href="../Dokumentation-Netzabnahme150.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.5.0 · Ağ ve Dil</h1>
+<p>Test, döngüsel ve geçici profiller kullanır. Halk hizmetlerine ihtiyacı yoktur. Oyun müşterisi ve ana sunucu çekirdeği protokol kullanır 13. Eski protokollerin Standları Replay Studio&#x27;da açılabilir. Canlı bir oyun için, tüm katılımcılar aynı sürüme ihtiyaç duyar.</p>
+<h2>Ölçmeler</h2>
+<ul>
+<li>Oyun müşterisi ile yapılan test, sahip olduğu 100 Bir misafir ve iki seyirci örneği üzerinde modları çalıştırın. Tüm sekiz aktif koltuk ve 24 Spekatörler ev sahibi kesilmişken meşguldü. Test, ilerlemeyi test etti, mevcut oyunun bir misafir tarafından devralın, yeniden bağlantı ve kampüs pozisyonlarının görevleri.</li>
+<li>Büyük savaşın sekiz çeşidinde, daha sonra düzeltilmiş girişler, eylemlerin bir ila on iki kene gecikmeye başladığı zaman aynı serileştirilmiş görüntülere yol açtı. Bunlar da bunlardı 96 Karşılaştırmalar. Diğer Diğer 108 Karşılaştırmalar, dört modda hareketler ve kalkanlar, zaman sözleşmeleri ve düelloları test etti. Kalan dört modda, giriş tampon aktif kalır. Geri hesaplama ev sahibi veya özel sunucuda gerçekleşir. Oyun misafir PC&#x27;de bir tahmin yapmaz.</li>
+<li>Laboratuvar ayrıca kontrol etti 600 Olay numaraları, kesme paketleri ve casus yuvarlak gizli rolü. Misafir ve seyirci her biri koltuğuna izin verilen reklam verildi.</li>
+<li>Ses testi karşılaştırıldı yankıları yankıları ile 1, 53, 113 ve 319 Örnekler dengeleme ve bağımsız bir müzik. Ayrıca, artan gürültü seviyesi, kanal davranışı ve izleyicilerin mutingi de vardı 24 kontrol.</li>
+<li>Yerel halk Windows Ses tanıma Microsoft Hedda Desktop ile üretilen altı komutu tespit etti. Örnek grameri ve dijital PCM&#x27;den alınan yol değerlendirme emrine ulaşır. Yüksek odalardaki gerçek tanıma kalitesi ve farklı mikrofonlar açık kalır.</li>
+<li>Sunucu yönetimi, ana çekirdekten yüklenen isimler, geri dönüş için bağlayıcılar eklendi, eklendi TLS-Join, mute, kes, dur ve yeniden kontrol. The The Relay-test kullanılmış 31 Paralel misafir bağlantıları.</li>
+</ul>
+<h2>Tekrar Tekrar</h2>
+<p>In PowerShell İnşa edilen oyunla, sunucu kütüphaneleri ve OpenSSL Arama yolunda, testler bireysel olarak başlatılabilir. Port Port 47931 Müşteri ve yönetim testleri için ücretsiz olmalıdır. Server yönetimi Tk&#x27;i kullanır.</p>
+<pre><code class="language-powershell">./Labor/Sprachtest150.ps1
+./Labor/Kern.ps1 -Job netz150
+./tmp/labor/netz150.exe
+./Netztest.ps1 -Exe ./EPostChaos.exe
+python Online/Servertest.py
+python Online/Servertest.py --spiel ./EPostChaos.exe
+python Online/Relaytest.py
+python Online/Verwaltungstest.py
+</code></pre>
+<p>Onda Linux Doğrudan yerli çekirdeği kontrol edin Python 3.11 veya yeni.</p>
+<pre><code class="language-bash">python3 Online/Serverbau.py
+python3 Online/Servertest.py
+python3 Online/Relaytest.py
+</code></pre>
+<p>Dil provası için Labor/sprach150.cpp ile birlikte C++20-Köpürücülerin Kombineleri KR-Toolchain, SDL3, ole32, oleaut32 Uuid inşa etti. Altı argüman, her biri “Post ready”, “Post waiting”, “Post voiceer”, “Post sessiz”, “Post mute” ve “Post subtitle” şeklinde bir ifade ile ham PCM dosyalarıdır. S16LE formatı, 16 kHz, bir canal.</p>
+<h2>Tamam koruma tam koruma</h2>
+<p>Ayrı örnek Labor/sicherung150.cpp Yeni bir oluşturulan test profili ve gerçek gerçek EPostTatarus.dll. Oyun her biriyle iki nesile sahiptir 100 Organizm ihraç edildi, dosyaları tekrar hazır ve hizmet yeniden başladı. Ayrıca spor dosyasına kıyasla, biyografi ve kopyalama ithalattan önce yapılmış. Değiştirilmiş bir arşiv, eksik üst düzey işaret ve rekabet dosya erişimi reddedildi. Bir spor dosyası erişimleri için bloke edildi, ayrıca zaten okunuşu verilerin bir hata durumunda sıfırlandığını kontrol ediyordu.</p>
+<h2>Uygulama Kapsamı</h2>
+<p>Eş zamanlı katılımcılar yerel süreçlerdi ve müşterileri test ediyordu. Test, İnternet latencies, yönlendirici ve güvenlik yapılandırmalarını dış ağlarda kapsamaz. Dört saatlik bir test gerçekleştirilmedi.</p>
+</article>
+<a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a></main></body></html>

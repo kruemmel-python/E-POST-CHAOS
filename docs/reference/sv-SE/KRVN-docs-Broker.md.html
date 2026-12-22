@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="sv-SE" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Egen egen KRVN-Broker drift · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=sv-SE">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a><a href="../../index.html?lang=sv-SE">Spelhandbok</a></nav>
+<select id="lang" aria-label="Språk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" selected>Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Svenska · Maskinöversättning · <a href="../KRVN-docs-Broker.md.html" lang="de">Deutsch</a></small><article><h1>Egen egen KRVN-Broker drift</h1>
+<p>Operatören behöver sin egen, tillgänglig adress och ett giltigt certifikat med lämpliga DNS-Names eller lämplig IP i det alternativa ämnet. Tjänsten fungerar i användarsammanhang. Den som KR Ansökan och nätverkskärnan hör hemma i samma katalog. Ingen privat nyckel hör hemma i programpaketet.</p>
+<h2>Börja</h2>
+<p>På Windows är <code>KrvnBroker.exe</code> och <code>KrvnBrokerCore.dll</code> tillsammans. För ett lokalt test med ett förberedt testcertifikat för 127.0.0.1 och separat bekant CA:</p>
+<pre><code class="language-powershell">.\KrvnBroker.exe -listen 127.0.0.1:47935 -cert .\cert.pem -key .\key.pem -limit 8 -ttl 2h
+</code></pre>
+<p>På Linux ingår <code>KrvnBroker</code> och <code>libkrvnbroker.so</code> tillsammans. Detta exempel binder alla IPv4 gränssnitt. Det kräver eget certifikat och en tjänst som auktoriseras av operatören.</p>
+<pre><code class="language-sh">./KrvnBroker -listen 0.0.0.0:47935 -udp 0.0.0.0:47935 -cert /etc/krvn/fullchain.pem -key /etc/krvn/privkey.pem -limit 32 -ttl 2h
+</code></pre>
+<p>En framgångsrik start rapporterar de faktiskt bundna adresserna med READY. När den är ansluten till port 0 Tilldelar operativsystemet en fri hamn. Som mäklare adress i kunden, alltid använda det specifika certifierade namnet med tillämpligt TCP-Port. Ett wild card som 0.0.0.0 Det är inte en inbjudan. En ny installation startar inte automatiskt en offentlig tjänst.</p>
+<table>
+<thead>
+<tr>
+<th>Alternativ</th>
+<th>Effekter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-listen</code></td>
+<td>TCP för TLS kontroll och TLS-Relay, Som standard:47935</td>
+</tr>
+<tr>
+<td><code>-udp</code></td>
+<td>Standard är samma lokala adress och portnummer. <code>off</code> Deaktiverad UDP</td>
+</tr>
+<tr>
+<td><code>-cert</code>, <code>-key</code></td>
+<td>Offentlig certifikatkedja och matchande privat nyckel i separata PEM-filer</td>
+</tr>
+<tr>
+<td><code>-limit</code></td>
+<td>2 till 32 Deltagare, inklusive värdar, kan begränsas ytterligare av rummet</td>
+</tr>
+<tr>
+<td><code>-ttl</code></td>
+<td>1 Andra till 24 Timmar från rumsskapande, inklusive aktiva spel</td>
+</tr>
+</tbody>
+</table>
+<p>TCP och UDP vara tillgänglig på operatörens plats, förutsatt att båda används. Programvaran skapar inte brandväggsregler. För en annan TCP-Port nummer ungefär 443 Operatören måste tillhandahålla en fri, tillåten slutpunkt. Medlingen är inte en HTTP-tjänst. En vanlig webbproxy förstår inte de binära ramarna. En ren TCP-Mode tar ytterligare utgående anslutningar från spelarna. Det garanterar inte att restriktiva nätverk tillåter protokollet.</p>
+<h2>Operation och uppdatering</h2>
+<ol>
+<li>Använd ditt eget konto med certifikatkedja och nyckelläsarrättigheter. Begränsa nyckelfilen till det operativa sammanhanget. Distribuera endast offentligt CA-material till explicit konfigurerade testkunder.</li>
+<li>Kontrollera separat tillgängligheten av TCP och UDP genom verkligt oberoende förbindelser. Aktivera endast Relay innan du skapar eller går med, om den andra sidan inte får uppleva kandidater. Adresser som redan har avslöjats kan inte tas tillbaka.</li>
+<li>Övervaka runtime, minne och bandbredd av processen. De fasta gränserna och nyheterna är i <a href="KRVN-docs-Transport.md.html">Transport.md</a>. Stoppa meddelandet räknar med TCP Använd byte av båda riktningarna utan yttre TLS och kontroll byte.</li>
+<li>Informera användare innan underhåll och vänta på regelbunden slut om möjligt. Avsluta förgrundstjänsten med Strg+C eller nedan Linux med SIGTERM. Kärnan stänger lyssnare och sessioner, väntar på arbetarna. Det finns inget ihållande tillstånd av rymden.</li>
+<li>För en uppdatering, ersätt alltid start- och nätverkskärnan tillsammans. Läscertifikat Broker i början. Efter förnyelse, kontrollera värdnamnsverifieringen och en fullständig testinbjudan. För en återgång, starta den tidigare programversionen tillsammans med dess kärna. Efter varje omstart krävs nya rum och inbjudningar.</li>
+</ol>
+<p>Det lokala funktionstestet ersätter inte ett Internet-fälttest. Publicera inte loggar med åtkomstdata eller fullständiga inbjudningar. Hantera allmänheten DNS-Uppdrag, certifikatterm och externa slutpunkter själva.</p>
+</article>
+<a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a></main></body></html>

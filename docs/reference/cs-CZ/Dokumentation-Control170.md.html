@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="cs-CZ" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KR Developer Control Center 2.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=cs-CZ">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a><a href="../../index.html?lang=cs-CZ">Návod ke hře</a></nav>
+<select id="lang" aria-label="Jazyk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" selected>Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Čeština · Strojový překlad · <a href="../Dokumentation-Control170.md.html" lang="de">Deutsch</a></small><article><h1>KR Developer Control Center 2.0</h1>
+<p>Klepněte na možnost v hlavním menu <strong>ADMIN</strong>. Počkejte, až bude testovací kopie připravena. Klikněte na horní stranu <strong>F3 Monitor</strong> nebo tlaky <strong>F3</strong>. Ty předchozí 30 Nástroje a povelový režim zůstávají přístupné. Esc zavře monitor první, další Esc nechá zkušební kopii, když je vstup prázdný. Monitor neprovádí transakce.</p>
+<h2>Měřicí hodnoty</h2>
+<p>Vyberte si jezdce s myší nebo s Tab A pak obraz nahoru a dolů. Klikněte na jednu ze šesti dlaždic nebo vyberte ji s horní a spodní. V řádku detail je uvedena hodnota s vyšší přesností. Přímka ukazuje chybějící měření.</p>
+<table>
+<thead>
+<tr>
+<th>Jezdci</th>
+<th>Význam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Organismy</td>
+<td>Na levé a pravé straně, vyberte jeden z 100 Zaměstnanci. Monitor ukazuje kroky, puls, kyslík, zatížení, synapse, interakce, umístění a činnost.</td>
+</tr>
+<tr>
+<td>Vztahy</td>
+<td>Levá a pravá změní druhého zaměstnance. Pomoc a konflikty pocházejí z uloženého městského kroniku. Je čitelná pouze při zkoušce. Hodnota je dvakrát pomoc minus třikrát spor, omezený na −16 na +16. Kontakty A a B jsou celkové interakce příslušných zkušebních organismů.</td>
+</tr>
+<tr>
+<td>Zdroje</td>
+<td>snímková rychlost, pracovní rychlost Windows- Přehrávání v MiB, CPU podíl na celkové kapacitě, runtime a čas společnosti. Měření procesu vyžaduje dvě časová okna alespoň 750 ms.</td>
+</tr>
+<tr>
+<td>Síť</td>
+<td>Poslední měření probíhajícího online spojení ve stejné herní session s časovou indikací. RTT a Jitter ukazují maxima na místech, datových sadách a vynechání audio pakety jsou součty spojení. Samotná testovací kopie zůstává offline. Žádné adresy, klíče nebo rozhovory na exportu.</td>
+</tr>
+<tr>
+<td>Ekonomika</td>
+<td>Likvidita, dluhy, nedoplatky, tříděné množství, morálka a zásoby zkušebního výtisku.</td>
+</tr>
+</tbody>
+</table>
+<h2>Srovnání</h2>
+<ol>
+<li>Tisk <strong>F5</strong> nebo kliknutím <strong>Stav oznámení</strong>. Základna zůstane v paměti po dobu trvání zkušebního sezení.</li>
+<li>Zavřít monitor Esc. Vyberte si jiný zdroj kávy v Control Center. Znovu otevřete monitor.</li>
+<li>Rozdíl oproti výchozím hodnotám se jeví jako kdybych byl ( a ) ve srovnání s výchozím stavem. Čtyři neměnné historické hodnoty dvojice neukazují žádný rozdíl.</li>
+<li><strong>F6</strong> Psaní KR- Monitor - čas běží. csv do složky profilu. CSV obsahuje hlavičku a 30.318 měřicí vedení pro 100 organismy ; 4.950 Páry a tři další jezdci. Oddíl sloupce se počítá mimo tabulky 0. Osobní ID začíná na 1. Prázdná pole ukazují nedostupná data. Ještě jednou F5- Tlak přestaví základnu.</li>
+</ol>
+<p>Stávající příkaz <strong>Vývoz</strong> pro KR-Messwerte.csv, KR-Konzern.csv a KR-Protokoll.txt je také použitelné nezávisle na tom. zkoušky na  Labor/Control170.cpp Vyžadovat hru jako KR- Překladatelská jednotka, runtime DLL a prázdný testovací adresář.</p>
+</article>
+<a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a></main></body></html>

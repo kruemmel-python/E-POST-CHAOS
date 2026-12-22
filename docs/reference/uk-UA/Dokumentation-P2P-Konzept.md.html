@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="uk-UA" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Громадські номери без фіксованого гравця IP-адреса · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=uk-UA">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=uk-UA#d4">← Посібник розробника</a><a href="../../index.html?lang=uk-UA">Інструкція до гри</a></nav>
+<select id="lang" aria-label="Мова"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" selected>Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Українська · Машинний переклад · <a href="../Dokumentation-P2P-Konzept.md.html" lang="de">Deutsch</a></small><article><h1>Громадські номери без фіксованого гравця IP-адреса</h1>
+<p><strong>Оригінальний проект 2.1.0.</strong> Скаргати стан виконання та ліміти <a href="KRVN-docs-Verzeichnis.md.html">KRVN 2.0</a> і які <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/krvn_adapter/README.md">Інтеграція ігор</a>. верстка 2.0.0 використовується для приватних інтернет-залів <a href="KRVN-docs-Broker.md.html">KRVN-Broker</a>. Мистецтво <a href="https://github.com/kruemmel-python/E-POST-CHAOS/tree/f952f23/krvn_adapter">експериментальна галузь</a> обміни двох короткочасних кодів на гість через приватний канал. Ці коди містять адресні дані і не належать до переліку публічних номерів.</p>
+<h2>Що гравець див</h2>
+<ol>
+<li><strong>Онлайн → Громадська → Відкриття простору</strong>. Виберіть режим, мову, вільні місця, глядачі та додатковий пароль.</li>
+<li><strong>Пошук простору</strong>. Гості можуть скористатися перевагами, які є частиною, а також можливістю розміщення в готелі. Один клік залишає за собою місце. Хто хоче грати в приватній мережі, ділиться на короткий термін.</li>
+<li><strong>З&#x27;єднання</strong> Показує «Медіамед», «Прямо» або «Ново підключений». Ігри на громадському рівні стартують з захистом IP Relay. Прямі підключення вимагають згоди обох сторін, як і досвіду протилежної адреси. Ревізити, які знаходяться вгорі Relay.</li>
+<li>Одна людина веде моделювання. Немає необхідності вводити адресу цього комп&#x27;ютера. Якщо рядок вимкнено, то відповідний гравець забирає після підтвердження. Без загального підстави, багато паузи для відключення.</li>
+</ol>
+<h2>Технічні етапи</h2>
+<ul>
+<li>Кілька доступних інтермедіа DNS При стійких назвах сервісу. Адреси сервера можуть змінюватися. Зручності Broker залишатися настройованим. Без відома точка зустрічі або зовнішній обмін запрошеннями, іноземні клієнти не можуть надійно знайти один одного.</li>
+<li>Am Broker доповнювати помірний список номерів з короткими періодами зайнятості, перевірка версій, сплетіння та блокування функції. Ні IPs, коди підключення, облікові дані або приватні голоси в списку. Ауттентифікат і шифрування з&#x27;єднань. Вхід тільки з короткостроковим, одноразовим квиток на простір, роль та сеанс.</li>
+<li>Після виходу, проводимо кандидатський обмін прототипом через посередник. IPv6 і UDP-Пати після <a href="https://www.rfc-editor.org/rfc/rfc8445.html">Порядок ICE</a> Тестування. <a href="https://www.rfc-editor.org/rfc/rfc8489.html">STUN</a> допомагає визначити зовнішній вигляд. У разі обмеження NAT або заблоковані UDP В наявності KRVN- Використовуйте реле доріжки. <a href="https://www.rfc-editor.org/rfc/rfc8656.html">TURN</a> Це стандартна альтернатива. KRVN Не сервер TURN.</li>
+<li>Ведення існуючої зіркової структури для боротьби з і зворотним відліком. Перевірити нові шляхи при зміні адрес. Для зміни лінії, збереження статусу гри і підтверджених вводів, присвоєння унікального номеру сеансу і розпізнавання девіаційних станів. Голосовий чат і телеглядачі окремо обмежуються.</li>
+</ul>
+<h2>Приймання до виходу</h2>
+<p>Тест з незалежними з&#x27;єднаннями та реальними терміналами. Кожен з наступних IPv4, IPv6, домашній маршрутизатор, мобільний телефон з CGNAT, UDP-Замок, зміна WLAN, вимкнено посередництво та кришка розірвання господарів. Час вимірювання, прямий розрахунок, обсяг даних та надійність окремо. Im Relay-Для того, щоб не допуститися, щоб зв&#x27;язатися з нами, навіть через сигналізацію. Випробувано на запрошення, дублікати вступає і заблокованих користувачів відхилити. Після зміни лінії всі залишилися клієнти повинні підтвердити однаковий рахунок.</p>
+</article>
+<a href="../../developer.html?lang=uk-UA#d4">← Посібник розробника</a></main></body></html>

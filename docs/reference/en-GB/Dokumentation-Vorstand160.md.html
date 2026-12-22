@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-GB" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Joint management · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=en-GB">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=en-GB#d4">← Developer guide</a><a href="../../index.html?lang=en-GB">Game guide</a></nav>
+<select id="lang" aria-label="Language"><option value="de-DE" >Deutsch</option><option value="en-GB" selected>English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>English (UK) · Machine translation · <a href="../Dokumentation-Vorstand160.md.html" lang="de">Deutsch</a></small><article><h1>Joint management</h1>
+<p>Opening in E-POST CHAOS the Group headquarters, start under scenarios <strong>Joint management</strong> And leave the headquarters open. The company runs on the game calculator. Other people work with you through the browser. Everyone sees everyone 19 transferred areas. For an independent company with its own server, there is <a href="Dokumentation-Wirtschaft170.md.html">Continuous operation</a>.</p>
+<h2>Try locally</h2>
+<p>Start in the project folder Python from 3.10 the service. The argument is the folder of the active score in which the game files the <code>Vorstand.txt</code> produced.</p>
+<pre><code class="language-powershell">py -3 Online/Vorstand.py &quot;C:\Spiele\Mein Profil&quot;
+</code></pre>
+<p>Open <a href="http://127.0.0.1:8160/">the Board</a> Enter one of the nine keys issued at launch. Multiple roles can work in separate tabs. The service generates new keys every time it restarts.</p>
+<table>
+<thead>
+<tr>
+<th>Key keys</th>
+<th>Changeable areas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Management</td>
+<td>All shared areas</td>
+</tr>
+<tr>
+<td>Finance</td>
+<td>Finance, investments, locations, competition, future fund, world market</td>
+</tr>
+<tr>
+<td>IT</td>
+<td>KR Research Labs</td>
+</tr>
+<tr>
+<td>Research</td>
+<td>research and KR Research Labs</td>
+</tr>
+<tr>
+<td>Logistics</td>
+<td>Contracts, fleet, locations</td>
+</tr>
+<tr>
+<td>Sport</td>
+<td>Company sport</td>
+</tr>
+<tr>
+<td>Works Council</td>
+<td>Works Council</td>
+</tr>
+<tr>
+<td>Production</td>
+<td>Contracts, fleet, research, coffee</td>
+</tr>
+<tr>
+<td>Staff</td>
+<td>Staff, private life, works council</td>
+</tr>
+</tbody>
+</table>
+<p>Select the area at the top and confirm an action with the arrow keys on the screen. Their meaning corresponds to left and right in the game. The display updates every three seconds. The game checks the order with the then current data and the available money. Check the result before making the next decision. Speak to the selected person when changing. The service does not skip waiting orders. If the game view has been over 20 If the service fails seconds, it will not accept new orders.</p>
+<h2>In the private network</h2>
+<p>Use a valid for the hostname TLS-Certificate and the associated private key. Replace the example address with the LAN address of the game computer.</p>
+<pre><code class="language-powershell">py -3 Online/Vorstand.py &quot;C:\Spiele\Mein Profil&quot; --host 192.168.1.25 --port 8160 --cert zertifikat.pem --key schluessel.pem
+</code></pre>
+<p>Players open the browser HTTPS Address with the appropriate hostname and port. Only pass on the respective reel key via a protected channel. The service is intended for a private round in the trusted LAN or VPN. Finish him with Strg+C. The game saves the company as usual.</p>
+</article>
+<a href="../../developer.html?lang=en-GB#d4">← Developer guide</a></main></body></html>

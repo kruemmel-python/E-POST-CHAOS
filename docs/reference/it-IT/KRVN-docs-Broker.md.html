@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="it-IT" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O KRVN-Broker operazione · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=it-IT">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=it-IT#d4">← Guida allo sviluppo</a><a href="../../index.html?lang=it-IT">Manuale di gioco</a></nav>
+<select id="lang" aria-label="Lingua"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" selected>Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Italiano · Traduzione automatica · <a href="../KRVN-docs-Broker.md.html" lang="de">Deutsch</a></small><article><h1>O KRVN-Broker operazione</h1>
+<p>L&#x27;operatore ha bisogno di un proprio, indirizzo accessibile e di un certificato valido con l&#x27;appropriato DNS-Nomi o l&#x27;IP appropriato nel Nome alternativo del soggetto. Il servizio funziona nel contesto dell&#x27;utente. Il KR L&#x27;applicazione e il core di rete appartengono alla stessa directory. Nessuna chiave privata appartiene al pacchetto del programma.</p>
+<h2>Inizia</h2>
+<p>Su Windows sono <code>KrvnBroker.exe</code> e <code>KrvnBrokerCore.dll</code> insieme. Per un test locale con certificato di prova preparato per 127.0.0.1 e CA familiare separatamente:</p>
+<pre><code class="language-powershell">.\KrvnBroker.exe -listen 127.0.0.1:47935 -cert .\cert.pem -key .\key.pem -limit 8 -ttl 2h
+</code></pre>
+<p>Su Linux sono inclusi <code>KrvnBroker</code> e <code>libkrvnbroker.so</code> insieme. Questo esempio lega tutti IPv4 interfacce. Richiede il proprio certificato e un servizio autorizzato dall&#x27;operatore.</p>
+<pre><code class="language-sh">./KrvnBroker -listen 0.0.0.0:47935 -udp 0.0.0.0:47935 -cert /etc/krvn/fullchain.pem -key /etc/krvn/privkey.pem -limit 32 -ttl 2h
+</code></pre>
+<p>Un inizio di successo riporta gli indirizzi realmente legati con READY. Quando è collegato alla porta 0 Assegna al sistema operativo una porta libera. Come indirizzo di broker nel cliente, utilizzare sempre il nome specifico certificato con il applicabile TCP- Porto. Una carta selvaggia come 0.0.0.0 Non è un invito. Una nuova installazione non avvia automaticamente un servizio pubblico.</p>
+<table>
+<thead>
+<tr>
+<th>Opzione</th>
+<th>Effetti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-listen</code></td>
+<td>TCP per TLS controllo e TLS-Relay, per impostazione predefinita:47935</td>
+</tr>
+<tr>
+<td><code>-udp</code></td>
+<td>Standard è lo stesso indirizzo e numero di porta locale. <code>off</code> Disattivato UDP</td>
+</tr>
+<tr>
+<td><code>-cert</code>, <code>-key</code></td>
+<td>Catena di certificato pubblico e chiave privata corrispondente in file PEM separati</td>
+</tr>
+<tr>
+<td><code>-limit</code></td>
+<td>2 a 32 I partecipanti, inclusi gli host, possono essere ulteriormente limitati dalla camera</td>
+</tr>
+<tr>
+<td><code>-ttl</code></td>
+<td>1 2, del regolamento (CEE) n 24 Ore dalla creazione di stanza, compresi i giochi attivi</td>
+</tr>
+</tbody>
+</table>
+<p>TCP e UDP essere accessibile presso la posizione dell&#x27;operatore, a condizione che entrambi siano utilizzati. Il software non crea regole firewall. Per un altro TCP- Numero di porto approssimativamente 443 l&#x27;operatore deve fornire un punto di fine accesso libero e consentito. La mediazione non è un servizio HTTP. Un proxy web ordinario non comprende i frame binari. Un puro TCP-Mode prende ulteriori connessioni in uscita dai giocatori. Non garantisce che le reti restrittive consentano il protocollo.</p>
+<h2>Operazione e aggiornamento</h2>
+<ol>
+<li>Utilizzare il proprio account con catena di certificati e diritti di lettura chiave. Limitare il file chiave al contesto operativo. Distribuire solo materiale CA pubblico per client di test configurati esplicitamente.</li>
+<li>Controllare separatamente l&#x27;accessibilità di TCP e UDP attraverso connessioni veramente indipendenti. Attivare solo Relay prima di creare o unirsi, se l&#x27;altra parte non è permesso di sperimentare i candidati. Gli indirizzi che sono già stati rivelati non possono essere rispediti.</li>
+<li>Monitorare i tempi di esecuzione, la memoria e la larghezza di banda del processo. I confini fissi e le notizie sono in <a href="KRVN-docs-Transport.md.html">Transport.md</a>. Il messaggio di arresto conta i mediati TCP-Utilizzare byte di entrambe le direzioni senza esterno TLS- e controlla i byte.</li>
+<li>Informare gli utenti prima della manutenzione e attendere la fine regolare del gioco, se possibile. Terminare il servizio di primo piano con Strg+C o sotto Linux con SIGTERM. Il nucleo chiude gli ascoltatori e le sessioni, in attesa dei lavoratori. Non c&#x27;è stato di spazio persistente.</li>
+<li>Per un aggiornamento, sostituire sempre l&#x27;avviamento e il core di rete insieme. Certificati di lettura Broker all&#x27;inizio. Dopo il rinnovo, controlla la verifica del nome host e un invito completo di prova. Per un rollback, avviare la versione precedente del programma insieme al suo core. Dopo ogni riavvio, sono necessarie nuove camere e inviti.</li>
+</ol>
+<p>Il test di funzione locale non sostituisce un test sul campo Internet. Non pubblicare log con i dati di accesso o gli inviti completi. Gestire il pubblico DNS- Assegnazione, termine di certificazione e endpoint esterni.</p>
+</article>
+<a href="../../developer.html?lang=it-IT#d4">← Guida allo sviluppo</a></main></body></html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teste de aceitação de E-POST CHAOS 1.2.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=pt-BR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=pt-BR#d4">← Guia de desenvolvimento</a><a href="../../index.html?lang=pt-BR">Manual do jogo</a></nav>
+<select id="lang" aria-label="Idioma"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" selected>Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Português (Brasil) · Tradução automática · <a href="../Dokumentation-Abnahme120.md.html" lang="de">Deutsch</a></small><article><p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/README.md">De volta ao projeto</a> · <a href="Labor-README.md.html">-Suite de teste</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse120">Dados de medição</a></p>
+<h1>Teste de aceitação de E-POST CHAOS 1.2.0</h1>
+<p>Am 19. Dezembro 2026 &quot;Continue&quot; Windows x64 com o KR Compiler IDE 4.3.2, SDL3 e os módulos nativos de jogo testados. A corrida de quatro horas foi omitida a pedido. Todos os testes usaram seus próprios diretórios e perfis de teste.</p>
+<h2>Testes técnicos</h2>
+<table>
+<thead>
+<tr>
+<th>Área</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KR- Construir</td>
+<td>514 Exames bem sucedidos na final Windows-Construir. Os Separados C++20- Teste de sintaxe com <code>-Wall -Wextra -Werror</code> - Também havia.</td>
+</tr>
+<tr>
+<td>Perfis, controles e repetição</td>
+<td>192 Testes positivos com o 0.9.0 Perfil de teste, incluindo 60 Música, AVI, quadro único e apresentação ultra-larga. 140 Testes bem sucedidos com 1.0.0-Dados.</td>
+</tr>
+<tr>
+<td><a href="Dokumentation-Studio120.md.html">Estúdio</a></td>
+<td>735 Testando com os arquivos de teste 1.1.0. Incluindo as mais altas novas identidades, cópia de segurança, dados alterados, níveis de talento, seis níveis, exportação e reimportação, um retorno descartado, 20 Uma temporada de oitos e uma temporada 127 Jogos.</td>
+</tr>
+<tr>
+<td><a href="Dokumentation-Modi120.md.html">Campanhas e modos</a></td>
+<td>25 Capítulo com mudança de elenco. 516 critérios, 48 ações direcionadas; e 393 Testando a nova superfície. Os programas de superfície anteriores estavam com 522 e 238 Testes. O 615 Combinações de 15 Novos modos com todos 41 Arenas chegou a um acordo válido.</td>
+</tr>
+<tr>
+<td>Arena e evento</td>
+<td>41 × 150 combinações, 3.298.792 Chamadas, sem erros.</td>
+</tr>
+<tr>
+<td>Caos com objetos</td>
+<td>92.496 Duels e uma repetição de byte. 1.128 pares, cada um em ambas as sequências de assentos por arena, câmbio 15 Estágios de IA girando. 46.267 Vence no P1, 46.153 em P2 e 76 Desenhei. Mediana 1.804 Frames. Todos 150 Tipos de eventos ocorreram.</td>
+</tr>
+<tr>
+<td><a href="Dokumentation-Figuren120.md.html">- Imaginei</a></td>
+<td>2.509 Testes estendidos, duas fileiras de cada um 1.336 Testes; 375 Testes de estratificação; 1.660 exames de estúdio; e 960 representações visualmente diferentes.</td>
+</tr>
+<tr>
+<td><a href="Dokumentation-Netzabnahme120.md.html">Rede e linguagem</a></td>
+<td>Quatro e oito quartos, aquisição após desconexão, substituição de IA, acompanhamento, quatro locais de anúncio e 48 Cenas de repetição mais antigas. Além disso 11.975 Imagens de jogos geradas nativamente e tudo mais 150 Identidades de eventos verificadas separadamente.</td>
+</tr>
+<tr>
+<td>Servidores</td>
+<td>Os núcleos de servidor corrigidos para Windows e Linux Sob a WSL, eles estavam cada um 44 Modos; 41 Estágios; TLS- Resumir, posição mundial, árvore de torneios e classificação da temporada testada. Os oito campos de batalha simultâneos são executados em um PC jogador.</td>
+</tr>
+</tbody>
+</table>
+<h2>Comportamento de IA</h2>
+<p>O <a href="Dokumentation-Figuren120.md.html">Teste de equilíbrio</a> Deve incluir 203.040 Relações duplas terminadas 48 - E o que você acha? 15 Nível de IA, e 7.200 Comparações diretas entre Rita e Torsten. Todos eles estavam dentro do prazo. 360 Batchs re-simulados com resultados alterados comparados com a corrida preliminar eram reprodutíveis.</p>
+<p>Rita Vencer 3.586 - Muito. Torsten 3.581. 33 Eles terminaram em um empate. Nesta série de medidas, nenhuma desvantagem geral para Rita Prova. O estagiário tem Rita Uma vantagem estatisticamente reconhecível. As proporções totais de todos os rolos variam de 42,36 % para Sabine para 57,94 % para Marcel. O maior espaço sobre os passos individuais mostra Alex com 28,55 % em estagiários e 64,89 Na lenda. Estes resultados descrevem a IA sob as condições especificadas. Eles dizem pouco sobre como as pessoas usam os personagens.</p>
+<h2>Taxa de tempo</h2>
+<p>Três séries de medição, cada uma das quais 2.160 Fotos das quais 780 sem carga de voz, 780 com carga de voz e 600 em repetição. VSync 1 Ele permaneceu ativo até a última foto. Tempo ativo inclui simulação, desenho e apresentação. A distância completa contém entradas adicionais e esperando pelo horário programado.</p>
+<table>
+<thead>
+<tr>
+<th>Valor da medição</th>
+<th style="text-align:right">Pista 1</th>
+<th style="text-align:right">Pista 2</th>
+<th style="text-align:right">Pista 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tempo ativo P99 Em ms</td>
+<td style="text-align:right">12,498</td>
+<td style="text-align:right">9,570</td>
+<td style="text-align:right">11,126</td>
+</tr>
+<tr>
+<td>Tempo máximo de atividade em Ms</td>
+<td style="text-align:right">23,047</td>
+<td style="text-align:right">16,886</td>
+<td style="text-align:right">17,177</td>
+</tr>
+<tr>
+<td>Horas de atividade acabadas 1000/60 - Sra</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>Espaço total de imagens P99 Em ms</td>
+<td style="text-align:right">19,902</td>
+<td style="text-align:right">17,112</td>
+<td style="text-align:right">18,021</td>
+</tr>
+<tr>
+<td>Retorna por segundo</td>
+<td style="text-align:right">59,957</td>
+<td style="text-align:right">60,009</td>
+<td style="text-align:right">60,003</td>
+</tr>
+</tbody>
+</table>
+<p>É mesmo 99. Percentil de tempo ativo estava abaixo do 16,67 Sra. Sete de 6.480 Imagens únicas cruzaram o limiar. O banco de testes mede a chamada do software e não pode confirmar a latência real no monitor. Para as medições, o programa prático foi executado do projeto fonte com uma janela escondida. Durante as medições, mais trabalhos locais foram ativos.</p>
+<h2>Erros e verificações</h2>
+<ul>
+<li>Cinco duelos de IA no palco 34 e 36 O prazo foi atingido. Proteção menor em vez de curas repetidas e reabastecimento mais raro eliminaram esses casos. A comparação completa foi realizada novamente após os últimos ajustes de combate.</li>
+<li>O pacote Pong terminou em primeiro lugar 41 Arenas estão indecisas. Após a correção da IA, houve um acompanhamento direcionado 38 Decisões. No turno noturno zumbi, depois de eliminar os adversários, AI alcançou o reavivamento no tempo. Os testes de modo antigo foram re-run.</li>
+<li>O hospedeiro substituto informou o lugar errado após uma mudança. Ambos os tamanhos de sala foram gravados após reparo com processos de jogo em curso e TCP- Cancelamento verificado.</li>
+<li>O primeiro teste da escola mestra imediatamente esperava a energia do ramo totalmente desenvolvido. O banco de testes agora verifica o primeiro ponto com cinco e a extensão completa com 50 Unidades separadamente.</li>
+<li>No primeiro pacote, a faixa de comparação era mais antiga que a última mudança para as entradas de combate. O banco de testes foi reconstruído a partir das fontes do jogo e a série completa de duelos se repetiu. A faixa independente tem SHA-256 <code>7f9ca68ab1aee2f8858a4e788fd1ee802d935f2afcd65271d29d9200599228d5</code>.</li>
+</ul>
+<h2>Limites de teste</h2>
+<p>O teste de voz usa sinais sintéticos e dispositivos virtuais. A configuração da rede era local, incluindo os perfis de latência simulados. Em caso de.. 150 RTT e carga de voz P95 no primeiro experimento 226,21 Ms e no teste adicional 154,01 Sra. Ambos os resultados estão contidos nos dados de medição. Não havia jogo externo na internet, não havia aceitação acústica com fones de ouvido reais e sem verificação física do controle. Os textos ingleses foram traduzidos por máquina e parcialmente revisados editorialmente. No caso de textos compostos, fragmentos alemães podem permanecer.</p>
+<h2>Teste de aceitação do Windows Pacotes</h2>
+<p>O ZIP deve conter 33 Arquivos comparados individualmente com o diretório de saída. Os testes incluíam instalação repetida em uma pasta de usuário separada, o modo de verificação da janela de instalação e desinstalação com um arquivo deliberadamente modificado e seu próprio documento de teste. Ambos foram preservados. O link interativo no Menu de Início real foi omitido.</p>
+<p>No diretório descompactado, eles correram 514 Jogue exames, comece a janela, quebre, retorne e saia regularmente com um no Windows Diretórios de sistema restritos. O teste da rede, incluindo mudanças em curso com quatro e oito lugares, também passou. O 240 Respostas do TLS Testes e simulação de byte foram testados.</p>
+<table>
+<thead>
+<tr>
+<th>Arquivo</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EPostChaos-1.2.0-Windows-x64.zip</code></td>
+<td><code>30062dcde95988264d76a2e44930f1f3cf635df938892f17065389a7a8bf688f</code></td>
+</tr>
+<tr>
+<td><code>Spielanleitung.pdf</code></td>
+<td><code>a1e1981f16c42f096b62f9290d9e7b530a841e250cd8f3bbb8761d8ed7872c67</code></td>
+</tr>
+<tr>
+<td><code>EPostChaos.exe</code></td>
+<td><code>6b3b44f560ec788e87fcf379c708ebb1d4136741668059274ef85b0def3a442c</code></td>
+</tr>
+</tbody>
+</table>
+</article>
+<a href="../../developer.html?lang=pt-BR#d4">← Guia de desenvolvimento</a></main></body></html>

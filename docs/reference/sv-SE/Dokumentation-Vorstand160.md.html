@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="sv-SE" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gemensam förvaltning · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=sv-SE">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a><a href="../../index.html?lang=sv-SE">Spelhandbok</a></nav>
+<select id="lang" aria-label="Språk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" selected>Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Svenska · Maskinöversättning · <a href="../Dokumentation-Vorstand160.md.html" lang="de">Deutsch</a></small><article><h1>Gemensam förvaltning</h1>
+<p>Öppna in E-POST CHAOS Koncernens huvudkontor, starta under scenarier <strong>Gemensam förvaltning</strong> Och lämna högkvarteret öppet. Företaget körs på spelkalkylatorn. Andra människor arbetar med dig via webbläsaren. Alla ser alla 19 överförda områden. För ett oberoende företag med egen server finns det <a href="Dokumentation-Wirtschaft170.md.html">Kontinuerlig drift</a>.</p>
+<h2>Prova lokalt</h2>
+<p>Börja i projektmappen Python från 3.10 Tjänsten. Argumentet är mappen för den aktiva poäng där spelet filer filer <code>Vorstand.txt</code> produceras.</p>
+<pre><code class="language-powershell">py -3 Online/Vorstand.py &quot;C:\Spiele\Mein Profil&quot;
+</code></pre>
+<p>Öppet Öppet <a href="http://127.0.0.1:8160/">Styrelsen</a> Ange en av de nio nycklarna som utfärdats vid lanseringen. Flera roller kan fungera i separata flikar. Tjänsten genererar nya nycklar varje gång den startar om.</p>
+<table>
+<thead>
+<tr>
+<th>Nyckelnycklar</th>
+<th>Föränderliga områden</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Management Management</td>
+<td>Alla gemensamma områden</td>
+</tr>
+<tr>
+<td>Finansiering</td>
+<td>Finans, investeringar, platser, konkurrens, framtida fond, världsmarknad</td>
+</tr>
+<tr>
+<td>IT</td>
+<td>KR Research Labs</td>
+</tr>
+<tr>
+<td>Forskning</td>
+<td>forskning och KR Research Labs</td>
+</tr>
+<tr>
+<td>Logistik</td>
+<td>Kontrakt, flotta, platser</td>
+</tr>
+<tr>
+<td>Sport Sport</td>
+<td>Företag Sport</td>
+</tr>
+<tr>
+<td>Arbetsrådet</td>
+<td>Arbetsrådet</td>
+</tr>
+<tr>
+<td>Produktion</td>
+<td>Kontrakt, flotta, forskning, kaffe</td>
+</tr>
+<tr>
+<td>Personal</td>
+<td>Personal, privatliv, arbete råd</td>
+</tr>
+</tbody>
+</table>
+<p>Välj området högst upp och bekräfta en åtgärd med piltangenterna på skärmen. Deras betydelse motsvarar vänster och höger i spelet. Displayen uppdateras var tredje sekund. Spelet kontrollerar ordern med de då aktuella uppgifterna och tillgängliga pengar. Kontrollera resultatet innan du fattar nästa beslut. Tala med den valda personen när du ändrar. Tjänsten hoppar inte över vänteorder. Om spelvyn har varit över 20 Om tjänsten misslyckas sekunder, kommer den inte att acceptera nya beställningar.</p>
+<h2>I det privata nätverket</h2>
+<p>Använd ett giltigt för värdnamnet TLS-Certifikat och tillhörande privat nyckel. Byt ut exemplet adress med LAN-adressen till speldatorn.</p>
+<pre><code class="language-powershell">py -3 Online/Vorstand.py &quot;C:\Spiele\Mein Profil&quot; --host 192.168.1.25 --port 8160 --cert zertifikat.pem --key schluessel.pem
+</code></pre>
+<p>Spelare öppnar webbläsaren HTTPS Adress med lämplig värdnamn och hamn. Gå bara vidare på respektive hjulnyckel via en skyddad kanal. Tjänsten är avsedd för en privat runda i den betrodda LAN eller VPN. Avsluta honom med Strg+C. Spelet sparar företaget som vanligt.</p>
+</article>
+<a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a></main></body></html>

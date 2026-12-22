@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>部署一名公共经纪人 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=zh-CN">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a><a href="../../index.html?lang=zh-CN">游戏指南</a></nav>
+<select id="lang" aria-label="语言"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" selected>简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>简体中文 · 机器翻译 · <a href="../KRVN-docs-Betrieb210.md.html" lang="de">Deutsch</a></small><article><h1>部署一名公共经纪人</h1>
+<p>选择一个具有自身域名和有效证书链的服务器。 更新 DNS- 地址变更的输入。 服务与游戏不需要玩家固定地址. 直接连接显示相应对应方的地址. Relay 预设还剩.</p>
+<h2>启动服务器</h2>
+<p>打开 Linux 带有系统版本 247 已经 KrvnBroker 财务报告和已审计财务报表 libkrvnbroker.so 数字 /opt/krvn. 设定执行权限 Broker. 地点 fullchain.pem 财务报告和已审计财务报表 privkey.pem 数字 /etc/krvn 阅读权有限。 所附资料 krvn.service 使用动态服务账户,并通过系统化的证书读取证书。 复制单元到 /etc/systemd/system,装入 systemctl daemon-reload 新建并开始 systemctl enable --now krvn.service. 检查日记ctl -u krvn.service 财务报告和已审计财务报表 READY. 在维护窗口中更新证书后重新启动服务 。 运行室在重启中丢失.</p>
+<p>打开 Windows 开始 KrvnBroker.ex 列表中的 KrvnBrokerCore.dll 参数来源 Broker. . . 在操作员位置输入 TCP 财务报告和已审计财务报表 UDP 47935 免费服务,如果提供。 如果被封锁了 UDP 现为 TCP- 已经可以传送了 使用外部测试端口检查访问权限.</p>
+<h2>以预设列表分发游戏</h2>
+<p>开始 Spielpaket.ps1 内 PowerShell 7 带有未拆开的游戏副本和列表的游戏文件夹 DNS 名与口. 每个地址的脚本检查 TLS- 连接和证书名称。 它不检查操作者或操作者的所有权 KRVN- 游戏协议。 以测试运行方式对对应方进行单独验证 。 现有列表没有覆盖 。 游戏副本是之后 KRVN-Broker.txt. 不共享私钥或测试证书 。 F5 然后P就足够进入会议室名单了。 Tab 换个名单 玩家配置中自有条目具有优先级.</p>
+<h2>限制</h2>
+<p>第三方服务没有自动发布。 一个无法接触的中介无法通过新的房间列表来接管另一个中介正在进行的游戏. 公共名称可以自由选择。 对于机密游戏,使用一个带有额外密码的私人房间,并单独使用保密方式共享短码.</p>
+</article>
+<a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a></main></body></html>

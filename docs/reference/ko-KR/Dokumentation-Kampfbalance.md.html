@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ko-KR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전투 균형 · 5 명의 아웃렛에 대한 표적 테스트 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ko-KR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ko-KR#d4">← 개발자 안내서</a><a href="../../index.html?lang=ko-KR">게임 가이드</a></nav>
+<select id="lang" aria-label="언어"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" selected>한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>한국어 · 기계 번역 · <a href="../Dokumentation-Kampfbalance.md.html" lang="de">Deutsch</a></small><article><h1>전투 균형 · 5 명의 아웃렛에 대한 표적 테스트</h1>
+<h2>보정 전에 기존 데이터</h2>
+<p>이전 샘플 198 두 쌍 당 단계에 그림 당 뒤꿈치 배달 120 Lothar의 승리, 119 의 의 의 Sandra Scanner, 115 의 의 의 Stefan, 83 의 의 의 Kerstin 의 의 82 의 의 의 Uwe. 이미 이전의이 순서 전체 측정 전에 시작 1.6.0 핵심특성 Sandra 의 의 Stefan 더 적은. 더 풀 시리즈가이 주문에 시작되지 않았습니다.</p>
+<p>H:/의 평가EPC160/BalanceFull/Result, 파일 Figuren.csv 의 의 Figuren_Arenen.csv. 의 모든 4.950 쌍, 100 무대, 좌석의 두 순서, 쌍 당 10 시작 값. 클래식, AI 지수 1, 세 가지 삶, 물체와 챠오 활성. 오래된 바이너리는 SHA-가256 <code>937e3deadf2936b842b323e8a8e0fd11805a4967105b2aa32864966399519f2b</code>. 으로 9.900.000 Duels 종료 5.285 시간과 제한에 그리기. 샘플의 샘플은 그 결과 1.000 Duels는 모든 값에 동일합니다 58 열. 그림 당 흐르는 198.000 그림과 단계 당 하나, 굴곡 1.980. 포인트 할당량은 반으로 승리를 계산합니다.</p>
+<table>
+<thead>
+<tr>
+<th>FIG</th>
+<th style="text-align:right">의 의 의 의</th>
+<th style="text-align:right">포인트 비율</th>
+<th style="text-align:right">의원</th>
+<th style="text-align:right">겨울방학</th>
+<th style="text-align:right">Antigravity 실험실</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lothar Lagerbestand</td>
+<td style="text-align:right">112.394</td>
+<td style="text-align:right">56,79 %</td>
+<td style="text-align:right">53,21 %</td>
+<td style="text-align:right">58,61 %</td>
+<td style="text-align:right">58,79 %</td>
+</tr>
+<tr>
+<td>Sandra Scanner</td>
+<td style="text-align:right">102.057</td>
+<td style="text-align:right">51,57 %</td>
+<td style="text-align:right">53,28 %</td>
+<td style="text-align:right">52,58 %</td>
+<td style="text-align:right">50,83 %</td>
+</tr>
+<tr>
+<td>Stefan</td>
+<td style="text-align:right">97.237</td>
+<td style="text-align:right">49,14 %</td>
+<td style="text-align:right">47,63 %</td>
+<td style="text-align:right">60,20 %</td>
+<td style="text-align:right">52,12 %</td>
+</tr>
+<tr>
+<td>Kerstin</td>
+<td style="text-align:right">88.427</td>
+<td style="text-align:right">44,69 %</td>
+<td style="text-align:right">46,39 %</td>
+<td style="text-align:right">35,35 %</td>
+<td style="text-align:right">36,99 %</td>
+</tr>
+<tr>
+<td>Uwe</td>
+<td style="text-align:right">96.254</td>
+<td style="text-align:right">48,64 %</td>
+<td style="text-align:right">48,01 %</td>
+<td style="text-align:right">52,02 %</td>
+<td style="text-align:right">51,14 %</td>
+</tr>
+</tbody>
+</table>
+<p>Stefan 겨울 공에 특히 눈에 띄는 것입니다. Kerstin 모든 단계에 있습니다 50 %, 그 전부에 Lothar. 심지어 확률 시작 값 그룹은 두 가지 숫자의 방향을 확인합니다. 이 AI와 이러한 규칙에 차이를 나타냅니다. 인간들 사이에서 게임의 경우, 데이터는 직접 견적을 제공하지 않습니다.</p>
+<h2>제어된 크로스 샘플</h2>
+<p>기존의 프로젝트 변형 C++20-검색 경로에 있는 엑소시픽 컴파일러. 파일에는 그래픽 인터페이스 또는 사용자 프로파일없이 전투 커널의 독립 테스트가 포함되어 있습니다.</p>
+<pre><code class="language-powershell">g++.exe -std=c++20 -Wall -Wextra -Werror -I. Labor/Kampfbalance.cpp -o H:/EPC160/BalKurz.exe
+H:/EPC160/BalKurz.exe
+H:/EPC160/BalKurz.exe lothar
+</code></pre>
+<p>선택적 파라미터 lothar는 타겟 검증을 제한합니다. 각 그림에서 유래 72 6명의 상대의 두개 ()Klaus, Torsten, Rita, Manfred, Bernd, Erika), 위에 언급된 3개의 단계, 정연한의 2개의 순서 및씨 21 의 의 913. 클래식, 세 생명, AI 지수 1, 물체, 카로스 및 위험 없이. 다음 표는 범위 보정의 앞에 측정된 값을 포함합니다. 작은 선택은 기계의 사용을 설명합니다. 전체 순위에 적합하지 않습니다.</p>
+<table>
+<thead>
+<tr>
+<th>FIG</th>
+<th style="text-align:right">승리 / 72</th>
+<th style="text-align:right">특별 출시</th>
+<th style="text-align:right">어떤 역할 공격</th>
+<th style="text-align:right">특별 한 조회</th>
+<th style="text-align:right">구조/attempts 후에 착륙</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>팟캐스트</td>
+<td style="text-align:right">41</td>
+<td style="text-align:right">284</td>
+<td style="text-align:right">254</td>
+<td style="text-align:right">208</td>
+<td style="text-align:right">75 / 135</td>
+</tr>
+<tr>
+<td>Sandra Scanner</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">308</td>
+<td style="text-align:right">273</td>
+<td style="text-align:right">205</td>
+<td style="text-align:right">88 / 147</td>
+</tr>
+<tr>
+<td>Stefan</td>
+<td style="text-align:right">43</td>
+<td style="text-align:right">282</td>
+<td style="text-align:right">239</td>
+<td style="text-align:right">156</td>
+<td style="text-align:right">75 / 136</td>
+</tr>
+<tr>
+<td>Kerstin</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">301</td>
+<td style="text-align:right">266</td>
+<td style="text-align:right">278</td>
+<td style="text-align:right">89 / 176</td>
+</tr>
+<tr>
+<td>Uwe</td>
+<td style="text-align:right">31</td>
+<td style="text-align:right">216</td>
+<td style="text-align:right">180</td>
+<td style="text-align:right">140</td>
+<td style="text-align:right">61 / 120</td>
+</tr>
+</tbody>
+</table>
+<p>특수 시작 및 변종을 포함한 기술 클래스의 카운트 이벤트. 롤러 공격은 각각 시작 상태에 검출됩니다. 시작 당 다수 접촉은 가능합니다. 다음 실패 전에 후속 착륙에 대한 구조 수. 모든 5 개의 릴은 x의 동일한 반환을 가지고 = 108, y = 569 특별하고 합법적으로 관리. Uwe의 더 짧은 범위와 느린 운동은 더 높은 무게에 의해 동반됩니다. 그는 작은 샘플에 몇 가지 특별한 출시를 가지고 있지만 일반적인 구조 기계 성공적으로 사용할 수 있습니다.</p>
+<table>
+<thead>
+<tr>
+<th>FIG</th>
+<th style="text-align:right">무게</th>
+<th style="text-align:right">의 의</th>
+<th style="text-align:right">충격 범위</th>
+<th style="text-align:right">회복 치기/특별</th>
+<th style="text-align:right">충격 힘</th>
+<th style="text-align:right">거리에서 중립적 인 특별한로 인해 스트레스 50</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>팟캐스트</td>
+<td style="text-align:right">101</td>
+<td style="text-align:right">345</td>
+<td style="text-align:right">98</td>
+<td style="text-align:right">22 / 64</td>
+<td style="text-align:right">102</td>
+<td style="text-align:right">15</td>
+</tr>
+<tr>
+<td>Sandra Scanner</td>
+<td style="text-align:right">99</td>
+<td style="text-align:right">357</td>
+<td style="text-align:right">98</td>
+<td style="text-align:right">21 / 52</td>
+<td style="text-align:right">105</td>
+<td style="text-align:right">13</td>
+</tr>
+<tr>
+<td>Stefan</td>
+<td style="text-align:right">103</td>
+<td style="text-align:right">310</td>
+<td style="text-align:right">98</td>
+<td style="text-align:right">23 / 52</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">15</td>
+</tr>
+<tr>
+<td>Kerstin</td>
+<td style="text-align:right">98</td>
+<td style="text-align:right">375</td>
+<td style="text-align:right">99</td>
+<td style="text-align:right">21 / 52</td>
+<td style="text-align:right">106</td>
+<td style="text-align:right">22</td>
+</tr>
+<tr>
+<td>Uwe</td>
+<td style="text-align:right">108</td>
+<td style="text-align:right">287</td>
+<td style="text-align:right">88</td>
+<td style="text-align:right">25 / 52</td>
+<td style="text-align:right">103</td>
+<td style="text-align:right">15</td>
+</tr>
+</tbody>
+</table>
+<h3>비행 및 범위</h3>
+<p>의 의 의 Klaus 입력 없이, 시작 x = 320 플러스 테스트 거리, 시작 후 위치 보정 없음. 관리에서 Kerstin의 편지는 80, 120, 160, 200, 240 의 의 280 각 거리가 아웃바운드에 한 번, 비행을 반환하면 320 의 길에. 문자 반환 36 나머지 단계와 히트 목록은 프로세스에 비난됩니다. Recoil와 타격 보호는 두번째 접촉을 방지할 수 있습니다. 의 의 의 72 AI 결산 101 뒤로 길에 접촉. 반환 비행은 작동. 플랫레이트 손상 surcharge 또한 성공적인 이중의 히트를 증가시키고이 데이터에서 파생 될 수 있습니다.</p>
+<h3>Lothar의 AI의 수정</h3>
+<p>도시의 전망 kampf.hpp 그런 다음 우리는 비 확장 된 비행 속도를 사용했습니다. 선반 모두에서 비행 kampftechnik.hpp 의향과 0,84. 같은 높이의 정지 대상은 아래에서만 투사성을 도달 42 + 688 × 0,84 × 32 / 60 = 350,224 거리. 의 경우 350 그것은 함께 15 스트레스, in 351 의 의 360 그것은 실패. AI는 이전에 모든 3 목표를 달성 할 수 있다고 생각합니다.</p>
+<p>이제 두 가지 경로는 일정한 요소를 공유합니다. 추가 상한 제한 canSpecial 상대적인 수평 속도 및 히트 윈도우를 고려합니다. 동일한 거리에서 재 테스트는 도달 가능, 무적, 무적 및 일치 3 개의 히트 샘플. 모든 문자 값, 손상 및 비행 행동은 동일하게 남아. 목표 반복의 72 로더 듀셀 40 의 의 의 의 284 특별한 발사; 255 롤링 공격; 210 특별한 칭; 및 71 착륙 131 구조 시도. 승리의 차이는 전반적인 균형에 새로운 진술을 허용하지 않습니다. 나머지 4개의 숫자를 위해, 시험은 값에 있는 어떤 변화를 다만ify하지 않습니다.</p>
+</article>
+<a href="../../developer.html?lang=ko-KR#d4">← 개발자 안내서</a></main></body></html>

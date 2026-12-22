@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="nl-NL" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.9.0 en KRVN 1.0 · Lokaal testrapport · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=nl-NL">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a><a href="../../index.html?lang=nl-NL">Spelhandleiding</a></nav>
+<select id="lang" aria-label="Taal"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" selected>Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Nederlands · Automatische vertaling · <a href="../Dokumentation-Abnahme190.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.9.0 en KRVN 1.0 · Lokaal testrapport</h1>
+<p>Windows x64, Ryzen 5 5600H, Ubuntu x64 WSL op dezelfde computer. Het uitgangspunt was 1.8.0 in de werkmap met Git base 6e63853. De afzonderlijke Linux-Game server is ongewijzigd van het vorige pakket. De KRVN-Broker zijn nieuwe gebouwen.</p>
+<p>De vijf minuten durende belasting vervangt de oorspronkelijke langere op uitdrukkelijk verzoek L01- Rennen. De onderbreking van de eerste continue run werd niet geacht te zijn geslaagd. Voor de laatste test werden de individuele commando&#x27;s uitgevoerd. De gecombineerde oproep is als een herhalingsscript bijgesloten en is niet volledig opnieuw uitgevoerd. De niet-onderdekte duur en de niet-toepasselijke zaden bevinden zich in de JSON 0.</p>
+<p>Elk pad was bovendien 100 Lokaal 32-Byte-verzoek-antwoordparen worden gemeten. RTT p50/p95 in ons waren de directe UDP 2042/2169 en in UDP-Relay 2025/2333. TCP p95 was op 529 µs. De mediaan van 0 was onder de bruikbare tijd resolutie. De metingen omvatten de toepassing en zijn geen WAN-latencies. Meetgegevens over jitter, basis Goodput waarden, herhalingen en wachtrijen bevinden zich in de detectiemap. Er is geen vergelijking SDL- Frametime series. CPU en geheugen werden gebruikt voor L01 samen in plaats van apart per pad.</p>
+<p>Open functionele grenzen zijn de statische pad voorkeur in plaats van lopende kosten evaluatie met hysterese, geen bewezen transparante verandering in de huidige stroom en geen onafhankelijke veiligheidsbeoordeling van de eigen UDP Protocol. Bij annulering is een nieuwe spelverbinding met pinned nodig. De roltest wordt uitgevoerd in het binnenste speelkanaal. De korte code kan niet alleen voor toetreding worden gebruikt. De bewerking is in de handleidingen van pagina 699 en in <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/krvn_adapter/README.md">Gids voor internetruimtes</a> beschreven.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Status</th>
+<th>Voorschriften</th>
+<th>Bevindingen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B01</td>
+<td>PASS</td>
+<td>Referentie, eindbouw, installatie, KR- Binaries beginnen</td>
+<td>Je 974 Testen. KR-Broker en voorbeeld onder Windows en Ubuntu x64 Beginnen. SDL OK.</td>
+</tr>
+<tr>
+<td>B02</td>
+<td>PASS</td>
+<td>Onafhankelijke export in het pad met spaties</td>
+<td>Gescheiden gebouwd en gelanceerd. Geen toegang tot spelbronnen in de bouw vereist. De game map bleef op de computer.</td>
+</tr>
+<tr>
+<td>P01</td>
+<td>PASS</td>
+<td>Codec, uitnodigingen, limieten en levensduur</td>
+<td>Rust-test, Go- Protocoltests en elk 32 ABI contexten onder Windows en Linux. Ongeldige operatiecodes worden na correctie afgewezen.</td>
+</tr>
+<tr>
+<td>P02</td>
+<td>PASS</td>
+<td>Toetreding, wachtwoorden, capaciteit en isolatie</td>
+<td>Twee kamers, gelijktijdige verzoeken, ongeldige CA en afwijkende pin, 32 en afwijzing van de 33. Deelnemer.</td>
+</tr>
+<tr>
+<td>T01</td>
+<td>PASS</td>
+<td>16 MiB Per richting en pad</td>
+<td>TCP, rechtstreeks UDP en UDP-Relay Byte-accurate in afzonderlijke processen op beide platformen. Teller in transporttest. TCP- Budget remt de stroom na correctie.</td>
+</tr>
+<tr>
+<td>T02</td>
+<td>PASS</td>
+<td>1 MiB Per richting in 120 s onder stoornissen</td>
+<td>Alle zes runs en twee stress runs met 10 % verlies en 3 er is sprake van een falen. Vertraging, verlies, duplicaten en reorganisatie in het lokale testtransport.</td>
+</tr>
+<tr>
+<td>T03</td>
+<td>PASS</td>
+<td>Besluit tot 2 s en gecontroleerde storing</td>
+<td>het blokkeren van direct verkeer; UDP-Relay Circulaire 1,87 s. UDP volledig geblokkeerd, TCP binnen de begroting. Broker Onbereikbaar getest.</td>
+</tr>
+<tr>
+<td>D01</td>
+<td>PASS</td>
+<td>Geen directe pakketten of kandidaten op Alleen Relay</td>
+<td>Gast, gast, beide, gemengde lobby en weer terug in transport test. Spel controleert geselecteerde gedecodeerde lobby en game berichten en gedeactiveerde LAN aankondiging. Geen externe WAN opname.</td>
+</tr>
+<tr>
+<td>G01</td>
+<td>PASS</td>
+<td>Lobby, Combat, Rollback, Voice en Rejoin</td>
+<td>Vier processen. Gast direct, gast en toeschouwer over Relay en TCP-Referentie. Matching van teken, winnaars en eindwaarden.</td>
+</tr>
+<tr>
+<td>G02</td>
+<td>PASS</td>
+<td>Regressie en beëindiging</td>
+<td>Host en voeg je bij afbreken, herstart, LAN, EPOST14, voormalig TLS-Relay, testen van één speler en dedicated server lokaal gecontroleerd.</td>
+</tr>
+<tr>
+<td>G03</td>
+<td>PASS</td>
+<td>Taalgegevens met trage gast</td>
+<td>410 ms Gast break en extra spel verkeer. KRB weggegooid 16 vertraagde frames in de gemengde test, en 128 in TCP- Test. Synthetische gegevens, geen gehoortest.</td>
+</tr>
+<tr>
+<td>L01</td>
+<td>PASS</td>
+<td>100 Cyclussen en vijf minuten zoals gespecificeerd</td>
+<td>300,001 S met vier gasten, 28 Metingen met 219 Handles. Piek RS 21.786.624 Byte. Einde zonder kamers, tickets en actieve verbindingen. Voer vóór de laatste stroomcorrectie onder de quota. Korte tests en racedetector passeerde daarna.</td>
+</tr>
+<tr>
+<td>L02</td>
+<td>BLOCKED</td>
+<td>Herstart, WLAN-verandering, vervaldatum en hervatting</td>
+<td>Broker- Herstart, verval, annulering, her-joining en gegevensuitwisseling lokaal gecontroleerd. Fysieke WLAN-verandering en NAT-Verander open in het veld.</td>
+</tr>
+<tr>
+<td>W01</td>
+<td>BLOCKED</td>
+<td>Twee verbindingen, extern Broker en spraakgesprek</td>
+<td>Geen twee onafhankelijke verbindingen en geen vrijgegeven openbare test makelaar beschikbaar. Geen internet release.</td>
+</tr>
+</tbody>
+</table>
+<h2>Beoordeling van de rondleiding door het bedrijf</h2>
+<p>De laatste bouw breidt de vorige 974 Onderzoek voor zeven succesvolle controles, waaronder twee game images. De KR- Bouw en verse installatie elk geslaagd 981 Tests. De netwerktests werden uitgevoerd vóór deze definitieve UI-correctie.</p>
+<p>De kluis in het oude hoofdkantoor betaalt 00:00 tot 05:59 klok 50 € Nachtploegtoeslag. Ab 06:00 De klok heet het venster van de tijd. Een tweede uitbetaling onmiddellijk na de eerste is uitgesloten. De gele actie reageert op Enter, nummerblokEnter en klik op de muis. In het test exemplaar, voor iedereen 100 Stations gecontroleerd dat een feedback of een verandering van gebied plaatsvindt. De feedback is in totaal 20 Taalvarianten zijn beschikbaar.</p>
+<h2>Spelinstructies 1.9.0</h2>
+<p>Alles 20 Taalvarianten zijn beschikbaar als PDF en tekstversie. Per PDF 704 zijwanden, 4.765 interne koppelingen en 7.563 Tekstsegmenten worden gecontroleerd. Nieuwe hoofdstukken op bladzijde 699 tot 704. De oudere beelden werden hergebruikt voor onveranderde speelruimtes. De nieuwe en gewijzigde standpunten zijn overgenomen uit de 1.9.0- Gemaakt.</p>
+</article>
+<a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a></main></body></html>

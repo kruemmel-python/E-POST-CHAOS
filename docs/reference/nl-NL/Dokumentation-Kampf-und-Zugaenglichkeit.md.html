@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="nl-NL" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bestrijding en toegankelijkheid · lokale versie 1.6.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=nl-NL">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a><a href="../../index.html?lang=nl-NL">Spelhandleiding</a></nav>
+<select id="lang" aria-label="Taal"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" selected>Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Nederlands · Automatische vertaling · <a href="../Dokumentation-Kampf-und-Zugaenglichkeit.md.html" lang="de">Deutsch</a></small><article><h1>Bestrijding en toegankelijkheid · lokale versie 1.6.0</h1>
+<p>Het uitgangspunt was KR-Bron 4feb1c08 met twaalf tutorial stations. Het bijbehorende ontwikkelaar archief had SHA-256 a25f80e8d1a41511798427984bad2e984df0297599732c8762a9340bc28f96cb. Alle draait gebruikt aparte mappen op H en testprofielen. De publieke versie blijft ongewijzigd.</p>
+<h2>Matchen in de kern van het spel</h2>
+<p>De ongewijzigde gegevens in Auftrag/Pruefstand werden behandeld met pruefen.py en de opties --umfang referentie, --altstand op de bronkopie, de focus op de veranderde bronnen en --umfang Vergelijking gecontroleerd. Elke editie kreeg zijn eigen directory. Voor de natest in de projectstam is het bijvoorbeeld voldoende</p>
+<pre><code class="language-powershell">$cc = &quot;$env:KR_HOME/toolchain/bin/g++.exe&quot;
+python Auftrag/Pruefstand/pruefen.py . --compiler $cc --ausgabe H:/FokusNeu
+python Auftrag/Pruefstand/pruefen.py . --compiler $cc --umfang vergleich --ausgabe H:/VergleichNeu
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Zaak</th>
+<th>Voorschriften</th>
+<th>Gemeten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>grootschalige gevechten; 430 Maatregelen</td>
+<td>Geen automatische herstart</td>
+<td>voor 420 Nu beschermd 42 op elk van de acht plaatsen. Stappen 42–44 voor 42 / 0 / 1, nu 42 / 0 / 0</td>
+</tr>
+<tr>
+<td>Blok 41 stappen; 1 De stap wordt opgelost</td>
+<td>Geen onmiddellijke aanvulling</td>
+<td>225 van 430 Beschermd</td>
+</tr>
+<tr>
+<td>Standaardblok</td>
+<td>Bestaande grenzen en belemmeringen</td>
+<td>Voor en na 90 Beschermend tegen, verdovend 32, terugwinning 47</td>
+</tr>
+<tr>
+<td>Het perfecte blok</td>
+<td>Vensters en invoer ontvangen</td>
+<td>15, vrijgegeven Riposte 60, Nest gehouden 15. Regelmatige hitbescherming 12</td>
+</tr>
+<tr>
+<td>Eenmalige beroerte met resterende tijd 2 Vecht. 1</td>
+<td>Beginnen met standaard buffer beide</td>
+<td>voor 0 / 1, nu 1 / 1</td>
+</tr>
+<tr>
+<td>Historische vergelijking</td>
+<td>Volledige rekeningen</td>
+<td>1.200 Modus loopt, 9.900 duels; 4 Trek. Acht cijfers met een veranderd aantal overwinningen, waaronder Lothar +5. De vorige referentie heeft een ander prijsniveau</td>
+</tr>
+</tbody>
+</table>
+<h3>Individuele herhaalbare tests</h3>
+<p>Van projectstam tot C++20. De laboratoriumprogramma&#x27;s zijn onafhankelijk. Het studio-examen vereist ook de gegenereerde KR- vertaaleenheid, Rust Bibliotheek en de SDL Bibliotheken zoals Handbuch/illustrate.cpp. Het wordt in een lege testmap met een kopie van Mods/Nachtschalter.epmod Geëxecuteerd.</p>
+<pre><code class="language-powershell">foreach ($name in 'Kampfprobe','grosskampf','Kampfbalance') {
+    &amp; $cc -std=c++20 -Wall -Wextra -Werror -I. &quot;Labor/$name.cpp&quot; -o &quot;H:/$name.exe&quot;
+    if ($LASTEXITCODE) { throw $name }
+    &amp; &quot;H:/$name.exe&quot;
+    if ($LASTEXITCODE) { throw $name }
+}
+</code></pre>
+<ul>
+<li><strong>Grote strijd</strong> in gross.hpp en achtkampf.hpp. 3.711 Geen fouten, inclusief alle acht regels, meerdere hits, teams, gooien, slow motion, energie, bots, bescherming, grenzen en correcties. De geselecteerde zijn 30 actieve trapslot met één loskoppeling ook tijdens het slot, 7 extra eenheden per geblokkeerd contact; en 1 Terugwinning per vrije stap. Beweging is nog steeds mogelijk. De bijna-bocht neemt een voorheen vrije combinatie in beslag. Speciaal kosten 50, Daaronder blijft het normale ritme. Details en netwerkformaat zijn in <a href="Dokumentation-Grosskampf-Kampf.md.html">Grote strijd</a>.</li>
+<li><strong>Invoer</strong> in steuergriffe.hpp, kampfpuffer.hpp, kampf.hpp, simulation.hpp en kontakte.hpp. 538 Tests zonder fouten. Aparte menselijke plaatsen, klassieke en moderne controle, duwen en vasthouden, landen, hits, actie veranderingen, buffers 0, 1, 5 en 8. Onmiddellijk of tot en met n + N, dan verlopen. De aanwerving 0 laat de vorige invoer door. De activiteiten van de holding blijven onafhankelijk. De AI ontvangt geen nieuwe wachtrij.</li>
+<li><strong>Weergave</strong> in halle.hpp, kampfanzeige.hpp, achtkampf.hpp en tasten.hpp. schildsegmenten, breukperiode, teller, sprongen, redding en contour in het geval van 1 tot 12 Beschermende stappen. F4, F5 en F6 in het menu van bezetting wijzigen buffers, hints en training feedback. F2 winkels. De testbeelden tonen twee, vier en acht plaatsen, overlappende figuren, groot lettertype, kleurvisiehulp en verminderde beweging. Vergelijking van de staten voor en na het maken met succes. In de Engelse visuele inspectie werden twee woordenboekfouten gevonden in lexikon.hpp gecorrigeerd.</li>
+<li><strong>Leren</strong> in lehrgang.hpp, aufbaukurs.hpp, kursanzeige.hpp, kursprofil.hpp, kursprobe.hpp en test.hpp. Echt succes en mislukking voor elk van de 24 Stations, apparatuur allocatie, eigen beroep, uitwisseling, sloop, selectie, overslaan en herladen worden gecontroleerd. De eerste werkdag van acht stappen houdt zijn vooruitgang vast. <a href="Dokumentation-Tutorial-Kampf.md.html">Procedure en criteria</a>.</li>
+<li><strong>Navigatie</strong> in navigator.hpp, navigationstest.hpp, schichtstart.hpp, spiel.hpp en zentrale.hpp. 300 doelstellingen in de spelcatalogus en 55 Gecontroleerde menu bestemmingen, Duitse en Engelse interface, on-screen toetsenbord, zoekvarianten, lege hitlijst, favoriete migratie, sorteren, ontbrekende mod en afzonderlijke profielen. De standaard blijft het vorige item. <a href="Dokumentation-Navigation-Kampf.md.html">Controles</a>.</li>
+<li><strong>Modcompatibiliteit</strong> in Labor/StudioKampf.cpp. Nachtschakelaar ingelezen, Chaos Studio geëxporteerd met twee hoofdstukken, hoofdstuk, fase en passievelijkheid vergeleken na import en beide pakketten gevonden door de scanner.</li>
+<li><strong>Saldo</strong> in kampf.hpp, kampftechnik.hpp en Labor/Kampfbalance.cpp. Lothars AI schat de snelheid van de plank met dezelfde factor 0,84 Zoals het projectiel. Op afstand 350 hits, in het geval van 351 en 360 Mislukking. In 72 Gericht duels 40 in plaats daarvan 41 Overwinningen. Geen verandering in schade of gewicht. De <a href="Dokumentation-Kampfbalance.md.html">Evaluatie van de vijf cijfers</a> scheidt deze metingen van de volledige matrix die al voor de conversie is gestart.</li>
+</ul>
+<h2>Opslag, netwerkvorming en reproductie</h2>
+<ul>
+<li>Kampfhilfe.txt, Kampftutorial.txt en Spielzentrale.txt Het profiel en zijn in sicherung.hpp Bijbehorend bij de vorige bestandslijst. Ontbrekende gegevens betekent buffers 5, helpt aan, input diagnose off, open oefeningen en klassieke start. Oude favorieten worden bewaard als bron van migratie.</li>
+<li>Snapshot en project kopiëren de invoer intentie met het karakter. netzrollback.hpp Verwacht deze staten. Labor/Kampfprobe.cpp Vergelijkt expliciete velden met verborgen termijnen na tijdige en vervolgens gecorrigeerde input. Dubbele correcties worden verworpen. In de grote strijd, de achterstand omvat ook schildlading, vergrendeling en loslaten.</li>
+<li>netz.hpp, netzbild.hpp, netzlobby.hpp, netzliga.hpp, schnitt.hpp, Online/Serverkern.cpp en Online/Server.py. Alleen de spellijn buffers, in het nieuwe netwerk operatie uniform vijf stappen. Nieuwe partners bevestigen de uitbreiding over Q0. Oude partners krijgen het basisbeeld. Een oude gastheer blijft verantwoordelijk voor zijn vorige regels. De weergaven zenden geen open ingangsvoornemens uit. Oude standaard beelden laden zonder vermoeidheid timers, nieuwe omvatten de timer als optie. De afkapadditieven werden afgewezen, de reproductie werd met timer getest. Afspelen afbeeldingen worden gebruikt voor weergave en zijn geen terugrol geheugen toestanden.</li>
+</ul>
+<h2>Acceptatietests op Windows x64</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Verwacht resultaat</th>
+<th>Resultaat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bauen.ps1 -test met KR 4.3.2, C++20, Rust en SDL3</td>
+<td>Strikte examen- en speeltest</td>
+<td>965 Oké, geen vergissing. Voor het werkproject wordt de handleiding apart gegenereerd. De ontwikkelaar versie ondersteunt ook -Python</td>
+</tr>
+<tr>
+<td>Netztest.ps1 - Exe met Windows- Bouwen</td>
+<td>regelmatig spelen, veranderen, falen en grote strijd</td>
+<td>Afsluiten 0, drie gasten, toeschouwers, taal, reserve-gast, vier en acht zitplaatsen, 24 toeschouwers, deelnemen aan lopende spellen en TCP- Annuleren</td>
+</tr>
+<tr>
+<td>Online/Serverbau.py en Online/Servertest.py --kern met Windows- DLL en Linux-SO</td>
+<td>Identieke regels van het spel en back-counting</td>
+<td>Beide servers bestonden, elk 100 modes en arena&#x27;s, 1.163 Netwerkbeelden, correctie naar 12 Stappen, alle acht varianten, TLS met 8 + 24 Verbindingen</td>
+</tr>
+<tr>
+<td>Servertest.py naast --spiel en Windows-EXE</td>
+<td>Echte cliënten en TLS 1.3</td>
+<td>Afsluiten 0, regelmatig en toegewijd groot gevecht met laatste arena en laatste rol</td>
+</tr>
+<tr>
+<td>Handbuch/Erstellen.ps1, manual.py en pruefen.py</td>
+<td>Volledige verwijzingen en cijfers</td>
+<td>675 zijwanden, 4.573 interne koppelingen; 100 personeelsdossiers; 300 registratie van de vermeldingen, en 76 Praktische instructies. Einstieg.txt, kampf.txt, play.txt, illustrate.cpp, LEES EN F1/F8-Hinweise Bijgewerkt</td>
+</tr>
+</tbody>
+</table>
+<p>De server draait gebruikte loopback met afzonderlijke processen en tijdelijke certificaten. De software-inputs en de allocatie van de controller werden getest. De bediening met fysieke controllers, een auditieve test op de headset en een internetdeel via onafhankelijke computers blijven open. Compatibiliteitscontroles hadden betrekking op oude formaten en verbindingen met en zonder uitbreiding. Een volledige spelavond met historische klanten werd niet uitgevoerd. Er was geen vier uur durende run en geen nieuwe volledige matrix na de correctie.</p>
+</article>
+<a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a></main></body></html>

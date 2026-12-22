@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja-JP" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.4.0 · ・ネットワークテスト · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ja-JP">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ja-JP#d4">← 開発者ガイド</a><a href="../../index.html?lang=ja-JP">ゲームガイド</a></nav>
+<select id="lang" aria-label="言語"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" selected>日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>日本語 · 機械翻訳 · <a href="../Dokumentation-Netzabnahme140.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.4.0 · ・ネットワークテスト</h1>
+<h2>スコープ</h2>
+<p>プロトコルを使用するテスト 12 ループバックインターフェイスによるローカル接続。 C++のシミュレーション、バイナリ表現、および専用 Python-サーバー。 デバイスは同じコンピュータ上で実行されます。 物理的なヘッドセットでインターネットや音声品質にアクセシビリティを証明しません。 クライアントのリクエストで4時間連続でこの受諾の一部ではありません。</p>
+<h2>認証</h2>
+<p>のために Windows と に と と の KR- 工具チェーンおよび既に造られる Rust-プロジェクトディレクトリのExecuteライブラリ。</p>
+<pre><code class="language-powershell">./Labor/Kern.ps1 -Job netz140 -Out ./tmp/labor
+./tmp/labor/netz140.exe
+python Online/Serverbau.py
+python Online/Servertest.py
+python Online/Servertest.py --spiel ./EPostChaos.exe
+./Netztest.ps1 -Exe ./EPostChaos.exe
+</code></pre>
+<p>ラボの実行では、指定されたランタイムライブラリは、出力ディレクトリまたは検索パスにある必要があります。 オンリー Linux サーバ構築とサーバーテストの実行 <code>python3</code>. サーバのニーズ OpenSSL. ゲームクライアントとの併用の場合、 TCP-ポート 47931 ローカル無料 独立したサーバーインスタンスのテストは、動的に割り当てられたポートを使用します。</p>
+<h2>試験された行動</h2>
+<ul>
+<li>
+<p>最終最適化されたラボランがテストされました 19.305 4ポートレート画像と 73.776 映像の後。 測定した4方向画像は、最大4方向の画像を含む 1.910 ツイート 研究室の実行は、数字、アリーナ、ルール、AIレベルを上回ります 80 4つの部品。 組み合わせのサンプルです。 全て すべて 400 エンコーダやデコーダでイベント番号を別々に送信します。 無効な番号 400 拒否します。</p>
+</li>
+<li>
+<p>8人乗りのコアでは、8つのルールがすべてすべてすべてで設定されます。 80 結果にシミュレートされた闘技場。 定期的にゲームプレイをデコードし、追加のカットオフパッケージをチェックし、対戦相手にチェックします Ralf キャラクターと2チーム。</p>
+</li>
+<li>
+<p>ロールバック比較は、8つのルールごとに1回ジャンプし、1から8つのゲームステップで遅延します。 全て すべて 64 修正された状態は、句読状態とバイト単位で対応します。 研究室では、AI変更後の不正確な場所、繰り返し、および劣化した歴史も確認しています。</p>
+</li>
+<li>
+<p>最初は、修正された時計は一歩後方にありました。 再生中、C++は変数入力フィールドのグローバル4方向関数を選択しました。 いま、それはまさに今 <code>gross::tick</code> 呼ばれる。 比較は、その後に行われた。</p>
+</li>
+<li>
+<p>アーカイブテストでは、 19 映像から 1.0.0, 29 のりょう 1.1.0, 44 のりょう 1.2.0 とりあえず 64 のりょう 1.3.0 ローカル再生インポートから読みます。 とりあえず 156 変換された画像は、プロトコルとして再び使用できる 12 読書。 元のパッケージはネットワーク上で拒否されました。 カットオフのアーカイブ画像は拒否されました。</p>
+</li>
+<li>
+<p>サーバテスターがチェックする UDP-サービスを見つける、 TLS ・接続、パスワード、キャンセル、新再開券、AIの買収、5つのトーナメントサイズ、シーズン変更、ランキングの完全性およびモデレーション。 接続テスト中に、シミュレートされた損失は最初に解決しました間違いをで解決しました TLS-分解。 接続の意図的な損失のために、輸送は今キャンセルされます。 注文してログアウトすると、クライアントは最後に読みます。</p>
+</li>
+<li>
+<p>ロードケースは、接続されたプレイヤーと8つの同時接続されたプレーヤーを使用します。 16 スペクティブ とりあえず 16 キャンパス内の最終部屋に、各施設の接続を経由して、モーションサイトをチェックします。 ウィスパーは、言語パックが直接近くで予想され、より遠く離れた場所で除外されます。</p>
+</li>
+<li>
+<p>とりあえず Windows-ゲームクライアントは、両方の動作モードで専用のサーバーに対してテストされています。 最後のキャラクター、最後のアリーナ、チームコーヒー大会でP1、 TLS 1.3 確認済み。</p>
+</li>
+<li>
+<p>試験 <code>Campus</code> 地元の開発事務所から共有屋根の庭に移動し、エスケープ後のローカルスペースへのリターンをチェックし、大きな戦い、終了と分離の始まり。 四つ目のケースが全て通過しました。 継続的な検索フィルタリングされたパスワード、空き容量の要件、規則および期限切れのエントリを正しくフィルタリングしました。</p>
+</li>
+<li>
+<p>プロセスが上回る <code>Netztest.ps1</code> 在庫の下の Windows. 室内8人で、 16 スペクティブ アフター TCP-ゲームステップでキャンセル 113 交換ホストは、同じゲストとゲームを継続しました。 旧ホストはAIに置き換えられました。 ホストが変更した4部屋も設置しました。</p>
+</li>
+</ul>
+<h2>サーバファイルをチェック</h2>
+<p>両方とも x64-キーはサーバー テスト ベンチを渡しました 932 古典的なネットワーク画像と8つの大規模戦闘のバリエーション。 とりあえず Linux 試験はWSLの下でUbuntuで実行されます。 ドライブGの非統合GCCパスによるWSL起動警告は、影響を受ける Windows-Pathの買収。 ネイティブのUbuntuコンパイラとテストでビルドしたコードはそれぞれ終了 0.</p>
+<table>
+<thead>
+<tr>
+<th>コンテンツ</th>
+<th>SHA-256 バイナリチェックの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EPostServer.dll</code></td>
+<td><code>4ec983b625dcf20daf096a993eec5b41ad1d24106c2c88e90b8598de6205f6d4</code></td>
+</tr>
+<tr>
+<td><code>libepostserver.so</code></td>
+<td><code>c25b0c867d9222f70692cf7f3e6bf6b2c6890538148fcea5de0c49f838c2e8ef</code></td>
+</tr>
+</tbody>
+</table>
+<h2>制限事項</h2>
+<p>入力ロールバックは、8 プレーヤーのコアのジャンプ、ストローク、および特別な操作に適用されます。 古典4方向戦闘では、以前の入力バッファがアクティブのままです。 シリアル伝送オーバー TLS とりあえず TCP ここまでは、 公に運営する仲介、中央のランキングサービス、グループ全席の予約はゲームパッケージに所属していません。 それぞれのオペレーターで、後方・検索サービス・季節管理の実行が可能な客室。</p>
+<p>キャンパスは、位置情報と役割識別子を共有します。 ローカルスコアと個人 TATARUS-データが送信されない Z1からZ8までのスペクターが、戦いの前に走ることができます。 戦闘権限と音声チャネルは別々に残っています。</p>
+<p><a href="Dokumentation-Mehrspieler.md.html">操作、ネットワーク、音声チャネル</a></p>
+</article>
+<a href="../../developer.html?lang=ja-JP#d4">← 開発者ガイド</a></main></body></html>

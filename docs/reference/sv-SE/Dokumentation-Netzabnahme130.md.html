@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="sv-SE" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nätverksacceptanstest för E-POST CHAOS 1.3.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=sv-SE">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a><a href="../../index.html?lang=sv-SE">Spelhandbok</a></nav>
+<select id="lang" aria-label="Språk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" selected>Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Svenska · Maskinöversättning · <a href="../Dokumentation-Netzabnahme130.md.html" lang="de">Deutsch</a></small><article><h1>Nätverksacceptanstest för E-POST CHAOS 1.3.0</h1>
+<p><strong>Stående 19. december december 2026 · Protokollet 11 · Lokal utvecklingsgranskning</strong></p>
+<p>Testet använde separata processer på en utvecklingsdator. Den som Windows och Linux-Serverkärnor installerades efter balanskorrigeringen för Rita och Torsten nybyggd från samma källa. Testerna under Linux De körde på WSL i Ubuntu.</p>
+<h2>Resultat</h2>
+<table>
+<thead>
+<tr>
+<th>Område</th>
+<th>Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dedikerade servrar</td>
+<td>Windows x64 och Linux x64 Var och en av följande 746 nettobildtester i 64 lägen och 56 Arenas. Båda bearbetade sju storskaliga varianter samt 8 Aktiv aktiv TLS-connections och 16 Spectatorer samtidigt. Ytterligare anslutningar ovanför gränsen avvisades.</td>
+</tr>
+<tr>
+<td>Rum och säsong</td>
+<td>Rumsregister, lösenord, beredskap, återupptagande med ny biljett, AI-ersättning, avancemang, turneringsplaner med 4, 8, 16, 32 och 64 Platser, säsongsförändringar, avslag på ändrade betygsdata samt pågående IP-lås och mutekretsar passerade. Turneringsexamen styrde turneringsschemat.</td>
+</tr>
+<tr>
+<td>Windows-Game klient</td>
+<td>Testklienten spelade mot den uppdaterade Windows Server i klassiskt rum och i åtta spelare lag strid. Båda använde den sista arenan och den sista spelbara rollen.</td>
+</tr>
+<tr>
+<td>Värd förändring i spelet</td>
+<td>I en runda av fyra och en runda av åtta, gick en annan spelare i den pågående kampen. Efter tvingad TCP-Cancel tog över en tidigare bekräftad ersättare värd. I den åttonde rundan bekräftades alla 16 Spectatorer före och efter att ha bytt sittplatser. AI tog över karaktären av den snygga värden.</td>
+</tr>
+<tr>
+<td>Nätverksbilder</td>
+<td>15.759 Klassiska bilder täckta 64 lägen; 64 Siffror, 56 arenor; och 15 AI-nivåer. Den största var 1.909 Byte long. Allt allt allt 250 Event ID kontrollerades separat. 47.469 Andra bilder fångade alla 392 Kombinationer av sju regler i tävlingen och 56 Arenae tills resultatet.</td>
+</tr>
+<tr>
+<td>Arkiv</td>
+<td>19 EPC8-, 29 EPC9- och 44 EPC10 Bilder från tidigare poäng placerades lokalt i EPC11 Översätta och läsa om. Nätverksläsaren avvisade de gamla formaten. Förkortade bilder kasserades.</td>
+</tr>
+<tr>
+<td>Språk</td>
+<td>Testsignaler täckte kalibrering, buller och eko-minskning, automatisk volym, fyra röstfilter, stereo runtime och riktning. De fyra lokala signalerna, WAV-meddelanden, undertextilens tystnad och den separata tittarkanalen fanns också. Windows-Diktat erkände en tyskspråkig testuppsättning 200 syntetiskt genererade ljudramar.</td>
+</tr>
+<tr>
+<td>Deceleration och Relay</td>
+<td>Utvecklingskunden fick 0, 40, 80 och 150 ms nominell rund tid och på 80 ms med jitter i varje fall 240 Komplett TLS Svar. Separatet Relay-test överförda data till 23 parallella gästanslutningar. En ytterligare körning använde verkliga spelprocesser.</td>
+</tr>
+</tbody>
+</table>
+<p>Två läsfel hittades under nettobildkontrollen. I arenan 42 Den övre pedestal kan vara tillfälligt noll i bredd när den dras in. I luftkombinationer kan siffror flyga över det tidigare höjdområdet. Efter korrigering gick hela nettobildtestet.</p>
+<h2>Verifiering</h2>
+<p>De viktigaste repeterbara testerna finns i projektet. De behöver Python från 3.11, OpenSSL, respektive inhemsk server kärna och för spelet testar spelet Windows-Version med sina bibliotek. På Windows Den lokala spelporten måste vara gratis för testerna. Testerna startar en efter den andra.</p>
+<pre><code class="language-powershell">pwsh -NoProfile -File ./Netztest.ps1
+python -B Online/Servertest.py
+python -B Online/Servertest.py --spiel ./EPostChaos.exe
+python -B Online/Relaytest.py
+python -B Online/Relaytest.py --spiel ./EPostChaos.exe
+</code></pre>
+<p>På Linux Testa testtest <code>python3 -B Online/Servertest.py</code> till Linux-Core. Operation och serveralternativ finns i <a href="Dokumentation-Mehrspieler.md.html">Multiplayer instruktioner</a>.</p>
+<h2>Begränsningar</h2>
+<p>Testerna med spelprocesser sprang på Loopback. Artificiella latenser är inte ett mått på riktiga Internet-vägar. Rösttestet använde testsignaler och syntetiskt språk. Olika headset, akustik i rummet och erkännandet av spontant talade meningar testades inte praktiskt. Det fanns ingen offentlig service och inget fyra timmars test.</p>
+<p>Mätningarna med utvecklingskunden, arkivkontrollen och nettobildmatrisen gjordes före den slutliga balanskorrigeringen. Därefter kontrollerar både servern och de två Windows Upprepad klientanslutning med de nybyggda serverkärnorna. Godkännandet av det bärbara slutpaketet är ett separat teststeg.</p>
+</article>
+<a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a></main></body></html>

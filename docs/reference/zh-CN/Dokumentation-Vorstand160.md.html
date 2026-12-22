@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>联合管理 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=zh-CN">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a><a href="../../index.html?lang=zh-CN">游戏指南</a></nav>
+<select id="lang" aria-label="语言"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" selected>简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>简体中文 · 机器翻译 · <a href="../Dokumentation-Vorstand160.md.html" lang="de">Deutsch</a></small><article><h1>联合管理</h1>
+<p>开 幕 入 E-POST CHAOS 集团总部,在设想情况下开始 <strong>联合管理</strong> 并留所开. 公司在游戏计算器上运行. 其他人通过浏览器跟你合作. 每个人都能看到每个人 19 转让区域。 对于拥有自己服务器的独立公司来说 <a href="Dokumentation-Wirtschaft170.md.html">持续运行</a>.</p>
+<h2>本地尝试</h2>
+<p>在项目文件夹中开始 Python 从 3.10 服务。 参数是游戏文件的当前分数文件夹 <code>Vorstand.txt</code> 生产。</p>
+<pre><code class="language-powershell">py -3 Online/Vorstand.py &quot;C:\Spiele\Mein Profil&quot;
+</code></pre>
+<p>打开 <a href="http://127.0.0.1:8160/">理事会</a> 输入发射时发行的九把钥匙之一. 多个角色可以分别使用分页. 服务每次重启时都会生成新的密钥.</p>
+<table>
+<thead>
+<tr>
+<th>密钥</th>
+<th>可变领域</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>管理层</td>
+<td>所有共享区域</td>
+</tr>
+<tr>
+<td>财务</td>
+<td>金融,投资,地点,竞争,未来基金,世界市场</td>
+</tr>
+<tr>
+<td>IT</td>
+<td>KR Research Labs</td>
+</tr>
+<tr>
+<td>研究</td>
+<td>研究与 KR Research Labs</td>
+</tr>
+<tr>
+<td>后勤</td>
+<td>合同、车队、地点</td>
+</tr>
+<tr>
+<td>体育</td>
+<td>企业体育</td>
+</tr>
+<tr>
+<td>工程理事会</td>
+<td>工程理事会</td>
+</tr>
+<tr>
+<td>生产</td>
+<td>合同、车队、研究、咖啡</td>
+</tr>
+<tr>
+<td>工作人员</td>
+<td>工作人员、私人生活、工作委员会</td>
+</tr>
+</tbody>
+</table>
+<p>选择上方的区域,并用屏幕上的箭头键确认动作。 其意义在游戏中与左右相对应. 显示每三秒钟更新一次. 游戏以当时的时事数据和可用资金来检查订单. 下个决定前先检查结果. 更改时向选定的人说话 。 服务不会跳过等待命令 。 如果游戏视图已经结束 20 如果服务失败秒,它不会接受新的订单.</p>
+<h2>在私人网络</h2>
+<p>对主机名使用有效的 TLS- 证书和相关的私人钥匙 将示例地址替换为游戏计算机的局域网地址.</p>
+<pre><code class="language-powershell">py -3 Online/Vorstand.py &quot;C:\Spiele\Mein Profil&quot; --host 192.168.1.25 --port 8160 --cert zertifikat.pem --key schluessel.pem
+</code></pre>
+<p>玩家打开浏览器 HTTPS 地址为适当的主机名和端口 。 只通过受保护的通道传递相应的回旋键. 服务旨在在可信任的局域网或VPN中进行一圈的私人服务. 干掉他,让他死 Strg+C. 游戏照常会拯救公司.</p>
+</article>
+<a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a></main></body></html>

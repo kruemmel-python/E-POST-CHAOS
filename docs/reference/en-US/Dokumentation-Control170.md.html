@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-US" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KR Developer Control Center 2.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=en-US">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=en-US#d4">← Developer guide</a><a href="../../index.html?lang=en-US">Game guide</a></nav>
+<select id="lang" aria-label="Language"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" selected>English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>English (US) · Machine translation · <a href="../Dokumentation-Control170.md.html" lang="de">Deutsch</a></small><article><h1>KR Developer Control Center 2.0</h1>
+<p>Tap in the main menu <strong>ADMIN</strong>. Wait until the test copy is ready. Click on top <strong>F3 Monitor</strong> or pressures <strong>F3</strong>. The previous ones 30 Tools and command mode remain accessible. Esc closes the monitor first, another Esc leaves the test copy when the input is empty. The monitor does not execute transactions.</p>
+<h2>Measurement values</h2>
+<p>Choose a rider with the mouse or with Tab And then the image up and down. Click on one of the six tiles or select it with top and bottom. In the detail line, the value with higher accuracy is shown. A line indicates a missing measurement.</p>
+<table>
+<thead>
+<tr>
+<th>Riders</th>
+<th>Significance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Organisms</td>
+<td>On the left and on the right, choose one of the 100 staff. The monitor shows steps, pulse, oxygen, load, synapses, interactions, and location and activity.</td>
+</tr>
+<tr>
+<td>Relationships</td>
+<td>Left and right change the second employee. Help and conflicts come from the stored city chronicle. It is only readable in the test. The value is twice help minus three times dispute, limited to −16 to +16. Contacts A and B are the total interactions of the respective test organisms.</td>
+</tr>
+<tr>
+<td>Resources</td>
+<td>frame rate, working rate of Windows- Playing process in MiB, CPU share of total capacity, runtime and company time. The process measurement requires two time windows of at least 750 ms.</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>Last measurement of an ongoing online connection in the same game session with time indication. RTT and Jitter show maxima over the places, data sets and omitted audio packets are sums of connections. The test copy itself remains offline. No addresses, keys or conversations in export.</td>
+</tr>
+<tr>
+<td>Economy</td>
+<td>Liquidity, debts, arrears, sorted quantity, morale and stock of the test copy.</td>
+</tr>
+</tbody>
+</table>
+<h2>Comparisons</h2>
+<ol>
+<li>Press <strong>F5</strong> or clicking <strong>Notice status</strong>. The base will remain in memory for the duration of the test session.</li>
+<li>Close the monitor with Esc. Choose a different coffee supply in the Control Center. Open the monitor again.</li>
+<li>The difference from the baseline appears as Δ. The four unchangeable historical pair values show no difference.</li>
+<li><strong>F6</strong> Writing KR-Monitor-&lt;runtime&gt;.csv into the profile folder. The CSV contains a header and 30.318 measuring lines for 100 organisms; 4.950 Couples and three other riders. The column section counts off the tabs 0. The personal IDs begin at 1. Empty fields indicate unavailable data. One more F5-Pressure resets the base.</li>
+</ol>
+<p>The existing command <strong>Export</strong> for KR-Messwerte.csv, KR-Konzern.csv and KR-Protokoll.txt is also usable independently of this. tests on Labor/Control170.cpp Require the game as the KR-Translation unit, runtime DLLs and an empty test directory.</p>
+</article>
+<a href="../../developer.html?lang=en-US#d4">← Developer guide</a></main></body></html>

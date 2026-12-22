@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar-SA" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الإدارة المشتركة · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ar-SA">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ar-SA#d4">← دليل المطور</a><a href="../../index.html?lang=ar-SA">دليل اللعبة</a></nav>
+<select id="lang" aria-label="اللغة"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" selected>العربية</option></select></header>
+<main class="reference"><small>العربية · ترجمة آلية · <a href="../Dokumentation-Vorstand160.md.html" lang="de">Deutsch</a></small><article><h1>الإدارة المشتركة</h1>
+<p>الافتتاح E-POST CHAOS يبدأ مقر الفريق في إطار السيناريوهات <strong>الإدارة المشتركة</strong> و اترك المقر مفتوحاً الشركة تعمل على حساب اللعبة أشخاص آخرون يعملون معك من خلال المصفح الجميع يرون الجميع 19 مناطق محولة. لشركة مستقلة لها خادمها الخاص، هناك <a href="Dokumentation-Wirtschaft170.md.html">مواصلة العملية</a>.</p>
+<h2>حاولي على الصعيد المحلي</h2>
+<p>بدء في ملف المشروع Python من 3.10 الخدمة الحجة هي ملف النتيجة النشطة التي تُلف فيها اللعبة <code>Vorstand.txt</code> أنتجت.</p>
+<pre><code class="language-powershell">py -3 Online/Vorstand.py &quot;C:\Spiele\Mein Profil&quot;
+</code></pre>
+<p>افتح الباب <a href="http://127.0.0.1:8160/">إن المجلس</a> أدخل واحد من المفاتيح التسعة التي صدرت عند الإطلاق يمكن أن تعمل أدوار متعددة في سلاسل منفصلة. وتُولّد الخدمة مفاتيح جديدة في كل مرة تُعيد فيها التصرّف.</p>
+<table>
+<thead>
+<tr>
+<th>مفاتيح المفاتيح</th>
+<th>المجالات التي يمكن تغييرها</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الإدارة</td>
+<td>جميع المجالات المشتركة</td>
+</tr>
+<tr>
+<td>المالية</td>
+<td>المالية والاستثمارات والمواقع والمنافسة والصندوق المستقبلي والسوق العالمية</td>
+</tr>
+<tr>
+<td>IT</td>
+<td>KR Research Labs</td>
+</tr>
+<tr>
+<td>البحوث</td>
+<td>البحث والتطوير KR Research Labs</td>
+</tr>
+<tr>
+<td>السوقيات</td>
+<td>العقود، والأساطيل، والمواقع</td>
+</tr>
+<tr>
+<td>الرياضة</td>
+<td>الرياضة</td>
+</tr>
+<tr>
+<td>مجلس الأشغال</td>
+<td>مجلس الأشغال</td>
+</tr>
+<tr>
+<td>الإنتاج</td>
+<td>العقود، الأسطول، البحث، القهوة</td>
+</tr>
+<tr>
+<td>الموظفون</td>
+<td>هيئة الأركان، الحياة الخاصة، مجلس العمل</td>
+</tr>
+</tbody>
+</table>
+<p>إختار المنطقة في الأعلى وتأكد من وجود عمل مع مفاتيح السهم على الشاشة معانيهم تتطابق مع اليسار و اليمين في اللعبة العرض يستكمل كل ثلاث ثواني اللعبة تفحص النظام مع البيانات الحالية والمال المتاح تحقق من النتيجة قبل اتخاذ القرار التالي تحدث إلى الشخص المختار عند تغييره الخدمة لا تتخطى أوامر الانتظار إذا كان منظر اللعبة قد انتهى 20 إذا فشلت الخدمة ثانية، فإنها لن تقبل أوامر جديدة.</p>
+<h2>في الشبكة الخاصة</h2>
+<p>استخدام صلاحية لقب المضيف TLS- شهادة ومفتاح خاص مرتبط بها. يستعاض عن العنوان المثالي بعنوان الشبكة المحلية لجهاز الكمبيوتر</p>
+<pre><code class="language-powershell">py -3 Online/Vorstand.py &quot;C:\Spiele\Mein Profil&quot; --host 192.168.1.25 --port 8160 --cert zertifikat.pem --key schluessel.pem
+</code></pre>
+<p>اللاعبون يَفْتحونَ HTTPS العنوان مع الاسم المضيف المناسب والميناء. فقط تمرير على مفتاح كل من الصخور عبر قناة محمية والخدمة موجهة إلى جولة خاصة في الشبكة المحلية الموثوق بها أو شبكة البرامج المواضيعية. أنهيه مع Strg+C. اللعبة تنقذ الشركة كالعادة</p>
+</article>
+<a href="../../developer.html?lang=ar-SA#d4">← دليل المطور</a></main></body></html>

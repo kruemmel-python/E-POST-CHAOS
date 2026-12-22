@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>作战平衡 5个外围的定向测试 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=zh-CN">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a><a href="../../index.html?lang=zh-CN">游戏指南</a></nav>
+<select id="lang" aria-label="语言"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" selected>简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>简体中文 · 机器翻译 · <a href="../Dokumentation-Kampfbalance.md.html" lang="de">Deutsch</a></small><article><h1>作战平衡 5个外围的定向测试</h1>
+<h2>更正前的现有数据</h2>
+<p>上一样本与 198 每一对夫妇在舞台上交付的决斗 120 胜利的洛塔尔, 119 备忘 Sandra Scanner, 115 备忘 Stefan, 83 备忘 Kerstin 财务报告和已审计财务报表 82 备忘 Uwe. 于此命令之前已启动的对前一个命令的全部测量 1.6.0 特别是核心项目 Sandra 财务报告和已审计财务报表 Stefan 少得多了 说吧 没有为这个订单再开始完整的系列.</p>
+<p>评价来自:/EPC160/BalanceFull/ 复 文, 文件 Figuren.csv 财务报告和已审计财务报表 Figuren_Arenen.csv. 全部( A) 4.950 双人 100 相位,两相相位相相相相相 经典,AI指数 1, 三个生命,物体和混乱活跃. 老二进制有SHA..256 <code>937e3deadf2936b842b323e8a8e0fd11805a4967105b2aa32864966399519f2b</code>. 从 9.900.000 决斗结束 5.285 画出,没有在时间限制。 样本样本显示 1.000 全部决出相同的值 58 列为相. 流量(每图) 198.000 决一,每个数字和阶段 1.980. 点数配额算上半胜</p>
+<table>
+<thead>
+<tr>
+<th>菲格。 \ N</th>
+<th style="text-align:right">赢</th>
+<th style="text-align:right">点数比</th>
+<th style="text-align:right">管理局</th>
+<th style="text-align:right">冬球</th>
+<th style="text-align:right">抗重力实验室</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lothar Lagerbestand</td>
+<td style="text-align:right">112.394</td>
+<td style="text-align:right">56,79 %</td>
+<td style="text-align:right">53,21 %</td>
+<td style="text-align:right">58,61 %</td>
+<td style="text-align:right">58,79 %</td>
+</tr>
+<tr>
+<td>Sandra Scanner</td>
+<td style="text-align:right">102.057</td>
+<td style="text-align:right">51,57 %</td>
+<td style="text-align:right">53,28 %</td>
+<td style="text-align:right">52,58 %</td>
+<td style="text-align:right">50,83 %</td>
+</tr>
+<tr>
+<td>Stefan</td>
+<td style="text-align:right">97.237</td>
+<td style="text-align:right">49,14 %</td>
+<td style="text-align:right">47,63 %</td>
+<td style="text-align:right">60,20 %</td>
+<td style="text-align:right">52,12 %</td>
+</tr>
+<tr>
+<td>Kerstin</td>
+<td style="text-align:right">88.427</td>
+<td style="text-align:right">44,69 %</td>
+<td style="text-align:right">46,39 %</td>
+<td style="text-align:right">35,35 %</td>
+<td style="text-align:right">36,99 %</td>
+</tr>
+<tr>
+<td>Uwe</td>
+<td style="text-align:right">96.254</td>
+<td style="text-align:right">48,64 %</td>
+<td style="text-align:right">48,01 %</td>
+<td style="text-align:right">52,02 %</td>
+<td style="text-align:right">51,14 %</td>
+</tr>
+</tbody>
+</table>
+<p>Stefan 在冬季舞会上特别引人注目。 Kerstin 处于所有阶段 50 洛特尔,所有这一切。 平和奇的起算值组证实了这两个数字的方向。 这说明该《公约》和这些规则有差异。 对于人类之间的游戏,数据并不提供直接的估计.</p>
+<h2>控制下跨样本</h2>
+<p>与现有项目压力 C++20-在搜索路径中执行编译器。 文件包含对战斗内核的独立测试,没有图形界面或用户配置.</p>
+<pre><code class="language-powershell">g++.exe -std=c++20 -Wall -Wextra -Werror -I. Labor/Kampfbalance.cpp -o H:/EPC160/BalKurz.exe
+H:/EPC160/BalKurz.exe
+H:/EPC160/BalKurz.exe lothar
+</code></pre>
+<p>可选参数Lothar将执行限制在目标核查. 来源于每个图 72 6名反对者的决斗()Klaus, Torsten, Rita, Manfred, Bernd, Erika),上面提到的三个阶段,两个等方和种子的顺序 21 财务报告和已审计财务报表 913. 经典 三条命 AI指数 1, 没有物体, 混乱和危险。 下表包含在范围修正前所测量的数值. 细小的选择说明了力学的用法. 不适合进行总体排名。</p>
+<table>
+<thead>
+<tr>
+<th>菲格。 \ N</th>
+<th style="text-align:right">赢 / 72</th>
+<th style="text-align:right">特别发射</th>
+<th style="text-align:right">其中,角色攻击</th>
+<th style="text-align:right">特别点击</th>
+<th style="text-align:right">救援/未遂后降落</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>洛塔尔</td>
+<td style="text-align:right">41</td>
+<td style="text-align:right">284</td>
+<td style="text-align:right">254</td>
+<td style="text-align:right">208</td>
+<td style="text-align:right">75 / 135</td>
+</tr>
+<tr>
+<td>Sandra Scanner</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">308</td>
+<td style="text-align:right">273</td>
+<td style="text-align:right">205</td>
+<td style="text-align:right">88 / 147</td>
+</tr>
+<tr>
+<td>Stefan</td>
+<td style="text-align:right">43</td>
+<td style="text-align:right">282</td>
+<td style="text-align:right">239</td>
+<td style="text-align:right">156</td>
+<td style="text-align:right">75 / 136</td>
+</tr>
+<tr>
+<td>Kerstin</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">301</td>
+<td style="text-align:right">266</td>
+<td style="text-align:right">278</td>
+<td style="text-align:right">89 / 176</td>
+</tr>
+<tr>
+<td>Uwe</td>
+<td style="text-align:right">31</td>
+<td style="text-align:right">216</td>
+<td style="text-align:right">180</td>
+<td style="text-align:right">140</td>
+<td style="text-align:right">61 / 120</td>
+</tr>
+</tbody>
+</table>
+<p>特殊起步并点击计算技能类事件,包括变体. 滚筒攻击在相应的起动状态被检测出. 每个开始都有可能有多个联系人。 救援行动取决于接下来的登陆 下一次失败之前。 全部五卷的回放都一样 108, y = 569 管理中,有特殊和合法的。 Uwe的距离更短,移动速度更慢,同时重量也更高. 他在小样本中的特殊发射次数较少,但能成功使用通用的救援力学.</p>
+<table>
+<thead>
+<tr>
+<th>菲格。 \ N</th>
+<th style="text-align:right">重量</th>
+<th style="text-align:right">临时</th>
+<th style="text-align:right">影响范围</th>
+<th style="text-align:right">中风/特殊</th>
+<th style="text-align:right">影响力</th>
+<th style="text-align:right">中性特殊性造成的压力 50</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>洛塔尔</td>
+<td style="text-align:right">101</td>
+<td style="text-align:right">345</td>
+<td style="text-align:right">98</td>
+<td style="text-align:right">22 / 64</td>
+<td style="text-align:right">102</td>
+<td style="text-align:right">15</td>
+</tr>
+<tr>
+<td>Sandra Scanner</td>
+<td style="text-align:right">99</td>
+<td style="text-align:right">357</td>
+<td style="text-align:right">98</td>
+<td style="text-align:right">21 / 52</td>
+<td style="text-align:right">105</td>
+<td style="text-align:right">13</td>
+</tr>
+<tr>
+<td>Stefan</td>
+<td style="text-align:right">103</td>
+<td style="text-align:right">310</td>
+<td style="text-align:right">98</td>
+<td style="text-align:right">23 / 52</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">15</td>
+</tr>
+<tr>
+<td>Kerstin</td>
+<td style="text-align:right">98</td>
+<td style="text-align:right">375</td>
+<td style="text-align:right">99</td>
+<td style="text-align:right">21 / 52</td>
+<td style="text-align:right">106</td>
+<td style="text-align:right">22</td>
+</tr>
+<tr>
+<td>Uwe</td>
+<td style="text-align:right">108</td>
+<td style="text-align:right">287</td>
+<td style="text-align:right">88</td>
+<td style="text-align:right">25 / 52</td>
+<td style="text-align:right">103</td>
+<td style="text-align:right">15</td>
+</tr>
+</tbody>
+</table>
+<h3>返回飞行和射程</h3>
+<p>反对 Klaus 不输入, 起始 x = 320 加上试验距离,发射后不进行位置修正. 在管理层,克斯汀的信是 80, 120, 160, 200, 240 财务报告和已审计财务报表 280 一次,每次距离出入境和返回飞行,如果 320 只在外出时. 信归了 36 其余步骤和命中列表在此过程中被清空。 后坐力和被击中防护可以防止第二次接触. 进 72 AI决斗到手 101 回来路上有联系人 返航航班正常运行. 平分损失附加费也会增加成功的双打,无法从这些数据中得出.</p>
+<h3>洛塔尔大赦国际的更正</h3>
+<p>预测数 kampf.hpp 然后我们用未标的飞行速度 两架都飞入 kampftechnik.hpp 带因数 0,84. 同一高度的固定目标到达射弹下方 42 + 688 × 0,84 × 32 / 60 = 350,224 距离 距离 发生时 350 与他会面 15 压力,在 351 财务报告和已审计财务报表 360 失败了 大赦国际以前认为所有三个目标都是可以实现的。</p>
+<p>这两种途径现在都具有常数。 额外的上限在 canSpecial 考虑相对水平速度并击中窗口。 在同一距离上进行的再测试可以提供可达到的,不可达到的,不可达到的,并且与三个被击中的样本相匹配. 所有的角色价值,损坏和飞行行为都保持不变. 目标明确的重复 72 洛塔尔决斗 40 胜利, 284 特别发射; 255 滚动攻击; 210 特别点击; 71 着陆地点 131 救援尝试。 与胜利的区别使得无法对总体平衡作出新的说明. 对于其余四个数字,测试不能证明值有任何变化。</p>
+</article>
+<a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a></main></body></html>

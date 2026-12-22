@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="nl-NL" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 2.1.0 · Lokale acceptatietests · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=nl-NL">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a><a href="../../index.html?lang=nl-NL">Spelhandleiding</a></nav>
+<select id="lang" aria-label="Taal"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" selected>Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Nederlands · Automatische vertaling · <a href="../Dokumentation-Abnahme210.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 2.1.0 · Lokale acceptatietests</h1>
+<h2>Spelen</h2>
+<p>Openen <strong>F5 → P → F1</strong>. Als er geen server is geconfigureerd, kopieer dan de operator DNS naam en poort. In de map gebruiken <strong>B</strong> Om te bevestigen. Privé-uitnodigingen van de vorige soort blijven mogelijk. Spelers zijn verantwoordelijk voor het delen van wachtwoorden of korte codes.</p>
+<h2>Testresultaten</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Opmerkingen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KR Compiler IDE 4.3.2 en Windows x64</td>
+<td>1.079 Geslaagd met geïntegreerde tests. Het ontwikkelaarspakket werd uitgepakt en gecombineerd met de afzonderlijk gebouwde KRVN-Client en bestaande server core gecompileerd. Toen kwam de offline key help, distributie scripts en documentatie. De gecompileerde spel- en netwerkbronnen werden vergeleken met het archief.</td>
+</tr>
+<tr>
+<td>Windows- Installatie</td>
+<td>1.079 Testen doorstaan. 172 Bestanden van game map, uitgepakt en geïnstalleerd versie via SHA-256 vergeleken.</td>
+</tr>
+<tr>
+<td>Linux- Speel</td>
+<td>1.079 controles in het pakje op Wine 9.0 Onder Ubuntu 24.04 in WSL met virtuele audio apparatuur. De Linux- De uitvoer van de spelclient gebruikt de Windows-EXE. De Linux-Broker is inheems.</td>
+</tr>
+<tr>
+<td>Kamerlijst</td>
+<td>Drie gasten zochten een openbare, wachtwoord beveiligde kamer via de tussenpersoon. Een vechter gebruikte een directe verbinding, een andere en de toeschouwer gebruikt Relay. Eén stoel werd na onderbreking hersteld. De vier processen hebben hetzelfde resultaat opgeleverd.</td>
+</tr>
+<tr>
+<td>TV, World Cup en de klasse van de gezamenlijke onderneming</td>
+<td>Eén gastheer en drie toeschouwers per scenario. De tv-tests testten ook tips, tuning, reacties en synthetisch geluid. De fractie heeft voor een machine gestemd. Na de eerste facturering, alle vier processen gemeld 16.918 de euro; 20 personeel; 69 Moraliteit, vier voorraden, vier machines en 238 gesorteerde eenheden.</td>
+</tr>
+<tr>
+<td>Fout van de lijn</td>
+<td>Later bij het publiek, annulering van de host in frame 198. Spelers en toeschouwers uit frame 214 Weer verbonden. Vervangingshost op de stoel 2 en AI voor de chique plek om te frame 244 waargenomen. Gemeten TATARUS Waarden 0,06 en 0,095.</td>
+</tr>
+<tr>
+<td>Verdere tests</td>
+<td>Abortus en herregistratie evenals kunstmatig vertraagde gasten gingen door gemengde paden. De regio classificatie was met Online/Welttest.py Gecheckt.</td>
+</tr>
+<tr>
+<td>Doorlopend WK</td>
+<td>181 gesimuleerde ontmoetingen en start van de volgende cyclus. In de afzonderlijke rit met een korte ruimtedoorgangstijd, een latere gast observeerde de transmissie. Het station heeft een nieuwe kamer vrijgegeven na afloop. Gasten moeten weer naar de nieuwe kamer.</td>
+</tr>
+<tr>
+<td>Makelaar</td>
+<td>Windows en Ubuntu onder WSL. De tests omvatten IPv6, drie parallelle wachtwoord toepassingen, directory, geforceerd Relay, direct pad, havenverandering en 16 MiB per richting per TCP, rechtstreeks UDP en UDP-Relay. De afzonderlijke belastingstest op 100 Cycluss eindigde na ronde 301 Seconden met nul kamers, actieve verbindingen en tickets.</td>
+</tr>
+<tr>
+<td>Taal</td>
+<td>20 Catalogussen bij elk 22.570 Sleutels. De zoekopdracht werd uitgevoerd in alle taalvarianten. De Duitse en Arabische standpunten werden visueel onderzocht. Een volledige beoordeling van de moedertaal is in behandeling.</td>
+</tr>
+<tr>
+<td>Voorziening</td>
+<td>Spielpaket.ps1 heeft lokaal met een tijdelijk certificaat TLS-Verbinding aangevinkt en een adreslijst voor de game map wordt gegenereerd.</td>
+</tr>
+</tbody>
+</table>
+<h2>Gecorrigeerd in de test</h2>
+<p>Gelijktijdige verbinding kan mislukken als de wachtwoordcontrole werd gebruikt. De test wacht nu op vrije capaciteit. Voor dynamische poorten houdt de tussenpersoon rekening met gereserveerde UDP-Bloks en controleert alternatieve poortparen. De getroffen scenario&#x27;s werden opnieuw met succes getest. In de afzonderlijke grafische test ontbrak de PDF in de testmap. De herhaling met PDF bestond.</p>
+<h2>Toepassingsgebied</h2>
+<p>Het contract omvat het lokale onderzoek en de levering van de zelfwerkende tussenpersoon. Er is geen permanente publieke server ingesteld. Geen test over onafhankelijke internetverbindingen, cellulaire CGNAT of echte WLAN-verandering. Dat is het UDP- Procedure van KRVN Gebruik je eigen kandidaten en terugvalpaden. De STUN-Binddienst wordt gebruikt voor diagnose. De implementatie levert geen volledige ICE of TURN-interoperabiliteit op. Een volledige wijziging van de internettoegang kan een herinstelling van de zitting vereisen.</p>
+<p>Elke zoekopdracht omvat een tussenpersoon. Favorieten zijn lokale, onbevestigde namen. De kracht van het spel komt uit het profiel. Een gemeenschappelijke bedrijfslaag gebruikt zijn eigen vergaderbalans. De wereldranglijst omvat de seizoensbestanden die door de exploitant zijn geïntegreerd. Een vervangende host vereist een eerder verleende toestemming en een permanente tussenpersoon. De TATARUS Waarden worden overgenomen wanneer het profiel actief is verbonden buiten de competitiemodus. Speech tests gebruikten een synthetische test toon. De vier uur durende test werd weggelaten zoals overeengekomen.</p>
+<p>De bestaande PDF 2.0.0 wordt bewaard. Leg de nieuwe functies uit Dokumentation/Freitag210.md, Dokumentation/DauerWM210.md en Dokumentation/Online210.html en geïntegreerde bijstand. De server installatie is in Betrieb210.md beschreven in het desbetreffende broker pakket.</p>
+</article>
+<a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a></main></body></html>

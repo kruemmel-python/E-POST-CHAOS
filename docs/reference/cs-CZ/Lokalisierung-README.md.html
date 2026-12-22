@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="cs-CZ" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>i18Token n E-POST CHAOS · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=cs-CZ">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a><a href="../../index.html?lang=cs-CZ">Návod ke hře</a></nav>
+<select id="lang" aria-label="Jazyk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" selected>Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Čeština · Strojový překlad · <a href="../Lokalisierung-README.md.html" lang="de">Deutsch</a></small><article><h1>i18Token n E-POST CHAOS</h1>
+<h2>Původ</h2>
+<p>Složka i18Token obsahuje jádro C + + z projektu i18Token Motor - hlavní vývojář. Dodávané <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Lokalisierung/i18Token/LICENSE">Licenční soubor</a> je GNU AGPL v3. Původní odznak README se jmenuje MIT. Tato integrace přebírá dodaný licenční text beze změny. Za objasnění možného samostatného vydání odpovídá nositel práv.</p>
+<p>Am 20.12.2026 v této kopii přístup k aktivnímu katalogu C++20- Atomika přepnuta, čtení dotazy pro zkoušku doplněna, umístění indexy a rekurzní hloubka zkoušky omezena, a únikové sekvence doplněny o procenta a prostory. Zdrojové soubory původního motoru zůstávají oddělené.</p>
+<h2>Běh</h2>
+<p>To je KR- Spojení projektu core.hpp Jednou v jeho jedné překladatelské jednotce. Hlavička zahrnuje implementaci motoru. K tomu se nevyžaduje další motor DLL.</p>
+<p>Epci18n : : zatížení funkcí zatížení UTF-8- Katalogy ze zadaného adresáře. Kontroluje syntax, dvojité klíče, UTF-8, reference, cykly a stávající identifikátory jazyka. Neúspěšná změna získá dříve aktivní pohled. Neplatný nebo chybějící výslovně vybraný katalog poskytuje nepravdivé informace. Němec pracuje přímo přes zdrojové texty, pokud chybí katalogový soubor.</p>
+<p>V případě chybějících vstupů se první portugalský člen vztahuje na Brazílii a poté na britskou angličtinu. Ostatní neněmecké jazyky používají britskou angličtinu jako rezervu. Volitelný katalog header @ meta fallback = xx - XX může změnit pořadí. Pokud není překlad, vyhledání používá německý zdrojový text. Funkce lookupToken očekává ID a vrátí prázdný řetězec, pokud ID není známo.</p>
+<p>Německý řetězec určuje 16- pravoúhlý identifikátor pomocí FNV - 1a 64 o nezměněné UTF-8- Bytes. Rovněž je důležité kapitalizace a prázdný prostor. Formát katalogu umožňuje volitelné štítky v závorkách po ID. Příklad hello výstupního klíče</p>
+<pre><code class="language-text">@meta locale=fr-FR
+a430d84680aabd0b: Bonjour
+</code></pre>
+<p>Nádoby %0, %1 atd. mohou změnit pořadí. Jména předaných hráčů a další argumenty jsou doslovné. Dvojité procento znaménko dává procento znaménko. Dvojité @ = jeden @. Písařské \ s dostane mezery na hranách. Dvojitý lomítko dává jediné lomítko. Varianty { 0 }, { 1 }, { 2 }, { několik }, { mnoho } a { další } jsou k dispozici pro celé plurality.</p>
+<h2>Zkouška</h2>
+<p>V projektu napětí s C++20- Nástrojový řetěz KR Compiler IDE Vykonávejte.</p>
+<pre><code class="language-powershell">g++ -std=c++20 -Wall -Wextra -Werror Lokalisierung/test.cpp -o TestI18n.exe
+./TestI18n.exe
+g++ -std=c++20 -Wall -Wextra -Werror Lokalisierung/qa.cpp -o Katalogtest.exe
+./Katalogtest.exe Sprachen &gt; Kataloge.csv 2&gt; Katalogfehler.txt
+</code></pre>
+<p>Izolovaná zkouška motoru vytváří vlastní soubory vzorků v dočasném adresáři. QA, na druhou stranu, kontroluje skutečný 20 Katalogy před každým náhradním usnesením proti de - DE. Hlásí chybějící a neočekávané ID, prázdné hodnoty, poškozené znaky a vadné štítky. Stejné řetězce se počítají odděleně, jako jména a některé výrazy mohou být stejné v různých jazycích. Return value 0 znamená, že strukturální zkouška byla provedena. Komplex německého zdrojového katalogu, jazykové kvality a viditelných šířek textu vyžaduje další vyšetření.</p>
+</article>
+<a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a></main></body></html>

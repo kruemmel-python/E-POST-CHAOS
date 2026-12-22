@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="fr-FR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Balance de combat · Tests ciblés pour les cinq aberrations · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=fr-FR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=fr-FR#d4">← Guide de développement</a><a href="../../index.html?lang=fr-FR">Manuel du jeu</a></nav>
+<select id="lang" aria-label="Langue"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" selected>Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Français · Traduction automatique · <a href="../Dokumentation-Kampfbalance.md.html" lang="de">Deutsch</a></small><article><h1>Balance de combat · Tests ciblés pour les cinq aberrations</h1>
+<h2>Données existantes avant la correction</h2>
+<p>L&#x27;échantillon précédent avec 198 Duels par chiffre sur une étape par couple livré 120 Victoires pour Lothar, 119 pour Sandra Scanner, 115 pour Stefan, 83 pour Kerstin et 82 pour Uwe. Dans le déjà commencé avant cette commande mesure complète de la précédente 1.6.0 Noyau en particulier Sandra et Stefan beaucoup moins. Aucune autre série complète n&#x27;a été lancée pour cette commande.</p>
+<p>Évaluation de H:/EPC160/BalanceFull/Résultat, fichiers Figuren.csv et Figuren_Arenen.csv. Tous 4.950 paires, 100 Stades, deux séquences de sièges, dix valeurs de départ par paire. Classique, indice AI 1, Trois vies, des objets et un chaos actif. L&#x27;ancien binaire avait SHA-256 <code>937e3deadf2936b842b323e8a8e0fd11805a4967105b2aa32864966399519f2b</code>. De 9.900.000 Les duels sont terminés 5.285 Dessiner et aucun sur la limite de temps. Les échantillons ont montré que 1.000 Valeurs identiques en tous 58 Colonnes. Flux par chiffre 198.000 Duels un, par figure et par étape 1.980. Le quota de points compte un tirage au sort comme une demi- victoire.</p>
+<table>
+<thead>
+<tr>
+<th>- C&#x27;est pas vrai</th>
+<th style="text-align:right">Gagner</th>
+<th style="text-align:right">Taux de points</th>
+<th style="text-align:right">Direction générale</th>
+<th style="text-align:right">Balle d&#x27;hiver</th>
+<th style="text-align:right">Laboratoire d &#x27; antigravité</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lothar Lagerbestand</td>
+<td style="text-align:right">112.394</td>
+<td style="text-align:right">56,79 %</td>
+<td style="text-align:right">53,21 %</td>
+<td style="text-align:right">58,61 %</td>
+<td style="text-align:right">58,79 %</td>
+</tr>
+<tr>
+<td>Sandra Scanner</td>
+<td style="text-align:right">102.057</td>
+<td style="text-align:right">51,57 %</td>
+<td style="text-align:right">53,28 %</td>
+<td style="text-align:right">52,58 %</td>
+<td style="text-align:right">50,83 %</td>
+</tr>
+<tr>
+<td>Stefan</td>
+<td style="text-align:right">97.237</td>
+<td style="text-align:right">49,14 %</td>
+<td style="text-align:right">47,63 %</td>
+<td style="text-align:right">60,20 %</td>
+<td style="text-align:right">52,12 %</td>
+</tr>
+<tr>
+<td>Kerstin</td>
+<td style="text-align:right">88.427</td>
+<td style="text-align:right">44,69 %</td>
+<td style="text-align:right">46,39 %</td>
+<td style="text-align:right">35,35 %</td>
+<td style="text-align:right">36,99 %</td>
+</tr>
+<tr>
+<td>Uwe</td>
+<td style="text-align:right">96.254</td>
+<td style="text-align:right">48,64 %</td>
+<td style="text-align:right">48,01 %</td>
+<td style="text-align:right">52,02 %</td>
+<td style="text-align:right">51,14 %</td>
+</tr>
+</tbody>
+</table>
+<p>Stefan Il est particulièrement visible sur le Balle d&#x27;hiver. Kerstin est sur toutes les étapes sous 50 %, Lothar sur tout ça. Les groupes de valeurs de départ, même et étrange, confirment la direction des deux figures. Cela indique des différences dans cette AI et ces règles. Pour les jeux entre humains, les données ne fournissent pas une estimation directe.</p>
+<h2>Échantillons croisés contrôlés</h2>
+<p>Dans le projet, la pression avec l&#x27;existant C++20- Exécuter les compilateurs dans le chemin de recherche. Le fichier contient un test autonome du noyau de bataille sans interface graphique ou profil utilisateur.</p>
+<pre><code class="language-powershell">g++.exe -std=c++20 -Wall -Wextra -Werror -I. Labor/Kampfbalance.cpp -o H:/EPC160/BalKurz.exe
+H:/EPC160/BalKurz.exe
+H:/EPC160/BalKurz.exe lothar
+</code></pre>
+<p>Le paramètre optionnel lothar limite l&#x27;exécution à la vérification ciblée. Origine de chaque figure 72 Duels de six adversaires ()Klaus, Torsten, Rita, Manfred, Bernd, Erika), les trois étapes mentionnées ci-dessus, deux séquences de carrés et les graines 21 et 913. Classique, trois vies, indice AI 1, sans objets, chaos et danger. Le tableau suivant contient les valeurs mesurées avant la correction de la plage. La petite sélection illustre l&#x27;utilisation de la mécanique. Il ne convient pas pour un classement général.</p>
+<table>
+<thead>
+<tr>
+<th>- C&#x27;est pas vrai</th>
+<th style="text-align:right">Gagne / 72</th>
+<th style="text-align:right">Lancements spéciaux</th>
+<th style="text-align:right">dont attaque de rôles</th>
+<th style="text-align:right">Résultats spéciaux</th>
+<th style="text-align:right">Débarquement après le sauvetage/les tentatives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lothar</td>
+<td style="text-align:right">41</td>
+<td style="text-align:right">284</td>
+<td style="text-align:right">254</td>
+<td style="text-align:right">208</td>
+<td style="text-align:right">75 / 135</td>
+</tr>
+<tr>
+<td>Sandra Scanner</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">308</td>
+<td style="text-align:right">273</td>
+<td style="text-align:right">205</td>
+<td style="text-align:right">88 / 147</td>
+</tr>
+<tr>
+<td>Stefan</td>
+<td style="text-align:right">43</td>
+<td style="text-align:right">282</td>
+<td style="text-align:right">239</td>
+<td style="text-align:right">156</td>
+<td style="text-align:right">75 / 136</td>
+</tr>
+<tr>
+<td>Kerstin</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">301</td>
+<td style="text-align:right">266</td>
+<td style="text-align:right">278</td>
+<td style="text-align:right">89 / 176</td>
+</tr>
+<tr>
+<td>Uwe</td>
+<td style="text-align:right">31</td>
+<td style="text-align:right">216</td>
+<td style="text-align:right">180</td>
+<td style="text-align:right">140</td>
+<td style="text-align:right">61 / 120</td>
+</tr>
+</tbody>
+</table>
+<p>Débuts spéciaux et les résultats comptent les événements de la classe Compétence, y compris les variantes. L&#x27;attaque du rouleau est détectée à l&#x27;état de départ respectif. Plusieurs contacts par début sont possibles. Un sauvetage compte sur l&#x27;atterrissage suivant avant la prochaine panne. Les cinq bobines ont toutes le même retour de x = 108, y = 569 dans la direction avec spécial et légal. La portée plus courte et le mouvement plus lent de Uwe sont accompagnés d&#x27;un poids plus élevé. Il a moins de lancements spéciaux dans le petit échantillon, mais peut utiliser avec succès les mécaniciens de sauvetage communs.</p>
+<table>
+<thead>
+<tr>
+<th>- C&#x27;est pas vrai</th>
+<th style="text-align:right">Poids</th>
+<th style="text-align:right">Temporaire</th>
+<th style="text-align:right">Portée des impacts</th>
+<th style="text-align:right">Course de récupération / Spécial</th>
+<th style="text-align:right">Force d &#x27; impact</th>
+<th style="text-align:right">Stress dû à une spéciale neutre à distance 50</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lothar</td>
+<td style="text-align:right">101</td>
+<td style="text-align:right">345</td>
+<td style="text-align:right">98</td>
+<td style="text-align:right">22 / 64</td>
+<td style="text-align:right">102</td>
+<td style="text-align:right">15</td>
+</tr>
+<tr>
+<td>Sandra Scanner</td>
+<td style="text-align:right">99</td>
+<td style="text-align:right">357</td>
+<td style="text-align:right">98</td>
+<td style="text-align:right">21 / 52</td>
+<td style="text-align:right">105</td>
+<td style="text-align:right">13</td>
+</tr>
+<tr>
+<td>Stefan</td>
+<td style="text-align:right">103</td>
+<td style="text-align:right">310</td>
+<td style="text-align:right">98</td>
+<td style="text-align:right">23 / 52</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">15</td>
+</tr>
+<tr>
+<td>Kerstin</td>
+<td style="text-align:right">98</td>
+<td style="text-align:right">375</td>
+<td style="text-align:right">99</td>
+<td style="text-align:right">21 / 52</td>
+<td style="text-align:right">106</td>
+<td style="text-align:right">22</td>
+</tr>
+<tr>
+<td>Uwe</td>
+<td style="text-align:right">108</td>
+<td style="text-align:right">287</td>
+<td style="text-align:right">88</td>
+<td style="text-align:right">25 / 52</td>
+<td style="text-align:right">103</td>
+<td style="text-align:right">15</td>
+</tr>
+</tbody>
+</table>
+<h3>Vol et portée de retour</h3>
+<p>Opposition Klaus sans entrée, début x = 320 plus la distance d&#x27;essai, aucune correction de position après le lancement. Dans la direction, la lettre de Kerstin était 80, 120, 160, 200, 240 et 280 une fois chaque distance jusqu&#x27;au vol de départ et de retour, si 320 Seulement en sortant. La lettre retourne 36 les étapes restantes et la liste des succès sont vidées dans le processus. Retrouver et frapper la protection peut empêcher un second contact. Dans le 72 Arrivée des duels AI 101 Des contacts sur le chemin du retour. Le vol de retour fonctionne. Une majoration forfaitaire des dommages augmenterait également les doubles succès et ne peut être déduite de ces données.</p>
+<h3>Correction de l&#x27;IA de Lothar</h3>
+<p>Les prévisions en kampf.hpp Ensuite, nous avons utilisé la vitesse de vol non-écailleuse. Les deux étagères volent dans kampftechnik.hpp avec facteur 0,84. Une cible fixe à la même hauteur atteint le projectile juste en dessous 42 + 688 × 0,84 × 32 / 60 = 350,224 Distance. En cas de 350 avec 15 Le stress, dans 351 et 360 Ça a échoué. L&#x27;IA a précédemment considéré que les trois objectifs étaient réalisables.</p>
+<p>Les deux chemins partagent maintenant le facteur constant. Une limite supérieure supplémentaire canSpecial considère la vitesse horizontale relative et touche la fenêtre. Le test de nouveau aux mêmes distances permet d&#x27;atteindre, inaccessible, inaccessible et correspond aux trois échantillons touchés. Toutes les valeurs de caractère, les dommages et le comportement en vol sont restés les mêmes. La répétition ciblée de 72 Lothar Duels 40 victoires, 284 lancements spéciaux; 255 les attaques de roulement; 210 des résultats spéciaux; et 71 Débarquements à 131 Les tentatives de sauvetage. La différence par rapport à une victoire ne permet pas de faire une nouvelle déclaration sur l&#x27;équilibre global. Pour les quatre autres chiffres, les essais ne justifient aucune modification des valeurs.</p>
+</article>
+<a href="../../developer.html?lang=fr-FR#d4">← Guide de développement</a></main></body></html>

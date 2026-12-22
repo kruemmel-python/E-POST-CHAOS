@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="tr-TR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.1.0 · Yerel kabul testleri 19. Aralık Aralık 2026 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=tr-TR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a><a href="../../index.html?lang=tr-TR">Oyun kılavuzu</a></nav>
+<select id="lang" aria-label="Dil"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" selected>Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Türkçe · Makine çevirisi · <a href="../Dokumentation-Abnahme110.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.1.0 · Yerel kabul testleri 19. Aralık Aralık 2026</h1>
+<p>The The Windows-x64 Versiyon, ile yaratıldı KR Compiler IDE 4.3.2, C++20, Rust ve SDL3. Oyun inşa edildi ve UI sınavları altında kaldı Windows. İkinci yerli sunucu çekirdeği Ubuntu&#x27;da koştu 24.04.1 WSL&#x27;de. Kabul dört saatlik bir test içermez.</p>
+<h2>Kontrollü dosyalar</h2>
+<table>
+<thead>
+<tr>
+<th>Dosya</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.1.0/EPostChaos-1.1.0-Windows-x64.zip">EPostChaos-1.1.0-Windows-x64.zip</a></td>
+<td><code>3334f06f896af2b0da58029cd9038c579b064503db675edaa16aefe51b7bb3ae</code></td>
+</tr>
+<tr>
+<td>EPostChaos.exe AMD64</td>
+<td><code>369ad9c3c4b97a7c45d9bd29963dc77bb78c7310db17f5acb609eaf1884b2c4f</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Spielanleitung.pdf">Spielanleitung.pdf</a> · 73 Sides</td>
+<td><code>ba0c11d5bf8e1d4fb8d5d19823e3802f3bebbd806fb86e5af03f536782b49c50</code></td>
+</tr>
+</tbody>
+</table>
+<p>ZIP içerecektir 28 dosyaları ve dosyaları vardır 18.820.423 Bytes. Unpacking&#x27;den sonra, dahil edilen dosyalar inşaat çıktısıyla eşleştirildi. Seçmeli taksit bağlantı olmadan ayrı bir hedef rehberinde koştu. Portatif EXE bir tane ile birlikte koştu Windows Sistem klasörü sınırlı arama yolunu kısıtladı. SDL Ses ve Ses Windows-Voice çıktı pencere testinde işlem için hazırdı. EXE&#x27;nin run-off takipi, ayrı inşa edilmiş simülasyon test tezgahlarının olduğu gibi yapıldı.</p>
+<h2>Oyun ve depolama</h2>
+<table>
+<thead>
+<tr>
+<th>Alan Alanı</th>
+<th>Test edilen kapsamı ve sonucu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KR-Building -</td>
+<td>422 Başarılı sınavlar. Re-unpacking 422, artı pencere başlıyor, mola, geri dönüş ve düzenli son.</td>
+</tr>
+<tr>
+<td>Oyun dünya</td>
+<td>29 Arenes × 75 olaylar; 1.166.400 Simülasyon çağrıları, seçim, pozisyonlar, stres ve proje sınırlarında hata yoktur.</td>
+</tr>
+<tr>
+<td>Dual matrix</td>
+<td>528 Pairs × 29 Sahneler × her iki dizi. 30.624 Duels, on AI seviyelerini değiştirir, zaman sınırı aşamaz. İkinci run bir byte-like CSV verdi.</td>
+</tr>
+<tr>
+<td>Oyun modları</td>
+<td>128 Önceki serinin Oyunları ve 51 Diğer Oyunlar with with other Games with 490 Test kriterleri. Ek Ek 290 Tüm aşamalarda on yeni mod için oyunlar. İki UI serisi ile 321 ve 221 Başarılı testler.</td>
+</tr>
+<tr>
+<td>Kampanya II</td>
+<td>Bütün Bütün 15 Bölümler ve iki ve dört AI yerleriyle altı gizli arşivler. Karışık grup ayrıca gizli sona ulaştı.</td>
+</tr>
+<tr>
+<td>Şekiller Şekiller</td>
+<td>706 Şekil kontrolleri, 721 Mühendislik sınavları; ve 921 ← Eski kontroller. 429 Çeşitli temsiller, tam AI ligi ile 528 toplantılar.</td>
+</tr>
+<tr>
+<td>Central Central</td>
+<td>133 Eski profilli başarılı testler 0.9.0, aşamalar, ağ görüntüleri, stüdyo ve 25 Jukebox başlıkları.</td>
+</tr>
+<tr>
+<td>Şirket</td>
+<td>125 Kimlik ve damga pasaportları da dahil olmak üzere kontroller 1.0.0, haritalar, gerçek savaş koşmak, kart vurmak, simülatörü, profil değişikliği, ihracat, kurtarma, bozulmuş veriler ve modlar.</td>
+</tr>
+<tr>
+<td>Film Archive</td>
+<td>19 Eski Sahneler Version from Version 1.0.0 Yerel olarak okumak ve yeni formata transfer. Cut data ve eski ağ paketleri reddedildi.</td>
+</tr>
+</tbody>
+</table>
+<p>Ayrılma <a href="Dokumentation-Figuren110.md.html">Şekil satırları</a> Dahiller dahil olmak üzere dahil 94.560 Duels. Rita Kazanan kazanmak 2.392 Of of Of 4.800 Doğrudan karşılaşmalar, Torsten 2.395, 13 Bir kravatta sona ermişlerdi. Dağıtım aşama tarafından farklıdır. Profesyoneller tarafından alın Rita 217 Of of Of 480 Katkılar, trenle 300 Of of Of 480. Genel sonuç, her bireysel kombinasyonun bile dengesini işgal etmiyor.</p>
+<p>Bütünleme sırasında, diğer şeyler arasında, çift hazır bir mod klasörü, sıfır bir hit istatistiki, çok kısa iş ve özel yükler yanı sıra yanlışlıkla kabul edilen son güçle bir tuzak fark edildi. Düzeltmelerden sonra, ilişkili çekler tekrar çalıştırıldı. İstatistiksel testte, the istatistiksel test, the 22 Haritada hit 22 Savaşta İletişim.</p>
+<h2>VSync ile ölçümler</h2>
+<p>Her bir run içerecektir 780 Ses yükü olmadan görüntüler, 780 sentetik bir ses yükü ile ve 600 Replay görüntüleri. Aktif zaman giriş, simülasyon, çizim ve zaman bekliyor SDL_RenderPresent. Girişin ardından planlanan bekleme aşaması, ek olarak çıkış aralığına akışlar.</p>
+<table>
+<thead>
+<tr>
+<th>ölçüm değeri</th>
+<th style="text-align:right">Geliştirme süreci</th>
+<th style="text-align:right">Final stand A</th>
+<th style="text-align:right">Final stand B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aktif zaman, ms&#x27;ta medyan</td>
+<td style="text-align:right">8,978</td>
+<td style="text-align:right">8,980</td>
+<td style="text-align:right">8,991</td>
+</tr>
+<tr>
+<td>Aktif zaman, 99. Percentile in ms</td>
+<td style="text-align:right">12,805</td>
+<td style="text-align:right">10,646</td>
+<td style="text-align:right">9,673</td>
+</tr>
+<tr>
+<td>Aktif zaman, ms maksimum</td>
+<td style="text-align:right">29,656</td>
+<td style="text-align:right">60,164</td>
+<td style="text-align:right">40,400</td>
+</tr>
+<tr>
+<td>Aktif zaman Over Active time over 16,67 ms m</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>Çıkış mesafe, ms&#x27;ta medyan</td>
+<td style="text-align:right">16,666</td>
+<td style="text-align:right">16,667</td>
+<td style="text-align:right">16,668</td>
+</tr>
+<tr>
+<td>Çıktı mesafe, 99. Percentile in ms</td>
+<td style="text-align:right">19,126</td>
+<td style="text-align:right">18,031</td>
+<td style="text-align:right">17,342</td>
+</tr>
+<tr>
+<td>Present returns per second</td>
+<td style="text-align:right">59,94</td>
+<td style="text-align:right">59,82</td>
+<td style="text-align:right">59,84</td>
+</tr>
+</tbody>
+</table>
+<p>Aktif zaman devam etti 99. Her üç kişiden yüzdeile, altında çalışır 16,67 ms. Bireysel görüntüler eşini geçti. Test tezgahı sunum çağrısından geri dönüşünü ölçer. Fiziksel ekrandaki garantili bir görüntü zamanı veya geç kalmışlık bundan elde edilemez.</p>
+<h2>Ağ ve Ses</h2>
+<p>Her kullanılan beş yerel gecikme profili 120 Cevaplar olmadan ve 120 sentetik ses yükü ile. Kullanılan izole test programı kullanılmış TCP 49289, Düzenli port port&#x27;un portatif versiyonu 47931.</p>
+<table>
+<thead>
+<tr>
+<th>Özellikler Özellikleri Doğrulama Özellikler</th>
+<th style="text-align:right">P95 Ses yükü olmadan ms</th>
+<th style="text-align:right">P95 ms içinde ses yükü ile</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 ms m</td>
+<td style="text-align:right">3,01</td>
+<td style="text-align:right">3,56</td>
+</tr>
+<tr>
+<td>40 ms m</td>
+<td style="text-align:right">44,88</td>
+<td style="text-align:right">44,14</td>
+</tr>
+<tr>
+<td>80 ms m</td>
+<td style="text-align:right">91,40</td>
+<td style="text-align:right">85,23</td>
+</tr>
+<tr>
+<td>150 ms m</td>
+<td style="text-align:right">157,59</td>
+<td style="text-align:right">154,35</td>
+</tr>
+<tr>
+<td>80 dalgalanmalarla ms with changes</td>
+<td style="text-align:right">105,84</td>
+<td style="text-align:right">110,54</td>
+</tr>
+</tbody>
+</table>
+<p>Bütün Bütün 1.200 TLS-Answers geldi. En büyük kuyruk ölçülmüş dahil edildi 423 Byte. Kaybedilen dil bloğu sayılmamıştı. Bu Relay Teslimat eklenmiş ek teslim 240 Cevaplar. Yerli sunucu çekirdeği her var 341 Ağ görüntü testleri için 29 modlar ve modlar 29 Arenas. Ayrıca kontrol odası erişim, grup dili, seyirci sohbet, bağlantı arızası, AI yedek, yeni yenidenmasyon bileti ve ev sahibi değişimdi.</p>
+<p>Yeni bir koruma lobisi yedek ev sahipliği yeni bir korumalı bir lobi açar. Grup orada kesinti oyunu yeniden başlatır. Ses testleri sanal cihazlar ve test sinyalleri kullandı. Gerçek kafalar, oda akustikları, internet rotaları ve halk sunucular pratik olarak test edilmedi. Gönüllü versiyon karşılaştırması dokuz yerel yanıtla kontrol edildi. İngilizce metinler makine tarafından aktarıldı ve kısmen editör olarak revize edildi. Kompozit metin durumunda, Alman parçaları kalabilir.</p>
+<h2>Tekrar Tekrar</h2>
+<p><a href="Labor-README.md.html">Test paketi</a> · <a href="Dokumentation-Entwicklung.md.html">Windows-Building -</a> · <a href="Dokumentation-Modi110.md.html">Oyun modları</a> · <a href="Dokumentation-Figuren110.md.html">Şekiller ve denge</a> · <a href="Dokumentation-Mehrspieler.md.html">Server ve Dil</a></p>
+</article>
+<a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a></main></body></html>

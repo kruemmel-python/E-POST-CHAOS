@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-US" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Network acceptance tests for E-POST CHAOS 1.3.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=en-US">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=en-US#d4">← Developer guide</a><a href="../../index.html?lang=en-US">Game guide</a></nav>
+<select id="lang" aria-label="Language"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" selected>English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>English (US) · Machine translation · <a href="../Dokumentation-Netzabnahme130.md.html" lang="de">Deutsch</a></small><article><h1>Network acceptance tests for E-POST CHAOS 1.3.0</h1>
+<p><strong>Standing 19. December 2026 · Protocol 11 · Local development review</strong></p>
+<p>The test used separate processes on a development PC. The Windows- and Linux-Server cores were installed after the balance correction for Rita and Torsten newly built from the same source. The tests under Linux They were running on WSL in Ubuntu.</p>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dedicated servers</td>
+<td>Windows x64 and Linux x64 each of the following 746 net image tests in 64 modes and 56 Arenas. Both processed seven large-scale variants as well as 8 Active active TLS-connections and 16 Spectators at the same time. Further connections above the limit were rejected.</td>
+</tr>
+<tr>
+<td>Rooms and season</td>
+<td>Room directory, password, readiness, resumption with new ticket, AI replacement, advancement, tournament plans with 4, 8, 16, 32 and 64 Places, seasonal changes, rejection of changed rating data as well as ongoing IP locks and mute circuits passed. The tournament exam controlled the tournament schedule.</td>
+</tr>
+<tr>
+<td>Windows-Game client</td>
+<td>The test client played against the updated Windows Server in classic room and in eight-player team combat. Both used the final arena and the last playable role.</td>
+</tr>
+<tr>
+<td>Host change in the game</td>
+<td>In a round of four and a round of eight, another player joined in the ongoing fight. After the forced TCP-Cancel took over a previously confirmed replacement host. In the eighth round, all confirmed 16 Spectators before and after changing their seats. The AI took over the character of the fancy host.</td>
+</tr>
+<tr>
+<td>Network images</td>
+<td>15.759 Classical images covered 64 modes; 64 Figures, 56 arenas; and 15 AI levels. The biggest was 1.909 Byte long. All 250 Event IDs were checked separately. 47.469 Other images captured all 392 Combinations of seven rules of the contest and 56 Arenae until the result.</td>
+</tr>
+<tr>
+<td>Archives</td>
+<td>19 EPC8-, 29 EPC9- and 44 EPC10-Images from previous scores were placed locally in EPC11 translate and re-read. The network reader rejected the old formats. Shortened images were discarded.</td>
+</tr>
+<tr>
+<td>Language</td>
+<td>Test signals covered calibration, noise and echo reduction, automatic volume, four voice filters, stereo runtime and direction. The four local signals, WAV announcements, subtitle silence and the separate viewer channel also existed. Windows-Diktat recognized a German-language test set 200 synthetically generated audio frames.</td>
+</tr>
+<tr>
+<td>deceleration and Relay</td>
+<td>The development client received 0, 40, 80 and 150 ms nominal round time and at 80 ms with jitter in each case 240 Complete TLS-Answers. The Separate Relay-test transmitted data to 23 parallel guest connections. An additional run used real gaming processes.</td>
+</tr>
+</tbody>
+</table>
+<p>Two reading errors were found during the net image check. In the Arena 42 the uppermost pedestal may be temporarily zero in width when pulled in. In air combos, figures can fly above the previous height range. After the corrections, the entire net image test was passed.</p>
+<h2>Verification</h2>
+<p>The most important repeatable tests are in the project. They need Python from 3.11, OpenSSL, the respective native server core and for the game tests the Windows-Version with their libraries. On Windows The local playport must be free for the tests. The tests start one after the other.</p>
+<pre><code class="language-powershell">pwsh -NoProfile -File ./Netztest.ps1
+python -B Online/Servertest.py
+python -B Online/Servertest.py --spiel ./EPostChaos.exe
+python -B Online/Relaytest.py
+python -B Online/Relaytest.py --spiel ./EPostChaos.exe
+</code></pre>
+<p>On Linux Test <code>python3 -B Online/Servertest.py</code> to Linux-Core. Operation and server options are in the <a href="Dokumentation-Mehrspieler.md.html">Multiplayer instructions</a>.</p>
+<h2>Limitations</h2>
+<p>The tests with game processes ran on Loopback. Artificial latencies are not a measurement of real Internet pathways. The voice test used test signals and synthetic language. Various headsets, acoustics in the room and the recognition of spontaneously spoken sentences were not practically tested. There was no public service and no four-hour test.</p>
+<p>The measurements with the development client, the archive check and the net image matrix were made before the final balance correction. After that, both server checks and the two Windows Repeated client connections with the newly built server cores. The acceptance of the portable end packet is a separate test step.</p>
+</article>
+<a href="../../developer.html?lang=en-US#d4">← Developer guide</a></main></body></html>

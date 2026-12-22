@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="tr-TR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>i18Token in in E-POST CHAOS · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=tr-TR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a><a href="../../index.html?lang=tr-TR">Oyun kılavuzu</a></nav>
+<select id="lang" aria-label="Dil"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" selected>Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Türkçe · Makine çevirisi · <a href="../Lokalisierung-README.md.html" lang="de">Deutsch</a></small><article><h1>i18Token in in E-POST CHAOS</h1>
+<h2>Origin Origin</h2>
+<p>klasörün klasörü i18Token Projeden C++ çekirdeği içerir i18Token Geliştiricinin motor-bakı. Sağlananlar <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Lokalisierung/i18Token/LICENSE">Lisans dosyası</a> GNU AGPL v3. Orijinal OKME kötüge MIT olarak adlandırılır. Bu entegrasyon, tedarik edilen lisans metini değişmeden devralır. Mümkün bir ayrı serbest bırakmanın clarification, doğru sahibinin sorumluluğudur.</p>
+<p>Am 20.12.2026 Bu kopyada aktif kataloga erişim aktif kataloğuna erişim C++20-Atomikler, sınav için sorgular, yer sahipleri indeksler ve sınavın sınırlı derinliğini ve kaçış dizileri yüzde ve uzaylar için takviye etti. Orijinal motorun kaynak dosyaları ayrı kalır.</p>
+<h2>Runtime</h2>
+<p>Bu KR- Projeyi genişletin core.hpp Tek çeviri biriminde bir kez. Başlık motor uygulamasını içeriyor. Bunun için ek bir motor DLL gerekli değildir.</p>
+<p>Epci18n: Yük fonksiyonu Yükler UTF-8- Belirtilen dizindeki bölümlerden gelen yorumlar. Bu, sözelliği kontrol eder, çift anahtarlar, UTF-8, referanslar, döngüler ve mevcut dil tanımlayıcıları. Başarısız bir değişiklik daha önce aktif görüş elde edecektir. Bir geçersiz veya eksik bir şekilde seçilmiş katalog yanlış sağlar. Alman doğrudan katalog dosyası eksikse kaynak metinleri aracılığıyla çalışır.</p>
+<p>Bireysel eksik giriş durumunda Portekiz Brezilya ve sonra İngiliz İngilizcesi için geçerlidir. Diğer olmayan diller İngiliz İngilizcesini bir rezerv olarak kullanır. Seçmeli bir katalog başlığı @meta fallback=xx-XX siparişi değiştirebilir. Çeviri yoksa, Alman kaynak metnini kullanır. İşlev lookupToken Bir kimlik bekler ve kimlik bilinmeyense boş bir dize döndürür.</p>
+<p>Alman dizesi, Alman dizesini belirler 16- FNV-1a&#x27;nın araçlarla sayısal hexadecimal ID 64 Değişimle ilgili değişmeden UTF-8-Bytes. Sermayeleşme ve boş alan da ilgilidir. Katalog formatı, kimlikten sonra parasal etiketlere izin verir. Çıktı anahtarı örneği merhaba</p>
+<pre><code class="language-text">@meta locale=fr-FR
+a430d84680aabd0b: Bonjour
+</code></pre>
+<p>Placeholders% % % % %0, %1 vs. Siparişlerini değiştirebilir. Geçilen oyuncu isimleri ve diğer tartışmalar gerçeklerdir. Çift bir yüzdesi işareti bir yüzde işareti verir. Çift @ tek bir @ eşit. Büyücü \&#x27;ler kenarlarda yer alır. Çift bir sırt, tek bir sırt verir. Örnekler {zero}, {one}, {iki}, {few}, {many} ve {other} tam anlamıyla çoğullar için kullanılabilir.</p>
+<h2>Test Testi Test</h2>
+<p>Projede, proje ile güçlenir C++20-Toolchain of the the KR Compiler IDE idam.</p>
+<pre><code class="language-powershell">g++ -std=c++20 -Wall -Wextra -Werror Lokalisierung/test.cpp -o TestI18n.exe
+./TestI18n.exe
+g++ -std=c++20 -Wall -Wextra -Werror Lokalisierung/qa.cpp -o Katalogtest.exe
+./Katalogtest.exe Sprachen &gt; Kataloge.csv 2&gt; Katalogfehler.txt
+</code></pre>
+<p>izole motor testi geçici dizide kendi örnek dosyaları oluşturur. QA, diğer yandan gerçekleri kontrol eder 20 Her bir yedek karardan önce kataloglar de-DE&#x27;ye karşı. Eksik ve beklenmedik kimlikler, boş değerler, hasarlı karakterler ve hatalı yer sahipleri bildiriyor. Aynı dizeler ayrı olarak sayılıyor, isimler ve bazı terimler diller arasında aynı olabilir. Return value 0 Yapısal testin geçtiği anlamına gelir. Alman kaynak kataloğunun tamlığı, dil kalitesi ve görünür metin genişliği ek sınavlar gerektirir.</p>
+</article>
+<a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a></main></body></html>

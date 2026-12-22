@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-PT" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1.6.0 · Bernd Betriebsblind e Lothar Lagerbestand · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=pt-PT">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=pt-PT#d4">← Guia de desenvolvimento</a><a href="../../index.html?lang=pt-PT">Manual do jogo</a></nav>
+<select id="lang" aria-label="Idioma"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" selected>Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Português (Portugal) · Tradução automática · <a href="../Dokumentation-Balance160.md.html" lang="de">Deutsch</a></small><article><h1>1.6.0 · Bernd Betriebsblind e Lothar Lagerbestand</h1>
+<p><strong>Diferença residual melhorada aberta.</strong> As experiências isoladas mostram uma influência do ataque especial. A vantagem de Lothar permanece mesmo com valores básicos idênticos para o combate próximo, velocidade e peso de corrida. As ações de troca testadas alteram as peculiaridades dos personagens e apenas parcialmente explicam a diferença. O núcleo de batalha, portanto, mantém os dois padrões de ataque e valores básicos. Após a segunda tentativa, apenas o tempo de recarga dos dois ataques especiais foi alterado.</p>
+<h2>Construção</h2>
+<p>A amostra segue os três primeiros grupos da série de controle em Labor/Adapter153/duelle.py. Os outros papéis foram os outros 98 São utilizados números excepto para os dois valores de ensaio. A comparação directa 80 Resultado 89 foi retirado da avaliação para que o oponente permanecesse inalterado em cada comparação. Os dois papéis lutaram contra os mesmos oponentes com os mesmos valores iniciais. O resultado é por variante e papel 98 Oponente × 3 Valores de descolagem × 2 Sequências de assento × 2 Ambiente = 1.176 Lutar. Etapa 1, três vidas, Clássico, com e sem objetos e caos. Para j de 0 para 2 e o oponente k aplica o valor inicial 731001 + 100j + k e Arena (7k + 31j) módulo 100.</p>
+<p>Em uma cópia separada do banco de ensaio da matriz, em MinGW GCC 16.1 foram definidos valores de papel por corrida e os chamados de fogo na técnica:: especial variada. A configuração experimental manteve os dados de projéteis específicos do rolo e o controle de trajetória subsequente. O padrão de ataque inclui número, altura de lançamento, velocidade vertical e fator de velocidade. As colunas mostram vitórias de cada 1.176 Lutar.</p>
+<table>
+<thead>
+<tr>
+<th>Ensaio</th>
+<th style="text-align:right">Bernd</th>
+<th style="text-align:right">Lothar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inalterado</td>
+<td style="text-align:right">499</td>
+<td style="text-align:right">730</td>
+</tr>
+<tr>
+<td>Intervalo de combate 95</td>
+<td style="text-align:right">507</td>
+<td style="text-align:right">705</td>
+</tr>
+<tr>
+<td>Tempo de execução 330</td>
+<td style="text-align:right">498</td>
+<td style="text-align:right">718</td>
+</tr>
+<tr>
+<td>Peso 100</td>
+<td style="text-align:right">482</td>
+<td style="text-align:right">700</td>
+</tr>
+<tr>
+<td>Todas as três alterações</td>
+<td style="text-align:right">530</td>
+<td style="text-align:right">710</td>
+</tr>
+<tr>
+<td>Ambos com um tiro de altura 46, Vertical 0, factor 0,93</td>
+<td style="text-align:right">499</td>
+<td style="text-align:right">682</td>
+</tr>
+<tr>
+<td>Padrões de disparo invertidos</td>
+<td style="text-align:right">545</td>
+<td style="text-align:right">682</td>
+</tr>
+<tr>
+<td>Padrão de tiro e alcance de combate próximo invertido</td>
+<td style="text-align:right">576</td>
+<td style="text-align:right">660</td>
+</tr>
+</tbody>
+</table>
+<p>O duplo tiro de Lothar começa da altura 29 e 77, Vertical, vertical49, factor 0,84. Aperfeiçoamento Bernd Este padrão, aumenta a sua taxa de vitória 3,91 pontos percentuais. Lothar perde ao mudar para um único tiro 4,08 pontos percentuais. A amplitude do ataque normal por si só também não explica o resultado. Nas IA utilizadas neste nível, por exemplo, as trajetórias e a interação entre tempo de ataque e movimento em corrida permanecem diferentes.</p>
+<p>Esta amostra exploratória não substitui o 4.752 Lutando por cada figura da diminuição 1.5.3. A série de confirmação subsequente verifica se há outra alteração. Outros níveis de IA e jogadores humanos não fazem parte desta medição.</p>
+<h2>Segunda série com padrões de tiro inalterados</h2>
+<p>Bernd Realinha uma única lupa, Lothar recarrega duas caixas. Alterações à 4, 8 e 12 Os quadros foram comparados com um ajuste da recuperação normal do ataque. Valores negativos aplicam-se a Bernd, Positivo para Lothar. Para cada célula, é novamente 1.176 Lutar. O valor basal normal é de 22 Quadros, o especial 52.</p>
+<table>
+<thead>
+<tr>
+<th>Especial / Normal em Molduras</th>
+<th style="text-align:right">Vitórias Bernd</th>
+<th style="text-align:right">Vence por Lothar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 / 0</td>
+<td style="text-align:right">499</td>
+<td style="text-align:right">730</td>
+</tr>
+<tr>
+<td>0 / ±2</td>
+<td style="text-align:right">513</td>
+<td style="text-align:right">718</td>
+</tr>
+<tr>
+<td>±4 / 0</td>
+<td style="text-align:right">520</td>
+<td style="text-align:right">696</td>
+</tr>
+<tr>
+<td>±8 / 0</td>
+<td style="text-align:right">516</td>
+<td style="text-align:right">676</td>
+</tr>
+<tr>
+<td>±12 / 0</td>
+<td style="text-align:right">544</td>
+<td style="text-align:right">643</td>
+</tr>
+<tr>
+<td>±6 / ±2</td>
+<td style="text-align:right">525</td>
+<td style="text-align:right">678</td>
+</tr>
+</tbody>
+</table>
+<p>A distância mais próxima nesta busca limitada foi encontrada em ±12 Quadros. In forschung.hpp Técnica de conjuntos::lançamento para tecnologia especial 80 tempo de bloqueio em 40 e para 89 em 64 Quadros. Isto também se aplica à cópia da respectiva técnica. Manter todas as outras técnicas 52 Quadros. O ataque activo continua 21 - Frames longos. Em caso de 60 Hz é a mudança de cada um dos seguintes 0,2 segundos.</p>
+<h3>Confirmação com situações de início de retenções</h3>
+<p>Para cada um deles 98 Os adversários tornaram-se os grupos j = 4 para 11 do plano de controle, que não ocorreu na busca de parâmetros. Para comparação directa 400 Outras situações iniciais com valor inicial 21719011 +j e Arena ()623 + 31j) módulo 100 para j = 0 para 399. Cada situação inclui novamente sequências de assento e ambos os ambientes. A diferença é a mudança na taxa de vitória em pontos percentuais. As aproximações 95 Os intervalos percentuais são baseados em diferenças pareadas por oponente, em comparação direta por valor inicial, com média ± 1,96 Erros padrão.</p>
+<table>
+<thead>
+<tr>
+<th>Avaliação</th>
+<th style="text-align:right">Até agora</th>
+<th style="text-align:right">Novo</th>
+<th style="text-align:right">Alteração</th>
+<th style="text-align:right">Intervalo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bernd contra campo</td>
+<td style="text-align:right">1.300/3.136 (41,45 %)</td>
+<td style="text-align:right">1.403/3.136 (44,74 %)</td>
+<td style="text-align:right">+3,28</td>
+<td style="text-align:right">+1,48 a +5,09</td>
+</tr>
+<tr>
+<td>Lothar contra o campo</td>
+<td style="text-align:right">1.942/3.136 (61,93 %)</td>
+<td style="text-align:right">1.796/3.136 (57,27 %)</td>
+<td style="text-align:right">−4,66</td>
+<td style="text-align:right">−6,48 a −2,83</td>
+</tr>
+<tr>
+<td>Bernd contra Lothar</td>
+<td style="text-align:right">470/1.600 (29,38 %)</td>
+<td style="text-align:right">579/1.600 (36,19 %)</td>
+<td style="text-align:right">+6,81</td>
+<td style="text-align:right">+3,96 a +9,67</td>
+</tr>
+</tbody>
+</table>
+<p>A direcção da mudança é confirmada em ambos os números. A união direta permanece claramente a favor de Lothar. As novas quotas de campo também estão fora do intervalo 45 para 55 Percentagem</p>
+<h3>Verificação cruzada no suporte instalado</h3>
+<p>Sem alterações Labor/matrix.cpp E o núcleo foi construído 7.872 As batalhas de confirmação são reexecutadas. Durante a primeira comparação de arquivos, apenas o campo do grupo desviou. O parâmetro isolado foi usado para a mudança de tempo de bloqueio e posteriormente escreveu Grupo 0. O programa original escreveu o texto introduzido 12. Com grupo de entrada regular 0 para o programa original, as três edições do CSV foram bytes-iguais. Os resultados não foram pós-processados.</p>
+<p>Os pares de controle 5/1, 8/10 e 77/64 Jogado adicionalmente em todos 100 Arenas, com assentos sequenciais e ambos os ambientes. A 1.200 Os resultados do suporte instalado foram bytes para o controle executado com o tempo de bloqueio original. Este teste não abrange outros emparelhamentos ou variantes de regras.</p>
+</article>
+<a href="../../developer.html?lang=pt-PT#d4">← Guia de desenvolvimento</a></main></body></html>

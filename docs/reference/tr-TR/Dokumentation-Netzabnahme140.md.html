@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr-TR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.4.0 · Ağ testleri · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=tr-TR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a><a href="../../index.html?lang=tr-TR">Oyun kılavuzu</a></nav>
+<select id="lang" aria-label="Dil"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" selected>Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Türkçe · Makine çevirisi · <a href="../Dokumentation-Netzabnahme140.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.4.0 · Ağ testleri</h1>
+<h2>Kapsam</h2>
+<p>Test protokol kullanır 12 ve yerel bağlantılar döngü arayüzü aracılığıyla. C++ simülasyonu, ikili gösterimi ve adanmışlığı Python-Server. Cihazları aynı bilgisayarda çalıştırıyor. Test, fiziksel bir baş setiyle internet veya ses kalitesi üzerinde erişilebilirliği kanıtlamıyor. Dört saatlik bir koşu, müşterinin isteğinde bu kabulün bir parçası değildir.</p>
+<h2>Tanımlama</h2>
+<p>For For Windows ile birlikte KR- Tool zinciri ve zaten inşa edilmiş Rust- Proje rehberinde kütüphaneyi idam edin.</p>
+<pre><code class="language-powershell">./Labor/Kern.ps1 -Job netz140 -Out ./tmp/labor
+./tmp/labor/netz140.exe
+python Online/Serverbau.py
+python Online/Servertest.py
+python Online/Servertest.py --spiel ./EPostChaos.exe
+./Netztest.ps1 -Exe ./EPostChaos.exe
+</code></pre>
+<p>Laboratuvar çalışması için, sağlanan runtime kütüphaneleri çıktı defterinde veya arama yolunda olmalıdır. Onda Linux koşu sunucusu inşaatı ve sunucu testi <code>python3</code>. Sunucunun ihtiyacı var OpenSSL. Bir oyun müşterisiyle birlikte, bir oyun müşteri ile birlikte TCP-Porta - 47931 Yerel olarak özgür. Bağımsız sunucu örnekleri ile yapılan testler dinamik olarak belirlenmiş limanları kullanır.</p>
+<h2>Test edilen davranış</h2>
+<ul>
+<li>
+<p>Son optimize edilmiş laboratuvar çalışması test edildi 19.305 Dört kanal görüntüleri ve 73.776 resimlerden sonra. En büyük ölçülen dört yönlü görüntü dahil edildi 1.910 Byte. Laboratuvar, rakamlar döndürür, arena, kural ve AI seviyesi üzerinde 80 Dört parça. Bu, kombinasyonların bir örneğidir. Bütün Bütün 400 Olay numaraları encoder ve decoder aracılığıyla ayrı olarak gönderilir. Ölü sayı 400 reddedilir.</p>
+</li>
+<li>
+<p>Sekiz oyuncu çekirdeği için, sekiz kural tüm sekiz kurallar ile belirlenir 80 Arenas sonuçla simüle edildi. Test düzenli olarak oyun kodlar, ayrıca kesme paketleri kontrol eder ve savaşa karşı mücadelede kontroller Ralf Onun karakteri ve iki takım.</p>
+</li>
+<li>
+<p>Geri karşılaştırma, sekiz kuraldan her biri için bir kez atlamak ve bir kez sekiz oyun adıma kadar gecikti. Bütün Bütün 64 ıslah edilen devletler, cezai devletle uyumlu olarak karşılıksızlığa karşılık gelir. Laboratuvar ayrıca AI değişikliğinden sonra yanlış yerleri, tekrarları ve değerli tarihi de kontrol eder.</p>
+</li>
+<li>
+<p>İlk karşılaştırmada, düzeltilmiş saat geriye dönük bir adımdı. Replay sırasında, C++ değişken giriş alanları için global dört yönlü işlevi seçti. Şimdi açıkça ifade edilir <code>gross::tick</code> De ki: &quot; Karşılaştırma daha sonra yapıldı.</p>
+</li>
+<li>
+<p>Arşiv testinde 19 Görüntülerden gelen görüntüler 1.0.0, 29 Of Of 1.1.0, 44 Of Of 1.2.0 ve 64 Of Of 1.3.0 Yerel replay ithalatından okuyun. The The 156 Dönüştürülen görüntüler protokol olarak tekrar kullanılabilir 12 Okuma. Orijinal paketler ağda reddedildi. Cut-off Archival görüntüleri reddedildi.</p>
+</li>
+<li>
+<p>Sunucu testier kontrol eder UDP- Servis bulmak, TLS-Connection, password, iptal, yeni yenidenzim bileti, AI takeover, beş turnuva boyutu, sezon değişikliği, bütünleme ve modasyon sıralaması. Bağlantı testi sırasında, simdi kaybı ilk olarak bir hata çözdü TLS-Degradasyon. Bağlantının kasıtlı kaybı için, ulaşım şimdi iptal edilir. Bir şekilde giriş yaptığınızda, müşteri sona okur.</p>
+</li>
+<li>
+<p>Yük durumu aynı anda bağlantılı sekiz oyuncu ve 16 Spekatörler. The The 16 Hareket siteleri son kampüs odasında kendi bağlantıları aracılığıyla kontrol edilir. Fısıltmalar için, bir dil paketi doğrudan yakınlarda ve daha büyük bir mesafede dışlanmış bekleniyor.</p>
+</li>
+<li>
+<p>The The Windows-Game müşteri hem operasyon modlarında özel sunucuya karşı test edilmiştir. Son karakter, son arena, P1 takım kahve yarışmasında ve TLS 1.3 Onaylandı.</p>
+</li>
+<li>
+<p>Test <code>Campus</code> Yerel gelişim ofisinden paylaşılan çatı bahçesine taşındı ve Escape&#x27;den sonra yerel alana geri dönmek, büyük dövüş, son ve ayrılıktan başlayın. Tüm dört vaka geçti. Devamlı arama filtreli şifre, ücretsiz uzay gereksinimi, kural ve doğru girişleri sona erdirdi.</p>
+</li>
+<li>
+<p>Süreç sona erdi <code>Netztest.ps1</code> Enventer under Windows. Odada sekiz oyuncu ve 16 seyirciler. After After TCP- Oyun adımında Cancel 113 Yedek ev aynı konuklarla oyunu devam etti. Eski ev sahibi AI tarafından değiştirildi. Dört oda da ev sahibi değişimi vardı.</p>
+</li>
+</ul>
+<h2>Checked server dosyaları</h2>
+<p>Her ikisi de her ikisi de her ikisi de x64-Keys sunucu test tezgahını sunucu test tezgahını geçti 932 Klasik ağ görüntüleri ve sekiz büyük ölçekli savaş varyantları. The The Linux Sınav, WSL altında Ubuntu&#x27;da koştu. WSL, G&#x27;yi sürüşle ilgili olmayan bir GCC yolu ile uyarı başlattı Windows-Path takeover. Ana Ubuntu derleyicisi ile inşa ve test her biri koduyla sona erdi 0.</p>
+<table>
+<thead>
+<tr>
+<th>Dosya</th>
+<th>SHA-256 İkili kontrol edilen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EPostServer.dll</code></td>
+<td><code>4ec983b625dcf20daf096a993eec5b41ad1d24106c2c88e90b8598de6205f6d4</code></td>
+</tr>
+<tr>
+<td><code>libepostserver.so</code></td>
+<td><code>c25b0c867d9222f70692cf7f3e6bf6b2c6890538148fcea5de0c49f838c2e8ef</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Sınırlamalar</h2>
+<p>Giriş geri dönüş, sekiz oyuncu çekirdeğinin atlanması ve özel eylemleri için geçerlidir. Klasik dört yönlü savaşta, önceki giriş tampon aktif kalır. Seri iletim Over TLS ve TCP Yerde kalır. Açık bir şekilde işletilen arabuluculuk, merkezi bir sıralama hizmeti ve bir grubun tüm koltuklarının bir rezervasyon oyun paketine ait değildir. Arkaklarla odalar, arama hizmeti ve mevsimsel yönetim ilgili operatörlerde çalışır.</p>
+<p>Kampüs pozisyonu ve rol tanımlayıcısını paylaşıyor. Yerel puanlar ve kişisel kişisel TATARUS-Data bunun için aktarılmıyor. Z1&#x27;de Z8&#x27;e bir seyirci savaştan önce koşabilir. Savaş otoritesi ve ses kanalı ayrı kalır.</p>
+<p><a href="Dokumentation-Mehrspieler.md.html">Operasyon, ağ ve ses kanalları</a></p>
+</article>
+<a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a></main></body></html>

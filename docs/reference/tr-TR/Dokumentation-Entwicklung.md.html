@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="tr-TR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS Geliştirme Geliştirme Geliştirme · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=tr-TR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a><a href="../../index.html?lang=tr-TR">Oyun kılavuzu</a></nav>
+<select id="lang" aria-label="Dil"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" selected>Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Türkçe · Makine çevirisi · <a href="../Dokumentation-Entwicklung.md.html" lang="de">Deutsch</a></small><article><p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/README.md">← Back to E-POST CHAOS</a> · <a href="Dokumentation-Mehrspieler.md.html">Çok ve ses sohbet</a></p>
+<h1>E-POST CHAOS Geliştirme Geliştirme Geliştirme</h1>
+<p>Proje bir araya getiriyor KR Birleşik Dil, C++20 ve Rust. The The KR Compiler IDE Yapı sırasında dil köprüyü oluşturun. SDL3 Sunum, giriş ve ses performans gösterir. Hedef sistemi hedef sistemdir Windows x64.</p>
+<h2>Önlemler Önlemler</h2>
+<ul>
+<li><a href="https://github.com/kruemmel-python/KR-Compiler-IDE">KR Compiler IDE</a> For for Windows. For version 1.6.0 Ve bu geldi Windows- Paket 4.3.2 Kullanımı için.</li>
+<li>Tam araç Zinciri ile JDK, Kargo, C++20-Compiler ve SDL3. Yapıt, alt katlayıcıları bekliyor <code>dist</code>, <code>runtime</code> ve <code>toolchain</code> in in KR-installation directory.</li>
+<li>For For <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/TLS.ps1">TLS.ps1</a> tom için MSYS2-MinGW64-GCC with OpenSSL 3.6 statik kütüphaneler. Standart yol C: /msys64/mingw64, yazılabilir <code>-OpenSSL</code>. Portre DLL içerir OpenSSL Sadece online oyunlar için gereklidir. IDE bir kez başlamadan önce PowerShell Senaryo Bauen.ps1 idam.</li>
+<li>The The Windows- Etkisi ve Segoe UI&#x27;yi itiraf edin. Ellerin üretimi için ek olarak Consolas, Python 3, ReportLab PYPDF.</li>
+</ul>
+<p>Karakterler, arenalar, müzik ve etkiler program kodunda oluşturulur. Yorumlar saf ekran metindir. Kendi kayıtlarınızı kullanın, müzik ve sohbet SDL. Seçmeli yerel ses tanıma süreçleri girişleri. Python Laboratuvarda PDF oluşturma ve otomatik değerlendirme için gereklidir.</p>
+<h2>Windows-Building -</h2>
+<h3>IDE&#x27;de</h3>
+<p>Proje klasörü açın <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/EPostChaos.krproject">EPostChaos.krproject</a>. Giriş noktası olacaktır <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/main.kr">main.kr</a>. Select Select Select Select <strong>Windows x64</strong> Ve inşa etmeye başlayın. Üretilen EXE ve <code>SDL3.dll</code> Daha sonra yerleştirilir <code>KR_BUILD</code>.</p>
+<h3>With With PowerShell</h3>
+<p>Proje gövdesindeki komutları çalıştırın. Örnek yolu sizin için Adapt the example road to your KR- Kurulum. Oyun örneği yeni bir inşadan önce orada çalıştırın.</p>
+<pre><code class="language-powershell">$KR = 'C:\Tools\KR-Compiler-Windows-x64-v4.3.2'
+.\Bauen.ps1 -KR $KR -Test
+</code></pre>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Bauen.ps1">Bauen.ps1</a> the  the KR-Compiler ve yol açar <code>-Test</code> Oyun testleri. parametre <code>-KR</code> Senaryonun yerel varsayılan yolunu yaz. Oyunlanabilir sürüm klasörün klasöründe oluşturulur <code>EPostChaos-1.6.0</code>. Senaryo ayrıca EXE&#x27;yi kopyalar ve proje köküne zaman dosyaları çalıştırın.</p>
+<table>
+<thead>
+<tr>
+<th>Dosya içinde Windows- Paket</th>
+<th>Amaç</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EPostChaos.exe</code></td>
+<td>Oyundan Başlayın</td>
+</tr>
+<tr>
+<td><code>EPostTatarus.dll</code></td>
+<td>İşgücü için Organizm simülasyonu</td>
+</tr>
+<tr>
+<td><code>TATARUS-Quellen.zip</code></td>
+<td>Bütünleşik modül ve lisans kaynakları</td>
+</tr>
+<tr>
+<td><code>assets/Orchester.epc</code> ve <code>Orchester.json</code></td>
+<td>Yerel Müzik Bankası ve Referans Listesi</td>
+</tr>
+<tr>
+<td><code>SDL3.dll</code></td>
+<td>SDL-Zaman kütüphanesini dinleyin</td>
+</tr>
+<tr>
+<td><code>libiconv-2.dll</code></td>
+<td>Karakter ayar dönüşümü için SDL3</td>
+</tr>
+<tr>
+<td><code>libiconv-Lizenz.txt</code></td>
+<td>GNU libiconv lisansı</td>
+</tr>
+<tr>
+<td><code>EPostTLS.dll</code></td>
+<td>TLS Tüm ağ verileri için</td>
+</tr>
+<tr>
+<td><code>OpenSSL-Lizenz.txt</code></td>
+<td>Licence of the TLS Bina bloğu</td>
+</tr>
+<tr>
+<td><code>SDL3-Lizenz.txt</code></td>
+<td>Lisans metinleri SDL3</td>
+</tr>
+<tr>
+<td><code>Spielanleitung.pdf</code></td>
+<td>Illustrated manuel for F8</td>
+</tr>
+<tr>
+<td><code>Spielanleitung.txt</code></td>
+<td>Text Version</td>
+</tr>
+<tr>
+<td><code>Setup.ps1</code></td>
+<td>Kurulum için diyalektör Windows</td>
+</tr>
+<tr>
+<td><code>Installieren.ps1</code></td>
+<td>Mevcut mevcut kopya için gerekli kopya Windows- Start Menu kısayollu kullanıcılar</td>
+</tr>
+<tr>
+<td><code>Online/</code></td>
+<td>Seçmeli Seçmeli Relay, directory, server ve ilgili testler</td>
+</tr>
+<tr>
+<td><code>Mods/</code></td>
+<td>Örnek kampanya Night Switch 13</td>
+</tr>
+<tr>
+<td><code>docs/</code></td>
+<td>GitHub Oyun talimatları ve geliştirici manuel</td>
+</tr>
+<tr>
+<td><code>Dokumentation/</code></td>
+<td>modlarda notlar, karakterler, ağ ve ses sohbet</td>
+</tr>
+</tbody>
+</table>
+<h3>Servers in the full package</h3>
+<p>parametre <code>-ServerBin</code> Of of Of Bauen.ps1 Rehberleri ayrı ayrı derlenen sunucu kütüphaneleriyle isimlendirir. Bina Yapı EPostServer.dll Onda Windows ve libepostserver.so Onda Linux with with Online/Serverbau.py Aynı kaynaktan. Detaylar içeridedir <a href="Dokumentation-Mehrspieler.md.html">Çok Zor</a>. Normal oyun operasyonu için, ne de Python Sunucu modülleri hala gereklidir.</p>
+<h2>Test testleri</h2>
+<p>With With <code>$env:EPOST_PYTHON=&quot;python&quot;</code> ve <code>./Labor/Konzern160.ps1</code> Grup, kendi test klasöründe üç tarayıcı rolü de dahil. The The <a href="Dokumentation-Abnahme153.md.html">Kabul testi 1.5.3</a> Bu düzeltmeleri ve düzeltmeleri içerir Windows-Package. The The <a href="Dokumentation-Abnahme151.md.html">Version test raporu 1.5.1</a> Paket kontrolü, ağ ölçümleri, çerçeve süreleri ve test limitleri içerir. The The <a href="Labor-README.md.html">Test paketi</a> Tekrar tekrarı açıklar.</p>
+<p>Başarılı bir inşadan sonra, bu komut doğrudan ağ bağlantısını kontrol eder.</p>
+<pre><code class="language-powershell">.\Netztest.ps1
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Test Testi Test</th>
+<th>Kapsam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Play testleri with Play testleri with <code>-Test</code></td>
+<td>Simated Savaş, kurallar, menüler, depolama, düğmeler, sanal ses cihazları ve oyunpad</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Netztest.ps1">Net test</a></td>
+<td>Four and sekiz oda <code>127.0.0.1</code>, Katıl, giriş, ses iletimi, ev sahibi değişim ve AI yedek</td>
+</tr>
+<tr>
+<td>Pencere testi</td>
+<td>Programdan başlayarak, tura değişim, mola, geri dönün ve bitirin</td>
+</tr>
+</tbody>
+</table>
+<p>klasörün klasörü <code>Tests</code> Oyun incelemelerini içerir <code>Testbericht.txt</code>, Ağ testinin sonuçları <code>Netztest.txt</code> ve ekran görüntüleri. Aşağıdaki pencere testi tamamlandı <code>Fenstertest.png</code> ve <code>Audiotest.txt</code>.</p>
+<p>&lt;details&gt;
+&lt;summary&gt;Pencere testi PowerShell Execution Execution&lt;/summary&gt;</p>
+<pre><code class="language-powershell">$exe = (Resolve-Path .\EPostChaos.exe).Path
+$tests = New-Item -ItemType Directory -Force -Path .\Tests
+$env:EPOST_WINDOW_TEST = '1'
+try {
+    $prozess = Start-Process -FilePath $exe -WorkingDirectory $tests.FullName -WindowStyle Hidden -Wait -PassThru
+    if ($prozess.ExitCode -ne 0) { throw &quot;Fenstertest fehlgeschlagen ($($prozess.ExitCode))&quot; }
+} finally {
+    Remove-Item Env:EPOST_WINDOW_TEST
+}
+</code></pre>
+<p>&lt;/details&gt;</p>
+<p>Version Version 1.3.0 stoğu hisse senedi 514 Birim doğrulamaları Windows-Ürünsüz paketi yeniden inşa edin ve yeniden yapın. Pencere testi ve yerel ağ testi de geçti. Kısa kariyer sınavları zafer için belirli koşullar belirledi. Laboratuvardaki ölçüm serisi uygulamaları tamamen oynar. Ses testi sanal cihazlar ve sentetik sinyalleri kullanır. Ses, çoklu PC&#x27;ler, fiziksel kontrolörler ve oyun dengesi de gerçek koşullar altında değerlendirilmelidir.</p>
+<h2>Proje yapısı</h2>
+<table>
+<thead>
+<tr>
+<th>Alan Alanı</th>
+<th>Giriş noktaları</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Play and entry</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/spiel.hpp">spiel.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/tasten.hpp">tasten.hpp</a></td>
+</tr>
+<tr>
+<td>Savaş ve AI</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/main.kr">main.kr</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kampf.hpp">kampf.hpp</a></td>
+</tr>
+<tr>
+<td>Kurallar ve Hedefler</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/regeln.hpp">regeln.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/auftraege.hpp">auftraege.hpp</a></td>
+</tr>
+<tr>
+<td>Şekiller ve aşamalar</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/grafik.hpp">grafik.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/figuren.hpp">figuren.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/halle.hpp">halle.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/welten.hpp">welten.hpp</a></td>
+</tr>
+<tr>
+<td>Menüler ve Profiller</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/menue.hpp">menue.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/schichtbuch.hpp">schichtbuch.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/ueber.hpp">ueber.hpp</a></td>
+</tr>
+<tr>
+<td>Ağ Ağı</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/netz.hpp">netz.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/netzbild.hpp">netzbild.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/online_menue.hpp">online_menue.hpp</a></td>
+</tr>
+<tr>
+<td>Ses Sesi</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/audiogeraete.hpp">audiogeraete.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/einstellungen.hpp">einstellungen.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/durchsagen.hpp">durchsagen.hpp</a></td>
+</tr>
+<tr>
+<td>Sesli sohbet</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/sprache.hpp">sprache.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/sprachaktivierung.hpp">sprachaktivierung.hpp</a></td>
+</tr>
+<tr>
+<td>Test testleri</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/test.hpp">test.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/netztest.hpp">netztest.hpp</a></td>
+</tr>
+</tbody>
+</table>
+<h3>Simülasyon ve ağ</h3>
+<p>Oyun hesaplandı 60 Simülasyon ikinci başına adımlar. The The Rust Fonksiyonlar <code>launch_speed</code> in in <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/main.kr">main.kr</a> Yeniden Ayırmayı stres, saldırı gücü ve ağırlığı hesaplayın. Hızlı tekrar için, sekiz saniyeye kadar anlık görüntüler hafızada kalır. Ayrı bir şekilde, stüdyo yerel ve kendi kendine ev sahipliği yapan oyunlara kaydoldu 54.000 Görüntü verileri maksimum maksimum için ayarlar 30 dakikalar dakikalar içinde 30 İkinci olarak görüntüler. Yeniden yükleme ve video ihracat yerel olarak çalışır.</p>
+<p>Ev sahibi oyun dünyasını simüle eder. Konuklar giriş gönderir ve anlık alır. Version Version 1.6.0 Kullanılan protokol 14 Over Over TCP-Porta - <code>47931</code>. Ev sahibi diğer PC&#x27;lere aynı bağlantı aracılığıyla ses çıkarıyor. Tüm kanallar bitti TLS 1.3 Oda ve SHA-signed sertifika ile yeni bir kendi kendine imzalanmış sertifika ile256-Pinning. Ev sahibi, uzaysal kimlik sağlar. Oturumun düz bir metin modu yoktur.</p>
+<h3>Dil işleme</h3>
+<p>SDL3 Bir mono sinyal algılamayı sağlayan 16 kHz Bloklarda 20 ms. μ-Law kodlaması etrafta gerektirir 128 kbit/s Ses verileri. Yerel ses aktivasyonu, ortalama gürültü ve periyodikliğe sahiptir. Başlıklar ortaya çıkacak 120 Dilin başlangıcı da dahil MS. Otomatik sistem köprüleri, tondan tonlara kadar kırılır 360 ms. Dil verileri tekrarların veya profil dosyalarının bir parçası değildir.</p>
+<h2>Kontrol Merkezi in Control Center in 1.5.1</h2>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kontrollzentrum.hpp">kontrollzentrum.hpp</a> komutlar, arayüzler, giriş ve önceki puana geri dönün. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kollegen.hpp">kollegen.hpp</a> Planlar iş, molalar ve temaslar. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/abteilungen.hpp">abteilungen.hpp</a> İstasyonları çizin. Testler <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/control151.cpp">control151.cpp</a> ve <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/organismen150.cpp">organismen150.cpp</a> Oyun arayüzüne göz atın ve orijinale yerli hizmette geri dönün.</p>
+<h2>TATARUS in in 1.5.1</h2>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Bauen.ps1">Bauen.ps1</a> Çağrıyı çağır <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Tatarus/Bauen.ps1">Tatarus/Bauen.ps1</a> (Ve) Tatarus klasörü, modül için kullanılan tüm orijinal kaynakları içeriyor, Oyun Köprü, lisans ve belgelenmiş değişiklikler. Verilen referans testleri ile birlikte yürütülür <code>./Tatarus/Bauen.ps1 -Tests</code>. Aletchain&#x27;i değiştirmeden önce boş bir çıkış rehberi açın.</p>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/leben.hpp">leben.hpp</a> Program rehberinden modül yükler, stimuli&#x27;yi geçer ve bir mutex aracılığıyla ölçülmelidir. The The 100 Organizm dört hesaplama yolu ile paralel olarak hesaplanır. Form thread her zaman son tam grubu yönetir. Profil değişiklikleri devam eden depolama için bekliyor. Ayrıca bakınız <a href="Dokumentation-Leben150.md.html">Oyun ve veri koruma</a>.</p>
+<h2>Dahililer 1.3.0</h2>
+<p>Müşteri ve sunucu durumları aynı kaynak durumuna ait olmalıdır. <code>gross.hpp</code> Oyuncu PC&#x27;lerde sekiz koltuk için simülasyonu içerir. <code>netzrunde.hpp</code> Şirket turunda ek koltuklar ve koordinatlar senkronize eder. Özel sunucu düzenli modlarda ve turnuvalarda kalır. <code>fernsehen.hpp</code> Gerçek AI oyunlarını değerlendirin, <code>chaosstudio.hpp</code> Yerel mod formatının ikinci versiyonunu ihraç edin. Kontrol içeridedir <a href="Dokumentation-Studio120.md.html">Studio guide</a> Açıklayın.</p>
+<h2>Yerel veriler</h2>
+<p>Oyun aşağıdaki dosyaları aşağıda koyar <code>%APPDATA%\KR\EPostChaos</code> ab.</p>
+<table>
+<thead>
+<tr>
+<th>Dosya</th>
+<th>Content Content Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Stempelpass.txt</code></td>
+<td>İşaretler, Kayıtlar, Kariyer ve Beş Workshop Yerleri</td>
+</tr>
+<tr>
+<td><code>Tasten.txt</code></td>
+<td>Klavye ve oyunpad atama</td>
+</tr>
+<tr>
+<td><code>Optionen.txt</code></td>
+<td>Ses seçimi, hassasiyet, hacim ve oyun seçenekleri</td>
+</tr>
+<tr>
+<td><code>Anzeige.txt</code></td>
+<td>Aktif profil, pencere, yorum ve grafik seçenekleri</td>
+</tr>
+<tr>
+<td><code>Ausweis.txt</code></td>
+<td>Kariyer noktaları ve gazete, sıralama ve başarı için karşıtlar</td>
+</tr>
+<tr>
+<td><code>Stempelpass.txt.Figuren</code></td>
+<td>Yerel Şekil Variants</td>
+</tr>
+<tr>
+<td><code>Firma.txt</code></td>
+<td>İstatistikler, haritalar, siparişler, ofis, yetenekler ve TV sezonu</td>
+</tr>
+<tr>
+<td><code>KI-Training.txt</code></td>
+<td>Seçmeli öğrenme seviyesi ve yerel lig</td>
+</tr>
+<tr>
+<td><code>Technik.txt</code></td>
+<td>Ekran, etkiler, dil ve gönüllü güncelleme kontrol</td>
+</tr>
+<tr>
+<td><code>Sicherung/1</code> tom için <code>Sicherung/3</code></td>
+<td>Profil değiştiğinde veya başladığında otomatik füzyonlar</td>
+</tr>
+<tr>
+<td><code>Export</code>, <code>VorImport</code></td>
+<td>Manual profil kurtarmadan önce kurtarma ile transfer</td>
+</tr>
+<tr>
+<td><code>Schichtfolge100.txt</code></td>
+<td>Cup, Night Shift ve Three Stories</td>
+</tr>
+<tr>
+<td><code>Arena.epc</code>, <code>Film-*.epcr</code>, <code>Foto-*.png</code>, <code>Clip-*.avi</code></td>
+<td>Açıklamalı olarak dışa aktarılan dosyaları</td>
+</tr>
+</tbody>
+</table>
+<p>İlk kimlik kartı önceki depolama yerini kullanır. Diğer üçü alt katlayıcıları kullanır <code>Profil-2</code> tom için <code>Profil-4</code>. Klavye, ses, grafikler ve cihaz ayarları ortak olarak kalır.</p>
+<p>Cihazlar kendi adı tarafından belirlenir ve aynı ismi varsa, siparişle. Oyun ilk başarıyla kurtarıldığında, daha eski profilleri devralır EPOST_BOOK_2 ve EPOST_BOOK_3 formatta EPOST_BOOK_4. Yerine gelmeden önce, son devlettir Stempelpass.txt.bak kopyaladı. Ayrıca personel dosyaları da içerir. Daha sonra eski bir sürüme geri dönmek istiyorsanız güncellemeden önce profil klasörü kurtar. Mikrofon asla şarjdan sonra otomatik olarak başlamaz.</p>
+<h2>El Kitabını Yeniden Oluşturun</h2>
+<p>Bitmiş The Bitti <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Spielanleitung.pdf">Oyun manuel</a> Proje gövdesinde. Yeni bir baskı için, ilk önce liderlik KR-Yapın. Sonra onları aynı şekilde kullanın PowerShell- İstenenlerin Oturumu Python-Kayıtlı ReportLab.</p>
+<pre><code class="language-powershell">.\Handbuch\Erstellen.ps1 -KR $KR -Python python
+</code></pre>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/illustrate.cpp">illustrate.cpp</a> Oyun sahneleri ve örnek verileri ile SDL3. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/manual.py">manual.py</a> Setleri ayarlar 73 navigasyon ve kitap işaretleri de dahil olmak üzere sayfalar. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/Erstellen.ps1">Erstellen.ps1</a> PDF&#x27;yi altında koyar <code>output\pdf</code> Ve bunu proje köküne ve mevcut inşa ve sürüm klasörleri olarak kopyalar.</p>
+<h2>Kabul testi 0.9.0</h2>
+<p>Bütün Bütün 56 Ana hedefler; ve 108 İstatistiksel grup hedefleri elde edildi. Yerel test dahil edildi 2.160 VSync dahil olmak üzere aktif çerçeve süreleri, maksimum 10,87 ms. İki harcama arasındaki tam mesafe maksimuma ulaştı 18,48 ms. Denge versiyonu dört saatlik bir koşudan geçmedi.</p>
+<h3>Rita Sonuç Sonuç Sonuç Torsten</h3>
+<p>Ritas Wischsalto şimdiye kadar yeterli 118 Pixel geniş ve daha fazla geri dönüş tepiği var. Torsten&#x27;in Anahtar Vortex Yeterli 105 Pixels geniş ve neden olmaya devam ediyor 19 Stres noktaları. Bu değerler tüm rakamlara uygulanır. Aşağıdaki tablo, Rita&#x27;nın AI dülslarında altı aşamadaki zaferlerini her iki oturma düzenlemede gösterir. Redraws, denominator&#x27;da kalır.</p>
+<table>
+<thead>
+<tr>
+<th>Kurallar Kuralları</th>
+<th style="text-align:right">düzeltmeden önce</th>
+<th style="text-align:right">Version Version 0.9.0</th>
+<th style="text-align:right">Hangi yeni kontrol grubu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standart Standart</td>
+<td style="text-align:right">586/1.440 (40,69 %)</td>
+<td style="text-align:right">730/1.440 (50,69 %)</td>
+<td style="text-align:right">110/240 (45,83 %)</td>
+</tr>
+<tr>
+<td>nesneler ve kaos olmadan</td>
+<td style="text-align:right">537/1.440 (37,29 %)</td>
+<td style="text-align:right">707/1.440 (49,10 %)</td>
+<td style="text-align:right">119/240 (49,58 %)</td>
+</tr>
+</tbody>
+</table>
+<p>Toplamlar ayrıca gelişim için kullanılan başlangıç değerleri de içerir. Ayrı kontrol grubu içinde Rita Standart oyunda kolayca arkanızda Torsten. İnsanlar dengeyi nasıl deneyimliyorlar.</p>
+<h3>çerçeve saati oranı; ve Windows- Paket</h3>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/bildtakt.hpp">Zaman kontrolü</a> Aktif VSync için bekleyin ve zamanlarını görüntülemek 12 tom için 18 Giriş sorgusu öncesinde ms. Simülasyon ve çıktı için en azından rezervlerini yedekliyor 9 ms. Son hesaplama zamanı artı 3 Bunun üzerindeki ms, rezerv hemen yükselir ve yavaş azalır. gecikmiş bir çıktıktan sonra, kontrol aşaması doğrular. In case of In case of 120 veya 144 Hz. Peygamber, daha fazla bekleme süresi ortadan kaldırıldı. Ana döngüdeki önceki koruma limiti hala kalır. <a href="Labor-README.md.html">Ölçme Prosedürü</a></p>
+<p>Ayrı ayrı ayrı <a href="Labor-README.md.html">Test paketi</a> Tekrar komutunu, anahtar rakamları ve altı orijinal dosya ile tam eşleştirmeyi açıklar. Mevcut test rakamları içeridedir <a href="Dokumentation-Abnahme153.md.html">Kabul testi raporu</a>. Hareketli test için süreçler arama yolunda sadece görür Windows-Sistem klasörü. SDL3 Sağlananlara ihtiyaç var libiconv-2.dll. Kütüphane kütüphanedendir KR-Toolchain ve yüklü ile aynı fikirde <a href="https://packages.msys2.org/package/mingw-w64-x86_64-libiconv">MSYS2 GNU libiconv için paket</a> 1.19-1 Konsül.</p>
+<p>Savaş adımları savaştadır <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/simulation.hpp">simulation.hpp</a>, iletişim çözümü <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kontakte.hpp">kontakte.hpp</a>, işaretler <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/marken.hpp">marken.hpp</a> ve profil yönetimi <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/profil.hpp">profil.hpp</a>. The The <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/tls.cpp">TLS-Connection</a> Kullanılan Kullanılmış kullanılır OpenSSL 3.6.3, İşte bu da olacaktır TLS.ps1 Statik içinde statik EPostTLS.dll Bağlandırılır. Kaynak seviyesi yerel yuvarlak için dış hizmetleri kullanmıyor.</p>
+<h2>Arka plan arka planı</h2>
+<p>Oyun modları için bir öneri olarak, eğitim görevleri, arena inşaatı ve retrospektif olarak servis edilen <a href="https://www.mariowiki.com/Super_Smash_Bros._Brawl">Super Mario Wiki&#x27;de Oyun İnceleme</a>. Şekiller ve grafikler program kodunda oluşturulur. The The <a href="Dokumentation-Studio130.md.html">Örnekler</a> Belgelenen CC0 sürümü ile kayıtlar.</p>
+</article>
+<a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a></main></body></html>

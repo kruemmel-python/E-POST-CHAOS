@@ -1,0 +1,2191 @@
+<!doctype html>
+<html lang="it-IT" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formazione di combattimento E-POST CHAOS 1.2.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=it-IT">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=it-IT#d4">← Guida allo sviluppo</a><a href="../../index.html?lang=it-IT">Manuale di gioco</a></nav>
+<select id="lang" aria-label="Lingua"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" selected>Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Italiano · Traduzione automatica · <a href="../Dokumentation-Figuren120.md.html" lang="de">Deutsch</a></small><article><h1>Formazione di combattimento E-POST CHAOS 1.2.0</h1>
+<h2>Trovare il tuo stile</h2>
+<p>Nel combattimento regolare della piattaforma, quattro posti possono essere riempiti con gli esseri umani o avversari del computer. Su <strong>Extra → Figure Editor → F3</strong> Impostare speciale e finale per il ruolo segnato. Con <strong>↑ ↓</strong> Scegli la linea, con <strong>← →</strong> Tu cambi la scelta. <strong>Esc</strong> Torna all&#x27;editor. <strong>Enter</strong> “Adopt” salva la tua selezione nel profilo locale. Il lato destro mostra la personalità dell&#x27;IA del ruolo. Su <strong>F2</strong> Troverete opzioni di apprendimento e la lega.</p>
+<p>Im <strong>Sistema di combattimento moderno</strong> Ognuno di loro ha 48 Roles un trucco professionale, tre alternative, due finali e una capacità passiva. La selezione nell&#x27;editor si applica al ruolo svolto localmente. Durante il gioco regolare, è possibile modificare la tecnica per il gioco corrente. Questo è possibile anche in un ristorante.</p>
+<table>
+<thead>
+<tr>
+<th>Azione</th>
+<th>Input</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prossimo post</td>
+<td>Blocco + Caricabatterie + Salta</td>
+</tr>
+<tr>
+<td>Altri finali</td>
+<td>Blocco + Caricabatterie + Salta + Direzione</td>
+</tr>
+<tr>
+<td>Trucco professionale attivo</td>
+<td>Speciale senza direzione</td>
+</tr>
+<tr>
+<td>Finale selezionato</td>
+<td>Speciale con bar completo o carta timbrata</td>
+</tr>
+</tbody>
+</table>
+<p>Il salvataggio fuori dal palco è una priorità. Il finale congiunto rimane possibile se entrambi i membri del team premeno speciale con barre complete si chiudono insieme allo stesso tempo. Il <strong>Variante classica</strong> Spegne le nuove combinazioni, abilità passive, compilatore e collisioni con i proiettili. Le tecniche familiari <a href="Dokumentation-Figuren110.md.html">Versione 1.1.0</a> rimane disponibile. Le note si applicano al combattimento regolare. Veicoli e modalità speciali hanno le proprie regole.</p>
+<h2>Nuove tecniche</h2>
+<p>I nomi si riferiscono alle azioni auto-evidenti. Una direzione significa sinistra o destra. È possibile tenere premuto il blocco e l&#x27;ictus di ricarica per una combinazione e toccare il terzo pulsante.</p>
+<table>
+<thead>
+<tr>
+<th>Tecnologia</th>
+<th>Quindi lo usi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attacco a terra</td>
+<td>A terra, sciopero e accusa insieme.</td>
+</tr>
+<tr>
+<td>Finitura della situazione</td>
+<td>Lo stesso ingresso con almeno 50 Punti sulla barra finale contro un obiettivo vicino 140 % di stress. L&#x27;avvertimento ha un avvertimento più lungo.</td>
+</tr>
+<tr>
+<td>Serie aria</td>
+<td>Colpisci l&#x27;aria con un colpo. Riprova non appena il primo attacco scade. Sono possibili fino a tre ulteriori attacchi aerei.</td>
+</tr>
+<tr>
+<td>Magazzino</td>
+<td>Quando si cade direttamente accanto alla piattaforma senza bloccare la direzione. Sei in attesa di 48 si stabiliscono i passaggi di simulazione. Con il salto torna indietro, con il colpo si libera.</td>
+</tr>
+<tr>
+<td>Corsa a parete</td>
+<td>Accanto a un blocco di piattaforma e tenere la direzione al muro. Per saltare dal muro e saltare via.</td>
+</tr>
+<tr>
+<td>Quattro direzioni di lancio</td>
+<td>Sul blocco terra + battere + direzione per afferrare. Tenere il colpo e rilasciarlo nella direzione desiderata. Saltare si lancia, bloccare senza direzione spinge verso il basso.</td>
+</tr>
+<tr>
+<td>Evasione perfetta</td>
+<td>Bloccare + direzione immediatamente prima del colpo. Se l&#x27;attacco si verifica nei primi tre passaggi del tuo ruolo, puoi contrastare dopo la dodge.</td>
+</tr>
+<tr>
+<td>Contro-due</td>
+<td>Se due colpi di carica si incontrano allo stesso tempo, l&#x27;attacco, che è accusato da almeno sei passi più a lungo, vince. Se c&#x27;è una piccola differenza, entrambi rimbalzano indietro.</td>
+</tr>
+<tr>
+<td>collisione con il progetto</td>
+<td>I proiettili nemici neutralizzano quando si scontrano. Un finale penetra proiettili ordinari. I topi cablati di Ralf e le sue trappole per nodi rimangono esenti.</td>
+</tr>
+<tr>
+<td>Istruttore di Combo</td>
+<td>Durante il blocco anestesia + corsa di carica + corsa di spinta. Costumi 30 Punti finali e ci vogliono cinque secondi alla prossima puntata.</td>
+</tr>
+<tr>
+<td>Soccorso squadra</td>
+<td>Block + Charge Blow + Spezial si lancia un collega vicino e schiantato sul palco. Con Ralf e Torsten - Premete il colpo.</td>
+</tr>
+<tr>
+<td>Riparazione</td>
+<td>Quando vengono utilizzati ostacoli danneggiati Torsten Blocco + Caricabatterie + Speciale per la riparazione.</td>
+</tr>
+</tbody>
+</table>
+<h2>Il compilatore di Ralf</h2>
+<p>I successi riempiono il proprio bar. Un colpo paga lo stress causato più quattro punti, fino ad un massimo di 100. Tenere premuto <strong>Blocco + Caricabatterie</strong>. Con <strong>Scambio</strong> Selezionare il comando successivo, con direzione sinistra e colpire quello precedente. <strong>Specializzato</strong> Eseguilo. L&#x27;indicazione è Ralf Mostra scelta e carica. Le seguenti designazioni sono nomi di comando nel gioco.</p>
+<table>
+<thead>
+<tr>
+<th>Comandante</th>
+<th style="text-align:right">Costi</th>
+<th>Effetti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DEBUG</td>
+<td style="text-align:right">12</td>
+<td>Mostra zone di combattimento ravvicinate attive, aree di proiettile e punti di destinazione per tre secondi.</td>
+</tr>
+<tr>
+<td>REBOOT</td>
+<td style="text-align:right">18</td>
+<td>Cancella sbalorditivo, interruzione, perdita di energia, effetto pixel e blocco di carico.</td>
+</tr>
+<tr>
+<td>CTRL + Z</td>
+<td style="text-align:right">25</td>
+<td>Prestazioni all&#x27;interno 3,5 - E&#x27; la seconda meta&#x27; dell&#x27;ultimo colpo. Il ritorno della posizione conosciuta con speciale e salto rimane disponibile separatamente.</td>
+</tr>
+<tr>
+<td>COPY &amp; PASTE</td>
+<td style="text-align:right">20</td>
+<td>Copisce il trucco professionale dell&#x27;ultimo avversario speciale o del prossimo avversario.</td>
+</tr>
+<tr>
+<td>GARBAGE COLLECTOR</td>
+<td style="text-align:right">20</td>
+<td>Rimuovere le conchiglie nemiche nelle vicinanze.</td>
+</tr>
+<tr>
+<td>MULTITHREADING</td>
+<td style="text-align:right">35</td>
+<td>Due copie di breve durata supportano i colpi standard di Ralf per tre secondi con topi PC aggiuntivi.</td>
+</tr>
+<tr>
+<td>HOTFIX</td>
+<td style="text-align:right">18</td>
+<td>Riparato distrutto ostacoli della fase. Se tutto è intatto, la carica viene mantenuta.</td>
+</tr>
+<tr>
+<td>MEMORY LEAK</td>
+<td style="text-align:right">30</td>
+<td>Gli avversari vicini perdono 2,5 fino a secondi 25 Punti delle loro finali.</td>
+</tr>
+<tr>
+<td>SEGMENTATION FAULT</td>
+<td style="text-align:right">30</td>
+<td>Imposta l&#x27;ambiente in pixel motion e interrompe gli attacchi speciali di avversari stretti.</td>
+</tr>
+<tr>
+<td>GIT REVERT</td>
+<td style="text-align:right">45</td>
+<td>Recupera le posizioni di base delle piattaforme e gli ostacoli e termina l’evento in corso.</td>
+</tr>
+<tr>
+<td>KR COMPILER GODMODE</td>
+<td style="text-align:right">100</td>
+<td>Apre il protocollo di costruzione. Dopo l&#x27;avvertimento, un&#x27;onda di pressione e due messaggi di errore volanti seguono. I nuovi colpi riempiono anche la barra di nuovo.</td>
+</tr>
+</tbody>
+</table>
+<p>Le cinque forme di ricerca e KR-Dalla <a href="Dokumentation-Figuren110.md.html">ambiente di sviluppo di Ralf</a> può essere raggiunto anche tramite le precedenti combinazioni di tasti. Per il segreto KR-La finale finale di atterraggio deve essere selezionata la prima finale.</p>
+<h2>Nuovi colleghi</h2>
+<table>
+<thead>
+<tr>
+<th>FIG</th>
+<th>Divisione</th>
+<th>Bussare professionale</th>
+<th>Prima finale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Holger</td>
+<td>Dottore di lavoro</td>
+<td>Siringa gigante</td>
+<td>Malattia collettiva</td>
+</tr>
+<tr>
+<td>Gabi</td>
+<td>Contabilità delle acque</td>
+<td>Calcolatori tascabili</td>
+<td>Riduzione della salatura</td>
+</tr>
+<tr>
+<td>Norbert</td>
+<td>Gestione del magazzino</td>
+<td>Scanner di inventario</td>
+<td>Completa inventario</td>
+</tr>
+<tr>
+<td>Sandra</td>
+<td>Marketing</td>
+<td>Banner pubblicitari</td>
+<td>Matta virale</td>
+</tr>
+<tr>
+<td>Jürgen</td>
+<td>Gestione delle pulci</td>
+<td>Radkreuz</td>
+<td>Società valanga</td>
+</tr>
+<tr>
+<td>Nicole</td>
+<td>Servizio clienti</td>
+<td>Auricolare</td>
+<td>Aspettare senza fine</td>
+</tr>
+<tr>
+<td>Manfred</td>
+<td>Elettronica elettronica</td>
+<td>Ferro da stiro</td>
+<td>Sovratensione</td>
+</tr>
+<tr>
+<td>Walter</td>
+<td>Orologio notturno</td>
+<td>Torcia</td>
+<td>Totale scurimento</td>
+</tr>
+<tr>
+<td>Anke</td>
+<td>Dipartimento giuridico</td>
+<td>Codice di condotta</td>
+<td>Decisione provvisoria</td>
+</tr>
+<tr>
+<td>Marcel</td>
+<td>Design dei media</td>
+<td>Tavoletta grafica</td>
+<td>Disastro del pixel</td>
+</tr>
+<tr>
+<td>Silke</td>
+<td>Controllo</td>
+<td>Tabella Excel</td>
+<td>Distruzioni di bilancio</td>
+</tr>
+<tr>
+<td>Detlef</td>
+<td>Servizio vigili del fuoco</td>
+<td>Tubo di protezione antincendio</td>
+<td>Inondazione centennale</td>
+</tr>
+<tr>
+<td>Yvonne</td>
+<td>Sviluppo del personale</td>
+<td>Carte motivazionali</td>
+<td>Costruzione di squadra forzata</td>
+</tr>
+<tr>
+<td>Frank</td>
+<td>Consulente esterno</td>
+<td>Casi di presentazione</td>
+<td>800- Presentazione dei piedi</td>
+</tr>
+<tr>
+<td>BUG-404</td>
+<td>Errore del programma fugato</td>
+<td>Finestra errore</td>
+<td>crash del sistema</td>
+</tr>
+</tbody>
+</table>
+<h2>Tutti 48 Roles a colpo d&#x27;occhio</h2>
+<p>I nomi dell&#x27;attacco standard e la prima finale sono nel file del personale. Le seguenti alternative sono direttamente disponibili. La capacità passiva funziona automaticamente. Puoi trovare i tuoi valori esatti nell&#x27;editor di figure sotto <strong>F3</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>alternativa alternativa alternativa 1</th>
+<th>alternativa alternativa alternativa 2</th>
+<th>alternativa alternativa alternativa 3</th>
+<th>Seconda finale</th>
+<th>Passivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Klaus</td>
+<td>Espressodoppio</td>
+<td>Nube di Mocha</td>
+<td>Tappezzeria</td>
+<td>Ultimo piatto</td>
+<td>stock di fagioli</td>
+</tr>
+<tr>
+<td>Torsten</td>
+<td>Rullo di cavi</td>
+<td>Corsa di Ratchet</td>
+<td>Parte di ricambio</td>
+<td>Ispettorato generale</td>
+<td>Isolamento</td>
+</tr>
+<tr>
+<td>Kerstin</td>
+<td>Lettera di finestra</td>
+<td>Posta aerea</td>
+<td>Lettera di catena</td>
+<td>Post-storm</td>
+<td>Marchio di urgenza</td>
+</tr>
+<tr>
+<td>Stefan</td>
+<td>Tempo di percorrenza</td>
+<td>Fischietto a strati</td>
+<td>Subpoena</td>
+<td>24-Hours of service</td>
+<td>Indennità di spostamento</td>
+</tr>
+<tr>
+<td>Ingo</td>
+<td>Sicurezza</td>
+<td>Rapporto sull&#x27;incidente</td>
+<td>Lancio del router</td>
+<td>Chiusura di fabbrica</td>
+<td>Indietro</td>
+</tr>
+<tr>
+<td>Rita</td>
+<td>Traccia di schiuma</td>
+<td>Spazzole per scopa</td>
+<td>Pianificazione</td>
+<td>Pulizia della molla</td>
+<td>Resistente allo scivolamento</td>
+</tr>
+<tr>
+<td>Lutz</td>
+<td>Bag-tucking</td>
+<td>Stop alla consegna</td>
+<td>Trasporto aereo</td>
+<td>Catena di inoltro di merci</td>
+<td>Cinghie di carico</td>
+</tr>
+<tr>
+<td>Birgit</td>
+<td>Diversione</td>
+<td>Estensione</td>
+<td>Modulo di risposta</td>
+<td>Lettera seriale</td>
+<td>Non vincolante</td>
+</tr>
+<tr>
+<td>Dieter</td>
+<td>Impostazione specchi</td>
+<td>Attacco cartucce</td>
+<td>Doppia stampa</td>
+<td>Pressa rotante</td>
+<td>Colore della riserva</td>
+</tr>
+<tr>
+<td>Alex</td>
+<td>Prova altalena</td>
+<td>Fogli di civetta</td>
+<td>Prova di salto</td>
+<td>Nominato al capo</td>
+<td>Curva di apprendimento</td>
+</tr>
+<tr>
+<td>Ralf</td>
+<td>Finestre doppie</td>
+<td>Impatto del puntatore</td>
+<td>Codice onda</td>
+<td>Panico del Kernel</td>
+<td>Copertura di prova</td>
+</tr>
+<tr>
+<td>Horst</td>
+<td>Fagioli di latte</td>
+<td>Inondazione di violoncello</td>
+<td>Portachiavi</td>
+<td>Discussione su Parlamento europeo</td>
+<td>Diritti dell&#x27;uomo</td>
+</tr>
+<tr>
+<td>Dagmar</td>
+<td>Blackening</td>
+<td>Informazioni</td>
+<td>Docce di dati</td>
+<td>Anonimo</td>
+<td>Obiezione</td>
+</tr>
+<tr>
+<td>Bernd</td>
+<td>Zona di riposo</td>
+<td>Protocollo</td>
+<td>Tavoli bussi</td>
+<td>Votazioni di voto</td>
+<td>Obiezione</td>
+</tr>
+<tr>
+<td>Karin</td>
+<td>POT di soppagallo</td>
+<td>Regolazione</td>
+<td>Scuoti di sale</td>
+<td>Tempesta di pranzo</td>
+<td>Campione alimentare</td>
+</tr>
+<tr>
+<td>Pascal</td>
+<td>Copia colore</td>
+<td>Riduzione</td>
+<td>Pausa</td>
+<td>Copia infinita</td>
+<td>Secondo tentativo</td>
+</tr>
+<tr>
+<td>Siggi</td>
+<td>Controllo dell&#x27;attrezzatura</td>
+<td>Nastro di bloccaggio</td>
+<td>Pulsante di allarme</td>
+<td>Luogo di riferimento</td>
+<td>Esempio</td>
+</tr>
+<tr>
+<td>Bodo</td>
+<td>Rotolo di moneta</td>
+<td>Tasso di entrata</td>
+<td>Centro di ricerca</td>
+<td>Data di riferimento del bilancio</td>
+<td>Riserva</td>
+</tr>
+<tr>
+<td>Petra</td>
+<td>Lasciare l&#x27;applicazione</td>
+<td>Caduta dei file</td>
+<td>Avvertenza</td>
+<td>Pagamento della compensazione</td>
+<td>Particolarità</td>
+</tr>
+<tr>
+<td>Fred</td>
+<td>Regime di rotolamento</td>
+<td>Nota di spedizione</td>
+<td>rampa di carico</td>
+<td>Doppio asse</td>
+<td>Libera circolazione dei lavoratori</td>
+</tr>
+<tr>
+<td>Kevin</td>
+<td>Sincronizzazione</td>
+<td>flusso di trasmissione</td>
+<td>Smartboard</td>
+<td>Ripartizione del cloud</td>
+<td>Accesso rapido</td>
+</tr>
+<tr>
+<td>Monika</td>
+<td>Limiti di tempo</td>
+<td>Note</td>
+<td>Clip di carta</td>
+<td>Pianificazione annuale</td>
+<td>Tempo di pausa</td>
+</tr>
+<tr>
+<td>Uwe</td>
+<td>Tasto di lancio</td>
+<td>Ingresso</td>
+<td>Produzione</td>
+<td>Girare</td>
+<td>Tasti di ricambio</td>
+</tr>
+<tr>
+<td>Heinz</td>
+<td>collisione di fase</td>
+<td>Arco di flash</td>
+<td>Cassetta di sicurezza</td>
+<td>Alta tensione</td>
+<td>Carica</td>
+</tr>
+<tr>
+<td>Sabine</td>
+<td>Marchio di prova</td>
+<td>Comunicato</td>
+<td>Richiamo</td>
+<td>Errori seriali</td>
+<td>Periodo di studio</td>
+</tr>
+<tr>
+<td>Günther</td>
+<td>Coperta angosciante</td>
+<td>Scomparti in schiuma</td>
+<td>Segnale di avvertimento</td>
+<td>Firewall</td>
+<td>Protezione respiratoria</td>
+</tr>
+<tr>
+<td>Olaf</td>
+<td>Volo Rim</td>
+<td>Cambiamento di corsia</td>
+<td>Freno completamente</td>
+<td>Gas pieno</td>
+<td>Aderenza del suolo</td>
+</tr>
+<tr>
+<td>Mandy</td>
+<td>Callbell</td>
+<td>Zona di attesa</td>
+<td>Carta degli ospiti</td>
+<td>Comitato di accoglienza</td>
+<td>Bonus di benvenuto</td>
+</tr>
+<tr>
+<td>Wolfgang</td>
+<td>Tiro di casco</td>
+<td>Chiusura</td>
+<td>Circuito protettivo</td>
+<td>Rischio zero</td>
+<td>Distanza di sicurezza</td>
+</tr>
+<tr>
+<td>Renate</td>
+<td>Servizio di Springer</td>
+<td>Piano settimanale</td>
+<td>Doppio strato</td>
+<td>Piano di servizio lotteria</td>
+<td>L&#x27;equilibrio temporale</td>
+</tr>
+<tr>
+<td>Jens</td>
+<td>Ping</td>
+<td>Cavo di patch</td>
+<td>Comunicato stampa</td>
+<td>Rimozione dei server</td>
+<td>Linea libera</td>
+</tr>
+<tr>
+<td>Herbert</td>
+<td>Pane per le pause</td>
+<td>Movimento lento</td>
+<td>Appendino per passeggio</td>
+<td>Aumento della pensione</td>
+<td>Bonus di anzianità</td>
+</tr>
+<tr>
+<td>Chat-Bert</td>
+<td>Previsioni</td>
+<td>Calcolo</td>
+<td>Promptsalve</td>
+<td>Rispondi a una valanga</td>
+<td>Finestra di testo</td>
+</tr>
+<tr>
+<td>Holger</td>
+<td>Passaporto di vaccinazione</td>
+<td>Stetoscopio</td>
+<td>Visite Flash</td>
+<td>Ore di ufficio grandi</td>
+<td>Aiuti di Stato</td>
+</tr>
+<tr>
+<td>Gabi</td>
+<td>Scommessa netta</td>
+<td>Pagamento speciale</td>
+<td>Detrazione</td>
+<td>Controllo fiscale</td>
+<td>Assegno di soggiorno</td>
+</tr>
+<tr>
+<td>Norbert</td>
+<td>Elenco delle scorte</td>
+<td>Codice a barre</td>
+<td>Conto di urgenza</td>
+<td>Dissoluzione di stoccaggio</td>
+<td>Regime di debito</td>
+</tr>
+<tr>
+<td>Sandra</td>
+<td>Disperse lancio</td>
+<td>Campagna</td>
+<td>Parete parete</td>
+<td>Pausa pubblicitaria</td>
+<td>Tempo di trasmissione</td>
+</tr>
+<tr>
+<td>Jürgen</td>
+<td>Prova di prova</td>
+<td>Jack</td>
+<td>Posto auto</td>
+<td>Variazione della flotta</td>
+<td>Chilometri liberi</td>
+</tr>
+<tr>
+<td>Nicole</td>
+<td>Senza mani</td>
+<td>Richiesta</td>
+<td>Forze di carico</td>
+<td>L&#x27;inferno di Hotline</td>
+<td>pausa musica</td>
+</tr>
+<tr>
+<td>Manfred</td>
+<td>Teglia di saldatura</td>
+<td>Arco di arco</td>
+<td>Resistenza</td>
+<td>Catena a circuito corto</td>
+<td>Flusso residuo</td>
+</tr>
+<tr>
+<td>Walter</td>
+<td>Visita</td>
+<td>Coniglietti leggeri</td>
+<td>Il terrore della notte</td>
+<td>Mezzanotte</td>
+<td>Veglianza</td>
+</tr>
+<tr>
+<td>Anke</td>
+<td>Applicazione urgente</td>
+<td>Obiezione</td>
+<td>Numero di riferimento</td>
+<td>Ultimo esempio</td>
+<td>Estensione dei limiti di tempo</td>
+</tr>
+<tr>
+<td>Marcel</td>
+<td>Colpo di pennello</td>
+<td>Lavoro di stampa</td>
+<td>Filtri</td>
+<td>Nuovo formato</td>
+<td>Retouches</td>
+</tr>
+<tr>
+<td>Silke</td>
+<td>Formula di sintesi</td>
+<td>Diagramma</td>
+<td>Ripartizione della linea</td>
+<td>Conti annuali</td>
+<td>Ingrossamento</td>
+</tr>
+<tr>
+<td>Detlef</td>
+<td>Distributori</td>
+<td>Rullo di tubo</td>
+<td>parete dell&#x27;acqua</td>
+<td>Grande esercizio di estinzione</td>
+<td>Vigili del fuoco</td>
+</tr>
+<tr>
+<td>Yvonne</td>
+<td>Workshop</td>
+<td>Guida</td>
+<td>Scheda di impulso</td>
+<td>Dinamica del gruppo</td>
+<td>Bonus Point</td>
+</tr>
+<tr>
+<td>Frank</td>
+<td>Flipchart</td>
+<td>Tasso orario</td>
+<td>Carta di strategia</td>
+<td>Fee insediamento</td>
+<td>Contratto di consultazione</td>
+</tr>
+<tr>
+<td>BUG-404</td>
+<td>Puntatore zero</td>
+<td>Abortire</td>
+<td>Deroga</td>
+<td>Ciclo senza fine</td>
+<td>Tolleranza di guasto</td>
+</tr>
+</tbody>
+</table>
+<h2>960 Presentazione</h2>
+<p>A ciascuno di 48 Ci sono originali 19 Costumi aggiuntivi. I sette nuovi look completano il <a href="Dokumentation-Figuren110.md.html">Armadio dalla versione 1.1.0</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Nuovo look</th>
+<th>Attivazione nel profilo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Laboratorio</td>
+<td>Immediatamente</td>
+</tr>
+<tr>
+<td>Rame</td>
+<td>4 K. o.</td>
+</tr>
+<tr>
+<td>Galaxy</td>
+<td>8 Riunioni completate</td>
+</tr>
+<tr>
+<td>Età del ghiaccio</td>
+<td>12 K. o.</td>
+</tr>
+<tr>
+<td>Punk</td>
+<td>12 Riunioni completate</td>
+</tr>
+<tr>
+<td>Robotica</td>
+<td>25 K. o.</td>
+</tr>
+<tr>
+<td>Aerei di carta</td>
+<td>15 Riunioni completate</td>
+</tr>
+</tbody>
+</table>
+<p>Vecchio editor con 21 o 33 I rotoli vengono presi in consegna durante il prossimo deposito. I nuovi ruoli iniziano nei loro vestiti originali. Costumi e strumenti non cambiano la zona di successo.</p>
+<h2>AI, Memoria e Formazione</h2>
+<p>Le cinque nuove fasi sono chiamate <strong>Gestione regionale</strong>, <strong>Gestione del gruppo</strong>, <strong>Automatico</strong>, <strong>Unità di elaborazione centrale</strong> e <strong>La leggenda</strong>. Valori personali per coraggio, paura, aggressività, schadenfreude, lavoro di squadra, rischio, pazienza, vendetta, disponibilità ad imparare e disponibilità influenzano le decisioni a questi livelli. Nella squadra, le cifre prestano attenzione a colleghi minacciati, per esempio, in una multi-lotta anche a avversari pericolosi o maltrattati.</p>
+<p>Klaus E&#x27; una deviazione per il caffè. Rita Priorizza la persona che ha distrutto un ostacolo per ultimo. Torsten Ripara quando è a una distanza dall&#x27;avversario. Stefan Concentrati sull&#x27;avversario principale e dare ai compagni di squadra un motivo per intercettare il loro attaccante. Ralf utilizza il compilatore a seconda della carica e della situazione. Chat-Bert A volte può essere portato via da una sorprendente manovra all&#x27;indietro.</p>
+<p>Su <strong>Extra → Figure Editor → F2</strong> È possibile attivare l&#x27;apprendimento locale. E&#x27; inizialmente spento. Oltre alle frequenze precedenti, il gioco porta a sei contatori per bobina <code>KI-Training.txt</code> nel profilo attivo.</p>
+<table>
+<thead>
+<tr>
+<th>Contatori</th>
+<th>Ciò che è registrato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vince</td>
+<td>Giochi vincenti, le squadre vincono insieme</td>
+</tr>
+<tr>
+<td>Assistenza</td>
+<td>Soccorso e contrattacchi a favore di un membro di squadra appena drogato</td>
+</tr>
+<tr>
+<td>Serie</td>
+<td>Il quarto e ogni successivo attacco dello stesso tipo in successione</td>
+</tr>
+<tr>
+<td>Foglia di caffè</td>
+<td>Caffè davanti a un avversario Klaus Raccogliere nelle vicinanze</td>
+</tr>
+<tr>
+<td>Ritiro</td>
+<td>Dopo un attacco a terra, rapidamente allontanarsi dall&#x27;attaccante vicino. Questa è una mossa di gioco, non una valutazione dei sentimenti.</td>
+</tr>
+<tr>
+<td>Squadre</td>
+<td>Giochi con almeno un membro del team</td>
+</tr>
+</tbody>
+</table>
+<p>Con <strong>Eliminare i dati di apprendimento</strong> e una seconda conferma, si resetta i vecchi e nuovi contatori. Finché l&#x27;apprendimento è disabilitato, non verranno aggiunti nuovi dati. L&#x27;accensione consente di ottenere valori memorizzati. La valutazione funziona con giochi locali completati. Giochi online, giochi abortiti, combattimenti di pratica, giochi di intelligenza artificiale puro e la lega di allenamento non sono utilizzati per l&#x27;apprendimento.</p>
+<p>Una nuova lega ha 47 Giornate con ogni 24 - Un sacco. In caso di 48 I ruoli si incontrano esattamente una volta l&#x27;uno sull&#x27;altra. Questo ci dà <strong>1.128 Duelli</strong>. Una stagione già iniziata dalla versione 1.1.0 Tenere il vostro piano di gioco per 33 rotoli e 528 Gli incontri fino al cambio stagione. Più <strong>Inizio nuova stagione</strong> Dopo la conferma, si passa al nuovo piano di gioco.</p>
+<h2>Prova sotto Windows</h2>
+<p>Secondo una corrente KR-Acquista nella directory del progetto con PowerShell 7 Chiamata. Per la lunga serie duello Python da 3.10 necessario. <strong>Lavoratori</strong> specifica il numero di sottoseries simulati simultaneamente.</p>
+<pre><code class="language-powershell">./Labor/Figuren120.ps1 -Balance -Workers 2 -Seed 2278000
+</code></pre>
+<p>Il primo percorso di uscita appartiene alla directory di controllo isolata. Senza <code>-Balance</code> I sei programmi di test eseguibili sono in esecuzione.</p>
+<table>
+<thead>
+<tr>
+<th>Programma di test</th>
+<th>Obiettivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>figurenprobe</code></td>
+<td>Attacchi di base, colpi, mancanze, blocchi, tutti 48 Roles e tutto 15 Punti di forza</td>
+</tr>
+<tr>
+<td><code>figuren110</code></td>
+<td>Combinazioni di tasti precedenti e tecniche di combattimento, cinque canali di input, profilo di apprendimento, abbinamenti di lega</td>
+</tr>
+<tr>
+<td><code>figuren120</code></td>
+<td>Tutti 144 attacchi speciali alternativi, 48 seconda finale, movimenti, compilatore, selezione, classico, acquisizione della lega e sei memorabili</td>
+</tr>
+<tr>
+<td><code>schicht</code></td>
+<td>File del personale, criteri di padrone, corso, progresso, ripetizione e commento</td>
+</tr>
+<tr>
+<td><code>matrix</code></td>
+<td>Attacchi simultanei, posti invertiti e ordine di elaborazione, mirroring, avviso e ripristino di tutte le finali di base</td>
+</tr>
+<tr>
+<td><code>atelierprobe</code></td>
+<td>Confronto dei pixel di tutti 960 Immagini di figura, editor e trasferimento di profilo, lega completa su 1.128 Giochi di AI effettivi, set di dati per gli ospiti compatti</td>
+</tr>
+</tbody>
+</table>
+<p>Il SDL-Il renderer del software crea anteprime. I dati dei pixel che comparati di lì distinguono l&#x27;aspetto della figura. Il test non include una tastiera fisica, un&#x27;uscita audio, una frequenza di monitoraggio o una connessione Internet.</p>
+<p>Con <code>-Balance</code> Piombo <code>Labor/figuren120.py</code> il programma matrice con coppie avversarie predefinite, valori di partenza e cambiamenti di posto. Controlla ogni ingresso restituito, l&#x27;arena reale utilizzata e le regole del gioco, così come il risultato, il limite di tempo e la completezza. Nella sottocartella <code>Bilanz</code> gli ordini e i dati grezzi vengono conservati. <code>Statistik.csv</code> contiene tutte le quote individuali. <code>RitaVergleich.csv</code> contiene il confronto di coppia. In entrambi i file, il livello significa −1 la classificazione generale.</p>
+<ul>
+<li>Nel corso principale, ciascuno dei 1.128 Coppie su sei arene classiche e 15 I livelli di intelligenza artificiale due volte con lo stesso valore iniziale e scambiano i posti l&#x27;uno all&#x27;altro. L&#x27;impostazione utilizza tre vite senza extra e eventi casuali. Ogni ruolo è completato 564 lotti per fase; e 8.460 - Un sacco. Questo ci dà <strong>203.040 Duelli</strong>.</li>
+<li>La propria serie per Rita e Torsten Esso comprende <strong>7.200 Duelli</strong> con i valori di partenza 820001 a 820020, Tutte e sei le arene, tutte 15 Fasi e entrambe le sequenze. Una metà utilizza regole standard, l&#x27;altra metà disabilita extra e eventi casuali.</li>
+<li>Ogni tasso di vincita divide il numero di vittorie attraverso tutti i giochi, compresi i pareggi. I valori estremi dati sono osservazioni di questa serie. Non permettono alcuna dichiarazione su ogni singolo avversario o giocatore umano.</li>
+</ul>
+<h3>La vittoria partecipa alla gestione locale della 19. Dicembre 2026</h3>
+<p>Tutti 210.240 Duelli terminati entro il limite di simulazione. La linea totale nella corsa principale riassume tutti 15 Fasi insieme. Se i valori sono altrettanto alti o bassi, la vista breve indica il primo ruolo nella selezione. Le tabelle complete sono sotto.</p>
+<table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Percentuale più bassa di vittoria</th>
+<th>Percentuale massima di vittoria</th>
+<th style="text-align:right">Residue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Allenatore</td>
+<td>Alex 39,18 %</td>
+<td>Marcel 60,46 %</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>Azubi</td>
+<td>Alex 28,55 %</td>
+<td>Norbert 58,33 %</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>Specialista</td>
+<td>Petra 39,89 %</td>
+<td>Marcel 61,88 %</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>Professionista</td>
+<td>Manfred 39,36 %</td>
+<td>Marcel 60,28 %</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>Conduttori di livello</td>
+<td>Sabine 40,07 %</td>
+<td>Marcel 58,69 %</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>Amministratore delegato</td>
+<td>Manfred 41,13 %</td>
+<td>Walter 62,77 %</td>
+<td style="text-align:right">9</td>
+</tr>
+<tr>
+<td>Non risolti</td>
+<td>Birgit 39,01 %</td>
+<td>Marcel 61,70 %</td>
+<td style="text-align:right">6</td>
+</tr>
+<tr>
+<td>Gestione del team</td>
+<td>Sabine 39,36 %</td>
+<td>Marcel 60,11 %</td>
+<td style="text-align:right">11</td>
+</tr>
+<tr>
+<td>Consiglio di Amministrazione</td>
+<td>Herbert 38,65 %</td>
+<td>Marcel 62,77 %</td>
+<td style="text-align:right">9</td>
+</tr>
+<tr>
+<td>Casa AI</td>
+<td>Herbert 38,48 %</td>
+<td>Günther 62,06 %</td>
+<td style="text-align:right">15</td>
+</tr>
+<tr>
+<td>Gestione regionale</td>
+<td>Birgit 38,65 %</td>
+<td>Chat-Bert 59,04 %</td>
+<td style="text-align:right">14</td>
+</tr>
+<tr>
+<td>Gestione del gruppo</td>
+<td>Birgit 38,83 %</td>
+<td>Günther 59,22 %</td>
+<td style="text-align:right">10</td>
+</tr>
+<tr>
+<td>Automatico</td>
+<td>Birgit 40,43 %</td>
+<td>Alex 59,93 %</td>
+<td style="text-align:right">10</td>
+</tr>
+<tr>
+<td>Unità di elaborazione centrale</td>
+<td>Birgit 38,12 %</td>
+<td>Alex 61,35 %</td>
+<td style="text-align:right">15</td>
+</tr>
+<tr>
+<td>La leggenda</td>
+<td>Birgit 35,82 %</td>
+<td>Alex 64,89 %</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>Totale</td>
+<td>Sabine 42,36 %</td>
+<td>Marcel 57,94 %</td>
+<td style="text-align:right">118</td>
+</tr>
+</tbody>
+</table>
+<p>&lt;details&gt;
+&lt;summary&gt;Tutti 48 Roles da tirocinante a leadership di squadra in percentuale&lt;/summary&gt;</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th style="text-align:right">Allenatore</th>
+<th style="text-align:right">Azubi</th>
+<th style="text-align:right">Specialista</th>
+<th style="text-align:right">Professionista</th>
+<th style="text-align:right">Conduttori di livello</th>
+<th style="text-align:right">Amministratore delegato</th>
+<th style="text-align:right">Non risolti</th>
+<th style="text-align:right">Gestione del team</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Klaus</td>
+<td style="text-align:right">47,52</td>
+<td style="text-align:right">51,77</td>
+<td style="text-align:right">52,13</td>
+<td style="text-align:right">46,45</td>
+<td style="text-align:right">51,24</td>
+<td style="text-align:right">43,26</td>
+<td style="text-align:right">46,99</td>
+<td style="text-align:right">52,66</td>
+</tr>
+<tr>
+<td>Torsten</td>
+<td style="text-align:right">44,50</td>
+<td style="text-align:right">54,08</td>
+<td style="text-align:right">46,45</td>
+<td style="text-align:right">45,92</td>
+<td style="text-align:right">51,95</td>
+<td style="text-align:right">46,63</td>
+<td style="text-align:right">56,38</td>
+<td style="text-align:right">52,48</td>
+</tr>
+<tr>
+<td>Kerstin</td>
+<td style="text-align:right">51,60</td>
+<td style="text-align:right">44,86</td>
+<td style="text-align:right">49,29</td>
+<td style="text-align:right">46,99</td>
+<td style="text-align:right">49,47</td>
+<td style="text-align:right">48,76</td>
+<td style="text-align:right">45,21</td>
+<td style="text-align:right">43,26</td>
+</tr>
+<tr>
+<td>Stefan</td>
+<td style="text-align:right">58,87</td>
+<td style="text-align:right">52,84</td>
+<td style="text-align:right">45,57</td>
+<td style="text-align:right">49,29</td>
+<td style="text-align:right">45,39</td>
+<td style="text-align:right">45,04</td>
+<td style="text-align:right">43,62</td>
+<td style="text-align:right">46,81</td>
+</tr>
+<tr>
+<td>Ingo</td>
+<td style="text-align:right">48,76</td>
+<td style="text-align:right">43,26</td>
+<td style="text-align:right">47,34</td>
+<td style="text-align:right">42,55</td>
+<td style="text-align:right">41,84</td>
+<td style="text-align:right">46,81</td>
+<td style="text-align:right">43,97</td>
+<td style="text-align:right">43,79</td>
+</tr>
+<tr>
+<td>Rita</td>
+<td style="text-align:right">46,81</td>
+<td style="text-align:right">49,11</td>
+<td style="text-align:right">47,70</td>
+<td style="text-align:right">46,63</td>
+<td style="text-align:right">50,53</td>
+<td style="text-align:right">44,15</td>
+<td style="text-align:right">51,06</td>
+<td style="text-align:right">57,09</td>
+</tr>
+<tr>
+<td>Lutz</td>
+<td style="text-align:right">41,31</td>
+<td style="text-align:right">54,26</td>
+<td style="text-align:right">49,82</td>
+<td style="text-align:right">42,73</td>
+<td style="text-align:right">52,66</td>
+<td style="text-align:right">41,67</td>
+<td style="text-align:right">53,55</td>
+<td style="text-align:right">54,96</td>
+</tr>
+<tr>
+<td>Birgit</td>
+<td style="text-align:right">50,53</td>
+<td style="text-align:right">49,29</td>
+<td style="text-align:right">49,82</td>
+<td style="text-align:right">48,94</td>
+<td style="text-align:right">41,84</td>
+<td style="text-align:right">48,05</td>
+<td style="text-align:right">39,01</td>
+<td style="text-align:right">41,84</td>
+</tr>
+<tr>
+<td>Dieter</td>
+<td style="text-align:right">41,31</td>
+<td style="text-align:right">43,09</td>
+<td style="text-align:right">48,23</td>
+<td style="text-align:right">48,94</td>
+<td style="text-align:right">48,40</td>
+<td style="text-align:right">52,13</td>
+<td style="text-align:right">48,76</td>
+<td style="text-align:right">50,89</td>
+</tr>
+<tr>
+<td>Alex</td>
+<td style="text-align:right">39,18</td>
+<td style="text-align:right">28,55</td>
+<td style="text-align:right">40,25</td>
+<td style="text-align:right">42,20</td>
+<td style="text-align:right">48,23</td>
+<td style="text-align:right">48,05</td>
+<td style="text-align:right">57,80</td>
+<td style="text-align:right">52,30</td>
+</tr>
+<tr>
+<td>Ralf</td>
+<td style="text-align:right">47,70</td>
+<td style="text-align:right">49,65</td>
+<td style="text-align:right">43,26</td>
+<td style="text-align:right">54,61</td>
+<td style="text-align:right">45,04</td>
+<td style="text-align:right">59,93</td>
+<td style="text-align:right">39,54</td>
+<td style="text-align:right">42,38</td>
+</tr>
+<tr>
+<td>Horst</td>
+<td style="text-align:right">47,52</td>
+<td style="text-align:right">53,90</td>
+<td style="text-align:right">51,24</td>
+<td style="text-align:right">56,74</td>
+<td style="text-align:right">49,11</td>
+<td style="text-align:right">50,71</td>
+<td style="text-align:right">46,28</td>
+<td style="text-align:right">47,16</td>
+</tr>
+<tr>
+<td>Dagmar</td>
+<td style="text-align:right">54,08</td>
+<td style="text-align:right">47,70</td>
+<td style="text-align:right">50,00</td>
+<td style="text-align:right">46,10</td>
+<td style="text-align:right">47,87</td>
+<td style="text-align:right">47,16</td>
+<td style="text-align:right">51,42</td>
+<td style="text-align:right">48,76</td>
+</tr>
+<tr>
+<td>Bernd</td>
+<td style="text-align:right">44,68</td>
+<td style="text-align:right">51,95</td>
+<td style="text-align:right">47,87</td>
+<td style="text-align:right">45,92</td>
+<td style="text-align:right">46,99</td>
+<td style="text-align:right">46,28</td>
+<td style="text-align:right">48,58</td>
+<td style="text-align:right">48,40</td>
+</tr>
+<tr>
+<td>Karin</td>
+<td style="text-align:right">53,90</td>
+<td style="text-align:right">53,90</td>
+<td style="text-align:right">51,95</td>
+<td style="text-align:right">49,65</td>
+<td style="text-align:right">47,16</td>
+<td style="text-align:right">45,74</td>
+<td style="text-align:right">43,26</td>
+<td style="text-align:right">47,70</td>
+</tr>
+<tr>
+<td>Pascal</td>
+<td style="text-align:right">42,73</td>
+<td style="text-align:right">42,02</td>
+<td style="text-align:right">48,23</td>
+<td style="text-align:right">51,06</td>
+<td style="text-align:right">52,84</td>
+<td style="text-align:right">58,51</td>
+<td style="text-align:right">51,06</td>
+<td style="text-align:right">53,55</td>
+</tr>
+<tr>
+<td>Siggi</td>
+<td style="text-align:right">54,08</td>
+<td style="text-align:right">57,98</td>
+<td style="text-align:right">50,71</td>
+<td style="text-align:right">47,87</td>
+<td style="text-align:right">45,04</td>
+<td style="text-align:right">42,55</td>
+<td style="text-align:right">48,40</td>
+<td style="text-align:right">50,18</td>
+</tr>
+<tr>
+<td>Bodo</td>
+<td style="text-align:right">52,84</td>
+<td style="text-align:right">48,58</td>
+<td style="text-align:right">44,68</td>
+<td style="text-align:right">49,82</td>
+<td style="text-align:right">46,81</td>
+<td style="text-align:right">49,47</td>
+<td style="text-align:right">45,21</td>
+<td style="text-align:right">47,34</td>
+</tr>
+<tr>
+<td>Petra</td>
+<td style="text-align:right">46,10</td>
+<td style="text-align:right">42,55</td>
+<td style="text-align:right">39,89</td>
+<td style="text-align:right">48,58</td>
+<td style="text-align:right">45,39</td>
+<td style="text-align:right">47,16</td>
+<td style="text-align:right">50,00</td>
+<td style="text-align:right">45,39</td>
+</tr>
+<tr>
+<td>Fred</td>
+<td style="text-align:right">47,70</td>
+<td style="text-align:right">55,67</td>
+<td style="text-align:right">54,79</td>
+<td style="text-align:right">51,95</td>
+<td style="text-align:right">54,61</td>
+<td style="text-align:right">51,60</td>
+<td style="text-align:right">52,84</td>
+<td style="text-align:right">59,57</td>
+</tr>
+<tr>
+<td>Kevin</td>
+<td style="text-align:right">47,34</td>
+<td style="text-align:right">38,30</td>
+<td style="text-align:right">45,39</td>
+<td style="text-align:right">47,70</td>
+<td style="text-align:right">47,34</td>
+<td style="text-align:right">44,68</td>
+<td style="text-align:right">45,57</td>
+<td style="text-align:right">44,33</td>
+</tr>
+<tr>
+<td>Monika</td>
+<td style="text-align:right">52,30</td>
+<td style="text-align:right">56,03</td>
+<td style="text-align:right">54,96</td>
+<td style="text-align:right">52,66</td>
+<td style="text-align:right">52,84</td>
+<td style="text-align:right">55,50</td>
+<td style="text-align:right">60,46</td>
+<td style="text-align:right">56,38</td>
+</tr>
+<tr>
+<td>Uwe</td>
+<td style="text-align:right">44,15</td>
+<td style="text-align:right">53,19</td>
+<td style="text-align:right">50,35</td>
+<td style="text-align:right">49,11</td>
+<td style="text-align:right">49,82</td>
+<td style="text-align:right">45,21</td>
+<td style="text-align:right">46,81</td>
+<td style="text-align:right">46,99</td>
+</tr>
+<tr>
+<td>Heinz</td>
+<td style="text-align:right">52,13</td>
+<td style="text-align:right">48,58</td>
+<td style="text-align:right">54,96</td>
+<td style="text-align:right">49,29</td>
+<td style="text-align:right">54,79</td>
+<td style="text-align:right">45,92</td>
+<td style="text-align:right">53,55</td>
+<td style="text-align:right">48,23</td>
+</tr>
+<tr>
+<td>Sabine</td>
+<td style="text-align:right">45,57</td>
+<td style="text-align:right">44,86</td>
+<td style="text-align:right">44,50</td>
+<td style="text-align:right">45,92</td>
+<td style="text-align:right">40,07</td>
+<td style="text-align:right">44,68</td>
+<td style="text-align:right">43,44</td>
+<td style="text-align:right">39,36</td>
+</tr>
+<tr>
+<td>Günther</td>
+<td style="text-align:right">45,74</td>
+<td style="text-align:right">46,10</td>
+<td style="text-align:right">55,67</td>
+<td style="text-align:right">53,90</td>
+<td style="text-align:right">55,67</td>
+<td style="text-align:right">56,91</td>
+<td style="text-align:right">56,38</td>
+<td style="text-align:right">56,91</td>
+</tr>
+<tr>
+<td>Olaf</td>
+<td style="text-align:right">49,29</td>
+<td style="text-align:right">53,90</td>
+<td style="text-align:right">48,94</td>
+<td style="text-align:right">51,77</td>
+<td style="text-align:right">48,76</td>
+<td style="text-align:right">52,30</td>
+<td style="text-align:right">44,33</td>
+<td style="text-align:right">49,65</td>
+</tr>
+<tr>
+<td>Mandy</td>
+<td style="text-align:right">50,00</td>
+<td style="text-align:right">45,57</td>
+<td style="text-align:right">50,35</td>
+<td style="text-align:right">50,35</td>
+<td style="text-align:right">45,74</td>
+<td style="text-align:right">50,71</td>
+<td style="text-align:right">48,58</td>
+<td style="text-align:right">44,50</td>
+</tr>
+<tr>
+<td>Wolfgang</td>
+<td style="text-align:right">55,50</td>
+<td style="text-align:right">55,85</td>
+<td style="text-align:right">52,13</td>
+<td style="text-align:right">50,35</td>
+<td style="text-align:right">48,40</td>
+<td style="text-align:right">52,48</td>
+<td style="text-align:right">44,68</td>
+<td style="text-align:right">45,74</td>
+</tr>
+<tr>
+<td>Renate</td>
+<td style="text-align:right">45,21</td>
+<td style="text-align:right">48,76</td>
+<td style="text-align:right">49,65</td>
+<td style="text-align:right">42,73</td>
+<td style="text-align:right">52,13</td>
+<td style="text-align:right">46,63</td>
+<td style="text-align:right">52,48</td>
+<td style="text-align:right">47,87</td>
+</tr>
+<tr>
+<td>Jens</td>
+<td style="text-align:right">46,45</td>
+<td style="text-align:right">44,86</td>
+<td style="text-align:right">50,00</td>
+<td style="text-align:right">52,84</td>
+<td style="text-align:right">47,34</td>
+<td style="text-align:right">51,06</td>
+<td style="text-align:right">47,70</td>
+<td style="text-align:right">49,11</td>
+</tr>
+<tr>
+<td>Herbert</td>
+<td style="text-align:right">52,84</td>
+<td style="text-align:right">53,01</td>
+<td style="text-align:right">45,57</td>
+<td style="text-align:right">47,87</td>
+<td style="text-align:right">46,10</td>
+<td style="text-align:right">44,86</td>
+<td style="text-align:right">44,15</td>
+<td style="text-align:right">45,57</td>
+</tr>
+<tr>
+<td>Chat-Bert</td>
+<td style="text-align:right">54,79</td>
+<td style="text-align:right">53,55</td>
+<td style="text-align:right">55,85</td>
+<td style="text-align:right">59,04</td>
+<td style="text-align:right">55,85</td>
+<td style="text-align:right">57,45</td>
+<td style="text-align:right">57,62</td>
+<td style="text-align:right">58,69</td>
+</tr>
+<tr>
+<td>Holger</td>
+<td style="text-align:right">49,65</td>
+<td style="text-align:right">51,42</td>
+<td style="text-align:right">45,39</td>
+<td style="text-align:right">46,81</td>
+<td style="text-align:right">48,05</td>
+<td style="text-align:right">42,91</td>
+<td style="text-align:right">46,63</td>
+<td style="text-align:right">47,34</td>
+</tr>
+<tr>
+<td>Gabi</td>
+<td style="text-align:right">56,74</td>
+<td style="text-align:right">56,21</td>
+<td style="text-align:right">56,56</td>
+<td style="text-align:right">53,72</td>
+<td style="text-align:right">56,38</td>
+<td style="text-align:right">59,57</td>
+<td style="text-align:right">58,33</td>
+<td style="text-align:right">54,79</td>
+</tr>
+<tr>
+<td>Norbert</td>
+<td style="text-align:right">52,13</td>
+<td style="text-align:right">58,33</td>
+<td style="text-align:right">54,79</td>
+<td style="text-align:right">52,13</td>
+<td style="text-align:right">56,03</td>
+<td style="text-align:right">54,96</td>
+<td style="text-align:right">52,13</td>
+<td style="text-align:right">51,60</td>
+</tr>
+<tr>
+<td>Sandra</td>
+<td style="text-align:right">49,29</td>
+<td style="text-align:right">45,04</td>
+<td style="text-align:right">50,18</td>
+<td style="text-align:right">48,23</td>
+<td style="text-align:right">54,43</td>
+<td style="text-align:right">48,58</td>
+<td style="text-align:right">47,70</td>
+<td style="text-align:right">49,11</td>
+</tr>
+<tr>
+<td>Jürgen</td>
+<td style="text-align:right">55,67</td>
+<td style="text-align:right">56,56</td>
+<td style="text-align:right">58,51</td>
+<td style="text-align:right">59,57</td>
+<td style="text-align:right">54,43</td>
+<td style="text-align:right">56,21</td>
+<td style="text-align:right">55,67</td>
+<td style="text-align:right">50,89</td>
+</tr>
+<tr>
+<td>Nicole</td>
+<td style="text-align:right">59,22</td>
+<td style="text-align:right">53,55</td>
+<td style="text-align:right">54,61</td>
+<td style="text-align:right">55,50</td>
+<td style="text-align:right">53,90</td>
+<td style="text-align:right">51,60</td>
+<td style="text-align:right">48,23</td>
+<td style="text-align:right">51,42</td>
+</tr>
+<tr>
+<td>Manfred</td>
+<td style="text-align:right">43,79</td>
+<td style="text-align:right">45,21</td>
+<td style="text-align:right">43,97</td>
+<td style="text-align:right">39,36</td>
+<td style="text-align:right">45,92</td>
+<td style="text-align:right">41,13</td>
+<td style="text-align:right">48,76</td>
+<td style="text-align:right">46,81</td>
+</tr>
+<tr>
+<td>Walter</td>
+<td style="text-align:right">45,39</td>
+<td style="text-align:right">51,77</td>
+<td style="text-align:right">47,52</td>
+<td style="text-align:right">56,21</td>
+<td style="text-align:right">54,43</td>
+<td style="text-align:right">62,77</td>
+<td style="text-align:right">59,75</td>
+<td style="text-align:right">55,14</td>
+</tr>
+<tr>
+<td>Anke</td>
+<td style="text-align:right">55,14</td>
+<td style="text-align:right">51,77</td>
+<td style="text-align:right">42,73</td>
+<td style="text-align:right">46,28</td>
+<td style="text-align:right">41,49</td>
+<td style="text-align:right">44,33</td>
+<td style="text-align:right">43,62</td>
+<td style="text-align:right">44,33</td>
+</tr>
+<tr>
+<td>Marcel</td>
+<td style="text-align:right">60,46</td>
+<td style="text-align:right">57,45</td>
+<td style="text-align:right">61,88</td>
+<td style="text-align:right">60,28</td>
+<td style="text-align:right">58,69</td>
+<td style="text-align:right">61,35</td>
+<td style="text-align:right">61,70</td>
+<td style="text-align:right">60,11</td>
+</tr>
+<tr>
+<td>Silke</td>
+<td style="text-align:right">50,18</td>
+<td style="text-align:right">48,94</td>
+<td style="text-align:right">53,37</td>
+<td style="text-align:right">49,47</td>
+<td style="text-align:right">53,90</td>
+<td style="text-align:right">53,55</td>
+<td style="text-align:right">55,50</td>
+<td style="text-align:right">59,04</td>
+</tr>
+<tr>
+<td>Detlef</td>
+<td style="text-align:right">50,00</td>
+<td style="text-align:right">55,67</td>
+<td style="text-align:right">53,19</td>
+<td style="text-align:right">48,40</td>
+<td style="text-align:right">57,09</td>
+<td style="text-align:right">54,43</td>
+<td style="text-align:right">51,06</td>
+<td style="text-align:right">52,84</td>
+</tr>
+<tr>
+<td>Yvonne</td>
+<td style="text-align:right">55,14</td>
+<td style="text-align:right">48,23</td>
+<td style="text-align:right">54,61</td>
+<td style="text-align:right">57,09</td>
+<td style="text-align:right">53,55</td>
+<td style="text-align:right">53,37</td>
+<td style="text-align:right">51,24</td>
+<td style="text-align:right">52,66</td>
+</tr>
+<tr>
+<td>Frank</td>
+<td style="text-align:right">60,28</td>
+<td style="text-align:right">57,98</td>
+<td style="text-align:right">49,11</td>
+<td style="text-align:right">53,19</td>
+<td style="text-align:right">48,76</td>
+<td style="text-align:right">47,52</td>
+<td style="text-align:right">53,72</td>
+<td style="text-align:right">50,53</td>
+</tr>
+<tr>
+<td>BUG-404</td>
+<td style="text-align:right">53,19</td>
+<td style="text-align:right">44,15</td>
+<td style="text-align:right">55,50</td>
+<td style="text-align:right">56,56</td>
+<td style="text-align:right">54,96</td>
+<td style="text-align:right">54,08</td>
+<td style="text-align:right">56,21</td>
+<td style="text-align:right">51,60</td>
+</tr>
+</tbody>
+</table>
+<p>&lt;/details&gt;</p>
+<p>&lt;details&gt;
+&lt;summary&gt;Tutti 48 Roles da Board a Legend in Percentage&lt;/summary&gt;</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th style="text-align:right">Consiglio di Amministrazione</th>
+<th style="text-align:right">Casa AI</th>
+<th style="text-align:right">Gestione regionale</th>
+<th style="text-align:right">Gestione del gruppo</th>
+<th style="text-align:right">Automatico</th>
+<th style="text-align:right">Unità di elaborazione centrale</th>
+<th style="text-align:right">La leggenda</th>
+<th style="text-align:right">Totale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Klaus</td>
+<td style="text-align:right">47,87</td>
+<td style="text-align:right">46,63</td>
+<td style="text-align:right">54,61</td>
+<td style="text-align:right">51,60</td>
+<td style="text-align:right">51,24</td>
+<td style="text-align:right">48,40</td>
+<td style="text-align:right">46,99</td>
+<td style="text-align:right">49,29</td>
+</tr>
+<tr>
+<td>Torsten</td>
+<td style="text-align:right">56,03</td>
+<td style="text-align:right">56,38</td>
+<td style="text-align:right">51,24</td>
+<td style="text-align:right">50,53</td>
+<td style="text-align:right">57,80</td>
+<td style="text-align:right">57,62</td>
+<td style="text-align:right">62,06</td>
+<td style="text-align:right">52,67</td>
+</tr>
+<tr>
+<td>Kerstin</td>
+<td style="text-align:right">44,50</td>
+<td style="text-align:right">41,31</td>
+<td style="text-align:right">45,74</td>
+<td style="text-align:right">42,02</td>
+<td style="text-align:right">48,05</td>
+<td style="text-align:right">42,20</td>
+<td style="text-align:right">41,31</td>
+<td style="text-align:right">45,64</td>
+</tr>
+<tr>
+<td>Stefan</td>
+<td style="text-align:right">45,04</td>
+<td style="text-align:right">44,33</td>
+<td style="text-align:right">49,82</td>
+<td style="text-align:right">42,02</td>
+<td style="text-align:right">43,09</td>
+<td style="text-align:right">42,91</td>
+<td style="text-align:right">50,00</td>
+<td style="text-align:right">46,97</td>
+</tr>
+<tr>
+<td>Ingo</td>
+<td style="text-align:right">45,74</td>
+<td style="text-align:right">42,02</td>
+<td style="text-align:right">40,25</td>
+<td style="text-align:right">46,99</td>
+<td style="text-align:right">42,38</td>
+<td style="text-align:right">39,36</td>
+<td style="text-align:right">41,13</td>
+<td style="text-align:right">43,75</td>
+</tr>
+<tr>
+<td>Rita</td>
+<td style="text-align:right">55,14</td>
+<td style="text-align:right">55,14</td>
+<td style="text-align:right">54,26</td>
+<td style="text-align:right">55,14</td>
+<td style="text-align:right">51,95</td>
+<td style="text-align:right">53,37</td>
+<td style="text-align:right">60,28</td>
+<td style="text-align:right">51,89</td>
+</tr>
+<tr>
+<td>Lutz</td>
+<td style="text-align:right">56,91</td>
+<td style="text-align:right">52,84</td>
+<td style="text-align:right">55,85</td>
+<td style="text-align:right">52,30</td>
+<td style="text-align:right">58,51</td>
+<td style="text-align:right">59,57</td>
+<td style="text-align:right">57,80</td>
+<td style="text-align:right">52,32</td>
+</tr>
+<tr>
+<td>Birgit</td>
+<td style="text-align:right">41,84</td>
+<td style="text-align:right">45,39</td>
+<td style="text-align:right">38,65</td>
+<td style="text-align:right">38,83</td>
+<td style="text-align:right">40,43</td>
+<td style="text-align:right">38,12</td>
+<td style="text-align:right">35,82</td>
+<td style="text-align:right">43,23</td>
+</tr>
+<tr>
+<td>Dieter</td>
+<td style="text-align:right">49,47</td>
+<td style="text-align:right">53,19</td>
+<td style="text-align:right">51,06</td>
+<td style="text-align:right">53,19</td>
+<td style="text-align:right">50,00</td>
+<td style="text-align:right">46,99</td>
+<td style="text-align:right">51,95</td>
+<td style="text-align:right">49,17</td>
+</tr>
+<tr>
+<td>Alex</td>
+<td style="text-align:right">52,30</td>
+<td style="text-align:right">61,35</td>
+<td style="text-align:right">53,01</td>
+<td style="text-align:right">55,14</td>
+<td style="text-align:right">59,93</td>
+<td style="text-align:right">61,35</td>
+<td style="text-align:right">64,89</td>
+<td style="text-align:right">50,97</td>
+</tr>
+<tr>
+<td>Ralf</td>
+<td style="text-align:right">39,18</td>
+<td style="text-align:right">39,54</td>
+<td style="text-align:right">57,45</td>
+<td style="text-align:right">57,09</td>
+<td style="text-align:right">56,21</td>
+<td style="text-align:right">59,04</td>
+<td style="text-align:right">57,27</td>
+<td style="text-align:right">49,86</td>
+</tr>
+<tr>
+<td>Horst</td>
+<td style="text-align:right">46,81</td>
+<td style="text-align:right">44,50</td>
+<td style="text-align:right">49,47</td>
+<td style="text-align:right">46,81</td>
+<td style="text-align:right">48,05</td>
+<td style="text-align:right">45,74</td>
+<td style="text-align:right">46,45</td>
+<td style="text-align:right">48,70</td>
+</tr>
+<tr>
+<td>Dagmar</td>
+<td style="text-align:right">52,66</td>
+<td style="text-align:right">52,30</td>
+<td style="text-align:right">49,47</td>
+<td style="text-align:right">53,90</td>
+<td style="text-align:right">57,45</td>
+<td style="text-align:right">57,98</td>
+<td style="text-align:right">55,32</td>
+<td style="text-align:right">51,48</td>
+</tr>
+<tr>
+<td>Bernd</td>
+<td style="text-align:right">50,18</td>
+<td style="text-align:right">52,48</td>
+<td style="text-align:right">49,82</td>
+<td style="text-align:right">46,28</td>
+<td style="text-align:right">48,94</td>
+<td style="text-align:right">52,13</td>
+<td style="text-align:right">50,35</td>
+<td style="text-align:right">48,72</td>
+</tr>
+<tr>
+<td>Karin</td>
+<td style="text-align:right">42,73</td>
+<td style="text-align:right">47,34</td>
+<td style="text-align:right">49,29</td>
+<td style="text-align:right">44,15</td>
+<td style="text-align:right">46,63</td>
+<td style="text-align:right">45,74</td>
+<td style="text-align:right">39,89</td>
+<td style="text-align:right">47,27</td>
+</tr>
+<tr>
+<td>Pascal</td>
+<td style="text-align:right">54,61</td>
+<td style="text-align:right">53,37</td>
+<td style="text-align:right">51,77</td>
+<td style="text-align:right">54,61</td>
+<td style="text-align:right">51,06</td>
+<td style="text-align:right">50,89</td>
+<td style="text-align:right">52,13</td>
+<td style="text-align:right">51,23</td>
+</tr>
+<tr>
+<td>Siggi</td>
+<td style="text-align:right">46,63</td>
+<td style="text-align:right">48,76</td>
+<td style="text-align:right">49,47</td>
+<td style="text-align:right">52,48</td>
+<td style="text-align:right">48,40</td>
+<td style="text-align:right">54,26</td>
+<td style="text-align:right">54,96</td>
+<td style="text-align:right">50,12</td>
+</tr>
+<tr>
+<td>Bodo</td>
+<td style="text-align:right">43,62</td>
+<td style="text-align:right">46,28</td>
+<td style="text-align:right">43,44</td>
+<td style="text-align:right">45,57</td>
+<td style="text-align:right">45,92</td>
+<td style="text-align:right">45,21</td>
+<td style="text-align:right">45,39</td>
+<td style="text-align:right">46,68</td>
+</tr>
+<tr>
+<td>Petra</td>
+<td style="text-align:right">47,52</td>
+<td style="text-align:right">49,29</td>
+<td style="text-align:right">49,29</td>
+<td style="text-align:right">43,62</td>
+<td style="text-align:right">45,39</td>
+<td style="text-align:right">48,05</td>
+<td style="text-align:right">42,55</td>
+<td style="text-align:right">46,05</td>
+</tr>
+<tr>
+<td>Fred</td>
+<td style="text-align:right">57,62</td>
+<td style="text-align:right">46,45</td>
+<td style="text-align:right">54,43</td>
+<td style="text-align:right">52,48</td>
+<td style="text-align:right">57,80</td>
+<td style="text-align:right">53,37</td>
+<td style="text-align:right">54,96</td>
+<td style="text-align:right">53,72</td>
+</tr>
+<tr>
+<td>Kevin</td>
+<td style="text-align:right">48,05</td>
+<td style="text-align:right">51,24</td>
+<td style="text-align:right">44,15</td>
+<td style="text-align:right">50,53</td>
+<td style="text-align:right">45,74</td>
+<td style="text-align:right">44,33</td>
+<td style="text-align:right">45,39</td>
+<td style="text-align:right">46,00</td>
+</tr>
+<tr>
+<td>Monika</td>
+<td style="text-align:right">53,37</td>
+<td style="text-align:right">50,18</td>
+<td style="text-align:right">52,30</td>
+<td style="text-align:right">48,23</td>
+<td style="text-align:right">48,23</td>
+<td style="text-align:right">51,24</td>
+<td style="text-align:right">51,06</td>
+<td style="text-align:right">53,05</td>
+</tr>
+<tr>
+<td>Uwe</td>
+<td style="text-align:right">49,47</td>
+<td style="text-align:right">49,82</td>
+<td style="text-align:right">45,21</td>
+<td style="text-align:right">50,89</td>
+<td style="text-align:right">52,48</td>
+<td style="text-align:right">53,37</td>
+<td style="text-align:right">50,53</td>
+<td style="text-align:right">49,16</td>
+</tr>
+<tr>
+<td>Heinz</td>
+<td style="text-align:right">49,65</td>
+<td style="text-align:right">52,66</td>
+<td style="text-align:right">53,19</td>
+<td style="text-align:right">48,40</td>
+<td style="text-align:right">57,45</td>
+<td style="text-align:right">56,03</td>
+<td style="text-align:right">57,62</td>
+<td style="text-align:right">52,16</td>
+</tr>
+<tr>
+<td>Sabine</td>
+<td style="text-align:right">45,04</td>
+<td style="text-align:right">41,67</td>
+<td style="text-align:right">39,01</td>
+<td style="text-align:right">42,02</td>
+<td style="text-align:right">41,13</td>
+<td style="text-align:right">39,36</td>
+<td style="text-align:right">38,83</td>
+<td style="text-align:right">42,36</td>
+</tr>
+<tr>
+<td>Günther</td>
+<td style="text-align:right">57,98</td>
+<td style="text-align:right">62,06</td>
+<td style="text-align:right">57,98</td>
+<td style="text-align:right">59,22</td>
+<td style="text-align:right">57,80</td>
+<td style="text-align:right">60,99</td>
+<td style="text-align:right">55,32</td>
+<td style="text-align:right">55,91</td>
+</tr>
+<tr>
+<td>Olaf</td>
+<td style="text-align:right">44,50</td>
+<td style="text-align:right">47,70</td>
+<td style="text-align:right">48,05</td>
+<td style="text-align:right">50,18</td>
+<td style="text-align:right">47,34</td>
+<td style="text-align:right">45,57</td>
+<td style="text-align:right">47,70</td>
+<td style="text-align:right">48,66</td>
+</tr>
+<tr>
+<td>Mandy</td>
+<td style="text-align:right">42,02</td>
+<td style="text-align:right">44,33</td>
+<td style="text-align:right">45,74</td>
+<td style="text-align:right">42,38</td>
+<td style="text-align:right">41,67</td>
+<td style="text-align:right">40,07</td>
+<td style="text-align:right">43,79</td>
+<td style="text-align:right">45,72</td>
+</tr>
+<tr>
+<td>Wolfgang</td>
+<td style="text-align:right">48,05</td>
+<td style="text-align:right">48,05</td>
+<td style="text-align:right">43,44</td>
+<td style="text-align:right">48,05</td>
+<td style="text-align:right">44,33</td>
+<td style="text-align:right">45,39</td>
+<td style="text-align:right">48,58</td>
+<td style="text-align:right">48,74</td>
+</tr>
+<tr>
+<td>Renate</td>
+<td style="text-align:right">51,95</td>
+<td style="text-align:right">49,29</td>
+<td style="text-align:right">48,94</td>
+<td style="text-align:right">53,01</td>
+<td style="text-align:right">56,91</td>
+<td style="text-align:right">54,79</td>
+<td style="text-align:right">48,40</td>
+<td style="text-align:right">49,92</td>
+</tr>
+<tr>
+<td>Jens</td>
+<td style="text-align:right">47,16</td>
+<td style="text-align:right">47,70</td>
+<td style="text-align:right">48,94</td>
+<td style="text-align:right">45,92</td>
+<td style="text-align:right">44,68</td>
+<td style="text-align:right">48,05</td>
+<td style="text-align:right">46,45</td>
+<td style="text-align:right">47,88</td>
+</tr>
+<tr>
+<td>Herbert</td>
+<td style="text-align:right">38,65</td>
+<td style="text-align:right">38,48</td>
+<td style="text-align:right">47,87</td>
+<td style="text-align:right">42,02</td>
+<td style="text-align:right">43,09</td>
+<td style="text-align:right">40,78</td>
+<td style="text-align:right">44,50</td>
+<td style="text-align:right">45,02</td>
+</tr>
+<tr>
+<td>Chat-Bert</td>
+<td style="text-align:right">58,33</td>
+<td style="text-align:right">60,11</td>
+<td style="text-align:right">59,04</td>
+<td style="text-align:right">55,14</td>
+<td style="text-align:right">51,77</td>
+<td style="text-align:right">54,61</td>
+<td style="text-align:right">55,50</td>
+<td style="text-align:right">56,49</td>
+</tr>
+<tr>
+<td>Holger</td>
+<td style="text-align:right">46,63</td>
+<td style="text-align:right">46,99</td>
+<td style="text-align:right">44,50</td>
+<td style="text-align:right">45,92</td>
+<td style="text-align:right">48,76</td>
+<td style="text-align:right">46,10</td>
+<td style="text-align:right">49,47</td>
+<td style="text-align:right">47,10</td>
+</tr>
+<tr>
+<td>Gabi</td>
+<td style="text-align:right">59,93</td>
+<td style="text-align:right">58,51</td>
+<td style="text-align:right">54,26</td>
+<td style="text-align:right">52,13</td>
+<td style="text-align:right">54,43</td>
+<td style="text-align:right">54,96</td>
+<td style="text-align:right">54,96</td>
+<td style="text-align:right">56,10</td>
+</tr>
+<tr>
+<td>Norbert</td>
+<td style="text-align:right">53,90</td>
+<td style="text-align:right">56,21</td>
+<td style="text-align:right">51,77</td>
+<td style="text-align:right">52,13</td>
+<td style="text-align:right">48,40</td>
+<td style="text-align:right">49,29</td>
+<td style="text-align:right">48,05</td>
+<td style="text-align:right">52,79</td>
+</tr>
+<tr>
+<td>Sandra</td>
+<td style="text-align:right">48,40</td>
+<td style="text-align:right">47,87</td>
+<td style="text-align:right">48,23</td>
+<td style="text-align:right">48,58</td>
+<td style="text-align:right">53,72</td>
+<td style="text-align:right">50,71</td>
+<td style="text-align:right">50,53</td>
+<td style="text-align:right">49,37</td>
+</tr>
+<tr>
+<td>Jürgen</td>
+<td style="text-align:right">53,37</td>
+<td style="text-align:right">49,65</td>
+<td style="text-align:right">55,32</td>
+<td style="text-align:right">53,90</td>
+<td style="text-align:right">48,94</td>
+<td style="text-align:right">51,77</td>
+<td style="text-align:right">50,35</td>
+<td style="text-align:right">54,05</td>
+</tr>
+<tr>
+<td>Nicole</td>
+<td style="text-align:right">48,40</td>
+<td style="text-align:right">48,05</td>
+<td style="text-align:right">51,77</td>
+<td style="text-align:right">49,29</td>
+<td style="text-align:right">46,99</td>
+<td style="text-align:right">47,16</td>
+<td style="text-align:right">45,74</td>
+<td style="text-align:right">51,03</td>
+</tr>
+<tr>
+<td>Manfred</td>
+<td style="text-align:right">47,16</td>
+<td style="text-align:right">50,35</td>
+<td style="text-align:right">46,28</td>
+<td style="text-align:right">49,29</td>
+<td style="text-align:right">53,19</td>
+<td style="text-align:right">50,71</td>
+<td style="text-align:right">51,42</td>
+<td style="text-align:right">46,89</td>
+</tr>
+<tr>
+<td>Walter</td>
+<td style="text-align:right">55,14</td>
+<td style="text-align:right">57,45</td>
+<td style="text-align:right">54,08</td>
+<td style="text-align:right">57,27</td>
+<td style="text-align:right">56,56</td>
+<td style="text-align:right">53,90</td>
+<td style="text-align:right">55,14</td>
+<td style="text-align:right">54,83</td>
+</tr>
+<tr>
+<td>Anke</td>
+<td style="text-align:right">43,26</td>
+<td style="text-align:right">44,15</td>
+<td style="text-align:right">44,33</td>
+<td style="text-align:right">45,74</td>
+<td style="text-align:right">44,68</td>
+<td style="text-align:right">43,97</td>
+<td style="text-align:right">45,04</td>
+<td style="text-align:right">45,39</td>
+</tr>
+<tr>
+<td>Marcel</td>
+<td style="text-align:right">62,77</td>
+<td style="text-align:right">52,30</td>
+<td style="text-align:right">54,43</td>
+<td style="text-align:right">57,45</td>
+<td style="text-align:right">51,42</td>
+<td style="text-align:right">55,85</td>
+<td style="text-align:right">53,01</td>
+<td style="text-align:right">57,94</td>
+</tr>
+<tr>
+<td>Silke</td>
+<td style="text-align:right">56,91</td>
+<td style="text-align:right">53,37</td>
+<td style="text-align:right">52,84</td>
+<td style="text-align:right">56,03</td>
+<td style="text-align:right">49,65</td>
+<td style="text-align:right">51,60</td>
+<td style="text-align:right">52,66</td>
+<td style="text-align:right">53,13</td>
+</tr>
+<tr>
+<td>Detlef</td>
+<td style="text-align:right">53,01</td>
+<td style="text-align:right">52,13</td>
+<td style="text-align:right">50,18</td>
+<td style="text-align:right">53,72</td>
+<td style="text-align:right">49,11</td>
+<td style="text-align:right">48,23</td>
+<td style="text-align:right">43,97</td>
+<td style="text-align:right">51,54</td>
+</tr>
+<tr>
+<td>Yvonne</td>
+<td style="text-align:right">53,55</td>
+<td style="text-align:right">50,89</td>
+<td style="text-align:right">53,72</td>
+<td style="text-align:right">52,13</td>
+<td style="text-align:right">46,81</td>
+<td style="text-align:right">46,28</td>
+<td style="text-align:right">46,28</td>
+<td style="text-align:right">51,70</td>
+</tr>
+<tr>
+<td>Frank</td>
+<td style="text-align:right">54,61</td>
+<td style="text-align:right">53,37</td>
+<td style="text-align:right">53,72</td>
+<td style="text-align:right">52,13</td>
+<td style="text-align:right">55,32</td>
+<td style="text-align:right">54,61</td>
+<td style="text-align:right">57,80</td>
+<td style="text-align:right">53,51</td>
+</tr>
+<tr>
+<td>BUG-404</td>
+<td style="text-align:right">50,71</td>
+<td style="text-align:right">53,90</td>
+<td style="text-align:right">49,82</td>
+<td style="text-align:right">51,77</td>
+<td style="text-align:right">48,40</td>
+<td style="text-align:right">55,32</td>
+<td style="text-align:right">49,82</td>
+<td style="text-align:right">52,40</td>
+</tr>
+</tbody>
+</table>
+<p>&lt;/details&gt;</p>
+<h3>Confronto diretto tra Rita e Torsten</h3>
+<p>Le due figure si incontrano ogni passo 480 parti consecutive. Lo stesso 20 I valori di partenza vengono ripetuti su passi, arene, cambiamento di luogo e set di regole. Il confronto fa parte di tutte le vittorie appartenenti a un valore iniziale e forma la differenza tra Rita e Torsten. Le ragure contribuiscono a zero. Il test di permutazione a due lati calcola, supponendo segni intercambiabili, quanto spesso una differenza assoluta di almeno tale magnitudo sorge in tutti i 220 possibili cambiamenti di segno. La colonna spar tiene conto della 15 confronti individuali insieme. Questa correzione non è necessaria per il confronto complessivo considerato separatamente.</p>
+<table>
+<thead>
+<tr>
+<th>Fase</th>
+<th style="text-align:right">Rita</th>
+<th style="text-align:right">Torsten</th>
+<th style="text-align:right">Residue</th>
+<th style="text-align:right">p</th>
+<th style="text-align:right">p a spar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Allenatore</td>
+<td style="text-align:right">286</td>
+<td style="text-align:right">194</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0,0023</td>
+<td style="text-align:right">0,0343</td>
+</tr>
+<tr>
+<td>Azubi</td>
+<td style="text-align:right">209</td>
+<td style="text-align:right">270</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0,0349</td>
+<td style="text-align:right">0,4890</td>
+</tr>
+<tr>
+<td>Specialista</td>
+<td style="text-align:right">239</td>
+<td style="text-align:right">241</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1,0000</td>
+<td style="text-align:right">1,0000</td>
+</tr>
+<tr>
+<td>Professionista</td>
+<td style="text-align:right">217</td>
+<td style="text-align:right">263</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0,1758</td>
+<td style="text-align:right">1,0000</td>
+</tr>
+<tr>
+<td>Conduttori di livello</td>
+<td style="text-align:right">224</td>
+<td style="text-align:right">256</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0,2958</td>
+<td style="text-align:right">1,0000</td>
+</tr>
+<tr>
+<td>Amministratore delegato</td>
+<td style="text-align:right">262</td>
+<td style="text-align:right">217</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0,1293</td>
+<td style="text-align:right">1,0000</td>
+</tr>
+<tr>
+<td>Non risolti</td>
+<td style="text-align:right">241</td>
+<td style="text-align:right">239</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1,0000</td>
+<td style="text-align:right">1,0000</td>
+</tr>
+<tr>
+<td>Gestione del team</td>
+<td style="text-align:right">238</td>
+<td style="text-align:right">239</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1,0000</td>
+<td style="text-align:right">1,0000</td>
+</tr>
+<tr>
+<td>Consiglio di Amministrazione</td>
+<td style="text-align:right">235</td>
+<td style="text-align:right">238</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">0,9432</td>
+<td style="text-align:right">1,0000</td>
+</tr>
+<tr>
+<td>Casa AI</td>
+<td style="text-align:right">217</td>
+<td style="text-align:right">258</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">0,1728</td>
+<td style="text-align:right">1,0000</td>
+</tr>
+<tr>
+<td>Gestione regionale</td>
+<td style="text-align:right">255</td>
+<td style="text-align:right">222</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">0,2510</td>
+<td style="text-align:right">1,0000</td>
+</tr>
+<tr>
+<td>Gestione del gruppo</td>
+<td style="text-align:right">244</td>
+<td style="text-align:right">232</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">0,6663</td>
+<td style="text-align:right">1,0000</td>
+</tr>
+<tr>
+<td>Automatico</td>
+<td style="text-align:right">246</td>
+<td style="text-align:right">230</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">0,5588</td>
+<td style="text-align:right">1,0000</td>
+</tr>
+<tr>
+<td>Unità di elaborazione centrale</td>
+<td style="text-align:right">232</td>
+<td style="text-align:right">246</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0,7006</td>
+<td style="text-align:right">1,0000</td>
+</tr>
+<tr>
+<td>La leggenda</td>
+<td style="text-align:right">241</td>
+<td style="text-align:right">236</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">0,8925</td>
+<td style="text-align:right">1,0000</td>
+</tr>
+<tr>
+<td>Totale</td>
+<td style="text-align:right">3586</td>
+<td style="text-align:right">3581</td>
+<td style="text-align:right">33</td>
+<td style="text-align:right">0,9769</td>
+<td style="text-align:right">—</td>
+</tr>
+</tbody>
+</table>
+<p>Regole standard · Rita Vincere 1834 molti; Torsten 1756. 10 Si sono finiti in una cravatta.</p>
+<p>Senza extra ed eventi · Rita Vincere 1752 molti; Torsten 1825. 23 Si sono finiti in una cravatta.</p>
+<p>Vincere a tutti i livelli Rita 5 lotti più di Torsten. I dati sono dati con p = 0,9769 nessuna indicazione di svantaggio generale per Rita. Ci sono chiare differenze tra le fasi. Su <strong>Azubi</strong> Vincere Rita 209 di 480 molti; Torsten 270. Dopo aver preso in considerazione 15 I confronti sono il valore p 0,4890. Su <strong>Allenatore</strong> Situato a Rita con 286 a 194 Vincere. Questo vantaggio rimane cospicuo anche dopo la correzione (p =) 0,0343).</p>
+<h3>Cosa mostrava il test</h3>
+<p>Il principale spettacolo di corsa <strong>Alex</strong> La più grande dipendenza dal livello AI. Il tasso di vittoria del personaggio era sull’apprendistato 28,55 %, basato sulla leggenda 64,89 %. Chi vuole formare il ruolo insieme ad altre figure, dovrebbe scegliere il livello appropriato in base ai valori individuali. I valori totali sono di 42,36 % Sabine a 57,94 % Marcel. La serie controlla il duello con l&#x27;attrezzatura standard. Altre tecniche, costellazioni di squadra e la grande lotta possono cambiare questa distribuzione.</p>
+<p>I sei programmi di test sono stati eseguiti da soli Windows-x64-List. Dopo aver abbinato le varianti di commento e il caricamento del compilatore, la suite ora controlla anche il consumo quando si attiva la Godmode e la nuova carica dal suo primo colpo.</p>
+<table>
+<thead>
+<tr>
+<th>Programma di test</th>
+<th>Risultato 19. Dicembre 2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>figurenprobe</code></td>
+<td>1.336 Test passanti</td>
+</tr>
+<tr>
+<td><code>figuren110</code></td>
+<td>1.336 Test passanti</td>
+</tr>
+<tr>
+<td><code>figuren120</code></td>
+<td>2.509 Test passanti</td>
+</tr>
+<tr>
+<td><code>schicht</code></td>
+<td>375 Test passanti</td>
+</tr>
+<tr>
+<td><code>matrix</code></td>
+<td>288 test di seduta, specchio e ordine; e 48 Basic finale senza errori</td>
+</tr>
+<tr>
+<td><code>atelierprobe</code></td>
+<td>1.660 - Test passati, 960 Diverse presentazioni</td>
+</tr>
+</tbody>
+</table>
+<p>Le tabelle sono dall&#x27;ultima corsa dopo la correzione per le combinazioni di blocco e corsa carica. In un campione, ciascuno dei 15 I primi passi 24 Le principali esecuzioni ripetute, i cui dati erano diversi dal lead-up a causa della modifica. Tutti 360 I giochi hanno dato linee di risultato identiche nel secondo giro con lo stesso programma.</p>
+<p>Un test separato con gli eventi era stato condotto sulle arene 34 e 36 Cinque giochi sono stati trovati sul limite di tempo. Dopo il cambiamento degli effetti di fornitura e protezione, gli stessi giochi si sono conclusi con i valori di partenza 193830, 189766, 194115, 194145 e 194610 dopo 4.759, 3.638, 3.642, 3.360 e 3.498 Passo. I cinque risultati sono stati riprodotti sulla panchina di prova finale. Una corsa di resistenza di quattro ore non faceva parte dell&#x27;esame.</p>
+</article>
+<a href="../../developer.html?lang=it-IT#d4">← Guida allo sviluppo</a></main></body></html>

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="sv-SE" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS Utveckling · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=sv-SE">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a><a href="../../index.html?lang=sv-SE">Spelhandbok</a></nav>
+<select id="lang" aria-label="Språk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" selected>Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Svenska · Maskinöversättning · <a href="../Dokumentation-Entwicklung.md.html" lang="de">Deutsch</a></small><article><p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/README.md">← Tillbaka till E-POST CHAOS</a> · <a href="Dokumentation-Mehrspieler.md.html">Multiplayer och röstchatt</a></p>
+<h1>E-POST CHAOS Utveckling</h1>
+<p>Projektet kombinerar KR Unified Language, förenat språk, C++20 och Rust. Den som KR Compiler IDE Skapar språkbron under bygget. SDL3 Den utför presentation, input och ljud. Målet systemet är Windows x64.</p>
+<h2>Förutsättningar</h2>
+<ul>
+<li><a href="https://github.com/kruemmel-python/KR-Compiler-IDE">KR Compiler IDE</a> för Windows. För version 1.6.0 Och detta kom till Windows- Paket 4.3.2 för användning.</li>
+<li>Det kompletta verktygskedjan med JDK, Cargo, C++20-Compiler och SDL3. Budscript väntar på undermappar <code>dist</code>, <code>runtime</code> och <code>toolchain</code> in i KR-installation katalog.</li>
+<li>För <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/TLS.ps1">TLS.ps1</a> till MSYS2-MinGW64-GCC med OpenSSL 3.6 statiska bibliotek. Standardbana är C:/msys64/mingw64, kan överskrivas med <code>-OpenSSL</code>. Den bärbara DLL innehåller OpenSSL Det behövs bara för onlinespel. Innan IDE startar en gång PowerShell Skriften Bauen.ps1 utför.</li>
+<li>Den som Windows Skriva inverkan och segoe UI. För produktion av manualen även Consolas, Python 3, ReportLab och PYPDF.</li>
+</ul>
+<p>Tecken, arenor, musik och effekter skapas i programkoden. Kommentarer är ren skärmtext. Använd dina egna inspelningar, musik och chatt SDL. De valfria lokala röstigenkänningsprocesserna ingångar. Python krävs för att skapa PDF-filer och automatiserad utvärdering i laboratoriet.</p>
+<h2>Windows-Build</h2>
+<h3>I IDE</h3>
+<p>Öppna projektmappen med <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/EPostChaos.krproject">EPostChaos.krproject</a>. Ingångspunkten ska vara <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/main.kr">main.kr</a>. Välj Välj Välj Välj <strong>Windows x64</strong> Och starta bygget. Den genererade EXE och <code>SDL3.dll</code> därefter placeras i <code>KR_BUILD</code>.</p>
+<h3>Med PowerShell</h3>
+<p>Kör kommandon i projektet stam. Anpassa exemplet väg till din KR-installation på. Stäng spelinstansen som körs där innan en ny byggnad.</p>
+<pre><code class="language-powershell">$KR = 'C:\Tools\KR-Compiler-Windows-x64-v4.3.2'
+.\Bauen.ps1 -KR $KR -Test
+</code></pre>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Bauen.ps1">Bauen.ps1</a> Ringa KR-Compiler och leder med <code>-Test</code> Spela tester. Parametern <code>-KR</code> Skriver den lokala standardvägen för manuset. Den spelbara versionen skapas i mappen <code>EPostChaos-1.6.0</code>. Skriptet kopierar också EXE och runtime-filer till projektroten.</p>
+<table>
+<thead>
+<tr>
+<th>File in Windows- Paket</th>
+<th>Syfte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EPostChaos.exe</code></td>
+<td>Början av spelet</td>
+</tr>
+<tr>
+<td><code>EPostTatarus.dll</code></td>
+<td>Organismsimulering för arbetskraften</td>
+</tr>
+<tr>
+<td><code>TATARUS-Quellen.zip</code></td>
+<td>Komplett källor till den integrerade modulen och licensen</td>
+</tr>
+<tr>
+<td><code>assets/Orchester.epc</code> och <code>Orchester.json</code></td>
+<td>Lokal musikbank och lista över referenser</td>
+</tr>
+<tr>
+<td><code>SDL3.dll</code></td>
+<td>SDL-List time bibliotek</td>
+</tr>
+<tr>
+<td><code>libiconv-2.dll</code></td>
+<td>Karaktärsuppsättning för omvandling SDL3</td>
+</tr>
+<tr>
+<td><code>libiconv-Lizenz.txt</code></td>
+<td>Licens för GNU libiconv</td>
+</tr>
+<tr>
+<td><code>EPostTLS.dll</code></td>
+<td>TLS för alla nätverksdata</td>
+</tr>
+<tr>
+<td><code>OpenSSL-Lizenz.txt</code></td>
+<td>Licensen av TLS Bygga block</td>
+</tr>
+<tr>
+<td><code>SDL3-Lizenz.txt</code></td>
+<td>Licenstext för SDL3</td>
+</tr>
+<tr>
+<td><code>Spielanleitung.pdf</code></td>
+<td>Illustrerad manual för F8</td>
+</tr>
+<tr>
+<td><code>Spielanleitung.txt</code></td>
+<td>Textversion</td>
+</tr>
+<tr>
+<td><code>Setup.ps1</code></td>
+<td>Dialog för installationen under Windows</td>
+</tr>
+<tr>
+<td><code>Installieren.ps1</code></td>
+<td>Valfri kopia för nuvarande Windows Användare med Start Menu genväg</td>
+</tr>
+<tr>
+<td><code>Online/</code></td>
+<td>Optionell Relay, katalog, server och respektive test</td>
+</tr>
+<tr>
+<td><code>Mods/</code></td>
+<td>Exempel på kampanjen Night Switch 13</td>
+</tr>
+<tr>
+<td><code>docs/</code></td>
+<td>GitHub Sidor med spelinstruktioner och utvecklare manual</td>
+</tr>
+<tr>
+<td><code>Dokumentation/</code></td>
+<td>Anteckningar på lägen, tecken, nätverk och röstchatt</td>
+</tr>
+</tbody>
+</table>
+<h3>Servrar i hela paketet</h3>
+<p>Parametern <code>-ServerBin</code> av Bauen.ps1 Namn katalogen med de två separat sammanställda serverbiblioteken. Byggnad EPostServer.dll på Windows och libepostserver.so på Linux med Online/Serverbau.py från samma källa. Detaljer finns i <a href="Dokumentation-Mehrspieler.md.html">Multiplayer</a>. För normal spelverksamhet, varken Python Servermodulerna behövs fortfarande.</p>
+<h2>Testtester</h2>
+<p>Med <code>$env:EPOST_PYTHON=&quot;python&quot;</code> och <code>./Labor/Konzern160.ps1</code> kontrollera gruppen inklusive tre webbläsare roller i sin egen testmapp. Den som <a href="Dokumentation-Abnahme153.md.html">Acceptanstestning av 1.5.3</a> Den innehåller korrigeringar och Windows-Package. Den som <a href="Dokumentation-Abnahme151.md.html">Version testrapport 1.5.1</a> Inkluderar paketkontroll, nätverksmätningar, ramtider och testgränser. Den som <a href="Labor-README.md.html">Testsvit</a> beskriver repetitionssekvensen.</p>
+<p>Efter en framgångsrik bygg kontrollerar kommandot direktnätverksanslutningen.</p>
+<pre><code class="language-powershell">.\Netztest.ps1
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Testa testtest</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spela tester med <code>-Test</code></td>
+<td>Simulerad strid, regler, menyer, lagring, knappar, virtuella ljudenheter och gamepad</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Netztest.ps1">Nettotest</a></td>
+<td>Fyra och åtta rum <code>127.0.0.1</code>, gå med, input, röstöverföring, värdbyte och AI-ersättning</td>
+</tr>
+<tr>
+<td>Fönstertest</td>
+<td>Start av programmet, ändra till rundan, bryta, återvända och avsluta</td>
+</tr>
+</tbody>
+</table>
+<p>Mappen <code>Tests</code> innehåller spelundersökningar i <code>Testbericht.txt</code>, resultaten av nätverkstestet i <code>Netztest.txt</code> och screenshots. Följande fönstertestkomplement <code>Fenstertest.png</code> och <code>Audiotest.txt</code>.</p>
+<p>&lt;details&gt;
+&lt;summary&gt;Fönstertest i PowerShell Exekverings&lt;/summary&gt;</p>
+<pre><code class="language-powershell">$exe = (Resolve-Path .\EPostChaos.exe).Path
+$tests = New-Item -ItemType Directory -Force -Path .\Tests
+$env:EPOST_WINDOW_TEST = '1'
+try {
+    $prozess = Start-Process -FilePath $exe -WorkingDirectory $tests.FullName -WindowStyle Hidden -Wait -PassThru
+    if ($prozess.ExitCode -ne 0) { throw &quot;Fenstertest fehlgeschlagen ($($prozess.ExitCode))&quot; }
+} finally {
+    Remove-Item Env:EPOST_WINDOW_TEST
+}
+</code></pre>
+<p>&lt;/details&gt;</p>
+<p>Version 1.3.0 Lager 514 Enhetsverifieringar vid Windows-Bygg och återinför det packade paketet. Fönstertestet och det lokala nätverkstestet passerade också. De korta karriärproven satte specifika villkor för seger. Mätserien i laboratoriet spelar helt och hållet applikationerna. Rösttestet använder virtuella enheter och syntetiska signaler. Ljud, latens över flera datorer, fysiska kontroller och spelbalans måste också bedömas under verkliga förhållanden.</p>
+<h2>Projektstruktur</h2>
+<table>
+<thead>
+<tr>
+<th>Område</th>
+<th>Inträdespunkter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spela och input</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/spiel.hpp">spiel.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/tasten.hpp">tasten.hpp</a></td>
+</tr>
+<tr>
+<td>Combat och AI</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/main.kr">main.kr</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kampf.hpp">kampf.hpp</a></td>
+</tr>
+<tr>
+<td>Regler och mål</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/regeln.hpp">regeln.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/auftraege.hpp">auftraege.hpp</a></td>
+</tr>
+<tr>
+<td>Siffror och stadier</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/grafik.hpp">grafik.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/figuren.hpp">figuren.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/halle.hpp">halle.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/welten.hpp">welten.hpp</a></td>
+</tr>
+<tr>
+<td>Menyer och profiler</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/menue.hpp">menue.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/schichtbuch.hpp">schichtbuch.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/ueber.hpp">ueber.hpp</a></td>
+</tr>
+<tr>
+<td>Nätverk</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/netz.hpp">netz.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/netzbild.hpp">netzbild.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/online_menue.hpp">online_menue.hpp</a></td>
+</tr>
+<tr>
+<td>Audio ljud</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/audiogeraete.hpp">audiogeraete.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/einstellungen.hpp">einstellungen.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/durchsagen.hpp">durchsagen.hpp</a></td>
+</tr>
+<tr>
+<td>Röstchatt</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/sprache.hpp">sprache.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/sprachaktivierung.hpp">sprachaktivierung.hpp</a></td>
+</tr>
+<tr>
+<td>Testtester</td>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/test.hpp">test.hpp</a>, <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/netztest.hpp">netztest.hpp</a></td>
+</tr>
+</tbody>
+</table>
+<h3>Simulering och nätverk</h3>
+<p>Spelet beräknas 60 Simuleringssteg per sekund. Den som Rust Funktion <code>launch_speed</code> in i <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/main.kr">main.kr</a> beräknar rekylen från stress, attackkraft och vikt. För snabb upprepning, upp till åtta sekunder av ögonblicksbilder kvar i minnet. Separat, studion lagrar i lokala och självvärda spel upp till 54.000 bilddatauppsättningar för maximal 30 minuter vid 30 Bilder per sekund. Reloading och videoexport körs lokalt.</p>
+<p>Värden simulerar spelvärlden. Gäster skickar in och tar emot ögonblicksbilder. Version 1.6.0 Använda protokoll 14 Över TCP-Port <code>47931</code>. Värden vidarebefordrar röster till de andra datorerna via samma anslutning. Alla kanaler är över TLS 1.3 med ett nytt självsignerat certifikat per rum och SHA-256-Pinning. Värden ger den rumsliga identiteten. Sessionen har inte ett vanligt textläge.</p>
+<h3>Språkbearbetning</h3>
+<p>SDL3 upptäcker en mono signal som består 16 kHz I block av 20 Ms. μ-Law-kodningen kräver runt 128 kbit/s ljuddata. Lokal röstaktivering tar hänsyn till nivåer, bakgrundsbrus och periodicitet. Huvudet skall omfatta upp till 120 MS inklusive början av språket. De automatiska systembroarna bryts upp till 360 Ms. Språkdata är inte en del av upprepningarna eller profilefilerna.</p>
+<h2>Control Center i 1.5.1</h2>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kontrollzentrum.hpp">kontrollzentrum.hpp</a> innehåller kommandon, gränssnitt, logga och återgå till föregående poäng. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kollegen.hpp">kollegen.hpp</a> Planer fungerar, bryter och kontakter. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/abteilungen.hpp">abteilungen.hpp</a> dra stationerna. Testerna <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/control151.cpp">control151.cpp</a> och <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/organismen150.cpp">organismen150.cpp</a> Kontrollera spelgränssnittet och återgå till originalet i den inhemska tjänsten.</p>
+<h2>TATARUS in i 1.5.1</h2>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Bauen.ps1">Bauen.ps1</a> Ringa <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Tatarus/Bauen.ps1">Tatarus/Bauen.ps1</a> på. Tatarus-mappen innehåller alla ursprungliga källor som används för modulen, Game Bridge, licensen och de dokumenterade ändringarna. De angivna referenstesterna körs med <code>./Tatarus/Bauen.ps1 -Tests</code>. Ange en tom utgångskatalog innan du ändrar verktygskedjan.</p>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/leben.hpp">leben.hpp</a> laddar modulen från programkatalogen, passerar stimuli och tar mätta värden via en mutex. Den som 100 Organismer beräknas parallellt med fyra beräkningsvägar. Tråden behandlar alltid den sista kompletta gruppen. Profiländringarna väntar på den pågående lagringen. Se även <a href="Dokumentation-Leben150.md.html">Gameplay och dataskydd</a>.</p>
+<h2>Förlängningar i 1.3.0</h2>
+<p>Kund- och serverstatusen måste tillhöra samma källstatus. <code>gross.hpp</code> Inkluderar simuleringen för åtta platser på spelardatorer. <code>netzrunde.hpp</code> Synkroniserar de extra platserna och koordinaterna i företagets turné. Den dedikerade servern finns kvar i vanliga lägen och turneringar. <code>fernsehen.hpp</code> utvärderar verkliga AI-spel, <code>chaosstudio.hpp</code> exporterar den andra versionen av det lokala mod-formatet. Kontrollen är inne <a href="Dokumentation-Studio120.md.html">Studio guide</a> beskrivet.</p>
+<h2>Lokala data</h2>
+<p>Spelet sätter följande filer under <code>%APPDATA%\KR\EPostChaos</code> ab.</p>
+<table>
+<thead>
+<tr>
+<th>Fil</th>
+<th>Innehåll</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Stempelpass.txt</code></td>
+<td>Badges, Records, Career och Five Workshop Places</td>
+</tr>
+<tr>
+<td><code>Tasten.txt</code></td>
+<td>Keyboard och gamepad uppdrag</td>
+</tr>
+<tr>
+<td><code>Optionen.txt</code></td>
+<td>Audio val, känslighet, volym och spelalternativ</td>
+</tr>
+<tr>
+<td><code>Anzeige.txt</code></td>
+<td>Aktiv profil, fönster, kommentarer och grafiska alternativ</td>
+</tr>
+<tr>
+<td><code>Ausweis.txt</code></td>
+<td>Karriärpoäng och räknare för tidning, ranking och framgång</td>
+</tr>
+<tr>
+<td><code>Stempelpass.txt.Figuren</code></td>
+<td>Lokala figurvarianter</td>
+</tr>
+<tr>
+<td><code>Firma.txt</code></td>
+<td>Statistik, kartor, order, kontor, talanger och TV-säsong</td>
+</tr>
+<tr>
+<td><code>KI-Training.txt</code></td>
+<td>Valfri inlärningsnivå och lokal liga</td>
+</tr>
+<tr>
+<td><code>Technik.txt</code></td>
+<td>Visa, effekter, språk och frivillig uppdateringskontroll</td>
+</tr>
+<tr>
+<td><code>Sicherung/1</code> till <code>Sicherung/3</code></td>
+<td>Automatiska säkringar när profiländring eller start</td>
+</tr>
+<tr>
+<td><code>Export</code>, <code>VorImport</code></td>
+<td>Manuell profilöverföring med backup innan återhämtning</td>
+</tr>
+<tr>
+<td><code>Schichtfolge100.txt</code></td>
+<td>Cup, Night Shift och Three Stories</td>
+</tr>
+<tr>
+<td><code>Arena.epc</code>, <code>Film-*.epcr</code>, <code>Foto-*.png</code>, <code>Clip-*.avi</code></td>
+<td>Explicit exporterade filer</td>
+</tr>
+</tbody>
+</table>
+<p>Det första ID-kortet använder den tidigare lagringsplatsen. De andra tre använder undermappar <code>Profil-2</code> till <code>Profil-4</code>. Tangentbord, ljud, grafik och enhetsinställningar förblir gemensamma.</p>
+<p>Enheter tilldelas med deras namn och om de har samma namn, enligt ordern. När spelet först framgångsrikt sparas tar det över äldre profiler inklusive EPOST_BOOK_2 och EPOST_BOOK_3 i formatet EPOST_BOOK_4. Innan du byter ut, är det sista staten Stempelpass.txt.bak kopierade. Det inkluderar också personalfilerna. Spara profilmappen innan uppdateringen om du vill gå tillbaka till en äldre version senare. Mikrofonen börjar aldrig automatiskt efter laddning.</p>
+<h2>Återskapa manualen</h2>
+<p>Den färdiga <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Spielanleitung.pdf">Spelmanual</a> finns i projektet trunk. För en ny utgåva, först leda KR-Bygg ut. Använd dem sedan för samma PowerShell- Session av önskad Python-Tolkar med installerat ReportLab.</p>
+<pre><code class="language-powershell">.\Handbuch\Erstellen.ps1 -KR $KR -Python python
+</code></pre>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/illustrate.cpp">illustrate.cpp</a> gör spelscener och provdata med SDL3. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/manual.py">manual.py</a> Sätter upp 73 Sidor inklusive navigering och bokmärken. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/Erstellen.ps1">Erstellen.ps1</a> Den sätter PDF under <code>output\pdf</code> och kopierar den till projektroten samt de befintliga bygg- och versionsmappar.</p>
+<h2>Acceptanstestning 0.9.0</h2>
+<p>Allt allt allt 56 de viktigaste målen, och 108 Statistiska gruppmål uppnåddes. Det lokala testet ingår 2.160 aktiva ramtider inklusive VSync med högst 10,87 Ms. Hela avståndet mellan två utgifter nådde ett maximum 18,48 Ms. Balansversionen gick inte igenom en fyra timmars körning.</p>
+<h3>Rita Resultat Torsten</h3>
+<p>Ritas Wischsalto räcker nu 118 Pixel bred och har mer rekyl. Torstens nyckelvirvel räcker 105 Pixlar breda och fortsätter att orsaka 19 Stresspoäng. Dessa värden gäller för alla siffror. I följande tabell visas Ritas segrar i AI-dueller på sex steg i båda sittgrupperna. Redraws finns kvar i nämnaren.</p>
+<table>
+<thead>
+<tr>
+<th>Regler</th>
+<th style="text-align:right">Innan korrigeringen</th>
+<th style="text-align:right">Version 0.9.0</th>
+<th style="text-align:right">Av vilka nya kontrollgrupper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standard</td>
+<td style="text-align:right">586/1.440 (40,69 %)</td>
+<td style="text-align:right">730/1.440 (50,69 %)</td>
+<td style="text-align:right">110/240 (45,83 %)</td>
+</tr>
+<tr>
+<td>Utan objekt och kaos</td>
+<td style="text-align:right">537/1.440 (37,29 %)</td>
+<td style="text-align:right">707/1.440 (49,10 %)</td>
+<td style="text-align:right">119/240 (49,58 %)</td>
+</tr>
+</tbody>
+</table>
+<p>Totalen inkluderar också startvärdena som används för utveckling. I den separata kontrollgruppen fanns Rita I standardspelet lätt bakom Torsten. Hur människor upplever balans är öppen.</p>
+<h3>ramklockfrekvens; och Windows- Paket</h3>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/bildtakt.hpp">Tidskontroll</a> väntar på aktiva VSync- och displayperioder 12 till 18 ms före ingångsfrågan. För simulering och utgång förbehåller sig det åtminstone 9 Ms. Är den sista datortiden plus 3 ms ovanför detta, reserven ökar omedelbart och minskar gradvis. Efter en försenad utgång korrigerar kontrollen fasen. Vid 120 eller 144 Hz, den extra väntetiden elimineras. Den tidigare skyddsgränsen i huvudslingan är fortfarande. <a href="Labor-README.md.html">Mätningsförfarande</a></p>
+<p>Den separata <a href="Labor-README.md.html">Testsvit</a> beskriver repetitionskommandot, nyckeltalen och den kompletta matchningen med de sex ursprungliga filerna. De nuvarande testsiffrorna finns i <a href="Dokumentation-Abnahme153.md.html">Acceptanstestrapport</a>. Processerna för det bärbara testet se på sökvägen endast Windows-System mapp. SDL3 Behov av den levererade libiconv-2.dll. Biblioteket är från KR-Toolchain och håller med om bytewise med den installerade <a href="https://packages.msys2.org/package/mingw-w64-x86_64-libiconv">MSYS2 Paket för GNU libiconv</a> 1.19-1 Konsensus.</p>
+<p>Krigsstegen är i <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/simulation.hpp">simulation.hpp</a>, kontaktupplösningen i <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kontakte.hpp">kontakte.hpp</a>, märkningarna i <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/marken.hpp">marken.hpp</a> och profilhantering i <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/profil.hpp">profil.hpp</a>. Den som <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/tls.cpp">TLS-Konnection</a> Används OpenSSL 3.6.3, som skall vara TLS.ps1 statisk i EPostTLS.dll är länkad. Källkällkälken använder inte externa tjänster för den lokala rundan.</p>
+<h2>Bakgrund</h2>
+<p>Som ett förslag till spellägen, träningsuppgifter, arenakonstruktion och retroaktivt tjänade <a href="https://www.mariowiki.com/Super_Smash_Bros._Brawl">Spelrecension i Super Mario Wiki</a>. Siffror och grafik skapas i programkoden. Den som <a href="Dokumentation-Studio130.md.html">Samplers</a> Spelar inspelningar med dokumenterad CC0-utgåva.</p>
+</article>
+<a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a></main></body></html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-GB" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KR Language Analyzer · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=en-GB">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=en-GB#d4">← Developer guide</a><a href="../../index.html?lang=en-GB">Game guide</a></nav>
+<select id="lang" aria-label="Language"><option value="de-DE" >Deutsch</option><option value="en-GB" selected>English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>English (UK) · Machine translation · <a href="../tools-kr-language-analyzer-README.md.html" lang="de">Deutsch</a></small><article><h1>KR Language Analyzer</h1>
+<p>The report shows which languages are in the project. The file overview assigns each byte to exactly one file language. For <code>.kr</code> and <code>.kr.in</code> The second table shows the language segments contained. The JSON Report contains bytes per file and segment, physical rows, and syntactically recognized function definitions. A last line without line break counts. Lines of individual segments can share the same source line.</p>
+<h2>Local from the Project Tribe</h2>
+<p>You need to git, Python 3.12 and one JDK from 17. Best of all your own Python- Use the environment. These tools are exclusively for analysis.</p>
+<pre><code class="language-sh">git clone --filter=blob:none --no-checkout https://github.com/kruemmel-python/KR-Compiler.git ../kr-analyzer-compiler
+git -C ../kr-analyzer-compiler sparse-checkout set windows/src/kr/compile
+git -C ../kr-analyzer-compiler checkout --detach 05b9bc107d8948ab23f38bb52104b4b511fc6c17
+python -m pip install --only-binary=:all: -r tools/kr-language-analyzer/requirements.txt
+python tools/kr-language-analyzer/test_analyzer.py ../kr-analyzer-compiler
+python tools/kr-language-analyzer/analyzer.py --compiler ../kr-analyzer-compiler --json ../kr-report.json --check
+</code></pre>
+<p>Without <code>--check</code> The tool updates the marked section of the README and the SVG. With <code>--build KR_BUILD</code> It also examines local generated sources in JSON. Build outputs and the generated online instructions remain excluded from the shares. On GitHub Each run creates the download <code>kr-language-report</code>. Only on main can a separate job update the two documentation files.</p>
+<h2>Limits and reproducibility</h2>
+<ul>
+<li>The basis is the unchanged blobs in the Git index. New local changes are made after <code>git add</code> taken into account. The list of source formats and header assignments is in <code>classify</code> and <code>EXT</code>. Data, media, configuration and documentation are not included in the source code. The statistics also include development tools and tests.</li>
+<li><a href="https://github.com/kruemmel-python/KR-Compiler/tree/05b9bc107d8948ab23f38bb52104b4b511fc6c17/windows/src/kr/compile">KR- parsers</a> for C++, Go and Rust. The KRVN- Templates use additional Python-functions with <code>def</code> from column one. They are known beforehand by the tree-sitter and for the KR-Parser hidden positionally. Unallocated intervals and comments remain with KR.</li>
+<li>Tree-sitter counts named function and method definitions without macroexpansion. <code>recovery: true</code> indicates possible uncertainties of the syntax tree, for example in preprocessor branches. Values are not a statement about the duration or meaning of a language.</li>
+<li>The <a href="https://github.com/kruemmel-python/kr-unified-grammar">TextMate Grammar</a> is a separate contribution to syntax highlighting. GitHub decides independently about the admission in linguist.</li>
+</ul>
+</article>
+<a href="../../developer.html?lang=en-GB#d4">← Developer guide</a></main></body></html>

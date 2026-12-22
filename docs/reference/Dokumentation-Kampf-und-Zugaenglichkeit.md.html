@@ -1,4 +1,11 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kampf-und-Zugaenglichkeit · E-POST CHAOS</title><link rel="stylesheet" href="../style.css"><main class="reference"><a href="../developer.html">← E-POST CHAOS · Developer</a><article><h1>Kampf und Zugänglichkeit · lokaler Stand 1.6.0</h1>
+<!doctype html>
+<html lang="de-DE" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kampf und Zugänglichkeit · lokaler Stand 1.6.0 · E-POST CHAOS</title><link rel="stylesheet" href="../style.css">
+<script defer src="../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../index.html?lang=de-DE">E-POST <b>CHAOS</b></a>
+<nav><a href="../developer.html?lang=de-DE#d4">← Entwicklerhandbuch</a><a href="../index.html?lang=de-DE">Spielanleitung</a></nav>
+<select id="lang" aria-label="Sprache"><option value="de-DE" selected>Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Deutsch · Original</small><article><h1>Kampf und Zugänglichkeit · lokaler Stand 1.6.0</h1>
 <p>Ausgangspunkt war der KR-Quellstand 4feb1c08 mit zwölf Tutorialstationen. Das zugehörige Developer-Archiv hatte SHA-256 a25f80e8d1a41511798427984bad2e984df0297599732c8762a9340bc28f96cb. Alle Läufe verwendeten separate Verzeichnisse auf H und Testprofile. Die öffentliche Version bleibt unverändert.</p>
 <h2>Abgleich am Spielkern</h2>
 <p>Die unveränderten Daten in Auftrag/Pruefstand wurden mit pruefen.py und den Optionen --umfang referenz, --altstand auf der Ausgangskopie, dem Fokuslauf auf den geänderten Quellen und --umfang vergleich geprüft. Jede Ausgabe erhielt ein eigenes Verzeichnis. Für den Nachtest im Projektstamm genügt beispielsweise</p>
@@ -109,4 +116,5 @@ python Auftrag/Pruefstand/pruefen.py . --compiler $cc --umfang vergleich --ausga
 </tbody>
 </table>
 <p>Die Serverläufe nutzten Loopback mit getrennten Prozessen und temporären Zertifikaten. Getestet wurden Software-Eingaben und die Controllerzuordnung. Die Bedienung mit physischen Controllern, ein Hörtest am Headset und eine Internetpartie über unabhängige Rechner bleiben offen. Kompatibilitätsprüfungen deckten Altformate und Verbindungen mit und ohne Erweiterung ab. Ein vollständiger Spielabend mit historischen Clients wurde nicht durchgeführt. Es gab keinen vierstündigen Dauerlauf und keine neue Vollmatrix nach der Korrektur.</p>
-</article></main></html>
+</article>
+<a href="../developer.html?lang=de-DE#d4">← Entwicklerhandbuch</a></main></body></html>

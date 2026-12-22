@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja-JP" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大型の戦い・戦闘・制御 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ja-JP">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ja-JP#d4">← 開発者ガイド</a><a href="../../index.html?lang=ja-JP">ゲームガイド</a></nav>
+<select id="lang" aria-label="言語"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" selected>日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>日本語 · 機械翻訳 · <a href="../Dokumentation-Grosskampf-Kampf.md.html" lang="de">Deutsch</a></small><article><h1>大型の戦い・戦闘・制御</h1>
+<h2>コントロール</h2>
+<p>オンリー <strong>スタジオ - グランドバトル</strong> 変更点 <strong>R</strong> 既知の8つのルールの間。 Enter 人間から始める F6 8ボットで オンラインでは、ホストはRでルールを選択します。 ビッグ・ファイトは、キーボードの一般的な入力を使用します 1 コントローラーは、最初のコントローラーです。 以下は標準割に関連した例です。</p>
+<ul>
+<li><strong>S / B</strong> ブロックされる。 マックス 42 アクティブ・ステップの保護は正常な速度に対応します 0,7 秒数。 ブロックされた連絡先は7つのユニットを消費します。 同じステップで複数のヒットがシールドを一緒にロードします。 最後の保護されたステップは、すべての定期的なヒットをオフにします。</li>
+<li>続くブロックは、 30 アクティブステップ、すなわち、通常の速度で半秒。 動きは可能です。 再ブロックを解除すると同時に、ロック中にもリリース。 休憩の前に、ブロックなしで各ステップは正確に1つのユニットを再生します。 そのため、ほとんど使用されていたシールドは、すぐにすぐに埋め込まれることができません。</li>
+<li><strong>S + F / B + X</strong> アクティブなブロックを介した場合でも、図の前で次の到達可能な相手を投げます。 範囲の範囲 65 水平方向、 54 縦。 チームメンバーとヒット保護のあるキャラクターは、有効なターゲットではありません。 ゴミは 34 クールダウンをステップします。 達成可能な目標がなければ、入力はブロックを残します。 これまでのところ、独立した操縦者は変位していません。</li>
+<li><strong>G / Y</strong> コスト 50 エネルギー。 十分なエネルギーを使わずに、すぐに解放されるとショックがトリガーされます。 あまりエネルギーが少ない場合は、特別なものはありません。 過充電される Ralf 開発者戦争では、独自のルールを保ちます。</li>
+<li>それぞれの名前の下のバーがエネルギーを示しています。 ステージでは、明るいブラケットは衝突保護をマークし、7つのセグメントはシールドマークします。 ステージの下には、負荷予備、回復のためのプラス、最大7ユニットの排他マーク、破壊バリアまたはリリースへの呼び出しがあります。 ヒントをつけて、小さなストロークはジャンプと1つのポイントが攻撃の信頼性を示します。 大きな戦いでは、特別な救助やリポステンスタは存在しません。</li>
+</ul>
+<h2>技術的な決定</h2>
+<p>限界の 42 前の永続ウィンドウに対応します。 在庫の6分の1個に7個追加単位対応 ブロックは、その後、最初の保護されていないステップで始まります 29 ブロックされたステップは残ります。 ロード値とアクティブサイン表示は別です。 シートシミュレーションは、コンタクトの解像度の前に、すべての場所の入力を処理します。 ヒット、再出現、AI からまたは変更する 開いた意図を削除します。</p>
+<p>ローカルバッファの長さは、起動時に固定されます。 オンラインでは、権限は5つのアクティブなステップでカウントされます。 入力ステップを処理した後、意図はn + Nを含む最大かつ最も有効です。 遅い動きの入力解放なしで活動的なステップは緩衝を老化しません。 スキップされた入力ステップは、その修飾子で保存されます。 新たなフラメンクが誕生しました。 境界線は、同じターゲットと同じラインのみを対象としています。 ブロック、移動、重い攻撃を保有するバッファアクションは追加ではありません。</p>
+<p>12 個のバックログには、バッファ、遅延入力、破損状態を含む全バッチが含まれています。 キヤノンの輸出は、パディングなしで明示的なフィールドを使用します。 新しいネットワークパートナーはQ0確認で拡張機能を交渉します。 映像伝送は、事前のマークされたキーや意図したターゲットを送信しません。 とりあえず 35 バイトの長いアドオンには、識別子、表示形式、バッファの長さ、およびスペースごとの4つのパブリックフィールドが含まれます。 旧カウンターと観客がベースビューを受け取ります。 拡大がない場合、広告はゲームの新しい規則を約束しません。 昔ながらの画像は、有効シールドをロードとして読み出し、バッファコンテンツなしで起動します。 ホストがローカルの意図を破棄した変更。 q と byte の新規ゲストを使用できます。 8 ホストまたはサーバーのオープン入力を削除します。</p>
+<h2>証拠</h2>
+<p>注文中の履歴入力データは変更されずに残っています。 次のコマンドは、 KR-検索パスのコンパイル先。 出力と一時ファイルが H に含まれています。</p>
+<pre><code class="language-powershell">$env:TEMP = $env:TMP = 'H:/EPC160/gross'
+g++.exe -std=c++20 -Wall -Wextra -Werror -I. Auftrag/Pruefstand/Fokus.cpp -o H:/EPC160/gross/post.exe
+&amp; H:/EPC160/gross/post.exe
+g++.exe -std=c++20 -Wall -Wextra -Werror -I. Labor/grosskampf.cpp -o H:/EPC160/gross/check.exe
+&amp; H:/EPC160/gross/check.exe
+python -B Online/Serverbau.py --ausgabe H:/EPC160/gross
+python -B Online/Servertest.py --kern H:/EPC160/gross/EPostServer.dll --openssl C:/msys64/mingw64/bin/openssl.exe
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>エリア</th>
+<th>目的と監視</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>変更前後の焦点</td>
+<td>前のページへ 420 のり 430 一歩一歩一歩 42 に へ へ へ 44 値の値 42, 0, 1. それから、要求されるように 42 のり 430 とりあえず 42, 0, 0. スタンダード戦闘は変更されていないブレイク 90, 見事な 32, 、排気 47.</td>
+</tr>
+<tr>
+<td>八ヶ岳地場</td>
+<td>全部8個 42 のり 430. 場合の 41 それから、ステップと繰り返しの 225 のり 430. ブロックの 30, 、ロック、動き、複数の接触の間に解放し、境界で点検される衝突して下さい。</td>
+</tr>
+<tr>
+<td>Labor/grosskampf.cpp</td>
+<td>3.711 ボット補完、チームフィルタ、同時スロー、ランディングでのジャンプ、バッファ制限を含む、すべての8つの規則を含む成功した個々のテスト 0, 1, 5 とりあえず 8, 、中絶、遅い動き、エネルギー、状態の読み戻りおよび時機を得た入力順序と訂正された比較。</td>
+</tr>
+<tr>
+<td>Online/Servertest.py</td>
+<td>Windows-サーバーと 100 モードとモード 100 アリーナ, 1.163 ネットイメージ、大きな戦いと後方計算の8つのルールが成功しました。 TLS-8人のプレーヤーとループバックのテスト 24 拡張機能の交渉なしで、およびと混合された操作を含む分光器。 このレビューでは、独立した物理的なPCやハードウェアコントローラーはありません。</td>
+</tr>
+<tr>
+<td>プレゼンテーション</td>
+<td>統合テスト test.hpp プロデュース Grosskampf-Schild.png とりあえず Grosskampf-Bruch.png プレゼンテーション前後の正式な状態を比較し、</td>
+</tr>
+</tbody>
+</table>
+<p>変更されたパスには、以下が含まれます。 gross.hpp, achtkampf.hpp, meisterschule.hpp, netzliga.hpp, netzrunde.hpp, netz.hpp, spiel.hpp, Online/Serverkern.cpp とりあえず Online/Server.py. 別の審査は、次の方法で行います。 Labor/grosskampf.cpp, Online/Servertest.py とりあえず test.hpp.</p>
+</article>
+<a href="../../developer.html?lang=ja-JP#d4">← 開発者ガイド</a></main></body></html>

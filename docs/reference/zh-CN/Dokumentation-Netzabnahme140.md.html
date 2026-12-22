@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.4.0 · 网络测试 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=zh-CN">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a><a href="../../index.html?lang=zh-CN">游戏指南</a></nav>
+<select id="lang" aria-label="语言"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" selected>简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>简体中文 · 机器翻译 · <a href="../Dokumentation-Netzabnahme140.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.4.0 · 网络测试</h1>
+<h2>范围</h2>
+<p>测试使用协议 12 和通过回路接口连接本地端。 C++ 模拟、 二进制表示和专用 Python- 仆人 - 仆人,你来干什么? 设备运行在同一台计算机上。 测试不能证明通过互联网的可访问性,也不能证明有实体耳机的语音质量. 应客户要求,4小时的运行不是接受的一部分。</p>
+<h2>承认</h2>
+<p>用于 Windows 与 KR- 工具链已建成 Rust- 执行项目目录中的库。</p>
+<pre><code class="language-powershell">./Labor/Kern.ps1 -Job netz140 -Out ./tmp/labor
+./tmp/labor/netz140.exe
+python Online/Serverbau.py
+python Online/Servertest.py
+python Online/Servertest.py --spiel ./EPostChaos.exe
+./Netztest.ps1 -Exe ./EPostChaos.exe
+</code></pre>
+<p>对于实验室运行,所供给的运行时库必须位于输出目录或搜索路径. 打开 Linux 运行服务器构建和服务器测试 <code>python3</code>. 服务器需要 OpenSSL. 对于与游戏客户端的组合 TCP- 端口( 端口) 47931 当地免费。 使用独立服务器实例的测试使用动态指定端口 。</p>
+<h2>试验行为</h2>
+<ul>
+<li>
+<p>测试了最后的优化实验室运行 19.305 四相图和 73.776 相后相后. 最大的测量出四向图像包括 1.910 字节. 实验室运行 数字、竞技场、规则和AI级别 80 分四部分为. 这是组合的样本。 全部( A) 400 事件编号通过编码器和解码器分别发送. 无效的编号 400 被拒绝。</p>
+</li>
+<li>
+<p>八打人核心,八打规则都设定在 80 模拟结果 测试会定期解码游戏游戏,检查额外的断开包,并检查对战中 Ralf 他的性格和两支队伍.</p>
+</li>
+<li>
+<p>倒转比较为八道规则中的每道规则设定了一次跳跃,并一度被一到八道游戏步骤所延误. 全部( A) 64 更正后的状态与时态对应。 实验室还检查了错误的地点,重复和AI更改后被贬低的去向.</p>
+</li>
+<li>
+<p>在第一次比较时,被更正的时钟是倒行逆施. 在回放期间,C++曾为可变输入字段选择了全局四向函数. 现在它很明显 <code>gross::tick</code> 打电话来 然后进行了比较。</p>
+</li>
+<li>
+<p>在档案测试中 19 图像来自 1.0.0, 29 员额 1.1.0, 44 员额 1.2.0 财务报告和已审计财务报表 64 员额 1.3.0 从本地重放导入读取 。 电话 156 转换后图像可再次用作协议 12 读书. 原包被网络拒绝. 断档档案影像被拒.</p>
+</li>
+<li>
+<p>服务器测试器检查 UDP- 调查处, TLS- 连锁,密码,取消,新复会票,AI收购,五场联赛规模,赛季变更,排名诚信和节制. 在连接测试中,模拟损失首先解决了以下错误 TLS- 毕业 因故意失去接通,现取消接通. 当有序地出站时,客户端读取到尾声.</p>
+</li>
+<li>
+<p>负载大小写使用8个同时连接的玩家和 16 观相相相 电话 16 运动场馆通过自己的连接在上个校园房间进行检查. 对于低语,期望有一套语言包直接靠近,在更远的距离被排除在外.</p>
+</li>
+<li>
+<p>电话 Windows-Game客户端在两种操作模式中都针对专用服务器进行了测试. 最后一个角色,最后一个竞技场,P1 在球队的咖啡比赛和 TLS 1.3 已经确认。</p>
+</li>
+<li>
+<p>测试 <code>Campus</code> 由当地开发办公室迁入同屋顶花园,并检查了&quot;出逃&quot;后回归当地空间,大打出手,结束和分出. 所有四个案件都获得通过。 正在进行的搜索过滤密码、空闲空间要求、规则和过期条目正确无误。</p>
+</li>
+<li>
+<p>进程被碾碎 <code>Netztest.ps1</code> 库存 Windows. 房间里有8个玩家 16 观相相相 之后 TCP- 游戏阶段取消 113 替换主机以同名嘉宾继续游戏. 原主持人由AI取而代之. 四室也换了宿主.</p>
+</li>
+</ul>
+<h2>已检查服务器文件</h2>
+<p>两者 x64-钥匙通过服务器测试台 932 经典网络影像与八大战斗变体. 电话 Linux 考试在WSL下在Ubuntu跑. 卫星发射警告通过G驱动器上的海合会非一体化路径影响 Windows- 帕斯收购。 使用本地 Ubuntu 编译器的构建和测试以代码结束 0.</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>SHA-256 选中的二进制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EPostServer.dll</code></td>
+<td><code>4ec983b625dcf20daf096a993eec5b41ad1d24106c2c88e90b8598de6205f6d4</code></td>
+</tr>
+<tr>
+<td><code>libepostserver.so</code></td>
+<td><code>c25b0c867d9222f70692cf7f3e6bf6b2c6890538148fcea5de0c49f838c2e8ef</code></td>
+</tr>
+</tbody>
+</table>
+<h2>限制</h2>
+<p>输入回滚适用于8个玩家核心的跳出,出击和特殊动作. 在古典四向战斗中,前作的输入缓冲仍然活性. 串行传输 TLS 财务报告和已审计财务报表 TCP 现仍保留. 公开运营的调解,中央排名服务以及一个团体所有席位的预留都不属于游戏套装. 后方、搜索服务和季节性管理的房间由各自的操作员管理。</p>
+<p>校园共享位置和角色识别符. 当地得分和个人 TATARUS-数据没有传送 Z1至Z8的观众可以在战斗前跑出. 战斗权威和语音频道仍然分开。</p>
+<p><a href="Dokumentation-Mehrspieler.md.html">运营、联网和语音频道</a></p>
+</article>
+<a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a></main></body></html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="cs-CZ" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KRVN 2.0 · Pokoje a dohazovačky · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=cs-CZ">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a><a href="../../index.html?lang=cs-CZ">Návod ke hře</a></nav>
+<select id="lang" aria-label="Jazyk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" selected>Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Čeština · Strojový překlad · <a href="../KRVN-docs-Transport.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · Pokoje a dohazovačky</h1>
+<h2>Mezní hodnoty spolehlivosti</h2>
+<p>Pozvánka je důkaz přístupu. Sdílejte pouze prostřednictvím důvěryhodného kanálu. Každý, kdo je zná, se může připojit až do doby, než skončí platnost nebo zavře místnost, pokud není nastaveno žádné další heslo. Re - vytvoření místnosti dává hostiteli nové tajemství. Každé spojení, včetně re - připojení, dostane novou identifikaci a čerstvé dopravní tajemství. Jen ten krátký identifikátor vám nikdy nedává právo se k němu připojit.</p>
+<p>Provozovatel se ověřuje TLS 1.3, vhodnější DNS- nebo IP identity a platný řetězec certifikátů. Bez explicitního souboru CA platí kořeny operačního systému. S CA složkou platí pouze veřejné kotvy důvěry uložené v této složce. Soubor neobsahuje soukromý klíč. Nikdy si neberte cizí svěřeneckou kotvu z pozvánky. Provozovatel vidí zdrojové adresy, identifikátor aplikace, čas spojení, objem dopravy, vesmírné tajemství a volitelné heslo při přihlášení. Klíčový výstup pro UDP je prováděno prostřednictvím provozovatele. A ty vnější taky TCP/TLS-Verbindungen Tady to ukonči. Proto je pro důvěrnou aplikaci nutný nezávislý protokol vnitřní ochrany. Aplikace ověřuje totožnost hostitele z nezávisle obdržené pozvánky. Nesmí je nahradit informacemi poskytnutými zprostředkovatelem.</p>
+<p>Hostitel je peer 1. Další ID jsou monoton na pokoj 2 Ne více než 4294967295 udělen. Žádný protějšek neurčuje cíl pomocí dat o užitečném zatížení nebo parametru volné zásuvky. V Broker Umožňuje pouze hvězdu mezi potvrzeným členem a hostitelem stejné místnosti. Hrací role, jako jsou diváci, kontrolují aplikaci v rámci svého vlastního kanálu.</p>
+<h2>Pozvánka</h2>
+<p>Předpona <code>KRVN1.</code>, následně unpadded Base64url podle RFC 4648, kombinovaná nejvýše 1536 ASCII bajty. Dekódováno UTF-8-JSON- Text má přesně pole struktury <code>Invitation</code> v následujícím pořadí, bez mezer mezi poli. Referenční kódování je Go encoding/json.Marshal. Odchylky při opětovném kódování, dodatečných polích, duplikátech, chybných typech a neznámých verzích jsou zamítnuty.</p>
+<table>
+<thead>
+<tr>
+<th>Pole</th>
+<th>Obsah</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Broker</td>
+<td>DNS Název, kanonický IPv4 nebo IPv6 V hranatých závorkách s tečkou a desetinnou čárkou TCP- Port 1 do 65535</td>
+</tr>
+<tr>
+<td>UDPPort</td>
+<td>UDP- přístav stejného hostitele, 1 do 65535</td>
+</tr>
+<tr>
+<td>App, Pin</td>
+<td>písmena ASCII, číslice, bod, podtržení nebo pomlčka ; 1 do 64 Fig. 128 Subjekty. Aplikace definuje a kontroluje formát betonového čepu</td>
+</tr>
+<tr>
+<td>Kód</td>
+<td>5 náhodné byty v Base32 bez vycpávek a 2 Base32 Znamení SHA -256- Šach @-@ sum prvních osmi znaků. Srážky probíhají Broker Vyloučeno</td>
+</tr>
+<tr>
+<td>TokenCity in New York USA</td>
+<td>32 kryptograficky náhodné byty jako 43 Znamení base64url bez vycpávky</td>
+</tr>
+<tr>
+<td>Konec platnosti povolení</td>
+<td>Čas UTC Unix v celých sekundách, maximum 24 Hodiny jsou platné. Klienti tolerují jednu minutu náskok při kontrole horní hranice</td>
+</tr>
+<tr>
+<td>RelayOnly</td>
+<td>Směrnice o booleovském prostoru. Host může navíc aktivovat je lokálně</td>
+</tr>
+</tbody>
+</table>
+<p>V soukromém režimu 1.0 Krátký kód je jen přezdívka. Pro explicitně nastavené metadata <a href="KRVN-docs-Verzeichnis.md.html">Pokoje verze 2.0</a> je krátký kód spolu s nakonfigurovaným Broker a případně heslo, důkaz o přístupu. Heslo nikdy není součástí pozvánky. Po rozebrání musí aplikace zkontrolovat obsluhu a potvrdit to před navázáním spojení. <code>Open</code> je výslovný mandát pro připojení. <code>Parse</code> Neotvírejte zásuvky.</p>
+<h2>TLS- Kontrolní protokol</h2>
+<p>Každá zpráva začíná oktety <code>4b 52 01 00</code> pro KR, verze 1 a vyhrazeno null byte. Pak je tu bezznačný 16- Bit délka pole v síťovém byte pořadí a přesné 1 do 4096 Bytes UTF-8-JSON. Délka se počítá pouze s tělem zprávy. V případě odchylky se kanál ukončí. Verze je přijímána výhradně přes hlavičku, bez snížení hodnoty. V JSON- Tělo je kanonické jako v pozvánce. Objednávka a typy platí i pro nevyužitá pole, která vysílač používá jako prázdný řetězec, nula nebo nula. Špatné psaní.</p>
+<pre><code class="language-json">{&quot;Type&quot;:&quot;ping&quot;,&quot;App&quot;:&quot;&quot;,&quot;Mode&quot;:&quot;&quot;,&quot;Policy&quot;:false,&quot;Code&quot;:&quot;&quot;,&quot;Token&quot;:&quot;&quot;,&quot;Password&quot;:&quot;&quot;,&quot;Limit&quot;:0,&quot;Peer&quot;:0,&quot;Session&quot;:&quot;&quot;,&quot;Expiry&quot;:0}
+</code></pre>
+<p>Typ, App, Mode, Kód, Token, Heslo a sezení jsou řetězce, politika je Boolean. Limit je celé číslo, ve vesmíru tvorba 2 do 32. Peer je bezznačný 32- číslo bitu. Konec platnosti je znamení - vázané 64- číslo bitu. Role vznikají výhradně z připojení a registrace.</p>
+<ol>
+<li>První zpráva je  <code>create</code>, <code>join</code> nebo <code>data</code> Povoleno. První dvě se nazývají App, Mode, Policy, Heslo a Limit. Připojte se také volání kód a žetony. Okupovaná role je zapsána pod společným zámkem. V Broker Odpověď <code>ready</code> s Peer, Code, Token a expiry nebo odmítá připojit <code>full</code>, <code>denied</code>, <code>path</code> nebo <code>busy</code>.</li>
+<li>Přestřih mezi oběma režimy přání rozhodne pro každého hosta. <code>tcp</code> vynucené TCP, <code>relay</code> UDP-Relay, <code>direct</code> PříméUDP a <code>auto</code> nechává otevřenou volbu. Konkurdiční nucené režimy jsou zamítnuty. Jednou pouze na jednu stránku Relay Pak se přímé dopravy je volán před UDP Registrace vyloučena.</li>
+<li><code>offer</code> Jméno ID hosta, vyjednané UDP- režim, politika, nový společný 256- Trošičku klávesy v žetonech a samostatnou 256- Trochu tajné na každou stránku v sezení. Adresa a port jsou z pozvánky. Hosté neobdrží adresu ostatních účastníků přes řídící kanál. Obě strany hlásí své pokusy o <code>vote</code> s ID hosta a určeným režimem. Zdroj vyplývá z TLS- Kanálu. Zůstat do vzájemného výsledku UDP Data blokovaná pro aplikaci. <code>commit</code> Odemkne společně potvrzenou cestu. V UDP- Probe a čekání na hlasování včetně řízení provozu mají oddělené termíny. Druhá je šest vteřin.</li>
+<li>V případě TCP nebo selhávající automatika UDP- Výběr cen <code>link</code> Dva různé typy 256- Trocha vstupenek v žetonech, každý jeden na kanál a partnera. Každá stránka otevře další zaškrtnuté TLS- Spojení se stejným Broker a posílá <code>data</code> s lístkem. Ten úkol je anatomicky spotřebován. Po obou aplikacích Broker jeden na každém datovém kanálu <code>ok</code>- Frame. Nezměněný obousměrný bytový proud pak začíná tam. Když dojde ke ztrátě spojení, oba směry se ukončí. TCP nenabízí samostatný datagram kanál.</li>
+<li>Klient posílá vše 15 Sekundární <code>ping</code>, které  Broker Odpověď <code>pong</code>. Nečinnost je omezena na 45 sekund. <code>drop</code> Odděluje hosta, pouze hostitel nebo sám host může spustit toto. <code>leave</code>, Koncovka kanálu nebo expirace odstraní členství. Hostitel dostává <code>left</code> s identifikací hosta. Ztráta hostitele ukončí místnost. Po novém spojení začne aplikace znovu s celým procesem ověřování a synchronizace. Rukáv - ve tvaru rukávů TLS- Proudy nejsou přepojené.</li>
+</ol>
+<h2>Zdroje</h2>
+<p>Ne více než jeden postup 256 pokoje a 1024 TCP- spojení. Na zdroj IP 128 Otevřená spojení. Pevná jedna - druhá okna omezují předpoklady připojení na 512 celosvětově a 128 na IP, registrace na 48 na IP a kontrolní zprávy zapnuté 100 na jednoho člena. Na kontrolní kanál 128 odchozí kanály zpráv jsou k dispozici. Klienti drží nanejvýš 128 události před. Přetížení vede k odmítnutí nebo ukončení dotčeného procesu. Ruční potřesení a registrace jsou omezeny na osm sekund. Párování vyžaduje oba datové kanály do deseti sekund.</p>
+<p>TCP- Bufety mají každý směr 32 KiB. Přistoupení k zápisu vyprší po deseti sekundách. Každý směr může být rozšířen o jedno - druhé okno až na  16 MiB přeložen. Horní hranice pro zdroj IP a prostor jsou 128 MiB, globální 512 MiB. Pokud jsou rozpočty vyčerpány, postižený pár čeká maximálně s jedním 32-KiB Čtěte buffery každý směr k dalšímu sdílené verzi. Pokud je to ponecháno na deset sekund, spojení je odpojeno. To jsou ochranné limity, a nikoli ujištění o rychlosti údajů.</p>
+<p>Hesla nejsou větší než 128 UTF-8- Bytes long. V Broker v hlavní paměti je umístěna odvozená hodnota zkoušky s čerstvým 32- Byte salt. Profil v1 používá PBKDF2 - HMAC - SHA256 s 600000 iterace a 32 Výsledek. Nejvíce dva výpočty běží současně. Až do 16 Další zkoušky musí být povoleny po dobu nejvýše čtyř sekund. Když je přetíženo, tak ho sleduje Rušný. V klientském protokolu není žádná hodnota exportovatelné kontroly hesla.</p>
+<h2>Reproduction</h2>
+<p>Od kořene modulu s Go 1.26 Nebo začít novou a standardní knihovnu. Zkoušky vytvářejí dočasná vlastní osvědčení bez trvalého vstupu do systému.</p>
+<pre><code class="language-powershell">go test ./transport -run 'Test(P01|P02|T01TCP|L02)$' -count=1 -json
+powershell -NoProfile -File scripts/L01.ps1
+</code></pre>
+<p>L01 Začíná první 100 izolované TCP Prodejní cykly. Poté se čtyři hosté připojí k hostiteli prostřednictvím nového Broker a vyměnit vše za pět minut 250 ms v každém případě 1024 Byty na směr. Každá odpověď je porovnávána byte - byte - wise. Ten sud používá to samé Go- Procesní oddělené spoje a skutečné smyčkové zásuvky. Zavřít paměť a rukojeti procesu Broker, Zkušební program a klienti. To je Windows- Script také zachycuje všechny lokální IPv4- LoopbackTIME_WAIT- Záznamy z počítače. Zahraniční procesy mohou toto číslo ovlivnit. Neodpovídá počtu otevřených rukojeti. Pro zkrácenou čistou integraci bez měření zatížení, normální jít zkouška bez KRVN_L01 použití.</p>
+</article>
+<a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a></main></body></html>

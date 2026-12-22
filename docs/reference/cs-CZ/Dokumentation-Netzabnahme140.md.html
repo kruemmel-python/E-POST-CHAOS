@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="cs-CZ" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.4.0 · Síťové testy · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=cs-CZ">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a><a href="../../index.html?lang=cs-CZ">Návod ke hře</a></nav>
+<select id="lang" aria-label="Jazyk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" selected>Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Čeština · Strojový překlad · <a href="../Dokumentation-Netzabnahme140.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.4.0 · Síťové testy</h1>
+<h2>Oblast působnosti</h2>
+<p>Test používá protokol 12 a lokální spojení přes rozhraní loopback. Simulace C + +, její binární reprezentace a vyhrazená Python- Server. Zařízení běží na stejném počítači. Test neprokazuje dostupnost přes internet ani kvalitu hlasu s fyzickou headset. Čtyřhodinový běh není součástí tohoto přijetí na žádost klienta.</p>
+<h2>Uznání</h2>
+<p>Pro Windows s KR- Řetěz nářadí a již postavený Rust- Provést knihovnu v adresáři projektu.</p>
+<pre><code class="language-powershell">./Labor/Kern.ps1 -Job netz140 -Out ./tmp/labor
+./tmp/labor/netz140.exe
+python Online/Serverbau.py
+python Online/Servertest.py
+python Online/Servertest.py --spiel ./EPostChaos.exe
+./Netztest.ps1 -Exe ./EPostChaos.exe
+</code></pre>
+<p>Pro laboratorní běh musí být dodané runtime knihovny ve výstupním adresáři nebo v vyhledávací cestě. Zapnout Linux spuštěním výstavby a testování serveru <code>python3</code>. Server potřebuje OpenSSL. Pro kombinaci s herní klient TCP- Port 47931 místně zdarma. Testy s nezávislými instancemi serveru používají dynamicky přiřazené porty.</p>
+<h2>Testované chování</h2>
+<ul>
+<li>
+<p>Konečný optimalizovaný laboratorní test byl testován 19.305 čtyři - portréty a 73.776 Po fotkách. Největší naměřená čtyřcestná fotka včetně 1.910 Byte. Laboratorní běh otáčí postavy, arénu, vládu a úroveň AI po 80 Části po čtyřech. Tohle je vzorek kombinací. Všechny 400 Čísla událostí se odesílají zvlášť přes enkodér a dekodér. Neplatné číslo 400 je zamítnut.</p>
+</li>
+<li>
+<p>Pro osm - hráčské jádro, všech osm pravidel jsou stanoveny se všemi 80 Arenas simulovaný na výsledek. Test pravidelně dekóduje hru, kontroluje dodatečně odříznuté balíčky a kontroly v boji proti Ralf Jeho charakter a dva týmy.</p>
+</li>
+<li>
+<p>Srovnání převrácení nastavuje skok jednou na čas pro každou z osmi pravidel a jednou odložen o jeden až osm kroků hry. Všechny 64 Opravené státy odpovídaly přesnému stavu. Laboratoř také kontroluje nesprávná místa, opakování a devalvaci historie po změně AI.</p>
+</li>
+<li>
+<p>Při prvním srovnání byly opravené hodiny krokem zpět. Během přehrávání, C + + zvolil globální čtyřcestnou funkci pro proměnné vstupní pole. Teď je to výslovně <code>gross::tick</code> Zavolali. Srovnání bylo provedeno poté.</p>
+</li>
+<li>
+<p>V archivním testu 19 Obrázky z 1.0.0, 29 Z 1.1.0, 44 Z 1.2.0 a 64 Z 1.3.0 Čtěte z místního replay importu. V 156 Převedené obrázky by mohly být použity znovu jako protokol 12 Čtu si. Původní balíčky byly v síti zamítnuty. Vystřihnout archivní obrázky byly zamítnuty.</p>
+</li>
+<li>
+<p>Tester serveru kontroluje UDP- vyhledávací služba, TLS- Připojení, heslo, zrušení, nové obnovení vstupenky, AI převzetí, pět velikostí turnaje, změna sezóny, pořadí integrity a umírněnost. Během zkoušky spojení, simulovaná ztráta nejprve vyřešil chybu v TLS- Degradace. Pro úmyslnou ztrátu spojení je nyní doprava zrušena. Při řádně odhlášení si klient čte až do konce.</p>
+</li>
+<li>
+<p>V případě zatížení se používá osm současně připojených hráčů a 16 Diváci. V 16 Místo pohybu je kontrolováno v posledním pokoji kampusu prostřednictvím jejich vlastních kontaktů. Pro šeptání se očekává, že jazykový balíček je přímo poblíž a vyloučen ve větší vzdálenosti.</p>
+</li>
+<li>
+<p>V Windows- Herní klient byl testován proti dedikovanému serveru v obou režimech provozu. Poslední postava, poslední aréna, P1 v týmu kávy soutěže a TLS 1.3 Potvrzuji.</p>
+</li>
+<li>
+<p>Zkouška <code>Campus</code> přesunuto z místní developerské kanceláře do společné střešní zahrady a zkontroloval návrat do místního prostoru po Escape, start velké boje, konec a oddělení. Všechny čtyři případy byly předány. Probíhající vyhledávání filtrované heslo, požadavek volného prostoru, pravidla a prošlé záznamy správně.</p>
+</li>
+<li>
+<p>Proces běží po <code>Netztest.ps1</code> Seznam v rámci Windows. V místnosti osm hráčů a 16 Diváci. Po TCP- Zrušit při kroku hry 113 Náhradní hostitel pokračoval ve hře se stejnými hosty. Bývalý hostitel byl nahrazen AI. Čtyřlůžkový pokoj měl také změnu hostitele.</p>
+</li>
+</ul>
+<h2>Kontrolované soubory serveru</h2>
+<p>Oba x64- Klíče prošel server zkušební lavička s 932 klasické síťové obrazy a osm velkých - měřítek bojových variant. V Linux Zkoušky proběhly v Ubuntu pod WSL. Výstraha WSL při startu prostřednictvím neintegrované GCC dráhy na pohonu G ovlivnila Windows- Převzetí trasy. Stavba s rodným Ubuntu kompilátorem a test skončil s kódem každý 0.</p>
+<table>
+<thead>
+<tr>
+<th>Soubor</th>
+<th>SHA-256 Binární kontrola</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EPostServer.dll</code></td>
+<td><code>4ec983b625dcf20daf096a993eec5b41ad1d24106c2c88e90b8598de6205f6d4</code></td>
+</tr>
+<tr>
+<td><code>libepostserver.so</code></td>
+<td><code>c25b0c867d9222f70692cf7f3e6bf6b2c6890538148fcea5de0c49f838c2e8ef</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Omezení</h2>
+<p>Vstupní převrácení se vztahuje na skoky, tahy a speciální akce osmi hráčů jádra. V klasickém čtyřcestném boji zůstává předchozí vstupní buffer aktivní. Sériový přenos přes TLS a TCP Zůstává na místě. Veřejně provozované zprostředkování, centrální hodnoticí služba a rezervace všech křesel skupiny nepatří do herního balíčku. Pokoje se zpětným vchodem, vyhledávací službou a sezónním řízením provozují příslušné operátory.</p>
+<p>Komora sdílí pozici a identifikátor role. Místní skóre a osobní TATARUS- Data nejsou za tohle přenášena. Divák na Z1 na Z8 může běžet před zápasem. Bojová autorita a hlasový kanál zůstávají oddělené.</p>
+<p><a href="Dokumentation-Mehrspieler.md.html">Provoz, vytváření sítí a hlasové kanály</a></p>
+</article>
+<a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a></main></body></html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="cs-CZ" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vlastní vrstvy pro E-POST CHAOS 1.3.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=cs-CZ">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a><a href="../../index.html?lang=cs-CZ">Návod ke hře</a></nav>
+<select id="lang" aria-label="Jazyk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" selected>Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Čeština · Strojový překlad · <a href="../Dokumentation-Mods.md.html" lang="de">Deutsch</a></small><article><h1>Vlastní vrstvy pro E-POST CHAOS 1.3.0</h1>
+<p>Otevřít <strong>Společnost Côtes mod management</strong>. S <strong>Enter</strong> Hrajete vybranou kampaň. S <strong>F6</strong> Počítače bojují na každém místě. A když dojde na vítězství Enter do další kapitoly. V případě porážky opakujete kolo. Prezentace musí vždy pokračovat v prohlížení. <strong>Esc</strong> a potom <strong>Q</strong> Zaveď mě zpátky na seznam z přestávky.</p>
+<h2>Vytvořte si vlastní balíček</h2>
+<ol>
+<li>Kopírovat <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Mods/Nachtschalter.epmod">Nachtschalter.epmod</a> ze složky hry. Složka Mod je buď vedle EXE nebo v <code>%APPDATA%\KR\EPostChaos\Mods</code>.</li>
+<li>Otevřete kopii v textovém editoru, jako je například KR Compiler IDE. Změnit název, autor název a požadované hodnoty. Skladování jako UTF-8 bez BOM s koncem <code>.epmod</code>. Jeden krok při sestavování je vynechán.</li>
+<li>Tlak při podání <strong>Tab</strong>. Neplatný balíček se objeví v čísle zamítnuto. Pro první pokus, prostě změnit poslední kolo na <code>RUNDE 0 5 1 2 &quot;Rita räumt den Serverraum auf!&quot;</code>.</li>
+</ol>
+<h2>Struktura a hodnoty</h2>
+<p>Pořadí sekcí je pevně stanoveno. Prostory a čára přeruší oddělení informací. Stačí použít dvojité citace kolem textu. Všechny názvy a dialogy mají maximálně 40 UTF-8- Bytes, název postavy nanejvýš 20. Kříže potřebují dva bajty.</p>
+<table>
+<thead>
+<tr>
+<th>Oddíl 1</th>
+<th>Informace zleva doprava</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EPC_MOD_1</code></td>
+<td>Titul, autore. Kombinace musí být jasná.</td>
+</tr>
+<tr>
+<td><code>FIGUR</code></td>
+<td>Základní údaj 0–47, jméno volajícího, koflíky 0–12 a nástroje 0–48. Nula si ponechá standardní nástroj. Základní charakter a soupeři následují pořadí v galerii Klaus s 0.</td>
+</tr>
+<tr>
+<td><code>ARENA</code></td>
+<td>Zálohování v dílnách 0–22, pohyb 0–3, past 0–3. Následuje tři nástupiště, každá s polohou X, šířkou a výškou.</td>
+</tr>
+<tr>
+<td><code>CHAOS</code></td>
+<td>Událost 0–149 v pořadí pískoviště, interval 6–60 Sekundy a oznámení.</td>
+</tr>
+<tr>
+<td><code>PAKET</code></td>
+<td>Cíl 0–9 v pořadí manuálu a jeho vlastního nápisu. Dodávka se objeví uprostřed v čase události.</td>
+</tr>
+<tr>
+<td><code>MUSIK</code></td>
+<td>Dočasné 72–172 BPM a osm polotón hodnot 0 do 36. - Ta melodie je nulová.</td>
+</tr>
+<tr>
+<td><code>RUNDE</code></td>
+<td>Režim režimu 0–3 na pracovní, dočasnou smlouvu, souboj o směny nebo hon na poštovné, soupeře 0–47, gravitace 0–2, život 1–5 a dialog. Jedna do 24 čáry.</td>
+</tr>
+<tr>
+<td><code>ENDE</code></td>
+<td>Účetní závěrka bez dalších podrobností.</td>
+</tr>
+</tbody>
+</table>
+<p>Platformyjsou 120–360 Pixely široké. X je na 135–1050 pixely, na pravém konci nanejvýš 1160. Výška je v 205–462 Pixely od začátku. Vertikální sousední plošiny mohou být umístěny na méně než 62 Pixely nepřekrývají vzdálenost. Každý úsek se umístí ze země na řetěz skoků s maximálním počtem  226 Rozdíl výšky pixelů a nižší než 130 pixely vodorovné mezery.</p>
+<h2>Omezení</h2>
+<p>Podání je až 32 různé balení, každé s nejvýše  8192 Bytes. Definice kombinují postavené - v pravidlech boje, objektů a účinků. Balíčky neobsahují spustitelné příkazy a žádné externí soubory. Platí pouze pro místní hry. Průkazy totožnosti, AI učení, známky a on @-@ line soutěže zůstávají oddělené od tohoto.</p>
+<h2>Formát 2 z Chaos Studio</h2>
+<p>V <a href="Dokumentation-Studio120.md.html">grafický editor</a> Vyvezené <code>EPC_MOD_2</code>. První formátová verze zůstává čitelná. Formát 2 Umožňuje kostýmy 0–19, scenérie 0–34 a v kruhových krocích navíc hodnota 4 na hlavní návštěvu. Po hudbě následuje řádek STUDIO s 16 celá pole.</p>
+<table>
+<thead>
+<tr>
+<th>Polní skupina</th>
+<th>Pořadí a hranice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scéna</td>
+<td>Počasí 0–3, Světlo 0–2, krabice 0–1, vozidlo 0–2, profil soupeře 0–3</td>
+</tr>
+<tr>
+<td>Fig</td>
+<td>Hlava 0–4, barva vlasů 0–6, Barte 0–3, tělo 0–3, kůže 0–6, brýle 0–3</td>
+</tr>
+<tr>
+<td>Chování</td>
+<td>Specializovaná 0–3, final 0–1, Pasivní −1 pro normu nebo 0–47, Na zdraví 0–4, Siegeston 0–3</td>
+</tr>
+</tbody>
+</table>
+<p>Každé kolo obdrží po dialogu další čtyři čísla. První dvě jsou čísla kapitol ve vítězství a porážce. Nula používá normální chování. Pozitivní hodnoty se počítají od jedné a mohou poukazovat až na pozdější stávající kapitoly. Třetí číslo si vybere vítězství, vítězství bez pádu, vítězství s pěti hity nebo vítězství během jedné minuty ( v němčině )0–3). Čtvrté číslo vybere úvod ( )0–3).</p>
+<h2>Verze 3</h2>
+<p>V <a href="Dokumentation-Studio130.md.html">Vedení etap</a> uložit pomocí značky <code>EPC_MOD_3</code>. Role a soupeři dosahují 63, Nástroj až do 64, Kostým až do 24, Krajina až do 49 a událost do 249. Mezi studiem a kapitolami <code>REGIE 130 Persönlichkeit Anzahl</code>. 130 označuje požadovanou verzi pravidel objektu. Poruchy kůže a podkoží1 pro automatické nebo 0 do 9. Pak následujte až 29 Řádky <code>TEIL Typ X Y Breite Gruppe</code>.</p>
+<p>V pořadí podle 0 do 11 nástupiště, výtah, dveře, nákladní vůz, voda, láva, světlo, skleněné střepy, spouštěč, spínač, soupeř a šéf jsou k dispozici. X je mezi 115 a 1100, Y mezi 161 a 533, šířka mezi 42 a 326. Pravý okraj může být  1165 nejvýše. Čtyři skupiny pacientů 0 do 3 Připojte vypínače a dveře. Dvoustranné souřadnice, dvojité startovní body, nevhodná verze objektu a neplatné větve brání importu. Export platí před nahrazením a vytvoří kopii předchozího souboru.</p>
+</article>
+<a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a></main></body></html>

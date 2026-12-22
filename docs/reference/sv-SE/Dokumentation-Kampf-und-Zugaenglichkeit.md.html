@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="sv-SE" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kamp och tillgänglighet · lokal version 1.6.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=sv-SE">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a><a href="../../index.html?lang=sv-SE">Spelhandbok</a></nav>
+<select id="lang" aria-label="Språk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" selected>Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Svenska · Maskinöversättning · <a href="../Dokumentation-Kampf-und-Zugaenglichkeit.md.html" lang="de">Deutsch</a></small><article><h1>Kamp och tillgänglighet · lokal version 1.6.0</h1>
+<p>Utgångspunkten var KR-Källa 4feb1c08 med tolv handledningsstationer. Det associerade utvecklararkivet hade SHA-256 a25f80e8d1a41511798427984bad2e984df0297599732c8762a9340bc28f96cb. Alla körningar använde separata kataloger på H och testprofiler. Den offentliga versionen är oförändrad.</p>
+<h2>Matchning i kärnan av spelet</h2>
+<p>De oförändrade data i Auftrag/Pruefstand behandlades med pruefen.py och alternativen --umfang referens, --altstand på källkopian, fokuset på de ändrade källorna och --umfang Jämförelse kontrolleras. Varje utgåva fick sin egen katalog. Till exempel, för post-testet i projektet stam, är det tillräckligt</p>
+<pre><code class="language-powershell">$cc = &quot;$env:KR_HOME/toolchain/bin/g++.exe&quot;
+python Auftrag/Pruefstand/pruefen.py . --compiler $cc --ausgabe H:/FokusNeu
+python Auftrag/Pruefstand/pruefen.py . --compiler $cc --umfang vergleich --ausgabe H:/VergleichNeu
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Fall</th>
+<th>Krav</th>
+<th>Mätad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>storskalig strid; 430 Steg som tagits</td>
+<td>Ingen automatisk omstart</td>
+<td>innan innan innan 420 Skyddade nu 42 på var och en av de åtta platserna. Steg 42–44 innan innan innan 42 / 0 / 1, Nu, nu 42 / 0 / 0</td>
+</tr>
+<tr>
+<td>Block 41 steg; 1 Lösa steget</td>
+<td>Inga omedelbara påfyllningar</td>
+<td>225 av 430 Skyddad</td>
+</tr>
+<tr>
+<td>Standardblock</td>
+<td>Befintliga gränser och hinder</td>
+<td>Före och efter 90 Skyddande från, fantastisk 32, Återhämtning 47</td>
+</tr>
+<tr>
+<td>Det perfekta blocket</td>
+<td>Få fönster och ingångar</td>
+<td>15, släppte Riposte 60, Litter hölls 15. Regelbundet träffskydd 12</td>
+</tr>
+<tr>
+<td>Engångsslag med återstående tid 2 FIG. 1</td>
+<td>Börja med standardbuffert båda</td>
+<td>innan innan innan 0 / 1, Nu, nu 1 / 1</td>
+</tr>
+<tr>
+<td>Historisk jämförelse</td>
+<td>Fullständiga konton</td>
+<td>1.200 Mode springs, 9.900 dueller; 4 Drag. Åtta siffror med ett förändrat antal segrar, inklusive Lothar +5. Den tidigare referensen har en annan prisnivå</td>
+</tr>
+</tbody>
+</table>
+<h3>Individuella repeterbara tester</h3>
+<p>Från projektstammar till C++20. Laboratorieprogrammen är oberoende. Studioundersökningen kräver också den genererade KR översättningsenhet, Rust Biblioteket och SDL Bibliotek som Handbuch/illustrate.cpp. Den placeras i en tom testmapp med en kopia av Mods/Nachtschalter.epmod avrättad.</p>
+<pre><code class="language-powershell">foreach ($name in 'Kampfprobe','grosskampf','Kampfbalance') {
+    &amp; $cc -std=c++20 -Wall -Wextra -Werror -I. &quot;Labor/$name.cpp&quot; -o &quot;H:/$name.exe&quot;
+    if ($LASTEXITCODE) { throw $name }
+    &amp; &quot;H:/$name.exe&quot;
+    if ($LASTEXITCODE) { throw $name }
+}
+</code></pre>
+<ul>
+<li><strong>Grand Battle</strong> in i gross.hpp och achtkampf.hpp. 3.711 Inga felkontroller inklusive alla åtta regler, flera träffar, lag, kasta, långsam rörelse, energi, bots, skydd, gränser och korrigeringar. De valda är 30 aktiva steg låsa med en release även under låset, 7 ytterligare enheter per blockerad kontakt; och 1 Återhämtning per fri steg. Rörelse är fortfarande möjligt. Nära kasta upptar en tidigare fri kombination. Speciellt kostnad 50, Under den är fortfarande den normala beat. Detaljer och nätverksformat finns i <a href="Dokumentation-Grosskampf-Kampf.md.html">Grand Battle</a>.</li>
+<li><strong>Input</strong> in i steuergriffe.hpp, kampfpuffer.hpp, kampf.hpp, simulation.hpp och kontakte.hpp. 538 Tester utan fel. Separata mänskliga platser, klassisk och modern kontroll, trycka och hålla, landa, träffar, actionförändringar, buffertar 0, 1, 5 och 8. Omedelbart eller upp till och med n + N, sedan utgång. Rekryteringen 0 Låter den tidigare ingången genom. Att hålla handlingar är fortfarande oberoende. AI får inte en ny kö.</li>
+<li><strong>Display</strong> in i halle.hpp, kampfanzeige.hpp, achtkampf.hpp och tasten.hpp. sköldsegment, brytningsperiod, motsats, hopp, räddning och kontur i fallet med 1 till 12 Skyddssteg. F4, F5 och F6 i yrkesmenyn ändra buffertar, tips och utbildningsåterkoppling. F2 butiker. Testbilderna visar två, fyra och åtta platser, överlappande figurer, stor typsnitt, färgseendehjälp och minskad rörelse. Jämförelse av staterna före och efter att ha gjort framgångsrikt. I den engelska visuella inspektionen hittades två ordboksfel i lexikon.hpp korrigerad.</li>
+<li><strong>Lärande</strong> in i lehrgang.hpp, aufbaukurs.hpp, kursanzeige.hpp, kursprofil.hpp, kursprobe.hpp och test.hpp. Sann framgång och misslyckande för var och en av 24 Stationer, utrustningstilldelning, egen yrke, utbyte, rivning, urval, hoppa och ladda om kontrolleras. Den åttastegs första arbetsdagen håller sina framsteg. <a href="Dokumentation-Tutorial-Kampf.md.html">Förfarande och kriterier</a>.</li>
+<li><strong>Navigation</strong> in i navigator.hpp, navigationstest.hpp, schichtstart.hpp, spiel.hpp och zentrale.hpp. 300 mål i spelkatalogen och 55 Kontrollerade meny destinationer, tyska och engelska gränssnitt, på skärmen tangentbord, sökvarianter, tom hitlista, favorit migration, sortering, saknas mod och separata profiler. Standarden är fortfarande den tidigare posten. <a href="Dokumentation-Navigation-Kampf.md.html">Kontroller</a>.</li>
+<li><strong>Mod kompatibilitet</strong> in i Labor/StudioKampf.cpp. Nattbrytare läste in, Chaos Studio exporterade med två kapitel, kapitel, scen och passivitet jämfört efter import och båda paketen som hittades av skannern.</li>
+<li><strong>Balans</strong> in i kampf.hpp, kampftechnik.hpp och Labor/Kampfbalance.cpp. Lothars AI uppskattar hyllhastighet med samma faktor 0,84 Precis som projektilen. På avstånd 350 hits, i fallet med 351 och 360 Misslyckande. In 72 Riktad dueller 40 I stället istället 41 segrar. Ingen förändring i skador eller vikt. Den som <a href="Dokumentation-Kampfbalance.md.html">Utvärdering av de fem siffrorna</a> separerar dessa mätningar från den fulla matrisen som redan påbörjats före omvandlingen.</li>
+</ul>
+<h2>Lagring, nätverk och reproduktion</h2>
+<ul>
+<li>Kampfhilfe.txt, Kampftutorial.txt och Spielzentrale.txt Profilen och är i sicherung.hpp Tillämpad till den tidigare fillistan. Saknade data betyder buffertar 5, hjälper till, inmatning diagnos av, öppna övningar och klassisk start. Gamla favoriter bevaras som en källa till migration.</li>
+<li>Snapshot och projektet kopierar ingångsintentet med karaktären. netzrollback.hpp Förvänta dessa stater. Labor/Kampfprobe.cpp jämför explicita fält inklusive dolda tidsfrister efter snabb och därefter korrigerad ingång. Dubbelkorrigeringar avvisas. I den stora kampen innehåller backlogen också sköldlast, lås och släppa.</li>
+<li>netz.hpp, netzbild.hpp, netzlobby.hpp, netzliga.hpp, schnitt.hpp, Online/Serverkern.cpp och Online/Server.py. Endast spellinjen buffertar, i den nya nätverksoperationen enhetliga fem steg. Nya partners bekräftar förlängningen över Q0. Gamla partners får grundvy. En gammal värd är fortfarande ansvarig för sina tidigare regler. Utsikterna överför inte öppna ingångsavsikter. Gamla standardbilder laddas utan trötthetstidare, nya inkluderar timern som ett alternativ. Avstängningstillsatser avvisades, reproduktion testades med timer. Replay-bilder används för display och är inte återgångsminnestillstånd.</li>
+</ul>
+<h2>Acceptanstestning på Windows x64</h2>
+<table>
+<thead>
+<tr>
+<th>Testa testtest</th>
+<th>Förväntat resultat</th>
+<th>Resultat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bauen.ps1 -test med KR 4.3.2, C++20, Rust och SDL3</td>
+<td>Strikt undersökning och speltest</td>
+<td>965 OK, inget misstag. För arbetsprojektet genereras manualen separat. Utvecklarversionen stöder också -Python</td>
+</tr>
+<tr>
+<td>Netztest.ps1 -Exe med Windows-Build</td>
+<td>regelbunden spel, förändring, misslyckande och stor kamp</td>
+<td>Exit 0, 3 gäster, åskådare, språk, reservvärd, fyra och åtta platser, 24 åskådare, gå med i löpande spel och TCP-Cancel</td>
+</tr>
+<tr>
+<td>Online/Serverbau.py och Online/Servertest.py --kern med Windows-DLL och Linux-SO</td>
+<td>Identiska regler för spelet och back-counting</td>
+<td>Båda servrarna fanns, var och en 100 lägen och arenor, 1.163 Nätverksbilder, korrigering till 12 Steg, alla åtta varianter, TLS med 8 + 24 Föreningar</td>
+</tr>
+<tr>
+<td>Servertest.py Förutom --spiel och Windows-EXE</td>
+<td>Real kunder och TLS 1.3</td>
+<td>Exit 0, regelbunden och engagerad stor kamp med sista arenan och sista rollen</td>
+</tr>
+<tr>
+<td>Handbuch/Erstellen.ps1, manual.py och pruefen.py</td>
+<td>Fullkorsreferenser och siffror</td>
+<td>675 sidor, 4.573 interna länkar, 100 personalfiler; 300 registrera poster; och 76 Praktiska instruktioner. Einstieg.txt, kampf.txt, play.txt, illustrate.cpp, LÄS MER och F1/F8-Hinweise Uppdaterad</td>
+</tr>
+</tbody>
+</table>
+<p>Servern körs med hjälp av loopback med separata processer och tillfälliga certifikat. Programvaruinmatningar och kontrollerallokering testades. Operationen med fysiska kontrollanter, ett auditivt test på headsetet och en Internet-del via oberoende datorer är fortfarande öppen. Kompatibilitetskontroller täckte gamla format och anslutningar med och utan förlängning. En hel spelkväll med historiska kunder genomfördes inte. Det fanns ingen fyra timmars körning och ingen ny fullmatris efter korrigeringen.</p>
+</article>
+<a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a></main></body></html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja-JP" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>互換性とフィールドテスト · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ja-JP">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ja-JP#d4">← 開発者ガイド</a><a href="../../index.html?lang=ja-JP">ゲームガイド</a></nav>
+<select id="lang" aria-label="言語"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" selected>日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>日本語 · 機械翻訳 · <a href="../KRVN-docs-Kompatibilitaet.md.html" lang="de">Deutsch</a></small><article><h1>互換性とフィールドテスト</h1>
+<table>
+<thead>
+<tr>
+<th>社会招聘</th>
+<th>スタンド</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows x64</td>
+<td>KR-Broker, 、ヘッドレス クライアント、ゲームおよび取付けはローカルでテストしました</td>
+</tr>
+<tr>
+<td>Linux x64</td>
+<td>KR-Broker ヘッドレスクライアントは、WSL の Ubuntu で ELF としてテスト</td>
+</tr>
+<tr>
+<td>UDP 施錠なし</td>
+<td>自動はのために選びますあります TCP. ゲームは内部に言語を送信します TLS 招聘人数</td>
+</tr>
+<tr>
+<td>おすすめ Relay</td>
+<td>直接候補リリースはありません。 UDP-Relay または TCP</td>
+</tr>
+<tr>
+<td>LAN, EPOST14 とりあえず Python-Relay</td>
+<td>古いパスを分離します。 受入なし KRVN LAN検索チケット</td>
+</tr>
+<tr>
+<td>完全な信頼データのない EPOSTV1</td>
+<td>アクセスなし</td>
+</tr>
+<tr>
+<td>パブリック Broker と2つの接続</td>
+<td>ペンディング</td>
+</tr>
+</tbody>
+</table>
+<p>のために W01 許可され、アクセス可能 Broker 証明書でサービスを開始してください。 ホストとゲストは、実際に異なる接続を使用する必要があります。 第一デバイス上のゲームソースでは、次のコマンドを実行します。 2番目のデバイスでホストの代わりにゲストを指定します。 免責事項 DNS たとえば名前を置換します。</p>
+<pre><code class="language-powershell">./krvn_adapter/Feldversuch.ps1 -Game ./EPostChaos.exe -Role Host -Broker broker.example.org:47935 -Mode auto
+</code></pre>
+<p>一度だけ Relay リリースを2倍にしました。 について TCP-参照モードtcp。 確認されたアクセスの期間 Enter ロビーまで、ゲストごとに実際のパス、ゲームの進行、最終ステータスと両側のドキュメントのヘッドセットの可聴性を確認します。 試験機器でWLANを離れ、有効な招待状で再入力を確認してください。 外国ネットワークの迷惑を起こさない シミュレーションとローカルデータ転送は、この証拠を置き換えません。</p>
+</article>
+<a href="../../developer.html?lang=ja-JP#d4">← 開発者ガイド</a></main></body></html>

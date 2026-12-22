@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en-GB" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.0.0 · Local acceptance tests · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=en-GB">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=en-GB#d4">← Developer guide</a><a href="../../index.html?lang=en-GB">Game guide</a></nav>
+<select id="lang" aria-label="Language"><option value="de-DE" >Deutsch</option><option value="en-GB" selected>English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>English (UK) · Machine translation · <a href="../Dokumentation-Abnahme100.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.0.0 · Local acceptance tests</h1>
+<p><strong>19. December 2026 · Windows x64 · KR Compiler IDE 4.3.2</strong></p>
+<p>The package under review is called <code>EPostChaos-1.0.0-Windows-x64.zip</code> and contains 17 files. The SHA-256-value of the ZIP is <code>f3a4f50b0415c975a581545065798f076abf469f1c8d85af5e650a9e63a34321</code>. The EXE has the machine type AMD64 and the SHA-256-value <code>3b905aab533469ba63b870e9d594f082f7d5cdac68dd4c2d37d571411f929291</code>.</p>
+<p>Unpack the archive completely. Start <code>EPostChaos.exe</code> and choose <strong>Quick play → Enter</strong> for the first round. Alternatively, copies the contained script <code>Installieren.ps1</code> the files under the local user profile and creates a link. For the test, the installation target was redirected and the link was omitted. No existing user profile was used for the tests.</p>
+<h2>Tests</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KR-Build</td>
+<td>Windows-Build and strict C++20-Test with <code>-Wall -Wextra -Werror</code> Contained</td>
+</tr>
+<tr>
+<td>Product and package</td>
+<td>354 Successful tests in the build and the same 354 again from the unpacked ZIP. Start with reduced search path, main menu, fight, break, return and finish successfully. SDL and initialized SAPI. All 17 Files byte-like.</td>
+</tr>
+<tr>
+<td>Game centre</td>
+<td>Independently produced traces of laboratory and unpacked game conform</td>
+</tr>
+<tr>
+<td>Campaign and modes</td>
+<td>118 Full Games and 195 UI tests. All 19 Modes per F6, 10 chapters, Ralf Epilogue, 30 waves and tournaments with 4, 8, 16 and 32 Participants.</td>
+</tr>
+<tr>
+<td>Figures</td>
+<td>331 Combat tests; 205 shift tests; and 421 Editorial checks. All 168 Presentations of the 21 Roles with eight variants each were different in the pixel comparison.</td>
+</tr>
+<tr>
+<td>Game world</td>
+<td>All 570 Combinations of 19 arenas; and 30 Events. 305.612 simulation calls. Among other things, selection, positions, stress and projectile boundaries were examined.</td>
+</tr>
+<tr>
+<td>Roles and locations</td>
+<td>7.980 Duels of 210 pairs, both orders of place and 19 Arenas. 7.980 Repeats with byteidentical result files including the status test values. No time limit reached.</td>
+</tr>
+<tr>
+<td>Profiles and Studio</td>
+<td>82 tests including image storage. Import of one of the 0.9.0-Test program generated file, backup, profile separation, arena import, corrupted data, 900 Replay images, Ultrabreit in 2560 × 1080 and audio output in the virtual stream for all ten titles.</td>
+</tr>
+<tr>
+<td>Video</td>
+<td>Eight seconds of AVI without sound. FF sample recognized 240 Images with 640 × 360 pixels. FFmpeg decoded the full stream error-free.</td>
+</tr>
+<tr>
+<td>Manual</td>
+<td>51 Pages, internal navigation, new images from the game. The creation did not report any text overflows.</td>
+</tr>
+</tbody>
+</table>
+<p>During the integration, the mouse click on Ralf&#x27;s displaced portrait, the warning of TATARUS, the figure can be corrected after a fall in the layer roulette and the test initialization of the LAN display. The associated tests were repeated.</p>
+<h2>Balance</h2>
+<p>In a separate <a href="Dokumentation-Figuren100.md.html">Balance test</a> ended 47.400 Duels within the time limit. In the 17.640 Duels with the entire squad were the winning shares per role between 42,02 and 56,31 Percentage Ralf Winner exactly 50 Percentage This run used the six classical arenas. The later extended range scaling is limited to the sandbox.</p>
+<p>In direct comparison over seven stages won Rita 1.772 of 3.360 lots; Torsten 1.585. Three ended in a tie. The smaller comparisons at the professional level revealed 114 and 116 Victories for Rita each of 240 Duels. From the measurements, no equality can be derived at any level or for human players.</p>
+<h2>Image output at 60 Hz</h2>
+<p>Two runs each with 2.160 Pictures, four figures, voice load and replay. VSync remained active until the last picture. The active time begins after the scheduled waiting phase and includes input, simulation, display and waiting time in SDL_RenderPresent. The interval between two returns also includes the planned waiting phase.</p>
+<table>
+<thead>
+<tr>
+<th>Measurement</th>
+<th style="text-align:right">Runway 1</th>
+<th style="text-align:right">Runway 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Active time, median</td>
+<td style="text-align:right">9,00 ms</td>
+<td style="text-align:right">8,99 ms</td>
+</tr>
+<tr>
+<td>Active time, 99. Percentile</td>
+<td style="text-align:right">9,64 ms</td>
+<td style="text-align:right">9,37 ms</td>
+</tr>
+<tr>
+<td>Active time, maximum</td>
+<td style="text-align:right">19,22 ms</td>
+<td style="text-align:right">10,82 ms</td>
+</tr>
+<tr>
+<td>Active time over 16,67 ms</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Output distance, median</td>
+<td style="text-align:right">16,66 ms</td>
+<td style="text-align:right">16,66 ms</td>
+</tr>
+<tr>
+<td>output distance, 99. Percentile</td>
+<td style="text-align:right">17,28 ms</td>
+<td style="text-align:right">17,02 ms</td>
+</tr>
+<tr>
+<td>Output distance, maximum</td>
+<td style="text-align:right">26,89 ms</td>
+<td style="text-align:right">18,51 ms</td>
+</tr>
+<tr>
+<td>Returns per second</td>
+<td style="text-align:right">60,003</td>
+<td style="text-align:right">60,015</td>
+</tr>
+</tbody>
+</table>
+<p>It is 99. Percentile of active time is below in both runs 16,67 ms. A continuous upper limit of 16,67 ms for each individual image is not occupied.</p>
+<h2>Network</h2>
+<p>Separate Windows Processes on the same PC checked the local connection, three guests, voice output without their own echo, two viewers, all 19 Modes, LAN display by UDP, voting, blocking, AI replacement and reconnection in the same place. About the separately launched private Relay came 240 Complete TLS-Answers.</p>
+<p>The following five local trials each included 120 Answers without and 120 with synthetic voice load. The table shows the time from sending the input to receiving the associated state. In the protocols, no lost audio block was counted.</p>
+<table>
+<thead>
+<tr>
+<th>Total additional maturity</th>
+<th style="text-align:right">Median without language</th>
+<th style="text-align:right">Median with Language</th>
+<th style="text-align:right">95. Percentile with Language</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 ms</td>
+<td style="text-align:right">1,54 ms</td>
+<td style="text-align:right">1,43 ms</td>
+<td style="text-align:right">2,93 ms</td>
+</tr>
+<tr>
+<td>40 ms</td>
+<td style="text-align:right">42,96 ms</td>
+<td style="text-align:right">48,23 ms</td>
+<td style="text-align:right">53,78 ms</td>
+</tr>
+<tr>
+<td>80 ms</td>
+<td style="text-align:right">82,90 ms</td>
+<td style="text-align:right">92,54 ms</td>
+<td style="text-align:right">101,49 ms</td>
+</tr>
+<tr>
+<td>150 ms</td>
+<td style="text-align:right">152,98 ms</td>
+<td style="text-align:right">153,41 ms</td>
+<td style="text-align:right">166,14 ms</td>
+</tr>
+<tr>
+<td>80 ms with fluctuations</td>
+<td style="text-align:right">95,02 ms</td>
+<td style="text-align:right">100,07 ms</td>
+<td style="text-align:right">114,88 ms</td>
+</tr>
+</tbody>
+</table>
+<h2>Limits and repetition</h2>
+<p>The tests were carried out with isolated directories and several separate test calls. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme100.ps1">Labor/Abnahme100.ps1</a> Collects the most important steps for future repetitions. The two historical 13.200 series and the external video decoder are additional one-on-one exams. The call was not re-run as a whole.</p>
+<p>A four-hour test was excluded. Not tested were physical headsets and controllers, gaming feel with human groups, separate PCs, public Internet and real 75-, 120- or 144-Hz monitors. The update button opens the GitHub-Releases in the browser. The Private Relay Needs its own server. No public service was provided.</p>
+</article>
+<a href="../../developer.html?lang=en-GB#d4">← Developer guide</a></main></body></html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-US" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KRVN 2.0 · UDP-paths · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=en-US">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=en-US#d4">← Developer guide</a><a href="../../index.html?lang=en-US">Game guide</a></nav>
+<select id="lang" aria-label="Language"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" selected>English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>English (US) · Machine translation · <a href="../KRVN-docs-UDP.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · UDP-paths</h1>
+<h2>Dedication and trust</h2>
+<p>The control link shall be TLS awards three independents per pair and trial 32-Byte keys. The Broker I know all three. Only one participant receives his individual broker secret. Both are given the common direct key. After each change, new keys must be issued. A key must never be used for a second session. The UDP-Housing protects against outside third parties. For end-to-end protection against Broker the application must have its own authenticated channel such as the pinned gameTLS use.</p>
+<p>Tested with Go 1.27.0 on Windows amd64. The installed Go-Standard library (BSD-)3-Clause offers with crypto/tls they are TLS-layer for QUIC, but not a full QUIC transport. In the tested module cache, no quic-go was available. This implementation uses only standard libraries, without a new VPN service, drivers or package download. It is its own data protocol, without QUIC or STUN-Compatibility claim.</p>
+<h2>Building and binding</h2>
+<p>All packages use maximum 1.200 Bytes UDP- payload including 53 Byte protocol effort. IP- and UDP-Headers are added. The border does not guarantee freedom of fragmentation. It is UDP-The broker&#x27;s goal comes from TLS- Control channel. Each pair will only have one UDP-Socket used per page for registration, verification and sending. DNS and identification of the IP family are before the decision time.</p>
+<p>The HKDF-SHA-256 Derivation uses empty salt, the respective session key and the UTF-8- Text krvn/udp/v1/ followed by up or down for the broker link and host or guest for the direct send direction. The first 32 The byte yields the AES-256 Keys, the next 16 Byte the public assignment identifier. Standard GCM with random 96-Bit-Nonce (cipher).NewGCMWithRandomNonce) protects every package. The output ends at the latest after each key 2^31 Packages. A new pair needs new keys.</p>
+<table>
+<thead>
+<tr>
+<th>Position</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–15</td>
+<td>Session and direction identifier</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Message type</td>
+</tr>
+<tr>
+<td>17–24</td>
+<td>Big-endian counters 1, by direction and type</td>
+</tr>
+<tr>
+<td>25–36</td>
+<td>Random nonce</td>
+</tr>
+<tr>
+<td>37 to 16 Byte before end</td>
+<td>Encrypted useful data</td>
+</tr>
+<tr>
+<td>Latest 16 Bytes</td>
+<td>GCM-Day</td>
+</tr>
+</tbody>
+</table>
+<p>Bytes 0–24 are additional authenticated data. Only after valid day does the recipient update the 512 Package-wide repeat windows per direction, session and type. TCP-Framing does not occur in these packages. Each of the following UDP-Datagram contains exactly one frame.</p>
+<table>
+<thead>
+<tr>
+<th>Type of type</th>
+<th>Useful data and impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 HELLO</td>
+<td>1.147 Byte filling. The Broker remembers the source address observed after successful authentication.</td>
+</tr>
+<tr>
+<td>2 CHALLENGE, 3 PROOF</td>
+<td>32 random byte as a protected query and answer via the same address.</td>
+</tr>
+<tr>
+<td>4 READY</td>
+<td>Only after confirmation of both addresses. Empty if only Relay, otherwise allowed candidate in the binary format of netip.AddrPort (IP followed by Little-Endian-Port).</td>
+</tr>
+<tr>
+<td>5/6 RELAY PROBE/OK, 7/8 DIRECT PROBE/OK</td>
+<td>1.147 Byte with big-endian nanoseconds since local test start and filling. The counterpart sends the value back.</td>
+</tr>
+<tr>
+<td>9 SEGMENT</td>
+<td>8 Byte Segment Index, Big Endian 0, followed by 1–1.139 data bytes.</td>
+</tr>
+<tr>
+<td>10 RECEIPT</td>
+<td>Confirmed segment index and next reading position as two big-endian64-bit values.</td>
+</tr>
+<tr>
+<td>11 MESSAGE</td>
+<td>Up to 1.147 Byte independent, unreliable message.</td>
+</tr>
+<tr>
+<td>12/13 PING/PONG</td>
+<td>8 Byte to preserve the connection.</td>
+</tr>
+<tr>
+<td>14/15 FINISH/FINISHED</td>
+<td>Index behind the last segment as 64-Bit-Big-Endian value.</td>
+</tr>
+</tbody>
+</table>
+<p>If only Relay there is Broker no address to the partner and the client does not evaluate a candidate. The Broker accepts as the target only the registered counterpart. In case of <a href="KRVN-docs-Verzeichnis.md.html">Amendment of the UDP-Assignment</a> A new authenticated challenge confirms the source port. When the control channel is lost, a new connection setup is necessary. The Relay Process limited to 1.024 Pairs and per second 30.000 Packages or 21 MB per transmitter and 250.000 FIG. 175 Total MB. The restrictions on the uptake of the control layer apply additionally.</p>
+<h2>Connection behaviour</h2>
+<p>The handshake tries for maximum 1.870 ms at intervals of 100 ms the selected path. Not more than 20 Direct checks per page are allowed. The automatic mode checks the parallel Relay-Street. A confirmed direct path has priority. If the confirmation is not successful Relay-Test UDP-Relay elected. The control layer balances both voices and can be used in automatic mode if it fails TCP use. The 1.200 Byte check detects many MTU problems but does not detect an exact path MTU. In the event of a fault in ongoing transmission, a new connection setup is necessary. There is no transparent switching or ongoing cost optimization between paths.</p>
+<p>A segment index denotes a constant sequence of bytes. Its length is the authenticated datagram length minus head sizes. Repeats use the same index and fresh package numbers. The queue shall contain up to 256 Segments per direction. Only a complete prefix is delivered. Segments outside the receiving window do not receive confirmation. They are retransmitted when there is no space. The transmitter blocks when the window is exhausted until the confirmation or deadline. The index ends before 2^60. The separate datagram queue discards 32 waiting messages further inputs.</p>
+<p>Overload control shall start at 16 It only grows exponentially, additively after the first timeout. In the event of loss, the window is conspicuous at most once per loss interval 80 Percent, at least six segments. The transmitter limits the output to 24 segments per pass with RTT-dependent transmission clock. The RTT estimate uses only segments that are not re-sent. The filter weights new RTT values with 1/8 and absolute deviations with 1/4. The timer uses RTT plus five deviations, limited to 45 ms to 2 s. After 20 s without confirmation for waiting segments, or 40 s without receiving breaks off the connection. After 15 s transmission pause, a keepalive is sent.</p>
+<p>CloseWrite waits for all segment confirmations and a confirmed end. A writing deadline limits this waiting. Close terminates the connection immediately and may discard pending data. A receiving EOF requires that the entire announced prefix has been read. An incompletely received end leads to the timeout instead of a pretend successful EOF.</p>
+<h2>Local tests</h2>
+<p>In the package directory with isolated Go- and temp directories.</p>
+<pre><code class="language-powershell">go test -timeout 8m -parallel 4 -json -count=1 ./udp
+go test -timeout 80s -count=1 -json -run 'TestD01|TestT03Blackhole' ./transport
+</code></pre>
+<p>The UDP Test uses real loopback sockets and checks both directions with byte-accurate comparison. The test program simulates the transmission before the respective outgoing client socket with 10 Mbit/s, 40 ms mean one-way deceleration and ±15 ms jitter. 3 Percent of packages fail, in 1 percent is sent a copy and 2 Percentage received 30 ms additional delay. Seeds 4, 42 and 2026 apply to the first direction, seed plus one for the opposite direction. Using the stress test 10 Percent failure and interrupts seconds 1 to 4. Operating system scheduling and the actual number of packages affect the runtime. This is a test within a process. The data protection check captures direct packets at the transmission limit and candidate bytes of the decrypted READY-News. It does not replace a complete analysis of embedded game news, nor an attempt over two Internet connections.</p>
+</article>
+<a href="../../developer.html?lang=en-US#d4">← Developer guide</a></main></body></html>

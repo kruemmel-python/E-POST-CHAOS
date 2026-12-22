@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko-KR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KRVN 2.0 · 객실 및 매치메이킹 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ko-KR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ko-KR#d4">← 개발자 안내서</a><a href="../../index.html?lang=ko-KR">게임 가이드</a></nav>
+<select id="lang" aria-label="언어"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" selected>한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>한국어 · 기계 번역 · <a href="../KRVN-docs-Transport.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · 객실 및 매치메이킹</h1>
+<h2>신뢰 한계</h2>
+<p>초대는 접근의 증거입니다. 신뢰할 수 있는 채널을 통해만 공유하세요. 그(것)들을 알고 있는 사람은 추가 암호가 설치되지 않는 경우에 방의 만료 또는 결산까지 가입할 수 있습니다. 방을 다시 놓는 것은 새로운 비밀을 호스트합니다. 재조합을 포함한 각 가입은 새로운 피어 ID와 신선한 운송 비밀을 얻습니다. 짧은 식별자는 혼자 가입 할 수 없습니다.</p>
+<p>연산자는 자신 / herself를 인증 TLS 1.3, 더 적당한 DNS- 또는 IP 정체성 및 유효한 증명서 사슬. 명시된 CA 파일 없이, 운영 체제 루트가 적용된다. CA 파일과 함께, 그 안에는 신뢰의 공개 앵커 만 적용. 파일은 개인 키를 포함하지 않습니다. 초대에서 외국의 신뢰 앵커를 받지 마십시오. 운영자는 소스 주소, 응용 식별자, 가입 시간, 트래픽 볼륨, 공간 비밀 및 로그인 할 때 옵션 암호를 참조하십시오. 키 출력 UDP 연산자를 통해 수행된다. 그리고 외부도 TCP/TLS-Verbindungen 종료합니다. 따라서, 기밀 신청 교통은 독립적인 내부 보호 의정서를 요구합니다. 이 응용 프로그램은 독립적으로 수신 된 초대의 호스트 정체성을 확인합니다. 브로커가 제공하는 정보로 교체 할 수 없습니다.</p>
+<p>호스트는 피어 1. 다른 ID는 방 당 monotone입니다 2 더 이상 4294967295 수상 경력 No 피어는 payload 데이터 또는 무료 소켓 매개 변수를 통해 대상을 결정합니다. 의 의 의 의 Broker 확인된 회원과 같은 방의 호스트 사이에만 별을 허용한다. spectators와 같은 역할을 수행하면 자신의 채널 내에서 응용 프로그램을 확인합니다.</p>
+<h2>의논하기</h2>
+<p>의논하기 <code>KRVN1.</code>, RFC에 따라, 그 후에 unpadded Base64url 4648, 결합된 더 많은 것 보다는 1536 ASCII 바이트. 팟캐스트 UTF-8-JSON-텍스트는 구조의 필드를 정확히 가지고 있습니다 <code>Invitation</code> 다음 순서에서, 필드 사이에 공간없이. 참고 기호화는 Go encoding/json.Marshal. 다시 인코딩 할 때 편차, 추가 필드, 중복 키, 잘못된 유형과 알 수없는 버전은 거부됩니다.</p>
+<table>
+<thead>
+<tr>
+<th>의 특징</th>
+<th>의 의</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Broker</td>
+<td>DNS 이름, canonical IPv4 또는 IPv6 덩굴과 소수의 광장 브래킷 TCP- 포트 1 으로 65535</td>
+</tr>
+<tr>
+<td>UDP포트</td>
+<td>UDP- 같은 호스트의 포트, 1 으로 65535</td>
+</tr>
+<tr>
+<td>앱, 핀</td>
+<td>ASCII 편지, 수염, 점, underscore 또는 hyphen, 각각; 1 으로 64 FIG. 128 이름 * 응용 프로그램은 정의하고 콘크리트 핀 형식을 확인합니다</td>
+</tr>
+<tr>
+<td>의 특징</td>
+<td>5 임의 바이트 Base32 패딩 없이 2 Base32 SHA-의 로그인256-8자 중의 체크섬. 콜리스션은 계속됩니다 Broker 의제</td>
+</tr>
+<tr>
+<td>의논하기</td>
+<td>32 암호화된 임의 바이트로 43 padding 없이 Base64url 기호</td>
+</tr>
+<tr>
+<td>의 특징</td>
+<td>UTC 유닉스 시간 전체 초, 최대 24 영업시간 클라이언트는 상한을 검사할 때 1 분 지도를 얻</td>
+</tr>
+<tr>
+<td>RelayOnly</td>
+<td>Boolean 공간 지침. 게스트는 현지에서 추가적으로 활성화 할 수 있습니다</td>
+</tr>
+</tbody>
+</table>
+<p>개인 모드 1.0 짧은 코드는 단지 별명으로. metadata로 설정하기 <a href="KRVN-docs-Verzeichnis.md.html">버전의 객실 2.0</a> 구성과 함께 짧은 코드입니다 Broker 그리고, 적용 가능한 경우, 비밀번호, 접속 증명. 비밀번호는 초대의 일부가 없습니다. 파싱 후, 응용 프로그램은 연산자를 스스로 확인하고 연결 설정하기 전에 확인해야합니다. <code>Open</code> 가입을 위한 표현식 위임입니다. <code>Parse</code> 소켓을 열지 마십시오.</p>
+<h2>TLS- 제어 프로토콜</h2>
+<p>모든 메시지는 octets로 시작합니다 <code>4b 52 01 00</code> 의 의 의 KR, 버전 1 NULL byte를 호출합니다. 그대는 죄가 없는 16- 네트워크 바이트 순서 및 정확한에 있는 비트 길이 분야 1 으로 4096 으로 UTF-8-JSON. 길이는 메시지 몸만 계산합니다. 탈선의 경우, 채널은 종료됩니다. 버전은 하부를 통해 독점적으로 허용됩니다. 의 의 의 의 JSON-몸은 초대에 canonical입니다. 순서와 유형은 또한 사용되지 않는 분야에 적용합니다 송신기는 공백 문자열, 0 또는 0으로 사용합니다. 잘못된 쓰기.</p>
+<pre><code class="language-json">{&quot;Type&quot;:&quot;ping&quot;,&quot;App&quot;:&quot;&quot;,&quot;Mode&quot;:&quot;&quot;,&quot;Policy&quot;:false,&quot;Code&quot;:&quot;&quot;,&quot;Token&quot;:&quot;&quot;,&quot;Password&quot;:&quot;&quot;,&quot;Limit&quot;:0,&quot;Peer&quot;:0,&quot;Session&quot;:&quot;&quot;,&quot;Expiry&quot;:0}
+</code></pre>
+<p>유형, 앱, 모드, 코드, 토큰, 비밀번호 및 세션은 문자열이며, 정책은 Boolean입니다. Limit은 공간 생성에서 정수입니다 2 으로 32. Peer는 signless입니다 32-비트 번호. 만기일부 64-비트 번호. 연결 및 등록에서 독점적으로 롤스.</p>
+<ol>
+<li>첫 번째 메시지는 <code>create</code>, <code>join</code> 또는 <code>data</code> ... 첫 번째 두는 App, 모드, 정책, 암호 및 제한이라고합니다. 코드와 토큰을 호출합니다. 점유된 역할은 일반적인 자물쇠의 밑에 입력됩니다. 의 의 의 의 Broker 이름 * <code>ready</code> Peer, Code, Token 및 만기 또는 가입 거부 <code>full</code>, <code>denied</code>, <code>path</code> 또는 <code>busy</code>.</li>
+<li>두 모드 사이의 컷은 각 게스트를 결정합니다. <code>tcp</code> 의제한 TCP, <code>relay</code> UDP-Relay, <code>direct</code> 의 특징UDP 의 의 <code>auto</code> 잎은 유효한 선택을 엽니다. 강제 모드는 거부됩니다. 한 페이지만 Relay 그런 다음, 직접 트래픽은 이전 호출됩니다 UDP 등록금 제외</li>
+<li><code>offer</code> 게스트 ID, 협상 UDP-mode, 정책, 신선한 일반 256-Bit 쌍 키 토큰과 별도 256- 세션의 페이지당 비트 비밀. 주소 및 포트는 초대에서 있습니다. 통제 채널을 통해 다른 참가자의 주소를받지 않습니다. 양쪽 모두에 시도를보고 <code>vote</code> 게스트 ID 및 결정 모드로. 소스는 다음과 같습니다 TLS- 채널. 상호적인 결과까지 UDP 데이터는 응용 프로그램에 차단. <code>commit</code> 관절을 확인한 경로 잠금 해제. 의 의 의 의 UDP-통제 트래픽을 포함한 투표를 기다리는 것은 별도의 마감일이 있습니다. 두 번째는 6 초입니다.</li>
+<li>의 경우 TCP 또는 자동 실패 UDP-선택 상 <code>link</code> 두 가지 유형의 한 256- 토큰의 비트 티켓, 채널 및 파트너 당 각각 하나. 각 페이지는 다른 체크를 엽니다 TLS-연결과 동일 Broker 은밀한 <code>data</code> 티켓으로. 할당은 원자로를 소모한다. 두 응용 프로그램 후에 Broker 각 자료 수로에 1 <code>ok</code>- 프레임. 비변이 편향성 바이트 스트림은 그 다음 시작한다. 연결이 잃을 때, 두 방향 모두 종료됩니다. TCP 별도의 datagram 채널을 제공하지 않습니다.</li>
+<li>클라이언트는 모두 보냅니다 15 의논문 <code>ping</code>, 즉 Broker 이름 * <code>pong</code>. 불완전한 한계는 입니다 45 초. <code>drop</code> 게스트를 분리, 호스트 또는 게스트는 스스로가 트리거 할 수 있습니다. <code>leave</code>, 채널 끝 또는 만료는 회원을 제거합니다. 호스트 수신 <code>left</code> 게스트 ID로. 호스트 손실은 방을 종료합니다. 새로운 가입시, 응용 프로그램은 전체 인증 및 동기화 프로세스로 다시 시작합니다. 소매 모양 TLS- 현재는 재전송되지 않습니다.</li>
+</ol>
+<h2>의 의 의</h2>
+<p>1개 이상 과정 256 객실 및 1024 TCP- 연결. 소스 IP 당 128 연결 열기. 1초의 창 제한 연결 가정을 고정 512 글로벌 및 128 IP 당, 등록 48 IP 및 제어 메시지에 대한 100 회원당 제어 채널 128 아웃고딩 메시지 채널을 사용할 수 있습니다. 고객들이 가장 잘 파악 128 전 행사. 과부하가 영향을받는 과정의 거부 또는 종료에 이르는. Handshake 및 등록은 8 초에 제한됩니다. 쌍은 10 초 안에 자료 수로 둘 다 요구합니다.</p>
+<p>TCP- 버켓은 각 방향이 있습니다 32 KiB. 10초 후에 만료된 액세스를 작성합니다. 각 방향은 1 초 창에 의해 최대 확장될지도 모릅니다 16 MiB ... 소스 IP 및 공간 당 상한 제한은 각각 128 MiB, 글로벌 512 MiB. 예산이 소진되면 영향을받는 커플은 최대 1 32-KiB 버퍼를 다음 공유 릴리스에 각 방향을 읽으십시오. 10 초 동안 왼쪽이면 연결이 차단됩니다. 이 보호 한계는 데이터 속도의 보증이 아닙니다.</p>
+<p>비밀번호는 더 이상 없습니다 128 UTF-8- 긴 바이트. 의 의 의 의 Broker 주요 기억에만 붙은 시험 값은 신선한 32- 소금에 절인다. 프로필 v1은 PBKDF2-HMAC-SHA를 사용합니다256 으로 600000 의욕과 32 결과에. 두 가지 계산은 동시에 실행됩니다. 으로 16 더 많은 테스트는 최대 4 초 동안 진행할 수 있습니다. 과부하 시, Busy가 다음과 같이 합니다. 클라이언트 프로토콜에 수출 가능한 암호 확인 값이 없습니다.</p>
+<h2>관련 상품</h2>
+<p>모듈 루트에서 Go 1.26 또는 새로운 표준 라이브러리를 시작합니다. 테스트는 영구적인 시스템 입력 없이 임시 인증서를 생성합니다.</p>
+<pre><code class="language-powershell">go test ./transport -run 'Test(P01|P02|T01TCP|L02)$' -count=1 -json
+powershell -NoProfile -File scripts/L01.ps1
+</code></pre>
+<p>L01 첫 번째 시작 100 의 의 의 TCP 브로커 사이클. 그 후, 4명의 손님은 호스트에 새로운 것을 통해 연결 Broker 5분간 교환 250 각 경우에 있는 ms 1024 방향 당 바이트. 각 응답은 바이트 바이트 현명한 비교됩니다. 배럴은 동일하게 사용합니다 Go- 분리된 연결 및 실제 루프백 소켓을 처리하십시오. 프로세스의 메모리 및 핸들 닫기 Broker, 시험 프로그램 및 클라이언트. 은 Windows-Script는 모든 로컬에 캡처합니다 IPv4-Loopback의TIME_WAIT-컴퓨터의 항목. 외국 프로세스는이 숫자에 영향을 미칠 수 있습니다. 개방형 핸들의 수에 대응하지 않습니다. 부하 측정 없이 단축된 순수한 통합을 위해, 정상은 시험 없이 갑니다 KRVN_L01 ...</p>
+</article>
+<a href="../../developer.html?lang=ko-KR#d4">← 개발자 안내서</a></main></body></html>

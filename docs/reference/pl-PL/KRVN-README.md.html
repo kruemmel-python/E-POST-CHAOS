@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pl-PL" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KR Virtual Network 2.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=pl-PL">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=pl-PL#d4">← Poradnik programisty</a><a href="../../index.html?lang=pl-PL">Instrukcja gry</a></nav>
+<select id="lang" aria-label="Język"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" selected>Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Polski · Tłumaczenie maszynowe · <a href="../KRVN-README.md.html" lang="de">Deutsch</a></small><article><h1>KR Virtual Network 2.0</h1>
+<p>KRVN łączy aplikacje poprzez połączenia wychodzące z samoobsługą Broker. Wersja 2.0 uzupełnia prywatne zaproszenie z <a href="KRVN-docs-Verzeichnis.md.html">Przestrzenie publiczne, kod krótki i zmiana hosta</a>. Peer peer 1 jest gospodarzem. Pozostałe identyfikatory są ważne w obecnym pomieszczeniu. Nikt nie zostanie stworzony Windows- adapter sieciowy lub trasy.</p>
+<h2>Budownictwo niezależne</h2>
+<p>Pod warunkiem, że  PowerShell 7, kompletny Windows- wydanie KR 4.3.2 w tym  Rust- i Zig - Łańcuch narzędzi, jak również Go 1.27. Badania przeprowadza się oprócz  Python 3, OpenSSL oraz Linux- Uruchomienie Ubuntu x64. Nie będzie Go- Moduły stron trzecich pobrane.</p>
+<pre><code class="language-powershell">$KR = 'H:/KR-Compiler/release-stage-v4.3.2/KR-Compiler-Windows-x64-v4.3.2'
+./scripts/Build.ps1 -KR $KR -Out H:/KRVN_Work/Windows
+./scripts/Build.ps1 -KR $KR -Out H:/KRVN_Work/Ubuntu -Linux
+python tests/abi.py H:/KRVN_Work/Windows/KRVN.dll
+python tests/smoke.py H:/KRVN_Work/Windows
+go test -count=1 -parallel 4 -timeout 8m ./udp ./transport
+</code></pre>
+<p>Build tworzy dwa oddzielne KR- Projekty z brokera i przykłady w katalogu roboczym selekcjonowane z - Praca. Wnioski main.kr.in Są tam jako main.kr zapewnione. Więc rekursywny KR- Wyszukiwarka źródeł w grze rodzica nie ma dalszych punktów wejścia. W KR-CLI Wyprodukowany C++20 z Rust- Badanie graniczne i rodzime Python- Polityka AOT. Baza brokerska i klient sieci są Go Biblioteki w tym samym procesie. Windows wymaga odpowiedniego DLL obok EXE. Włączone Linux Pliki. Tak więc pliki należą do plików wykonywalnych. Po rozpakowaniu, w razie potrzeby chmod + x KrvnBroker KrvnExample Wykonać.</p>
+<h2>Szybkie badanie</h2>
+<p>Im KRVN- Folder źródłowy pod Linux <code>sh scripts/Linux.sh /pfad/zum/bin --selftest</code> Wykonać. Egzamin rozpoczyna prawdziwe procesy z lokalnym tymczasowym certyfikatem. Host i gość transmisja na ścieżkę 16 MiB w obu kierunkach. Zaproszenie jest przekazywane przez anonimowe linie procesowe. Test nie wymaga zewnętrznych usług.</p>
+<p>Rozpoczyna się ręcznie <code>KrvnExample host broker.example.org:47935 - tcp</code> gospodarzem. Raz na konsoli wydał prywatne zaproszenie. Kolej <code>KrvnExample guest broker.example.org:47935 - tcp</code> przekazać zaproszenie za pomocą standardowego wejścia. Zamień nazwę przykładu na własną Broker. Zamiast tego - jest możliwa kotwica zaufania PEM. Przykład sprawdza tylko bajty testowe i nie posiada niezależnej tożsamości aplikacji. Podziel się zaproszeniami przez zaufany kanał.</p>
+<ul>
+<li><a href="KRVN-docs-Broker.md.html">Działanie i certyfikaty</a></li>
+<li><a href="KRVN-docs-Transport.md.html">Protokół kosmiczny i ograniczenia bezpieczeństwa</a></li>
+<li><a href="KRVN-docs-UDP.md.html">Bezpośrednie UDP- połączeń i Relay</a></li>
+<li><a href="KRVN-docs-API.md.html">C - ABI i integracja</a></li>
+<li><a href="KRVN-docs-Bestand.md.html">Punkt wyjścia pierwszego projektu testowego</a></li>
+</ul>
+<p>Obecny dowód dotyczy lokalnego środowiska testowego. Nie ma wcześniej ustalonych usług publicznych ani nie ma pewności, że operatorzy sieci osób trzecich pozwolą na połączenia.</p>
+</article>
+<a href="../../developer.html?lang=pl-PL#d4">← Poradnik programisty</a></main></body></html>

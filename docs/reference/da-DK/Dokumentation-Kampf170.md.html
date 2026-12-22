@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="da-DK" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KR Combat Laboratory · 1.7.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=da-DK">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=da-DK#d4">← Udviklerhåndbog</a><a href="../../index.html?lang=da-DK">Spilvejledning</a></nav>
+<select id="lang" aria-label="Sprog"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" selected>Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Dansk · Maskinoversættelse · <a href="../Dokumentation-Kampf170.md.html" lang="de">Deutsch</a></small><article><h1>KR Combat Laboratory · 1.7.0</h1>
+<p>Åbning i den lokale skiftplan <strong>J</strong> Eller gå til kamplaboratoriet på onsdag. Vælg en linje med toppen og bunden. Venstre og højre ændrer værdien, Enter udløser handlingen. Med musen, ændrer du en værdi over pilene. Esc Returnér.</p>
+<h2>Style til P1 til P4</h2>
+<p>Under denne session er valget gyldigt for hvert sæde til lokale klassiske dueller, tidskampe, hold og træning. Figur og arena gælder selv efter at have forladt skiftplanen. Laboratoriet midlertidigt ændringer til moderne teknikker og derefter genskaber dine regler. Net spillere, turneringer, tutorial og store kamp holde deres tidligere regler.</p>
+<table>
+<thead>
+<tr>
+<th>Stil</th>
+<th>Stivelse</th>
+<th>Pris</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Klassisk</td>
+<td>Forrige Timing og uændret AI</td>
+<td>Ingen stil bonusser</td>
+</tr>
+<tr>
+<td>Offensiv</td>
+<td>Den enkle strejke tager to skridt tidligere. Genopretningen er op til tre trin kortere. Luftangreb og forbindelse i luften kan begynde tidligere. AI bruger recovery huller.</td>
+<td>20 i stedet 16 Signalbelastning pr. hit 23 i stedet 19 Per rulle</td>
+</tr>
+<tr>
+<td>Taktisk</td>
+<td>Mere luftkontrol og kant rækkevidde, et skridt mere perfekt dodge, stærkere baglæns kast fra håndtaget. AI prioriterer forsvar og modangreb.</td>
+<td>To trin længere inddrivelse til standard strejke og instruerede luftangreb</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Øv dig baglæns.</strong> Start med moderne teknikker. Gå mod modstanderen og tryk på blok og slagtilfælde med retning. Hold skuddet til håndtaget, derefter ændre retning og frigive skuddet. Et kort stående kast uden håndtag udløser ikke bonussen.</p>
+<p><strong>Læse hits.</strong> De retningsbestemte linjer i offensiv eller taktisk stil følger recoil. Den valgfri udvidede slowmotion opfanger et særligt kraftigt hit på det sidste liv 100 Procent af stress. Om det er et hit. Leads, hold dig åben. Med nedsat bevægelse elimineres begge virkninger.</p>
+<h2>Laboratorieuddannelse</h2>
+<p>Det første sted bruger den valgte kontrol eller, hvis enheden mangler, tastatur 1. Anden plads står stille, blokke, beats regelmæssigt eller bruger spillet AI. Du kan genspille den samme situation uden karriere booking og AI uddannelse.</p>
+<table>
+<thead>
+<tr>
+<th>Nøgle</th>
+<th>Funktion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>Skjul eller skjul angrebszoner. Den gule linje viser området af standard beat, den lille firkant referencepunktet på foden. Røde overflader viser tæt - op angreb, gule rektangler projektiler. Mask, beskyttelse og hold kan forhindre hits.</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Pause eller videre</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>Udfør og stop et simuleringstrin</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>Hastighed i trin på ti mellem 10 og 100 Ændringer i procent</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>Genkender den aktuelle situation i hukommelsen</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>Gendanne situationen, starte med starten. Når det er til venstre, udløber hukommelsen.</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>Tilbage til stilvalget</td>
+</tr>
+</tbody>
+</table>
+<p>Felterne viser den sidste stress stigning, hit recoil hastighed i pixels per sekund, recovery ( CD ), hit beskyttelse ( INV ) og fantastisk ( C )STUN) i spillets trin. Historien til venstre indeholder de seneste aktive kommandoer med nummeret på trinet. J, H, S, B og + stå for spring, slagtilfælde, særlige, blok og lastning. Den egentlige nøgleopgave gælder stadig.</p>
+<h2>AI @-@ sammenligning</h2>
+<p>Vælg arena, stilarter for de to modstandere, et par, P1 mod alle eller alle par samt 1 til 10 Startværdier. <strong>Måling</strong> starter din egen proces med lav prioritet. En kørsel med alle par omfatter 9.900 Duel pr. startværdi på den valgte arena. Hver startværdi gentages med omvendte steder. Style A er tilbage med figur A. Der er et liv for hver duel, sværhedsgrad 2 ( intern værdi ), ingen genstande, tilfældige begivenheder eller farer. Slutning af maksimum 18.000 Kalder simulationen. Processen fortsætter, selv efter laboratoriet er lukket.</p>
+<p><strong>Åbning af rapporten</strong> åbner den nyeste resultatmappe i profilen under CombatLab. In Duelle.csv og Duelle.json Vinderen er vinderen af A ( A )0), B (1), en lodtrækning ( - )1) eller en ufærdig kamp ( -2). Rollen og arenaen numre begynder på 1. side er startstedet fra A 0. Matrix.html offline viser punktkvoten fra linjen Buds synspunkt. En lodtrækning tæller halvdelen. Ufærdige kampe er markeret og fjernet fra kvoten. Gennem fildialogen kan du JSON Vælg fil for en anden build. Forskellen i procentpoints vises kun i samme rækkefølge for komplette, identiske serier.</p>
+<h2>Reproduktion</h2>
+<p>Labor/Kampflabor170.cpp vil være som Handbuch/illustrate.cpp med den producerede KR hovedbeklædning Rust Bibliotek og SDL- og Windows Biblioteker bygget. Start i en separat testmappe med DLLs &amp;apos; runtime. Testen genererer to kontrolbilleder og starter fire måledueller fra den egen proces. Han kontrollerer blandt andet 100 Tal i tre stilarter, beat tid, genudseende, enkelt billede, langsom bevægelse, state hentning og en re - simuleret bane. Fysisk kontrollør anvendes ikke.</p>
+<h3>Målt status</h3>
+<p>Im Windows Prøvningen er bestået 2.419 Test. I ledelsen løb med startværdi 1 og klassisk stil alle 4.950 par på begge sider. fra 9.900 Afsluttede dueller 4.715 med sejren af det nederste tal nummer 5.182 med sejr af de højere og 3 Det er ikke besluttet. Ingen tid - off. CSV og JSON De passer til hver linje. To separate løb af den isolerede og integrerede kampkerne resulterede i Duelle.csv hver SHA -256 4f80275a581695bb13c70af904935d66c22c915ffd478ddd5bdfc6223182fed0. Denne prøve omfatter en arena og en startværdi.</p>
+</article>
+<a href="../../developer.html?lang=da-DK#d4">← Udviklerhåndbog</a></main></body></html>

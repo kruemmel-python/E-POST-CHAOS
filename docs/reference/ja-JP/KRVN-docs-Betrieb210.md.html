@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ja-JP" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>パブリックブローカーを展開する · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ja-JP">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ja-JP#d4">← 開発者ガイド</a><a href="../../index.html?lang=ja-JP">ゲームガイド</a></nav>
+<select id="lang" aria-label="言語"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" selected>日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>日本語 · 機械翻訳 · <a href="../KRVN-docs-Betrieb210.md.html" lang="de">Deutsch</a></small><article><h1>パブリックブローカーを展開する</h1>
+<p>ドメインと有効な証明書チェーンでサーバーを選択します。 更新情報 DNS-アドレス変更のエントリ 本サービスおよびゲームは、プレイヤーの固定アドレスを必要としません。 直接接続すると、各カウンターのアドレスが現れます。 Relay プリセットは残っています。</p>
+<h2>サーバの起動</h2>
+<p>オンリー Linux 体系化されたバージョン 247 は、 KrvnBroker とりあえず libkrvnbroker.so で /opt/krvn. 実行の右側を設定します Broker. 開催場所 fullchain.pem とりあえず privkey.pem で /etc/krvn 限られた読書権利と。 封じられた krvn.service 動的サービスアカウントを使用して、システム化された認証情報を使用して証明書を読み取ります。 ユニットをコピーする/etc/systemd/system, 、負荷と systemctl daemon-reload 新規ではじめる systemctl enable --now krvn.service. ジャーナルクトルをチェック -u krvn.service とりあえず READY. メンテナンス画面で証明書の更新後にサービスを再始動します。 更衣室は、再起動時に部屋を紛失します。</p>
+<p>オンリー Windows スタート KrvnBroker.exe の一覧 KrvnBrokerCore.dll パラメータから Broker.md.md. .md オペレーターの場所に入力 TCP とりあえず UDP 47935 提供されていればサービスのために放して下さい。 ブロックされたら、 UDP 残っている TCP- 送信可能。 外部テストポートを使用して、アクセシビリティを確認します。</p>
+<h2>プリセットリストでゲームを配布</h2>
+<p>スタート Spielpaket.ps1 でん PowerShell 7 未パッケージのゲームコピーとリストのためのゲームフォルダ DNS 名称とポート 各アドレスのスクリプトチェック TLS-接続と証明書名。 オペレータまたはオペレータの所有権が確認されていない KRVN-Gameプロトコル。 テストランで別々にカウンターパーツを検証します。 既存のリストは上書きされません。 ゲームコピーは後続です KRVN-Broker.txt. 秘密鍵や証明書をシェアしないでください。 F5 ルームリストにはPが十分です。 Tab リストを変更します。 プレイヤープロフィールのエントリーは優先順位です。</p>
+<h2>制限事項</h2>
+<p>サードパーティサービスには自動公開はありません。 到達不能な仲介者は、新しい部屋のリストを介して別の仲介者の進行中のゲームを引き継ぐことはできません。 パブリック名は自由に選択可能です。 機密ゲームの場合は、追加のパスワードと別の秘密の方法でプライベートルームを使用して、ショートコードを共有します。</p>
+</article>
+<a href="../../developer.html?lang=ja-JP#d4">← 開発者ガイド</a></main></body></html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>游戏中心、搜索和最爱 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=zh-CN">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a><a href="../../index.html?lang=zh-CN">游戏指南</a></nav>
+<select id="lang" aria-label="语言"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" selected>简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>简体中文 · 机器翻译 · <a href="../Dokumentation-Navigation-Kampf.md.html" lang="de">Deutsch</a></small><article><h1>游戏中心、搜索和最爱</h1>
+<p>在主菜单中打开 <strong>F1</strong>, 右手棍上的媒体 或游戏中心三条高速公路下的按钮 留在游戏中 F1 援助。 上一个起始视图是默认值 。 与 F4 或启动更改当前配置文件的默认值。 按钮显示如果游戏中心被选中为起始视图的恒星.</p>
+<h2>控制器</h2>
+<ul>
+<li>将八个区域,最爱,渐变和整个目录之间左右相去相去. 上下移动选择,将图像上下翻转. 使用鼠标,您可以点击区域并用轮子滚动.</li>
+<li>所以,你可以马上输入一个术语。 搜索范围涵盖所有领域。 “办公室”、“Buero”和“Buro”提供同样的选择。 „100“找到最后的模式、最后的特征和最后的舞台。 在&quot;咖啡&quot;的外观 Klaus,模式和适当的公司功能。 后键删除最后一个字符,删除整个请求. Esc 或者B离开中央赌博中心</li>
+<li>点击搜索框,或按控制器上的 X 键,或 F5. 在屏幕键盘上,用控制十字和A选择. 按下左棍会清出一分道来. B 终止文本输入。 之后,可以用A来打开目标.</li>
+<li>Enter 或打开选定的目的地。 模式,P1和舞台的数字导致班次计划. F6 计算机部分从这三种目标类型开始. 在生命下仍然保留早期的游戏搜索,并有类别更改和缩写 F2 财务报告和已审计财务报表 F3 已经获得。</li>
+<li>F2,Y或点击恒星添加或去除目标。 F3 或右棒开所取所取 F7 财务报告和已审计财务报表 F8,则肩部按钮或列表中的两个箭头会移动所选最爱的.</li>
+<li>回到主菜单时,会再次出现上一个命中列表. “最后配置”将当地规则加载,并将配置置于轮班计划以进行控制。 连接当时使用的控制器. 课程应包含以下内容 32 各种最终目的地,包括播放本地模式。</li>
+<li>在公司和经济下,您可以打开公司管理层或直接开设公司总部的某个部门。 联合管理需要单独服务. 搜查不是从他开始的 行政方面,必须提供当地公司概况。 模块条目显示实际使用的规则,并打开下线选择而无需打分.</li>
+</ul>
+<h2>储存和测试</h2>
+<p>文件 <code>Spielzentrale.txt</code> 的组合。 格式 <code>NAV_1</code> 包含 Start 视图、保存的目的地、历史和最后一个有效的本地配置。 当首次加载没有新文件时, 有效值为 <code>Favoriten.txt</code> 已经接管了 旧文件不更改 。 模块目的地通过作者和软件包名称进行处理。 所缺少的包仍然被存储,只有在mod扫描仪接受时才能被再次取回. 重新研究不进行采购或订立合同。</p>
+<p><code>navigator.hpp</code> 包含目录和导航。 <code>menue.hpp</code>, <code>schichtstart.hpp</code>, <code>spiel.hpp</code> 财务报告和已审计财务报表 <code>zentrale.hpp</code> 将它们与设备选择、配置和前几个方式相连接。 <code>schichtleben.hpp</code> 财务报告和已审计财务报表 <code>lebensbild.hpp</code> 处理旧的搜索。 <code>grafik.hpp</code> 允许在英语表面显示输入的术语。</p>
+<p>综合测试 <code>navigationstest.hpp</code> 运行过 <code>test.hpp</code> 。在单独的测试目录中。 它检查了前作中三个最爱的相继被复制和无效的条目的迁移,缺少的mods,两个剖面图,目录,模糊的名称,没有点击的条目, UTF-8- 更正、设备选择和搜索恢复。 用于目视检查的,应当使用下列方法: 1 Spielzentrale.png, Suche-Kaffee.png, Navigation-English.png 财务报告和已审计财务报表 Navigation-Keyboard.png. 控制器密钥通过任务模拟.</p>
+</article>
+<a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a></main></body></html>

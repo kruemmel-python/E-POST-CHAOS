@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar-SA" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>i18Token في E-POST CHAOS · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ar-SA">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ar-SA#d4">← دليل المطور</a><a href="../../index.html?lang=ar-SA">دليل اللعبة</a></nav>
+<select id="lang" aria-label="اللغة"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" selected>العربية</option></select></header>
+<main class="reference"><small>العربية · ترجمة آلية · <a href="../Lokalisierung-README.md.html" lang="de">Deutsch</a></small><article><h1>i18Token في E-POST CHAOS</h1>
+<h2>Origin</h2>
+<p>الملف i18Token يتضمن النواة الأساسية من المشروع C+++ i18Token المحرك الرئيسي للمطور تم توريد <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Lokalisierung/i18Token/LICENSE">ملف الترخيص</a> هو GNU AGPL ضد 3. الشارة الأصلية لـ (ريدم) تدعى (ميتش) ويأخذ هذا الإدماج على نص الترخيص المزود دون تغيير. وتتحمل مسؤولية صاحب الحق توضيح إمكانية الإفراج عن نفسه.</p>
+<p>Am 20.12.2026 في هذه النسخة، الوصول إلى القائمة النشطة C++20- تحولت الذرات، وقرأت الاستفسارات المتعلقة بالامتحانات المكملة، ومؤشرات المسكن، وعمق الاختبارات المتكرر المحدود، وتسلسلات الهروب المكمّلة للمئين والمساحات. ملفات المصدر للمحرك الأصلي تبقى منفصلة</p>
+<h2>الأجر</h2>
+<p>هو KR- بناء المشروع core.hpp مرة واحدة في وحدة الترجمة الوحيدة له. ويشتمل رئيسها على تنفيذ المحرك. ولا يلزم توفير محرك إضافي من طراز DLL لهذا الغرض.</p>
+<p>الـ (أبسي 18): حمولات وظائف الحمولة UTF-8-ال كاتالوج من الدليل المحدد إنه يفحص (سينتاكس) ، المفاتيح المزدوجة UTF-8, المراجع والدورات ومحددات اللغات القائمة. وسيحظى التغيير الفاشل بنظرة نشطة من قبل. فهرس غير صحيح أو مفقود مختار صراحةً يُقدّم زوراً. يعمل الألمان مباشرة عبر رسائل المصدر إذا كان ملف الفهرس مفقوداً</p>
+<p>وفي حالة فرادى القيدات المفقودة، ينطبق أول البرتغالية على البرازيل ثم اللغة الانكليزية البريطانية. وتستخدم اللغات الأخرى غير الألمانية اللغة الانكليزية البريطانية كاحتياطي. ويمكن لعنصر كربوني اختياري أن يغير الترتيب. إذا لم تكن هناك ترجمة، فإن البحث يستخدم النص الألماني المصدر. المهمة lookupToken يتوقع هوية و يعيد خيط فارغ إذا كان الهوية غير معروفة</p>
+<p>الخيط الألماني يحدد 16- هوية ذات تردد ثابت بواسطة FNV-1a 64 حول دون تغيير UTF-8-بيتس) ) كما أن رسملة الأرض والفضاء الفارغ لهما أهمية. ويسمح شكل الفهرس بوضع بطاقات اختيارية بين قوسين بعد بطاقة الهوية. مثال على أهم النتائج</p>
+<pre><code class="language-text">@meta locale=fr-FR
+a430d84680aabd0b: Bonjour
+</code></pre>
+<p>الملاجئ النسبة المئوية0, %1 .... قد يغيروا أمرهم أسماء اللاعبين المُرسلين والمرافعات الأخرى هي أدبيات علامة مضاعفه تعطي علامة مئوية A double @ equals a single @. التهجئة &quot;تحصل على مساحات على الحواف التراجع المزدوج يعطي صدفة واحدة. The variants {zero}, {one}, {two}, {few}, {many} and {other} are available for integer plurals.</p>
+<h2>الاختبار</h2>
+<p>في إجهاد المشروع C++20- ندوشاين من KR Compiler IDE أعدم</p>
+<pre><code class="language-powershell">g++ -std=c++20 -Wall -Wextra -Werror Lokalisierung/test.cpp -o TestI18n.exe
+./TestI18n.exe
+g++ -std=c++20 -Wall -Wextra -Werror Lokalisierung/qa.cpp -o Katalogtest.exe
+./Katalogtest.exe Sprachen &gt; Kataloge.csv 2&gt; Katalogfehler.txt
+</code></pre>
+<p>اختبار المحرك المعزول يولد ملفات عيناته الخاصة في الدليل المؤقت من ناحية أخرى، يفحص فريق الإنقاذ الفعلي 20 كتالوجات قبل كل قرار بديل ضد إلغاء الدين. وهي تفيد بفقدان الهوية وغير متوقعة، والقيم الفارغة، والشخصيات المضرورة، والمساكن المخطئة. وتُحسب نفس الخيوط على حدة، حيث يمكن أن تكون الأسماء وبعض المصطلحات هي نفسها عبر اللغات. قيمة العائد 0 يعني أن الاختبار الهيكلي قد تم إجراؤه ويتطلب اكتمال فهرس المصدر الألماني، وجودة لغوية، وخبرات نصية واضحة، امتحانات إضافية.</p>
+</article>
+<a href="../../developer.html?lang=ar-SA#d4">← دليل المطور</a></main></body></html>

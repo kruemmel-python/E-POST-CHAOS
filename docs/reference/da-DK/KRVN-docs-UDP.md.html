@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="da-DK" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KRVN 2.0 · UDP- stier · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=da-DK">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=da-DK#d4">← Udviklerhåndbog</a><a href="../../index.html?lang=da-DK">Spilvejledning</a></nav>
+<select id="lang" aria-label="Sprog"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" selected>Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Dansk · Maskinoversættelse · <a href="../KRVN-docs-UDP.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · UDP- stier</h1>
+<h2>Afgørende og tillidsskabende foranstaltninger</h2>
+<p>Kontrolforbindelsen skal være  TLS tildeler tre uafhængige per par og prøve 32- Byte nøgler. Den Broker Jeg kender alle tre. Kun én deltager modtager sin individuelle mægler hemmelighed. Begge dele er givet den fælles direkte nøgle. Efter hver ændring skal der udstedes nye nøgler. En nøgle må aldrig bruges til en anden session. Den UDP- Boligen beskytter mod tredjemand. Til slut - til - ende beskyttelse mod Broker ansøgningen skal have sin egen godkendte kanal såsom det fastlåste spilTLS brug.</p>
+<p>Testet med Go 1.27.0 om Windows amd64. Den installerede Go- Standard bibliotek ( BSD - )3- Klaustilbud med crypto/tls de er  TLS- lag til QUIC, men ikke en fuld QUIC transport. I det testede modul cache, ingen quic - gå var tilgængelig. Denne implementering bruger kun standard biblioteker, uden en ny VPN @-@ tjeneste, drivere eller pakke download. Det er sin egen dataprotokol, uden QUIC eller STUN- Kompatibilitet påstand.</p>
+<h2>Bygning og binding</h2>
+<p>Alle pakker bruger maksimum 1.200 Bytes UDP- nyttelast, herunder 53 Byte protokol indsats. IP - og UDP- Der er tilføjet overskrifter. Grænsen garanterer ikke fragmentationsfrihed. Det er UDP- Mægleren er målet kommer fra TLS- Kontrolkanal. Hvert par vil kun have en UDP- Socket bruges pr. side til registrering, verifikation og afsendelse. DNS og identifikation af IP @-@ familien er før beslutningstiden.</p>
+<p>HKDF - SHA -256 Afledning bruger tomt salt, den respektive sessionsnøgle og UTF-8- Tekst krvn/udp/v1/ efterfulgt af op eller ned for mæglerlinket og vært eller gæst for direkte send retning. Den første 32 Byte giver AES -256 Nøgler, den næste 16 Byte den offentlige tildeling id. Standard GCM med tilfældig 96- Lidt - Nakke ( ciffer ).NewGCMWithRandomNonce) beskytter alle pakker. Output slutter senest efter hver nøgle 2^31 Pakker. Et nyt par har brug for nye nøgler.</p>
+<table>
+<thead>
+<tr>
+<th>Stilling</th>
+<th>Indhold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–15</td>
+<td>Sessions- og retningsviseridentifikator</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Meddelelsestype</td>
+</tr>
+<tr>
+<td>17–24</td>
+<td>Store - endian tællere 1, efter retning og type</td>
+</tr>
+<tr>
+<td>25–36</td>
+<td>Tilfældig nonce</td>
+</tr>
+<tr>
+<td>37 til 16 Byte før slut</td>
+<td>Krypterede nyttige data</td>
+</tr>
+<tr>
+<td>Seneste 16 Bytes</td>
+<td>GME - dag</td>
+</tr>
+</tbody>
+</table>
+<p>Bytes 0–24 er yderligere bekræftede data. Først efter gyldig dag opdaterer modtageren 512 Pakke - brede gentagelser vinduer per retning, session og type. TCP- Der er ingen ramme i disse pakker. Hver af følgende  UDP- Datagram indeholder præcis en ramme.</p>
+<table>
+<thead>
+<tr>
+<th>Typetype</th>
+<th>Nyttige data og virkning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 HELLO</td>
+<td>1.147 Byte @-@ fyld. Den Broker husker kildeadressen observeret efter vellykket godkendelse.</td>
+</tr>
+<tr>
+<td>2 CHALLENGE, 3 PROOF</td>
+<td>32 tilfældig byte som en beskyttet forespørgsel og svar via den samme adresse.</td>
+</tr>
+<tr>
+<td>4 READY</td>
+<td>Først efter bekræftelse af begge adresser. Tomt, hvis det kun er Relay, ellers tilladt kandidat i binær format netip.AddrPort ( IP efterfulgt af Little - Endian - Port ).</td>
+</tr>
+<tr>
+<td>5/6 RELAY PROBE/OK, 7/8 DIRECT PROBE/OK</td>
+<td>1.147 Byte med store - endian nanosekunder siden lokal test starter og fyldes. Modparten sender værdien tilbage.</td>
+</tr>
+<tr>
+<td>9 SEGMENT</td>
+<td>8 Byte Segment Index, Big Endian 0, efterfulgt af 1–1.139 data bytes.</td>
+</tr>
+<tr>
+<td>10 RECEIPT</td>
+<td>Bekræftet segmentindeks og næste læsning position som to store - endian64- bits værdier.</td>
+</tr>
+<tr>
+<td>11 MESSAGE</td>
+<td>Op til 1.147 Byte uafhængige, upålidelige besked.</td>
+</tr>
+<tr>
+<td>12/13 PING/PONG</td>
+<td>8 Byte for at bevare forbindelsen.</td>
+</tr>
+<tr>
+<td>14/15 FINISH/FINISHED</td>
+<td>Indeks bag det sidste segment som 64- En stor, endisk værdi.</td>
+</tr>
+</tbody>
+</table>
+<p>Hvis det kun er tilfældet Relay der er Broker ingen adresse til partneren, og kunden ikke vurderer en kandidat. Den Broker accepterer som mål kun den registrerede modpart. I tilfælde af <a href="KRVN-docs-Verzeichnis.md.html">Ændring af UDP- Tildeling</a> En ny bekræftet udfordring bekræfter kildeporten. Når kontrolkanalen er tabt, en ny forbindelse setup er nødvendig. Den Relay Process begrænset til 1.024 Parre og pr. sekund 30.000 Pakker eller 21 MB pr. sender og 250.000 FIG. 175 Total MB. Begrænsningerne af anvendelsen af kontrollaget gælder desuden.</p>
+<h2>Tilslutningsadfærd</h2>
+<p>Håndtrykket prøver at opnå maksimal effekt 1.870 ms med intervaller af 100 ms den valgte sti. Ikke over 20 Direkte kontrol pr. side er tilladt. Den automatiske tilstand kontrollerer parallellen Relay- Street. En bekræftet direkte sti har prioritet. Hvis bekræftelsen ikke er vellykket Relay- Test UDP-Relay er valgt. Styrelaget balancerer både stemmer og kan bruges i automatisk tilstand, hvis det mislykkes TCP brug. Den 1.200 Byte check registrerer mange MTU problemer, men ikke registrerer en præcis sti MTU. I tilfælde af fejl i den løbende transmission er en ny tilslutningsindstilling nødvendig. Der er ingen gennemsigtig skift eller løbende omkostningsoptimering mellem stierne.</p>
+<p>Et segmentindeks betyder en konstant sekvens af bytes. Dens længde er den autentificerede datagram længde minus hoved størrelser. Gentagelser bruger samme indeks og friske pakkenumre. Køen skal indeholde op til  256 Segmenter pr. retning. Kun et komplet præfiks leveres. Segmenter uden for modtagervinduet modtager ikke bekræftelse. De sendes tilbage, når der ikke er plads. Senderen blokerer, når vinduet er tømt indtil bekræftelsen eller deadline. Indekset slutter før 2^60. Den separate datagram kø udsmid 32 ventende meddelelser yderligere indgange.</p>
+<p>Overbelastningsstyringen skal starte ved  16 Det vokser kun eksponentielt, supplerende efter den første timeout. I tilfælde af tab, er vinduet iøjnefaldende på højst én gang pr. tabsinterval 80 Procent, mindst seks segmenter. Senderen begrænser output til 24 segmenter pr. pass med RTT - afhængigt transmissionsur. RTT @-@ estimatet anvender kun segmenter, der ikke er sendt tilbage. Filteret vejer nye RTT @-@ værdier med 1/8 og absolutte afvigelser med 1/4. Timer bruger RTT plus fem afvigelser, begrænset til 45 ms til 2 s. Efter 20 er uden bekræftelse for ventesegmenter, eller 40 s uden at modtage afbrydelse af forbindelsen. Efter 15 transmissionen pause, en keep liver er sendt.</p>
+<p>CloseWrite venter på alle segmentbekræftelser og en bekræftet afslutning. En frist for skrivning begrænser denne ventetid. Luk afslutter forbindelsen øjeblikkeligt og kan kassere verserende data. En modtager EOF kræver, at hele annoncerede præfiks er blevet læst. En ufuldstændigt modtaget ende fører til timeout i stedet for en foregive succesfuld EOF.</p>
+<h2>Lokale test</h2>
+<p>I pakkemappen med isolerede Go- og tempmapper.</p>
+<pre><code class="language-powershell">go test -timeout 8m -parallel 4 -json -count=1 ./udp
+go test -timeout 80s -count=1 -json -run 'TestD01|TestT03Blackhole' ./transport
+</code></pre>
+<p>Den UDP Test bruger rigtige smutback sockets og kontrollerer begge retninger med byte - nøjagtig sammenligning. Prøvningsprogrammet simulerer transmissionen før den pågældende udgående klientsokkel med 10 Mbit/s, 40 ms gennemsnitlig 1 - vejdeceleration og ±15 - Miss Jitter. 3 Procent af pakker svigter, i 1 % sendes en kopi og 2 Modtagne beløb 30 ms yderligere forsinkelse. Frø 4, 42 og 2026 gælder for den første retning, frø plus et for den modsatte retning. Brug af stresstesten 10 Procent fejl og afbryder sekunder 1 til 4. Operativsystemet planlægning og det faktiske antal pakker påvirker runtime. Det er en test i en proces. Databeskyttelseskontrollen indfanger direkte pakker ved den dekrypterede meddelelses transmissionsgrænse og kandidatbytes READY- Nyheder. Det erstatter ikke en komplet analyse af indlejrede spilnyheder, eller et forsøg på to internetforbindelser.</p>
+</article>
+<a href="../../developer.html?lang=da-DK#d4">← Udviklerhåndbog</a></main></body></html>

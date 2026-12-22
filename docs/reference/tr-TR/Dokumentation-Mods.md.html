@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="tr-TR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kendi katmanları E-POST CHAOS 1.3.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=tr-TR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a><a href="../../index.html?lang=tr-TR">Oyun kılavuzu</a></nav>
+<select id="lang" aria-label="Dil"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" selected>Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Türkçe · Makine çevirisi · <a href="../Dokumentation-Mods.md.html" lang="de">Deutsch</a></small><article><h1>Kendi katmanları E-POST CHAOS 1.3.0</h1>
+<p>Açık Açık <strong>Şirket mode yönetim</strong>. With With <strong>Enter</strong> Seçilmiş kampanyasını oynuyorsunuz. With With <strong>F6</strong> Bilgisayarlar her yerde savaşıyor. Ve zafer söz konusu olduğunda Enter Sonraki bölüme. Bir yenilgi durumunda, turu tekrarlayacaksınız. Sunum her zaman göz atmaya devam etmelidir. <strong>Esc</strong> ve sonra <strong>Q</strong> Listeye moladan geri döndü.</p>
+<h2>Kendi paketinizi oluşturun</h2>
+<ol>
+<li>Kopya kopya <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Mods/Nachtschalter.epmod">Nachtschalter.epmod</a> Oyun klasöründen. Mod klasörü EXE veya içeriden bir sonraki <code>%APPDATA%\KR\EPostChaos\Mods</code>.</li>
+<li>Bir metin editöründeki kopyayı açın, örneğin KR Compiler IDE. Başlıkı değiştirin, yazarın adı ve istenen değerleri. Depolama olarak UTF-8 BOM olmadan son <code>.epmod</code>. Bir derleme adım omed.</li>
+<li>Yönetimde Baskılar <strong>Tab</strong>. Bir geçersiz paket “Rejected” numarasında görünür. İlk bir deneme için, sadece son turu değiştirir <code>RUNDE 0 5 1 2 &quot;Rita räumt den Serverraum auf!&quot;</code>.</li>
+</ol>
+<h2>Yapı ve değerler</h2>
+<p>Bölümlerin düzeni sabitlenir. Uzaylar ve çizgi bilgiyi ayrı tutar. Sadece metin etrafında çift alıntı kullanın. Tüm isimler ve diyaloglar maksimum maksimuma sahiptir 40 UTF-8-Bytes, karakter adı en çok 20. Krests her birine iki tane de ihtiyaç duyar.</p>
+<table>
+<thead>
+<tr>
+<th>Bölüm 1 Bölüm</th>
+<th>Sağdan sağa doğru bilgi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EPC_MOD_1</code></td>
+<td>Başlık, Author. Kombinasyon açık olmalıdır.</td>
+</tr>
+<tr>
+<td><code>FIGUR</code></td>
+<td>Temel rakam 0–47, Adı, Kostüm 0–12 ve aletler 0–48. Zero standart aracı korur. Temel karakter ve rakipler galeride düzeni takip eder Klaus with with 0.</td>
+</tr>
+<tr>
+<td><code>ARENA</code></td>
+<td>Workshop backdrop 0–22, Harekete geçin 0–3, tuzak 0–3. Bu, X pozisyonu, genişliği ve yüksekliği ile her biri üç platform tarafından takip edilir.</td>
+</tr>
+<tr>
+<td><code>CHAOS</code></td>
+<td>Event Event Event 0–149 kumbox siparişi, aralığı 6–60 İkincisi ve duyuru.</td>
+</tr>
+<tr>
+<td><code>PAKET</code></td>
+<td>Hedef Hedef 0–9 El ve kendi yazıtını sipariş etmek için. Teslimat, olay zamanında orta görünür.</td>
+</tr>
+<tr>
+<td><code>MUSIK</code></td>
+<td>Geçici Geçici 72–172 BPM ve sekiz yarık değerleri 0 tom için 36. Sıfır melodiyi duraklar.</td>
+</tr>
+<tr>
+<td><code>RUNDE</code></td>
+<td>Mode mod modu 0–3 İş için geçici sözleşme, düello veya posta avı, rakibin serbest bırakılması 0–47, yerçekimi 0–2, Hayat 1–5 Ve diyalog. Biri 24 hatları.</td>
+</tr>
+<tr>
+<td><code>ENDE</code></td>
+<td>Daha fazla ayrıntı olmadan finansal açıklamalar.</td>
+</tr>
+</tbody>
+</table>
+<p>Platformlar platformlar arenalar 120–360 piksel geniş. X&#x27;de 135–1050 piksel, doğru son en çok 1160. Yükseklik en yüksek seviyededir 205–462 En üstten gelen piksel. Dikey komşu platformlar daha az yerde bulunabilir 62 Pixels mesafeyi çakışmaz. Her bölüm, maksimum bir atlamak zincirine yer verilecek 226 Pixels yükseklik farkı ve daha az 130 yatay boşluk pikselleri.</p>
+<h2>Sınırlamalar</h2>
+<p>Yönetim okur 32 Farklı paketler, her biri maksimum 8192 Bytes. Tanımlar, savaş, nesneler ve etkilerin yerleşik kurallarını birleştirir. Paketler, eklenebilir komutlar ve dış dosyaları içermiyor. Sadece yerel oyunlara uygulanırlar. ID kartları, AI öğrenme, pullar ve online yarışmalar bundan ayrı kalıyor.</p>
+<h2>Biçim Biçim Biçimi 2 Kaos Studio&#x27;dan</h2>
+<p>The The <a href="Dokumentation-Studio120.md.html">grafik editörü</a> İhracata ihracat yapıldı <code>EPC_MOD_2</code>. İlk format versiyonu okunabilir. Biçim Biçim Biçimi 2 Kostüm için izinler 0–19, manzara 0–34 ve yuvarlak olarak değer değer 4 Baş ziyaret için. MUSIC&#x27;den sonra, bir çizgi STUDIO takip eder 16 tamsayı alanları.</p>
+<table>
+<thead>
+<tr>
+<th>Alan grubu</th>
+<th>Sipariş ve sınırları</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sahne</td>
+<td>Hava Durumu 0–3, Işık Işığı 0–2, kutular 0–1, araç 0–2, rakibi profili 0–3</td>
+</tr>
+<tr>
+<td>FIG</td>
+<td>Head Head Head 0–4, Saç rengi 0–6, Bart 0–3, Vücut 0–3, cilt 0–6, gözlükler 0–3</td>
+</tr>
+<tr>
+<td>Davranış</td>
+<td>Özelleştirilmiş 0–3, final 0–1, Pasif -1 Standart için veya 0–47, Cheers 0–4, Ama Siegeston 0–3</td>
+</tr>
+</tbody>
+</table>
+<p>Her tur diyalogdan sonra dört sayı daha alır. İlk ikisi zafer ve yenilgideki bölüm numaralarıdır. Zero normal davranışları kullanır. Olumlu değerler bir taneden sayılır ve sadece daha sonra mevcut bölümlere işaret edebilir. Üçüncü sayı zafer, düşmeden zafer, beş vuruş veya bir dakika içinde zafer (Almanca)0–3). Dördüncü sayı Girişi () seçer0–3).</p>
+<h2>Version Version 3</h2>
+<p>The The <a href="Dokumentation-Studio130.md.html">Aşama Yönetimi</a> İşaretleyici ile tasarruf <code>EPC_MOD_3</code>. Rol ve rakipler 63, Aracın yukarı ton 64, Kostüme kadar 24, Sahneye kadar 49 Ve olay, olana kadar 249. STUDIO ve bölümler arasında <code>REGIE 130 Persönlichkeit Anzahl</code>. 130 nesne kurallarının gerekli versiyonunu gösterir. Kişilik  -1 Otomatik veya otomatik olarak 0 tom için 9. Sonra takip et 29 Hat Hatları Hat Hatları <code>TEIL Typ X Y Breite Gruppe</code>.</p>
+<p>(Bu arada) 0 tom için 11 Platform, asansör, kapı, kamyon, su, lava, ışık, cam cullet, tetikleyici, geçiş, rakip ve patron mevcut. X X arasında 115 ve 1100, Y arasında 161 ve 533, genişliği arasındaki 42 ve 326. Doğru kenar olabilir 1165 Fazlasını aşmamak. Dört grup dört grup 0 tom için 3 Connect anahtarları ve kapılar. Duplicate koordinatlar, çift başlangıç noktaları, uygun olmayan nesne versiyonları ve geçersiz şubeler ithalatı önler. İhracat, önceki dosyanın bir kopyasını değiştirmeden önce doğrulanır ve oluşturur.</p>
+</article>
+<a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a></main></body></html>

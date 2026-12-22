@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja-JP" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>固定プレーヤーIPアドレスのない公共室 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ja-JP">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ja-JP#d4">← 開発者ガイド</a><a href="../../index.html?lang=ja-JP">ゲームガイド</a></nav>
+<select id="lang" aria-label="言語"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" selected>日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>日本語 · 機械翻訳 · <a href="../Dokumentation-P2P-Konzept.md.html" lang="de">Deutsch</a></small><article><h1>固定プレーヤーIPアドレスのない公共室</h1>
+<p><strong>原本作 2.1.0.</strong> 実装の状態と限界を説明します <a href="KRVN-docs-Verzeichnis.md.html">KRVN 2.0</a> と ? <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/krvn_adapter/README.md">ゲーム統合</a>. コンテンツ 2.0.0 個室インターネット利用 <a href="KRVN-docs-Broker.md.html">KRVN-Broker</a>. とりあえず <a href="https://github.com/kruemmel-python/E-POST-CHAOS/tree/f952f23/krvn_adapter">実験ブランチ</a> 専用チャネルでゲストごとのショート・ライブ・コードを交換します。 これらは、アドレスデータを含む。公的な部屋リストには属さない。</p>
+<h2>どのプレイヤーが参照するか</h2>
+<ol>
+<li><strong>オンライン→パブリック→スペースを開く</strong>. モード、言語、フリーシート、スペクター、オプションのパスワードを選択します。</li>
+<li><strong>スペースを探す</strong>. タイトル、ゲームバージョン、地域、モード、占有率は、敷地内にあります。 ワンクリックで場所を予約します。 プライベートで遊びたい人、短命のルームコードをシェア。</li>
+<li><strong>接続方法</strong> 「メディア送信」「ダイレクト」、または「新規接続」のショー パブリックゲームは、IP保護から始まります Relay. ダイレクト接続は、両方の側面の同意を必要とします。 観客は、トップに滞在 Relay.</li>
+<li>一人がシミュレーションをリードします。 コンピューターのアドレスを入力する必要はありません。 ラインが切断された場合、確認後に適切なプレーヤーが引き継ぎます。 常識のないスタンドがなければ、再接続のためのロットは一時停止します。</li>
+</ol>
+<h2>技術的なステップ</h2>
+<ul>
+<li>複数のリーチ可能な仲介 DNS 安定したサービス名で広告を配信 サーバアドレスは変更される場合があります。 オーナー Broker 設定可能のまま。 既知の集合場所や招待状外での交換がなければ、外国の顧客は確実にお互いを見つけることができません。</li>
+<li>Am Broker 短期占有期間、バージョンチェック、回転およびブロック機能を備えた適度な部屋リストを補足します。 リスト内のIP、接続コード、認証情報、またはプライベートボイスは使用できません。 接続を認証し、暗号化します。 スペース、ロール、セッションのワンタイムチケット、ショートライブのみでの入場</li>
+<li>リリース後、試作の候補交換を仲介業者で行います。 IPv6 とりあえず UDP-後日 <a href="https://www.rfc-editor.org/rfc/rfc8445.html">ICE 手順</a> 試験。 <a href="https://www.rfc-editor.org/rfc/rfc8489.html">STUN</a> 外部の割り当てを判断するのに役立ちます。 制限の場合には NAT ブロック UDP 既存の KRVN- リレーパスを使用してください。 <a href="https://www.rfc-editor.org/rfc/rfc8656.html">TURN</a> 標準化された代替品です。 KRVN TURNサーバではありません。</li>
+<li>戦闘とバック計算のための既存の星構造を維持します。 アドレスを変更する際に新しいパスを確認します。 ライン変更、ゲームの状態を保存し、入力を確認したり、独自のセッション番号を割り当て、逸脱状態を認識します。 音声チャットとテレビの視聴者は、別途制限します。</li>
+</ul>
+<h2>リリース前の受諾</h2>
+<p>独立した接続と実際のターミナルでテストします。 以下各号 IPv4, IPv6, 、家ルーター、CGNAT の携帯電話、 UDP-ロック、WLAN変更、インターメディアやホスト終了カバーをオフに切り替えます。 接続時間、直接のクォータ、データ量および遅延を別に測定して下さい。 Im Relay ・信号を通すと直接IPを通信することはできません。 招待状を疑って、参加を複製し、ブロックされたユーザーは拒否します。 ライン変更後、残りのクライアントは同じスコアを確認しなければなりません。</p>
+</article>
+<a href="../../developer.html?lang=ja-JP#d4">← 開発者ガイド</a></main></body></html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KRVN 2.0 · UDP- 路径 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=zh-CN">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a><a href="../../index.html?lang=zh-CN">游戏指南</a></nav>
+<select id="lang" aria-label="语言"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" selected>简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>简体中文 · 机器翻译 · <a href="../KRVN-docs-UDP.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · UDP- 路径</h1>
+<h2>奉献和信任</h2>
+<p>控制链路必须是 TLS 每对和审判3名独立人士 32- 键盘 电话 Broker 悉能通达三相. 只有一名参与者得到其个人经纪人的秘密。 两者都得到共同的直接钥匙。 每次修改后,必须发布新的密钥. 不可在第二次会议上使用密钥。 电话 UDP- 住房保护是针对外界第三方的。 用于对端至端的保护 Broker 应用程序必须拥有自己的认证频道, 如被绑定的游戏TLS 使用时。</p>
+<p>测试过 Go 1.27.0 打开 Windows amd64. 安装的 Go- 标准库( BSD- )3- 与我们合作 crypto/tls 它们是 TLS- QUIC的层层,但不是一个完整的QUIC运输. 在测试的模块缓存中,没有可使用可选的 quic-go 。 这个执行只使用标准库,没有新的VPN服务,驱动程序或包下载. 它是自己的数据协议,没有QUIC或 STUN- 相容性索赔。</p>
+<h2>建筑和装订</h2>
+<p>所有软件包使用最大值 1.200 字节 UDP- 有效载荷,包括 53 字节协议努力. IP - 和 (美国) UDP- 信头是加的 边界不能保障分裂自由。 就是这样 UDP-经纪人的球来自 TLS- 控制频道 每对只有一对 UDP-每页都用来登记、核实和发送口袋。 DNS 并且IP家族的身份在决定时间之前。</p>
+<p>香港的联邦国防军..256 衍生工具使用空盐,相应的会话键和 UTF-8- 文本 krvn/udp/v1/ 之后为经纪人链接和主机或来宾直接发送方向的上下行. 第一个 32 字节产生AES -256 钥匙,下一个 16 字节 公共任务标识符。 标准GCM 随机 96-Bit -Nence (密码).NewGCMWithRandomNonce保护每个包裹。 输出最晚在每把密钥后结束 2^31 包裹。 新配对需要新的密钥.</p>
+<table>
+<thead>
+<tr>
+<th>职位</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–15</td>
+<td>会话和方向标识符</td>
+</tr>
+<tr>
+<td>16</td>
+<td>信件类型</td>
+</tr>
+<tr>
+<td>17–24</td>
+<td>大端计数器 1,按方向和类型</td>
+</tr>
+<tr>
+<td>25–36</td>
+<td>随机非曲直</td>
+</tr>
+<tr>
+<td>37 改为 16 结束前的字节</td>
+<td>加密的有用数据</td>
+</tr>
+<tr>
+<td>最新 16 字节</td>
+<td>普通会议日</td>
+</tr>
+</tbody>
+</table>
+<p>字节 0–24 属于其他认证数据。 接收者只有在有效日后才能更新 512 包宽复写窗口,每个方向,会话和类型. TCP- 包里没有闪烁 每项措施如下 UDP-数据图包含一个框架</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>有用的数据和影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 HELLO</td>
+<td>1.147 字节填充. 电话 Broker 记得在成功认证后观察到的源地址 。</td>
+</tr>
+<tr>
+<td>2 CHALLENGE, 3 PROOF</td>
+<td>32 随机字节作为受保护的查询和通过同一地址进行回答。</td>
+</tr>
+<tr>
+<td>4 READY</td>
+<td>只有在确认两个地址之后 空,如果只是空的话 Relay,否则允许以网状二进制格式进行候选人。AddrPort (IP后有&quot;小-Endian-Port&quot;).</td>
+</tr>
+<tr>
+<td>5/6 RELAY PROBE/OK, 7/8 DIRECT PROBE/OK</td>
+<td>1.147 自本地测试开始并填充后,有大-endian纳秒的字节. 对应方将值回送.</td>
+</tr>
+<tr>
+<td>9 SEGMENT</td>
+<td>8 字节段索引, 大 Endian 0,然后是 1–1.139 数据字节。</td>
+</tr>
+<tr>
+<td>10 RECEIPT</td>
+<td>确认的段索引和下个读取位置为两个大端64- 位值。</td>
+</tr>
+<tr>
+<td>11 MESSAGE</td>
+<td>最高 1.147 字节独立,不可靠的信息.</td>
+</tr>
+<tr>
+<td>12/13 PING/PONG</td>
+<td>8 字节来保留连接.</td>
+</tr>
+<tr>
+<td>14/15 FINISH/FINISHED</td>
+<td>上段后面的索引为 64- 鸟-大-Endian值。</td>
+</tr>
+</tbody>
+</table>
+<p>如果只这样的话 Relay 有个 Broker 没有给合伙人的地址,客户不评估候选人。 电话 Broker 仅接受注册对应方作为目标。 发生时 <a href="KRVN-docs-Verzeichnis.md.html">修正《公约》缔约方会议 UDP- 指派</a> 一个新的经认证的挑战证实了源端口。 当控制通道丢失时,需要一个新的连接设置. 电话 Relay 程序仅限于 1.024 平分和每秒数 30.000 包件或 软件包 21 每台发报机的甲基溴和 250.000 菲格。 \ N 175 总计 MB. 对控制层吸收的限制也适用。</p>
+<h2>连接行为</h2>
+<p>握手尽量拉出 1.870 毫秒间隔 100 ms 选定路径。 不超过 20 允许每页直接检查。 自动模式检查平行 Relay- 街头。 一条确认的直接路径具有优先权。 如果确认失败 Relay- 试 UDP-Relay 当选。 控制层平衡了声音,如果失败,可以自动使用 TCP 使用时。 电话 1.200 字节检查能检测出许多MTU问题,但不能检测出一个准确的路径MTU. 如果在进行中的传输中出现故障,则需要新的连接设置. 路径之间没有透明的转换或持续的成本优化。</p>
+<p>分节指数表示一个常数的字节序列. 它的长度是经认证的数据格长度减去头大小. 重复使用相同的索引和新鲜的包号. 队列应包含以下内容 256 每一方向的分块. 只交付了完整的前缀. 接收窗口外的部件得不到确认。 它们在没有空间时会重新传送。 信号机在窗口被耗尽时会被阻断,直到确认或最后期限. 索引结束于 2^60. 单独的数据克队列丢弃 32 等待消息 进一步输入 。</p>
+<p>超载控制应从下列时间开始 16 第一次出场后,它只会成倍地增长,添加出. 发生损失时,窗口最多每个损失间隔一次就显出 80 百分比,至少6个段次。 发送器将输出限制在 24 每段通过使用RTT依赖的传输时钟. RTT估计只使用未重排的分段. 过滤器将新的RTT值加权,使用 1/8 绝对偏差,以 1/4. 计时器使用RTT+5个偏差,仅限于 45 数  2 s. 之后 20 s 未经确认等待部分,或 40 并且没有收到断开连接。 之后 15 s 传输暂停, 发送一个 恒定 。</p>
+<p>CloseWrite 等待所有段确认, 并确认结束 。 写作期限限制着等待时间 。 关闭立即终止连接,并可能丢弃待取的数据. 一个接收 EOF 需要读取全部已宣布的前缀 。 收不到的结束会导致超时,而不是假装成功的EOF.</p>
+<h2>当地测试</h2>
+<p>在孤立的软件包目录中 Go- 还有临时目录</p>
+<pre><code class="language-powershell">go test -timeout 8m -parallel 4 -json -count=1 ./udp
+go test -timeout 80s -count=1 -json -run 'TestD01|TestT03Blackhole' ./transport
+</code></pre>
+<p>电话 UDP 测试使用真实回放套接字,并用字节精确比较来检查双向. 测试程序在即将离任的客户端套接字之前模拟传输 10 Mbit/s, 40 ms表示单向减速和±15 有点紧张。 3 软件包失败的百分比, 单位 1 百分比被发送到副本和 2 收到的百分比 30 毫秒多延迟。 种子 4, 42 财务报告和已审计财务报表 2026 应用到第一个方向,种子加一个,反方向。 使用压力测试 10 失败和中断秒百分比 1 改为 4. 操作系统调度和实际数据包数量会影响运行时间. 这是在一个过程中的考验。 数据保护检查在传输限制和解密后候选字节中捕获直接数据包 READY-新闻 它没有取代对嵌入式游戏新闻的完整分析,也没有取代通过两个互联网连接的尝试.</p>
+</article>
+<a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a></main></body></html>

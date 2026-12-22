@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko-KR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>호환성 및 현장 테스트 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ko-KR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ko-KR#d4">← 개발자 안내서</a><a href="../../index.html?lang=ko-KR">게임 가이드</a></nav>
+<select id="lang" aria-label="언어"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" selected>한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>한국어 · 기계 번역 · <a href="../KRVN-docs-Kompatibilitaet.md.html" lang="de">Deutsch</a></small><article><h1>호환성 및 현장 테스트</h1>
+<table>
+<thead>
+<tr>
+<th>- 연혁</th>
+<th>의 의 의</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows x64</td>
+<td>KR-Broker, Headless 클라이언트, 게임 및 임명은 국부적으로 시험했습니다</td>
+</tr>
+<tr>
+<td>Linux x64</td>
+<td>KR-Broker 그리고 WSL에서 Ubuntu의 ELF로 테스트한 두드러지 클라이언트</td>
+</tr>
+<tr>
+<td>UDP 꽉 잠</td>
+<td>자동은 선택을 위해 선택합니다 TCP. 게임은 언어 내부를 전달합니다 TLS- 현재</td>
+</tr>
+<tr>
+<td>의제한 Relay</td>
+<td>직접적인 후보자 방출 없음. UDP-Relay 또는 TCP</td>
+</tr>
+<tr>
+<td>LAN, EPOST14 의 의 Python-Relay</td>
+<td>오래된 경로. 의 수용은 없습니다 KRVN LAN 검색 티켓</td>
+</tr>
+<tr>
+<td>EPOSTV1 완전 신뢰 데이터 없이</td>
+<td>접속 없음</td>
+</tr>
+<tr>
+<td>의 의 Broker 그리고 2개의 연결</td>
+<td>뚱 베어</td>
+</tr>
+</tbody>
+</table>
+<p>의 의 의 의 W01 인증된 Broker 자신의 인증서로 서비스를 시작하십시오. 호스트와 게스트는 실제로 다른 연결을 사용해야합니다. 첫 번째 장치에 게임 소스에서 다음 명령을 실행합니다. 두 번째 장치 대신 호스트의 게스트를 지정합니다. 의약 DNS 예를 들어 이름을 바꾸십시오.</p>
+<pre><code class="language-powershell">./krvn_adapter/Feldversuch.ps1 -Game ./EPostChaos.exe -Role Host -Broker broker.example.org:47935 -Mode auto
+</code></pre>
+<p>한 번만 Relay 그리고 두 배 방출으로. 의 의 의 의 TCP-참고 모드 tcp. 이용 약관 Enter 로비까지, 손님 당 실제 경로, 게임 진행, 확인 최종 상태 및 양쪽 문서에 헤드셋에 대한 책임을. 테스트 장치에 WLAN을 두고, 유효한 초대장을 다시 입력합니다. 외국 네트워크를 방해하지 마십시오. 가장 및 로컬 데이터 전송은이 증거를 대체하지 않습니다.</p>
+</article>
+<a href="../../developer.html?lang=ko-KR#d4">← 개발자 안내서</a></main></body></html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="cs-CZ" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vlastní KRVN-Broker provoz · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=cs-CZ">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a><a href="../../index.html?lang=cs-CZ">Návod ke hře</a></nav>
+<select id="lang" aria-label="Jazyk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" selected>Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Čeština · Strojový překlad · <a href="../KRVN-docs-Broker.md.html" lang="de">Deutsch</a></small><article><h1>Vlastní KRVN-Broker provoz</h1>
+<p>Provozovatel potřebuje vlastní, přístupnou adresu a platné osvědčení s příslušným DNS- Jména nebo odpovídající IP v subjektu Alternativní jméno. Služba funguje v uživatelském kontextu. V KR Aplikace a síťové jádro patří do stejného adresáře. Do balíčku programu nepatří žádný soukromý klíč.</p>
+<h2>Start</h2>
+<p>Zapnout Windows jsou <code>KrvnBroker.exe</code> a <code>KrvnBrokerCore.dll</code> společně. Pro místní zkoušku s připraveným osvědčením pro zkoušku 127.0.0.1 a zvlášť známé CA :</p>
+<pre><code class="language-powershell">.\KrvnBroker.exe -listen 127.0.0.1:47935 -cert .\cert.pem -key .\key.pem -limit 8 -ttl 2h
+</code></pre>
+<p>Zapnout Linux jsou zahrnuty <code>KrvnBroker</code> a <code>libkrvnbroker.so</code> společně. Tento příklad spoutá každého IPv4 rozhraní. Vyžaduje vlastní osvědčení a službu schválenou provozovatelem.</p>
+<pre><code class="language-sh">./KrvnBroker -listen 0.0.0.0:47935 -udp 0.0.0.0:47935 -cert /etc/krvn/fullchain.pem -key /etc/krvn/privkey.pem -limit 32 -ttl 2h
+</code></pre>
+<p>Úspěšný start hlásí skutečně vázané adresy s READY. Při připojení k portu 0 Přiřazuje operační systém volný port. Jako adresa makléře u klienta vždy použijte konkrétní certifikované jméno s příslušným TCP- Port. Divoká karta jako 0.0.0.0 Není to pozvánka. Nová instalace automaticky nezahájí veřejnou službu.</p>
+<table>
+<thead>
+<tr>
+<th>Možnost</th>
+<th>Účinky</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-listen</code></td>
+<td>TCP pro TLS kontrola a TLS-Relay, ve výchozím nastavení :47935</td>
+</tr>
+<tr>
+<td><code>-udp</code></td>
+<td>Standardní je stejná místní adresa a číslo portu. <code>off</code> Deaktivováno UDP</td>
+</tr>
+<tr>
+<td><code>-cert</code>, <code>-key</code></td>
+<td>Veřejný řetězec certifikátů a odpovídající soukromý klíč v samostatných souborech PEM</td>
+</tr>
+<tr>
+<td><code>-limit</code></td>
+<td>2 do 32 Účastníci, včetně hostitelů, mohou být dále omezeny místností</td>
+</tr>
+<tr>
+<td><code>-ttl</code></td>
+<td>1 druhý až 24 Hodiny od tvorby místnosti, včetně aktivních her</td>
+</tr>
+</tbody>
+</table>
+<p>TCP a UDP být přístupné v místě obsluhy za předpokladu, že jsou použity obě. Software nevytváří pravidla firewallu. Pro další TCP- Přístavní číslo přibližně 443 provozovatel musí poskytnout volný, povolený cílový parametr. Mediace není HTTP služba. Obyčejný webový proxy nerozumí binárním rámcům. Čistá TCP- Mode bere další odchozí spojení od hráčů. Nezaručuje, že omezující sítě budou tento protokol povolovat.</p>
+<h2>Provoz a aktualizace</h2>
+<ol>
+<li>Použijte vlastní účet s certifikátem řetězce a práva na čtení klíčů. Omezte klíčový soubor na operační kontext. Rozšiřovat veřejný materiál CA pouze pro výslovně nakonfigurované testovací klienty.</li>
+<li>Prověřte odděleně dostupnost TCP a UDP prostřednictvím skutečně nezávislých spojení. Aktivovat pouze Relay před vytvořením nebo spojením, pokud druhá strana nemá povoleno zažít kandidáty. Adresy, které již byly odhaleny, nelze vzít zpět.</li>
+<li>Monitorujte runtime, paměť a šířku pásma procesu. Pevné hranice a zprávy jsou v <a href="KRVN-docs-Transport.md.html">Transport.md</a>. Zpráva o zastavení počítá s zprostředkovaným TCP- Používejte byty obou směrů bez vnějšího TLS- a ovládání bytů.</li>
+<li>Informujte uživatele před údržbou a počkejte na pravidelnou konec hry, pokud je to možné. Dokončit službu s popředím Strg+ C nebo nižší Linux S SIGTERM. Jádro zavírá posluchače a sezení, čeká na dělníky. Není tu žádný trvalý stav vesmíru.</li>
+<li>Pro aktualizaci vždy nahraďte startovací a síťové jádro společně. Čtení certifikátů Broker na začátku. Po obnovení zkontrolujte ověření jména hostitele a kompletní zkušební pozvánku. Pro návrat do hry, spustit předchozí verzi programu spolu s jeho jádrem. Po každém restartu jsou nutné nové pokoje a pozvánky.</li>
+</ol>
+<p>Místní funkční test nenahrazuje internetový test. Nezveřejňujte záznamy s přístupovými údaji nebo kompletní pozvánky. Správa veřejnosti DNS- Přidělení, doba platnosti osvědčení a vnější cíle.</p>
+</article>
+<a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a></main></body></html>

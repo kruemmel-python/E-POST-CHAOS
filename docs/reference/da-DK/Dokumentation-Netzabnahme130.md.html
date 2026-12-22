@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="da-DK" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Netgodkendelsestest for E-POST CHAOS 1.3.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=da-DK">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=da-DK#d4">← Udviklerhåndbog</a><a href="../../index.html?lang=da-DK">Spilvejledning</a></nav>
+<select id="lang" aria-label="Sprog"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" selected>Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Dansk · Maskinoversættelse · <a href="../Dokumentation-Netzabnahme130.md.html" lang="de">Deutsch</a></small><article><h1>Netgodkendelsestest for E-POST CHAOS 1.3.0</h1>
+<p><strong>Stående 19. December 2026 · Protokol 11 · Lokal udviklingsrevision</strong></p>
+<p>Testen anvendte separate processer på en udviklingsPC. Den Windows- og Linux- Serverkerner blev installeret efter saldokorrektion for Rita og Torsten nybygget fra samme kilde. De prøver, der er foretaget i henhold til Linux De løb på WSL i Ubuntu.</p>
+<h2>Resultater</h2>
+<table>
+<thead>
+<tr>
+<th>Område</th>
+<th>Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dedikerede servere</td>
+<td>Windows x64 og Linux x64 hver af følgende  746 nettobilledtest i  64 modes og 56 Arenas. Begge behandlet syv store - skala varianter samt 8 Aktivt aktiv TLS- forbindelser og 16 Spektatorer på samme tid. Yderligere forbindelser over grænsen blev afvist.</td>
+</tr>
+<tr>
+<td>Værelser og årstider</td>
+<td>Room bibliotek, adgangskode, parathed, genoptagelse med ny billet, AI udskiftning, avancement, turneringsplaner med 4, 8, 16, 32 og 64 Steder, sæsonændringer, afvisning af ændrede ratingdata samt løbende IP @-@ låse og stumme kredsløb bestået. Turneringen eksamen kontrollerede turneringen tidsplan.</td>
+</tr>
+<tr>
+<td>Windows- Spilklient</td>
+<td>Den testklient som spillede mod den opdaterede Windows Server i klassisk værelse og i otte - spiller team kamp. Begge brugte den sidste arena og den sidste spillbare rolle.</td>
+</tr>
+<tr>
+<td>Værtsændring i spillet</td>
+<td>I en runde på fire og en runde på otte, en anden spiller sluttede sig til i den igangværende kamp. Efter den tvungne TCP- Annullér, at en tidligere bekræftet erstatningsvært blev overtaget. I ottende runde bekræftede alle 16 Spektatorer før og efter skiftet plads. AI overtog karakteren af den fancy vært.</td>
+</tr>
+<tr>
+<td>Netværksbilleder</td>
+<td>15.759 Klassiske billeder dækket 64 tilstande 64 Tal 56 Arenaer og 15 AI niveauer. Den største var 1.909 Byte lang. Alle 250 Begivenhedsidentifikatorer blev kontrolleret separat. 47.469 Andre billeder fanget alle 392 Kombinationer af syv regler i konkurrencen og 56 Arenae indtil resultatet.</td>
+</tr>
+<tr>
+<td>Arkiver</td>
+<td>19 EPC8-, 29 EPC9 - og 44 EPC10- Billeder fra tidligere scorer blev placeret lokalt i EPC11 oversætte og re - læs. Netværkslæseren afviste de gamle formater. Kortfattede billeder blev kasseret.</td>
+</tr>
+<tr>
+<td>Sprog</td>
+<td>Testsignaler omfattede kalibrering, støj- og ekkoreduktion, automatisk volumen, fire stemmefiltre, stereo @-@ runtime og retning. De fire lokale signaler, WAV meddelelser, undertekster stilhed og den separate viewer kanal også eksisterede. Windows- Diktat anerkendt en tysk - sprog test sæt 200 syntetiseret genereret lydrammer.</td>
+</tr>
+<tr>
+<td>deceleration og Relay</td>
+<td>Udviklingsklienten modtog 0, 40, 80 og 150 ms nominel rund tid og ved 80 ms med jitter i hvert tilfælde 240 Fuldstændig TLS- Svar. Den separate Relay- test af overførte data til 23 parallel gæsteforbindelse. Et ekstra løb brugt rigtige gaming processer.</td>
+</tr>
+</tbody>
+</table>
+<p>Der blev fundet to læsefejl under nettokesten. I Arena 42 den øverste piedestal kan være midlertidigt nul i bredden, når den trækkes ind. I luft combos, kan tallene flyve over det foregående højdeinterval. Efter korrektionerne blev hele nettotesten bestået.</p>
+<h2>Verifikation</h2>
+<p>De vigtigste gentagelsesprøver er i projektet. De har brug for Python fra 3.11, OpenSSL, den respektive indfødte server kerne og for spillet tester Windows- Version med deres biblioteker. Til Windows Den lokale playport skal være gratis for testene. Testene starter den ene efter den anden.</p>
+<pre><code class="language-powershell">pwsh -NoProfile -File ./Netztest.ps1
+python -B Online/Servertest.py
+python -B Online/Servertest.py --spiel ./EPostChaos.exe
+python -B Online/Relaytest.py
+python -B Online/Relaytest.py --spiel ./EPostChaos.exe
+</code></pre>
+<p>Til Linux Test <code>python3 -B Online/Servertest.py</code> til Linux- Kernen. Operation og server er i <a href="Dokumentation-Mehrspieler.md.html">Instruktioner til multiplayer</a>.</p>
+<h2>Begrænsninger</h2>
+<p>Testene med spilprocesser kørte på Loopback. Kunstige latencer er ikke en måling af reelle Internet @-@ veje. Stemmeprøven brugte testsignaler og syntetisk sprog. Forskellige headset, akustik i rummet og anerkendelse af spontant talte sætninger blev ikke praktisk talt testet. Der var ingen offentlig tjeneste og ingen fire @-@ timers test.</p>
+<p>Målingerne med udviklingsklienten, arkivchecken og nettokorrektionen blev foretaget før den endelige balancering. Derefter kontrollerer både server og to Windows Gentagne klientforbindelser til de nybyggede serverkerner. Accept af den bærbare endepakning er et separat prøvningstrin.</p>
+</article>
+<a href="../../developer.html?lang=da-DK#d4">← Udviklerhåndbog</a></main></body></html>

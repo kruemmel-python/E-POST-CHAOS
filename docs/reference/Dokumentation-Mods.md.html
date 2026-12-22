@@ -1,4 +1,11 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mods · E-POST CHAOS</title><link rel="stylesheet" href="../style.css"><main class="reference"><a href="../developer.html">← E-POST CHAOS · Developer</a><article><h1>Eigene Schichten für E-POST CHAOS 1.3.0</h1>
+<!doctype html>
+<html lang="de-DE" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eigene Schichten für E-POST CHAOS 1.3.0 · E-POST CHAOS</title><link rel="stylesheet" href="../style.css">
+<script defer src="../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../index.html?lang=de-DE">E-POST <b>CHAOS</b></a>
+<nav><a href="../developer.html?lang=de-DE#d4">← Entwicklerhandbuch</a><a href="../index.html?lang=de-DE">Spielanleitung</a></nav>
+<select id="lang" aria-label="Sprache"><option value="de-DE" selected>Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Deutsch · Original</small><article><h1>Eigene Schichten für E-POST CHAOS 1.3.0</h1>
 <p>Öffne <strong>Firma → Mod-Verwaltung</strong>. Mit <strong>Enter</strong> spielst du die ausgewählte Kampagne. Mit <strong>F6</strong> kämpfen Computer auf allen Plätzen. Bei einem Sieg geht es mit Enter ins nächste Kapitel. Bei einer Niederlage wiederholst du die Runde. Die Vorführung darf immer weiterblättern. <strong>Esc</strong> und danach <strong>Q</strong> führen aus der Pause zurück zur Liste.</p>
 <h2>Ein eigenes Paket erstellen</h2>
 <ol>
@@ -81,4 +88,5 @@
 <h2>Version 3</h2>
 <p>Die <a href="Dokumentation-Studio130.md.html">Bühnenregie</a> speichert mit dem Kennzeichen <code>EPC_MOD_3</code>. Rolle und Gegner reichen bis 63, das Werkzeug bis 64, das Kostüm bis 24, die Kulisse bis 49 und das Ereignis bis 249. Zwischen STUDIO und den Kapiteln steht <code>REGIE 130 Persönlichkeit Anzahl</code>. 130 bezeichnet die erforderliche Version der Objektregeln. Die Persönlichkeit ist −1 für automatisch oder 0 bis 9. Danach folgen bis zu 29 Zeilen <code>TEIL Typ X Y Breite Gruppe</code>.</p>
 <p>In der Reihenfolge von 0 bis 11 stehen Plattform, Aufzug, Tür, Stapler, Wasser, Lava, Licht, Bruchglas, Auslöser, Schalter, Gegner und Boss zur Verfügung. X liegt zwischen 115 und 1100, Y zwischen 161 und 533, die Breite zwischen 42 und 326. Die rechte Kante darf 1165 nicht überschreiten. Vier Gruppen von 0 bis 3 verbinden Schalter und Türen. Doppelte Koordinaten, doppelte Startpunkte, ungeeignete Objektversionen sowie ungültige Verzweigungen verhindern den Import. Der Export validiert vor dem Ersetzen und legt eine Kopie der vorherigen Datei an.</p>
-</article></main></html>
+</article>
+<a href="../developer.html?lang=de-DE#d4">← Entwicklerhandbuch</a></main></body></html>

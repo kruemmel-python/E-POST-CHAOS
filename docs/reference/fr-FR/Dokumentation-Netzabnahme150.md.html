@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr-FR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.5.0 · Réseau et langue · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=fr-FR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=fr-FR#d4">← Guide de développement</a><a href="../../index.html?lang=fr-FR">Manuel du jeu</a></nav>
+<select id="lang" aria-label="Langue"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" selected>Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Français · Traduction automatique · <a href="../Dokumentation-Netzabnahme150.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.5.0 · Réseau et langue</h1>
+<p>Le test utilise des profils loopback et temporaires. Il n&#x27;a pas besoin de services publics. Le client de jeu et le protocole d&#x27;utilisation du noyau du serveur natif 13. Les stands des anciens protocoles peuvent être ouverts dans le studio Replay. Pour un jeu en direct, tous les participants ont besoin de la même version.</p>
+<h2>Mesures</h2>
+<ul>
+<li>Le test avec le client du jeu a 100 Exécuter les modes sur un invité et deux instances de spectateurs. Les huit sièges actifs et 24 Les spectateurs étaient occupés lorsque l&#x27;hôte était déconnecté. Le test a testé l&#x27;avancement, la prise en charge du jeu actuel par un invité, la reconnexion et l&#x27;attribution des postes de campus.</li>
+<li>Dans les huit variantes du grand combat, les entrées corrigées par la suite ont donné lieu aux mêmes images sérialisées que les actions entrées dans le temps pour un à douze tiques de retard. C&#x27;était 96 Comparaisons. Autres 108 Comparaisons testées sauts, mouvements et boucliers dans la soirée à quatre modes, contrat de temps et duel de quart. Dans les quatre modes restants, le tampon d&#x27;entrée reste actif. Le calcul du retour a lieu sur l&#x27;hôte ou le serveur dédié. Le jeu ne fait pas de prédiction sur le PC invité.</li>
+<li>Le laboratoire a également vérifié 600 Numéros d&#x27;événement, paquets de coupure et le rôle secret dans le tour d&#x27;espionnage. Les invités et les spectateurs ont chacun reçu la publicité autorisée pour leur siège.</li>
+<li>Le test audio a comparé les échocopies décalées avec 1, 53, 113 et 319 Des échantillons offset et une bande son indépendante. De plus, le niveau de bruit, le comportement des canaux et le mutisme des téléspectateurs étaient en augmentation 24 vérifié.</li>
+<li>Les Windows La reconnaissance vocale a détecté les six commandes générées par Microsoft Hedda Desktop. L&#x27;échantillon capture la grammaire et le chemin du PCM numérique vers la commande évaluée. La qualité de reconnaissance dans les salles bruyantes et sur différents microphones reste ouverte.</li>
+<li>Dans la gestion du serveur, les noms chargés du noyau natif, la liaison à loopback, ont été ajoutés au TLS-Rejoindre, muter, déconnecter, arrêter et redémarrer vérifié. Les Relay-essai utilisé 31 des connexions parallèles avec les invités.</li>
+</ul>
+<h2>Répéter</h2>
+<p>In PowerShell avec le jeu construit, les bibliothèques de serveur et OpenSSL Dans le chemin de recherche, les tests peuvent être lancés individuellement. Port 47931 doit être libre pour les tests de client et de gestion. La gestion du serveur utilise Tk.</p>
+<pre><code class="language-powershell">./Labor/Sprachtest150.ps1
+./Labor/Kern.ps1 -Job netz150
+./tmp/labor/netz150.exe
+./Netztest.ps1 -Exe ./EPostChaos.exe
+python Online/Servertest.py
+python Online/Servertest.py --spiel ./EPostChaos.exe
+python Online/Relaytest.py
+python Online/Verwaltungstest.py
+</code></pre>
+<p>À Linux vérifier le noyau natif directement avec Python 3.11 ou plus récent.</p>
+<pre><code class="language-bash">python3 Online/Serverbau.py
+python3 Online/Servertest.py
+python3 Online/Relaytest.py
+</code></pre>
+<p>Pour la répétition de la langue Labor/sprach150.cpp avec C++20- Compilateur de la KR-Toolchain, SDL3, ole32, oleaut32 et construit Uuid. Les six arguments sont des fichiers PCM bruts avec une expression chacun dans l&#x27;ordre de -Post ready, -Post waiting, -Post sourd, -Post quieter, -Post mute et -Post sous-titre. Format S16LE, 16 kHz, un canal.</p>
+<h2>Protection complète</h2>
+<p>L&#x27;échantillon séparé Labor/sicherung150.cpp utilise un profil de test nouvellement créé et le réel EPostTatarus.dll. Le jeu a deux générations avec chacune 100 Organismes exportés, fichiers re-lu et le service redémarré. Ils ont aussi comparé le dossier sportif, la biographie et la copie faite avant l&#x27;importation. Une archive modifiée, un marqueur de fin manquant et un accès concurrent au fichier ont été rejetés. Avec un fichier sport bloqué pour les accès d&#x27;écriture, il a également été vérifié que les données de profil déjà lues sont réinitialisées en cas d&#x27;erreur.</p>
+<h2>Champ d&#x27;application</h2>
+<p>Les participants concomitants étaient des processus locaux et des clients de test. Le test ne couvre pas les latences Internet, les configurations routeurs et pare-feu dans les réseaux externes. Un test de quatre heures n&#x27;a pas été effectué.</p>
+</article>
+<a href="../../developer.html?lang=fr-FR#d4">← Guide de développement</a></main></body></html>

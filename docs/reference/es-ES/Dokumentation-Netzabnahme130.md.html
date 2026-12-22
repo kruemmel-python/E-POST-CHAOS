@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es-ES" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pruebas de aceptación de redes para E-POST CHAOS 1.3.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=es-ES">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=es-ES#d4">← Guía de desarrollo</a><a href="../../index.html?lang=es-ES">Manual del juego</a></nav>
+<select id="lang" aria-label="Idioma"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" selected>Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Español · Traducción automática · <a href="../Dokumentation-Netzabnahme130.md.html" lang="de">Deutsch</a></small><article><h1>Pruebas de aceptación de redes para E-POST CHAOS 1.3.0</h1>
+<p><strong>Standing 19. Diciembre 2026 · Protocolo 11 · Revisión del desarrollo local</strong></p>
+<p>La prueba utilizó procesos separados en un PC de desarrollo. El Windows- y Linux-Se instalaron los núcleos del servidor después de la corrección de saldo Rita y Torsten recién construido de la misma fuente. Las pruebas bajo Linux Estaban corriendo en WSL en Ubuntu.</p>
+<h2>Resultados</h2>
+<table>
+<thead>
+<tr>
+<th>Zona</th>
+<th>Observación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Servidores dedicados</td>
+<td>Windows x64 y Linux x64 cada uno de los siguientes 746 análisis de imagen neta en 64 modos y 56 Arenas. Ambos procesaron siete variantes a gran escala, así como 8 Activo activo activo TLS- conexiones y 16 Espectaores al mismo tiempo. Se rechazaron nuevas conexiones por encima del límite.</td>
+</tr>
+<tr>
+<td>Habitaciones y temporada</td>
+<td>directorio de habitaciones, contraseña, preparación, reanudación con nuevo ticket, reemplazo de IA, avance, planes de torneos con 4, 8, 16, 32 y 64 Lugares, cambios estacionales, rechazo de datos de calificación cambiados, así como cerraduras IP continuas y circuitos mudos pasados. El examen del torneo controló el calendario del torneo.</td>
+</tr>
+<tr>
+<td>Windows- Cliente de juegos</td>
+<td>El cliente de prueba jugó contra la actualización Windows Servidor en habitación clásica y en combate de equipo de ocho jugadores. Ambos usaron el último escenario y el último papel jugable.</td>
+</tr>
+<tr>
+<td>Cambio de host en el juego</td>
+<td>En una ronda de cuatro y ocho, otro jugador se unió a la lucha en curso. Después de la fuerza TCP-Cancel se hizo cargo de un anfitrión de reemplazo confirmado previamente. En la octava ronda, todos confirmados 16 Espectaores antes y después de cambiar sus asientos. La AI se hizo cargo del personaje de la elegante hostia.</td>
+</tr>
+<tr>
+<td>Imágenes de red</td>
+<td>15.759 Imágenes clásicas cubiertas 64 Modos; 64 Figuras, 56 arenas; y 15 Niveles de inteligencia artificial. El más grande era 1.909 Adiós. Todos 250 Los documentos de eventos se revisaron por separado. 47.469 Otras imágenes capturadas 392 Combinaciones de siete reglas del concurso y 56 Arena hasta el resultado.</td>
+</tr>
+<tr>
+<td>Archivos</td>
+<td>19 EPC8-, 29 EPC9- y 44 EPC10-Las imágenes de las puntuaciones anteriores se colocaron localmente en EPC11 traducir y releer. El lector de la red rechazó los viejos formatos. Se descartaron imágenes cortadas.</td>
+</tr>
+<tr>
+<td>Idioma</td>
+<td>Las señales de prueba cubren calibración, ruido y reducción de eco, volumen automático, cuatro filtros de voz, tiempo de funcionamiento estéreo y dirección. También existían las cuatro señales locales, anuncios de WAV, silencio subtítulo y el canal separado de espectadores. Windows-Diktat reconoció un juego de pruebas en alemán 200 marcos de audio generados sintéticamente.</td>
+</tr>
+<tr>
+<td>desaceleración y Relay</td>
+<td>El cliente de desarrollo recibido 0, 40, 80 y 150 ms nominal de la hora y a 80 ms con jitter en cada caso 240 Completa TLS- Respuestas. El Separado Relay- Prueba de datos transmitidos 23 conexiones de invitados paralelas. Una ejecución adicional usó procesos de juego reales.</td>
+</tr>
+</tbody>
+</table>
+<p>Se encontraron dos errores de lectura durante el cheque de imagen neto. En la Arena 42 el pedestal más alto puede ser temporalmente cero en ancho cuando se tira. En combos de aire, las cifras pueden volar por encima del rango de altura anterior. Después de las correcciones, se pasó toda la prueba de imagen neta.</p>
+<h2>Verificación</h2>
+<p>Las pruebas repetibles más importantes están en el proyecto. Necesitan Python de 3.11, OpenSSL, el núcleo del servidor nativo y para las pruebas del juego Windows-Versión con sus bibliotecas. Encendida Windows El playport local debe ser libre para las pruebas. Las pruebas comienzan una después de la otra.</p>
+<pre><code class="language-powershell">pwsh -NoProfile -File ./Netztest.ps1
+python -B Online/Servertest.py
+python -B Online/Servertest.py --spiel ./EPostChaos.exe
+python -B Online/Relaytest.py
+python -B Online/Relaytest.py --spiel ./EPostChaos.exe
+</code></pre>
+<p>Encendida Linux Prueba <code>python3 -B Online/Servertest.py</code> a Linux-Core. Las opciones de funcionamiento y servidor están en <a href="Dokumentation-Mehrspieler.md.html">Instrucciones de multijugador</a>.</p>
+<h2>Limitaciones</h2>
+<p>Las pruebas con procesos de juego se llevaron a cabo en Loopback. Las tarífas más económicas artificiales no son una medición de las vías reales de Internet. La prueba de voz usó señales de prueba y lenguaje sintético. No se probaron prácticamente varios auriculares, acústica en la habitación y el reconocimiento de oraciones espontáneamente habladas. No había servicio público ni pruebas de cuatro horas.</p>
+<p>Las mediciones con el cliente de desarrollo, el cheque de archivo y la matriz de imagen neta se realizaron antes de la corrección final del balance. Después de eso, ambos controles del servidor y los dos Windows Repetidas conexiones de clientes con los núcleos de servidor recién construidos. La aceptación del paquete de extremo portátil es un paso de prueba separado.</p>
+</article>
+<a href="../../developer.html?lang=es-ES#d4">← Guía de desarrollo</a></main></body></html>

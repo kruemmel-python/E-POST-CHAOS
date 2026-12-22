@@ -2,7 +2,7 @@
   <img src="Dokumentation/images/e-post-chaos.png" width="100%" alt="E-POST CHAOS – Feierabend oder Eskalation!">
 </h1>
 
-**[Spielanleitung in 20 Sprachen](https://kruemmel-python.github.io/E-POST-CHAOS/) · [Entwicklerhandbuch](https://kruemmel-python.github.io/E-POST-CHAOS/developer.html) · [Projektdokumente](Dokumentation/)**
+**[Spielanleitung in 20 Sprachen](https://kruemmel-python.github.io/E-POST-CHAOS/) · [Entwicklerhandbuch · 76 Referenzen in 20 Sprachvarianten](https://kruemmel-python.github.io/E-POST-CHAOS/developer.html#d4) · [Projektdokumente](Dokumentation/)**
 
 <p align="center">
   <strong>Plattformkampf für vier Personen · Großkampf für bis zu acht PCs</strong><br>
@@ -388,14 +388,14 @@ Unter <kbd>F7</kbd> → **Forschung** stellt Ralf [TATARUS](https://github.com/K
 
 | Dateisprache | Dateien | Bytes | Anteil | Zeilen | Funktionen |
 |---|---:|---:|---:|---:|---:|
-| C++ | 374 | 4249832 | 87,0328 % | 87865 | 3171 |
-| Python | 65 | 401650 | 8,2254 % | 7062 | 262 |
-| PowerShell | 42 | 124816 | 2,5561 % | 2249 | 18 |
-| Go | 19 | 95824 | 1,9624 % | 4024 | 130 |
-| KR | 3 | 5039 | 0,1032 % | 148 | 10 |
-| Shell | 5 | 3599 | 0,0737 % | 91 | 0 |
-| Rust | 1 | 968 | 0,0198 % | 29 | 4 |
-| C | 1 | 659 | 0,0135 % | 16 | 0 |
+| C++ | 374 | 4249832 | 86,6762 % | 87865 | 3171 |
+| Python | 69 | 421740 | 8,6015 % | 7390 | 281 |
+| PowerShell | 42 | 124816 | 2,5456 % | 2249 | 18 |
+| Go | 19 | 95824 | 1,9544 % | 4024 | 130 |
+| KR | 3 | 5039 | 0,1028 % | 148 | 10 |
+| Shell | 5 | 3599 | 0,0734 % | 91 | 0 |
+| Rust | 1 | 968 | 0,0197 % | 29 | 4 |
+| C | 1 | 659 | 0,0134 % | 16 | 0 |
 | Java | 1 | 635 | 0,0130 % | 15 | 1 |
 
 **Sprachen innerhalb von KR** · Aufteilung der bereits gezählten KR-Dateien und Vorlagen in Bytes.

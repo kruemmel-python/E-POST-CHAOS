@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.0.0 · - Testes de aceitação locais · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=pt-BR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=pt-BR#d4">← Guia de desenvolvimento</a><a href="../../index.html?lang=pt-BR">Manual do jogo</a></nav>
+<select id="lang" aria-label="Idioma"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" selected>Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Português (Brasil) · Tradução automática · <a href="../Dokumentation-Abnahme100.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.0.0 · - Testes de aceitação locais</h1>
+<p><strong>19. Dezembro 2026 · Windows x64 · KR Compiler IDE 4.3.2</strong></p>
+<p>O pacote em análise é chamado <code>EPostChaos-1.0.0-Windows-x64.zip</code> e contém 17 Arquivos. O SHA..256- O valor do ZIP é <code>f3a4f50b0415c975a581545065798f076abf469f1c8d85af5e650a9e63a34321</code>. O EXE tem o tipo de máquina AMD64 E o SHA..256- Valor <code>3b905aab533469ba63b870e9d594f082f7d5cdac68dd4c2d37d571411f929291</code>.</p>
+<p>Desembalar o arquivo completamente. Comecem <code>EPostChaos.exe</code> e escolher <strong>Jogo rápido → Enter</strong> para a primeira rodada. Em alternativa, copia o roteiro contido <code>Installieren.ps1</code> Os arquivos sob o perfil de usuário local e cria um link. Para o teste, o alvo da instalação foi redirecionado e o link foi omitido. Nenhum perfil de usuário existente foi usado para os testes.</p>
+<h2>Testes</h2>
+<table>
+<thead>
+<tr>
+<th>Área</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KR- Construir</td>
+<td>Windows-Construir e ser rigoroso C++20-Teste com <code>-Wall -Wextra -Werror</code> Contido</td>
+</tr>
+<tr>
+<td>Produto e embalagem</td>
+<td>354 Testes bem sucedidos na construção e o mesmo 354 De novo do ZIP descompactado. Comece com o caminho de busca reduzido, menu principal, luta, quebra, retorno e terminar com sucesso. SDL e inicializou o SAPI. Todos 17 Arquivos tipo byte.</td>
+</tr>
+<tr>
+<td>Centro de jogos</td>
+<td>Traços de laboratório e jogos descompactados independentemente produzidos</td>
+</tr>
+<tr>
+<td>Campanha e modos</td>
+<td>118 Jogos Completos e 195 Testes de urina. Todos 19 Modos por F6, 10 capítulos, Ralf Epílogo, 30 ondas e torneios com 4, 8, 16 e 32 Participantes.</td>
+</tr>
+<tr>
+<td>- Imaginei</td>
+<td>331 Testes de combate; 205 Testes de mudança; e 421 Checagem editorial. Todos 168 Apresentações do 21 Os papéis com oito variantes cada um eram diferentes na comparação de pixels.</td>
+</tr>
+<tr>
+<td>Mundo de jogo</td>
+<td>Todos 570 Combinações de 19 Arenas; e 30 Eventos. 305.612 Chamadas de simulação. Entre outras coisas, seleção, posições, estresse e limites projéteis foram examinados.</td>
+</tr>
+<tr>
+<td>Funções e locais</td>
+<td>7.980 Duels de 210 pares, ambos os lugares de ordem e 19 Arenas. 7.980 Repetimos com arquivos de resultados bytes, incluindo os valores do teste de status. Não há limite de tempo.</td>
+</tr>
+<tr>
+<td>Perfis e Estúdio</td>
+<td>82 Testes incluindo armazenamento de imagens. Importação de um dos 0.9.0- Programa de teste gerado arquivo, backup, separação de perfil, importação de arena, dados corrompidos, 900 Reproduza as imagens, Ultrabreit em 2560 × 1080 e saída de áudio no fluxo virtual para todos os dez títulos.</td>
+</tr>
+<tr>
+<td>Vídeo</td>
+<td>Oito segundos de AVI sem som. Amostra FF reconhecida 240 Imagens com 640 × 360 Pixels. FFmpeg descodificava o fluxo sem erros.</td>
+</tr>
+<tr>
+<td>Manual</td>
+<td>51 Páginas, navegação interna, novas imagens do jogo. A criação não relatou nenhum texto transbordando.</td>
+</tr>
+</tbody>
+</table>
+<p>Durante a integração, o mouse clica no retrato deslocado de Ralf, o aviso de TATARUS, A figura pode ser corrigida após uma queda na roleta de camadas e a inicialização do teste da tela da LAN. Os testes associados foram repetidos.</p>
+<h2>Equilíbrio</h2>
+<p>Em um separado <a href="Dokumentation-Figuren100.md.html">Teste de equilíbrio</a> Acabou 47.400 Duels dentro do prazo. Na 17.640 Duels com todo o esquadrão foram as ações vencedoras por papel entre 42,02 e 56,31 Percentagem Ralf Vencedor exatamente 50 Percentagem Esta corrida usou as seis arenas clássicas. A escala de alcance estendido posterior é limitada à caixa de areia.</p>
+<p>Em comparação direta com sete etapas ganhas Rita 1.772 de 3.360 - Muito. Torsten 1.585. Três terminaram em empate. As comparações menores no nível profissional revelaram 114 e 116 Victories para Rita Cada um de 240 Duels. Pelas medições, nenhuma igualdade pode ser derivada em qualquer nível ou para jogadores humanos.</p>
+<h2>Saída da imagem em 60 Hz</h2>
+<p>Duas corridas cada uma com 2.160 Fotos, quatro figuras, carga de voz e repetição. VSync permaneceu ativo até a última foto. O tempo ativo começa após a fase de espera programada e inclui entrada, simulação, exibição e tempo de espera em SDL_RenderPresent. O intervalo entre dois retornos também inclui a fase de espera planejada.</p>
+<table>
+<thead>
+<tr>
+<th>Medição</th>
+<th style="text-align:right">Pista 1</th>
+<th style="text-align:right">Pista 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tempo ativo, mediana</td>
+<td style="text-align:right">9,00 - Sra</td>
+<td style="text-align:right">8,99 - Sra</td>
+</tr>
+<tr>
+<td>Tempo ativo, 99. Percentil</td>
+<td style="text-align:right">9,64 - Sra</td>
+<td style="text-align:right">9,37 - Sra</td>
+</tr>
+<tr>
+<td>Tempo de atividade, máximo</td>
+<td style="text-align:right">19,22 - Sra</td>
+<td style="text-align:right">10,82 - Sra</td>
+</tr>
+<tr>
+<td>Tempo ativo acabou 16,67 - Sra</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Distância de saída, mediana</td>
+<td style="text-align:right">16,66 - Sra</td>
+<td style="text-align:right">16,66 - Sra</td>
+</tr>
+<tr>
+<td>Distância de saída, 99. Percentil</td>
+<td style="text-align:right">17,28 - Sra</td>
+<td style="text-align:right">17,02 - Sra</td>
+</tr>
+<tr>
+<td>Distância de saída, máximo</td>
+<td style="text-align:right">26,89 - Sra</td>
+<td style="text-align:right">18,51 - Sra</td>
+</tr>
+<tr>
+<td>Retorna por segundo</td>
+<td style="text-align:right">60,003</td>
+<td style="text-align:right">60,015</td>
+</tr>
+</tbody>
+</table>
+<p>É mesmo 99. Percentil de tempo ativo está abaixo em ambas as corridas 16,67 Sra. Um limite superior contínuo de 16,67 Ms para cada imagem individual não está ocupada.</p>
+<h2>Rede</h2>
+<p>Separar Windows Processos no mesmo PC checaram a conexão local, três convidados, saída de voz sem seu próprio eco, dois espectadores, todos 19 Modos, exibição da LAN UDP, votação, bloqueio, substituição de IA e reconexão no mesmo lugar. Sobre o lançamento privado separado Relay veio 240 Completa TLS-Respostas.</p>
+<p>Os cinco testes locais seguintes incluíam 120 Respostas sem e 120 com carga de voz sintética. A tabela mostra o tempo desde o envio da entrada até receber o estado associado. Nos protocolos, nenhum bloco de áudio perdido foi contado.</p>
+<table>
+<thead>
+<tr>
+<th>Total maturidade adicional</th>
+<th style="text-align:right">Mediana sem linguagem</th>
+<th style="text-align:right">Mediana com linguagem</th>
+<th style="text-align:right">95. Percentil com linguagem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 - Sra</td>
+<td style="text-align:right">1,54 - Sra</td>
+<td style="text-align:right">1,43 - Sra</td>
+<td style="text-align:right">2,93 - Sra</td>
+</tr>
+<tr>
+<td>40 - Sra</td>
+<td style="text-align:right">42,96 - Sra</td>
+<td style="text-align:right">48,23 - Sra</td>
+<td style="text-align:right">53,78 - Sra</td>
+</tr>
+<tr>
+<td>80 - Sra</td>
+<td style="text-align:right">82,90 - Sra</td>
+<td style="text-align:right">92,54 - Sra</td>
+<td style="text-align:right">101,49 - Sra</td>
+</tr>
+<tr>
+<td>150 - Sra</td>
+<td style="text-align:right">152,98 - Sra</td>
+<td style="text-align:right">153,41 - Sra</td>
+<td style="text-align:right">166,14 - Sra</td>
+</tr>
+<tr>
+<td>80 Ms com flutuações</td>
+<td style="text-align:right">95,02 - Sra</td>
+<td style="text-align:right">100,07 - Sra</td>
+<td style="text-align:right">114,88 - Sra</td>
+</tr>
+</tbody>
+</table>
+<h2>Limites e repetição</h2>
+<p>Os testes foram realizados com diretórios isolados e várias chamadas de teste separadas. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme100.ps1">Labor/Abnahme100.ps1</a> Coleta os passos mais importantes para futuras repetições. Os dois históricos 13Série 200 e o decodificador externo são exames adicionais. A ligação não foi re-run como um todo.</p>
+<p>Um teste de quatro horas foi excluído. Não foram testados fones de ouvido físicos e controladores, jogos com grupos humanos, PCs separados, internet pública e reais 75-, 120- ou 144 Monitores de Hz. O botão de atualização abre o GitHub-Lançamento no navegador. O Privado Relay Precisa de seu próprio servidor. Nenhum serviço público foi prestado.</p>
+</article>
+<a href="../../developer.html?lang=pt-BR#d4">← Guia de desenvolvimento</a></main></body></html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es-ES" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 2.1.0 · Pruebas de aceptación local · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=es-ES">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=es-ES#d4">← Guía de desarrollo</a><a href="../../index.html?lang=es-ES">Manual del juego</a></nav>
+<select id="lang" aria-label="Idioma"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" selected>Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Español · Traducción automática · <a href="../Dokumentation-Abnahme210.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 2.1.0 · Pruebas de aceptación local</h1>
+<h2>Jugar</h2>
+<p>Abierto <strong>F5 → P → F1</strong>. Si no se configura ningún servidor, copiar el DNS nombre y puerto. En el directorio use <strong>B</strong> para confirmar. Las invitaciones privadas del tipo anterior siguen siendo posibles. Los jugadores son responsables de compartir contraseñas o códigos cortos.</p>
+<h2>Resultados de prueba</h2>
+<table>
+<thead>
+<tr>
+<th>Prueba</th>
+<th>Observación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KR Compiler IDE 4.3.2 y Windows x64</td>
+<td>1.079 Se han realizado pruebas integradas. El paquete desarrollador se desempañó y se combinó con el KRVN-Cliente y núcleo servidor existente compilado. Luego vino la ayuda de claves offline, scripts de distribución y documentación. Las fuentes de juego y red compiladas se compararon con el archivo.</td>
+</tr>
+<tr>
+<td>Windows- Instalación</td>
+<td>1.079 Pruebas pasadas. 172 Archivos de carpeta del juego, versión desempaquetada e instalada a través de SHA-256 comparado.</td>
+</tr>
+<tr>
+<td>Linux-Juego</td>
+<td>1.079 cheques en el paquete desenvasado en Wine 9.0 Bajo Ubuntu 24.04 en WSL con equipos de audio virtuales. El Linux- Salida del cliente del juego utiliza el Windows-EXE. El Linux-Broker es nativo.</td>
+</tr>
+<tr>
+<td>Lista de las sesiones</td>
+<td>Tres invitados buscaban un espacio público protegido por contraseña a través del intermediario. Un luchador usó una conexión directa, otro y el espectador usó Relay. Un asiento fue restaurado después de la interrupción. Los cuatro procesos dieron el mismo resultado.</td>
+</tr>
+<tr>
+<td>TV, Copa Mundial y clase de empresa conjunta</td>
+<td>Un anfitrión y tres espectadores por escenario. Las pruebas de TV también probaron consejos, afinación, reacciones y sonido sintético. El grupo votó por una máquina. Después de la primera facturación, los cuatro procesos reportados 16.918 el euro; 20 personal; 69 Moralidad, cuatro suministros, cuatro máquinas y 238 Unidades ordenadas.</td>
+</tr>
+<tr>
+<td>Falta de la línea</td>
+<td>Más tarde uniendo al público, cancelación del host en marco 198. Jugadores y espectadores de marco 214 Reconectado. Alojamiento en el asiento 2 y AI para el lugar elegante para enmarcar 244 observado. Medida TATARUS Valores 0,06 y 0,095.</td>
+</tr>
+<tr>
+<td>Pruebas adicionales</td>
+<td>El aborto y la reinscripción, así como el huésped artificialmente retrasado, pasaron por caminos mixtos. La clasificación regional fue con Online/Welttest.py Lo comprobé.</td>
+</tr>
+<tr>
+<td>Mundial continuo</td>
+<td>181 simulados encuentros y inicio del próximo ciclo. En la carrera separada con un corto tiempo de tránsito espacial, un huésped posterior observó la transmisión. La estación dio a conocer una nueva habitación después de la caducidad. Los huéspedes deben reunirse con la nueva habitación.</td>
+</tr>
+<tr>
+<td>Broker</td>
+<td>Windows y Ubuntu bajo WSL. Las pruebas incluyeron IPv6, tres aplicaciones de contraseña paralelas, directorio, forzado Relay, camino directo, cambio de puerto y 16 MiB por dirección TCP, directo UDP y UDP-Relay. La prueba de carga separada en 100 Ciclos terminado después de la ronda 301 Segundos con cero habitaciones, conexiones activas y entradas.</td>
+</tr>
+<tr>
+<td>Idioma</td>
+<td>20 Catálogos con cada uno 22.570 Llaves. La búsqueda se realizó en todas las variantes de idiomas. Se examinaron visualmente las opiniones alemanas y árabes. Queda pendiente una revisión completa de la lengua materna.</td>
+</tr>
+<tr>
+<td>Disposición</td>
+<td>Spielpaket.ps1 tiene un certificado temporal TLS-Se ha comprobado la conexión y se genera una lista de direcciones para la carpeta del juego.</td>
+</tr>
+</tbody>
+</table>
+<h2>Corregido en el test</h2>
+<p>La unión simultánea podría fallar si se utiliza el cheque de contraseña. La prueba espera ahora la capacidad gratuita. Para puertos dinámicos, el intermediario tiene en cuenta las reservas UDP-Bloquea y comprueba pares de puertos alternativos. Los escenarios afectados fueron probados con éxito de nuevo. En la prueba gráfica separada, el PDF estaba desaparecido en la carpeta de prueba. La repetición con PDF existía.</p>
+<h2>Ámbito de aplicación</h2>
+<p>El contrato incluye el examen y la entrega locales del intermediario autooperado. No se ha creado ningún servidor público permanente. No hay prueba sobre conexiones independientes de Internet, CGNAT celular o cambio real WLAN. Es UDP-Proceedings of KRVN Usa tus propios candidatos y caminos de retroceso. El STUN- El servicio de indagación se utiliza para el diagnóstico. La implementación no proporciona la interoperabilidad completa de ICE o TURN. Un cambio completo del acceso a Internet puede requerir un restablecimiento del período de sesiones.</p>
+<p>Cada búsqueda incluirá un intermediario. Los favoritos son nombres locales, no confirmados. La fuerza del juego viene del perfil. Una capa común de la empresa utiliza su propio equilibrio de encuentro. La clasificación mundial incluye los archivos de temporada integrados por el operador. Un anfitrión de reemplazo requiere un permiso previamente otorgado y un intermediario en curso. El TATARUS Los valores se toman cuando el perfil está conectado activamente fuera del modo de competencia. Las pruebas de habla utilizaron un tono de prueba sintético. El examen de cuatro horas se omitió según lo acordado.</p>
+<p>El PDF existente 2.0.0 se mantiene. Explicar las nuevas funciones Dokumentation/Freitag210.md, Dokumentation/DauerWM210.md y Dokumentation/Online210.html y asistencia integrada. La instalación del servidor está en Betrieb210.md descrito en el paquete de corredores respectivos.</p>
+</article>
+<a href="../../developer.html?lang=es-ES#d4">← Guía de desarrollo</a></main></body></html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru-RU" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KR Developer Control Center 2.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ru-RU">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ru-RU#d4">← Руководство разработчика</a><a href="../../index.html?lang=ru-RU">Руководство по игре</a></nav>
+<select id="lang" aria-label="Язык"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" selected>Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Русский · Машинный перевод · <a href="../Dokumentation-Control170.md.html" lang="de">Deutsch</a></small><article><h1>KR Developer Control Center 2.0</h1>
+<p>Нажмите в главном меню <strong>ADMIN</strong>. Подождите, пока тестовая копия будет готова. Кликните сверху <strong>F3 Монитор</strong> или давления <strong>F3</strong>. Предыдущие из них 30 Инструменты и командный режим остаются доступными. Esc Сначала закрывает монитор, потом Esc Оставляет тестовую копию, когда вход пуст. Монитор не выполняет транзакции.</p>
+<h2>Измерения</h2>
+<p>Выберите всадника с мышью или с Tab А затем изображение вверх и вниз. Нажмите на одну из шести плиток или выберите ее сверху и снизу. В линии детализации показана величина с большей точностью. Линия указывает на недостающее измерение.</p>
+<table>
+<thead>
+<tr>
+<th>Всадники</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>организмы</td>
+<td>На левой и на правой стороне выберите один из них 100 персонал. Монитор показывает шаги, импульс, кислород, нагрузку, синапсы, взаимодействия, а также местоположение и активность.</td>
+</tr>
+<tr>
+<td>Отношения</td>
+<td>Левый и правый меняют второго сотрудника. Помощь и конфликты приходят из хранимой городской хроники. Он может быть прочитан только в тесте. Стоимость в два раза помогает минус три раза спор, ограниченный до -16 до +16. Контакты А и В представляют собой совокупные взаимодействия соответствующих организмов.</td>
+</tr>
+<tr>
+<td>Ресурсы</td>
+<td>кадровая ставка, рабочая ставка Windows- процесс игры в MiB, доля ЦП в общей емкости, время выполнения и время компании. Для измерения процесса требуется по крайней мере два временных окна 750 Мисс.</td>
+</tr>
+<tr>
+<td>Сеть</td>
+<td>Последнее измерение текущего онлайн-соединения в той же игровой сессии с указанием времени. RTT и Jitter показывают максимумы по местам, наборы данных и опущенные аудиопакеты — это суммы соединений. Сама тестовая копия остается оффлайн. Никаких адресов, ключей или разговоров на экспорт.</td>
+</tr>
+<tr>
+<td>Экономика</td>
+<td>Ликвидность, долги, задолженность, отсортированное количество, моральный дух и запас тестовой копии.</td>
+</tr>
+</tbody>
+</table>
+<h2>Сравнения</h2>
+<ol>
+<li>Пресса <strong>F5</strong> или щелчком <strong>Уведомить о статусе</strong>. База останется в памяти на время тестовой сессии.</li>
+<li>Закройте монитор с помощью Esc. Выберите другой источник кофе в Центре управления. Откройте монитор снова.</li>
+<li>Разница от исходного уровня проявляется как Δ. Четыре неизменяемых значения исторической пары не показывают никакой разницы.</li>
+<li><strong>F6</strong> Писать KR-Monitor-&lt;runtime&gt;.csv в папку профиля. CSV содержит заголовок и 30.318 Измерительные линии для 100 организмов; 4.950 Пары и трое других гонщиков. Секция столбца отсчитывает вкладки 0. Личные данные начинаются с 1. Пустые поля указывают на недоступность данных. Еще один F5- Давление сбрасывает базу.</li>
+</ol>
+<p>Существующее командование <strong>экспорт</strong> для KR-Messwerte.csv, KR-Konzern.csv и KR-Protokoll.txt Также он может быть использован независимо от этого. испытания на Labor/Control170.cpp Требуется игра как KR- Блок перевода, DLL-версии и пустой каталог тестов.</p>
+</article>
+<a href="../../developer.html?lang=ru-RU#d4">← Руководство разработчика</a></main></body></html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="uk-UA" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Спільне управління · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=uk-UA">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=uk-UA#d4">← Посібник розробника</a><a href="../../index.html?lang=uk-UA">Інструкція до гри</a></nav>
+<select id="lang" aria-label="Мова"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" selected>Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Українська · Машинний переклад · <a href="../Dokumentation-Vorstand160.md.html" lang="de">Deutsch</a></small><article><h1>Спільне управління</h1>
+<p>Відкриття E-POST CHAOS Головний офіс Групи, старт за сценаріями <strong>Спільне управління</strong> І залишити офіс відкритим. Компанія працює на ігровому калькуляторі. Інші люди працюють з вами через браузер. Всім бачить 19 перераховані ділянки. Для незалежної компанії з власним сервером, є <a href="Dokumentation-Wirtschaft170.md.html">Безперервна операція</a>.</p>
+<h2>Спробуйте локально</h2>
+<p>Початок в папці проекту Python від 3.10 послуги. Текст є папкою активного балу, в якому гра файли <code>Vorstand.txt</code> виробляють.</p>
+<pre><code class="language-powershell">py -3 Online/Vorstand.py &quot;C:\Spiele\Mein Profil&quot;
+</code></pre>
+<p>Відкрито <a href="http://127.0.0.1:8160/">Дошка</a> Введіть один з дев&#x27;яти ключів, виданих за запуску. Кілька ролей можна працювати в окремих вкладках. Сервіс генерує нові ключі, щоразу перезавантажуються.</p>
+<table>
+<thead>
+<tr>
+<th>Ключові ключові слова</th>
+<th>Змінені напрямки</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Менеджмент</td>
+<td>Усі спільні райони</td>
+</tr>
+<tr>
+<td>Фінанси</td>
+<td>Фінанси, інвестиції, місця проведення конкурсу, майбутній фонд, світовий ринок</td>
+</tr>
+<tr>
+<td>IT</td>
+<td>KR Research Labs</td>
+</tr>
+<tr>
+<td>Дослідження</td>
+<td>Дослідження та дослідження KR Research Labs</td>
+</tr>
+<tr>
+<td>Логістика</td>
+<td>Виконавці, автопарки, локації</td>
+</tr>
+<tr>
+<td>Спортивний</td>
+<td>Спорт</td>
+</tr>
+<tr>
+<td>Рада робіт</td>
+<td>Рада робіт</td>
+</tr>
+<tr>
+<td>Продукція</td>
+<td>Виконавці, флот, дослідження, кава</td>
+</tr>
+<tr>
+<td>КОМПЛЕКС</td>
+<td>Персонал, приватна рада</td>
+</tr>
+</tbody>
+</table>
+<p>Виберіть область у верхній частині і підтвердити дію з клавішами стріли на екрані. Їх значення відповідає лівому і правому в грі. Відобразити оновлення кожні три секунди. Гра перевіряє замовлення з даними поточного струму та наявними грошима. Перевірити результат перед прийняттям наступного рішення. Поговоріть на обрану людину при зміні. Послуга не пропускає замовлення. Якщо перегляд гри було над 20 Якщо послуга не вдається секунд, не приймається нові замовлення.</p>
+<h2>У приватній мережі</h2>
+<p>Використовуйте дійсність для ім&#x27;я користувача TLS-Створити і пов&#x27;язаний приватний ключ. Замініть прикладну адресу з адресом LAN гри комп&#x27;ютером.</p>
+<pre><code class="language-powershell">py -3 Online/Vorstand.py &quot;C:\Spiele\Mein Profil&quot; --host 192.168.1.25 --port 8160 --cert zertifikat.pem --key schluessel.pem
+</code></pre>
+<p>Відкриваємо браузер HTTPS Адреса з відповідним хостом і портом. Тільки пропустіть на відповідну клавішу з репелом через захищений канал. Послуга призначена для приватного туру в перевіреній локальній мережі або VPN. Оздоблення його з Strg+C. Гра зберігає компанію як звичайно.</p>
+</article>
+<a href="../../developer.html?lang=uk-UA#d4">← Посібник розробника</a></main></body></html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="sv-SE" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stora strider · Strid och kontroller · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=sv-SE">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a><a href="../../index.html?lang=sv-SE">Spelhandbok</a></nav>
+<select id="lang" aria-label="Språk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" selected>Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Svenska · Maskinöversättning · <a href="../Dokumentation-Grosskampf-Kampf.md.html" lang="de">Deutsch</a></small><article><h1>Stora strider · Strid och kontroller</h1>
+<h2>Kontroller</h2>
+<p>På <strong>Studio - Grand Battle</strong> Förändringar <strong>R</strong> mellan de åtta kända reglerna. Enter Börja med en människa, F6 med åtta bots. Online väljer värden regeln med R. Den stora kampen använder den gemensamma inmatningen av tangentbordet 1 och den första kontrollen. Följande exempel gäller standarduppdraget.</p>
+<ul>
+<li><strong>S / B</strong> blockerad. Maximalt 42 Aktivt skydd av åtgärder motsvarar normal hastighet 0,7 sekunder. En blockerad kontakt förbrukar sju fler enheter. Flera träffar i samma steg ladda skölden tillsammans. Det sista skyddade steget kommer att avvärja alla vanliga träffar.</li>
+<li>Följande block kommer att vara 30 aktiva steg, dvs. vid normal hastighet en halv sekund. Rörelse är fortfarande möjligt. Släpp en gång för omblockering, även under låset. Innan en paus, varje steg utan ett block regenererar exakt en enhet. Således kan en nästan begagnad sköld inte fyllas upp omedelbart genom att kort släppa taget.</li>
+<li><strong>S + F / B + X</strong> Kasta nästa nåbara motståndare framför figuren, även genom ett aktivt block. Range of range 65 horisontell, 54 vertikal. Teammedlemmar och tecken med träffskydd är inte giltiga mål. Kullen har 34 Steg nedkylning. Utan ett uppnåeligt mål är ingången fortfarande ett block. En oberoende manöver hittills har inte fördrivits.</li>
+<li><strong>G / Y</strong> Kostnader 50 Energi. Utan tillräckligt med energi utlöses en chock som tidigare när den släpps omedelbart. Om det finns för lite energi, är ingen speciell öronmärkt. En superladdad Ralf I utvecklarkriget håller det sina egna regler.</li>
+<li>Baren under varje namn visar energi. På scenen markerar ljusa fästen träffskyddet och sju segment markerar skölden. Under etappen är lastreserven, ett plus för återhämtning, ett utropsmärke på högst sju enheter, brytande barriär eller samtalet att släppa. Med tips på, små slag indikerar hopp och en punkt indikerar attackberedskapen. I den stora kampen finns det ingen särskild räddning eller Ripostenstatus.</li>
+</ul>
+<h2>Tekniska beslut</h2>
+<p>Gränsen för 42 motsvarar det tidigare permanenta fönstret. Sju ytterligare enheter motsvarar en sjättedel av aktien. Blockeringen börjar i det första oskyddade steget, varefter 29 blockerade steg kvar. Lastvärdet och den aktiva skylten visas är separata. Den åttasitsiga simuleringen bearbetar ingångarna på alla platser innan kontaktupplösningen. Hits, återkomster och växling till eller från AI tar bort öppna avsikter.</p>
+<p>Den lokala buffertlängden är fixerad i början. På nätet räknas myndigheten på fem aktiva steg. Efter behandling av ingångssteget är en avsikt fortfarande giltig upp till och med n + N högst. Aktiva steg utan ingångsutgivning i slow motion åldras inte bufferten. Det hoppade ingångssteget lagras med sina modifierare. Nya flankar dyker upp. Ett bundet kast ska endast använda samma mål och samma synvinkel. Block, rörelse och hållna tunga attacker är inte ytterligare buffertaktioner.</p>
+<p>De tolv baksläparna innehåller hela satsen inklusive buffert, försenad ingång och brytningstillstånd. Canonisk export använder explicita fält utan vadslagning. Nya nätverkspartners förhandlar om förlängningen via Q0-bekräftelsen. Bildöverföringen skickar inte förmarkerade nycklar eller avsedda mål. Den som 35 Byte long add-on innehåller identifierare, displayformat, buffertlängd och fyra offentliga fält per utrymme. Gamla räknare och åskådare får basvyn. Om det inte finns någon utvidgning, lovar annonsen inte några nya regler i spelet. Gamla bilder läser aktiva sköldar som en belastning och börjar utan buffertinnehåll. En förändring av värd kastar bort lokala avsikter. Nya gäster kan använda q och byte 8 Ta bort öppna ingångar på värden eller servern.</p>
+<h2>Bevis</h2>
+<p>De historiska indata som underordnas förblev oförändrade. Följande kommandon ställer in KR-Compiler i sökvägen framåt. Utgångs- och temporära filer finns på H:.</p>
+<pre><code class="language-powershell">$env:TEMP = $env:TMP = 'H:/EPC160/gross'
+g++.exe -std=c++20 -Wall -Wextra -Werror -I. Auftrag/Pruefstand/Fokus.cpp -o H:/EPC160/gross/post.exe
+&amp; H:/EPC160/gross/post.exe
+g++.exe -std=c++20 -Wall -Wextra -Werror -I. Labor/grosskampf.cpp -o H:/EPC160/gross/check.exe
+&amp; H:/EPC160/gross/check.exe
+python -B Online/Serverbau.py --ausgabe H:/EPC160/gross
+python -B Online/Servertest.py --kern H:/EPC160/gross/EPostServer.dll --openssl C:/msys64/mingw64/bin/openssl.exe
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Område</th>
+<th>Objektiv och övervakning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fokus före och efter förändring</td>
+<td>Innan innan 420 av 430 och i ett steg 42 till 44 Värdena 42, 0, 1. Så, som begärts 42 av 430 och 42, 0, 0. Standard strid oförändrad paus 90, fantastisk 32, utmattning 47.</td>
+</tr>
+<tr>
+<td>Åtta lokala platser</td>
+<td>Alla åtta av dem 42 av 430. Vid 41 och stegen och upprepningen av 225 av 430. block av 30, släpp under låset, rörelsen, flera kontakter och träffa kontrolleras på gränsen.</td>
+</tr>
+<tr>
+<td>Labor/grosskampf.cpp</td>
+<td>3.711 Framgångsrika enskilda tester inklusive alla åtta regler, bot-slutförande, lagfilter, samtidiga kast, hoppa på landning, buffertgränser 0, 1, 5 och 8, abort, långsam rörelse, energi, statlig återgång och jämförelse av den korrigerade med den aktuella ingångssekvensen.</td>
+</tr>
+<tr>
+<td>Online/Servertest.py</td>
+<td>Windows-Server med 100 lägen och 100 arenor, 1.163 Nettobilder, åtta regler för storslagen kamp och efterbliven beräkning framgångsrika. TLS-Testa på loopback med åtta spelare och 24 Spectatorer inklusive blandad drift med och utan förhandlingsförlängning. Inga oberoende fysiska datorer eller hårdvarukontroller i denna översyn.</td>
+</tr>
+<tr>
+<td>Presentation</td>
+<td>Det integrerade testet i test.hpp Producerad Grosskampf-Schild.png och Grosskampf-Bruch.png jämför det kanoniska tillståndet före och efter presentationen.</td>
+</tr>
+</tbody>
+</table>
+<p>Ändrade vägar inkluderar gross.hpp, achtkampf.hpp, meisterschule.hpp, netzliga.hpp, netzrunde.hpp, netz.hpp, spiel.hpp, Online/Serverkern.cpp och Online/Server.py. De separata undersökningarna ska genomföras i Labor/grosskampf.cpp, Online/Servertest.py och test.hpp.</p>
+</article>
+<a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a></main></body></html>

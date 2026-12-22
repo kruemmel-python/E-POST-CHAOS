@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es-ES" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grandes batallas · Combate y controles · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=es-ES">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=es-ES#d4">← Guía de desarrollo</a><a href="../../index.html?lang=es-ES">Manual del juego</a></nav>
+<select id="lang" aria-label="Idioma"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" selected>Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Español · Traducción automática · <a href="../Dokumentation-Grosskampf-Kampf.md.html" lang="de">Deutsch</a></small><article><h1>Grandes batallas · Combate y controles</h1>
+<h2>Controles</h2>
+<p>Encendida <strong>Studio - Gran Batalla</strong> Cambios <strong>R</strong> entre las ocho reglas conocidas. Enter Empieza con un humano, F6 con ocho bots. En línea, el host elige la regla con R. La gran lucha utiliza la entrada común del teclado 1 y el primer controlador. Los siguientes ejemplos se refieren a la asignación estándar.</p>
+<ul>
+<li><strong>S / B</strong> bloqueado. Máximo 42 Protección de pasos activos corresponde a la velocidad normal 0,7 segundos. Un contacto bloqueado consume siete unidades más. Múltiples golpes en el mismo paso cargan el escudo juntos. El último paso protegido evitará todos los golpes regulares.</li>
+<li>El siguiente bloque durará 30 pasos activos, es decir, a velocidad normal medio segundo. El movimiento es posible. Libera una vez para volver a bloquear, incluso durante la cerradura. Antes de un descanso, cada paso sin un bloque regenera exactamente una unidad. Así, un escudo casi usado no puede ser llenado inmediatamente por brevemente dejar ir.</li>
+<li><strong>S + F / B + X</strong> Tira al siguiente oponente accesible delante de la figura, incluso a través de un bloque activo. Rango de rango 65 horizontal, 54 vertical. Los miembros del equipo y los personajes con protección contra impactos no son objetivos válidos. El litro tiene 34 Pasos enfriados. Sin un objetivo alcanzable, la entrada sigue siendo un bloque. Hasta ahora no se ha desplazado una maniobra independiente.</li>
+<li><strong>G / Y</strong> Costos 50 Energía. Sin suficiente energía, un shock se activa como antes cuando se libera inmediatamente. Si hay poca energía, no se asigna especial. Una supercarga Ralf En la guerra de desarrolladores, mantiene sus propias reglas.</li>
+<li>La barra bajo cada nombre muestra energía. En el escenario, los soportes brillantes marcan la protección del golpe y siete segmentos marcan el escudo. Bajo el escenario se encuentra la reserva de carga, un plus para recuperación, una marca de exclamación de un máximo de siete unidades, la barrera de ruptura o la llamada a la liberación. Con indicios en, pequeños golpes indican saltos y un punto indica la preparación del ataque. En la gran lucha, no hay rescate especial ni Ripostenstatus.</li>
+</ul>
+<h2>Decisiones técnicas</h2>
+<p>El límite 42 corresponde a la ventana permanente anterior. Siete unidades adicionales corresponden a una sexta parte de la reserva. El bloqueo comienza en el primer paso sin protección, después de lo cual 29 Quedan los pasos bloqueados. El valor de carga y la pantalla de señal activa son independientes. La simulación de ocho asientos procesa los insumos de todos los lugares antes de la resolución de contacto. Golpea, reaparece y cambia a o desde AI eliminar las intenciones abiertas.</p>
+<p>La longitud del búfer local se fija al principio. En línea, la autoridad cuenta con cinco pasos activos. Después de procesar el paso de entrada, una intención sigue siendo válida hasta y incluyendo n + N en la mayoría. Los pasos activos sin la liberación de entrada en movimiento lento no envejecen el búfer. El paso de entrada saltado se almacena con sus modificadores. Están surgiendo nuevos flancos. Un tiro atado utilizará sólo el mismo objetivo y la misma línea de visión. El bloqueo, el movimiento y los ataques pesados no son acciones adicionales de amortiguación.</p>
+<p>Los doce atrasos contienen todo el lote incluyendo los estados de amortiguación, entrada retardada y rotura. Exportación canónica utiliza campos explícitos sin relleno. Nuevos socios de red negocian la extensión a través de la confirmación Q0. La transmisión de imagen no envía claves premarcadas o objetivos previstos. El 35 Byte long add-on contiene identificador, formato de visualización, longitud de amortiguación y cuatro campos públicos por espacio. Los mostradores y espectadores antiguos reciben la vista base. Si no hay ampliación, el anuncio no promete ninguna nueva reglas del juego. Imágenes de moda viejas leen escudos activos como carga y comienzan sin contenido de amortiguación. Un cambio de host descarta las intenciones locales. Los nuevos huéspedes pueden utilizar q y byte 8 Eliminar los insumos abiertos en el host o servidor.</p>
+<h2>Pruebas</h2>
+<p>Los datos históricos de entrada en orden no se modificaron. Los siguientes comandos establecen los KR-Compilador en el camino de búsqueda por delante. La salida y los archivos temporales están en H:.</p>
+<pre><code class="language-powershell">$env:TEMP = $env:TMP = 'H:/EPC160/gross'
+g++.exe -std=c++20 -Wall -Wextra -Werror -I. Auftrag/Pruefstand/Fokus.cpp -o H:/EPC160/gross/post.exe
+&amp; H:/EPC160/gross/post.exe
+g++.exe -std=c++20 -Wall -Wextra -Werror -I. Labor/grosskampf.cpp -o H:/EPC160/gross/check.exe
+&amp; H:/EPC160/gross/check.exe
+python -B Online/Serverbau.py --ausgabe H:/EPC160/gross
+python -B Online/Servertest.py --kern H:/EPC160/gross/EPostServer.dll --openssl C:/msys64/mingw64/bin/openssl.exe
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Zona</th>
+<th>Objetivo y supervisión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Céntrate antes y después del cambio</td>
+<td>Antes 420 de 430 y a un paso 42 a 44 los valores 42, 0, 1. Entonces, como se le pidió 42 de 430 y 42, 0, 0. Combate estándar sin cambios 90, impresionante 32, agotamiento 47.</td>
+</tr>
+<tr>
+<td>Ocho lugares locales</td>
+<td>Todos los ocho de ellos 42 de 430. En caso de que se trate 41 Luego, los pasos y la repetición de la 225 de 430. bloque de 30, liberación durante la cerradura, movimiento, contacto múltiple y golpe en la frontera.</td>
+</tr>
+<tr>
+<td>Labor/grosskampf.cpp</td>
+<td>3.711 Exitosas pruebas individuales incluyendo las ocho reglas, terminación bot, filtros de equipo, lanzamientos simultáneos, salto al aterrizaje, límites de amortiguación 0, 1, 5 y 8, abortar, cámara lenta, energía, readback del estado y comparación de los corregidos con la secuencia de entrada oportuna.</td>
+</tr>
+<tr>
+<td>Online/Servertest.py</td>
+<td>Windows-Server con 100 modos y 100 arenas, 1.163 Imágenes netas, ocho reglas de gran batalla y cálculo atrasado exitoso. TLS-Prueba en el bucle con ocho jugadores y 24 Espectaores incluyendo operación mixta con y sin extensión negociada. No hay PCs físicas independientes ni controladores de hardware en esta revisión.</td>
+</tr>
+<tr>
+<td>Presentación</td>
+<td>La prueba integrada en test.hpp Producto Grosskampf-Schild.png y Grosskampf-Bruch.png y compara el estado canónico antes y después de la presentación.</td>
+</tr>
+</tbody>
+</table>
+<p>Los caminos cambiados incluyen gross.hpp, achtkampf.hpp, meisterschule.hpp, netzliga.hpp, netzrunde.hpp, netz.hpp, spiel.hpp, Online/Serverkern.cpp y Online/Server.py. Los exámenes separados se realizarán en Labor/grosskampf.cpp, Online/Servertest.py y test.hpp.</p>
+</article>
+<a href="../../developer.html?lang=es-ES#d4">← Guía de desarrollo</a></main></body></html>

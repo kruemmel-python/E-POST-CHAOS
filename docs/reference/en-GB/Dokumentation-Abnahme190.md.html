@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-GB" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.9.0 and KRVN 1.0 · Local test report · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=en-GB">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=en-GB#d4">← Developer guide</a><a href="../../index.html?lang=en-GB">Game guide</a></nav>
+<select id="lang" aria-label="Language"><option value="de-DE" >Deutsch</option><option value="en-GB" selected>English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>English (UK) · Machine translation · <a href="../Dokumentation-Abnahme190.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.9.0 and KRVN 1.0 · Local test report</h1>
+<p>Windows x64, Ryzen 5 5600H, Ubuntu x64 WSL on the same computer. The starting point was 1.8.0 in the working directory with Git base 6e63853. The separate Linux-Game server is unchanged from the previous package. The KRVN-Broker are new buildings.</p>
+<p>The five-minute load replaces the original longer one on express request L01-Run. The interruption of the first continuous run was not considered to have passed. For the final test, the individual commands were executed. The combined call is attached as a repeat script and has not been fully executed again. Uncovered durations and non-applicable seeds are in the JSON zero.</p>
+<p>Each path was additionally 100 Local 32-Byte-request-response pairs are measured. RTT p50/p95 in us were the direct UDP 2042/2169 and in UDP-Relay 2025/2333. TCP p95 was at 529 µs. The median of 0 was below the usable time resolution. The measurements include the application and are not WAN latencies. Measurement data on jitter, basic Goodput values, repetitions and queues are in the detection folder. There is no comparative SDL-frametime series. CPU and memory were used for L01 together instead of separately per path.</p>
+<p>Open functional boundaries are the static path preference instead of ongoing cost evaluation with hysteresis, no proven transparent change in the current stream and no independent safety assessment of the own UDP Protocol. When cancelled, a new, pinned game connection is necessary. The roller test is carried out in the inner play channel. The short code cannot be used for accession alone. The operation is in the manuals from page 699 and in <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/krvn_adapter/README.md">Guide to Internet spaces</a> described.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Status</th>
+<th>Requirements</th>
+<th>Findings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B01</td>
+<td>PASS</td>
+<td>Reference, endbuild, installation, KR-Binaries start</td>
+<td>Je 974 Play tests. KR-Broker and example under Windows and Ubuntu x64 started. SDL OK.</td>
+</tr>
+<tr>
+<td>B02</td>
+<td>PASS</td>
+<td>Independent export in the path with spaces</td>
+<td>Separately built and launched. No access to game sources in the build required. The game folder remained on the computer.</td>
+</tr>
+<tr>
+<td>P01</td>
+<td>PASS</td>
+<td>Codec, invitations, limits and lifetime</td>
+<td>Rust-test, Go-Protocol tests and each 32 ABI contexts under Windows and Linux. Invalid operation codes are rejected after correction.</td>
+</tr>
+<tr>
+<td>P02</td>
+<td>PASS</td>
+<td>Accession, Passwords, Capacity and Isolation</td>
+<td>Two rooms, simultaneous requests, invalid CA and deviating pin, 32 and rejection of the 33. Participant.</td>
+</tr>
+<tr>
+<td>T01</td>
+<td>PASS</td>
+<td>16 MiB Per direction and path</td>
+<td>TCP, direct UDP and UDP-Relay Byte-accurate in separate processes on both platforms. Counter in transport test. TCP-Budget brakes the stream after correction.</td>
+</tr>
+<tr>
+<td>T02</td>
+<td>PASS</td>
+<td>1 MiB Per direction in 120 s under disturbances</td>
+<td>All six runs and two stress runs with 10 % loss and 3 s failure occurred. Delay, loss, duplicates and reorganization in the local test transport.</td>
+</tr>
+<tr>
+<td>T03</td>
+<td>PASS</td>
+<td>Decision until 2 s and controlled failure</td>
+<td>blocking direct traffic; UDP-Relay Circular 1,87 s. UDP completely blocked, TCP within the budget. Broker unattainably tested.</td>
+</tr>
+<tr>
+<td>D01</td>
+<td>PASS</td>
+<td>No direct packages or candidates at Only Relay</td>
+<td>Host, guest, both, mixed lobby and rejoin in transport test. Game checks selected decoded lobby and game messages and deactivated LAN announcement. No external WAN recording.</td>
+</tr>
+<tr>
+<td>G01</td>
+<td>PASS</td>
+<td>Lobby, Combat, Rollback, Voice and Rejoin</td>
+<td>Four processes. Guest directly, guest and spectator over Relay and TCP-Reference. Matching of tick, winner and final values.</td>
+</tr>
+<tr>
+<td>G02</td>
+<td>PASS</td>
+<td>Regression and termination</td>
+<td>Host and join abort, restart, LAN, EPOST14, former TLS-Relay, single player tests and dedicated server checked locally.</td>
+</tr>
+<tr>
+<td>G03</td>
+<td>PASS</td>
+<td>Language data with slow guest</td>
+<td>410 ms Guest break and additional game traffic. KRB discarded 16 delayed frames in the mixed test, and 128 in TCP-Test. Synthetic data, not a hearing test.</td>
+</tr>
+<tr>
+<td>L01</td>
+<td>PASS</td>
+<td>100 Cycles and five minutes as specified</td>
+<td>300,001 s with four guests, 28 Measurements with 219 Handles. Peak RS 21.786.624 Byte. End without rooms, tickets and active connections. Run before the last flow correction below the quotas. Short tests and race detector passed afterwards.</td>
+</tr>
+<tr>
+<td>L02</td>
+<td>BLOCKED</td>
+<td>Restart, WLAN change, expiration and resumption</td>
+<td>Broker-Restart, expiration, cancellation, re-joining and data exchange checked locally. Physical WLAN change and NAT-Change open in the field.</td>
+</tr>
+<tr>
+<td>W01</td>
+<td>BLOCKED</td>
+<td>Two connections, external Broker and voice chat</td>
+<td>No two independent connections and no released public test broker available. No Internet release.</td>
+</tr>
+</tbody>
+</table>
+<h2>Review of the tour of the company</h2>
+<p>The final build expands the previous 974 Exams for seven successful controls including two game images. The KR-Build and fresh installation each passed 981 Tests. The network tests were carried out before this final UI correction.</p>
+<p>The vault in the old corporate headquarters pays for 00:00 to 05:59 clock 50 € Night shift allowance. Ab 06:00 The clock is called the window of time. A second payout immediately after the first is excluded. The yellow action responds to Enter, number blockEnter and click of the mouse. In the test copy, for all 100 Stations checked that a feedback or a change of area takes place. The feedback is in all 20 Language variants are available.</p>
+<h2>Game instructions 1.9.0</h2>
+<p>All 20 Language variants are available as PDF and text version. Per PDF 704 sides, 4.765 internal links and 7.563 Text segments are checked. New chapters on page 699 to 704. The older images were reused for unchanged play areas. The new and changed views have been taken from the 1.9.0-Build rendered.</p>
+</article>
+<a href="../../developer.html?lang=en-GB#d4">← Developer guide</a></main></body></html>

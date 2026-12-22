@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-GB" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.4.0 · Network tests · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=en-GB">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=en-GB#d4">← Developer guide</a><a href="../../index.html?lang=en-GB">Game guide</a></nav>
+<select id="lang" aria-label="Language"><option value="de-DE" >Deutsch</option><option value="en-GB" selected>English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>English (UK) · Machine translation · <a href="../Dokumentation-Netzabnahme140.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.4.0 · Network tests</h1>
+<h2>Scope</h2>
+<p>The test uses protocol 12 and local connections via the loopback interface. The C++ simulation, its binary representation and the dedicated Python-Server. The devices run on the same computer. The test does not prove accessibility over the Internet or voice quality with a physical headset. A four-hour run is not part of this acceptance at the request of the client.</p>
+<h2>Recognition</h2>
+<p>For Windows with the KR- Tool chain and already built Rust-Execute library in the project directory.</p>
+<pre><code class="language-powershell">./Labor/Kern.ps1 -Job netz140 -Out ./tmp/labor
+./tmp/labor/netz140.exe
+python Online/Serverbau.py
+python Online/Servertest.py
+python Online/Servertest.py --spiel ./EPostChaos.exe
+./Netztest.ps1 -Exe ./EPostChaos.exe
+</code></pre>
+<p>For the laboratory run, the supplied runtime libraries must be in the output directory or in the search path. On Linux running server construction and server test <code>python3</code>. The server needs OpenSSL. For the combination with a game client, the TCP-Port 47931 locally free. The tests with independent server instances use dynamically assigned ports.</p>
+<h2>Tested behaviour</h2>
+<ul>
+<li>
+<p>The final optimized laboratory run was tested 19.305 four-portrait images and 73.776 After pictures. The largest measured four-way image included 1.910 Byte. The laboratory run rotates figures, arena, rule and AI level over 80 Parts of four. This is a sample of combinations. All 400 Event numbers are sent separately through the encoder and decoder. The invalid number 400 is rejected.</p>
+</li>
+<li>
+<p>For the eight-player core, all eight rules are set with all 80 Arenas simulated to the result. The test regularly decodes the gameplay, checks additionally cut-off packages and checks in the fight against Ralf His character and the two teams.</p>
+</li>
+<li>
+<p>The rollback comparison sets a jump once on time for each of the eight rules and once delayed by one to eight game steps. All 64 corrected states corresponded bytewise with the punctual state. The laboratory also checks incorrect places, repetitions and devalued history after AI change.</p>
+</li>
+<li>
+<p>At the first comparison, the corrected clock was a step backwards. During the replay, C++ had selected the global four-way function for variable input fields. Now it is expressly <code>gross::tick</code> called. The comparison was then made.</p>
+</li>
+<li>
+<p>In the archive test 19 Images from 1.0.0, 29 Of 1.1.0, 44 Of 1.2.0 and 64 Of 1.3.0 Read from the local replay import. The 156 Converted images could be used again as protocol 12 Reading. The original packages were rejected on the network. Cut-off archival images were rejected.</p>
+</li>
+<li>
+<p>The server tester checks the UDP-finding service, TLS-Connection, password, cancellation, new resumption ticket, AI takeover, five tournament sizes, season change, ranking integrity and moderation. During the connection test, the simulated loss first solved an error in the TLS-Degradation. For the intentional loss of connection, the transport is now canceled. When logging out in an orderly manner, the client reads to the end.</p>
+</li>
+<li>
+<p>The load case uses eight simultaneously connected players and 16 Spectators. The 16 Motion sites are checked in the last campus room via their own connections. For whispers, a language pack is expected directly nearby and excluded at a greater distance.</p>
+</li>
+<li>
+<p>The Windows-Game client has been tested against the dedicated server in both modes of operation. The last character, the last arena, P1 in the team coffee competition and TLS 1.3 Confirmed.</p>
+</li>
+<li>
+<p>The test <code>Campus</code> moved from the local development office to the shared roof garden and checked the return to the local space after Escape, start of the big fight, end and separation. All four cases were passed. The ongoing search filtered password, free space requirement, rule and expired entries correctly.</p>
+</li>
+<li>
+<p>The process run over <code>Netztest.ps1</code> Inventory under Windows. In the room eight players and 16 spectators. After TCP-Cancel at game step 113 The replacement host continued the game with the same guests. The former host was replaced by the AI. The four-room also had the host change.</p>
+</li>
+</ul>
+<h2>Checked server files</h2>
+<p>Both x64-Keys passed the server test bench with 932 classic network images and the eight large-scale combat variants. The Linux Exam ran in Ubuntu under WSL. The WSL launch warning via a non-integrated GCC path on drive G affected the Windows-Path takeover. The build with the native Ubuntu compiler and the test ended with code each 0.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>SHA-256 of the binary checked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EPostServer.dll</code></td>
+<td><code>4ec983b625dcf20daf096a993eec5b41ad1d24106c2c88e90b8598de6205f6d4</code></td>
+</tr>
+<tr>
+<td><code>libepostserver.so</code></td>
+<td><code>c25b0c867d9222f70692cf7f3e6bf6b2c6890538148fcea5de0c49f838c2e8ef</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Limitations</h2>
+<p>The input rollback applies to jumps, strokes and special actions of the eight-player core. In classical four-way combat, the previous input buffer remains active. Serial transmission over TLS and TCP remains in place. A publicly operated mediation, a central ranking service and a reservation of all seats of a group do not belong to the game package. Rooms with rearwards, search service and seasonal management run at the respective operators.</p>
+<p>The campus shares position and role identifier. Local scores and personal TATARUS-Data is not transmitted for this. A spectator on Z1 to Z8 can run before the fight. Combat authority and voice channel remain separate.</p>
+<p><a href="Dokumentation-Mehrspieler.md.html">Operation, networking and voice channels</a></p>
+</article>
+<a href="../../developer.html?lang=en-GB#d4">← Developer guide</a></main></body></html>

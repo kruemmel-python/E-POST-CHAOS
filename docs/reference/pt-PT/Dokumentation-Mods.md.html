@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-PT" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Camadas próprias para E-POST CHAOS 1.3.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=pt-PT">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=pt-PT#d4">← Guia de desenvolvimento</a><a href="../../index.html?lang=pt-PT">Manual do jogo</a></nav>
+<select id="lang" aria-label="Idioma"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" selected>Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Português (Portugal) · Tradução automática · <a href="../Dokumentation-Mods.md.html" lang="de">Deutsch</a></small><article><h1>Camadas próprias para E-POST CHAOS 1.3.0</h1>
+<p>Abrir <strong>Gestão de mods da empresa</strong>. Com <strong>Enter</strong> Você joga a campanha selecionada. Com <strong>F6</strong> Os computadores lutam em todos os lugares. E quando se trata de vitória Enter no próximo capítulo. Em caso de derrota, repita o round. A apresentação deve sempre continuar a navegar. <strong>Esc</strong> e depois <strong>Q</strong> Levar de volta à lista do intervalo.</p>
+<h2>Criar o seu próprio pacote</h2>
+<ol>
+<li>Copiar <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Mods/Nachtschalter.epmod">Nachtschalter.epmod</a> da pasta de jogos. A pasta mod está ao lado do EXE ou em <code>%APPDATA%\KR\EPostChaos\Mods</code>.</li>
+<li>Abrir a cópia num editor de texto, como o KR Compiler IDE. Mude o título, o nome do autor e os valores desejados. Armazenamento como UTF-8 sem BOM com o final <code>.epmod</code>. Uma etapa de compilação é omitida.</li>
+<li>Pressão na administração <strong>Tab</strong>. Um pacote inválido aparece no número “Rejeitado”. Para uma primeira tentativa, basta mudar a última rodada para <code>RUNDE 0 5 1 2 &quot;Rita räumt den Serverraum auf!&quot;</code>.</li>
+</ol>
+<h2>Estrutura e valores</h2>
+<p>A ordem das secções é fixa. Espaços e quebras de linha separam a informação. Basta usar aspas duplas em torno de texto. Todos os nomes e diálogos têm um máximo de 40 UTF-8- Bytes, o nome do personagem no máximo 20. As cristas precisam de dois bytes cada.</p>
+<table>
+<thead>
+<tr>
+<th>Secção 1</th>
+<th>Informação da esquerda para a direita</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EPC_MOD_1</code></td>
+<td>Título, Autor. A combinação deve ser clara.</td>
+</tr>
+<tr>
+<td><code>FIGUR</code></td>
+<td>Número básico 0–47, Nome de nome, Costume 0–12 e ferramentas 0–48. Zero mantém a ferramenta padrão. Caracteres básicos e adversários seguem a ordem na galeria Klaus com 0.</td>
+</tr>
+<tr>
+<td><code>ARENA</code></td>
+<td>Cenário da oficina 0–22, movimento 0–3, armadilha 0–3. Isto é seguido por três plataformas, cada uma com posição X, largura e altura.</td>
+</tr>
+<tr>
+<td><code>CHAOS</code></td>
+<td>Evento 0–149 por ordem da caixa de areia, intervalo 6–60 Segundos e anúncio.</td>
+</tr>
+<tr>
+<td><code>PAKET</code></td>
+<td>Objectivo 0–9 na ordem do manual e sua própria inscrição. A entrega aparece no meio no momento do evento.</td>
+</tr>
+<tr>
+<td><code>MUSIK</code></td>
+<td>Temporário 72–172 BPM e oito valores de meio tom de 0 para 36. Zero pausa a melodia.</td>
+</tr>
+<tr>
+<td><code>RUNDE</code></td>
+<td>Modo 0–3 para trabalho, contrato temporário, duelo de turno ou caça ao correio, adversário 0–47, gravidade 0–2, vida 1–5 e diálogo. Um para 24 Linhas.</td>
+</tr>
+<tr>
+<td><code>ENDE</code></td>
+<td>Demonstrações financeiras sem mais pormenores.</td>
+</tr>
+</tbody>
+</table>
+<p>As plataformas são 120–360 pixels de largura. X está em 135–1050 pixels, a extremidade direita no máximo 1160. A altura está em 205–462 pixels do topo. Plataformas verticais vizinhas podem estar localizadas em menos de 62 Pixels não se sobrepõem à distância. Cada secção deve ser colocada do solo numa cadeia de saltos com um máximo de 226 Pixels diferença de altura e menos que 130 pixels de abertura horizontal.</p>
+<h2>Limitações</h2>
+<p>A administração tem a 32 embalagens diferentes, cada uma com um máximo de 8192 Bytes. As definições combinam as regras integradas de combate, objetos e efeitos. Os pacotes não contêm comandos executáveis e nenhum arquivo externo. Aplicam-se apenas aos jogos locais. Cartões de identificação, aprendizagem de IA, selos e competições online permanecem separados disso.</p>
+<h2>Formato 2 do Chaos Studio</h2>
+<p>A <a href="Dokumentation-Studio120.md.html">editor gráfico</a> Exportado <code>EPC_MOD_2</code>. A primeira versão de formato permanece legível. Formato 2 Permite o figurino 0–19, cenário 0–34 e em redondo adicionalmente o valor 4 para a visita do chefe. Após a MUSIC, segue-se um STUDIO de linha com 16 campos inteiros.</p>
+<table>
+<thead>
+<tr>
+<th>Grupo de campo</th>
+<th>Ordem e limites</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cena</td>
+<td>Tempo 0–3, Luz 0–2, caixas 0–1, veículo 0–2, perfil do oponente 0–3</td>
+</tr>
+<tr>
+<td>FIG</td>
+<td>Cabeçalho 0–4, cor do cabelo 0–6, Bart 0–3, corpo 0–3, pele 0–6, óculos 0–3</td>
+</tr>
+<tr>
+<td>Comportamento</td>
+<td>Especializado 0–3, final 0–1, Passivo1 para a norma, ou 0–47, Saúde 0–4, Siegeston 0–3</td>
+</tr>
+</tbody>
+</table>
+<p>Cada rodada recebe mais quatro números após o diálogo. Os dois primeiros são os números do capítulo em vitória e derrota. O Zero usa o comportamento normal. Os valores positivos contam de um e só podem apontar para capítulos mais tarde, existentes. O terceiro número escolhe vitória, vitória sem queda, vitória com cinco hits ou vitória em um minuto (em alemão)0–3). O quarto número seleciona a introdução ()0–3).</p>
+<h2>Versão 3</h2>
+<p>A <a href="Dokumentation-Studio130.md.html">Gestão de fases</a> salvar com o marcador <code>EPC_MOD_3</code>. Papel e adversários alcançar 63, A ferramenta até 64, O traje até 24, A paisagem até 49 e o evento até 249. Entre o ESTUDO e os capítulos <code>REGIE 130 Persönlichkeit Anzahl</code>. 130 denota a versão necessária das regras do objeto. A personalidade é −1 para automática ou 0 para 9. Depois, siga até 29 Linhas <code>TEIL Typ X Y Breite Gruppe</code>.</p>
+<p>Por ordem de 0 para 11 plataforma, elevador, porta, caminhão, água, lava, luz, copo de vidro, gatilho, interruptor, oponente e chefe estão disponíveis. X está entre 115 e 1100, Y entre 161 e 533, a largura entre 42 e 326. A borda direita pode ser 1165 não superior a. Quatro grupos de 0 para 3 Ligar interruptores e portas. Duplicar coordenadas, pontos de partida duplos, versões de objetos inadequados e ramos inválidos impedem a importação. A exportação valida antes de substituir e cria uma cópia do arquivo anterior.</p>
+</article>
+<a href="../../developer.html?lang=pt-PT#d4">← Guia de desenvolvimento</a></main></body></html>

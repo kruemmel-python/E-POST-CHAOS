@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar-SA" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>طبقات ملكية E-POST CHAOS 1.3.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ar-SA">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ar-SA#d4">← دليل المطور</a><a href="../../index.html?lang=ar-SA">دليل اللعبة</a></nav>
+<select id="lang" aria-label="اللغة"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" selected>العربية</option></select></header>
+<main class="reference"><small>العربية · ترجمة آلية · <a href="../Dokumentation-Mods.md.html" lang="de">Deutsch</a></small><article><h1>طبقات ملكية E-POST CHAOS 1.3.0</h1>
+<p>افتح الباب <strong>إدارة الشركة للطوابق</strong>. مع <strong>Enter</strong> أنتِ تُديرين حملة مُختارة مع <strong>F6</strong> الكمبيوتر يقاتل في كل مكان وعندما يتعلق الأمر بالانتصار Enter في الفصل القادم في حالة الهزيمة، تكرّر الجولة. ويجب أن يستمر العرض في التصفير. <strong>Esc</strong> وبعد ذلك <strong>Q</strong> ارجع للقائمة من فترة الاستراحة</p>
+<h2>اصنع طردك الخاص</h2>
+<ol>
+<li>نسخ <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Mods/Nachtschalter.epmod">Nachtschalter.epmod</a> من ملف اللعبة ملف الطين إما بجانب الإيستر أو <code>%APPDATA%\KR\EPostChaos\Mods</code>.</li>
+<li>فتح النسخة في محرر نص، مثل KR Compiler IDE. غير العنوان، واسم صاحب البلاغ والقيم المنشودة. التخزين UTF-8 بدون &quot;أم&quot; مع النهاية <code>.epmod</code>. وقد حذفت خطوة واحدة من خطوات التجميع.</li>
+<li>الضغوط في الإدارة <strong>Tab</strong>. ويرد في عدد &amp;quot; مستحق &amp;quot; طرد غير صحيح. لمحاولة أولى، فقط تغيير الجولة الأخيرة إلى <code>RUNDE 0 5 1 2 &quot;Rita räumt den Serverraum auf!&quot;</code>.</li>
+</ol>
+<h2>الهيكل والقيم</h2>
+<p>ويُحدد ترتيب الأقسام. الفضاءات والخطوط تفصل المعلومات فقط استخدمي الاقتباسات المزدوجة حول النص جميع الأسماء والحوارات لها حد أقصى 40 UTF-8-بايتس)، اسم الشخصية على الأغلب) 20. الخدع تحتاج إلى اثنين من القفزات.</p>
+<table>
+<thead>
+<tr>
+<th>الباب 1</th>
+<th>معلومات من اليسار إلى اليمين</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EPC_MOD_1</code></td>
+<td>العنوان، المؤلف. يجب أن يكون الجمع واضح.</td>
+</tr>
+<tr>
+<td><code>FIGUR</code></td>
+<td>الشكل الأساسي 0–47, &quot;اسمه &quot;كوستوم 0–12 والأدوات 0–48. لا يحتفظ صفر بالأداة القياسية الشخصية الأساسية والمنافسين يتبعون الأمر في المعرض Klaus مع 0.</td>
+</tr>
+<tr>
+<td><code>ARENA</code></td>
+<td>حلقة العمل الخلفية 0–22, تحرك 0–3, فخ 0–3. ويعقب ذلك ثلاثة منابر، كل منها ذو موقع X، وواسعة وطول.</td>
+</tr>
+<tr>
+<td><code>CHAOS</code></td>
+<td>الحدث 0–149 من أجل صندوق الرمل، على فترات 6–60 ثانية وإعلان</td>
+</tr>
+<tr>
+<td><code>PAKET</code></td>
+<td>الهدف 0–9 حسب ترتيب الدليل ووصفه يظهر التبليغ في الوسط في وقت الحدث</td>
+</tr>
+<tr>
+<td><code>MUSIK</code></td>
+<td>الموارد الخارجة عن الميزانية 72–172 BPM و 8 نِصْفِ قيم 0 إلى 36. لا يوجد أيّ شيء يوقف اللحن</td>
+</tr>
+<tr>
+<td><code>RUNDE</code></td>
+<td>أسلوب التوريد 0–3 للعمل، أو عقد مؤقت، أو استحقاق التحول أو مطاردة البريد، أو الخصم 0–47, الجاذبية 0–2, الحياة 1–5 والحوار. واحد إلى 24 خطوط</td>
+</tr>
+<tr>
+<td><code>ENDE</code></td>
+<td>البيانات المالية دون مزيد من التفاصيل.</td>
+</tr>
+</tbody>
+</table>
+<p>المنصات هي 120–360 بيكسس على نطاق واسع X في 135–1050 &quot;بيكسل&quot; النهاية الصحيحة على الأكثر 1160. الطول في 205–462 بيكس من القمة يمكن أن تكون منابر الجيران الفيزيائية في أقل من 62 لا يتداخل الفطائر ويوضع كل قسم من هذه الأقسام على الأرض على سلسلة من القفزات بحد أقصى 226 فرق ارتفاع البكسل وأقل من 130 بؤر من الفجوة الأفقية</p>
+<h2>القيود</h2>
+<p>وتقرأ الإدارة ما يصل إلى 32 مجموعة مختلفة، لكل منها حد أقصى 8192 (بايتس) وتجمع التعاريف بين قواعد القتال والأجسام والآثار المبنية. ولا تتضمن الحزم أوامر تنفيذية ولا توجد ملفات خارجية. إنها تنطبق فقط على الألعاب المحلية ولا تزال بطاقات الهوية، والتعلم في مجال المعلومات، والطوابع، والمسابقات الإلكترونية منفصلة عن ذلك.</p>
+<h2>الشكل 2 من استديو تشاوس</h2>
+<p>The <a href="Dokumentation-Studio120.md.html">تحرير الرسوم البيانية</a> المصدر <code>EPC_MOD_2</code>. ولا تزال الصيغة الأولى قابلة للقراءة. الشكل 2 التصاريح للزي 0–19, المشهد 0–34 ومرة أخرى، القيمة 4 للزيارة الرئيسية بعد موسيقا، يتبع خط STUDIO 16 حقول الثلاجة</p>
+<table>
+<thead>
+<tr>
+<th>المجموعة الميدانية</th>
+<th>النظام والحدود</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scene</td>
+<td>الطقس 0–3, الضوء 0–2, صناديق 0–1, مركبة 0–2, &quot;ملامح الخصم&quot; 0–3</td>
+</tr>
+<tr>
+<td>(فيغ)</td>
+<td>Head 0–4, لون الشعر 0–6, (بارت) 0–3, الجسم 0–3, الجلد 0–6, نظارات 0–3</td>
+</tr>
+<tr>
+<td>تصرف</td>
+<td>المتخصصة 0–3, النهائي 0–1, جذابة1 أو 0–47, نخبك 0–4, (سيغستون) 0–3</td>
+</tr>
+</tbody>
+</table>
+<p>ويتلقى كل جولة أربعة أعداد أخرى بعد الحوار. الأولان هما رقم الفصل في النصر والهزيمة صفر يستخدم السلوك الطبيعي وتُحسب القيم الإيجابية من فئة واحدة، ولا يمكن إلا أن تشير إلى فصول قائمة في وقت لاحق. ويختار الرقم الثالث النصر، والنصر دون الخريف، والنصر بخمس ضربات أو انتصار في غضون دقيقة واحدة (بالألمانية)0–3). يختار الرقم الرابع مقدمة ()0–3).</p>
+<h2>الدرس 3</h2>
+<p>The <a href="Dokumentation-Studio130.md.html">إدارة المراحل</a> أنقذ مع علامة <code>EPC_MOD_3</code>. الدور والمنافسون يمتدون إلى 63, الأداة حتى 64, الزي حتى 24, المشهد حتى 49 وحدث حتى 249. بين ستوديو والفصول <code>REGIE 130 Persönlichkeit Anzahl</code>. 130 يُشير إلى الصيغة المطلوبة من قواعد الموضوع. الشخصية هي -1 أو التلقائية أو 0 إلى 9. ثم متابعة 29 خطوط <code>TEIL Typ X Y Breite Gruppe</code>.</p>
+<p>حسب الترتيب 0 إلى 11 منصة، مصعد، باب، شاحنة، ماء، لافا، ضوء، غطاء زجاجي، مشغل، مفتاح، متحول، خصم ورئيس متاح. (إكس) 115 و 1100, &quot;نعم&quot; 161 و 533, ،الاستعراض بين 42 و 326. الحافة اليمنى قد تكون 1165 لا يتعدى أربع مجموعات 0 إلى 3 مفاتيح الوصل والأبواب وتمنع الاستيراد الإحداثيات المزدوجة، ونقاط البدء المزدوجة، ونسخ الجسم غير المناسب والفروع الباطلة. وتصدق الصادرات على ذلك قبل الاستعاضة عن الملف السابق وخلق نسخة منه.</p>
+</article>
+<a href="../../developer.html?lang=ar-SA#d4">← دليل المطور</a></main></body></html>

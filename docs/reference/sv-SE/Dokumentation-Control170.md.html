@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="sv-SE" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KR Developer Control Center 2.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=sv-SE">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a><a href="../../index.html?lang=sv-SE">Spelhandbok</a></nav>
+<select id="lang" aria-label="Språk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" selected>Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Svenska · Maskinöversättning · <a href="../Dokumentation-Control170.md.html" lang="de">Deutsch</a></small><article><h1>KR Developer Control Center 2.0</h1>
+<p>Tryck på huvudmenyn <strong>ADMIN</strong>. Vänta tills testkopian är klar. Klicka på Top <strong>F3 Monitor</strong> eller tryck <strong>F3</strong>. De tidigare 30 Verktyg och kommandoläge är fortfarande tillgängliga. Esc stänger skärmen först, en annan Esc lämnar testkopian när inmatningen är tom. Monitorn utför inte transaktioner.</p>
+<h2>Mätvärdena</h2>
+<p>Välj en ryttare med musen eller med Tab Och sedan upp och ner bilden. Klicka på en av de sex plattor eller välj den med topp och botten. I detaljlinjen visas värdet med högre noggrannhet. En linje indikerar en saknad mätning.</p>
+<table>
+<thead>
+<tr>
+<th>Riders</th>
+<th>Betydelsen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Organismer</td>
+<td>Till vänster och till höger, välj en av 100 personal. Monitorn visar steg, puls, syre, last, synapser, interaktioner och plats och aktivitet.</td>
+</tr>
+<tr>
+<td>Relationer</td>
+<td>Vänster och rätt förändrar den andra medarbetaren. Hjälp och konflikter kommer från den lagrade stadens krönika. Det är bara läsbart i testet. Värdet är två gånger hjälp minus tre gånger tvist, begränsat till16 till +16. Kontakterna A och B är de totala interaktionerna mellan respektive testorganismer.</td>
+</tr>
+<tr>
+<td>Resurser</td>
+<td>Ramhastighet, arbetshastigheten för Windows- Spela process i MiB, CPU-delen av total kapacitet, drifttid och företagstid. Processmätningen kräver två tidsfönster av åtminstone 750 Ms.</td>
+</tr>
+<tr>
+<td>Nätverk</td>
+<td>Sista mätningen av en pågående online-anslutning i samma spelsession med tidsindikation. RTT och Jitter visar maxima över platserna, datauppsättningarna och utelämnade ljudpaket är summor av anslutningar. Testkopian själv är fortfarande offline. Inga adresser, nycklar eller konversationer i exporten.</td>
+</tr>
+<tr>
+<td>Ekonomi</td>
+<td>Likviditet, skulder, uppkomster, sorterad mängd, moral och lager av testkopian.</td>
+</tr>
+</tbody>
+</table>
+<h2>Jämförelser</h2>
+<ol>
+<li>Presstryck <strong>F5</strong> eller klicka <strong>Notice status</strong>. Basen kommer att förbli i minnet under testperiodens varaktighet.</li>
+<li>Stäng monitorn med Esc. Välj en annan kaffeförsörjning i kontrollcentret. Öppna bildskärmen igen.</li>
+<li>Skillnaden från baslinjen framstår som Δ. De fyra oföränderliga historiska parvärden visar ingen skillnad.</li>
+<li><strong>F6</strong> Skriva KR-Monitor-&lt;runtime&gt;.csv i profilmappen. CSV innehåller en rubrik och 30.318 mätlinjer för 100 organismer; 4.950 Par och tre andra ryttare. Kolumnavsnittet räknas av flikarna 0. De personliga ID börjar vid 1. Tomma fält anger otillgängliga data. En till F5 Presure återställer basen.</li>
+</ol>
+<p>Det befintliga kommandot <strong>Export</strong> för KR-Messwerte.csv, KR-Konzern.csv och KR-Protokoll.txt är också användbar oberoende av detta. tester på Labor/Control170.cpp Kräver spelet som spelet KR-Translation enhet, runtime DLLs och en tom testkatalog.</p>
+</article>
+<a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a></main></body></html>

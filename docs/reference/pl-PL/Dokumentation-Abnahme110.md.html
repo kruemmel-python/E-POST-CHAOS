@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pl-PL" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.1.0 · Lokalne testy akceptacji na 19. Grudzień 2026 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=pl-PL">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=pl-PL#d4">← Poradnik programisty</a><a href="../../index.html?lang=pl-PL">Instrukcja gry</a></nav>
+<select id="lang" aria-label="Język"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" selected>Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Polski · Tłumaczenie maszynowe · <a href="../Dokumentation-Abnahme110.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.1.0 · Lokalne testy akceptacji na 19. Grudzień 2026</h1>
+<p>W Windows-x64 Wersja została stworzona z KR Compiler IDE 4.3.2, C++20, Rust oraz SDL3. Gra i egzaminy UI poszedł pod Windows. Drugi rdzeń serwera rodzimego uruchomiony na Ubuntu 24.04.1 w WSL. Przyjęcie nie obejmuje testu czterogodzinnego.</p>
+<h2>Zameldowane pliki</h2>
+<table>
+<thead>
+<tr>
+<th>Plik</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.1.0/EPostChaos-1.1.0-Windows-x64.zip">EPostChaos-1.1.0-Windows-x64.zip</a></td>
+<td><code>3334f06f896af2b0da58029cd9038c579b064503db675edaa16aefe51b7bb3ae</code></td>
+</tr>
+<tr>
+<td>EPostChaos. exe AMD64</td>
+<td><code>369ad9c3c4b97a7c45d9bd29963dc77bb78c7310db17f5acb609eaf1884b2c4f</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Spielanleitung.pdf">Spielanleitung.pdf</a> · 73 Strony</td>
+<td><code>ba0c11d5bf8e1d4fb8d5d19823e3802f3bebbd806fb86e5af03f536782b49c50</code></td>
+</tr>
+</tbody>
+</table>
+<p>ZIP zawiera  28 pliki i ma 18.820.423 Bytes. Po rozpakowaniu dołączone pliki były dopasowane do produkcji. Opcjonalny instalator działał w oddzielnym katalogu docelowym bez łączenia. Przenośny EXE uruchomiony z jednym Windows Folder systemowy zastrzeżony dla ścieżki wyszukiwania. SDL Audio i Windows- Wyjście głosowe było gotowe do pracy w teście okna. Bieg - off track of the EXE był bajt - jak w przypadku oddzielnego stanowiska do badań symulacyjnych.</p>
+<h2>Odtwarzanie i przechowywanie</h2>
+<table>
+<thead>
+<tr>
+<th>Obszar</th>
+<th>Zakres badania i wynik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KR- Buduj</td>
+<td>422 Udane egzaminy. Re - rozpakowywanie 422, plus start okna, przerwa, powrót i regularny koniec.</td>
+</tr>
+<tr>
+<td>Świat gier</td>
+<td>29 Arenes × 75 zdarzenia ; 1.166.400 Symulacja wywołania, brak błędów w wyborze, pozycje, stres i granice pocisku.</td>
+</tr>
+<tr>
+<td>Podwójna macierz</td>
+<td>528 Pary × 29 Etapy × obie sekcje. 30.624 Pojedynki, dziesięć zmieniających się poziomów SI, nie przekroczono limitu czasowego. Drugi bieg przyniósł bajt, jak CSV.</td>
+</tr>
+<tr>
+<td>Tryby gry</td>
+<td>128 Gry z poprzednich serii i 51 Inne gry z 490 Kryteria badania. Dodatkowe 290 Odtwarza dla dziesięciu nowych trybów na wszystkich etapach. Dwie serii UI z 321 oraz 221 Udane testy.</td>
+</tr>
+<tr>
+<td>Kampania II</td>
+<td>Wszystkie 15 Rozdziały i sześć tajnych archiwów z dwoma i czterema miejscami SI. Grupa mieszanych również osiągnęła ukryty koniec.</td>
+</tr>
+<tr>
+<td>Dane liczbowe</td>
+<td>706 kontrole rysunku, 721 egzaminy inżynieryjne ; oraz 921 - Odprawa redakcyjna. 429 różnych reprezentacji, pełne Ligi AI z 528 spotkania.</td>
+</tr>
+<tr>
+<td>Centrala</td>
+<td>133 udanego testu ze starym profilem 0.9.0, etapy, obrazy sieciowe, studio i 25 Tytuły Jukebox.</td>
+</tr>
+<tr>
+<td>Firma</td>
+<td>125 kontrole, w tym paszporty identyfikacyjne i paszporty znaczkowe, z  1.0.0, mapy, prawdziwy bieg bojowy, karta trafienia, symulator, zmiana profilu, eksport, odzysk, uszkodzone dane i mody.</td>
+</tr>
+<tr>
+<td>Archiwum filmowe</td>
+<td>19 Stare sceny z wersji 1.0.0 lokalnie odczytywane i przekazywane do nowego formatu. Odrzucono dane cięcia i stare pakiety sieciowe.</td>
+</tr>
+</tbody>
+</table>
+<p>Oddzielny <a href="Dokumentation-Figuren110.md.html">Wiersze obrazków</a> Zawarte 94.560 Pojedynki. Rita Wygrana 2.392 z 4.800 bezpośrednie spotkania, Torsten 2.395, 13 Skończyli w remisie. Dystrybucja różni się w zależności od etapu. Wygrał profesjonalista Rita 217 z 480 Składki na staże 300 z 480. Ogólny wynik nie zajmuje równomiernej równowagi dla każdej kombinacji.</p>
+<p>Podczas integracji, między innymi, podwójny - przeczytaj folder mod, reset hit statystyki, zbyt krótkie uchwyty i specjalne obciążenia, jak również pułapka z błędnie przyjęta ostateczna siła były zauważalne. Po korektach, powiązane kontrole zostały ponownie przeprowadzone. W badaniu statystycznym 22 trafić na mapie 22 Kontakty w walce.</p>
+<h2>Pomiary za pomocą VSync</h2>
+<p>Każda operacja zawiera  780 obrazy bez obciążenia głosowego, 780 o syntetycznym obciążeniu głosowym, oraz 600 Odtwarzaj obrazy. Czas aktywny obejmuje wejście, symulacje, rysowanie i oczekiwanie w SDL_RenderPresent. Faza oczekiwania planowana przed odczytem wejścia dodatkowo przechodzi do przedziału wyjścia.</p>
+<table>
+<thead>
+<tr>
+<th>Wartość pomiaru</th>
+<th style="text-align:right">Proces rozwoju</th>
+<th style="text-align:right">Ostateczny stojak A</th>
+<th style="text-align:right">Stojak końcowy B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Czas aktywności, mediana w ms</td>
+<td style="text-align:right">8,978</td>
+<td style="text-align:right">8,980</td>
+<td style="text-align:right">8,991</td>
+</tr>
+<tr>
+<td>Aktywny czas, 99. Percentyl w ms</td>
+<td style="text-align:right">12,805</td>
+<td style="text-align:right">10,646</td>
+<td style="text-align:right">9,673</td>
+</tr>
+<tr>
+<td>Czas aktywności, maksimum w ms</td>
+<td style="text-align:right">29,656</td>
+<td style="text-align:right">60,164</td>
+<td style="text-align:right">40,400</td>
+</tr>
+<tr>
+<td>Czas aktywny 16,67 ms</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>Odległość wyjściowa, mediana w ms</td>
+<td style="text-align:right">16,666</td>
+<td style="text-align:right">16,667</td>
+<td style="text-align:right">16,668</td>
+</tr>
+<tr>
+<td>odległość wyjściowa, 99. Percentyl w ms</td>
+<td style="text-align:right">19,126</td>
+<td style="text-align:right">18,031</td>
+<td style="text-align:right">17,342</td>
+</tr>
+<tr>
+<td>Obecne zwroty na sekundę</td>
+<td style="text-align:right">59,94</td>
+<td style="text-align:right">59,82</td>
+<td style="text-align:right">59,84</td>
+</tr>
+</tbody>
+</table>
+<p>Czas aktywny pozostał na 99. percentyl we wszystkich trzech rundach pod 16,67 Pani. Indywidualne obrazy przekroczyły próg. Ławka do badań mierzy zwrot z zaproszenia do prezentacji. Z tego nie można uzyskać gwarantowanego czasu obrazu lub opóźnienia na ekranie fizycznym.</p>
+<h2>Sieć i głos</h2>
+<p>Pięć lokalnych profili opóźnień, z których każdy korzysta 120 Odpowiedzi bez 120 z syntetycznym obciążeniem głosowym. Stosowany odizolowany program badań TCP 49289, Przenośna wersja zwykłego portu 47931.</p>
+<table>
+<thead>
+<tr>
+<th>Specyfikacja</th>
+<th style="text-align:right">P95 bez obciążenia głosowego w ms</th>
+<th style="text-align:right">P95 z obciążeniem głosowym w ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 ms</td>
+<td style="text-align:right">3,01</td>
+<td style="text-align:right">3,56</td>
+</tr>
+<tr>
+<td>40 ms</td>
+<td style="text-align:right">44,88</td>
+<td style="text-align:right">44,14</td>
+</tr>
+<tr>
+<td>80 ms</td>
+<td style="text-align:right">91,40</td>
+<td style="text-align:right">85,23</td>
+</tr>
+<tr>
+<td>150 ms</td>
+<td style="text-align:right">157,59</td>
+<td style="text-align:right">154,35</td>
+</tr>
+<tr>
+<td>80 ms z wahaniami</td>
+<td style="text-align:right">105,84</td>
+<td style="text-align:right">110,54</td>
+</tr>
+</tbody>
+</table>
+<p>Wszystkie 1.200 TLS- Odpowiedzi dotarły. Największa zmierzona kolejka w tym 423 Byte. Nie policzono żadnego utraconego bloku językowego. Jest Relay Dostarczone dodatkowe 240 Odpowiedzi. Rdzenie serwerów rodzimych istniały 341 Testy obrazów sieciowych dla  29 tryby i 29 Arenas. Sprawdzone były również dostęp do pokoju, język grupowy, czat publiczności, załamanie połączeń, wymiana AI, nowy bilet wznowienia i zmiany gospodarza.</p>
+<p>Zastępca hosta otwiera nowe, chronione lobby. Grupa ponownie rozpoczyna przerwaną grę. Testy głosowe wykorzystywały urządzenia wirtualne i sygnały testowe. Nie testowano praktycznie prawdziwych słuchawek, akustyki pokoi, tras internetowych i publicznych serwerów. Dobrowolne porównanie wersji zostało sprawdzone za pomocą dziewięciu lokalnych odpowiedzi. Teksty angielskie były maszyną - tłumaczone i częściowo edytorsko poprawiane. W przypadku tekstów złożonych mogą pozostać fragmenty niemieckie.</p>
+<h2>Powtórz</h2>
+<p><a href="Labor-README.md.html">Zestaw testowy</a> · <a href="Dokumentation-Entwicklung.md.html">Windows- Buduj</a> · <a href="Dokumentation-Modi110.md.html">Tryby gry</a> · <a href="Dokumentation-Figuren110.md.html">Dane liczbowe i saldo</a> · <a href="Dokumentation-Mehrspieler.md.html">Serwer i język</a></p>
+</article>
+<a href="../../developer.html?lang=pl-PL#d4">← Poradnik programisty</a></main></body></html>

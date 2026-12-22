@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pl-PL" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zgodność i badanie polowe · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=pl-PL">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=pl-PL#d4">← Poradnik programisty</a><a href="../../index.html?lang=pl-PL">Instrukcja gry</a></nav>
+<select id="lang" aria-label="Język"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" selected>Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Polski · Tłumaczenie maszynowe · <a href="../KRVN-docs-Kompatibilitaet.md.html" lang="de">Deutsch</a></small><article><h1>Zgodność i badanie polowe</h1>
+<table>
+<thead>
+<tr>
+<th>Środowisko</th>
+<th>Stojący</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows x64</td>
+<td>KR-Broker, Bezgłowe klienta, gry i instalacji testowane lokalnie</td>
+</tr>
+<tr>
+<td>Linux x64</td>
+<td>KR-Broker i klienta bez głowy testowane jako ELF pod Ubuntu w WSL</td>
+</tr>
+<tr>
+<td>UDP Nie zablokowane</td>
+<td>Automatyczne jest wybieranie TCP. Gra transmituje język wewnątrz TLS- current</td>
+</tr>
+<tr>
+<td>Tylko Relay</td>
+<td>Nie ma bezpośredniego zwolnienia kandydata. UDP-Relay lub TCP</td>
+</tr>
+<tr>
+<td>LAN, EPOST14 oraz Python-Relay</td>
+<td>Oddziel stare ścieżki. Brak akceptacji KRVN Bilety do wyszukiwania w sieci LAN</td>
+</tr>
+<tr>
+<td>EPOSTV1 bez kompletnych danych zaufania</td>
+<td>Brak przystąpienia</td>
+</tr>
+<tr>
+<td>Publiczny Broker i dwa połączenia</td>
+<td>W oczekiwaniu</td>
+</tr>
+</tbody>
+</table>
+<p>Za W01 przez upoważniony, dostępny Broker Rozpocznij usługę z własnym certyfikatem. Gospodyni i gość muszą korzystać z różnych połączeń. W źródle gry na pierwszym urządzeniu wykonaj następujące polecenie. Określ gościa zamiast gospodarza na drugim urządzeniu. Nominał DNS Zastąp nazwy przykładów.</p>
+<pre><code class="language-powershell">./krvn_adapter/Feldversuch.ps1 -Game ./EPostChaos.exe -Role Host -Broker broker.example.org:47935 -Mode auto
+</code></pre>
+<p>Raz z Tylko Relay i z podwójnym zwolnieniem. W imieniu TCP- Tryb odniesienia tcp. Czas trwania przystąpienia potwierdzony Enter do lobby, rzeczywista ścieżka na gościa, postęp gry, potwierdzony status końcowy i słyszalność na słuchawkach po obu stronach dokumentu. Zostaw WLAN na urządzeniu testowym i sprawdź ponownie - wpis z ważnym zaproszeniem. Żadnych niepokojących sieci zagranicznych. Symulacja i lokalne przesyłanie danych nie zastępują tego dowodu.</p>
+</article>
+<a href="../../developer.html?lang=pl-PL#d4">← Poradnik programisty</a></main></body></html>

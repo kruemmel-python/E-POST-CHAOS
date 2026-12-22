@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="sv-SE" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 2.1.0 · Lokala acceptanstest · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=sv-SE">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a><a href="../../index.html?lang=sv-SE">Spelhandbok</a></nav>
+<select id="lang" aria-label="Språk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" selected>Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Svenska · Maskinöversättning · <a href="../Dokumentation-Abnahme210.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 2.1.0 · Lokala acceptanstest</h1>
+<h2>Spela</h2>
+<p>Öppet Öppet <strong>F5 → P → F1</strong>. Om ingen server är konfigurerad kopierar du operatörens DNS namn och port. I katalogen använder <strong>B</strong> för att bekräfta. Privata inbjudningar av föregående slag är möjliga. Spelare är ansvariga för att dela lösenord eller korta koder.</p>
+<h2>Testresultat</h2>
+<table>
+<thead>
+<tr>
+<th>Testa testtest</th>
+<th>Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KR Compiler IDE 4.3.2 och Windows x64</td>
+<td>1.079 Passerade integrerade tester. Utvecklarpaketet packades upp och kombinerades med separat byggt KRVN Kund och befintlig server kärna sammanställs. Sedan kom offline-nyckelhjälp, distributionskript och dokumentation. De sammanställda spel- och nätverkskällorna jämfördes med arkivet.</td>
+</tr>
+<tr>
+<td>Windows- Installation</td>
+<td>1.079 Passerade tester. 172 Filer från spelmapp, uppackad och installerad version via SHA-256 jämfört.</td>
+</tr>
+<tr>
+<td>Linux-spel</td>
+<td>1.079 kontroller i det packade paketet på Wine 9.0 Under Ubuntu 24.04 i WSL med virtuell ljudutrustning. Den som Linux- Utgången av spelklienten använder Windows-EXE. Den som Linux-Broker är infödd.</td>
+</tr>
+<tr>
+<td>Rumslista</td>
+<td>Tre gäster letade efter ett offentligt, lösenordsskyddat rum via mellanhänder. En fighter använde en direkt anslutning, en annan och åskådaren använde Relay. En plats återställdes efter avbrott. De fyra processerna gav samma resultat.</td>
+</tr>
+<tr>
+<td>TV, VM och gemensam företagsklass</td>
+<td>En värd och tre åskådare per scenario. TV-testerna testade också tips, stämning, reaktioner och syntetiskt ljud. Gruppen röstade för en maskin. Efter den första faktureringen rapporterade alla fyra processer 16.918 euron, 20 personal; 69 Moral, fyra förnödenheter, fyra maskiner och 238 sorterade enheter.</td>
+</tr>
+<tr>
+<td>Underlåtenhet av linjen</td>
+<td>Senare gå med publiken, avbokning av värden i ramen 198. Spelare och åskådare från ram 214 Återansluten. Ersättning värd på sitt säte 2 och AI för den snygga platsen att rama 244 observerade. Mätad TATARUS Värdena 0,06 och 0,095.</td>
+</tr>
+<tr>
+<td>Ytterligare tester</td>
+<td>Abort och omregistrering samt artificiellt försenad gäst passerade genom blandade vägar. Regionklassificeringen var med Online/Welttest.py kontrolleras.</td>
+</tr>
+<tr>
+<td>Löpande VM</td>
+<td>181 simulerade möten och start av nästa cykel. I den separata körningen med kort tid för rymdtransitering observerade en senare gäst överföringen. Stationen släppte ett nytt rum efter utgången. Gästerna måste återförenas med det nya rummet.</td>
+</tr>
+<tr>
+<td>Broker</td>
+<td>Windows och Ubuntu under WSL. Testerna ingår IPv6, tre parallella lösenordsprogram, katalog, tvingad Relay, Direkt väg, portförändring och 16 MiB per riktning per TCP, Direkt UDP och UDP-Relay. Det separata lasttestet på 100 Cyklar slutade efter runda 301 Sekunder med noll rum, aktiva förbindelser och biljetter.</td>
+</tr>
+<tr>
+<td>Språk</td>
+<td>20 Katalogener med varje 22.570 Nycklar. Sökningen gjordes på alla språkvarianter. De tyska och arabiska åsikterna undersöktes visuellt. En komplett modersmålsgranskning väntar.</td>
+</tr>
+<tr>
+<td>Tillhandahållande</td>
+<td>Spielpaket.ps1 har lokalt med ett tillfälligt certifikat TLS-Konnekt kontrolleras och en adresslista för spelmappen genereras.</td>
+</tr>
+</tbody>
+</table>
+<h2>Korrigerad i testet</h2>
+<p>Samtidig anslutning kunde misslyckas om lösenordskontrollen användes. Testet väntar nu på fri kapacitet. För dynamiska hamnar tar mellanhand hänsyn till reserverad UDP-Blockerar och kontrollerar alternativa portpar. De drabbade scenarierna testades framgångsrikt igen. I det separata grafiktestet saknades PDF-filen i testmappen. Upprepningen med PDF fanns.</p>
+<h2>Omfattning av tillämpning</h2>
+<p>Kontraktet omfattar lokal undersökning och leverans av den självbetjänade mellanhanden. Ingen permanent offentlig server har ställts in. Inget test över oberoende internetanslutningar, cellulär CGNAT eller verklig WLAN-förändring. Det är UDP-Framgångar av KRVN Använd dina egna kandidater och nedgångsvägar. Den som STUN Bindande service används för diagnos. Genomförandet ger inte full ICE- eller TURN-kompatibilitet. En fullständig förändring av internetåtkomst kan kräva en återetablering av sessionen.</p>
+<p>Varje sökande ska omfatta en mellanhand. Favoriter är lokala, obekräftade visningsnamn. Spelets styrka kommer från profilen. Ett gemensamt företagslager använder sin egen mötesbalans. Världen ranking inkluderar säsongs filer integrerade av operatören. En ersättningsvärd kräver ett tidigare beviljat tillstånd och en pågående mellanhand. Den som TATARUS Värden tas över när profilen är aktivt ansluten utanför tävlingsläget. Talprov använde en syntetisk testton. Fyra timmars test utelämnades som överenskommet.</p>
+<p>Den befintliga PDF 2.0.0 behålls. Förklara de nya funktionerna Dokumentation/Freitag210.md, Dokumentation/DauerWM210.md och Dokumentation/Online210.html och integrerat bistånd. Serverinstallationen finns i Betrieb210.md beskrivs i respektive mäklarepaket.</p>
+</article>
+<a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a></main></body></html>

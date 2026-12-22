@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salas públicas sem um endereço IP fixo · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=pt-BR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=pt-BR#d4">← Guia de desenvolvimento</a><a href="../../index.html?lang=pt-BR">Manual do jogo</a></nav>
+<select id="lang" aria-label="Idioma"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" selected>Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Português (Brasil) · Tradução automática · <a href="../Dokumentation-P2P-Konzept.md.html" lang="de">Deutsch</a></small><article><h1>Salas públicas sem um endereço IP fixo</h1>
+<p><strong>Rascunho original 2.1.0.</strong> Explique o estado de implementação e os limites <a href="KRVN-docs-Verzeichnis.md.html">KRVN 2.0</a> e qual é que <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/krvn_adapter/README.md">Integração do jogo</a>. Versão 2.0.0 Usado para salas de internet privadas <a href="KRVN-docs-Broker.md.html">KRVN-Broker</a>. O <a href="https://github.com/kruemmel-python/E-POST-CHAOS/tree/f952f23/krvn_adapter">ramo experimental</a> Troca dois códigos de curta duração por convidado por um canal privado. Esses códigos contêm dados de endereço e não pertencem a listas de salas públicas.</p>
+<h2>O que os jogadores vêem</h2>
+<ol>
+<li><strong>Online → Público → Abrindo espaço</strong>. Escolha o modo, idioma, lugares livres, espectadores e senha opcional.</li>
+<li><strong>Encontrar o Espaço</strong>. Os hóspedes verão título, versão do jogo, região, modo e ocupação. Um clique reserva um lugar. Quem quer jogar em particular, compartilha um código de curta duração.</li>
+<li><strong>Conexão</strong> Mostra &quot;Mediated&quot;, &quot;Direct&quot; ou &quot;Newly Connected&quot;. Jogos públicos começam com proteção IP Relay. Conexões diretas requerem o consentimento de ambos os lados, pois ambos experimentam o endereço oposto. Os espectadores ficam em cima do Relay.</li>
+<li>Uma pessoa lidera a simulação. Ninguém precisa digitar o endereço deste computador. Se a linha estiver desconectada, um jogador adequado assume após confirmação. Sem uma posição comum, o lote pausa para reconexão.</li>
+</ol>
+<h2>Passos técnicos</h2>
+<ul>
+<li>Múltiplos intermediários alcançáveis por DNS Anuncie com nomes de serviço estáveis. Os endereços do servidor podem mudar. Próprio Broker -Configurem-se. Sem um ponto de encontro conhecido ou uma troca externa de convites, clientes estrangeiros não podem se encontrar.</li>
+<li>Am Broker Suplementar uma lista de quartos moderada com curtos períodos de ocupação, verificação de versões, estrangulamento e função de bloqueio. Sem IPs, códigos de conexão, credenciais ou vozes privadas na lista. Autenticar e criptografar conexões. Entrada apenas com curta duração, passagem única para espaço, papel e sessão.</li>
+<li>Após a libertação, conduza a troca do protótipo pelo mediador. IPv6 e UDP- Caminhos depois do <a href="https://www.rfc-editor.org/rfc/rfc8445.html">Procedimento ICE</a> Testando. <a href="https://www.rfc-editor.org/rfc/rfc8489.html">STUN</a> Ajuda a determinar a missão externa. No caso de restrição NAT ou bloqueado UDP O existente KRVN- Use o caminho do relé. <a href="https://www.rfc-editor.org/rfc/rfc8656.html">TURN</a> É uma alternativa padronizada. KRVN Não é um servidor TURN.</li>
+<li>Mantenha a estrutura estelar existente para combate e retro-calculo. Verifique novos caminhos quando mudar de endereço. Para mudança de linha, salvar status do jogo e entradas confirmadas, atribuir um número de sessão único e reconhecer estados desviantes. Conversa de voz e telespectadores limitam separadamente.</li>
+</ul>
+<h2>Aceitação antes da liberação</h2>
+<p>Teste com conexões independentes e terminais reais. Cada um dos seguintes IPv4, IPv6, roteador de casa, celular com CGNAT, UDP- Trava, troca de WLAN, desligando intermediários e cobertura de encerramento do host. Meça o tempo de conexão, cota direta, volume de dados e latência separadamente. Im Relay- Convidados modernos não podem comunicar IPs diretos mesmo através da sinalização. Convites expirados, duplicados e usuários bloqueados rejeitam. Após uma mudança de linha, todos os clientes restantes devem confirmar a mesma pontuação.</p>
+</article>
+<a href="../../developer.html?lang=pt-BR#d4">← Guia de desenvolvimento</a></main></body></html>

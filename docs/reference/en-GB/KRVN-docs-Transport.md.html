@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-GB" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KRVN 2.0 · Rooms and matchmaking · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=en-GB">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=en-GB#d4">← Developer guide</a><a href="../../index.html?lang=en-GB">Game guide</a></nav>
+<select id="lang" aria-label="Language"><option value="de-DE" >Deutsch</option><option value="en-GB" selected>English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>English (UK) · Machine translation · <a href="../KRVN-docs-Transport.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · Rooms and matchmaking</h1>
+<h2>Confidence limits</h2>
+<p>An invitation is a proof of access. Share only through a trusted channel. Anyone who knows them can join until the expiration or closing of the room if no additional password is set up. Re-creating the room gives the host a new secret. Each joining, including re-joining, gets a new peer ID and fresh transport secrets. The short identifier alone never entitles you to join.</p>
+<p>The operator authenticates himself/herself with TLS 1.3, more appropriate DNS- or IP identity and a valid certificate chain. Without an explicit CA file, the operating system roots apply. With CA file, only the public anchors of trust deposited therein apply. The file does not contain a private key. Never take a foreign trust anchor from an invitation. The operator sees source addresses, application identifier, time of joining, traffic volume, space secret and the optional password when logging in. The key output for UDP is done via the operator. And the outer ones too TCP/TLS-Verbindungen End there. Therefore, confidential application traffic requires an independent internal protection protocol. The application verifies the host identity from the independently received invitation. It may not replace them with information provided by the broker.</p>
+<p>The host is peer 1. Other IDs are monotone per room 2 Not more than 4294967295 awarded. No peer determines the target via payload data or a free socket parameter. The Broker Allows only the star between a confirmed member and the host of the same room. Play roles such as spectators checks the application within their own channel.</p>
+<h2>Invitation</h2>
+<p>Prefix <code>KRVN1.</code>, subsequently unpadded Base64url according to RFC 4648, combined not more than 1536 ASCII bytes. The decoded UTF-8-JSON-Text has exactly the fields of the structure <code>Invitation</code> in the following order, without spaces between fields. The reference coding is Go encoding/json.Marshal. Deviations when encoding again, additional fields, duplicate keys, wrong types and unknown versions are rejected.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Broker</td>
+<td>DNS Name, canonical IPv4 or IPv6 In square brackets with colon and decimal TCP-Port 1 to 65535</td>
+</tr>
+<tr>
+<td>UDPPort</td>
+<td>UDP-port of the same host, 1 to 65535</td>
+</tr>
+<tr>
+<td>App, Pin</td>
+<td>ASCII letters, numerals, point, underscore or hyphen, respectively; 1 to 64 FIG. 128 Entities. The application defines and checks the concrete pin format</td>
+</tr>
+<tr>
+<td>Code</td>
+<td>5 random bytes in Base32 without padding and 2 Base32 Signs of the SHA-256-Checksum of the first eight characters. Collisions are ongoing Broker Excluded</td>
+</tr>
+<tr>
+<td>Token</td>
+<td>32 cryptographically random bytes as 43 Base64url sign without padding</td>
+</tr>
+<tr>
+<td>Expiry</td>
+<td>UTC Unix time in whole seconds, maximum 24 Hours validity. Clients tolerate one minute lead when checking the upper limit</td>
+</tr>
+<tr>
+<td>RelayOnly</td>
+<td>Boolean Space Directive. A guest can additionally activate them locally</td>
+</tr>
+</tbody>
+</table>
+<p>In private mode 1.0 The short code is just an alias. For explicitly set up with metadata <a href="KRVN-docs-Verzeichnis.md.html">Rooms of the version 2.0</a> is the short code together with the configured Broker and, if applicable, the password, proof of access. The password is never part of the invitation. After parsing, applications must check the operator themselves and confirm before establishing the connection. <code>Open</code> is the express mandate for joining. <code>Parse</code> Do not open sockets.</p>
+<h2>TLS- Control protocol</h2>
+<p>Every message starts with the octets <code>4b 52 01 00</code> for KR, version 1 and reserved null byte. Then there is a signless 16-Bit length field in network byte order and exact 1 to 4096 Bytes UTF-8-JSON. The length counts only the message body. In the event of a deviation, the channel is terminated. The version is accepted exclusively via the header, without downgrade. The JSON-Body is canonical as in the invitation. Order and types also apply to unused fields that the transmitter uses as a blank string, zero or zero. Wrong writing.</p>
+<pre><code class="language-json">{&quot;Type&quot;:&quot;ping&quot;,&quot;App&quot;:&quot;&quot;,&quot;Mode&quot;:&quot;&quot;,&quot;Policy&quot;:false,&quot;Code&quot;:&quot;&quot;,&quot;Token&quot;:&quot;&quot;,&quot;Password&quot;:&quot;&quot;,&quot;Limit&quot;:0,&quot;Peer&quot;:0,&quot;Session&quot;:&quot;&quot;,&quot;Expiry&quot;:0}
+</code></pre>
+<p>Type, App, Mode, Code, Token, Password and Session are strings, Policy is Boolean. Limit is an integer, in space creation 2 to 32. Peer is a signless 32-bit number. Expiry is a sign-bound 64-bit number. Roles arise exclusively from the connection and registration.</p>
+<ol>
+<li>The first message is <code>create</code>, <code>join</code> or <code>data</code> allowed. The first two are called App, Mode, Policy, Password and Limit. Join also calls code and tokens. A occupied role is entered under a common lock. The Broker Answer <code>ready</code> with Peer, Code, Token and Expiry or refuses to join <code>full</code>, <code>denied</code>, <code>path</code> or <code>busy</code>.</li>
+<li>The cut between both mode wishes decides for each guest. <code>tcp</code> enforced TCP, <code>relay</code> UDP-Relay, <code>direct</code> DirectUDP and <code>auto</code> leaves open the available choice. Contradictory forced modes are rejected. Once at least one page only Relay Then, the direct traffic is called before the UDP Registration excluded.</li>
+<li><code>offer</code> Names the guest ID, the negotiated UDP-mode, the policy, a fresh common 256-Bit pair keys in tokens and a separate 256-Bit secret per page in session. Address and port are from the invitation. Guests do not receive an address of other participants via the control channel. Both sides report their attempts on <code>vote</code> with guest ID and determined mode. The source follows from the TLS-channel. Remain until the mutual result UDP Data blocked for the application. <code>commit</code> unlocks the jointly confirmed path. The UDP-Probe and waiting for the votes including control traffic have separate deadlines. The second is six seconds.</li>
+<li>In case of TCP or failed automatic UDP-Selection awards <code>link</code> Two different types of ones 256-Bit tickets in tokens, one each per channel and partner. Each page opens another checked TLS-Connection to the same Broker and sends <code>data</code> with the ticket. The assignment is consumed atomically. After both applications, the Broker one on each data channel <code>ok</code>-Frame. The unchanged bidirectional byte stream then begins there. When the connection is lost, both directions are terminated. TCP does not offer a separate datagram channel.</li>
+<li>The client sends all 15 Secondary <code>ping</code>, which Broker Answer <code>pong</code>. The inactivity limit is 45 seconds. <code>drop</code> separates a guest, only the host or the guest himself may trigger this. <code>leave</code>, A channel end or expiration removes the membership. The host receives <code>left</code> with guest ID. Host loss ends the room. Upon a new join, the application will start again with its full authentication and synchronization process. Sleeve-shaped TLS- Currents are not rewired.</li>
+</ol>
+<h2>Resources</h2>
+<p>Not more than one process 256 rooms and 1024 TCP-connections. Per source IP 128 open connections. Fixed one-second windows limit connection assumptions to 512 globally and 128 per IP, registrations on 48 per IP and control messages on 100 per member. Per control channel 128 outgoing message channels are available. Clients hold at most 128 events before. Overload leads to the rejection or termination of the affected process. Handshake and registration are limited to eight seconds. The pairing requires both data channels within ten seconds.</p>
+<p>TCP-Buffets have each direction 32 KiB. Write accesses expire after ten seconds. Each direction may be extended by one-second window up to 16 MiB transferred. The upper limits per source IP and space are each 128 MiB, global 512 MiB. If budgets are exhausted, the affected couple waits with a maximum of one 32-KiB Read buffers each direction to the next shared release. If this is left for ten seconds, the connection is disconnected. These are protective limits and not an assurance of a data rate.</p>
+<p>Passwords are not more than 128 UTF-8-Bytes long. The Broker holds only in the main memory the derived test value with fresh 32-Byte salt. Profile v1 uses PBKDF2-HMAC-SHA256 with 600000 iterations and 32 Byte result. At most two calculations are running simultaneously. Up to 16 Further tests shall be allowed to proceed for a maximum of four seconds. When overloaded, Busy follows. There is no exportable password check value in the client protocol.</p>
+<h2>Reproduction</h2>
+<p>From the module root with Go 1.26 Or start new and standard library. The tests generate temporary own certificates without a permanent system entry.</p>
+<pre><code class="language-powershell">go test ./transport -run 'Test(P01|P02|T01TCP|L02)$' -count=1 -json
+powershell -NoProfile -File scripts/L01.ps1
+</code></pre>
+<p>L01 Starts first 100 isolated TCP Broker cycles. After that, four guests connect to a host via a new Broker and exchange all for five minutes 250 ms in each case 1024 Bytes per direction. Each answer is compared byte-byte-wise. The barrel uses the same Go- Process separate connections and real loopback sockets. Close memory and handles of the process Broker, Test program and clients. It is Windows-Script also captures all local IPv4-LoopbackTIME_WAIT-Entries of the computer. Foreign processes can affect this number. It does not correspond to the number of open handles. For the shortened pure integration without load measurement, the normal go test without KRVN_L01 use.</p>
+</article>
+<a href="../../developer.html?lang=en-GB#d4">← Developer guide</a></main></body></html>

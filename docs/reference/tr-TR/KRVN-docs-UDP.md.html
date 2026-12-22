@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="tr-TR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KRVN 2.0 · UDP-paths · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=tr-TR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a><a href="../../index.html?lang=tr-TR">Oyun kılavuzu</a></nav>
+<select id="lang" aria-label="Dil"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" selected>Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Türkçe · Makine çevirisi · <a href="../KRVN-docs-UDP.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · UDP-paths</h1>
+<h2>Söyleyin ve güven</h2>
+<p>Kontrol bağlantı olacaktır TLS Çift başına üç bağımsız ödül ve deneme 32- Anahtarlar için. The The Broker Tüm üçünü biliyorum. Sadece bir katılımcı kendi bireysel broker sırrını alır. Her ikisi de ortak doğrudan anahtar verilir. Her değişiklikten sonra, yeni anahtarlar yayınlanmalıdır. Bir anahtar asla ikinci bir oturum için kullanılmamalıdır. The The UDP-Üçüncü taraflara karşı korumayı teşvik edin. Son uç-son koruma için Broker Uygulamanın pinned oyun gibi kendi özgün kanalı olması gerekirTLS Kullanımı.</p>
+<p>Test Edildi Go 1.27.0 Onda Windows amd64. Oluşturulanlar Go-Standart kütüphanesi (BSD-)3-Clause teklifleri with with crypto/tls Onlardır TLS- QUIC için katmanlı, ancak tam bir QUIC taşıma değil. Test edilen modül önbellekinde, hiçbir quic-go mevcut değildi. Bu uygulama, yeni VPN servisi, sürücüleri veya paket indirme olmadan sadece standart kütüphaneler kullanır. Kendi veri protokolü, QUIC veya STUN- Sorumluluk iddiasını.</p>
+<h2>Bina ve bağlayıcı</h2>
+<p>Tüm paketler maksimum maksimum kullanıyor 1.200 Bytes UDP- dahil olmak üzere ödeme yükü 53 Protokol çabasını kullanarak. IP- ve UDP-Headersler eklenir. Sınır, parçalanma özgürlüğünü garanti etmez. Bu UDP- brokerin hedefinden geliyor TLS- Kontrol kanalı. Her çift sadece bir tane olacak UDP- Kayıt, doğrulama ve gönderme için sayfa başına kullanılır. DNS IP ailesinin tanımlanması karar saatinden öncedir.</p>
+<p>The ChillF-SHA-256 Türleme boş tuz, ilgili oturum anahtarı ve UTF-8- Text krvn/udp/v1/ broker bağlantı ve doğrudan gönderi yönü için yukarı veya aşağı takip edin. İlk önce ilk The first The first the first 32 The byte, AES– 256 Anahtarlar, sonraki 16 Halk atama tanımlayıcısı ile yemin ederim. Standart GCM rastgele 96-Bit-Nonce (cipher).NewGCMWithRandomNonce) her paketi korur. Çıktı her anahtarın sonunda sona erer 2^31 Paketler. Yeni bir çift yeni anahtarlara ihtiyaç duyar.</p>
+<table>
+<thead>
+<tr>
+<th>Pozisyon Pozisyon Pozisyon</th>
+<th>Content Content Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–15</td>
+<td>Oturum ve yön tanımlayıcısı</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Mesaj türü</td>
+</tr>
+<tr>
+<td>17–24</td>
+<td>Big-endian karşıtları 1, yön ve tür</td>
+</tr>
+<tr>
+<td>25–36</td>
+<td>Rastgele nonce</td>
+</tr>
+<tr>
+<td>37 tom için 16 Byte before end sonunda</td>
+<td>Şifrelenmiş kullanışlı veriler</td>
+</tr>
+<tr>
+<td>Son Son 16 Bytes</td>
+<td>GCM-Day</td>
+</tr>
+</tbody>
+</table>
+<p>Bytes 0–24 Ek otantik verilerdir. Sadece geçerli gün sonra alıcı güncellemeyi yapar 512 Genişleme pencereleri her yöne, oturum ve tipine tekrarlayın. TCP-Framing bu paketlerde gerçekleşmez. Aşağıdaki her biri UDP-Datagram tam olarak bir çerçeve içerir.</p>
+<table>
+<thead>
+<tr>
+<th>Tür türü</th>
+<th>Faydalı veriler ve etki</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 HELLO</td>
+<td>1.147 Byte dolum. The The Broker Başarılı kimlik doğrulamadan sonra gözlemlenen kaynak adresini hatırlayın.</td>
+</tr>
+<tr>
+<td>2 CHALLENGE, 3 PROOF</td>
+<td>32 Korumalı bir sorgu olarak rastgele ve aynı adresle cevap.</td>
+</tr>
+<tr>
+<td>4 READY</td>
+<td>Sadece her iki adresin onayını aldıktan sonra. Boşsuz sadece boş Relay, Aksi takdirde adaya netipin ikili formatında izin verdi.AddrPort (IP Little-Endian-Port tarafından takip edildi).</td>
+</tr>
+<tr>
+<td>5/6 RELAY PROBE/OK, 7/8 DIRECT PROBE/OK</td>
+<td>1.147 Yerel test başladığından beri büyük-endian nanosaniyelerle birlikte başlayın ve doldurmaya başlayın. Karşılık değeri geri gönderir.</td>
+</tr>
+<tr>
+<td>9 SEGMENT</td>
+<td>8 Byte Segment Index, Big Endian 0, takip et 1–1.139 Veriler bytes.</td>
+</tr>
+<tr>
+<td>10 RECEIPT</td>
+<td>Onaylanmış segment indeksi ve bir sonraki okuma pozisyonu iki büyük-endian64-bit değerler.</td>
+</tr>
+<tr>
+<td>11 MESSAGE</td>
+<td>Yukarıya 1.147 Bağımsız, güvenilmez mesaj.</td>
+</tr>
+<tr>
+<td>12/13 PING/PONG</td>
+<td>8 Bağlantıyı korumak için yemin ederim.</td>
+</tr>
+<tr>
+<td>14/15 FINISH/FINISHED</td>
+<td>Son segmentin arkasında Index behind the last segment as the last Segment 64-Bit-Big-Endian değeri.</td>
+</tr>
+</tbody>
+</table>
+<p>Eğer sadece eğer Relay Orada orada var Broker partnere ve müşteriye hitap etme bir adayı değerlendirmez. The The Broker Hedef olarak kabul edilen yalnızca kayıtlı bir meslektaşı. In case of In case of <a href="KRVN-docs-Verzeichnis.md.html">Değişiklikleri UDP- Assignment</a> Yeni bir otantik meydan okuma kaynağı limanını doğrular. Kontrol kanalı kaybolduğunda, yeni bir bağlantı kurulumu gereklidir. The The Relay Süreç sınırlı sınırlı 1.024 Pairs ve ikinci 30.000 Paketler veya 21 MB per verici ve 250.000 FIG. 175 Total MB. Kontrol katmanının yukarısındaki kısıtlamalar da geçerlidir.</p>
+<h2>Bağlantı davranışı</h2>
+<p>Elhake maksimuma çalışır 1.870 ms at intervals of of of 100 Seçilen yol ms. Daha fazlası değil 20 Sayfa başına doğrudan kontroller izin verilir. Otomatik mod paralel kontrolleri kontrol eder Relay-Street. Onaylanmış bir doğrudan yol önceliklidir. Onay başarılı değilse Relay-Test UDP-Relay seçilmiş. Kontrol katmanı hem sesler hem de başarısız olursa otomatik modda kullanılabilir TCP Kullanımı. The The 1.200 Byte check birçok MTU problemlerini tespit eder ancak tam bir yol MTU algılamıyor. Devam eden bir iletimde bir hata durumunda, yeni bir bağlantı kurulumu gereklidir. Yollar arasında şeffaf bir geçiş veya devam eden maliyet optimizasyonu yoktur.</p>
+<p>Bir segment indeksi sürekli bir tür astes gösterir. uzunluğu, doğrulanmış verigram uzunluk eksi kafa boyutlarıdır. Tekrarlar aynı indeks ve taze paket numaraları kullanır. kuyruklar için içerecektir 256 Yöneylemler. Sadece tam bir ek teslim edilir. Pencereyi alan segmentler onay almaz. Uzay olmadığı zaman yeniden canlanıyorlar. Pencere onay veya tarihe kadar bitmiş olduğunda verici bloklar. indeks daha önce sona ermektedir 2^60. Ayrı verigram kuyrukları discards 32 mesajları daha fazla giriş bekliyor.</p>
+<p>Overload kontrolü başlayacaktır 16 Sadece üst üste büyür, ilk kez katkıda bulunur. Kayıp durumunda, pencere çoğu kez kaybı aralığı başına kapanıyor 80 Yüzde, en az altı segment. verici, çıktıyı devre dışı bırak 24 RTT-yenereli iletim saati ile geçiş yapan bölümler. RTT tahmini, yeniden tanımlanmamış sadece segmentleri kullanır. Filtre ağırlıkları yeni RTT değerleri ile 1/8 ve mutlak sapmalar 1/4. Zamanlayıcı RTT artı beş sapma kullanır, sınırlı 45 ms tomlar tom tom 2 s. After After 20 Bekleme segmentleri veya veya 40 Bağlantıyı bozmadan s. After After 15 İletimi duraklama, bir bekçi gönderilir.</p>
+<p>CloseWrite Tüm segment onayları ve doğrulanmış bir son için bekleyin. Bir yazı sonluluğu bu bekleyişle sınırlamaktadır. Bağlantıyı hemen sona erdirin ve verileri bekleyen karttan vazgeçebilir. EOF alan bir kazanan, tüm ilan edilen ön ekinlerin okunması gerektiğini gerektirir. Eksik bir şekilde alınan son, başarılı bir EOF yerine zamana yol açar.</p>
+<h2>Yerel testler</h2>
+<p>Paket rehberinde izole edilmiş Go- ve cazip yönetmenler.</p>
+<pre><code class="language-powershell">go test -timeout 8m -parallel 4 -json -count=1 ./udp
+go test -timeout 80s -count=1 -json -run 'TestD01|TestT03Blackhole' ./transport
+</code></pre>
+<p>The The UDP Test gerçek döngülü soketleri kullanır ve hem de Byte-accurate karşılaştırma ile yön kontrol eder. Test programı, ilgili gelen müşteri soketi ile bağlantıdan önce iletimi simüle eder 10 Mbit/s, 40 ms tek yönlü decelerasyon ve ±15 ms jitter. 3 Paketlerin Yüzdesi başarısız olur, içinde 1 Yüzde yüzde bir kopya gönderilir ve 2 Yüzde alınan 30 ms ek gecikme. Tohumlar 4, 42 ve 2026 İlk yöne, tohum artı bir yanık yönü için geçerlidir. Stres testi kullanarak 10 Yüzde başarısızlık ve saniyeler ayırıyor 1 tom için 4. İşletim sistemi zamanlaması ve gerçek paket sayısı runtime&#x27;yı etkiler. Bu bir süreçte bir testtir. Veri koruma kontrolü, devre dışı bırakıldı ve şifrelenenlerin şifrelenmesiyle aday gösterildi READY-News. gömülü oyun haberlerinin tam bir analizinin yerini almaz, iki internet bağlantısı üzerinde bir girişim.</p>
+</article>
+<a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a></main></body></html>

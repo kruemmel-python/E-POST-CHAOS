@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr-FR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Combat et accessibilité · version locale 1.6.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=fr-FR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=fr-FR#d4">← Guide de développement</a><a href="../../index.html?lang=fr-FR">Manuel du jeu</a></nav>
+<select id="lang" aria-label="Langue"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" selected>Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Français · Traduction automatique · <a href="../Dokumentation-Kampf-und-Zugaenglichkeit.md.html" lang="de">Deutsch</a></small><article><h1>Combat et accessibilité · version locale 1.6.0</h1>
+<p>Le point de départ était  KR-Source 4feb1c08 avec douze stations de tutoriel. L&#x27;archive de développeur associée avait SHA-256 a25f80e8d1a41511798427984bad2e984df0297599732c8762a9340bc28f96cb. Tous les résultats utilisés étaient des répertoires séparés sur les profils H et test. La version publique reste inchangée.</p>
+<h2>La correspondance au cœur du jeu</h2>
+<p>Les données inchangées Auftrag/Pruefstand ont été traités par pruefen.py et les options --umfang référence, --altstand sur la copie source, l&#x27;accent mis sur les sources modifiées et --umfang Comparaison vérifiée. Chaque édition a reçu son propre répertoire. Par exemple, pour la souche post-essai de projet, elle est suffisante</p>
+<pre><code class="language-powershell">$cc = &quot;$env:KR_HOME/toolchain/bin/g++.exe&quot;
+python Auftrag/Pruefstand/pruefen.py . --compiler $cc --ausgabe H:/FokusNeu
+python Auftrag/Pruefstand/pruefen.py . --compiler $cc --umfang vergleich --ausgabe H:/VergleichNeu
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Affaire</th>
+<th>Exigences</th>
+<th>Mesuré</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>des combats à grande échelle; 430 Mesures prises</td>
+<td>Pas de redémarrage automatique</td>
+<td>avant 420 Protégé maintenant 42 dans chacun des huit endroits. Étapes 42–44 avant 42 / 0 / 1, maintenant 42 / 0 / 0</td>
+</tr>
+<tr>
+<td>Bloc 41 les étapes; 1 Résolution de l&#x27;étape</td>
+<td>Pas de reconstitution immédiate</td>
+<td>225 des 430 Protégé</td>
+</tr>
+<tr>
+<td>Bloc standard</td>
+<td>Frontières et barrières existantes</td>
+<td>Avant et après 90 Protection contre, étourdissant 32, récupération 47</td>
+</tr>
+<tr>
+<td>Le bloc parfait</td>
+<td>Recevez les fenêtres et les entrées</td>
+<td>15, libéré Riposte 60, Litter tenue 15. Protection contre les coups réguliers 12</td>
+</tr>
+<tr>
+<td>Atteinte unique avec temps restant 2 - C&#x27;est pas vrai. 1</td>
+<td>Commencez par un tampon standard à la fois</td>
+<td>avant 0 / 1, maintenant 1 / 1</td>
+</tr>
+<tr>
+<td>Comparaison historique</td>
+<td>Compléter les comptes</td>
+<td>1.200 Modes d&#x27;exécution, 9.900 les duels; 4 Dessine. Huit chiffres avec un nombre de victoires changé, dont Lothar +5. La précédente référence a un niveau de prix différent</td>
+</tr>
+</tbody>
+</table>
+<h3>Essais répétables individuels</h3>
+<p>De la pression du projet à C++20. Les programmes de laboratoire sont indépendants. L&#x27;examen en studio exige également que les KR- unité de traduction, Rust Bibliothèque et SDL Bibliothèques telles que Handbuch/illustrate.cpp. Il est placé dans un dossier de test vide avec une copie de Mods/Nachtschalter.epmod exécuté.</p>
+<pre><code class="language-powershell">foreach ($name in 'Kampfprobe','grosskampf','Kampfbalance') {
+    &amp; $cc -std=c++20 -Wall -Wextra -Werror -I. &quot;Labor/$name.cpp&quot; -o &quot;H:/$name.exe&quot;
+    if ($LASTEXITCODE) { throw $name }
+    &amp; &quot;H:/$name.exe&quot;
+    if ($LASTEXITCODE) { throw $name }
+}
+</code></pre>
+<ul>
+<li><strong>Grande bataille</strong> dans gross.hpp et achtkampf.hpp. 3.711 Contrôles sans faute incluant les huit règles, multiples coups, équipes, lancer, lent mouvement, énergie, bots, protection, limites et corrections. Les personnes sélectionnées sont 30 verrou actif avec une seule libération également pendant la serrure, 7 des unités supplémentaires par contact bloqué; et 1 Récupération par étape libre. Le mouvement est encore possible. Le quasi-jeun occupe une combinaison auparavant libre. Coût particulier 50, Sous le feu, il reste le rythme normal. Détails et format réseau sont en <a href="Dokumentation-Grosskampf-Kampf.md.html">Grande bataille</a>.</li>
+<li><strong>Entrée</strong> dans steuergriffe.hpp, kampfpuffer.hpp, kampf.hpp, simulation.hpp et kontakte.hpp. 538 Essais sans erreur. Des lieux humains séparés, un contrôle classique et moderne, poussant et tenant, atterrissant, coups, changements d&#x27;action, tampons 0, 1, 5 et 8. Immédiatement ou jusqu&#x27;à et y compris n + N, puis expiration. Le recrutement 0 permet l&#x27;entrée précédente. Les actions en attente restent indépendantes. L&#x27;IA ne reçoit pas de nouvelle file d&#x27;attente.</li>
+<li><strong>Affichage</strong> dans halle.hpp, kampfanzeige.hpp, achtkampf.hpp et tasten.hpp. segments de bouclier, période de rupture, compteur, sauts, sauvetage et contour dans le cas de 1 à 12 Des marches de protection. F4, F5 et F6 dans le menu d&#x27;occupation changer les tampons, les conseils et la rétroaction de l&#x27;entraînement. F2 - Des magasins. Les images de test montrent deux, quatre et huit endroits, des figures qui se chevauchent, une grande police, un aide à la vision couleur et un mouvement réduit. Comparaison des états avant et après avoir rendu avec succès. Dans l&#x27;inspection visuelle anglaise, deux erreurs de dictionnaire ont été trouvées dans lexikon.hpp corrigé.</li>
+<li><strong>Apprendre</strong> dans lehrgang.hpp, aufbaukurs.hpp, kursanzeige.hpp, kursprofil.hpp, kursprobe.hpp et test.hpp. Un succès et un échec véritables pour chacun des 24 Les stations, l&#x27;allocation de l&#x27;équipement, l&#x27;occupation, l&#x27;échange, la démolition, la sélection, le saut et le rechargement sont vérifiés. Le premier jour de travail en huit étapes continue de progresser. <a href="Dokumentation-Tutorial-Kampf.md.html">Procédure et critères</a>.</li>
+<li><strong>Navigation</strong> dans navigator.hpp, navigationstest.hpp, schichtstart.hpp, spiel.hpp et zentrale.hpp. 300 objectifs dans le catalogue de jeux et 55 Destinations de menu vérifiées, interface allemande et anglaise, clavier à l&#x27;écran, variantes de recherche, liste de succès vide, migration préférée, tri, manque de mod et profils séparés. La norme demeure la précédente entrée. <a href="Dokumentation-Navigation-Kampf.md.html">Contrôles</a>.</li>
+<li><strong>Compatibilité mod</strong> dans Labor/StudioKampf.cpp. Switch de nuit lu, Chaos Studio exporté avec deux chapitres, chapitre, étape et passif comparé après importation et les deux paquets trouvés par le scanner.</li>
+<li><strong>Solde</strong> dans kampf.hpp, kampftechnik.hpp et Labor/Kampfbalance.cpp. Lothars AI estime la vitesse de la tablette par le même facteur 0,84 Comme le projectile. À distance 350 hits, dans le cas de 351 et 360 Échec. In 72 Duels ciblés 40 à la place 41 Des victoires. Aucun changement de dommage ou de poids. Les <a href="Dokumentation-Kampfbalance.md.html">Évaluation des cinq chiffres</a> sépare ces mesures de la matrice complète déjà commencée avant la conversion.</li>
+</ul>
+<h2>Stockage, mise en réseau et reproduction</h2>
+<ul>
+<li>Kampfhilfe.txt, Kampftutorial.txt et Spielzentrale.txt Le profil et sont dans sicherung.hpp Appliqué à la liste de fichiers précédente. Données manquantes signifie tampons 5, aide sur, le diagnostic d&#x27;entrée off, des exercices ouverts et le démarrage classique. Les anciens favoris sont conservés comme source de migration.</li>
+<li>Capture d&#x27;instantané et projet copie l&#x27;intention d&#x27;entrée avec le caractère. netzrollback.hpp Attendez-vous à ces états. Labor/Kampfprobe.cpp compare les champs explicites, y compris les délais cachés après les entrées en temps opportun et les corrections ultérieures. Les corrections doubles sont rejetées. Dans le grand combat, l&#x27;arriéré inclut également la charge de bouclier, verrouiller et lâcher.</li>
+<li>netz.hpp, netzbild.hpp, netzlobby.hpp, netzliga.hpp, schnitt.hpp, Online/Serverkern.cpp et Online/Server.py. Seulement les tampons de ligne de jeu, dans le nouveau fonctionnement du réseau uniforme cinq étapes. Les nouveaux partenaires confirment l&#x27;extension sur le Q0. Les anciens partenaires ont la vue de base. Un ancien hôte reste responsable de ses règles antérieures. Les vues ne transmettent pas d&#x27;intentions ouvertes de saisie. Anciennes images standard chargent sans minuteurs de fatigue, les nouvelles incluent le minuteur en option. Les additifs de coupure ont été rejetés, la reproduction a été testée avec le minuteur. Les images de replay sont utilisées pour l&#x27;affichage et ne sont pas des états de mémoire de retour.</li>
+</ul>
+<h2>Essais d &#x27; acceptation Windows x64</h2>
+<table>
+<thead>
+<tr>
+<th>Essai</th>
+<th>Résultat escompté</th>
+<th>Résultat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bauen.ps1 - tester avec KR 4.3.2, C++20, Rust et SDL3</td>
+<td>Examen strict et test de jeu</td>
+<td>965 Pas d&#x27;erreur. Pour le projet de travail, le manuel est généré séparément. La version développeur prend également en charge -Python</td>
+</tr>
+<tr>
+<td>Netztest.ps1 - Exercer avec Windows-Construire</td>
+<td>jeu régulier, changement, échec et grand combat</td>
+<td>Sortie 0, trois invités, spectateurs, langue, hôte de réserve, quatre et huit sièges, 24 spectateurs, se joindre à la course de jeux et TCP- Annuler</td>
+</tr>
+<tr>
+<td>Online/Serverbau.py et Online/Servertest.py --kern avec Windows-DLL et Linux-SO</td>
+<td>Règles identiques du jeu et du compte de dos</td>
+<td>Les deux serveurs existaient, chacun 100 les modes et arènes, 1.163 Images réseau, correction de 12 Étapes, les huit variantes, TLS avec 8 + 24 Composés</td>
+</tr>
+<tr>
+<td>Servertest.py en plus de --spiel et Windows-EXE</td>
+<td>Clients réels et TLS 1.3</td>
+<td>Sortie 0, combat régulier et dédié avec dernier arène et dernier rôle</td>
+</tr>
+<tr>
+<td>Handbuch/Erstellen.ps1, manual.py et pruefen.py</td>
+<td>Références et chiffres complets</td>
+<td>675 côtés, 4.573 des liens internes, 100 les dossiers personnels; 300 les inscriptions enregistrées; et 76 Instructions pratiques. Einstieg.txt, kampf.txt, play.txt, illustrate.cpp, LIRE ET F1/F8-Hinweise Mise à jour</td>
+</tr>
+</tbody>
+</table>
+<p>Le serveur exécute le loopback utilisé avec des processus séparés et des certificats temporaires. Les entrées de logiciels et l&#x27;allocation des contrôleurs ont été testées. L&#x27;opération avec des contrôleurs physiques, un test auditif sur le casque et une partie Internet via des ordinateurs indépendants restent ouverts. Les contrôles de compatibilité couvrent les anciens formats et les connexions avec et sans extension. Une soirée de jeu complète avec des clients historiques n&#x27;a pas été menée. Il n&#x27;y a pas eu de course de quatre heures et aucune nouvelle matrice complète après la correction.</p>
+</article>
+<a href="../../developer.html?lang=fr-FR#d4">← Guide de développement</a></main></body></html>

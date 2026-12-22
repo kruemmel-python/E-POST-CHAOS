@@ -22,7 +22,11 @@ select.onchange=()=>{
 $('#brand').href='index.html?lang='+lang
 $('nav').innerHTML='<a class="'+(!isDev?'active':'')+'" href="index.html?lang='+lang+'">'+manual+'</a><a class="'+(isDev?'active':'')+'" href="developer.html?lang='+lang+'">'+dev+'</a><a href="'+repo+'/releases/tag/v2.1.0">'+play+' ↗</a>'
 const source=p=>'<a dir="ltr" href="'+repo+'/blob/main/'+p+'">'+p+'</a>'
-const ref=p=>'<a href="reference/'+references[p]+'">'+p+'</a>'
+const ref=p=>{
+ const file=references[p]
+ const path='reference/'+(lang==='de-DE'?'':lang+'/')+file
+ return '<a href="'+path+'">'+escapeText(articleTitles[lang][file])+'<span dir="ltr">'+p+'</span></a>'
+}
 const cmd=s=>'<pre dir="ltr"><code>'+escapeText(s)+'</code></pre>'
 const pic=p=>'<a href="'+p+'.png"><img loading="lazy" src="'+p+'.png" alt="E-POST CHAOS · '+p+'"></a>'
 if(isDev){
@@ -38,7 +42,13 @@ if(isDev){
  [['KR', 'main.kr','spiel.hpp'],[controls,'kampf.hpp','figuren.hpp','grafik.hpp'],[company,'simulation.hpp','netzfirma210.hpp'],[wm,'dauerwm210.hpp'],[rooms,'vermittlung210.hpp','KRVN/api/krvn.h','KRVN/protocol/codec.rs'],[language,'Lokalisierung/core.hpp','Sprachen/'+lang+'.json']].map(([t,...paths])=>'<p><b>'+t+'</b> · '+paths.map(source).join(' · ')+'</p>').join('')+
  cmd('Dokumentation/ → Bauen.ps1 → EPostChaos-2.1.0/docs/\nHandbuch/ → tools/web/ → docs/ → GitHub Pages')+'</article>'+
  '<article id="d3"><h2>04 · '+contribute+'</h2><p>'+pr+'</p>'+cmd('git status --short\ngit diff --check\ngit diff --cached --check')+ref('Labor/README.md')+' · '+ref('Dokumentation/Abnahme210.md')+' · '+ref('tools/kr-language-analyzer/README.md')+'</article>'+
- '<article id="d4"><h2>05 · API / '+code+' · DE</h2><div class="refs">'+Object.keys(references).map(ref).join('')+'</div></article>'
+ '<article id="d4"><h2>05 · API / '+code+' · '+Object.keys(references).length+'</h2><input id="filter" type="search" placeholder="'+search+' …" aria-label="'+search+'"><div class="refs">'+Object.keys(references).map(ref).join('')+'</div></article>'
+ const filter=$('#filter')
+ filter.oninput=()=>{
+   const q=filter.value.trim().toLocaleLowerCase(lang)
+   for(const a of document.querySelectorAll('#d4 .refs a'))a.hidden=!a.textContent.toLocaleLowerCase(lang).includes(q)
+ }
+ if(location.hash==='#d4')$('#d4').scrollIntoView()
 }else{
  const base='library/'+lang+'/',pdf=base+'manual.pdf'
  content.innerHTML='<div class="tabs"><a href="#book">'+manual+' · 710</a><a href="#online">'+rooms+' · 2.1</a><a href="#wm">'+wm+'</a><a href="#company">'+company+'</a><a href="'+pdf+'">PDF ↓</a></div>'+

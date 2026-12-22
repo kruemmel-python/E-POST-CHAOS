@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="cs-CZ" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.0.0 · Místní přijímací testy · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=cs-CZ">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a><a href="../../index.html?lang=cs-CZ">Návod ke hře</a></nav>
+<select id="lang" aria-label="Jazyk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" selected>Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Čeština · Strojový překlad · <a href="../Dokumentation-Abnahme100.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.0.0 · Místní přijímací testy</h1>
+<p><strong>19. prosinec 2026 · Windows x64 · KR Compiler IDE 4.3.2</strong></p>
+<p>Přezkoumávaný balíček se nazývá <code>EPostChaos-1.0.0-Windows-x64.zip</code> a obsahuje 17 složky. SHA -256- hodnota ZIP je <code>f3a4f50b0415c975a581545065798f076abf469f1c8d85af5e650a9e63a34321</code>. EXE má typ stroje AMD64 a SHA -256- hodnota <code>3b905aab533469ba63b870e9d594f082f7d5cdac68dd4c2d37d571411f929291</code>.</p>
+<p>Kompletně vybalte archiv. Start <code>EPostChaos.exe</code> a vybrat <strong>Rychlá hra → Enter</strong> V prvním kole. Případně zkopíruje obsažený skript <code>Installieren.ps1</code> soubory pod místním uživatelským profilem a vytvoří odkaz. Pro test byl cíl instalace přesměrován a odkaz byl vynechán. Pro testy nebyl použit žádný stávající profil uživatele.</p>
+<h2>Zkoušky</h2>
+<table>
+<thead>
+<tr>
+<th>Oblast</th>
+<th>Výsledek</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KR- Budovat</td>
+<td>Windows- Budovat a přísně C++20- Test s <code>-Wall -Wextra -Werror</code> Zabaleno</td>
+</tr>
+<tr>
+<td>Produkt a obal</td>
+<td>354 Úspěšné zkoušky v konstrukci a stejné 354 opět z vybalené ZIP. Začněte se sníženou cestou vyhledávání, hlavní menu, boj, přestávka, návrat a dokončit úspěšně. SDL a inicializoval SAPI. Všechny 17 - Jako byte souborů.</td>
+</tr>
+<tr>
+<td>Středisko hry</td>
+<td>Nezávisle vyrobené stopy laboratorní a nezabalené hry odpovídají</td>
+</tr>
+<tr>
+<td>Kampaň a režimy</td>
+<td>118 Plné hry a 195 UI testy. Všechny 19 Mode per F6, 10 kapitol, Ralf Epilogue, 30 vlny a turnaje s 4, 8, 16 a 32 Účastníci.</td>
+</tr>
+<tr>
+<td>Číselné údaje</td>
+<td>331 bojové zkoušky ; 205 zkoušky posunu a 421 Redakční šeky. Všechny 168 Prezentace 21 Role s osmi variantami byly ve srovnání pixelů odlišné.</td>
+</tr>
+<tr>
+<td>Svět her</td>
+<td>Všechny 570 Kombinace přípravku 19 arény a 30 Události. 305.612 simulační volání. Mimo jiné byly zkoumány výběrové, polohové, stresové a projektilové hranice.</td>
+</tr>
+<tr>
+<td>Kolísání a umístění</td>
+<td>7.980 Souboje 210 páry, oba objednávky místa a 19 Arenas. 7.980 Opakuje se s podobnými výslednými soubory včetně hodnot pro test stavu. Žádný časový limit není dosažen.</td>
+</tr>
+<tr>
+<td>Profily a Studio</td>
+<td>82 zkoušky včetně uložení obrazu. Dovoz jednoho z 0.9.0- Vygenerovaný testovací program, zálohování, oddělení profilu, import arény, poškozená data, 900 Přehrát obrázky, Ultrabreit v 2560 × 1080 a audio výstup ve virtuálním proudu pro všech deset titulů.</td>
+</tr>
+<tr>
+<td>Video</td>
+<td>Osm vteřin AVI bez zvuku. Rozpoznaný vzorek FF 240 Obrázky s 640 × 360 pixely. FFmpeg dekódoval chybu celého proudu - zdarma.</td>
+</tr>
+<tr>
+<td>Příručka</td>
+<td>51 Stránky, vnitřní navigace, nové obrázky ze hry. Vytvoření neohlásilo žádné přetoky textu.</td>
+</tr>
+</tbody>
+</table>
+<p>Během integrace, myši klikněte na Ralf se posunul portrét, varování TATARUS, Figurku lze opravit po pádu do vrstvy rulety a inicializaci testu LAN displeje. Související testy byly opakovány.</p>
+<h2>Zůstatek</h2>
+<p>V samostatném balení <a href="Dokumentation-Figuren100.md.html">Zkouška bilance</a> ukončeno 47.400 Duels ve stanovené lhůtě. V 17.640 Souboje s celou četou byly vítězné akcie na roli mezi 42,02 a 56,31 Procento Ralf Vítěz přesně 50 Procento Tento běh použil šest klasických arén. Posléze rozšířené škálování rozsahu je omezeno na pískoviště.</p>
+<p>V přímém srovnání v sedmi etapách vyhrál Rita 1.772 ze 3.360 šarže ; Torsten 1.585. Tři skončili v remíze. Menší srovnání na profesionální úrovni odhalila 114 a 116 Vítězství pro Rita každý z 240 Duels. Z měření nelze odvodit žádnou rovnost na žádné úrovni ani pro lidské hráče.</p>
+<h2>Výstup obrazu při 60 Hz</h2>
+<p>Dva běhy každý s 2.160 Fotky, čtyřmístné, hlasité a přehrávané. VSync zůstal aktivní až do posledního snímku. Aktivní čas začíná po plánované fázi čekání a zahrnuje vstup, simulaci, zobrazení a čekací dobu v SDL_RenderPresent. Interval mezi dvěma výnosy zahrnuje také plánovanou fázi čekání.</p>
+<table>
+<thead>
+<tr>
+<th>Měření</th>
+<th style="text-align:right">Dráha 1</th>
+<th style="text-align:right">Dráha 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aktivní čas, medián</td>
+<td style="text-align:right">9,00 ms</td>
+<td style="text-align:right">8,99 ms</td>
+</tr>
+<tr>
+<td>Aktivní čas, 99. PercentileCity in Ontario Canada</td>
+<td style="text-align:right">9,64 ms</td>
+<td style="text-align:right">9,37 ms</td>
+</tr>
+<tr>
+<td>Aktivní čas, maximum</td>
+<td style="text-align:right">19,22 ms</td>
+<td style="text-align:right">10,82 ms</td>
+</tr>
+<tr>
+<td>Aktivní čas vypršel 16,67 ms</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Výstupní vzdálenost, medián</td>
+<td style="text-align:right">16,66 ms</td>
+<td style="text-align:right">16,66 ms</td>
+</tr>
+<tr>
+<td>výstupní vzdálenost, 99. PercentileCity in Ontario Canada</td>
+<td style="text-align:right">17,28 ms</td>
+<td style="text-align:right">17,02 ms</td>
+</tr>
+<tr>
+<td>Výstupní vzdálenost, maximální</td>
+<td style="text-align:right">26,89 ms</td>
+<td style="text-align:right">18,51 ms</td>
+</tr>
+<tr>
+<td>Vrací se za sekundu</td>
+<td style="text-align:right">60,003</td>
+<td style="text-align:right">60,015</td>
+</tr>
+</tbody>
+</table>
+<p>To je 99. Procento aktivního času je v obou krocích pod 16,67 ms. Kontinuální horní mez 16,67 ms pro každý jednotlivý obraz není obsazen.</p>
+<h2>Síť</h2>
+<p>Oddělené Windows Procesy na stejném PC zkontrolovaly místní spojení, tři hosté, hlasový výstup bez echo, dva diváci, vše 19 Modes, LAN displej UDP, hlasování, blokování, výměna AI a opětovné spojení na stejném místě. O samostatně zahájeném soukromém Relay Pojď 240 Kompletní TLS- Odpovědi.</p>
+<p>Těchto pět místních studií zahrnutých do každé studie  120 Odpovědi bez a 120 se syntetickým hlasem. Tabulka ukazuje čas od odeslání vstupu do přidruženého stavu. V protokolech nebyl započítán žádný ztracený audio blok.</p>
+<table>
+<thead>
+<tr>
+<th>Celková dodatečná splatnost</th>
+<th style="text-align:right">Medián bez jazyka</th>
+<th style="text-align:right">Medián s jazykem</th>
+<th style="text-align:right">95. Percentile s jazykem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 ms</td>
+<td style="text-align:right">1,54 ms</td>
+<td style="text-align:right">1,43 ms</td>
+<td style="text-align:right">2,93 ms</td>
+</tr>
+<tr>
+<td>40 ms</td>
+<td style="text-align:right">42,96 ms</td>
+<td style="text-align:right">48,23 ms</td>
+<td style="text-align:right">53,78 ms</td>
+</tr>
+<tr>
+<td>80 ms</td>
+<td style="text-align:right">82,90 ms</td>
+<td style="text-align:right">92,54 ms</td>
+<td style="text-align:right">101,49 ms</td>
+</tr>
+<tr>
+<td>150 ms</td>
+<td style="text-align:right">152,98 ms</td>
+<td style="text-align:right">153,41 ms</td>
+<td style="text-align:right">166,14 ms</td>
+</tr>
+<tr>
+<td>80 ms s výkyvy</td>
+<td style="text-align:right">95,02 ms</td>
+<td style="text-align:right">100,07 ms</td>
+<td style="text-align:right">114,88 ms</td>
+</tr>
+</tbody>
+</table>
+<h2>Mezní hodnoty a opakování</h2>
+<p>Zkoušky byly provedeny s oddělenými adresáři a několika samostatnými testovacími hovory. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme100.ps1">Labor/Abnahme100.ps1</a> Sbírá nejdůležitější kroky pro budoucí opakování. Dva historické 13. 200 série a externí video dekodér jsou další - na - jedna zkouška. Hovor nebyl znovu @-@ spustit jako celek.</p>
+<p>Čtyřhodinový test byl vyloučen. Netestovány byly fyzické sluchátka a kontroléry, herní pocit s lidskými skupinami, samostatné PC, internet a skutečný 75-, 120- nebo 144- Hz monitory. Tlačítko aktualizace otevře GitHub- Propuštění v prohlížeči. Vojín Relay Potřebuje vlastní server. Žádná veřejná služba nebyla poskytnuta.</p>
+</article>
+<a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a></main></body></html>

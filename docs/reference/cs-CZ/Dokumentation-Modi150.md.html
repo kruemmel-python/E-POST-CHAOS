@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="cs-CZ" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.5.0 • Režimy hry a kampaň · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=cs-CZ">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a><a href="../../index.html?lang=cs-CZ">Návod ke hře</a></nav>
+<select id="lang" aria-label="Jazyk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" selected>Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Čeština · Strojový překlad · <a href="../Dokumentation-Modi150.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.5.0 • Režimy hry a kampaň</h1>
+<h2>Od plánu směny do prvního kola</h2>
+<p>Vyberte režim, jeviště a sedadla v plánu směny. <strong>Enter</strong> Spusťte kruhovou řadu nebo otevřete příslušnou přípravnou obrazovku. <strong>F6</strong> Dejte sedadla do počítače. Níže uvedené herní akce se vztahují k vašemu aktuálnímu klávesovému úkolu. V online hře hostitel kontroluje výběr kola. Server vyhodnocuje úkoly a vstupy hráčů.</p>
+<h3>Dvacet nových pravidel</h3>
+<table>
+<thead>
+<tr>
+<th>Režim režimu</th>
+<th>Cíl hry a kontrola</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Po - pracovat Royale</td>
+<td>Tři soupisy zleva doprava <strong>Útok</strong> Práce. Kdo pak udeří vlevo od branky, vyhrává.</td>
+</tr>
+<tr>
+<td>Podlaha je káva</td>
+<td>Každou půlsekundu v suchu je bod. Přesuňte se na nástupiště, než se zvedne příliv.</td>
+</tr>
+<tr>
+<td>Tajné služby v rámci rady zaměstnanců</td>
+<td>Ze tří míst. Skupina potřebuje osm souborů, krtek čtyři nebo vypršení času. <strong>Útok</strong> Značený stůl se počítá na vaší vlastní straně. V místní hře, pokrývejte mapu role před dalším hráčem převezme.</td>
+</tr>
+<tr>
+<td>Poslední zásuvka</td>
+<td>Tým dostane jeden bod za sekundu, pokud bude sám na výdeji. Po osmi sekundách se pole stále pohybuje. Cílem je  15 Body.</td>
+</tr>
+<tr>
+<td>Licence tiskárny</td>
+<td>Opraveno <strong>Útok</strong> označená tiskárna, než ji ostatní dostanou. Dvanáct oprav vyhrálo.</td>
+</tr>
+<tr>
+<td>Kantýnská bitva</td>
+<td>S <strong>Útok</strong> Hoďte jídlo směrem k pohledu. Pravidelné hity jsou také součástí cíle 22.</td>
+</tr>
+<tr>
+<td>Odkaz XY</td>
+<td>Porovnejte své číslo s nálepkami nad stoly. <strong>Útok</strong> Potvrzuji. Chyba stojí jeden bod.</td>
+</tr>
+<tr>
+<td>Šéf přichází!</td>
+<td>S <strong>Útok</strong> Pracuješ. Zastavit na červené varování <strong>Blok</strong>. Ti, kteří nejsou chráněni v řízení, ztratí pět bodů.</td>
+</tr>
+<tr>
+<td>Noční služba</td>
+<td>Vozíky střídavě na dvě venkovní značky a skáče na nadcházející provoz. Rozhoduje devátá fáze.</td>
+</tr>
+<tr>
+<td>Kancelářská olympiáda</td>
+<td>Vyberte si jednu z dvanácti disciplín nebo desetiboj. Pravidla jsou v další části.</td>
+</tr>
+<tr>
+<td>Vyjednávání o platech</td>
+<td>První levé a pravé argumenty s <strong>Útok</strong> Vybrat, pak vykoupit u šéfa uprostřed. Kdokoliv 400 Dosáhli jsme €, vyhrává.</td>
+</tr>
+<tr>
+<td>Poslední zvýšení platu</td>
+<td>Zaznamenávat zlatou složku automaticky a celkem 15 Vydržte chvilku. Když udeří, tak spadne.</td>
+</tr>
+<tr>
+<td>Skládací chaos při skládání balíčků</td>
+<td>Dojíždějící box s jedním <strong>Útok</strong> Nasaď si zlatý otisk. Náklad posune těžiště. Minulost stála dvě patra.</td>
+</tr>
+<tr>
+<td>Nouzová informační služba</td>
+<td>Cool dvanáct serverů spolu s <strong>Útok</strong>. Každá zmeškaná schůzka si zarezervuje.</td>
+</tr>
+<tr>
+<td>Pondělí smyčka</td>
+<td>Drž na minutu ty barevné značky. Za minutu dvě, vaše první stopa bude jako stín. Nejvyšší částka vyhrává. Rozdíl slouží pouze jako osobní srovnání.</td>
+</tr>
+<tr>
+<td>Velká evakuace</td>
+<td>Sežeň si kolegu nalevo <strong>Útok</strong> Dej to pryč a dej to pryč napravo. Šest záchran vytvoří skupinu dohromady.</td>
+</tr>
+<tr>
+<td>TATARUS- Arena</td>
+<td>Souboj s životem. Kdo shodí posledního soupeře z pódia, vyhrává.</td>
+</tr>
+<tr>
+<td>Ralf Experiments</td>
+<td>Všechny 15 Za chvíli se experiment změní mezi gravitací měsíce, těžkým zatížením, magnetickým polem, energetickým tahem a deštěm.</td>
+</tr>
+<tr>
+<td>100- Eskalace zaměstnanců</td>
+<td>Až čtyři aktivní místa trénovat týmy z celkového počtu 100 Roles. Vyškolený <strong>Útok</strong> na jeho vlastním stole. Po osmi sekundách simuluje hra další knockout hodnot rolí, tréninku, taktiky a náhodných otáček. 36 předběžné varování a 63 Další souboje určují vítěznou roli a tím i vítězný tým.</td>
+</tr>
+<tr>
+<td>Poslední den práce</td>
+<td>Potvrzeno společně 15 Úkoly <strong>Útok</strong>, před tím, než třetí stížnost ukončí posun.</td>
+</tr>
+</tbody>
+</table>
+<h3>Kancelářská olympiáda</h3>
+<p>Vybrat po <strong>Enter</strong> disciplína pomocí myši nebo šipek. <strong>Enter</strong> Hrajte si se svými sedadly, <strong>F6</strong> začíná vybraný sport s počítačovou okupací. Jedna soutěž trvá 30 sekund. V desetiboji hra začíná na remízu disciplínu a přesune se na další každých osm sekund. Zlato přináší tři, stříbrné dva a bronz jeden bod. Stejné pozitivní úspěchy obdrží stejnou medaili. MP ukazuje vaše předchozí medaile bodů, P aktuální bodování disciplíny.</p>
+<table>
+<thead>
+<tr>
+<th>Disciplína</th>
+<th>Takže skóruješ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Firemní fotbal</td>
+<td>Běh na míč a střílet s útokem do vnějšího cíle.</td>
+</tr>
+<tr>
+<td>Kancelářská židle závod</td>
+<td>Cestujte mezi vlajkami. Útok na bod obratu dává vzpruhu.</td>
+</tr>
+<tr>
+<td>Závodní vysokozdvižné vozíky</td>
+<td>Získejte levé palety s útokem a naložit vpravo.</td>
+</tr>
+<tr>
+<td>Šířka balení</td>
+<td>Udržujte útok do krátké doby 100 % a pak to pusť.</td>
+</tr>
+<tr>
+<td>Mistrovství světa v papírovém letáku</td>
+<td>Držte se útoku. Loděnice v 70 % a skákejte pro zvedání.</td>
+</tr>
+<tr>
+<td>Synchronní konzumace kávy</td>
+<td>Stiskněte útok přesně na gong, pokud je to možné ve stejnou dobu.</td>
+</tr>
+<tr>
+<td>Plnicí skříňka široký hod</td>
+<td>Zatahuje skříň útokem. V případě 90 Nech to být!</td>
+</tr>
+<tr>
+<td>Arktidy paperclipu</td>
+<td>Střílejte s útokem, jakmile cíl prochází střední.</td>
+</tr>
+<tr>
+<td>Potrubí tiskárny</td>
+<td>Skok přes tiskárnu ve středu a dosáhnout vlajky.</td>
+</tr>
+<tr>
+<td>Firemní basketbal</td>
+<td>Hit koš z skoku s útokem na míč.</td>
+</tr>
+<tr>
+<td>Vnitřní hokej s mopem</td>
+<td>Zatlačte puk na zem útokem do vnější brány.</td>
+</tr>
+<tr>
+<td>Automobilový derby společnosti</td>
+<td>Projeď branami. Ramming s útokem a sbírání hitů.</td>
+</tr>
+</tbody>
+</table>
+<h3>Sportovní pravidla 1.5.2</h3>
+<p>Na sportovním hřišti jsou horní bojové platformy, náhodné objekty a chaotické události odstraněny. Společnost auto derby je založena na obvyklých hitů, recoils a doby zotavení. Průsmyk brány počítá dva body. Každý registrovaný hit přináší další bod. V desetiboji končí derby změnou disciplíny.</p>
+<p>V jedenácti dalších soutěžích slouží útok k příslušné sportovní akci. Když se ve stejnou dobu naváže kontakt s míčem, je rozhodnuto o vzdálenosti k míči. V basketbalu skočíte na hřiště nebo zmáčknete skok a zaútočíte. Zlaté značky ukazují cíle tří házecích soutěží. Během běhu překážky musíte skočit před tiskárnu. Srážka stojí až jeden bod a přestavuje se na přední stranu. Čísla na vlajkách ukazují, kdo míří kam.</p>
+<h2>Kampaň VI • Časová smyčka</h2>
+<p>V příběhu vede menu <strong>Tab</strong> Od knihy k knize. V šesté knize se rozhodnete před každou misí s levým nebo pravým mezi ochranou týmu a tempem. <strong>Tým</strong> Prodlouží ochranu při zahájení a snižuje stres. <strong>Dočasné</strong> Zrychluje práci na vypínačích a posiluje útok šéfa. Začíná na první 25 Sekunduje zlaté hodinky na nástupišti. Každá minuta ušetřená dává více počáteční energie v pozdějších kapitolách.</p>
+<table>
+<thead>
+<tr>
+<th>Zákon</th>
+<th>Kapitola 1</th>
+<th>Šéfové</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Znovu pondělí</td>
+<td>1–10</td>
+<td>Nesmrtelné pondělí a hodiny zatracení</td>
+</tr>
+<tr>
+<td>Klaus Ví, co je</td>
+<td>11–20</td>
+<td>Aktualizace Microsoft 15:59 Hodiny a 100 - silná pracovní rada</td>
+</tr>
+<tr>
+<td>Dvoupracovní síly</td>
+<td>21–30</td>
+<td>Vše - znalost kávovaru a Ralf z jiné časové linie</td>
+</tr>
+<tr>
+<td>Zakázaná záloha</td>
+<td>31–40</td>
+<td>Chybná kopie zálohy a kompilátor bez chybové zprávy</td>
+</tr>
+<tr>
+<td>Konečné kompilace</td>
+<td>41–50</td>
+<td>Vedení z budoucnosti a personifikované úterý</td>
+</tr>
+<tr>
+<td>Konečně úterý</td>
+<td>51–60</td>
+<td>Věčné přesčasy a RALF PRIME</td>
+</tr>
+</tbody>
+</table>
+<p><strong>T</strong> Při prvním tisku vytvořte kopii aktuálního postupu knihy VI a přepněte na něj. Pak přepínače <strong>T</strong> mezi originálem a kopií. Záhlaví ukazuje aktivní časovou osu. <strong>N</strong> a následně <strong>Enter</strong> Jen restartujte aktivní časovou osu. Galerie pod <strong>F</strong> Obsahuje osm konců objevených společně. Příslušná kritéria musí být alespoň  30 Hlasy týmu, alespoň 15 Záchrana minut a poslední rozhodnutí. Konečný výsledek lze zopakovat jinou volbou.</p>
+<p>Kopie obsahuje stánku kapitoly, týmové hlasy a uložené minuty knihy VI. Hra uvádí oba záznamy v plánu směny <code>EPOST_SCHICHT_6</code>. Předchozí plány směny zůstávají čitelné. Demonstrace čisté AI mají svůj vlastní prchavý pokrok.</p>
+<h2>Areny a události</h2>
+<p>V 20 nové etapy od hodináře až po úterní terminál přinášejí katalog 100 Arenas. Pohyby a nebezpečí reagují na nastavení nebezpečí pro jeviště. Prodloužené chaotické události zahrnují 600 Volitelné položky. 200 z nichž jsou nové. Skládají se z  40 Účinky s pěti variantami pro pozici, pevnost, směr nebo beat. V pískovišti Chaos lze cíleně vybrat konkrétní položku.</p>
+<h2>Zkušební běhy pro vývojáře</h2>
+<p>Následující testovací jezdci používají jádro C + + z KR- Postavíme projekt. Po Windows- Například stavby <code>./Labor/Kern.ps1 -Job modi150Aktionen</code> odpovídající testovací program ve standardním laboratorním pojivu. Programy by měly být spuštěny z samostatné pracovní složky. Test UI tam píše obrázky obrazovky.</p>
+<table>
+<thead>
+<tr>
+<th>Zkušební řidič</th>
+<th>Rozsah zkoušky</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>modi150</code></td>
+<td>Všechny 181 Kapitola se dvěma a čtyřmi počítači, nakládka a úspora, turnajový strom, firemní válka a pracovní den. Všech osm finálních variant knihy VI je navíc kontrolováno přímo na logice úložiště.</td>
+</tr>
+<tr>
+<td><code>modi150Aktionen</code></td>
+<td>Cílové akce nových režimů, 100 různé startovací válce a 99 Souboje turnaje, každý 24 CPU soutěží ve dvanácti sportech a desetiboji.</td>
+</tr>
+<tr>
+<td><code>modi150Effekte</code></td>
+<td>Přímé změny stavu událostí 250 do 599 a etap 56 do 99, každý z indexu 0 Počítá se.</td>
+</tr>
+<tr>
+<td><code>modi150UI</code></td>
+<td>Software renderování, kapitola mapa, volba časové osy a skladování, všechny 60 nová kapitola, F6, výběr myší ve sportovních, fakturačních a síťových oblastech.</td>
+</tr>
+<tr>
+<td><code>modi150Matrix</code></td>
+<td>Všechny 100 Modies with each 100 Fázové volby. Kampaň a některé soutěže mohou nahradit volby pravidly. Školení bude po 1.800 Rámy jsou kontrolovány, zda pokračují.</td>
+</tr>
+<tr>
+<td><code>spielwelt100</code></td>
+<td>Kombinace všech fází a událostí až do příslušného okna první události, s prověřením číslicových hodnot a hranic projekcí.</td>
+</tr>
+</tbody>
+</table>
+</article>
+<a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a></main></body></html>

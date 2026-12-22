@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tr-TR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Büyük Savaşlar · Savaş ve Kontrol · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=tr-TR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a><a href="../../index.html?lang=tr-TR">Oyun kılavuzu</a></nav>
+<select id="lang" aria-label="Dil"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" selected>Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Türkçe · Makine çevirisi · <a href="../Dokumentation-Grosskampf-Kampf.md.html" lang="de">Deutsch</a></small><article><h1>Büyük Savaşlar · Savaş ve Kontrol</h1>
+<h2>Kontroller</h2>
+<p>Onda <strong>Studio - Grand Battle</strong> Değişiklikler Değişiklikler <strong>R</strong> Sekiz bilinen kural arasında. Enter Bir insanla başlayın, F6 Sekiz botla. Online, ev sahibi R ile kuralı seçer. Büyük savaş, klavyenin ortak girişini kullanır 1 Ve ilk kontrolör. Aşağıdaki örnekler standart atama ile ilgilidir.</p>
+<ul>
+<li><strong>S / B</strong> bloke edildi. En fazla maksimum maksimum maksimum 42 Aktif adımlar koruma normal hıza karşılık gelir 0,7 saniyeler. bloke edilmiş bir temas yedi tane daha birim tüketir. Aynı adımda birden çok vuruş, birlikte kalkanı yükle. Son korunan adım tüm düzenli vuruşları takip edecektir.</li>
+<li>Aşağıdaki blok son verecek 30 Aktif adımlar, ben.e. normal hızda ikinci. Hareket hala mümkün. Bir kez kilit sırasında bile yeniden bloklama için. Bir moladan önce, blok regenerates olmadan her adım tam olarak bir birim. Böylece, neredeyse kullanılmış bir kalkan, kısa bir süre sonra hemen doldurulamaz.</li>
+<li><strong>S + F / B + X</strong> Bir sonraki erişilebilir rakibi, aktif bir blok aracılığıyla bile. aralığı 65 yatay, 54 dikey. Takım üyeleri ve hit koruması olan karakterler geçerli hedefler değildir. Çöpler vardır 34 Adımlar cooldown. Bir anchievable hedef olmadan, giriş bir blok kalır. Şimdiye kadar bağımsız bir manevra yerinden edilmedi.</li>
+<li><strong>G / Y</strong> Maliyetler Maliyetler 50 Enerji. Yeterli enerji olmadan, hemen serbest bırakılanda bir şok tetikleniyor. Çok az enerji varsa, özel bir kulak işareti yoktur. Bir süperşarj Ralf Geliştirici savaşta kendi kurallarını tutar.</li>
+<li>Her bir isim altındaki bar enerji gösterir. Sahnede, parlak paralar hit koruması ve yedi segmenti kalkanı işaret ediyor. Sahnede yük rezervi, bir artı kurtarma için, en fazla yedi ünitenin bir kesinti işareti, kırılma bariyeri veya serbest bırakma çağrısı. İpucu ile, küçük vuruşlar atlar gösterir ve bir nokta saldırı hazırlığına işaret eder. Büyük savaşta özel bir kurtarma veya Ripostenstatus yoktur.</li>
+</ul>
+<h2>Teknik kararlar</h2>
+<p>Sınırı 42 Önceki kalıcı pencereye karşılık gelir. Yedi ek birim, stokların bir altıncısına karşılık gelir. Blok ilk korunmasız adımda başlar, sonra hangi 29 bloke adımlar kalır. Yük değeri ve aktif işaret ekranı ayrıdır. Sekiz katlı simülasyon, iletişim çözümünden önce tüm yerlerin girişlerini gerçekleştirir. Hits, yeniden sıralamalar ve AI&#x27;dan veya AI&#x27;dan açık niyetleri sil.</p>
+<p>Yerel tampon uzunluğu başlangıçta sabitlenir. Online, otorite beş aktif adıma dayanıyor. Giriş adımını işlemeden sonra, bir niyet çoğu zaman n + N dahil olmak üzere geçerli kalır. Yavaş harekette giriş yapmadan aktif adımlar, tampon olarak yaşlanmaz. Atlanan giriş adımı modifiers ile depolanır. Yeni flankslar ortaya çıkıyor. Bir sınır atı sadece aynı hedef ve aynı görüş hattını kullanacak. Blok, hareket ve ağır saldırılar ek tampon eylemler değildir.</p>
+<p>On iki gerilog, tampon, gecikmiş giriş ve kesinti eyaletleri dahil tüm toplu içerir. Canonical ihracat, . olmadan açık alanları kullanır. Yeni ağ ortakları Q0 onayı aracılığıyla uzatmayı pazarlık eder. Görüntü iletimi önceden işaretlenen anahtarlar veya amaçlanan hedefler göndermez. The The 35 Uzun ek-on tanımlayıcı, ekran formatı, buffer uzunluğu ve uzay başına dört kamusal alan içerir. Eski karşılar ve seyirciler temel görüş alırlar. genişleme yoksa, reklam oyunun yeni kuralları söz etmiyor. Eski moda görüntüler aktif kalkanları bir yük olarak okur ve tampon içerik olmadan başlayın. Ev sahibi discards yerel niyetlerin bir değişikliği. Yeni konuklar q ve byte 8 Ev sahibi veya sunucuda açık girişler.</p>
+<h2>Kanıt Kanıt Kanıtları</h2>
+<p>Sıra altındaki tarihsel giriş verileri değişmedi. Aşağıdaki komutlar, belirlenen komutları ayarlar KR- Arama yolundakilerle ilgili olarak. Çıktı ve geçici dosyalar H:.</p>
+<pre><code class="language-powershell">$env:TEMP = $env:TMP = 'H:/EPC160/gross'
+g++.exe -std=c++20 -Wall -Wextra -Werror -I. Auftrag/Pruefstand/Fokus.cpp -o H:/EPC160/gross/post.exe
+&amp; H:/EPC160/gross/post.exe
+g++.exe -std=c++20 -Wall -Wextra -Werror -I. Labor/grosskampf.cpp -o H:/EPC160/gross/check.exe
+&amp; H:/EPC160/gross/check.exe
+python -B Online/Serverbau.py --ausgabe H:/EPC160/gross
+python -B Online/Servertest.py --kern H:/EPC160/gross/EPostServer.dll --openssl C:/msys64/mingw64/bin/openssl.exe
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Alan Alanı</th>
+<th>Hedef ve izleme</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Daha önce ve sonra değişim</td>
+<td>Daha önce başlamadan önce 420 Of of Of 430 Ve bir adım at 42 tom için 44 Değerler 42, 0, 1. Sonra, talep edildiği gibi 42 Of of Of 430 ve 42, 0, 0. Standart savaş değişmeden mola 90, çarpıcı 32,  47.</td>
+</tr>
+<tr>
+<td>Sekiz yerel yer</td>
+<td>Hepsi sekizi 42 Of of Of 430. In case of In case of 41 Sonra, adımlar ve tekrarlama 225 Of of Of 430. Blok bloğunun bloklanması 30, Ancak kilit sırasında serbest bırak, hareket, birden fazla temas ve sınırda kontrol edildi.</td>
+</tr>
+<tr>
+<td>Labor/grosskampf.cpp</td>
+<td>3.711 Tüm sekiz kural, bot tamamlanma, takım filtreleri, simult atlar, inişe atlamak, buffer limitleri 0, 1, 5 ve 8, abort, yavaş hareket, enerji, devlet zamanında giriş sırasıyla düzeltmenin geri kalanını ve karşılaştırmasını okuyun.</td>
+</tr>
+<tr>
+<td>Online/Servertest.py</td>
+<td>Windows-Server with with 100 modlar ve modlar 100 arenas, 1.163 Net görüntüler, büyük savaşın sekiz kuralı ve geriye dönük hesaplama başarılı. TLS- Sekiz oyuncu ve sekiz oyuncu ile döngüyü test edin 24 Karışık işlem dahil olmak üzere ve pazarlık olmadan. Bu incelemede bağımsız fiziksel PC veya donanım kontrolörleri yok.</td>
+</tr>
+<tr>
+<td>Sunum Sunum</td>
+<td>Bütünleşik test test.hpp Prodüksiyon Prodüksiyon Prodüksiyon Grosskampf-Schild.png ve Grosskampf-Bruch.png Ve sunumdan önce ve sonra kanonik durumu karşılaştırır.</td>
+</tr>
+</tbody>
+</table>
+<p>Değişim yolları da içerir gross.hpp, achtkampf.hpp, meisterschule.hpp, netzliga.hpp, netzrunde.hpp, netz.hpp, spiel.hpp, Online/Serverkern.cpp ve Online/Server.py. Ayrı sınavlar yapılır Labor/grosskampf.cpp, Online/Servertest.py ve test.hpp.</p>
+</article>
+<a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a></main></body></html>

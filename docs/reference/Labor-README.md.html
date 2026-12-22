@@ -1,4 +1,11 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>README · E-POST CHAOS</title><link rel="stylesheet" href="../style.css"><main class="reference"><a href="../developer.html">← E-POST CHAOS · Developer</a><article><h1>Windows-Abnahme</h1>
+<!doctype html>
+<html lang="de-DE" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Windows-Abnahme · E-POST CHAOS</title><link rel="stylesheet" href="../style.css">
+<script defer src="../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../index.html?lang=de-DE">E-POST <b>CHAOS</b></a>
+<nav><a href="../developer.html?lang=de-DE#d4">← Entwicklerhandbuch</a><a href="../index.html?lang=de-DE">Spielanleitung</a></nav>
+<select id="lang" aria-label="Sprache"><option value="de-DE" selected>Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Deutsch · Original</small><article><h1>Windows-Abnahme</h1>
 <h2>Abnahme 1.6.0</h2>
 <p><a href="Dokumentation-Abnahme160.md.html">Prüfbericht</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Konzern160.ps1">Konzern</a> · <a href="Dokumentation-Balance160.md.html">Balance</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Verbund160.py">Browserrollen</a></p>
 <p>Nach dem KR-Build im Projektordner startet PowerShell 7 die Konzernprüfung mit drei lokalen HTTP-Rollen.</p>
@@ -214,4 +221,5 @@ pwsh -NoProfile -File .\Labor\Validieren.ps1 -KR $KR -Historie .\Quellen-0.7.0.z
 </code></pre>
 <p>Der frühere Aufruf nachvergleich.py bezieht sich weiterhin auf 0.8.0 und 0.8.1. Die Windows-Reihen für beide Stände sind unter Nachweise/Zwischen abgelegt. Das Programm vergleich081.py vergleicht 0.8.1 und 0.8.2 mit dem neuen Paket. Die Reihen 40000 und 50000 sind Zusatzmessungen, die unabhängige Schlusskontrolle hat den Versatz 60000.</p>
 <p>Im entpackten Prüfarchiv erzeugt der Befehl <code>python .\Labor\zeitverlauf.py .\Nachweise</code> die Abbildung aus den Rohzeiten. Er prüft dabei für alle 2.160 Schritte die Zuordnung von Szene, Effektzahl und Sprachlast zur Vorversion.</p>
-</article></main></html>
+</article>
+<a href="../developer.html?lang=de-DE#d4">← Entwicklerhandbuch</a></main></body></html>

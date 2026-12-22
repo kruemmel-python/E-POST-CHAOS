@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="tr-TR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KRVN 2.0 · İkinci bir projeye entegrasyon · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=tr-TR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a><a href="../../index.html?lang=tr-TR">Oyun kılavuzu</a></nav>
+<select id="lang" aria-label="Dil"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" selected>Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Türkçe · Makine çevirisi · <a href="../KRVN-docs-API.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · İkinci bir projeye entegrasyon</h1>
+<p>Kopya kopya api/krvn.h ve api/krvn.hpp Ayrıca, sizin için dizin KR Proje. Use Use #include &quot;krvn.hpp&quot;In the in the the C++20 Bir bölüm main.kr. Onda Linux Başlık dahil etmeden önce KRVN_DYNAMIC Tanımlanmalıdır, veya libkrvn.so Bağlanılmalıdır. Place Place Place KRVN.dll veya libkrvn.so Bir sonraki de, en büyük ihtimalle. Onda examples/main.kr.in Tam bir örnek bulabilirsiniz. Ne müşteri ne de müşteri Broker İthalatlar SDL veya oyun kodu.</p>
+<h2>Yaşam döngüsü</h2>
+<p>Bir sahibi Context, Ancak kopya yok. Baş başlamadan önce, limit ve mod seti. Oluştur broker adresi ile birlikte alın TCP-port, uygulama tanımlayıcısı, ev sahibi kimlik, Relay- Politika ve bir Seçmeli şifre. In case of In case of READY Invite mevcuttur. İlk olarak misafirde parse ve uygulama tanımlayıcısı, parmak izi ve Broker check. Onaytan sonra sadece katılmak için çağrı yapın. Başarılı çağrı kabul edilen sipariş anlamına gelir. Sadece İZMİR, akranı sadece I/O Ücretsiz. Kapper bu olayı yeniden tekrarlarken aranmayı kabul eder. Özel içeriği göndermeden önce içsel kimlikli bir protokolle olan meslektaşınızı onaylayın.</p>
+<p>anket NONE sağlar, READY, CONNECTED, CLOSED, ERROR_EVENT, LISTED veya STOPPED. İstatistikler, milisaniyelerde ulaşımın ilk zaman ölçümünü sağlar. Bu sürekli bir latency ölçümü değildir. Bir bağlantı hatasından sonra, akıştan nefret edin. Yeni bir seanstan önce bir durak arayın. Dur ve ayrılılabilir. Yeni bir girişim, erişimin geçerli bir kanıtı gerektirir. DNS, TLS Ve soketler çalıştırılıyor Go-Workers. Yıkıcı, işi ortadan kaldırır. İşçiler sona erdikten sonra birsenkronal sona erir.</p>
+<h2>C-ABI</h2>
+<p>krvn_v1 Bir işaretçiyi kabul etmek krvn_request Buna göre api/krvn.h. Kullanılan yerli çağrı uint64_t monotonluk için, dört uint32_t Operasyon için, akran, uzunluk ve kapasite ve çağrıcı tampona işaret eder. YENİ, işi yazar. Ücretsiz onu uzaklaştıracaktır. En fazla maksimum maksimum maksimum 32 Kütüphane başına metinler, yukarı ton 31 Oda başına yer alanlara karşı. Hiçbir nokta müşteri çağrısından sonra kalır. The The API Çağrı sırasında sadece erişilebilir olan geçerli hafıza gerektirir.</p>
+<p>CREATE sekiz sıfırdan vadeli bekliyor UTF-8- siparişlerde Broker, App, Pin, Relay-Bit, şifre, CA dosyası, mode, katılımcı limit. JOIN bir davet bekliyor, Relay-Bit, şifre, CA dosyası ve modu. Relay-bit ism 0 veya 1 Bir işaret olarak. PARSE bir alan ve cevaplar alır Broker, Pin, App, Alias ve Relay-bit. INVITE sıfır vadeli bir davet döndürür. POLL ve STATS türü, akran ID, yol, hata kategorisi ve milisans kullanır. Sayılar decimal text. Kontrol tamponları aşmamak 8192 Byte. Girişi abartır. AC Meeting veya AC, akranın bir çift yönlü akışını etkinleştirir. CLOSE veya DISCONNECT bunu iptal eder. Peer IDs sadece seanslarında kullanılabilir.</p>
+<p>D ve WRITE herhangi bir astes ile çalışır ve kısmi erişimlere izin verir. Verilen veya not edilenlerin sayısı için olumlu geri dönün; 0 For for WOULD_BLOCK, −1 EOF veya akran yok2 geçersiz tartışmalar için3 Kapasite sınırları için4 Yanlış koşul ve5 Desteksiz bir kanal için. Bir sonraki bloğa geçici olarak bloke edilen çağrıları tekrarlayın. Uygulama kendi toplam zaman sınırı ayarlar. TCP Datagrams mevcut değildir. UDP SEND ve RECEIVE çoğunda kullanılır 1024 Uygulama indirgemeler. Verigramı çok küçük bir diskkart olan bir tampon.</p>
+<p>ABI, yolsuzluğa kadar aranır 16 Akışblocks à 32 KiB artı daha aktif I/O Ve yukarı 12 Datagrams. Olay kuyruğu şöyle olacaktır 128 bağlamın yerleri. Overflow etkilenen bağlamı sona erer. Bağlantı kurulumu ve dosya, oyun döngüsü dışında çalışan kendi CA dosyaları için erişim sağlar. C++ zarfı sadece uygulama ve sistem rehberinde DLL&#x27;yi kontrol eder.</p>
+<h2>Sürüme ekler 2.0</h2>
+<p>Tüm çağrılar aynı ABI aracılığıyla yapılır. Bu <a href="KRVN-docs-Verzeichnis.md.html">Liste Listesi</a> Süreci ve sınırları açıklayın. Girişler, çıplaklar tarafından sonlandırılan karakter dizeleridir.</p>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Teklifler için çağrı</th>
+<th>Giriş veya geri dönüş</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>19</td>
+<td>META</td>
+<td>Başlık, bölge, mod numarası, oyun gücü, halk, seyirci izin verdi, ev sahibi pin. CREATE&#x27;den önce ayarlayın.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>BROWSE</td>
+<td>Broker, App, rezerv alan, CA file, hedef güç, oyun numarası veya  -1. Olayda Sonuç 6 (LISTED).</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ROOM</td>
+<td>Index off 0 akran alanında. Kod, başlık, bölge, mod numarası, güç, katılımcı, limit, şifre gerekli, Relay Forced, seyircilere izin verdi, sadece seyirciler.</td>
+</tr>
+<tr>
+<td>22</td>
+<td>SHORT</td>
+<td>Broker, App, Pin veya boş alan, Kod, Relay-Bit, şifre, CA dosyası, ulaşım modu.</td>
+</tr>
+<tr>
+<td>23</td>
+<td>SUCCESSOR</td>
+<td>Önceki için gizli anahtarı teslim eder.</td>
+</tr>
+<tr>
+<td>24</td>
+<td>RECLAIM</td>
+<td>Uzay kodu, yeni anahtar. META ve CREATE arasında ayarlayın.</td>
+</tr>
+<tr>
+<td>25</td>
+<td>UPDATE</td>
+<td>Akran alanında ve tek bir alan için Mode number in the a field and one field for the &#x27;viewer only&#x27; label.</td>
+</tr>
+</tbody>
+</table>
+</article>
+<a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a></main></body></html>

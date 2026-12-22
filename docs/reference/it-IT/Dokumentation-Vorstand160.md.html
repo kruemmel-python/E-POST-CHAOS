@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="it-IT" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gestione comune · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=it-IT">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=it-IT#d4">← Guida allo sviluppo</a><a href="../../index.html?lang=it-IT">Manuale di gioco</a></nav>
+<select id="lang" aria-label="Lingua"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" selected>Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Italiano · Traduzione automatica · <a href="../Dokumentation-Vorstand160.md.html" lang="de">Deutsch</a></small><article><h1>Gestione comune</h1>
+<p>Apertura in E-POST CHAOS la sede del Gruppo, inizia sotto scenari <strong>Gestione comune</strong> E lascia aperta la sede. La società corre sul calcolatore del gioco. Altre persone lavorano con voi attraverso il browser. Tutti vedono tutti 19 aree trasferite. Per un&#x27;azienda indipendente con il proprio server, c&#x27;è <a href="Dokumentation-Wirtschaft170.md.html">Funzionamento continuo</a>.</p>
+<h2>Provare localmente</h2>
+<p>Inizia nella cartella del progetto Python da 3.10 il servizio. L&#x27;argomento è la cartella del punteggio attivo in cui i file di gioco <code>Vorstand.txt</code> prodotto.</p>
+<pre><code class="language-powershell">py -3 Online/Vorstand.py &quot;C:\Spiele\Mein Profil&quot;
+</code></pre>
+<p>Aprire <a href="http://127.0.0.1:8160/">il Consiglio</a> Inserisci una delle nove chiavi emesse al lancio. I ruoli multipli possono funzionare in schede separate. Il servizio genera nuove chiavi ogni volta che riavvia.</p>
+<table>
+<thead>
+<tr>
+<th>Tasti chiave</th>
+<th>Aree modificabili</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gestione</td>
+<td>Tutte le aree comuni</td>
+</tr>
+<tr>
+<td>Finanza</td>
+<td>Finanza, investimenti, sedi, concorrenza, fondo futuro, mercato mondiale</td>
+</tr>
+<tr>
+<td>IT</td>
+<td>KR Research Labs</td>
+</tr>
+<tr>
+<td>Ricerca</td>
+<td>ricerca e sviluppo KR Research Labs</td>
+</tr>
+<tr>
+<td>Logistica</td>
+<td>Contratti, flotta, sedi</td>
+</tr>
+<tr>
+<td>Sport</td>
+<td>Azienda sportiva</td>
+</tr>
+<tr>
+<td>Consiglio dei lavori</td>
+<td>Consiglio dei lavori</td>
+</tr>
+<tr>
+<td>Produzione</td>
+<td>Contratti, flotta, ricerca, caffè</td>
+</tr>
+<tr>
+<td>Personale</td>
+<td>Personale, vita privata, consiglio di fabbrica</td>
+</tr>
+</tbody>
+</table>
+<p>Selezionare l&#x27;area in alto e confermare un&#x27;azione con i tasti freccia sullo schermo. Il loro significato corrisponde a sinistra e destra nel gioco. Il display aggiorna ogni tre secondi. Il gioco controlla l&#x27;ordine con i dati allora attuali e i soldi disponibili. Controllare il risultato prima di prendere la prossima decisione. Parlare con la persona selezionata quando si cambia. Il servizio non salta ordini di attesa. Se la vista del gioco è finita 20 Se il servizio non viene eseguito in secondi, non accetterà nuovi ordini.</p>
+<h2>Nella rete privata</h2>
+<p>Utilizzare un valido per il nome host TLS-Certificate e la chiave privata associata. Sostituire l&#x27;indirizzo di esempio con l&#x27;indirizzo LAN del computer di gioco.</p>
+<pre><code class="language-powershell">py -3 Online/Vorstand.py &quot;C:\Spiele\Mein Profil&quot; --host 192.168.1.25 --port 8160 --cert zertifikat.pem --key schluessel.pem
+</code></pre>
+<p>I giocatori aprono il browser HTTPS Indirizzo con il nome host appropriato e la porta. Passare solo il rispettivo tasto bobina tramite un canale protetto. Il servizio è destinato a un round privato nella LAN o VPN di fiducia. Finiscilo con Strg+C. Il gioco salva l&#x27;azienda come al solito.</p>
+</article>
+<a href="../../developer.html?lang=it-IT#d4">← Guida allo sviluppo</a></main></body></html>

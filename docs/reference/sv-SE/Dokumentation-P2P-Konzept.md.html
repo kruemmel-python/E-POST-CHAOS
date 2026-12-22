@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="sv-SE" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Offentliga rum utan en fast spelare IP-adress · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=sv-SE">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a><a href="../../index.html?lang=sv-SE">Spelhandbok</a></nav>
+<select id="lang" aria-label="Språk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" selected>Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Svenska · Maskinöversättning · <a href="../Dokumentation-P2P-Konzept.md.html" lang="de">Deutsch</a></small><article><h1>Offentliga rum utan en fast spelare IP-adress</h1>
+<p><strong>Originalutkast 2.1.0.</strong> Förklara genomförandetillståndet och gränserna <a href="KRVN-docs-Verzeichnis.md.html">KRVN 2.0</a> och som <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/krvn_adapter/README.md">Spelintegration</a>. Version 2.0.0 Används för privata internetrum <a href="KRVN-docs-Broker.md.html">KRVN-Broker</a>. Den som <a href="https://github.com/kruemmel-python/E-POST-CHAOS/tree/f952f23/krvn_adapter">experimentell gren</a> byter ut två kortlivade koder per gäst via en privat kanal. Dessa koder innehåller adressdata och hör inte hemma i offentliga rumslistor.</p>
+<h2>Vad spelare ser</h2>
+<ol>
+<li><strong>Online → Offentlig → Öppna utrymme</strong>. Välj läge, språk, fria platser, åskådare och valfria lösenord.</li>
+<li><strong>Hitta utrymme</strong>. Gästerna kommer att se titel, spelversion, region, läge och beläggning. Ett klick reserverar en plats. Vem vill spela privat, delar en kortlivad rumskod.</li>
+<li><strong>Anslutning</strong> Visar &quot;Mediated&quot;, &quot;Direct&quot; eller &quot;Newly Connected&quot;. Offentliga spel börjar med IP-skydd Relay. Direkta anslutningar kräver samtycke från båda sidor, eftersom båda upplever motsatt adress. Åskådarna stannar ovanpå Relay.</li>
+<li>En person leder simuleringen. Ingen behöver skriva adressen till denna dator. Om linjen är kopplad tar en lämplig spelare över efter bekräftelse. Utan en gemensam monter pausar partiet för återanslutning.</li>
+</ol>
+<h2>Tekniska steg</h2>
+<ul>
+<li>Flera nåbara mellanhänder av DNS Annonsera under stabila servicenamn. Serveradresserna kan ändras. Egen egen Broker förbli konfigurerbar. Utan en känd mötesplats eller ett externt utbyte av inbjudningar kan utländska kunder inte på ett tillförlitligt sätt hitta varandra.</li>
+<li>Am Broker komplettera en modererad rumslista med korta perioder, versionskontroll, strypning och blockering funktion. Inga IP-adresser, anslutningskoder, referenser eller privata röster i listan. Autentisera och kryptera anslutningar. Entré endast med kortlivad, engångsbiljett för rymd, roll och session.</li>
+<li>Efter frisläppandet, genomföra kandidatutbytet av prototypen via medlaren. IPv6 och UDP-Paths efter <a href="https://www.rfc-editor.org/rfc/rfc8445.html">ICE-förfarande</a> Testning. <a href="https://www.rfc-editor.org/rfc/rfc8489.html">STUN</a> hjälper till att bestämma det externa uppdraget. Vid restriktiva NAT eller blockerad UDP Befintliga KRVN Använd relävägen. <a href="https://www.rfc-editor.org/rfc/rfc8656.html">TURN</a> Det är ett standardiserat alternativ. KRVN Det är inte en TURN-server.</li>
+<li>Behåll den befintliga stjärnstrukturen för strid och ryggberäkning. Kontrollera nya vägar när du ändrar adresser. För linjeändring, spara spelstatus och bekräftade ingångar, tilldela ett unikt sessionsnummer och erkänna avvikande stater. Röstchatt och TV-tittare begränsar sig separat.</li>
+</ul>
+<h2>Acceptans före release</h2>
+<p>Testa med oberoende förbindelser och verkliga terminaler. Var och en av följande IPv4, IPv6, hem router, mobiltelefon med CGNAT, UDP-Lock, WLAN ändras, avstängd mellanhänder och värdavslutning. Mät anslutningstid, direkt kvot, datavolym och latens separat. Im Relay-Mode gäster får inte kommunicera några direkta IP-adresser även genom signalering. Utgångna inbjudningar, dubblettsjobb och blockerade användare avvisar. Efter en linjeförändring måste alla kvarvarande kunder bekräfta samma poäng.</p>
+</article>
+<a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a></main></body></html>

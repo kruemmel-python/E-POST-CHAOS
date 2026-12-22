@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ar-SA" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>غرف عامة بدون عنوان ثابت · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ar-SA">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ar-SA#d4">← دليل المطور</a><a href="../../index.html?lang=ar-SA">دليل اللعبة</a></nav>
+<select id="lang" aria-label="اللغة"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" selected>العربية</option></select></header>
+<main class="reference"><small>العربية · ترجمة آلية · <a href="../Dokumentation-P2P-Konzept.md.html" lang="de">Deutsch</a></small><article><h1>غرف عامة بدون عنوان ثابت</h1>
+<p><strong>مشروع القرار الأصلي 2.1.0.</strong> شرح حالة التنفيذ والحدود <a href="KRVN-docs-Verzeichnis.md.html">KRVN 2.0</a> التي <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/krvn_adapter/README.md">جيم - التكامل بين الألعاب</a>. الدرس 2.0.0 تستخدم في غرف الإنترنت الخاصة <a href="KRVN-docs-Broker.md.html">KRVN-Broker</a>. The <a href="https://github.com/kruemmel-python/E-POST-CHAOS/tree/f952f23/krvn_adapter">فرع التجارب</a> تبادل شفرات قصيرة العمر لكل ضيف عبر قناة خاصة وتتضمن هذه الرموز بيانات عن البيانات ولا تنتمي إلى قوائم الغرف العامة.</p>
+<h2>ما يشاهده اللاعبون</h2>
+<ol>
+<li><strong>على الإنترنت</strong>. أسلوب إختياري، لغة، مقاعد مجانية، مشاهدين وكلمة سر اختيارية</li>
+<li><strong>البحث عن الفضاء</strong>. سيرى الضيوف اللقب، ونسخة اللعبة، وإقليم، وطريقة وشغل. نقرة واحدة تحجز مكاناً من يريد أن يلعب بشكل خاص يتشارك في غرفة قصيرة العمر</li>
+<li><strong>Connection</strong> يبين &amp;quot; مُحكمة &amp;quot; أو &amp;quot; مُنقَّفة &amp;quot; أو &amp;quot; مُتَصَلة حديثاً &amp;quot; . الألعاب العامة تبدأ بحماية IP Relay. وتتطلب الاتصالات المباشرة موافقة الجانبين، لأن كلا الجانبين يعترضان العنوان المعاكس. المشاهدون يبقون على قمة Relay.</li>
+<li>شخص واحد يقود المحاكاة لا أحد يجب أن يطبع عنوان هذا الكمبيوتر إذا تم فصل الخط، لاعب مناسب يأخذ زمام الأمور بعد تأكيد. بدون موقف مشترك، يتوقف الكثير عن إعادة التواصل.</li>
+</ol>
+<h2>الخطوات التقنية</h2>
+<ul>
+<li>الوسطاء المتعددي النطاق DNS إعلان تحت أسماء الخدمة المستقرة عناوين الخادم قد تتغير Own Broker لا تزال قابلة للتشكيل. فبدون نقطة اجتماع معروفة أو تبادل خارجي للدعوات، لا يمكن للعميلات الأجنبية أن تجد بعضها البعض بصورة موثوقة.</li>
+<li>Am Broker إضافة قائمة غرفة متوسطة بفترات شغل قصيرة، وفحص النسخ، والصدمات، وشغل الوظائف في مجال الحجب. لا توجد بطاقات تعريفية أو رموز اتصال أو وثائق تفويض أو أصوات خاصة في القائمة. احذر وربطات مشفرة الدخول فقط مع تذكرة قصيرة الأجل، لمرة واحدة للفضاء والدور والدورة.</li>
+<li>وبعد الإفراج عن المرشحين، يجري تبادل النموذج الأولي عبر الوسيط. IPv6 و UDP-الناس بعد <a href="https://www.rfc-editor.org/rfc/rfc8445.html">إجراء لجنة الخبراء الدائمة</a> اختبار. <a href="https://www.rfc-editor.org/rfc/rfc8489.html">STUN</a> يساعد على تحديد المهمة الخارجية في حالة التقييد NAT أو محاصرة UDP القائمة KRVN-استخدم مسار التتابع <a href="https://www.rfc-editor.org/rfc/rfc8656.html">TURN</a> إنه بديل موحد KRVN إنه ليس خادماً لـ(تي يو إن)</li>
+<li>الحفاظ على الهيكل النجمي الحالي للمحاربة والتكرير الرجعي. تحقق من مسارات جديدة عند تغيير العناوين. وللتغيير الخطي، وفر وضع اللعبة والمدخلات المؤكدة، وتعيين رقم دورة فريد، والاعتراف بالدول المنحرفة. دردشة الصوت والمشاهدين التلفزيونيين على حد منفصل</li>
+</ul>
+<h2>قبول قبل الإفراج</h2>
+<p>اختبار مع اتصالات مستقلة ومحطات حقيقية. كل من IPv4, IPv6, مُرسلة منزلية، هاتف مُتنقل مع (سي جي إن تي)، UDP-الرقص، تغيير الشبكة العالمية، تبادل الوسطاء وإستضافة غطاء الإنهاء (ج) تحديد وقت الاتصال، والحصص المباشرة، وحجم البيانات، والتساهل بشكل منفصل. Im Relay- لا يسمح لضيوف الحركة بالاتصال بأي شركاء مباشرين حتى من خلال الإشارة. ورود دعوات مُعجلة، وضمّد الإنضمامات، ورفض المستعملون المُغلقون. بعد تغيير خط، يجب على جميع العملاء المتبقين أن يؤكدوا نفس النتيجة</p>
+</article>
+<a href="../../developer.html?lang=ar-SA#d4">← دليل المطور</a></main></body></html>

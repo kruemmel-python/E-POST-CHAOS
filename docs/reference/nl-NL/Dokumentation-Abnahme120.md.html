@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="nl-NL" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acceptatietests van E-POST CHAOS 1.2.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=nl-NL">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a><a href="../../index.html?lang=nl-NL">Spelhandleiding</a></nav>
+<select id="lang" aria-label="Taal"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" selected>Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Nederlands · Automatische vertaling · <a href="../Dokumentation-Abnahme120.md.html" lang="de">Deutsch</a></small><article><p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/README.md">Terug naar het project</a> · <a href="Labor-README.md.html">Testruimte</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse120">Meetgegevens</a></p>
+<h1>Acceptatietests van E-POST CHAOS 1.2.0</h1>
+<p>Am 19. December 2026 op Windows x64 met de KR Compiler IDE 4.3.2, SDL3 en de inheemse spel modules getest. De vier uur durende rit werd op verzoek weggelaten. Alle tests gebruikten hun eigen directories en testprofielen.</p>
+<h2>Technische tests</h2>
+<table>
+<thead>
+<tr>
+<th>Gebied</th>
+<th>Resultaat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KR- Bouwen</td>
+<td>514 Succesvolle examens in de finale Windows- Bouwen. De afzonderlijke C++20-Syntax test met <code>-Wall -Wextra -Werror</code> Er was ook nog iets.</td>
+</tr>
+<tr>
+<td>Profielen, bediening en herhaling</td>
+<td>192 Positieve tests met de 0.9.0 Testprofiel, inclusief 60 Muziek, AVI, enkel frame en ultra-brede presentatie. 140 geslaagde tests met 1.0.0-Data.</td>
+</tr>
+<tr>
+<td><a href="Dokumentation-Studio120.md.html">Studio</a></td>
+<td>735 Testen met de testbestanden 1.1.0. Inclusief de hoogste nieuwe ID&#x27;s, beveiligingskopie, gewijzigde gegevens, talentniveaus, zes niveaus, export en herimport, een afgewezen rendement, 20 Een seizoen van acht en een seizoen 127 Spelletjes.</td>
+</tr>
+<tr>
+<td><a href="Dokumentation-Modi120.md.html">Campagnes en wijzen van vervoer</a></td>
+<td>25 Hoofdstuk met wisselende gips. 516 criteria, 48 gerichte acties; en 393 Test van het nieuwe oppervlak. De vorige oppervlakteprogramma&#x27;s waren met 522 en 238 Tests. De 615 Combinaties van 15 Nieuwe modi met alles 41 Arenas bereikte een geldige schikking.</td>
+</tr>
+<tr>
+<td>Arena en evenement</td>
+<td>41 × 150 combinaties, 3.298.792 Oproepen, geen fouten.</td>
+</tr>
+<tr>
+<td>Chaos met objecten</td>
+<td>92.496 Duels en een byte-achtige herhaling. 1.128 paren, elk in beide zitplaatsen sequenties per arena, over 15 Draaiende AI-fasen. 46.267 Wint op P1, 46.153 op P2 en 76 Getekend. Mediaan 1.804 Frames. Alles 150 Gebeurtenistypes kwamen voor.</td>
+</tr>
+<tr>
+<td><a href="Dokumentation-Figuren120.md.html">Cijfers</a></td>
+<td>2.509 Uitgebreide tests, twee rijen van elk 1.336 tests; 375 stratificatietests; 1.660 studio-examens; en 960 visueel verschillende weergaven.</td>
+</tr>
+<tr>
+<td><a href="Dokumentation-Netzabnahme120.md.html">Netwerk en taal</a></td>
+<td>Vier-en acht-kamers, overname na ontkoppeling, AI vervanging, follow-up, vier lokale aankondigingen plaatsen en 48 Oudere scènes. Trouwens 11.975 natively gegenereerde game-afbeeldingen en alles 150 Event ID&#x27;s apart gecontroleerd.</td>
+</tr>
+<tr>
+<td>Servers</td>
+<td>De gecorrigeerde server cores voor Windows en Linux Onder WSL waren ze elk 44 de wijze van gebruik; 41 fasen; TLS-Resume, wereldpositie, toernooi boom en seizoen classificatie getest. De acht gelijktijdig slagvelden draaien op een speler PC.</td>
+</tr>
+</tbody>
+</table>
+<h2>AI-gedrag</h2>
+<p>De <a href="Dokumentation-Figuren120.md.html">Balanstest</a> Het omvat 203.040 Dubbele betrekkingen 48 Cijfers en 15 AI-niveaus, en 7.200 directe vergelijkingen tussen Rita en Torsten. Ze zaten allemaal binnen de tijdslimiet. 360 Gerichte hergesimuleerde batches met gewijzigde resultaten ten opzichte van de voorlopige run waren reproduceerbaar.</p>
+<p>Rita Winnen 3.586 partijen; Torsten 3.581. 33 Ze eindigden in een stropdas. In deze meetreeks is er geen algemeen nadeel voor Rita bewijs. De stagiair heeft Rita Een statistisch herkenbaar voordeel. De totale verhoudingen van alle rollen variëren van 42,36 % voor Sabine tot 57,94 % voor Marcel. De grootste overspanning over individuele treden toont Alex met 28,55 % op stagiairs en 64,89 % op legende. Deze resultaten beschrijven de AI onder de gespecificeerde voorwaarden. Ze zeggen weinig over hoe mensen de personages gebruiken.</p>
+<h2>Kloksnelheid</h2>
+<p>Drie meetreeksen, elk waarvan 2.160 Foto&#x27;s waarvan 780 zonder spraakbelasting, 780 met spraakbelasting en 600 in herhaling. VSync 1 Hij bleef actief tot de laatste foto. Actieve tijd omvat simulatie, tekening en presentatiegesprek. De volledige afstand bevat extra invoer en wacht op de geplande tijd.</p>
+<table>
+<thead>
+<tr>
+<th>Meetwaarde</th>
+<th style="text-align:right">Startbaan 1</th>
+<th style="text-align:right">Startbaan 2</th>
+<th style="text-align:right">Startbaan 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Actieve tijd P99 In ms</td>
+<td style="text-align:right">12,498</td>
+<td style="text-align:right">9,570</td>
+<td style="text-align:right">11,126</td>
+</tr>
+<tr>
+<td>Maximale actieve tijd in ms</td>
+<td style="text-align:right">23,047</td>
+<td style="text-align:right">16,886</td>
+<td style="text-align:right">17,177</td>
+</tr>
+<tr>
+<td>Actieve uren 1000/60 ms</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>Volledige beeldafstand P99 In ms</td>
+<td style="text-align:right">19,902</td>
+<td style="text-align:right">17,112</td>
+<td style="text-align:right">18,021</td>
+</tr>
+<tr>
+<td>Returns per seconde</td>
+<td style="text-align:right">59,957</td>
+<td style="text-align:right">60,009</td>
+<td style="text-align:right">60,003</td>
+</tr>
+</tbody>
+</table>
+<p>Dat is het 99. Het percentage actieve tijd was lager dan het 16,67 Ms. Zeven van 6.480 Enkele beelden zijn de drempel overgestoken. De testbank meet de softwareoproep en kan de werkelijke latency op de monitor niet bevestigen. Voor de metingen liep het praktische programma van het bronproject met een verborgen venster. Tijdens de metingen was verder lokaal werk actief.</p>
+<h2>Fouten en verificaties</h2>
+<ul>
+<li>Vijf AI duels op het podium 34 en 36 De termijn is bereikt. Kortere bescherming in plaats van herhaalde genezing en zeldzamere aanvulling elimineerde deze gevallen. De volledige vergelijking werd na de laatste gevechtsaanpassingen opnieuw uitgevoerd.</li>
+<li>Pakket Pong eindigde als eerste in totaal 41 Arenas zijn nog niet beslist. Na de AI correctie was er gerichte follow-up 38 Besluiten. In de zombie nachtdienst, na het elimineren van de blokkerende tegenstanders, AI bereikt revival in de tijd. De oudere mode testen werden opnieuw uitgevoerd.</li>
+<li>De vervanger meldde de verkeerde plaats na een verandering. Beide kamergroottes werden na reparatie geregistreerd met lopende spelprocessen en een TCP- Annulering gecontroleerd.</li>
+<li>De eerste test van de masterschool verwachtte meteen de energie van de volledig ontwikkelde tak. De testbank controleert nu het eerste punt met vijf en de volledige uitbreiding met 50 eenheden afzonderlijk.</li>
+<li>Bij de eerste pakketcontrole was de vergelijkingskoers ouder dan de laatste wijziging van de gevechtsinputs. De testbank werd herbouwd uit de spelbronnen en de complete duelserie herhaald. De onafhankelijke track heeft SHA-256 <code>7f9ca68ab1aee2f8858a4e788fd1ee802d935f2afcd65271d29d9200599228d5</code>.</li>
+</ul>
+<h2>Testgrenzen</h2>
+<p>De spraaktest maakt gebruik van synthetische signalen en virtuele apparaten. De netwerkopstelling was lokaal, inclusief de gesimuleerde latency profielen. In geval van 150 ms RTT en spraakbelasting P95 in het eerste experiment 226,21 ms en in de aanvullende test 154,01 Ms. Beide resultaten zijn opgenomen in de meetgegevens. Er was geen extern internetspel, geen akoestische acceptatie met echte headsets en geen fysieke controle. De Engelse teksten werden door de machine vertaald en gedeeltelijk redactioneel herzien. Voor samengestelde teksten kunnen Duitse fragmenten blijven bestaan.</p>
+<h2>Acceptatietest van de Windows Verpakkingen</h2>
+<p>Het ZIP bevat 33 bestanden afzonderlijk vergeleken met de uitvoer directory. De tests omvatten herhaalde installatie in een aparte gebruikersmap, de verificatiemodus van het installatiedialoogvenster en de installatie met een bewust gewijzigd bestand en zijn eigen testdocument. Beiden werden bewaard. De interactieve link in het echte Start Menu werd weggelaten.</p>
+<p>In de map die uitgepakt werd, liepen ze 514 Spelen examens, venster start, break, terugkeer en regelmatig stoppen met een op de Windows Systeemmappen beperkt zoekpad. De netwerktest, inclusief voortdurende verandering met vier en acht plaatsen, is ook geslaagd. De 240 Antwoorden van de TLS Tests en de byte-achtige simulatiebaan werden getest.</p>
+<table>
+<thead>
+<tr>
+<th>Bestand</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EPostChaos-1.2.0-Windows-x64.zip</code></td>
+<td><code>30062dcde95988264d76a2e44930f1f3cf635df938892f17065389a7a8bf688f</code></td>
+</tr>
+<tr>
+<td><code>Spielanleitung.pdf</code></td>
+<td><code>a1e1981f16c42f096b62f9290d9e7b530a841e250cd8f3bbb8761d8ed7872c67</code></td>
+</tr>
+<tr>
+<td><code>EPostChaos.exe</code></td>
+<td><code>6b3b44f560ec788e87fcf379c708ebb1d4136741668059274ef85b0def3a442c</code></td>
+</tr>
+</tbody>
+</table>
+</article>
+<a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a></main></body></html>

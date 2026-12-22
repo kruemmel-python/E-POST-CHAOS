@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="nl-NL" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grote gevechten · Strijd en controle · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=nl-NL">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a><a href="../../index.html?lang=nl-NL">Spelhandleiding</a></nav>
+<select id="lang" aria-label="Taal"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" selected>Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Nederlands · Automatische vertaling · <a href="../Dokumentation-Grosskampf-Kampf.md.html" lang="de">Deutsch</a></small><article><h1>Grote gevechten · Strijd en controle</h1>
+<h2>Controles</h2>
+<p>Aan <strong>Studio - Grote Slag</strong> Wijzigingen <strong>R</strong> tussen de acht bekende regels. Enter Begin met een mens, F6 Met acht bots. Online kiest de host de regel met R. De grote strijd maakt gebruik van de gemeenschappelijke input van toetsenbord 1 en de eerste controller. De volgende voorbeelden hebben betrekking op de standaardopdracht.</p>
+<ul>
+<li><strong>S / B</strong> geblokkeerd. Maximum 42 Actieve stappen bescherming correspondeert met normale snelheid 0,7 seconden. Een geblokkeerd contact verbruikt nog zeven eenheden. Meerdere hits in dezelfde stap laden het schild samen. De laatste beschermde stap zal alle gewone hits afweren.</li>
+<li>Het volgende blok zal het laatst zijn 30 actieve stappen, d.w.z. bij normaal toerental een halve seconde. Beweging is nog steeds mogelijk. Eenmaal los voor opnieuw blokkeren, zelfs tijdens het slot. Voor een pauze regenereert elke stap zonder blok precies één eenheid. Een bijna gebruikt schild kan dus niet onmiddellijk worden gevuld door kort los te laten.</li>
+<li><strong>S + F / B + X</strong> Gooit de volgende bereikbaar tegenstander voor de figuur, zelfs door een actief blok. Bereik 65 horizontaal, 54 Vertikaal. Teamleden en personages met hitbescherming zijn geen geldige doelen. Het nest heeft 34 Stappen afkoelen. Zonder een haalbaar doel blijft de input een blok. Een onafhankelijk manoeuvre tot nu toe is niet verplaatst.</li>
+<li><strong>G / Y</strong> Kosten 50 Energie. Zonder genoeg energie wordt een schok geactiveerd zoals eerder bij onmiddellijk loslaten. Als er te weinig energie is, is er geen speciale bestemming. Een supercharged Ralf In de ontwikkelaarsoorlog, houdt het zijn eigen regels.</li>
+<li>De bar onder elke naam toont energie. Op het podium markeren de lichte haakjes de slagbescherming en zeven segmenten markeren het schild. Onder het stadium bevinden zich de belastingsreserve, een plus voor terugwinning, een uitroepteken van maximaal zeven eenheden, de breukbarrière of de oproep tot vrijgave. Met hints op, kleine slagen geven sprongen aan en één punt geeft de aanval gereedheid aan. In het grote gevecht is er geen speciale redding of Ripostenstatus.</li>
+</ul>
+<h2>Technische besluiten</h2>
+<p>De limiet van 42 correspondeert met het vorige permanente venster. Zeven extra eenheden komen overeen met een zesde van de voorraad. De blokkering begint in de eerste onbeschermde stap, waarna 29 Er blijven geblokkeerde stappen over. De belastingswaarde en het actieve tekendisplay zijn gescheiden. De achtzitssimulatie verwerkt de ingangen van alle plaatsen voor de contactresolutie. Hits, reapparances en overstappen naar of van AI verwijderen open intenties.</p>
+<p>De lokale bufferlengte is bij het begin vastgesteld. Online rekent de autoriteit op vijf actieve stappen. Na verwerking van de invoerstap blijft een intentie geldig tot maximaal n + N. Actieve stappen zonder invoer vrijgeven in slow motion verouderen de buffer niet. De overgeslagen ingangsstap wordt opgeslagen met de modifiers. Er komen nieuwe flanken aan. Een gebonden worp mag slechts hetzelfde doel en dezelfde zichtlijn gebruiken. Blokkeren, bewegen en zware aanvallen houden zijn geen extra buffer acties.</p>
+<p>De twaalf achterstanden bevatten de gehele batch inclusief buffer, vertraagde invoer en breuktoestanden. Canonische export gebruikt expliciete velden zonder padding. Nieuwe netwerkpartners onderhandelen over de uitbreiding via de Q0 bevestiging. De beeldtransmissie stuurt geen vooraf gemarkeerde sleutels of beoogde doelen. De 35 Byte long add-on bevat identificatie, weergaveformaat, bufferlengte en vier publieke velden per ruimte. Oude tellers en toeschouwers ontvangen de basisweergave. Als er geen uitbreiding, de advertentie belooft geen nieuwe regels van het spel. Ouderwetse afbeeldingen lezen actieve schilden als een lading en beginnen zonder buffer inhoud. Een verandering van gastheer gooit lokale intenties weg. Nieuwe gasten kunnen q en byte gebruiken 8 Verwijder open ingangen op de host of server.</p>
+<h2>Bewijs</h2>
+<p>De historische inputgegevens in volgorde bleven ongewijzigd. De volgende commando&#x27;s hebben de KR-Compiler in het zoekpad. De uitvoer en tijdelijke bestanden staan op H:.</p>
+<pre><code class="language-powershell">$env:TEMP = $env:TMP = 'H:/EPC160/gross'
+g++.exe -std=c++20 -Wall -Wextra -Werror -I. Auftrag/Pruefstand/Fokus.cpp -o H:/EPC160/gross/post.exe
+&amp; H:/EPC160/gross/post.exe
+g++.exe -std=c++20 -Wall -Wextra -Werror -I. Labor/grosskampf.cpp -o H:/EPC160/gross/check.exe
+&amp; H:/EPC160/gross/check.exe
+python -B Online/Serverbau.py --ausgabe H:/EPC160/gross
+python -B Online/Servertest.py --kern H:/EPC160/gross/EPostServer.dll --openssl C:/msys64/mingw64/bin/openssl.exe
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Gebied</th>
+<th>Doel en toezicht</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Focus voor en na verandering</td>
+<td>Voor 420 van 430 en in een stap 42 tot 44 de waarden 42, 0, 1. Vervolgens, zoals gevraagd 42 van 430 en 42, 0, 0. Standaard gevecht ongewijzigd breken 90, verbluffend 32, uitputting 47.</td>
+</tr>
+<tr>
+<td>Acht lokale plaatsen</td>
+<td>Alle acht 42 van 430. In geval van 41 Vervolgens, de stappen en de herhaling van de 225 van 430. blok 30, loslaten tijdens het slot, beweging, meerdere contact en hit gecontroleerd op de grens.</td>
+</tr>
+<tr>
+<td>Labor/grosskampf.cpp</td>
+<td>3.711 Succesvolle individuele tests, inclusief alle acht regels, bot-completion, teamfilters, gelijktijdige worp, sprong bij landing, bufferlimieten 0, 1, 5 en 8, afbreken, slow motion, energie, terugblik van de toestand en vergelijking van de gecorrigeerde met de tijdige invoersequentie.</td>
+</tr>
+<tr>
+<td>Online/Servertest.py</td>
+<td>Windows- Server met 100 de wijzen en 100 arena&#x27;s, 1.163 Net beelden, acht regels van grote strijd en achteruit berekening succesvol. TLS-Test op loopback met acht spelers en 24 Toeschouwers, inclusief gemengde operaties met en zonder onderhandelingen over uitbreiding. Geen onafhankelijke fysieke pc&#x27;s of hardware controllers in deze review.</td>
+</tr>
+<tr>
+<td>Presentatie</td>
+<td>De geïntegreerde test in test.hpp Geproduceerd Grosskampf-Schild.png en Grosskampf-Bruch.png en vergelijkt de canonieke toestand voor en na de presentatie.</td>
+</tr>
+</tbody>
+</table>
+<p>Veranderde paden omvatten gross.hpp, achtkampf.hpp, meisterschule.hpp, netzliga.hpp, netzrunde.hpp, netz.hpp, spiel.hpp, Online/Serverkern.cpp en Online/Server.py. De afzonderlijke onderzoeken worden uitgevoerd in Labor/grosskampf.cpp, Online/Servertest.py en test.hpp.</p>
+</article>
+<a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a></main></body></html>

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="fr-FR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Personnages, attaques spéciales et éditeur · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=fr-FR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=fr-FR#d4">← Guide de développement</a><a href="../../index.html?lang=fr-FR">Manuel du jeu</a></nav>
+<select id="lang" aria-label="Langue"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" selected>Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Français · Traduction automatique · <a href="../Dokumentation-Figuren100.md.html" lang="de">Deutsch</a></small><article><h1>Personnages, attaques spéciales et éditeur</h1>
+<h2>Chers collègues</h2>
+<p>Dans le menu principal sous <strong>Extras → Éditeur de figures</strong> Vous choisissez un style de combat. A chacun d&#x27;eux 21 Vous pouvez enregistrer votre propre variante dans votre profil. Le rôle fixe le poids, le rythme, la portée, l&#x27;attaque spéciale et la finale. Un autre outil ou un corps plus grand ne change pas la zone de frappe. Tous les sièges avec le même rôle montrent la même variante sur votre ordinateur. Les pseudonymes, les dictons et les vêtements restent locaux.</p>
+<p>Avec <strong>↑ ↓</strong> Vous choisissez un champ et avec <strong>← →</strong> Vous le changez. Cliquer sur une flèche change aussi la valeur. Dans les domaines <strong>Nom de l&#x27;appel</strong> et <strong>Arrêt</strong> Début Enter l&#x27;entrée du texte. Enter confirmer le texte, Esc rejette l&#x27;entrée. Un champ vide utilise le texte standard. Un nom d&#x27;appel peut être à la hauteur 20 UTF-8 Bytes et un dicton jusqu&#x27;à 40 UTF-8- Des octets sont montrés. Les Umlauts ont besoin de deux octets chacun.</p>
+<p><strong>Enter</strong> en dehors des zones de texte ou en cliquant sur <strong>Prise de contrôle</strong> Enregistre toutes les variantes éditées et sélectionne la figure courante pour le lieu marqué. <strong>Projet</strong> réinitialise l&#x27;aperçu de la figure courante. <strong>Esc</strong> Laissez l&#x27;éditeur sans enregistrer. <strong>Tab</strong> ouvre l&#x27;aide aux raccourcis clavier de Ralf.</p>
+<ul>
+<li>Coiffure, couleur des cheveux, barbe, lunettes, stature, tonus de peau et outils peuvent être choisis individuellement.</li>
+<li><strong>Siégeston</strong> Choisissez le public, faible, lumineux ou haut ton. La voix du chat du casque reste inchangée.</li>
+<li><strong>Santé</strong> Choisissez l&#x27;animation sur le podium du gagnant. <strong>Émotez</strong> montre une bulle de discours courte lors du blocage.</li>
+<li>La sélection sera faite à côté du passeport de timbre en <code>Stempelpass.txt.Figuren</code> Classé sous. Lors du chargement, le jeu vérifie la taille du fichier, l&#x27;ordre des rouleaux, toutes les gammes de valeurs et les textes. Un fichier endommagé est conservé.</li>
+</ul>
+<h2>Déguisements</h2>
+<p>Chaque rôle a ses costumes originaux et sept autres. Donc il y a une 147 Variations des coûts pour la 21 Rôles. L&#x27;éditeur montre également les variantes encore bloquées. Lors de l&#x27;enregistrement, il saute à la première sélection verrouillée. L&#x27;information se rapporte aux jeux complétés du profil actif, qui sont notés dans le passe-poste du timbre.</p>
+<table>
+<thead>
+<tr>
+<th>Déguisement</th>
+<th>Libération</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Personnel de nuit</td>
+<td>Immédiatement</td>
+</tr>
+<tr>
+<td>Ministère de l&#x27;intérieur</td>
+<td>Immédiatement</td>
+</tr>
+<tr>
+<td>Vendredi 15:59</td>
+<td>Une tournée. Pendant les attaques et vendredi, les confettis tombent.</td>
+</tr>
+<tr>
+<td>Vikings</td>
+<td>Trois K. o.</td>
+</tr>
+<tr>
+<td>TATARUS</td>
+<td>Cinq tours</td>
+</tr>
+<tr>
+<td>KR Maître</td>
+<td>15 Rondes</td>
+</tr>
+<tr>
+<td>Or</td>
+<td>20 K. o.</td>
+</tr>
+</tbody>
+</table>
+<p>Les trois tâches de chaque dossier personnel restent disponibles en outre. L&#x27;entrée nécessite un coup standard, une technique de frappe spéciale. La tâche principale est dans la figure respective. L&#x27;uniforme de nuit, la plaque signalétique et l&#x27;identifiant d&#x27;or peuvent être créés séparément dans le dossier personnel.</p>
+<h2>Dix nouveaux rôles</h2>
+<table>
+<thead>
+<tr>
+<th>Rôle</th>
+<th>Style de jeu et attaque spéciale</th>
+<th>Finale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Horst, gardien</td>
+<td><strong>Fracture de la conduite</strong> Il envoie un jet d&#x27;eau juste au-dessus du sol en avant.</td>
+<td>A terre !</td>
+</tr>
+<tr>
+<td>Dagmar, Protection des données</td>
+<td><strong>Tornado du RGPD</strong> saute et lance des adversaires des deux côtés.</td>
+<td>Période de suppression !</td>
+</tr>
+<tr>
+<td>Bernd, comité d&#x27;entreprise</td>
+<td><strong>Période obligatoire</strong> Il touche la zone après un court départ et prolonge l&#x27;étonnant.</td>
+<td>Grève !</td>
+</tr>
+<tr>
+<td>Karin, Cantène</td>
+<td><strong>Pluie de currywurst</strong> Volant dans l&#x27;arc au-dessus du sol.</td>
+<td>Grande cuisine !</td>
+</tr>
+<tr>
+<td>Pascal, stage</td>
+<td><strong>Copie incorrecte</strong> envoie deux copies de vitesses différentes.</td>
+<td>Un coup de coeur pour copier !</td>
+</tr>
+<tr>
+<td>Siggi, Protection des oeuvres</td>
+<td><strong>Refus d&#x27;accès</strong> Commence par une courte couverture et se termine par une bosse.</td>
+<td>Zone d&#x27;exclusion !</td>
+</tr>
+<tr>
+<td>Bodo, comptabilité</td>
+<td><strong>Déflagrance des coûts</strong> Lance une pièce sur une trajectoire en forme d&#x27;onde.</td>
+<td>C&#x27;est trop cher !</td>
+</tr>
+<tr>
+<td>Petra, personnel</td>
+<td><strong>Onde d&#x27;avertissement</strong> Remplissez les lettres en deux hauteurs.</td>
+<td>Une vague de démissions !</td>
+</tr>
+<tr>
+<td>Fred, Transports</td>
+<td><strong>Livraison express</strong> Il conduit le chariot à sac vers l&#x27;avant. Soyez prudent sur le bord.</td>
+<td>Fret express !</td>
+</tr>
+<tr>
+<td>Kevin, la numérisation</td>
+<td><strong>Automatisation</strong> Envoyez un drone. Elle corrige son altitude jusqu&#x27;à ce qu&#x27;elle ait dépassé l&#x27;adversaire.</td>
+<td>Prise de contrôle de l&#x27;IA !</td>
+</tr>
+</tbody>
+</table>
+<p>Un salvo peut frapper plusieurs adversaires. Le même adversaire reçoit d&#x27;un salvo au plus un coup. Comme pour les personnages précédents, la finale met en garde 18 La simulation avance avant son premier coup.</p>
+<h2>Boîte à outils de Ralf</h2>
+<p>Appuyez sur les actions mentionnées en même temps. Les boutons personnels et les affectations de gamepad s&#x27;appliquent également à ces combinaisons.</p>
+<table>
+<thead>
+<tr>
+<th>Entrée</th>
+<th>Effets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spécialisé</td>
+<td><strong>Double-cliquez</strong> Lancez les deux souris. Ils peuvent se retrouver sur le chemin du retour.</td>
+</tr>
+<tr>
+<td>Spécial + Bloc + Direction</td>
+<td><strong>Faites glisser et déposez</strong> Amenez un adversaire devant vous. Protection.</td>
+</tr>
+<tr>
+<td>Spécial + Bloc</td>
+<td><strong>Faites un clic droit</strong> les compteurs lorsque le bloc intercepte un coup dans la fenêtre de temps courte.</td>
+</tr>
+<tr>
+<td>Spécial + saut</td>
+<td><strong>Strg + Z</strong> passer à la position 180 Étapes de simulation, c&#x27;est-à-dire trois secondes à la vitesse normale du jeu. Le stress, la vie et la spécialité sont maintenus. Après le départ et après chaque rentrée, le parcours est reconstruit.</td>
+</tr>
+<tr>
+<td>Spécial + Souffle + Direction</td>
+<td><strong>Gestionnaire de tâches</strong> freine la cible et bloque brièvement son attaque spéciale.</td>
+</tr>
+<tr>
+<td>Spécial + Chargeur</td>
+<td><strong>Écran bleu</strong> Il lance ses adversaires après un court avertissement.</td>
+</tr>
+<tr>
+<td>Spécial + course</td>
+<td><strong>Erreurs de compilation</strong> allume trois fragments de code comme ventilateur.</td>
+</tr>
+<tr>
+<td>Spécial avec barre pleine ou carte de timbre</td>
+<td><strong>TATARUS</strong> Met la scène en sourdine, interrompt la musique et annonce une vague de choc. L&#x27;onde de choc provoque 14 % de stress. Les souris volent dans les deux sens. Les souris s&#x27;envolent et l&#x27;onde de choc frappe chaque cible ensemble au plus une fois.</td>
+</tr>
+</tbody>
+</table>
+<p>Le sauvetage en dehors de la scène est une priorité. Une finale chargée a priorité sur les combinaisons de clés. Si vous avez activé le mouvement réduit, le champ code mobile est éliminé.</p>
+<h2>Adversaires informatiques</h2>
+<p>La sélection va du stagiaire au stagiaire, professionnel, professionnel, gestionnaire de poste et directeur général, au permanent. Les valeurs stockées des trois étapes précédentes sont conservées. Professionnel, gestionnaire de quart et permanent observent les séries de série et les coups de charge répétés. Selon le style de combat, ils cherchent un combat rapproché, gardent leur distance ou réagissent avec des couvertures et contre-attaques. Le conducteur de changement de position et la détection inextricable des projectiles qui s&#x27;approchent par leur position et leur vitesse. L&#x27;IA ne lit pas les entrées des autres endroits. La simulation traite ses actions en utilisant les mêmes règles pour les attaques, les refroidissements et la couverture comme une entrée humaine.</p>
+<h2>Essai reproductible Windows</h2>
+<p>Selon un courant KR-Construire dans le répertoire du projet avec PowerShell 7 Je suis.</p>
+<pre><code class="language-powershell">./Labor/Figuren100.ps1 -Balance -Seed 824301
+</code></pre>
+<p>Le premier chemin de sortie pointe vers son propre dossier de test. L&#x27;examen comprend les combinaisons, à la fois les directions de regard, l&#x27;ordre de traitement inversé, le blocage et le manque, les sept niveaux, les dossiers du personnel, les coups simultanés et toutes les finales. Le test de l&#x27;éditeur utilise un SDL-Rendreeware, enregistre les prévisualisations et compare les pixels de la 168 Représentations originales et costumes. Il utilise un profil temporaire.</p>
+<p>Avec <code>-Balance</code> Suivant 17.640 Des duels automatisés. Chacun des 210 Les deux paires différentes se disputent sur six arènes classiques et les sept niveaux avec des sièges inversés. Les paramètres sont trois vies, aucun objet et aucun événement aléatoire. <code>Duelle.csv</code> contient chaque lot: <code>Bilanz.csv</code> les victoires et les tirages par rôle. Un épisode séparé dans <code>Rita.csv</code> Essai Rita Résultat Torsten dans 3.360 Beaucoup. Par niveau et arène classique, les valeurs de départ sont 820001 à 820020 dans les deux séquences de sièges une fois dans des conditions normales et une fois sans objets et événements. Le bilan doit décrire cet échantillon. Il n&#x27;occupe pas une chance égale de gagner dans chaque couple.</p>
+<h3>Résultats du mouvement local des chiffres sur 19. Décembre 2026</h3>
+<p>Avec la valeur de départ mentionnée ci-dessus, tous 331 Examens pour les chiffres et l&#x27;IA, tous 205 Essais de changement de cap et tous les essais 421 Examens pour l&#x27;éditeur, le stockage et la présentation. La matrice a également vérifié tous 21 Finale sur l&#x27;avertissement, le frappe, la miss, la fin et la remise à zéro. Les 168 Les variantes originales et costumées ont fourni différentes sections d&#x27;image. Le logiciel de rendu ne vérifie pas la sortie audio physique et le taux de rafraîchissement d&#x27;un moniteur.</p>
+<table>
+<thead>
+<tr>
+<th>Série d&#x27;essais</th>
+<th style="text-align:right">Poignées</th>
+<th style="text-align:right">Dessin</th>
+<th>Résultat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tous 21 Chiffres, sept étapes</td>
+<td style="text-align:right">17.640</td>
+<td style="text-align:right">9</td>
+<td>Parts de victoires 42,02 % à 56,31 %, Ralf 50,00 %</td>
+</tr>
+<tr>
+<td>Rita Résultat Torsten, sept étapes</td>
+<td style="text-align:right">3.360</td>
+<td style="text-align:right">3</td>
+<td>Rita 1.772 gagne et Torsten 1.585 Gagner</td>
+</tr>
+<tr>
+<td>Onze chiffres originaux, professionnels, règles standard</td>
+<td style="text-align:right">13.200</td>
+<td style="text-align:right">8</td>
+<td>Parts de victoires 43,79 % à 55,88 %</td>
+</tr>
+<tr>
+<td>Onze personnages originaux, professionnels, sans objets et événements</td>
+<td style="text-align:right">13.200</td>
+<td style="text-align:right">8</td>
+<td>Parts de victoires 45,04 % à 58,13 %</td>
+</tr>
+</tbody>
+</table>
+<p>Tous 47.400 Les duels se sont terminés dans la limite de simulation. Les deux dernières lignes ont été exécutées avec le même programme de matrice sur tous les appariements ordonnés des onze figures originales, six arènes classiques et les valeurs de départ 1 à 20. Dans ces deux comparaisons directes plus petites gagné Rita 114 des 240 ou 116 des 240 Lots contre Torsten. Sur les sept étapes, elle a gagné 52,74 % de la comparaison séparée des paires. Dans les statistiques globales, les tirages comptent pour tous les jeux joués.</p>
+</article>
+<a href="../../developer.html?lang=fr-FR#d4">← Guide de développement</a></main></body></html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="cs-CZ" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Společné řízení · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=cs-CZ">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a><a href="../../index.html?lang=cs-CZ">Návod ke hře</a></nav>
+<select id="lang" aria-label="Jazyk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" selected>Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Čeština · Strojový překlad · <a href="../Dokumentation-Vorstand160.md.html" lang="de">Deutsch</a></small><article><h1>Společné řízení</h1>
+<p>Otevírání v E-POST CHAOS ústředí skupiny, začíná podle scénářů <strong>Společné řízení</strong> A nechte velitelství otevřené. Společnost běží na herní kalkulačce. Ostatní s vámi pracují přes prohlížeč. Každý vidí každého 19 převáděné plochy. Pro nezávislou společnost s vlastním serverem, existuje <a href="Dokumentation-Wirtschaft170.md.html">Průběžné fungování</a>.</p>
+<h2>Zkuste to lokálně</h2>
+<p>Spustit ve složce projektu Python od 3.10 - Ano. Argument je složka aktivního skóre, ve kterém hra soubory <code>Vorstand.txt</code> vyrobeno.</p>
+<pre><code class="language-powershell">py -3 Online/Vorstand.py &quot;C:\Spiele\Mein Profil&quot;
+</code></pre>
+<p>Otevřít <a href="http://127.0.0.1:8160/">správní rada </a> Zadejte jeden z devíti klíčů vydaných při startu. Více rolí může fungovat v samostatných kartách. Služba generuje nové klíče pokaždé, když se restartuje.</p>
+<table>
+<thead>
+<tr>
+<th>Klíče</th>
+<th>Měnitelné oblasti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Léčba</td>
+<td>Všechny sdílené oblasti</td>
+</tr>
+<tr>
+<td>Finance</td>
+<td>Finance, investice, umístění, konkurence, budoucí fond, světový trh</td>
+</tr>
+<tr>
+<td>IT</td>
+<td>KR Research Labs</td>
+</tr>
+<tr>
+<td>Výzkum</td>
+<td>výzkum a KR Research Labs</td>
+</tr>
+<tr>
+<td>Logistika</td>
+<td>Smlouvy, loďstvo, místa</td>
+</tr>
+<tr>
+<td>Sport</td>
+<td>Společnost sport</td>
+</tr>
+<tr>
+<td>Rada zaměstnanců</td>
+<td>Rada zaměstnanců</td>
+</tr>
+<tr>
+<td>Výroba</td>
+<td>Smlouvy, flotila, výzkum, káva</td>
+</tr>
+<tr>
+<td>Zaměstnanci</td>
+<td>Zaměstnanci, soukromý život, pracovní rada</td>
+</tr>
+</tbody>
+</table>
+<p>Zvolte oblast nahoře a potvrďte akci pomocí kláves se šipkami na obrazovce. Jejich význam odpovídá levici a pravici ve hře. Displej se aktualizuje každé tři sekundy. Hra kontroluje pořadí s aktuálními daty a dostupnými penězi. Před dalším rozhodnutím zkontrolujte výsledek. Při změně promluvte s vybraným. Služba nepřeskočuje objednávky. Pokud je herní pohled byl u konce 20 Pokud služba selže, nepřijímá nové objednávky.</p>
+<h2>V soukromé síti</h2>
+<p>Použít platné jméno hostitele TLS- Osvědčení a související soukromý klíč. Nahradit adresu příkladu pomocí adresy LAN herního počítače.</p>
+<pre><code class="language-powershell">py -3 Online/Vorstand.py &quot;C:\Spiele\Mein Profil&quot; --host 192.168.1.25 --port 8160 --cert zertifikat.pem --key schluessel.pem
+</code></pre>
+<p>Hráči otevírají prohlížeč HTTPS Adresa s příslušným hostitelským jménem a přístavem. Předávat pouze na příslušný klíč pro naviják přes chráněný kanál. Služba je určena pro soukromé kolo v důvěryhodné LAN nebo VPN. Doraž ho Strg+C. Hra zachrání společnost jako obvykle.</p>
+</article>
+<a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a></main></body></html>

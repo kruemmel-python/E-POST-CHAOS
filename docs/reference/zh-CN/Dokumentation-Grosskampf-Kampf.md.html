@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>战斗和管制 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=zh-CN">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a><a href="../../index.html?lang=zh-CN">游戏指南</a></nav>
+<select id="lang" aria-label="语言"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" selected>简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>简体中文 · 机器翻译 · <a href="../Dokumentation-Grosskampf-Kampf.md.html" lang="de">Deutsch</a></small><article><h1>战斗和管制</h1>
+<h2>控制器</h2>
+<p>打开 <strong>工作室 - 大战</strong> 变动 <strong>R</strong> 介于已知的八条规则之间 Enter 从人类开始 F6 和8个波斯。 在线上,由主机与R选择规则. 大打大打使用键盘的共同输入 1 和第一个控制器。 以下例子涉及标准转让。</p>
+<ul>
+<li><strong>S / B</strong> 被封锁了。 最大值( O) 42 主动步骤保护与正常速度相对应 0,7 秒数。 被封锁的接触会消耗7个单元 同一步中多次命中将盾牌一起装入. 最后一个保护步骤会阻止所有正常的命中</li>
+<li>接下来的块会持续 30 活性步骤,即正常速度为半秒。 动静还是可能的。 一次放出,重新封堵,甚至在锁上的时候。 在休息前,每个步骤没有块重生一个单位。 因此,几乎使用的盾牌不能立即被短暂地松开来填充.</li>
+<li><strong>S + F / B + X</strong> 将下一个可接触的对手丢入到图前,甚至通过活性块. 范围 65 水平, 54 垂直键。 队员和有被击中保护的人物不是有效目标. 垃圾们 34 步骤凉快。 如果没有一个可实现的目标,投入就仍然是一个障碍。 迄今尚未改变独立行动。</li>
+<li><strong>G / Y</strong> 费用 50 能源报. 没有足够的能量,就如同在立即释放时一样,引发了冲击. 如果能量太少,就不用特别的指定. 超充电 Ralf 在开发者战争中,它保持自己的规则.</li>
+<li>每个名字下的栏都显示能量. 在舞台上,有亮括号标记了被击中的防护,有7个部分标记了盾牌. 舞台下有载荷储备,回收附加,最大可达7个单元的感叹标志,突破障碍物或叫出. 加上提示,小打表示跳出,一分表示攻击准备. 在大战中,没有特别的救援或里波斯登状态.</li>
+</ul>
+<h2>技术决定</h2>
+<p>限制 42 对应上一个永久窗口。 新增7个单位,相当于库存的六分之一. 封锁始于第一个没有保护的步骤,之后是 29 仍为被封锁的台阶。 负载值和活性标志显示是分开的. 八相模拟在接触解析前处理所有地方的投入. 点击、重现和切换到或从AI删除开放意图。</p>
+<p>本地缓冲长度在起步时固定. 在线上,当局指望有五个积极的步骤。 在处理输入步骤后,意图最多时仍然有效,并包括n+N。 缓冲运动中不释放输入的主动步骤不会使缓冲器老化. 跳过的输入步骤与其修饰符一起存储 。 新的侧翼正在出现. 捆绑的投出只应使用同一种目标和同一种视线。 封锁、移动和进行猛烈攻击并不是额外的缓冲行动。</p>
+<p>这12个积压包含整个批次,包括缓冲、延迟输入和断裂状态。 钢筋出口使用不粘贴的明亮字段。 新网络合作伙伴通过Q0确认谈判延期. 图像传输不发送预先标记的密钥或预定目标. 电话 35 字节长加上包含标识符,显示格式,缓冲长度和每个空间的四个公域. 老式计数器和观众接收到基站取景. 如果没有扩大,广告中不会承诺任何新的游戏规则. 古老的图像读取活性盾牌作为负载,并开始时不包含缓冲内容. 更改主机会丢弃本地意图 。 新来宾可以使用 q 和 字节 8 删除主机或服务器上的打开输入 。</p>
+<h2>证据</h2>
+<p>顺序下的历史输入数据保持不变。 以下命令设置 KR- 搜索路径的编译器 输出和临时文件在H上:.</p>
+<pre><code class="language-powershell">$env:TEMP = $env:TMP = 'H:/EPC160/gross'
+g++.exe -std=c++20 -Wall -Wextra -Werror -I. Auftrag/Pruefstand/Fokus.cpp -o H:/EPC160/gross/post.exe
+&amp; H:/EPC160/gross/post.exe
+g++.exe -std=c++20 -Wall -Wextra -Werror -I. Labor/grosskampf.cpp -o H:/EPC160/gross/check.exe
+&amp; H:/EPC160/gross/check.exe
+python -B Online/Serverbau.py --ausgabe H:/EPC160/gross
+python -B Online/Servertest.py --kern H:/EPC160/gross/EPostServer.dll --openssl C:/msys64/mingw64/bin/openssl.exe
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>区域</th>
+<th>目标和监测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>变革前后的焦点</td>
+<td>之前,我说 420 编 430 一步步地 42 改为 44 数值 42, 0, 1. 然后,根据要求 42 编 430 财务报告和已审计财务报表 42, 0, 0. 标准战斗无变化 90, 令人惊叹 32,疲劳 47.</td>
+</tr>
+<tr>
+<td>8个地方</td>
+<td>全部八条 42 编 430. 发生时 41 然后,步骤和重复 225 编 430. 块 30,在锁起时释放,移动,多次接触和被检查出界.</td>
+</tr>
+<tr>
+<td>Labor/grosskampf.cpp</td>
+<td>3.711 成功的个人测试包括所有八项规则,机器人完成,团队过滤,同时投出,上岸时跳出,缓冲限制 0, 1, 5 财务报告和已审计财务报表 8,中止,慢运动,能量,状态回读,并比较被更正的与及时输入序列.</td>
+</tr>
+<tr>
+<td>Online/Servertest.py</td>
+<td>Windows- 服务员 100 模式和模式 100 竞技场, 1.163 网相图 八道大战规则和后向计算成功. TLS- 测试回回转 8个玩家和 24 观察者,包括有谈判延长期和没有谈判延长期的混合行动。 本审查中没有独立的实体个人电脑或硬件控制器.</td>
+</tr>
+<tr>
+<td>列报</td>
+<td>综合测试 test.hpp 生产 Grosskampf-Schild.png 财务报告和已审计财务报表 Grosskampf-Bruch.png 并比较介绍前后的犬形状态.</td>
+</tr>
+</tbody>
+</table>
+<p>已更改路径包括 gross.hpp, achtkampf.hpp, meisterschule.hpp, netzliga.hpp, netzrunde.hpp, netz.hpp, spiel.hpp, Online/Serverkern.cpp 财务报告和已审计财务报表 Online/Server.py. 单独考试应采用下列方式 Labor/grosskampf.cpp, Online/Servertest.py 财务报告和已审计财务报表 test.hpp.</p>
+</article>
+<a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a></main></body></html>

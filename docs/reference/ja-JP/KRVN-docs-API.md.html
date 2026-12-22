@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja-JP" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KRVN 2.0 · ・第二プロジェクトへの統合 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ja-JP">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ja-JP#d4">← 開発者ガイド</a><a href="../../index.html?lang=ja-JP">ゲームガイド</a></nav>
+<select id="lang" aria-label="言語"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" selected>日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>日本語 · 機械翻訳 · <a href="../KRVN-docs-API.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · ・第二プロジェクトへの統合</h1>
+<p>コピー api/krvn.h とりあえず api/krvn.hpp ディレクトリのincludeディレクトリへ KR プロジェクト 利用条件 #include &quot;krvn.hpp&quot; で に &#x27; C++20 セクション main.kr. オンリー Linux ヘッダーを含む前に、 KRVN_DYNAMIC 定義されるべきか、または libkrvn.so 必ずリンクしてください。 開催場所 KRVN.dll または libkrvn.so 実行可能の横にある。 オンリー examples/main.kr.in 完全な例が見つかります。 クライアントもクライアントも Broker インポート SDL またはゲームコード。</p>
+<h2>ライフサイクル</h2>
+<p>1人1人1 Context, コピーなし 開始前に、ca、限界およびモード セット。 ブローカーアドレスを受け取ります TCP-port、アプリケーション識別子、ホストID、 Relay- 方針および任意パスワード。 場合の READY 招待状は受け付けております。 最初にゲストとアプリケーション識別子、指紋とでパースを呼び出します Broker チェック 確認後のみ参加をお願いしております。 成功するコールは、受け入れられた注文を意味します。 CONNECTED だけがピアを I/O 無料でご利用いただけます。 ラップパーは、このイベントをリトライするときに、ピアを受け入れます。 秘密のコンテンツを提出する前に、内部認証プロトコルでカウンターパートを検証します。</p>
+<p>pollはNONEを提供します、 READY, CONNECTED, CLOSED, ERROR_EVENT, 、リストされたか、または止め釘。 統計は、ミリ秒単位で輸送の経路と初期時間測定を提供します。 連続レイテンシ測定ではありません。 接続エラーの後、ストリームを破棄します。 新規セッションの前に停止を呼びます。 ストップ・残留は繰り返し可能です。 新規の試みは、有効なアクセスの証明を必要とします。 DNS, TLS ソケットはで動くこと Go- 講師 ドストラクタはハンドルを破棄します。 作業員は、終了後に非同期的に終了します。</p>
+<h2>C-ABI</h2>
+<p>krvn_v1 指先を受入れ krvn_request に従って api/krvn.h. ネイティブコールを使用 uint64_t モノトーンリーのハンドルは、4 uint32_t 操作、ピア、長さ、キャパシティ、およびコーダバッファへのポインタ。 ハンドルを書いています。 無料でお越し下さい。 マックス 32 ライブラリごとのコンテキスト、最大 31 室内にオポジットが入る クライアントへの呼び出し後、ポインタは残らない。 とりあえず API コール中にのみアクセス可能な有効なメモリが必要です。</p>
+<p>クリエイトは8つのゼロ終了を期待 UTF-8- 注文フィールド Broker, 、App、ピン、 Relay-ビット、パスワード、CAファイル、モード、参加者制限。 招待状を期待しているJOINは、 Relay-ビット、パスワード、CAファイル、モード。 Relay-bit は 0 または 1 サインとして。 PARSEはフィールドをとり、一緒に答えます Broker, ピン、アプリ、別名、 Relay-bit. は、 INVITEはゼロで終了した招待状を返します。 POLL と STATS は、タイプ、ピア ID、パス、エラーカテゴリ、ミリ秒単位で使用されます。 数値は非公式なテキストです。 バッファを超過しない制御 8192 ツイート 過剰な入出力を期待する。 ACCEPT または Open は、ピアの1つの双方向ストリームをアクティブにします。 クロースまたはディスコネクトは、これをキャンセルします。 ピアIDはセッション内でのみ利用する場合があります。</p>
+<p>READ と WRITE は、任意のバイトで動作し、部分的なアクセスを許可します。 転送またはグレードされたバイトの数の正当を返します。 0 のり WOULD_BLOCK, −1 EOF または 不在の仲間の場合、 −2 無効な引数の場合、 −3 容量制限のため、 −4 間違った状態のため、-5 未サポートのチャンネルで。 一時的に次のティックで呼び出しをブロックします。 申請は、独自の合計時間制限を設定します。 TCP データは利用できません。 UDP 最少のSENDとRECEIVE使用 1024 アプリケーションのバイト。 小さなバッファがデータグラムを破棄する受信バッファ。</p>
+<p>ABIは、方向ごとのピアバッファ 16 Streamblocks の 32 KiB より活動的なプラス I/O まで 12 データグラム。 イベントのキューは、次のものでなければなりません。 128 コンテキストごとに配置します。 オーバーフローは影響を受けるコンテキストを終了します。 接続設定とファイルアクセスは、ゲームループの外で実行する独自のCAファイルです。 C++ は、アプリケーションとシステムディレクトリの DLL のみを調べます。</p>
+<h2>バージョンへの追加 2.0</h2>
+<p>同じABIですべての呼び出しを行います。 です。 <a href="KRVN-docs-Verzeichnis.md.html">リスト一覧</a> プロセスと限界の説明。 入力は、nullバイトで終了した文字列です。</p>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>提案依頼</th>
+<th>エントリーまたは返品</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>19</td>
+<td>META</td>
+<td>タイトル、地域、モード番号、ゲーム強度、パブリック、スペクター許可、ホストピン。 クリエイトの前にセットします。</td>
+</tr>
+<tr>
+<td>20</td>
+<td>BROWSE</td>
+<td>Broker, アプリ, 予約フィールド, CA ファイル, ターゲット強度, ゲーム番号 または −1. イベント開催実績 6 (LISTED).</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ROOM</td>
+<td>インデックスオフ 0 ピアフィールドで。 コード、タイトル、地域、モード番号、強度、参加者、制限、パスワードが必要です。 Relay 強制的に、許可された観客、観客のみ。</td>
+</tr>
+<tr>
+<td>22</td>
+<td>SHORT</td>
+<td>Broker, 、App、ピンまたは空の分野、コード、 Relay-ビット、パスワード、CAファイル、トランスポートモード。</td>
+</tr>
+<tr>
+<td>23</td>
+<td>SUCCESSOR</td>
+<td>ホストを成功者に守秘鍵として届けます。</td>
+</tr>
+<tr>
+<td>24</td>
+<td>RECLAIM</td>
+<td>スペースコード、後継キー。 メタとクリエイトのセット</td>
+</tr>
+<tr>
+<td>25</td>
+<td>UPDATE</td>
+<td>ピアフィールドのモード番号と「ビューアのみ」ラベルの1つのフィールド。</td>
+</tr>
+</tbody>
+</table>
+</article>
+<a href="../../developer.html?lang=ja-JP#d4">← 開発者ガイド</a></main></body></html>

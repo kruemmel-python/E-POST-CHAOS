@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="tr-TR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Savaş ve erişilebilirlik · yerel sürüm 1.6.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=tr-TR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a><a href="../../index.html?lang=tr-TR">Oyun kılavuzu</a></nav>
+<select id="lang" aria-label="Dil"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" selected>Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Türkçe · Makine çevirisi · <a href="../Dokumentation-Kampf-und-Zugaenglichkeit.md.html" lang="de">Deutsch</a></small><article><h1>Savaş ve erişilebilirlik · yerel sürüm 1.6.0</h1>
+<p>Başlangıç noktası oldu KR-Kaynak 4feb1c08 on iki ders istasyonları ile. İlgili geliştirici arşivi SHA-A&#x27;ya sahipti256 a25f80e8d1a41511798427984bad2e984df0297599732c8762a9340bc28f96cb. Tüm işler H ve test profilleri üzerinde ayrı yönetmenler kullandı. Halk versiyonu değişmeden kalır.</p>
+<h2>Oyunun özüne Maç</h2>
+<p>Değişen verilerdeki Auftrag/Pruefstand tedavi edildi pruefen.py Ve seçenekler ve --umfang Referans, --altstand Kaynak kopyasına, odak değişmiş kaynaklar üzerinde çalışır ve --umfang Karşılaştırma kontrol etti. Her baskı kendi rehberini aldı. Örneğin, proje basıncındaki post-test için, yeterli</p>
+<pre><code class="language-powershell">$cc = &quot;$env:KR_HOME/toolchain/bin/g++.exe&quot;
+python Auftrag/Pruefstand/pruefen.py . --compiler $cc --ausgabe H:/FokusNeu
+python Auftrag/Pruefstand/pruefen.py . --compiler $cc --umfang vergleich --ausgabe H:/VergleichNeu
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Vaka Örneği</th>
+<th>Gereksinimler Gereksinimler</th>
+<th>Önlemli</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Büyük ölçekli savaş; 430 Adımlar alındı</td>
+<td>Otomatik yeniden başlatma yok</td>
+<td>Daha önce daha önce 420 Şimdi korumayı korumak için 42 Her sekiz yerde. Adım Adım 42–44 Daha önce daha önce 42 / 0 / 1, Şimdi 42 / 0 / 0</td>
+</tr>
+<tr>
+<td>Blok Blok Blok 41 adımlar; 1 Adımı Çözün</td>
+<td>Hemen bir yenileme yok</td>
+<td>225 Of of Of 430 Korumalı Koruma</td>
+</tr>
+<tr>
+<td>Standart blok bloğu</td>
+<td>Sınır ve engeller</td>
+<td>Önce ve sonra 90 Koruyucu, çarpıcı 32, kurtarma , kurtarma 47</td>
+</tr>
+<tr>
+<td>Mükemmel blok</td>
+<td>Pencereler ve girişleri alın</td>
+<td>15, serbest Riposte 60, Litter gerçekleştirildi 15. Düzenli vuruş koruması 12</td>
+</tr>
+<tr>
+<td>Kalan zaman ile bir vuruş 2 FIG. 1</td>
+<td>Standart tamponla başlayın her ikisi de</td>
+<td>Daha önce daha önce 0 / 1, Şimdi 1 / 1</td>
+</tr>
+<tr>
+<td>Tarihsel karşılaştırma</td>
+<td>Tamam hesap hesapları</td>
+<td>1.200 Mode çalışır, 9.900 Çünkü; 4 Çizim. Lut + Lut + da dahil olmak üzere, değişen sayıda zaferle sekiz rakam5. Önceki referansın farklı bir fiyat seviyesine sahiptir</td>
+</tr>
+</tbody>
+</table>
+<h3>Bireysel tekrarlanabilir testleri</h3>
+<p>Projeden gelen güçten kaynak için C++20. Laboratuvar programları bağımsızdır. Stüdyo sınavı da yaratılanları gerektirir KR-Translation ünitesi, Rust Kütüphane ve Kütüphane SDL Kütüphaneler gibi Handbuch/illustrate.cpp. Boş bir test klasörüne bir kopyasının kopyası ile yerleştirilir Mods/Nachtschalter.epmod idam edildi.</p>
+<pre><code class="language-powershell">foreach ($name in 'Kampfprobe','grosskampf','Kampfbalance') {
+    &amp; $cc -std=c++20 -Wall -Wextra -Werror -I. &quot;Labor/$name.cpp&quot; -o &quot;H:/$name.exe&quot;
+    if ($LASTEXITCODE) { throw $name }
+    &amp; &quot;H:/$name.exe&quot;
+    if ($LASTEXITCODE) { throw $name }
+}
+</code></pre>
+<ul>
+<li><strong>Büyük Savaş</strong> in in gross.hpp ve achtkampf.hpp. 3.711 Sekiz kural, birden fazla vuruş, takım, at, yavaş hareket, enerji, botlar, koruma, limitler ve düzeltmeler dahil olmak üzere hiçbir-fault kontrolleri yoktur. Seçilenler 30 Kilit sırasında bir serbest bırakılması ile aktif adımlar kilitlenir, 7 bloke temas başına ek birimler; ve 1 Ücretsiz adım başına kurtarma. Hareket hala mümkün. Yakın-kır daha önce ücretsiz bir kombinasyon kaplar. Özel olarak maliyet 50, Underneath normal vuruş olmaya devam ediyor. Detaylar ve ağ formatı içeridedir <a href="Dokumentation-Grosskampf-Kampf.md.html">Büyük Savaş</a>.</li>
+<li><strong>Giriş giriş</strong> in in steuergriffe.hpp, kampfpuffer.hpp, kampf.hpp, simulation.hpp ve kontakte.hpp. 538 Hatasız testler. Ayrı insan yerleri, klasik ve modern kontrol, itmek ve tutmak, iniş, vur, aksiyon değişiklikleri, tamponlar 0, 1, 5 ve 8. Hemen ya da n + N dahil olmak üzere, sonra sona er. İşe alım satımı 0 Önceki girişin geçmesine izin verin. Holding eylemleri bağımsız kalır. AI yeni bir kuyruk almaz.</li>
+<li><strong>Ekran görüntüsü</strong> in in halle.hpp, kampfanzeige.hpp, achtkampf.hpp ve tasten.hpp. kalkan segmentleri, kırılma süresi, karşı, atlar, kurtarma ve konturu durumunda 1 tom için 12 Koruyucu adımlar. F4, F5 ve F6 Occupancy menüsü buffers, ipuçları ve eğitim geri bildirimlerini değiştirir. F2 Dükkanlar. Test görüntüleri iki, dört ve sekiz yer gösteriyor, çakıl rakamlar, büyük font, renkli görme yardımı ve hareketi azalttı. Daha önce ve başarıyla yaptıktan sonra devletlerin karşılaştırması. İngilizce görsel incelemede, iki sözlük hataları bulundu lexikon.hpp düzeltilmesi.</li>
+<li><strong>Öğrenme Öğrenme</strong> in in lehrgang.hpp, aufbaukurs.hpp, kursanzeige.hpp, kursprofil.hpp, kursprobe.hpp ve test.hpp. Her biri için gerçek başarı ve başarısızlık 24 İstasyonlar, ekipman tahsisi, kendi meslek, değişim, yıkım, seçim, atlama ve yeniden yükleme kontrol edilir. Sekiz adım ilk çalışma günü, ilerlemesini tutar. <a href="Dokumentation-Tutorial-Kampf.md.html">Prosedür ve kriter</a>.</li>
+<li><strong>Navigation</strong> in in navigator.hpp, navigationstest.hpp, schichtstart.hpp, spiel.hpp ve zentrale.hpp. 300 Oyun kataloğunda ve hedefleri 55 Menü destinasyonları, Alman ve İngilizce arayüzü, ekranlı klavye, arama türleri, boş hit listesi, favori göç, sıralama, eksik mod ve ayrı profiller. Standart önceki girişi kalır. <a href="Dokumentation-Navigation-Kampf.md.html">Kontroller</a>.</li>
+<li><strong>Mod uyumluluğu</strong> in in Labor/StudioKampf.cpp. Gece Girişi, Kaos Studio iki bölüm, bölüm, sahne ve pasiflik ile tarayıcı tarafından bulunan ithalat ve her iki paketle ihraç edildi.</li>
+<li><strong>Denge dengesi</strong> in in kampf.hpp, kampftechnik.hpp ve Labor/Kampfbalance.cpp. Lothars AI, aynı faktör tarafından raf hızını tahmin ediyor 0,84 Projeile gibi. Uzakta 350 Hititler, durumunda 351 ve 360 Başarısızlık. In 72 Hedeflenen Sebepler 40 Bunun yerine 41 Victories. Hasar veya ağırlıkta değişiklik yok. The The <a href="Dokumentation-Kampfbalance.md.html">Beş rakamdan değerlendirme</a> Bu ölçümleri tam matrixten ayırarak zaten dönüşümden önce başladı.</li>
+</ul>
+<h2>Depolama, ağ ve üreme</h2>
+<ul>
+<li>Kampfhilfe.txt, Kampftutorial.txt ve Spielzentrale.txt Profil ve içeride sicherung.hpp Önceki dosya listesine alındı. Eksik veriler, buffers anlamına gelir 5, Ancak yardımcı olur, giriş tanısı, açık egzersiz ve klasik başlangıç. Eski favoriler bir göç kaynağı olarak korunmuştur.</li>
+<li>Snapshot ve proje, giriş niyetini karakterle kopyalayın. netzrollback.hpp Bu ülkeleri bekleyin. Labor/Kampfprobe.cpp Zaman ve daha sonra düzeltilmiş girişten sonra gizli tarihler dahil açık alanları karşılaştırır. Çift düzeltmeler reddedilir. Büyük savaşta, arkalog da kalkan yükü, kilit ve gitmene izin verir.</li>
+<li>netz.hpp, netzbild.hpp, netzlobby.hpp, netzliga.hpp, schnitt.hpp, Online/Serverkern.cpp ve Online/Server.py. Sadece oyun çizgisi tamponlar, yeni ağ operasyonu üniforma beş adım. Yeni ortaklar Q0&#x27;ın üzerindeki uzatmayı doğrulamaktadır. Eski ortaklar temel görüş alır. Eski bir ev sahibi önceki kurallarından sorumlu kalır. Görüşler açık giriş niyetlerini iletmez. Yaşlı standart görüntüler yorulma zamanlayıcıları olmadan yüklenir, yeniler bir seçenek olarak zamanlayıcı içerir. Cut-off katkıları reddedildi, üreme zamanlayıcı ile test edildi. Replay görüntüleri görüntü için kullanılır ve geri dönüşümlü hafıza durumları değildir.</li>
+</ul>
+<h2>Kabul testi Windows x64</h2>
+<table>
+<thead>
+<tr>
+<th>Test Testi Test</th>
+<th>Beklenmiş sonuç</th>
+<th>Sonuç Sonuç Sonuç</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bauen.ps1 -test with with KR 4.3.2, C++20, Rust ve SDL3</td>
+<td>Strict sınavı ve oyun testi</td>
+<td>965 Tamam, hata yok. İş projesi için, manuel ayrı olarak üretilir. Geliştirici versiyonu da destekler -Python</td>
+</tr>
+<tr>
+<td>Netztest.ps1 -Exe with with Windows-Building -</td>
+<td>Düzenli oyun, değişim, başarısızlık ve büyük kavga</td>
+<td>Çıkış Çıkış Çıkış 0, Üç misafir, seyirciler, dil, ev sahibi, dört ve sekiz koltuk, 24 seyirciler, koşu oyunlarına ve TCP-Cancel</td>
+</tr>
+<tr>
+<td>Online/Serverbau.py ve Online/Servertest.py --kern with with Windows-DLL ve Linux-SO</td>
+<td>Oyunun ve geri sayı kuralları</td>
+<td>Her iki sunucu da var, her biri 100 modlar ve arenas, 1.163 Ağ görüntüleri, düzeltme 12 Adımlar, tüm sekiz çeşit, TLS with with 8 + 24 Bileşikler</td>
+</tr>
+<tr>
+<td>Servertest.py Ayrıca ek olarak --spiel ve Windows-EXE</td>
+<td>Gerçek müşteriler ve TLS 1.3</td>
+<td>Çıkış Çıkış Çıkış 0, düzenli ve son arena ile büyük kavgaya adanmış ve son rol</td>
+</tr>
+<tr>
+<td>Handbuch/Erstellen.ps1, manual.py ve pruefen.py</td>
+<td>Tam geçiş referansları ve rakamlar</td>
+<td>675 taraf, 4.573 İç bağlantılar, 100 Personel dosyaları; 300 Kayıt girişleri; ve 76 Pratik talimatlar. Einstieg.txt, kampf.txt, play.txt, illustrate.cpp, OKME ve F1/F8-Hinweise Güncelleme Güncelleme</td>
+</tr>
+</tbody>
+</table>
+<p>Sunucu ayrı süreçler ve geçici sertifikalarla döngüsel olarak çalışır. Yazılım girişleri ve kontrol tahsisi test edildi. Fiziksel kontrolörlerle yapılan operasyon, baş setinde bir denetçi testi ve bağımsız bilgisayarlar aracılığıyla bir internet parçası açık kalır. Uyumluluk kontrolleri eski formatları ve uzantı olmadan bağlantıları kapladı. Tarihi müşterilerle tam bir oyun gecesi yapılmadı. Dört saatlik bir koşu yoktu ve düzeltmeden sonra yeni tam bir matrix yoktu.</p>
+</article>
+<a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a></main></body></html>

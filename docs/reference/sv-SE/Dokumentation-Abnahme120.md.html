@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="sv-SE" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acceptanstestning av E-POST CHAOS 1.2.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=sv-SE">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a><a href="../../index.html?lang=sv-SE">Spelhandbok</a></nav>
+<select id="lang" aria-label="Språk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" selected>Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Svenska · Maskinöversättning · <a href="../Dokumentation-Abnahme120.md.html" lang="de">Deutsch</a></small><article><p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/README.md">Tillbaka till projektet</a> · <a href="Labor-README.md.html">Testsvit</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse120">Mätdata</a></p>
+<h1>Acceptanstestning av E-POST CHAOS 1.2.0</h1>
+<p>Am 19. december december 2026 på Windows x64 med KR Compiler IDE 4.3.2, SDL3 och de inhemska spelmodulerna som testats. Den fyra timmar långa körningen utelämnades på begäran. Alla tester använde sina egna kataloger och testprofiler.</p>
+<h2>Tekniska tester</h2>
+<table>
+<thead>
+<tr>
+<th>Område</th>
+<th>Resultat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KR-Build</td>
+<td>514 Framgångsrika tentor i finalen Windows-Build. Separatet C++20 Syntax test med <code>-Wall -Wextra -Werror</code> Det fanns också.</td>
+</tr>
+<tr>
+<td>Profiler, kontroller och replay</td>
+<td>192 Positiva tester med 0.9.0 Testprofil, inklusive 60 Musik, AVI, enskild ram och ultra-wide presentation. 140 Framgångsrika tester med 1.0.0-Data.</td>
+</tr>
+<tr>
+<td><a href="Dokumentation-Studio120.md.html">Studio Studio</a></td>
+<td>735 Testning med testfilerna 1.1.0. Inklusive de högsta nya ID:erna, säkerhetskopian, ändrade data, talangnivåer, sex nivåer, export och återimport, en kasserad avkastning, 20 En säsong av åttio och en säsong 127 Spel.</td>
+</tr>
+<tr>
+<td><a href="Dokumentation-Modi120.md.html">Kampanjer och lägen</a></td>
+<td>25 Kapitel med förändring av gjutning. 516 Kriterier, 48 riktade åtgärder; och 393 Testning av den nya ytan. De tidigare ytprogrammen var med 522 och 238 Tester. Den som 615 Kombinationer av 15 Nya lägen med alla 41 Arenas nådde en giltig bosättning.</td>
+</tr>
+<tr>
+<td>Arena och event</td>
+<td>41 × 150 kombinationer, 3.298.792 Ringar, inga misstag.</td>
+</tr>
+<tr>
+<td>Kaos med objekt</td>
+<td>92.496 Duels och en byte-liknande upprepning. 1.128 par, var och en i båda sittplatser sekvenser per arena, över 15 roterande AI-steg. 46.267 Vinster på P1, 46.153 på P2 och 76 Dragt. Median 1.804 Frames. Allt allt allt 150 Eventtyper inträffade.</td>
+</tr>
+<tr>
+<td><a href="Dokumentation-Figuren120.md.html">Siffror</a></td>
+<td>2.509 Utökade tester, två rader av varje 1.336 test; 375 stratifieringstest; 1.660 studioundersökningar; och 960 visuellt olika representationer.</td>
+</tr>
+<tr>
+<td><a href="Dokumentation-Netzabnahme120.md.html">Nätverk och språk</a></td>
+<td>Fyra och åtta rum, övertagande efter avkoppling, AI-ersättning, uppföljning, fyra lokala tillkännagivande platser och 48 Äldre replay scener. Förutom 11.975 infödda spelbilder och alla 150 Event ID kontrolleras separat.</td>
+</tr>
+<tr>
+<td>Servrar</td>
+<td>Den korrigerade servern kärnor för Windows och Linux Under WSL var de var 44 lägen; 41 stadier; TLS-Resume, världsposition, turneringsträd och säsongsklassificering testad. De åtta samtidiga slagfälten körs på en spelare PC.</td>
+</tr>
+</tbody>
+</table>
+<h2>AI beteende</h2>
+<p>Den som <a href="Dokumentation-Figuren120.md.html">Balanstest</a> Den ska omfatta 203.040 Dubbla relationer över 48 Siffror och 15 AI-nivåer och 7.200 direkta jämförelser mellan Rita och Torsten. Alla var inom tidsfristen. 360 Riktad re-simulerade partier med förändrade resultat jämfört med preliminär körning var reproducerbara.</p>
+<p>Rita Vinnande 3.586 massor; Torsten 3.581. 33 De slutade i en slips. I denna serie mätningar, ingen allmän nackdel för Rita bevis. Trainee har Rita En statistiskt igenkännbar fördel. De totala proportionerna av alla rullar sträcker sig från 42,36 % för Sabine till 57,94 % för Marcel. Den största spännvidden över enskilda steg visar Alex med 28,55 % på praktikanter och 64,89 % på legenden. Dessa resultat beskriver AI under de angivna villkoren. De säger lite om hur människor använder karaktärerna.</p>
+<h2>Klockfrekvens</h2>
+<p>Tre mätserier, som var och en 2.160 Bilder av vilka 780 utan röstbelastning, 780 med röstbelastning och 600 i replay. VSync 1 Han var aktiv till sista bilden. Aktiv tid inkluderar simulering, ritning och presentation samtal. Det fullständiga avståndet innehåller ytterligare ingång och väntar på den schemalagda tiden.</p>
+<table>
+<thead>
+<tr>
+<th>Mätvärde</th>
+<th style="text-align:right">Runway 1</th>
+<th style="text-align:right">Runway 2</th>
+<th style="text-align:right">Runway 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aktiv tid P99 I ms</td>
+<td style="text-align:right">12,498</td>
+<td style="text-align:right">9,570</td>
+<td style="text-align:right">11,126</td>
+</tr>
+<tr>
+<td>Maximal aktiv tid hos ms</td>
+<td style="text-align:right">23,047</td>
+<td style="text-align:right">16,886</td>
+<td style="text-align:right">17,177</td>
+</tr>
+<tr>
+<td>Aktiva timmar över 1000/60 Ms</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>Full bild avstånd P99 I ms</td>
+<td style="text-align:right">19,902</td>
+<td style="text-align:right">17,112</td>
+<td style="text-align:right">18,021</td>
+</tr>
+<tr>
+<td>Returnerar per sekund</td>
+<td style="text-align:right">59,957</td>
+<td style="text-align:right">60,009</td>
+<td style="text-align:right">60,003</td>
+</tr>
+</tbody>
+</table>
+<p>Det är 99. Procentil av aktiv tid var under 16,67 Ms. Sju av 6.480 Enstaka bilder korsade tröskeln. Testbänken mäter mjukvarusamtalet och kan inte bekräfta den faktiska latensen på bildskärmen. För mätningarna sprang det praktiska programmet från källprojektet med ett dolt fönster. Under mätningarna var ytterligare lokalt arbete aktivt.</p>
+<h2>Fel och verifieringar</h2>
+<ul>
+<li>Fem AI-dueller på scenen 34 och 36 Tidsfristen har nåtts. Kortare skydd istället för upprepad läkning och sällsyntare påfyllning eliminerade dessa fall. Den fullständiga jämförelsen genomfördes igen efter de sista stridsjusteringarna.</li>
+<li>Paket Pong slutade först i alla 41 Arenas är osäkra. Efter AI-korrigeringen fanns det riktad uppföljning 38 Beslut. I zombie nattskiftet, efter att ha eliminerat de blockerande motståndarna, nådde AI återupplivning i tid. De äldre lägestesterna var återkörda.</li>
+<li>Ersättarvärden rapporterade fel plats efter en förändring. Båda rumsstorlekarna registrerades efter reparation med pågående spelprocesser och en TCP-Cancellation kontrollerad.</li>
+<li>Det första testet av masterskolan förväntade sig omedelbart energin i den fullt utvecklade grenen. Testbänken kontrollerar nu första punkten med fem och den kompletta förlängningen med 50 enheter separat.</li>
+<li>Vid den första paketkontrollen var jämförelsebanan äldre än den sista ändringen av stridsinsatserna. Testbänken byggdes om från spelkällorna och den kompletta duellserien upprepades. Det oberoende spåret har SHA-256 <code>7f9ca68ab1aee2f8858a4e788fd1ee802d935f2afcd65271d29d9200599228d5</code>.</li>
+</ul>
+<h2>Testgränser</h2>
+<p>Rösttestet använder syntetiska signaler och virtuella enheter. Nätverksinställningen var lokal, inklusive simulerade latensprofiler. Vid 150 Ms RTT och röstbelastning P95 i det första experimentet 226,21 ms och i det extra testet 154,01 Ms. Båda resultaten finns i mätdata. Det fanns inget externt internetspel, ingen akustisk acceptans med riktiga headset och ingen fysisk kontroller kontroll. De engelska texterna var maskinöversatta och delvis redaktionellt reviderade. När det gäller sammansatta texter kan tyska fragment kvarstå.</p>
+<h2>Acceptanstestning av Windows Paket</h2>
+<p>ZIP ska innehålla 33 filer individuellt jämfört med utgångskatalogen. Testerna innehöll upprepad installation i en separat användarmapp, verifieringsläget för installationsdialogen och avinstallationen med en avsiktligt modifierad fil och eget testdokument. Båda bevarades. Den interaktiva länken i den verkliga Start-menyn utelämnades.</p>
+<p>I den oförpackade katalogen sprang de 514 Spela tentor, fönsterstart, bryta, återvända och regelbunden sluta med en på Windows Systemkataloger begränsad sökväg. Nätverkstestet, inklusive pågående förändring med fyra och åtta platser, passerade också. Den som 240 Svar från TLS Tester och den byte-liknande simuleringsspår testades.</p>
+<table>
+<thead>
+<tr>
+<th>Fil</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EPostChaos-1.2.0-Windows-x64.zip</code></td>
+<td><code>30062dcde95988264d76a2e44930f1f3cf635df938892f17065389a7a8bf688f</code></td>
+</tr>
+<tr>
+<td><code>Spielanleitung.pdf</code></td>
+<td><code>a1e1981f16c42f096b62f9290d9e7b530a841e250cd8f3bbb8761d8ed7872c67</code></td>
+</tr>
+<tr>
+<td><code>EPostChaos.exe</code></td>
+<td><code>6b3b44f560ec788e87fcf379c708ebb1d4136741668059274ef85b0def3a442c</code></td>
+</tr>
+</tbody>
+</table>
+</article>
+<a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a></main></body></html>

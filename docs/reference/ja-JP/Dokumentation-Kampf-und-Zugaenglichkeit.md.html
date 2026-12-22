@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja-JP" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>戦闘とアクセシビリティ・ローカルバージョン 1.6.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ja-JP">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ja-JP#d4">← 開発者ガイド</a><a href="../../index.html?lang=ja-JP">ゲームガイド</a></nav>
+<select id="lang" aria-label="言語"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" selected>日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>日本語 · 機械翻訳 · <a href="../Dokumentation-Kampf-und-Zugaenglichkeit.md.html" lang="de">Deutsch</a></small><article><h1>戦闘とアクセシビリティ・ローカルバージョン 1.6.0</h1>
+<p>スタートポイントは KR-ソース4feb1c08 12のチュートリアルステーションで。 関連する開発者のアーカイブは SHA-256 a25f80e8d1a41511798427984bad2e984df0297599732c8762a9340bc28f96cb. H のディレクトリとテストプロファイルのディレクトリをそれぞれ使用している。 公開版は変更されず、変更がなされます。</p>
+<h2>ゲームの中心でマッチング</h2>
+<p>変更されていないデータ Auftrag/Pruefstand 処理された pruefen.py オプション --umfang リファレンス, --altstand ソースのコピー、フォーカスは変更されたソースで実行し、 --umfang 比較チェック。 各エディションは、独自のディレクトリーを受け取りました。 例えば、プロジェクト緊張のポストテストでは、十分です</p>
+<pre><code class="language-powershell">$cc = &quot;$env:KR_HOME/toolchain/bin/g++.exe&quot;
+python Auftrag/Pruefstand/pruefen.py . --compiler $cc --ausgabe H:/FokusNeu
+python Auftrag/Pruefstand/pruefen.py . --compiler $cc --umfang vergleich --ausgabe H:/VergleichNeu
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>ケースケース</th>
+<th>条件</th>
+<th>測定される</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大規模な戦闘; 430 取られたステップ</td>
+<td>自動再起動なし</td>
+<td>前のページへ 420 保護された今 42 それぞれ8ヶ所。 手順 42–44 前のページへ 42 / 0 / 1, 今 42 / 0 / 0</td>
+</tr>
+<tr>
+<td>ブロック 41 手順; 1 一歩を踏み出す</td>
+<td>即時補充なし</td>
+<td>225 のり 430 保護された保護</td>
+</tr>
+<tr>
+<td>標準的なブロック</td>
+<td>境界と障壁を主張する</td>
+<td>前後 90 保護から、素晴らしい 32, 回復 47</td>
+</tr>
+<tr>
+<td>パーフェクトブロック</td>
+<td>窓および入力を受け取る</td>
+<td>15, リポスフェをリリース 60, 、Litter は保持しました 15. 規則的な衝突の保護 12</td>
+</tr>
+<tr>
+<td>残留時間で1オフストローク 2 フィグ 1</td>
+<td>標準的な緩衝と両方から始めて下さい</td>
+<td>前のページへ 0 / 1, 今 1 / 1</td>
+</tr>
+<tr>
+<td>歴史比較</td>
+<td>完全なアカウント</td>
+<td>1.200 モードは、動く、 9.900 デュルス; 4 ドロー。 ロッテル+を含む勝利の数を変更した8つの数字5. 前の参照に別の価格レベルがあります</td>
+</tr>
+</tbody>
+</table>
+<h3>個々の繰り返し可能なテスト</h3>
+<p>プロジェクト緊張からプロジェクト緊張まで C++20. 研究室のプログラムは独立しています。 スタジオの審査は、生成されたものも必要です KR-トランスレーションユニット、 Rust 図書館と図書館 SDL そのようなようなライブラリ Handbuch/illustrate.cpp. 空のテストフォルダにコピーを置いてあります Mods/Nachtschalter.epmod 実行します。</p>
+<pre><code class="language-powershell">foreach ($name in 'Kampfprobe','grosskampf','Kampfbalance') {
+    &amp; $cc -std=c++20 -Wall -Wextra -Werror -I. &quot;Labor/$name.cpp&quot; -o &quot;H:/$name.exe&quot;
+    if ($LASTEXITCODE) { throw $name }
+    &amp; &quot;H:/$name.exe&quot;
+    if ($LASTEXITCODE) { throw $name }
+}
+</code></pre>
+<ul>
+<li><strong>壮大な戦い</strong> でん gross.hpp とりあえず achtkampf.hpp. 3.711 ノーフォールトチェックを含むすべての8つのルール、複数のヒット、チーム、スローモーション、エネルギー、ボット、保護、制限、補正。 選択された項目は 30 ロックの間に1つの解放が付いている活動的なステップ ロック、 7 ブロックされた接触ごとの付加的な単位;および 1 無料のステップごとの回復。 動きは可能です。 近距離は、以前にフリーの組み合わせを占有します。 特別費用 50, 下の部分は通常のビートのままです。 詳細はネットワーク形式です。 <a href="Dokumentation-Grosskampf-Kampf.md.html">壮大な戦い</a>.</li>
+<li><strong>導入事例</strong> でん steuergriffe.hpp, kampfpuffer.hpp, kampf.hpp, simulation.hpp とりあえず kontakte.hpp. 538 エラーなしでテストします。 人的場所、古典的および現代的な制御、押し、握り、着陸、衝突、行為の変更、緩衝 0, 1, 5 とりあえず 8. n + N を含む即時または最大、その後、満了。 採用情報 0 前の入力を通しましょう。 アクションを保持することは独立しています。 AI は新しいキューを受け取ることができません。</li>
+<li><strong>ディスプレイ</strong> でん halle.hpp, kampfanzeige.hpp, achtkampf.hpp とりあえず tasten.hpp. シールドセグメント、破損期間、カウンター、ジャンプ、救助、および輪郭の場合には 1 に へ へ へ 12 保護ステップ。 F4, F5 とりあえず F6 占有メニューのバッファ、ヒント、トレーニングフィードバックを変更します。 F2 店舗情報 試験画像は2、4と8の場所、数字を重ねる、大きなフォント、色覚の援助と動きを削減するを示しています。 レンダリング前後のステータスの比較が成功しました。 英語での視覚検査では、辞書の誤差が2つ見つかりました。 lexikon.hpp 修正しました。</li>
+<li><strong>学習プログラム</strong> でん lehrgang.hpp, aufbaukurs.hpp, kursanzeige.hpp, kursprofil.hpp, kursprobe.hpp とりあえず test.hpp. それぞれの成功と失敗 24 駅、設備の割り当て、自身の職業、交換、解体、選択、スキップおよび再読み込みがチェックされます。 初日は、8段階の作業日が進行します。 <a href="Dokumentation-Tutorial-Kampf.md.html">手順と基準</a>.</li>
+<li><strong>ナビゲーション</strong> でん navigator.hpp, navigationstest.hpp, schichtstart.hpp, spiel.hpp とりあえず zentrale.hpp. 300 ゲームカタログの目的と 55 チェックメニューの宛先, ドイツと英語のインターフェイス, 画面上のキーボード, 検索のバリエーション, 空のヒットリスト, お気に入りのマイグレーション, ソート, 欠落 mod と別のプロファイル. スタンダードは前のエントリのままです。 <a href="Dokumentation-Navigation-Kampf.md.html">コントロール</a>.</li>
+<li><strong>Mod の互換性</strong> でん Labor/StudioKampf.cpp. ナイトスイッチは、Chaos Studioは、インポートとスキャナーの両方のパッケージと比較して、2つの章、章、段階および受動性でエクスポートしました。</li>
+<li><strong>バランス</strong> でん kampf.hpp, kampftechnik.hpp とりあえず Labor/Kampfbalance.cpp. ロットハーズAIは、同じ要因で棚の速度を推定 0,84 プロジェクターのように。 距離で 350 の場合、次の場合にヒット 351 とりあえず 360 失敗。 In 72 ターゲット・デュル 40 代わりに 41 ヴィクトリアス ダメージや体重が変化しない とりあえず <a href="Dokumentation-Kampfbalance.md.html">5つの数字の評価</a> 変換前に既に開始したフルマトリクスからこれらの測定を分離します。</li>
+</ul>
+<h2>貯蔵、ネットワークおよび再生</h2>
+<ul>
+<li>Kampfhilfe.txt, Kampftutorial.txt とりあえず Spielzentrale.txt プロフィールはあります sicherung.hpp 以前のファイルリストに追加しました。 データの欠如はバッファを意味します 5, 、助けて下さい、診断を離れて入れて下さい、練習を開けて下さいおよび古典的開始。 昔のお気に入りは移行のソースとして保存されます。</li>
+<li>スナップショットとプロジェクトは、入力インテントをキャラクターにコピーします。 netzrollback.hpp これらの状態を期待します。 Labor/Kampfprobe.cpp タイムリーかつその後に修正された入力後に隠されている期限を含む明示的なフィールドを比較します。 二重補正は拒否されます。 ビッグ・ファイトでは、バックログにはシールドロード、ロック、そして行くことも含まれます。</li>
+<li>netz.hpp, netzbild.hpp, netzlobby.hpp, netzliga.hpp, schnitt.hpp, Online/Serverkern.cpp とりあえず Online/Server.py. ゲームのラインバッファだけ、新しいネットワーク操作の均一5つのステップで。 新規パートナーはQ0を超える拡張子を確認します。 パートナーは、基本的なビューを取得します。 古いホストは、以前のルールに責任を負います。 開いている入力意思を伝えないビューです。 疲労タイマーなしで古い標準的なイメージの負荷は、新しいものはタイマーをオプションとして含んでいます。 カットオフ添加剤は、タイマーで再現性が確認されました。 再生画像は表示に使用され、メモリ状態をロールバックしません。</li>
+</ul>
+<h2>受諾テスト Windows x64</h2>
+<table>
+<thead>
+<tr>
+<th>試験結果</th>
+<th>期待される結果</th>
+<th>結果発表</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bauen.ps1 -テストと KR 4.3.2, C++20, Rust とりあえず SDL3</td>
+<td>厳密な検査および演劇テスト</td>
+<td>965 間違いなし 作業プロジェクトでは、マニュアルを別々に生成します。 開発者バージョンもサポートしています。Python</td>
+</tr>
+<tr>
+<td>Netztest.ps1 - と出ます Windows- 建物</td>
+<td>定期的なプレイ、変更、失敗、大きな戦い</td>
+<td>エントランス 0, 、3人部屋、観客、言語、スペアホスト、4人乗り8人乗り、 24 観客、ランニングゲームや TCP-キャンセル</td>
+</tr>
+<tr>
+<td>Online/Serverbau.py とりあえず Online/Servertest.py --kern とりあえず Windows-DLLと Linux-SO</td>
+<td>ゲームとバックカウントのイデナティカルルール</td>
+<td>サーバがそれぞれ存在し、 100 モードおよびアリーナ, 1.163 ネットワークイメージ、修正 12 ステップ、すべての8つのバリエーション、 TLS とりあえず 8 + 24 化合物</td>
+</tr>
+<tr>
+<td>Servertest.py ほか --spiel とりあえず Windows-EXE</td>
+<td>クライアントと TLS 1.3</td>
+<td>エントランス 0, 、最後のアリーナと最後のロールとの定期的なそして献身的な大きな戦い</td>
+</tr>
+<tr>
+<td>Handbuch/Erstellen.ps1, manual.py とりあえず pruefen.py</td>
+<td>完全な十字の参照および図</td>
+<td>675 側面, 4.573 社内リンク 100 人員ファイル; 300 エントリーを登録する 76 実用的な指示。 Einstieg.txt, kampf.txt, play.txt, illustrate.cpp, 、 README および F1/F8-Hinweise 更新情報</td>
+</tr>
+</tbody>
+</table>
+<p>サーバは、別のプロセスと一時的な証明書で使用したループバックを実行します。 ソフトウェア入力とコントローラの割り当てがテストされました。 物理コントローラーによる操作、ヘッドセットの聴覚テスト、独立したコンピュータによるインターネット部分は開いたままです。 互換性は、古いフォーマットと拡張子なしで、および付帯する接続をチェックします。 歴史あるお客様との完全なゲーム夜は行っておりません。 修正後4時間連続で、新しいフルマトリクスはありませんでした。</p>
+</article>
+<a href="../../developer.html?lang=ja-JP#d4">← 開発者ガイド</a></main></body></html>

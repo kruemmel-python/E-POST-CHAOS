@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="nl-NL" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.4.0 · Netwerktests · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=nl-NL">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a><a href="../../index.html?lang=nl-NL">Spelhandleiding</a></nav>
+<select id="lang" aria-label="Taal"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" selected>Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Nederlands · Automatische vertaling · <a href="../Dokumentation-Netzabnahme140.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.4.0 · Netwerktests</h1>
+<h2>Toepassingsgebied</h2>
+<p>De test maakt gebruik van protocol 12 en lokale verbindingen via de loopback interface. De C++ simulatie, de binaire representatie en de speciale Python- Server. De apparaten draaien op dezelfde computer. De test bewijst niet dat de toegankelijkheid via internet of spraakkwaliteit met een fysieke hoofdtelefoon is. Een vier uur durende rit maakt geen deel uit van deze acceptatie op verzoek van de klant.</p>
+<h2>Erkenning</h2>
+<p>Voor Windows met de KR- Gereedschapsketting en al gebouwd Rust-Bibliotheek uitvoeren in de projectmap.</p>
+<pre><code class="language-powershell">./Labor/Kern.ps1 -Job netz140 -Out ./tmp/labor
+./tmp/labor/netz140.exe
+python Online/Serverbau.py
+python Online/Servertest.py
+python Online/Servertest.py --spiel ./EPostChaos.exe
+./Netztest.ps1 -Exe ./EPostChaos.exe
+</code></pre>
+<p>Voor het uitvoeren van het laboratorium moeten de opgegeven runtime bibliotheken in de uitvoermap of in het zoekpad zijn. Aan Linux lopende serverconstructie en servertest <code>python3</code>. De server heeft OpenSSL. Voor de combinatie met een spelcliënt, de TCP- Port 47931 lokaal vrij. De testen met onafhankelijke server-instances maken gebruik van dynamisch toegewezen poorten.</p>
+<h2>Getest gedrag</h2>
+<ul>
+<li>
+<p>De uiteindelijke geoptimaliseerde laboratoriumrun werd getest 19.305 afbeeldingen met vier portretten en 73.776 Na foto&#x27;s. De grootste gemeten vierweg afbeelding opgenomen 1.910 Byte. Het laboratorium draait cijfers, arena, regel en AI niveau over 80 Delen van vier. Dit is een voorbeeld van combinaties. Alles 400 Eventnummers worden afzonderlijk verzonden via de encoder en decoder. Het ongeldige nummer 400 wordt afgewezen.</p>
+</li>
+<li>
+<p>Voor de acht spelers core, alle acht regels zijn ingesteld met alle 80 Arenas gesimuleerd naar het resultaat. De test decodeert regelmatig de gameplay, controleert bovendien cut-off pakketten en controleert in de strijd tegen Ralf Zijn personage en de twee teams.</p>
+</li>
+<li>
+<p>De rollback vergelijking stelt een sprong eenmaal op tijd voor elk van de acht regels en eenmaal vertraagd door een tot acht stappen. Alles 64 gecorrigeerde toestanden correspondeerden met de punctuele toestand. Het laboratorium controleert ook onjuiste plaatsen, herhalingen en gedevalueerde geschiedenis na AI verandering.</p>
+</li>
+<li>
+<p>Bij de eerste vergelijking was de gecorrigeerde klok een stap achteruit. Tijdens de herhaling had C++ de globale vierwegfunctie voor variabele invoervelden geselecteerd. Nu is het uitdrukkelijk <code>gross::tick</code> Ik heb gebeld. De vergelijking werd vervolgens gemaakt.</p>
+</li>
+<li>
+<p>In de archieftest 19 Afbeeldingen van 1.0.0, 29 van 1.1.0, 44 van 1.2.0 en 64 van 1.3.0 Lees uit de lokale replay import. De 156 Omgezette afbeeldingen kunnen opnieuw als protocol worden gebruikt 12 Lezen. De originele pakketten werden afgewezen op het netwerk. Afsluitingsarchieven werden afgewezen.</p>
+</li>
+<li>
+<p>De server tester controleert de UDP- de zoekdienst, TLS-Verbinding, wachtwoord, annulering, nieuwe hervatting ticket, AI overname, vijf toernooi maten, seizoensverandering, rangschikking integriteit en matiging. Tijdens de verbindingstest heeft het gesimuleerde verlies eerst een fout in de TLS- Afbraak. Voor het opzettelijke verlies van verbinding, wordt het transport nu geannuleerd. Wanneer u zich op een ordelijke manier afmeldt, leest de klant tot het einde.</p>
+</li>
+<li>
+<p>De laadkast maakt gebruik van acht gelijktijdig aangesloten spelers en 16 Toeschouwers. De 16 Bewegingsplaatsen worden gecontroleerd in de laatste campusruimte via hun eigen connecties. Voor fluisteringen wordt een taalpakket direct in de buurt verwacht en op grotere afstand uitgesloten.</p>
+</li>
+<li>
+<p>De Windows-Game client is getest op de dedicated server in beide manieren van werken. De laatste personage, de laatste arena, P1 in de team koffie competitie en TLS 1.3 Bevestigd.</p>
+</li>
+<li>
+<p>De test <code>Campus</code> van het plaatselijke ontwikkelingsbureau naar de gedeelde daktuin verplaatst en na Escape, het begin van de grote strijd, einde en scheiding gecontroleerd de terugkeer naar de lokale ruimte. Alle vier de zaken zijn goedgekeurd. Het lopende zoekgefilterde wachtwoord, vrije ruimte vereiste, regel en verlopen vermeldingen correct.</p>
+</li>
+<li>
+<p>Het proces loopt over <code>Netztest.ps1</code> Inventaris onder Windows. In de kamer acht spelers en 16 toeschouwers. Na TCP- Annuleren in de stap van het spel 113 De vervanger zette het spel voort met dezelfde gasten. De voormalige gastheer werd vervangen door de AI. De vier-kamer had ook de gastheer verandering.</p>
+</li>
+</ul>
+<h2>Aangevinkte serverbestanden</h2>
+<p>Beide x64-Keys slaagde voor de testbank met 932 klassieke netwerkbeelden en de acht grootschalige gevechtsvarianten. De Linux Het examen liep in Ubuntu onder WSL. De WSL lancering waarschuwing via een niet-geïntegreerd GCC pad op station G beïnvloede de Windows- Overname van path. De bouw met de native Ubuntu compiler en de test eindigde met code elk 0.</p>
+<table>
+<thead>
+<tr>
+<th>Bestand</th>
+<th>SHA-256 van de binaire controle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EPostServer.dll</code></td>
+<td><code>4ec983b625dcf20daf096a993eec5b41ad1d24106c2c88e90b8598de6205f6d4</code></td>
+</tr>
+<tr>
+<td><code>libepostserver.so</code></td>
+<td><code>c25b0c867d9222f70692cf7f3e6bf6b2c6890538148fcea5de0c49f838c2e8ef</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Beperkingen</h2>
+<p>De invoer rollback geldt voor sprongen, slagen en speciale acties van de acht spelers kern. In klassieke vierweggevechten blijft de vorige inputbuffer actief. Serieoverdracht TLS en TCP blijft op zijn plaats. Een openbare bemiddeling, een centrale ranglijstdienst en een reservering van alle zetels van een groep behoren niet tot het spelpakket. Kamers met achteraan, zoekservice en seizoensbeheer op de respectieve exploitanten.</p>
+<p>De campus deelt positie en rolcode. Lokale scores en persoonlijke TATARUS-Data wordt hier niet voor doorgegeven. Een toeschouwer op Z1 tot Z8 kan rennen voor het gevecht. Gevechtsautoriteiten en spraakkanaal blijven gescheiden.</p>
+<p><a href="Dokumentation-Mehrspieler.md.html">Werking, netwerking en spraakkanalen</a></p>
+</article>
+<a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a></main></body></html>

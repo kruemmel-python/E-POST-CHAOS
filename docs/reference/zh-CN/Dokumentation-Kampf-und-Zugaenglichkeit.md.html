@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>战斗和无障碍性 本地版本 1.6.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=zh-CN">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a><a href="../../index.html?lang=zh-CN">游戏指南</a></nav>
+<select id="lang" aria-label="语言"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" selected>简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>简体中文 · 机器翻译 · <a href="../Dokumentation-Kampf-und-Zugaenglichkeit.md.html" lang="de">Deutsch</a></small><article><h1>战斗和无障碍性 本地版本 1.6.0</h1>
+<p>起点是 KR- 4feb1c08,设有12个辅导站。 相关开发者档案有SHA -256 a25f80e8d1a41511798427984bad2e984df0297599732c8762a9340bc28f96cb. 所有运行都使用了H和测试配置文件上单独的目录. 公开版保持不变。</p>
+<h2>游戏核心匹配</h2>
+<p>数据变化情况 Auftrag/Pruefstand 治疗的 pruefen.py 选项 --umfang 参考文献, --altstand 源代码复制,焦点运行在已改变的源和 --umfang 比较已检查 。 每版都收到自己的目录. 例如,对于项目压力的测试后,就足够了。</p>
+<pre><code class="language-powershell">$cc = &quot;$env:KR_HOME/toolchain/bin/g++.exe&quot;
+python Auftrag/Pruefstand/pruefen.py . --compiler $cc --ausgabe H:/FokusNeu
+python Auftrag/Pruefstand/pruefen.py . --compiler $cc --umfang vergleich --ausgabe H:/VergleichNeu
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>大小写</th>
+<th>所需资源</th>
+<th>测量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大规模战斗; 430 采取的步骤</td>
+<td>没有自动重启</td>
+<td>之前 420 保护好 42 于八地中各取一一. 步骤 42–44 之前 42 / 0 / 1, 现在 42 / 0 / 0</td>
+</tr>
+<tr>
+<td>块 41 步骤; 1 解决步骤</td>
+<td>立即不补充资金</td>
+<td>225 编 430 受保护</td>
+</tr>
+<tr>
+<td>标准块</td>
+<td>现有的边界和障碍</td>
+<td>前后 90 保护自己,令人惊叹 32,恢复 47</td>
+</tr>
+<tr>
+<td>完美的块</td>
+<td>接收窗口和输入</td>
+<td>15,释放了Riposte 60, 闲置 15. 常规防打 12</td>
+</tr>
+<tr>
+<td>一次性中风,还有剩余时间 2 菲格。 \ N 1</td>
+<td>以标准缓冲器同时启动</td>
+<td>之前 0 / 1, 现在 1 / 1</td>
+</tr>
+<tr>
+<td>历史比较</td>
+<td>完整账户</td>
+<td>1.200 模式运行, 9.900 决斗; 4 画出. 包括洛塔尔+在内的八位胜利数字变化5. 之前的参考文献价格水平不同</td>
+</tr>
+</tbody>
+</table>
+<h3>个别可重复测试</h3>
+<p>从项目压力到 C++20. 实验室方案是独立的。 工作室的考试也需要生成 KR-翻译股 Rust 图书馆和图书馆 SDL 图书馆等 Handbuch/illustrate.cpp. 它被放在一个空的测试文件夹里,并附有一份副本 Mods/Nachtschalter.epmod 执行。</p>
+<pre><code class="language-powershell">foreach ($name in 'Kampfprobe','grosskampf','Kampfbalance') {
+    &amp; $cc -std=c++20 -Wall -Wextra -Werror -I. &quot;Labor/$name.cpp&quot; -o &quot;H:/$name.exe&quot;
+    if ($LASTEXITCODE) { throw $name }
+    &amp; &quot;H:/$name.exe&quot;
+    if ($LASTEXITCODE) { throw $name }
+}
+</code></pre>
+<ul>
+<li><strong>伟大的战争</strong> 内 gross.hpp 财务报告和已审计财务报表 achtkampf.hpp. 3.711 无过失检查包括所有八条规则,多发命中,出场,投出,慢跑,能动,出出出,出出,出防,出限和校正. 选定的人员是 30 锁上时同样放出一个主动步骤锁定, 7 每封接者增加一个单位;以及 1 每走一步恢复状态。 动静还是可能的。 近地推车占用了之前的自由组合. 特别费用 50, 里面的拍子还是正常的 细节和网络格式为 <a href="Dokumentation-Grosskampf-Kampf.md.html">伟大的战争</a>.</li>
+<li><strong>投入</strong> 内 steuergriffe.hpp, kampfpuffer.hpp, kampf.hpp, simulation.hpp 财务报告和已审计财务报表 kontakte.hpp. 538 考无出错. 人类的分出地点,古典和现代的控制,推和牵制,起落,命中,动作变化,缓冲 0, 1, 5 财务报告和已审计财务报表 8. 立即或最多并包括n + N,然后到期。 征聘 0 允许前一个输入通过。 采取行动仍然独立。 AI没有收到新的排队.</li>
+<li><strong>显示</strong> 内 halle.hpp, kampfanzeige.hpp, achtkampf.hpp 财务报告和已审计财务报表 tasten.hpp. 屏蔽段、断裂期、计数器、跳跃、救援和轮廓,如果 1 改为 12 护行相. F4, F5 财务报告和已审计财务报表 F6 使用菜单中更改缓冲、提示和培训反馈。 F2 商店。 测试图像显示有2个,4个和8个位置,数字重叠,字体大,色彩视觉辅助和运动减少. 成功渲染前后状态比较. 在英语视觉检查中,发现两个字典错误 lexikon.hpp 更正。</li>
+<li><strong>学习</strong> 内 lehrgang.hpp, aufbaukurs.hpp, kursanzeige.hpp, kursprofil.hpp, kursprobe.hpp 财务报告和已审计财务报表 test.hpp. 每一个人的真正成功和失败 24 车站,设备配置,自用,交换,拆除,选取,跳过和再装入等项目都要检查. 八步一出工作日保持了进步. <a href="Dokumentation-Tutorial-Kampf.md.html">程序和标准</a>.</li>
+<li><strong>导航</strong> 内 navigator.hpp, navigationstest.hpp, schichtstart.hpp, spiel.hpp 财务报告和已审计财务报表 zentrale.hpp. 300 游戏目录中的目标 55 已检查菜单目的地,德语和英语界面,屏幕上键盘,搜索变体,空打列表,最喜爱的迁移,排序,缺少mod和分出配置. 标准仍为上个条目. <a href="Dokumentation-Navigation-Kampf.md.html">控制器</a>.</li>
+<li><strong>模块兼容性</strong> 内 Labor/StudioKampf.cpp. 夜间开关读取后,混沌工作室以两个章节,章节,舞台和被动性导出,对比了导入后和扫描仪发现的两个包.</li>
+<li><strong>余额</strong> 内 kampf.hpp, kampftechnik.hpp 财务报告和已审计财务报表 Labor/Kampfbalance.cpp. Lothars AI 估计架子速度的同因数 0,84 就像弹丸一样 距离 350 以下列情况为准 351 财务报告和已审计财务报表 360 失败了 In 72 目标决斗 40 换成 41 胜相相相会. 损害或重量不变。 电话 <a href="Dokumentation-Kampfbalance.md.html">对5个数字的评价</a> 将这些测量与转换前已经开始的完整矩阵相分离。</li>
+</ul>
+<h2>储存、联网和复制</h2>
+<ul>
+<li>Kampfhilfe.txt, Kampftutorial.txt 财务报告和已审计财务报表 Spielzentrale.txt 简介和在 sicherung.hpp 添加到上一个文件列表中 。 缺少数据表示缓冲 5, 帮助 输入诊断 开放练习 经典开始 旧时所喜爱的被保存为出行地.</li>
+<li>抓图和工程将输入意图与字符复制. netzrollback.hpp 期待这些州。 Labor/Kampfprobe.cpp 比较明确字段,包括及时输入后隐藏的最后期限,随后更正。 双人更正不予采纳。 在大战中,积压的还包括了盾牌负载,锁和放行.</li>
+<li>netz.hpp, netzbild.hpp, netzlobby.hpp, netzliga.hpp, schnitt.hpp, Online/Serverkern.cpp 财务报告和已审计财务报表 Online/Server.py. 只有游戏行缓冲器,在新的网络操作中统一了5个步骤. 新合作伙伴确认延长时间超过Q0。 老搭档们都懂基本观点 旧宿主仍对其前作规则负责. 视图不传输开放输入意图 。 旧的标准图像加载不带疲劳计时器,新设备包括计时器作为选项. 断接添加剂被拒,再生用定时器进行检测. 重放图像用于显示,而不是回滚内存状态.</li>
+</ul>
+<h2>测试的测试 Windows x64</h2>
+<table>
+<thead>
+<tr>
+<th>测试</th>
+<th>预期结果</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bauen.ps1 - 测试与 KR 4.3.2, C++20, Rust 财务报告和已审计财务报表 SDL3</td>
+<td>严格考试和游戏测试</td>
+<td>965 好吧,没有错误。 对于工作项目,手册是单独编写的。 开发者版本也支持 -Python</td>
+</tr>
+<tr>
+<td>Netztest.ps1 - 与执行 Windows- 盖起</td>
+<td>经常玩,改变,失败和大打出手</td>
+<td>退出( E) 0, 3位客人,观众,语言,空闲的主持人,4个座位和8个座位, 24 观众,参加游戏和 TCP- 放弃</td>
+</tr>
+<tr>
+<td>Online/Serverbau.py 财务报告和已审计财务报表 Online/Servertest.py --kern 与 Windows- 摇摆和 Linux-SO</td>
+<td>游戏的同同规则和倒计时</td>
+<td>这两台服务器都存在,每个 100 模式和竞技场, 1.163 网络图像, 更正为 12 步骤,所有8个变体, TLS 与 8 + 24 化合物</td>
+</tr>
+<tr>
+<td>Servertest.py 外加 外 资 源 --spiel 财务报告和已审计财务报表 Windows-EXE</td>
+<td>真正的客户和 TLS 1.3</td>
+<td>退出( E) 0, 经常和专注地与最后的舞台和最后的角色进行大战</td>
+</tr>
+<tr>
+<td>Handbuch/Erstellen.ps1, manual.py 财务报告和已审计财务报表 pruefen.py</td>
+<td>全部交叉引用和数字</td>
+<td>675 侧面 4.573 内部链接, 100 人事档案; 300 (一) 登记册条目;和 76 实用指教. Einstieg.txt, kampf.txt, play.txt, illustrate.cpp,读取和 F1/F8-Hinweise 更新</td>
+</tr>
+</tbody>
+</table>
+<p>服务器运行时使用了带有分出进程和临时证书的回回回回回回回回. 测试了软件投入和控制器分配。 设有物理控制器的操作、耳机上的听觉测试和通过独立计算机的互联网部分仍然开放。 兼容性检查涵盖旧格式以及与或不与扩展的连接。 与历史客户端的完整游戏之夜没有进行. 校正后没有4小时跑道,也没有新的完整矩阵.</p>
+</article>
+<a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a></main></body></html>

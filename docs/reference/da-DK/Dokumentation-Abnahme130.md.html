@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="da-DK" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acceptprøvning af E-POST CHAOS 1.3.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=da-DK">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=da-DK#d4">← Udviklerhåndbog</a><a href="../../index.html?lang=da-DK">Spilvejledning</a></nav>
+<select id="lang" aria-label="Sprog"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" selected>Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Dansk · Maskinoversættelse · <a href="../Dokumentation-Abnahme130.md.html" lang="de">Deutsch</a></small><article><p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/README.md">Tilbage til projektet</a> · <a href="Labor-README.md.html">Test suite</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse130">Måledata og protokoller</a></p>
+<h1>Acceptprøvning af E-POST CHAOS 1.3.0</h1>
+<p>Am 19. December 2026 om Windows x64 med KR Compiler IDE 4.3.2 Jeg tjekkede. Testene blev udført med deres egne mapper og testprofiler. Fire @-@ timers løbet blev udeladt på anmodning.</p>
+<h2>Resultater</h2>
+<table>
+<thead>
+<tr>
+<th>Område</th>
+<th>Resultat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows- spil</td>
+<td>Den KR- Byg og streng C++20- Test med <code>-Wall -Wextra -Werror</code> De var succesfulde. 627 Integrerede test passerede i bygningen og igen efter udpakning.</td>
+</tr>
+<tr>
+<td>Montering af anlægget</td>
+<td>Alle 42 Filer i ZIP @-@ match med den delte mappe. Spillet startede med Windows- System mapper i søgestien. vinduer SDL Og SAPI virkede. Installation, opdatering og afinstallation modtaget deres egne og ændrede filer. Installationen afviste en bevidst beskadiget kopi af musikbanken.</td>
+</tr>
+<tr>
+<td>Profiler og kontrol</td>
+<td>262 positive test med testprofilen 0.9.0. Andre varer 288 test med anvendelse af testdata fra 1.0.0 og 1.2.0. I den gamle korttest, bestod prøven af de reserverede sæder 192 til 299. Den korrigerede opsætning kontrollerer den faktiske serie 0 til 191 og 300 til 363 og attributterne til alle 64 - Genoptager.</td>
+</tr>
+<tr>
+<td><a href="Dokumentation-Studio130.md.html">Campus, Studio og League</a></td>
+<td>914 Test med testdata fra  1.1.0. Herunder en rundvisning af alle 20 værelser, opbevaringsforhold, forskning, direktør, platforme, mod eksport, import, beskadigede sikringer, 24 En sæson af ottere og en sæson 231 Spil.</td>
+</tr>
+<tr>
+<td><a href="Dokumentation-Modi130.md.html">Kampagner og -metoder</a></td>
+<td>902 kriterier 47 målrettede foranstaltninger 514 overfladeprøvninger og 106 skærmoptagelser. Kombinationerne af 64 modes og 56 Arenes blev fundet til 3.584 Sager med 9.699.746 Simulering trin. Prøvebænken tager højde for faste trin, åben træning og fejlbehæftede play @-@ ordrer.</td>
+</tr>
+<tr>
+<td>Spilverden</td>
+<td>56 Arenaer og 250 Begivenhedstyper i 14.000 kombinationer 7.508.854 Opkald, ingen fejl.</td>
+</tr>
+<tr>
+<td>Kaos med Extras</td>
+<td>225.792 Dueller, alle 2.016 Parter af roller pr. arena i begge siddesekvenser. 112.945 Vins på pladsen 1, 112.667 i kvadratisk form 2, 180 Træk. Median 1.807 Simulering trin. Alle 250 Første hændelser indtraf. En anden simulation gav byte - ligesom CSV filer.</td>
+</tr>
+<tr>
+<td><a href="Dokumentation-Figuren130.md.html">Tal</a></td>
+<td>1.832 Grundlæggende mekanikerprøver, og 2.248, 3.325 og 2.455 Forlængelsesprøvning. 471 positive skifttest. Studieprøven bekræftet 1.600 Forskellige præsentationer og eksisterede 2.524 Test.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/assets/Orchester.json">Musik</a></td>
+<td>55 Optagelser i 21 Instrumentgrupper med individuelt afprøvede PCM @-@ checksummer. Testen blev skabt for alle 100 Titler på forskellige, finite stereo signaler uden digital override. Registreringskvaliteten blev teknisk testet. For det personlige høreindtryk, er jukeboksen tilgængelig.</td>
+</tr>
+<tr>
+<td><a href="Dokumentation-Netzabnahme130.md.html">Netværk og sprog</a></td>
+<td>Serverkerner til Windows og Linux under WSL. Je 746 net billeder, syv store - skala kampvarianter, otte aktive steder og 16 Spektatorer. Den bærbare pakke også bestået værtstilpasning med fire og otte spillere, AI udskiftning, opfølgning - og tilskuertest. Den færdige Windows- Klienter eksisterede Relay- Undersøgelse og modtaget 0, 40, 80 og 150 ms nominel rund tid og ved 80 ms med jitter i hvert tilfælde 240 Fuldstændig TLS- Svar.</td>
+</tr>
+</tbody>
+</table>
+<h2>Balance og grænser</h2>
+<p>Den <a href="Dokumentation-Figuren130.md.html">551.520 Dobbelt og to yderligere kontrolserier</a> Mål AI &amp;apos; s adfærd. Den direkte hovedsammenligning er 3.578 Sejr for Rita, 3.590 til Torsten og 32 Træk. Den uafhængige kontrol over 36.000 Dueller viser ingen statistisk påviselig generel ulempe for Rita. Der er forskelle i opdelingen efter AI @-@ niveau. Torsten Han var i fordel af lærlingen, bestyrelsen og central computer, Rita for praktikanter. Andre tal reagerer også forskelligt på vanskelighederne. Alex opnået 41,36 % af praktikanter og 65,61 % på legende.</p>
+<p>Netværkstestene har benyttet separate lokale processer, kunstige forsinkelser og testsignaler. Resultaterne tillader ikke nogen erklæring om specifikke internetforbindelser eller talekvalitet af forskellige fysiske headset. Instruktionerne blev givet den 156 Sider oprettes og kontrolleres af afleverede prøver.</p>
+<h2>Ur med VSync</h2>
+<p>Hver kørsel skal indeholde  780 billeder uden stemmebelastning 780 med stemmelast og 600 i spil igen. VSyncName 1 Han forblev aktiv indtil det sidste billede. Aktiv tid omfatter simulering, tegning og præsentation opkald. Den komplette afstand indeholder yderligere input og venter på det planlagte tidspunkt.</p>
+<table>
+<thead>
+<tr>
+<th>Måleværdi</th>
+<th style="text-align:right">Runway 1</th>
+<th style="text-align:right">Runway 2</th>
+<th style="text-align:right">Runway 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aktiv tid, median i ms</td>
+<td style="text-align:right">8,960</td>
+<td style="text-align:right">8,956</td>
+<td style="text-align:right">8,963</td>
+</tr>
+<tr>
+<td>Aktivt tidspunkt P99 hos ms</td>
+<td style="text-align:right">9,450</td>
+<td style="text-align:right">9,540</td>
+<td style="text-align:right">9,499</td>
+</tr>
+<tr>
+<td>Aktiv tid, maksimum i ms</td>
+<td style="text-align:right">24,474</td>
+<td style="text-align:right">30,360</td>
+<td style="text-align:right">22,102</td>
+</tr>
+<tr>
+<td>Aktivt tidsskift 16,67 ms, billeder</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Billedafstand, median i ms</td>
+<td style="text-align:right">16,667</td>
+<td style="text-align:right">16,666</td>
+<td style="text-align:right">16,667</td>
+</tr>
+<tr>
+<td>Billedafstand P99 hos ms</td>
+<td style="text-align:right">17,104</td>
+<td style="text-align:right">17,132</td>
+<td style="text-align:right">17,152</td>
+</tr>
+<tr>
+<td>Billedafstand, maksimum i ms</td>
+<td style="text-align:right">32,342</td>
+<td style="text-align:right">38,038</td>
+<td style="text-align:right">29,959</td>
+</tr>
+<tr>
+<td>Præsentation opkald per sekund</td>
+<td style="text-align:right">59,972</td>
+<td style="text-align:right">59,932</td>
+<td style="text-align:right">59,978</td>
+</tr>
+</tbody>
+</table>
+<p>In 7 af 6.480 Billeder tog aktiv behandling mere end én 60- Hz @-@ periode. Den P99- Værdierne for aktiv forarbejdning forblev under 16,67 ms. De fulde billedafstande var tæt på medianen i medianen 16,67 MS og IM 99. - over det. Kontinuerlig maksimum 16,67 MS er ikke optaget.</p>
+<h2>Gennemførelse</h2>
+<p>Eksamensundersøgelserne blev gennemført i særskilte grupper. Efter en app opdatering, blev afbrudt bygninger genstartet og mangler eller ufuldstændige simulationsblokke blev beregnet. Evalueringen har kontrolleret de fuldstændige ordrelister. De to overfladeprøver til drift og studie blev udført uden compiler optimering. Spillet blev leveret med KR- Værktøjskæde nybygget. De første to billedmålinger overlappede delvist med andre lokale undersøgelser. Den tredje måling blev foretaget efter pakningstjekket.</p>
+<p>Den <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse130/SHA256SUMS.txt">Kontrolsummer</a> henvise til den faktisk kontrollerede ZIP og PDF @-@ fil. Spilsimulationen af den udpakkede pakke og den vinduesløse reference genererede samme udløbssfil.</p>
+</article>
+<a href="../../developer.html?lang=da-DK#d4">← Udviklerhåndbog</a></main></body></html>

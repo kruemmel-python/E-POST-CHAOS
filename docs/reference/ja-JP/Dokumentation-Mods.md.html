@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja-JP" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>独自のレイヤー E-POST CHAOS 1.3.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ja-JP">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ja-JP#d4">← 開発者ガイド</a><a href="../../index.html?lang=ja-JP">ゲームガイド</a></nav>
+<select id="lang" aria-label="言語"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" selected>日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>日本語 · 機械翻訳 · <a href="../Dokumentation-Mods.md.html" lang="de">Deutsch</a></small><article><h1>独自のレイヤー E-POST CHAOS 1.3.0</h1>
+<p>営業部 <strong>会社の商品管理</strong>. とりあえず <strong>Enter</strong> 選択したキャンペーンを再生します。 とりあえず <strong>F6</strong> コンピュータは、あらゆる場所で戦う。 勝ると、 Enter 次の章に。 敗北の場合、ラウンドを繰り返す。 常に発表を続けなければならない。 <strong>Esc</strong> と後方 <strong>Q</strong> リストに戻る ブレイクから.</p>
+<h2>独自のパッケージを作成する</h2>
+<ol>
+<li>コピー <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Mods/Nachtschalter.epmod">Nachtschalter.epmod</a> ゲームフォルダから。 mod フォルダーは EXE の横または内部の横にある <code>%APPDATA%\KR\EPostChaos\Mods</code>.</li>
+<li>テキストエディタでコピーを開く KR Compiler IDE. タイトル、著者の名前、および目的値を変更します。 貯蔵として UTF-8 終了時にBOMなしで <code>.epmod</code>. コンパイルステップは省略されます。</li>
+<li>管理の圧力 <strong>Tab</strong>. 無効なパッケージは「拒否」番号に表示されます。 初めての試みでは、最後のラウンドを最後まで変更するだけで、 <code>RUNDE 0 5 1 2 &quot;Rita räumt den Serverraum auf!&quot;</code>.</li>
+</ol>
+<h2>構造と価値観</h2>
+<p>セクションの順番は固定されます。 スペースとラインは、情報を分離します。 テキストの周りのダブルクォートを使うだけです。 すべての名前と対話は、最大で 40 UTF-8-Bytes、最も文字名 20. 紋章はそれぞれ2つのバイトが必要です。</p>
+<table>
+<thead>
+<tr>
+<th>セクション1</th>
+<th>左から右へ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EPC_MOD_1</code></td>
+<td>タイトル、著者。 組み合わせはクリアでなければなりません。</td>
+</tr>
+<tr>
+<td><code>FIGUR</code></td>
+<td>基本図 0–47, 呼称, 衣装 0–12 ツールとツール 0–48. ゼロは標準ツールを保持します。 基本キャラクターと対戦相手がギャラリーの順番に続いています。 Klaus とりあえず 0.</td>
+</tr>
+<tr>
+<td><code>ARENA</code></td>
+<td>ワークショップの背景幕 0–22, 動き 0–3, ストラップ 0–3. 続いて、X の位置、幅、高さの 3 つのプラットフォームが続きます。</td>
+</tr>
+<tr>
+<td><code>CHAOS</code></td>
+<td>イベント情報 0–149 サンドボックス、間隔の順 6–60 第二・発表</td>
+</tr>
+<tr>
+<td><code>PAKET</code></td>
+<td>オブジェクト 0–9 マニュアルおよび独自の碑文の順序で。 途中でイベント時に配信されます。</td>
+</tr>
+<tr>
+<td><code>MUSIK</code></td>
+<td>スタッフ 72–172 BPM と 8 個のハーフトーン値 0 に へ へ へ 36. ゼロはメロディーを一時停止します。</td>
+</tr>
+<tr>
+<td><code>RUNDE</code></td>
+<td>モードモードモード 0–3 作業、一時的な契約、シフトのデュルまたは郵便料金のハント、対戦相手のため 0–47, 、重力 0–2, 生活 1–5 対話。 ワンツー 24 ライン。</td>
+</tr>
+<tr>
+<td><code>ENDE</code></td>
+<td>財務諸表は、詳細を記載せずに作成します。</td>
+</tr>
+</tbody>
+</table>
+<p>プラットフォームは 120–360 ピクセル幅 Xは 135–1050 ピクセル、最も右端 1160. 高さは 205–462 ピクセルはトップから。 垂直隣接プラットフォームは、より少ない場所で配置することができます 62 ピクセルは、距離を重ねません。 各セクションは、ジャンプのチェーン上に地面から最大で配置されます。 226 ピクセルの高さの相違およびよりより少し 130 水平ギャップのピクセル。</p>
+<h2>制限事項</h2>
+<p>管理は、最大読み込まれます 32 それぞれに最大でパッケージ 8192 バイト。 定義は、戦闘、オブジェクト、エフェクトの組み込みルールを組み合わせます。 パッケージには実行可能なコマンドと外部ファイルが含まれていません。 ローカルゲームのみに応募します。 IDカード、AI学習、スタンプ、オンライン競技は、これとは別々に残ります。</p>
+<h2>フォーマット 2 チャオススタジオ</h2>
+<p>とりあえず <a href="Dokumentation-Studio120.md.html">グラフィカルエディタ</a> 輸出入 <code>EPC_MOD_2</code>. 最初に読みやすい形式バージョンです。 フォーマット 2 衣装の許可 0–19, 風景 0–34 と、さらに値が丸まる 4 訪問の途中で MUSICの後には、スタジオが次のラインでフォローします。 16 整数フィールド。</p>
+<table>
+<thead>
+<tr>
+<th>フィールドグループ</th>
+<th>注文と境界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>シーン</td>
+<td>天気のよい 0–3, 照明 0–2, 、箱 0–1, 、車 0–2, 、相手のプロフィール 0–3</td>
+</tr>
+<tr>
+<td>フィグ</td>
+<td>ヘッドヘッド 0–4, 、毛色 0–6, バート 0–3, ボディ 0–3, 皮膚 0–6, メガネ 0–3</td>
+</tr>
+<tr>
+<td>ビーキャビアー</td>
+<td>専門分野 0–3, 決勝 0–1, パッシブ −1 スタンダード、または 0–47, チェアー 0–4, シエゲストン 0–3</td>
+</tr>
+</tbody>
+</table>
+<p>対話後、各ラウンドは4つの数字が受けられます。 優勝と敗北の第2章は、勝利の章番号です。 ゼロは通常の動作を使用します。 正当な値が1つからカウントされ、その時点から後へしかポイントを付けることができない。 第3位は、勝敗、勝敗、勝ち勝敗、勝負を1分以内に5回(ドイツ)で選択します。0–3). 4 番目の数字は、導入を選択 ()0–3).</p>
+<h2>コンテンツ 3</h2>
+<p>とりあえず <a href="Dokumentation-Studio130.md.html">ステージ管理</a> マーカーで保存 <code>EPC_MOD_3</code>. 役割と相手が到達する 63, ツールまで 64, 衣装まで 24, 風景まで 49 イベントまで 249. スタジオとチャプターの間 <code>REGIE 130 Persönlichkeit Anzahl</code>. 130 オブジェクトルールの必須バージョンを記述します。 性格は・・・1 自動のためか 0 に へ へ へ 9. それから まで続く 29 ライン <code>TEIL Typ X Y Breite Gruppe</code>.</p>
+<p>注文で 0 に へ へ へ 11 プラットホーム、エレベーター、ドア、トラック、水、ラバ、ライト、ガラス カルレット、制動機、スイッチ、相手および上司は利用できます。 Xは 115 とりあえず 1100, Y 間 161 とりあえず 533, のの間の幅 42 とりあえず 326. 正しいエッジは、次のことができます。 1165 超過しない。 4つのグループ 0 に へ へ へ 3 スイッチとドアを接続します。 座標、ダブルスタートポイント、不適切なオブジェクトバージョン、および無効なブランチを重複してインポートを防ぎます。 エクスポートは、以前のファイルのコピーを交換して作成する前に検証します。</p>
+</article>
+<a href="../../developer.html?lang=ja-JP#d4">← 開発者ガイド</a></main></body></html>

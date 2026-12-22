@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-PT" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>i18Token em E-POST CHAOS · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=pt-PT">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=pt-PT#d4">← Guia de desenvolvimento</a><a href="../../index.html?lang=pt-PT">Manual do jogo</a></nav>
+<select id="lang" aria-label="Idioma"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" selected>Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Português (Portugal) · Tradução automática · <a href="../Lokalisierung-README.md.html" lang="de">Deutsch</a></small><article><h1>i18Token em E-POST CHAOS</h1>
+<h2>Origem</h2>
+<p>A pasta i18Token contém o núcleo C++ do projeto i18Token Principal motor do desenvolvedor. O fornecido <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Lokalisierung/i18Token/LICENSE">Ficheiro de licença</a> é o GNU AGPL v3. O crachá README original é chamado MIT. Esta integração assume o texto de licença fornecido inalterado. A clarificação de uma possível libertação separada é da responsabilidade do titular do direito.</p>
+<p>Am 20.12.2026 neste exemplar o acesso ao catálogo activo C++20-Atomics comutou, leu consultas para o exame suplementado, índices de placeholder e a profundidade de recursão do exame limitado, e as sequências de escape suplementadas para por cento e espaços. Os arquivos de origem do motor original permanecem separados.</p>
+<h2>Tempo de execução</h2>
+<p>É sim KR- Alinhar o projecto core.hpp Uma vez na unidade de tradução. O cabeçalho inclui a implementação do motor. Uma DLL de motor adicional não é necessária para isso.</p>
+<p>A carga de carga: epci18n UTF-8-Catálogos do diretório especificado. Verifica sintaxe, teclas duplas, UTF-8, referências, ciclos e identificadores de línguas existentes. Uma alteração falhada irá obter a visão ativa anteriormente. Um catálogo escolhido expressamente inválido ou ausente fornece false. O alemão trabalha diretamente através dos textos de origem se o arquivo de catálogo estiver faltando.</p>
+<p>No caso de entradas em falta individuais, primeiro o português de Portugal aplica-se ao Brasil e depois o inglês britânico. Outras línguas não alemãs usam o inglês britânico como reserva. Um cabeçalho de catálogo opcional @meta fallback=xx-XX pode alterar a ordem. Se não houver tradução, a pesquisa usa o texto fonte alemão. A função lookupToken espera um ID e devolve uma string vazia se o ID for desconhecido.</p>
+<p>A cadeia alemã determina o 16- ID hexadecimal de dígitos por meio de FNV-1a 64 sobre a imutável UTF-8- Bytes. A capitalização e o espaço vazio também são relevantes. O formato do catálogo permite etiquetas opcionais entre parênteses após o ID. Exemplo da tecla de saída hello</p>
+<pre><code class="language-text">@meta locale=fr-FR
+a430d84680aabd0b: Bonjour
+</code></pre>
+<p>Positivos %0, %1 etc. podem alterar a ordem deles. Nomes passados de jogadores e outros argumentos são literais. Um sinal de dupla percentagem dá um sinal de percentagem. Um @ duplo é igual a um @ único. A ortografia \s recebe espaços nas bordas. Uma contra-ataque duplo dá uma única contra-atacada. As variantes {zero}, {um}, {dois}, {pouco}, {muito} e {outro} estão disponíveis para plurales inteiros.</p>
+<h2>Ensaio</h2>
+<p>No esforço do projecto com o C++20-Toolchain of the KR Compiler IDE executar.</p>
+<pre><code class="language-powershell">g++ -std=c++20 -Wall -Wextra -Werror Lokalisierung/test.cpp -o TestI18n.exe
+./TestI18n.exe
+g++ -std=c++20 -Wall -Wextra -Werror Lokalisierung/qa.cpp -o Katalogtest.exe
+./Katalogtest.exe Sprachen &gt; Kataloge.csv 2&gt; Katalogfehler.txt
+</code></pre>
+<p>O teste de motor isolado gera seus próprios arquivos de amostra no diretório temporário. A QA, por outro lado, verifica o real 20 Catálogos antes de cada resolução de substituição contra de-DE. Relata IDs ausentes e inesperados, valores vazios, caracteres danificados e espaços defeituosos. As mesmas strings são contadas separadamente, pois nomes e alguns termos podem ser os mesmos entre idiomas. Valor de retorno 0 significa que o ensaio estrutural foi aprovado. A integralidade do catálogo de origem alemão, a qualidade linguística e as larguras visíveis do texto requerem exames adicionais.</p>
+</article>
+<a href="../../developer.html?lang=pt-PT#d4">← Guia de desenvolvimento</a></main></body></html>

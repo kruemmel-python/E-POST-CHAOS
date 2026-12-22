@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="it-IT" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 0.9.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=it-IT">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=it-IT#d4">← Guida allo sviluppo</a><a href="../../index.html?lang=it-IT">Manuale di gioco</a></nav>
+<select id="lang" aria-label="Lingua"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" selected>Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Italiano · Traduzione automatica · <a href="../Dokumentation-Neuerungen.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 0.9.0</h1>
+<ul>
+<li><strong>Primo giorno di lavoro</strong> porta in otto stazioni al primo duello auto-won.</li>
+<li><strong>File del personale</strong> portare tre ordini e extra cosmetici per tutte le undici figure.</li>
+<li><strong>Promulgazioni</strong> Reagisci allo stress, alla resistenza, ai guasti e al vincitore. I sottotitoli lavorano indipendentemente dal Windows- Voci.</li>
+<li><strong>Contabilità a turni</strong> Mostra sei premi misurabili. Gli allineamenti rimangono visibili.</li>
+<li><strong>Suono e presentazione</strong> offrono motivi figurativi, movimenti di vittoria e una fase finale della musica. Nel menu di effetto, movimento e tono possono essere regolati.</li>
+<li><strong>Consiglio dei lavori</strong> Lascia che le persone uscenti applaudano e votino sulla prossima fase.</li>
+<li>Il laboratorio esamina tutti 55 Abbinamenti e separazioni dei valori del modello da Windows-Misure. L&#x27;adattamento riguarda due attacchi speciali.</li>
+<li><strong>Correzione del saldo</strong> · Ritas Wischsalto raggiunto 118 invece 105 Pixel e butta via avversari più forzatamente. Torsten&#x27;s Key Vortex Reached 105 invece 118 Pixel e continua a causare 19 Punti di stress. Rita Causato 16. L&#x27;AI e l&#x27;arco disegnato utilizzano i nuovi range. Il cambiamento è contro tutti gli avversari.</li>
+</ul>
+<p>Il file cambia quando viene salvato per la prima volta EPOST_BOOK_3. Se si desidera tornare a una versione precedente, assicura la cartella del profilo in anticipo. Protocollo online si applica 7.</p>
+<h1>Modifiche 0.8.2</h1>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/README.md">Pagina iniziale</a> · <a href="Dokumentation-Mehrspieler.md.html">Rete di rete</a> · <a href="Dokumentation-Entwicklung.md.html">Costruisci e prova</a></p>
+<h2>Voci e VSync</h2>
+<p>In caso di 60 Hz, il gioco legge gli input più vicini al prossimo cambiamento di immagine. Le immagini più lunghe hanno più tempo per disegnare. Dopo un cambio di monitor, il gioco controlla nuovamente la frequenza. La simulazione mantiene la sua 60 Passo al secondo.</p>
+<h2>Gilet ad alta visibilità</h2>
+<p>Il gilet protegge anche dopo la prima partenza finale in un giro di quattro 210 - A lungo. Il periodo di protezione più breve 48 I passi sono solo per il rientro. Un gilet che viene preso in conserverà il suo pieno effetto.</p>
+<h2>Modifiche da 0.8.1</h2>
+<h3>Tempi di attesa più brevi</h3>
+<p>Al lavoro con quattro partecipanti, continua più velocemente dopo la prima partenza finale. Dopo un altro autunno, la figura colpita aspetta al massimo 30 passi di simulazione e ha al ritorno a 48 - Fasi di protezione. In altre modalità e con meno di quattro partecipanti, i tempi precedenti sono conservati.</p>
+<p>Le parti in movimento dello sfondo in Server Night, Caricamento Ramp e Direzione sono riutilizzate. I caratteri di gioco, l&#x27;illuminazione di server, piattaforme ed effetti sono ulteriormente calcolati per immagine.</p>
+<h2>Quattro eventi di lancio possibili</h2>
+<p>Anche la sera può essere la prima sorpresa. La stessa sorpresa non arriva mai due volte di fila. L&#x27;avvertimento e l&#x27;opzione di spegnere sono mantenuti.</p>
+<p>La sedia da ufficio meccanica utilizza più della fase, inizia prima con la preparazione di attacco e rimane protetta dopo un colpo dieci passaggi invece di sette. Gli attacchi marcati continueranno a permettervi 72 I passi da reagire, nella seconda fase 54.</p>
+<h2>Il primo strato</h2>
+<p>Enter Inizia come al solito Klaus Risultato Torsten. Due salti sono possibili sulle piattaforme superiori. Dopo il secondo salto, Special salva accanto al palco, anche con finale completo. Tenere il blocco per allontanare uno sciopero. Con il blocco e l&#x27;attacco, si getta un avversario vicino dietro di te. Durante la pausa è possibile controllare l&#x27;occupazione corrente.</p>
+<h2>Caratteri e Finali</h2>
+<p>La fase di partenza del normale ictus richiede tre passaggi. Gamma, recupero e riscotto distinguono i ruoli. Ogni finale avverte 18 Simulazione passi a lungo, la figura è poi vulnerabile di nuovo. Il nome appare all&#x27;inizio e l&#x27;antidoto in basso. Un guasto consuma la carica.</p>
+<table>
+<thead>
+<tr>
+<th>FIG</th>
+<th>Intervallo di corsa / recupero in passi</th>
+<th>Finale e impegno</th>
+<th>Rischio e antidoti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Klaus</td>
+<td>89 Px/px 22</td>
+<td>Lo tsunami del caffè si muove direttamente attraverso il gruppo.</td>
+<td>Una direzione, quindi salta sopra.</td>
+</tr>
+<tr>
+<td>Torsten</td>
+<td>82 Px/px 26</td>
+<td>Riabilita i nemici in un&#x27;ampia gamma.</td>
+<td>Aspetta fuori dalle vertebre.</td>
+</tr>
+<tr>
+<td>Kerstin</td>
+<td>97 Px/px 21</td>
+<td>Spedizione Express invia due lettere a diverse altezze.</td>
+<td>Il percorso di ritorno è fisso. Entrambi i sentieri bloccano.</td>
+</tr>
+<tr>
+<td>Stefan</td>
+<td>98 Px/px 23</td>
+<td>Il lavoro di sabato si diffonde dal punto di partenza.</td>
+<td>Il bordo esterno arriva più tardi. Rotolarsi o saltare in alto.</td>
+</tr>
+<tr>
+<td>Ingo</td>
+<td>101 Px/px 20</td>
+<td>Errore di sistema invia entrambi i segnali di interferenza dei lati contro lo speciale.</td>
+<td>Salta sopra il raggio basso.</td>
+</tr>
+<tr>
+<td>Rita</td>
+<td>96 Px/px 22</td>
+<td>La pulizia di base aumenta con una flip-through piattaforme.</td>
+<td>L&#x27;atterraggio e&#x27; aperto. - Evasiva laterale.</td>
+</tr>
+<tr>
+<td>Lutz</td>
+<td>85 Px/px 25</td>
+<td>La valanga di pallet scende a cinque pacchetti dall&#x27;altezza.</td>
+<td>Le file hanno lacune. - In piedi tra due tracce.</td>
+</tr>
+<tr>
+<td>Birgit</td>
+<td>99 Px/px 21</td>
+<td>Tutte le risposte sparano due lettere veloci espressi in direzioni opposte.</td>
+<td>Entrambi rimangono allo stesso livello. Saltare.</td>
+</tr>
+<tr>
+<td>Dieter</td>
+<td>89 Px/px 23</td>
+<td>La pressione senza fine ha tirato fuori cinque proiettili davanti a lui.</td>
+<td>Solo una linea di vista. Bloccare o rotolare dietro di lui.</td>
+</tr>
+<tr>
+<td>Alex</td>
+<td>92 Px/px 19</td>
+<td>Se non lo muovevo in avanti e innescato un breve colpo al traguardo.</td>
+<td>Lasciare o bloccare l&#x27;area di destinazione.</td>
+</tr>
+<tr>
+<td>Ralf</td>
+<td>87 Px/px 23</td>
+<td>Kernelpanik accelera entrambi i topi. Il percorso di ritorno segue la figura.</td>
+<td>Dopo il primo evitamento anche prestare attenzione al volo di ritorno.</td>
+</tr>
+</tbody>
+</table>
+<p>I campioni automatici in <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/symmetrie.hpp">symmetrie.hpp</a> Controllare per ogni pezzo l&#x27;avvertimento, un attacco vicino e mancato, la fine e il cambio di turno.</p>
+<h2>Regole di lotta</h2>
+<p>Con quattro posti attivi nella sera, contratto di tempo e caccia alla posta, il gioco innesca le posizioni di partenza prima di ogni round. I quattro punti di partenza e i rispettivi punti di ritorno sono mantenuti. Il numero sopra il tuo carattere, dispositivo e ruolo non cambia. Nel duello a turni, le posizioni del team rimangono fissate.</p>
+<ul>
+<li>Tutte le decisioni sono circa lo stesso mondo. Dopo il movimento, i contatti seguono e solo dopo che il danno. Colpi simultanei e getti si incontrano l&#x27;un l&#x27;altro. Un rotolo bypassa il blocco. I ruoli e l&#x27;invulnerabilità rimangono efficaci.</li>
+<li>Molti contatti indipendenti aggiungono stress. Gli impulsi orizzontali sono aggiunti con segno e limitato. Verticalmente, si applica l&#x27;impulso più forte. Se il più alto impulso di diversi attaccanti è condiviso, il credito di knock-out personale viene eliminato. Una toner salva conta una volta per ogni bersaglio. Lettere e topi hanno una nuova possibilità di successo sul ritorno.</li>
+<li>In un marchio o un oggetto, la figura successiva vince. Allo stesso modo, l&#x27;oggetto rimane sdraiato. Un tempo di successo costa alla maggior parte di un marchio. I colpi di boss simultanei vengono aggiunti davanti alla finestra protettiva. Solo una lettera di destinazione può essere completata per passo.</li>
+<li>Una caduta dall&#x27;arena viene valutata prima della dissoluzione dei contatti. I proiettili già licenziati rimangono in gioco. L&#x27;ultimo aggressore valido riceve all&#x27;interno 240 Fase a K. o. Nel contratto temporaneo, conta un punto, l&#x27;incidente costa un punto. Le squadre vincono insieme all&#x27;ultima squadra sopravvissuta. Se gli ultimi avversari falliscono insieme, c&#x27;è un pareggio.</li>
+<li>L&#x27;AI reagisce con intervalli di tempo separati e riproducibili e può caricare regolarmente. Le modifiche alle particelle non influiscono sulle possibilità di gioco. Il primo evento di caos è 11,5 Secondi annunciati e attivati solo due secondi dopo.</li>
+</ul>
+<h2>Workshop, Carriera e Rete</h2>
+<p>F3 Offre cinque posti in vendita con anteprima. I dati 1 a 5 Scegli un posto. L oneri, N rinomina e Enter negozi. La cancellazione con il progetto e la sovrascrittura richiedono la conferma. Sul pad, il pulsante posteriore cambia posto e carichi Y. La fase precedente rimane in vigore 1. I disegni non giocabili devono essere corretti prima di salvare.</p>
+<p>Una vittoria di carriera salva figura, regole, livello di difficoltà e puntata successiva. Impostazione sul riavvio Enter R viene ripetuto e N conferma un riavvio. Nel menu di regola, la linea arena cambia tra tre vite e la sfida opzionale di una vita Stefan. Il capo non ripete un attacco direttamente. Il suo tempo di avvertimento è nella prima fase 72 e almeno nella fase due 54 Passo.</p>
+<p>La connessione diretta utilizza il protocollo 6 Più TLS 1.3. Premere per gli inviti nella camera C, presso l&#x27;ospite F5 con Strg inserire + V, controllare il bersaglio e Enter per confermare. È <a href="Dokumentation-Mehrspieler.md.html">Manuale online</a> descrive il confronto delle impronte digitali indipendente quando è inserito manualmente. Versione 0.7.0 non può unire queste camere.</p>
+</article>
+<a href="../../developer.html?lang=it-IT#d4">← Guida allo sviluppo</a></main></body></html>

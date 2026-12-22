@@ -1,4 +1,11 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Entwicklung · E-POST CHAOS</title><link rel="stylesheet" href="../style.css"><main class="reference"><a href="../developer.html">← E-POST CHAOS · Developer</a><article><p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/README.md">← Zurück zu E-POST CHAOS</a> · <a href="Dokumentation-Mehrspieler.md.html">Mehrspieler und Sprachchat</a></p>
+<!doctype html>
+<html lang="de-DE" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS entwickeln · E-POST CHAOS</title><link rel="stylesheet" href="../style.css">
+<script defer src="../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../index.html?lang=de-DE">E-POST <b>CHAOS</b></a>
+<nav><a href="../developer.html?lang=de-DE#d4">← Entwicklerhandbuch</a><a href="../index.html?lang=de-DE">Spielanleitung</a></nav>
+<select id="lang" aria-label="Sprache"><option value="de-DE" selected>Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Deutsch · Original</small><article><p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/README.md">← Zurück zu E-POST CHAOS</a> · <a href="Dokumentation-Mehrspieler.md.html">Mehrspieler und Sprachchat</a></p>
 <h1>E-POST CHAOS entwickeln</h1>
 <p>Das Projekt kombiniert KR Unified Language, C++20 und Rust. Die KR Compiler IDE erzeugt beim Build die Sprachbrücke. SDL3 übernimmt Darstellung, Eingaben und Audio. Das Zielsystem ist Windows x64.</p>
 <h2>Voraussetzungen</h2>
@@ -309,4 +316,5 @@ try {
 <p>Die Kampfschritte stehen in <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/simulation.hpp">simulation.hpp</a>, die Kontaktauflösung in <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kontakte.hpp">kontakte.hpp</a>, die Markierungen in <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/marken.hpp">marken.hpp</a> und die Profilverwaltung in <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/profil.hpp">profil.hpp</a>. Die <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/tls.cpp">TLS-Anbindung</a> verwendet OpenSSL 3.6.3, das über TLS.ps1 statisch in EPostTLS.dll gelinkt wird. Der Quellstand verwendet keine externen Dienste für die lokale Runde.</p>
 <h2>Hintergrund</h2>
 <p>Als Anregung für Spielmodi, Trainingsaufgaben, Arenabau und Rückblick diente die <a href="https://www.mariowiki.com/Super_Smash_Bros._Brawl">Spielübersicht im Super Mario Wiki</a>. Figuren und Grafiken entstehen im Programmcode. Der <a href="Dokumentation-Studio130.md.html">Sampler</a> spielt Aufnahmen mit dokumentierter CC0-Freigabe.</p>
-</article></main></html>
+</article>
+<a href="../developer.html?lang=de-DE#d4">← Entwicklerhandbuch</a></main></body></html>

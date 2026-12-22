@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru-RU" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KR Virtual Network 2.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ru-RU">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ru-RU#d4">← Руководство разработчика</a><a href="../../index.html?lang=ru-RU">Руководство по игре</a></nav>
+<select id="lang" aria-label="Язык"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" selected>Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Русский · Машинный перевод · <a href="../KRVN-README.md.html" lang="de">Deutsch</a></small><article><h1>KR Virtual Network 2.0</h1>
+<p>KRVN подключает приложения через исходящие соединения к самоуправляемому Broker. Версия 2.0 Дополняет частное приглашение <a href="KRVN-docs-Verzeichnis.md.html">Общественные пространства, короткий код и изменение хоста</a>. Пэр-пиер 1 Это хозяин. Остальные документы действительны в текущем номере. Никто не будет создан Windows сетевой адаптер или маршруты.</p>
+<h2>Строительство самостоятельно</h2>
+<p>При условии, что PowerShell 7, полное Windows-выдача KR 4.3.2 в том числе Rust- и Zig-Toolchain, а также Go 1.27. Испытания проводятся в дополнение к Python 3, OpenSSL и для того Linux Запуск Ubuntu x64. Не будет никакого Go-Скачаны модули третьей стороны.</p>
+<pre><code class="language-powershell">$KR = 'H:/KR-Compiler/release-stage-v4.3.2/KR-Compiler-Windows-x64-v4.3.2'
+./scripts/Build.ps1 -KR $KR -Out H:/KRVN_Work/Windows
+./scripts/Build.ps1 -KR $KR -Out H:/KRVN_Work/Ubuntu -Linux
+python tests/abi.py H:/KRVN_Work/Windows/KRVN.dll
+python tests/smoke.py H:/KRVN_Work/Windows
+go test -count=1 -parallel 4 -timeout 8m ./udp ./transport
+</code></pre>
+<p>Строение создает два отдельных KR-Проекты от брокера и примеры под рабочим каталогом, выбираемые с помощью -Work. Представления main.kr.in Они там находятся как main.kr предоставлено. Так что рекурсивный KR Поиск источника в родительской игре не имеет дополнительных точек входа. The KR-CLI произведенный C++20 с Rust- пограничное тестирование и родные Python- Политика АОТ. Ядро брокера и сетевой клиент являются Go Библиотеки в том же процессе. Windows Для этого необходимо наличие DLL рядом с EXE. Над Linux Файлы .so принадлежат исполняемым файлам. После распаковки, при необходимости, chmod +x KrvnBroker KrvnExample казнить.</p>
+<h2>Быстрый тест</h2>
+<p>Im KRVN- папка с источником Linux <code>sh scripts/Linux.sh /pfad/zum/bin --selftest</code> казнить. Экзамен начинается с реального процесса с местного временного сертификата. Гость и ведущий передают по пути 16 MiB в обоих направлениях. Приглашение передается через анонимные линии. Тест не требует внешних услуг.</p>
+<p>Начинается вручную <code>KrvnExample host broker.example.org:47935 - tcp</code> Хозяин. Он выдает частное приглашение на консолях. Вице-президент <code>KrvnExample guest broker.example.org:47935 - tcp</code> Отправьте приглашение через стандартный вход. Замените имя примера на свое Broker. Вместо этого - возможен якорь доверия PEM. В примере проверяется только тестовый байт и нет независимой идентификации приложения. Обмен приглашениями через надежный канал.</p>
+<ul>
+<li><a href="KRVN-docs-Broker.md.html">Эксплуатация и сертификаты</a></li>
+<li><a href="KRVN-docs-Transport.md.html">Космический протокол и ограничения безопасности</a></li>
+<li><a href="KRVN-docs-UDP.md.html">Прямой UDP- соединения и Relay</a></li>
+<li><a href="KRVN-docs-API.md.html">C-ABI и интеграция</a></li>
+<li><a href="KRVN-docs-Bestand.md.html">Начальная точка первого тестового проекта</a></li>
+</ul>
+<p>Текущее доказательство относится к локальной тестовой среде. Нет заранее установленной государственной услуги и нет гарантии, что сторонние сетевые операторы разрешат соединения.</p>
+</article>
+<a href="../../developer.html?lang=ru-RU#d4">← Руководство разработчика</a></main></body></html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko-KR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>큰 전투 · 전투 및 제어 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ko-KR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ko-KR#d4">← 개발자 안내서</a><a href="../../index.html?lang=ko-KR">게임 가이드</a></nav>
+<select id="lang" aria-label="언어"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" selected>한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>한국어 · 기계 번역 · <a href="../Dokumentation-Grosskampf-Kampf.md.html" lang="de">Deutsch</a></small><article><h1>큰 전투 · 전투 및 제어</h1>
+<h2>의 특징</h2>
+<p>으로 <strong>스튜디오 - 그랜드 배틀</strong> 의정부 <strong>R</strong> 8개의 알려진 규칙들 사이에서. Enter 인간과 함께 시작, F6 8개 봇으로 온라인, 호스트는 R 규칙을 선택합니다. 큰 싸움은 키보드의 일반적인 입력을 사용합니다 1 그리고 첫번째 관제사. 다음 예제는 표준 할당에 의존합니다.</p>
+<ul>
+<li><strong>S / B</strong> ... 최대 42 활동적인 단계 보호는 정상적인 속도에 대응합니다 0,7 초. 차단 된 접촉은 7 개의 더 많은 단위를 소비합니다. 동일한 단계에 있는 다수 안타깝은 방패를 함께 적재합니다. 마지막 보호 단계는 모든 일반 조회를 해제합니다.</li>
+<li>다음 블록이 지속될 것입니다 30 활성 단계, 즉. 정상 속도에서 반 두 번째. 운동은 여전히 가능합니다. 다시 차단을 위해 한 번 릴리스, 심지어 잠금 중. 휴식 전에 블록이 정확히 하나의 장치를 재생하지 않고 각 단계. 따라서 거의 사용되는 방패는 간단히  letting 이동에 의해 즉시 채워질 수 없습니다.</li>
+<li><strong>S + F / B + X</strong> 다음의 범위 상대를 검색, 심지어 활성 블록을 통해. 범위의 범위 65 수평, 54 수직. 팀원과 캐릭터는 히트 보호가 유효하지 않습니다. 류타는 34 단계 cooldown. 성취할 수 없는 목표 없이, 입력은 구획을 남아 있습니다. 지금까지 독립적 인 maneuver는 중단되지 않았습니다.</li>
+<li><strong>G / Y</strong> 의 값 50 에너지. 충분한 에너지 없이, 충격은 즉시 풀어 놓일 때로 방아쇠를 칩니다. 너무 작은 에너지가 있다면 특별한 것은 귀찮게됩니다. 슈퍼 충전 Ralf 개발자 전쟁에서, 그것은 자신의 규칙을 유지.</li>
+<li>각 이름의 밑에 막대기는 에너지를 보여줍니다. 무대에서 밝은 브라켓은 히트 보호와 7 세그먼트 마크 방패를 표시합니다. 단계의 밑에 짐 예비, 회복을 위한 더하기, 7개 단위의 최대의 exclamation 표, 끊는 장벽 또는 전화 방출을 위해 호출입니다. 힌트를 통해, 작은 스트로크는 점프를 나타냅니다. 한 지점은 공격의 읽음을 나타냅니다. 큰 싸움에서, 특별한 구조가 없습니다 또는 Ripostenstatus.</li>
+</ul>
+<h2>기술적인 결정</h2>
+<p>제한 사항 42 이전의 영구 창에 대응합니다. 7개의 추가 단위는 주식의 1개의 여섯에 대응합니다. 차단은 첫번째 unprotected 단계에서, 그 후에 시작합니다 29 블록된 단계는 남아 있습니다. 부하 값과 활성 표시 표시는 분리됩니다. 8열 시뮬레이션은 접촉 해상도의 앞에 모든 장소의 입력을 처리합니다. 히트, 재출발 및 전환 또는 AI 삭제에서 열린 의도.</p>
+<p>로컬 버퍼 길이는 시작시 고정됩니다. 온라인, 권위는 5 가지 활성 단계에 계산합니다. 입력 단계 처리를 한 후, 의도는 n + N을 포함하여 최대 유효하며 대부분의 경우 남아 있습니다. 느린 동작에 입력 해제 없이 활성 단계는 버퍼가 나이가 없습니다. 스트래핑된 입력 단계는 modifiers로 저장됩니다. 새로운 플랜크가 새롭게 등장합니다. 경계 던지기는 동일한 표적과 같은 광경의 선만 사용할 것입니다. 블록, 운동 및 개최 무거운 공격은 추가 버퍼 동작이 아닙니다.</p>
+<p>12 백로그는 버퍼, 지연된 입력 및 파손 상태를 포함하여 전체 배치를 포함합니다. Canonical 수출은 패딩 없이 표적으로 한 분야를 이용합니다. 새로운 네트워크 파트너는 Q0 확인을 통해 확장을 협상합니다. 이미지 전송은 사전 표시된 열쇠 또는 목표하지 않습니다. 의 의 의 의 35 긴 add-on에는 식별자, 디스플레이 형식, 버퍼 길이 및 4 개의 공공 필드가 포함되어 있습니다. 오래된 카운터와 spectators는 기본보기를받습니다. 확대가 없다면 광고는 게임의 새로운 규칙을 약속하지 않습니다. 오래된 이미지는 충격 없이 짐으로 활동적인 방패를 읽고 시작을 읽었습니다. 호스트의 변화는 현지 의도를 훼손합니다. 새로운 손님은 q 및 byte를 사용할 수 있습니다 8 호스트 또는 서버에 열려있는 입력을 삭제합니다.</p>
+<h2>의 모든</h2>
+<p>주문의 밑에 역사적인 입력 자료는 unchanged 남아 있었습니다. 다음 명령은 설정한다 KR-검색 경로에 있는 컴파일러가 앞. 출력 및 임시 파일은 H에 있습니다.</p>
+<pre><code class="language-powershell">$env:TEMP = $env:TMP = 'H:/EPC160/gross'
+g++.exe -std=c++20 -Wall -Wextra -Werror -I. Auftrag/Pruefstand/Fokus.cpp -o H:/EPC160/gross/post.exe
+&amp; H:/EPC160/gross/post.exe
+g++.exe -std=c++20 -Wall -Wextra -Werror -I. Labor/grosskampf.cpp -o H:/EPC160/gross/check.exe
+&amp; H:/EPC160/gross/check.exe
+python -B Online/Serverbau.py --ausgabe H:/EPC160/gross
+python -B Online/Servertest.py --kern H:/EPC160/gross/EPostServer.dll --openssl C:/msys64/mingw64/bin/openssl.exe
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>의 지역</th>
+<th>목표 및 모니터링</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>변화 전후에 초점</td>
+<td>의 전 420 의 의 430 그리고 단계 42 으로 44 값 42, 0, 1. 그런 다음, 요청 42 의 의 430 의 의 42, 0, 0. 표준 전투는 끊기지 않았습니다 90, 멋진 32, 소진 47.</td>
+</tr>
+<tr>
+<td>8개의 지역 장소</td>
+<td>그들 중 8 42 의 의 430. 의 경우 41 그 후, 단계와 반복의 225 의 의 430. 블록의 30, 자물쇠, 운동, 다수 접촉 도중 방출 및 국경에 검사된 명중.</td>
+</tr>
+<tr>
+<td>Labor/grosskampf.cpp</td>
+<td>3.711 모든 8 가지 규칙, 봇 완료, 팀 필터, 동시 던짐, 착륙, 버퍼 제한에 점프를 포함하여 성공적인 개별 테스트 0, 1, 5 의 의 8, abort, 느린 모션, 에너지, 상태 readback 및 적시 입력 순서로 교정의 비교.</td>
+</tr>
+<tr>
+<td>Online/Servertest.py</td>
+<td>Windows-Server 와 100 모드 및 100 은신, 1.163 Net 이미지, 큰 전투의 8 가지 규칙 및 뒤로 계산 성공. TLS- 8명의 선수를 가진 루프백에 시험하고 24 협상 된 확장없이 혼합 작업을 포함하여 Spectators. 이 리뷰에 독립적 인 물리적 PC 또는 하드웨어 컨트롤러 없음.</td>
+</tr>
+<tr>
+<td>의논하기</td>
+<td>통합 시험 test.hpp 의제작품 Grosskampf-Schild.png 의 의 Grosskampf-Bruch.png 그리고 발표 후 canonical state를 비교합니다.</td>
+</tr>
+</tbody>
+</table>
+<p>변경된 경로는 다음과 같습니다 gross.hpp, achtkampf.hpp, meisterschule.hpp, netzliga.hpp, netzrunde.hpp, netz.hpp, spiel.hpp, Online/Serverkern.cpp 의 의 Online/Server.py. 별도의 시험은 다음에서 수행되어야한다 Labor/grosskampf.cpp, Online/Servertest.py 의 의 test.hpp.</p>
+</article>
+<a href="../../developer.html?lang=ko-KR#d4">← 개발자 안내서</a></main></body></html>

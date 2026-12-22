@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="nl-NL" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eigen KRVN-Broker werking · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=nl-NL">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a><a href="../../index.html?lang=nl-NL">Spelhandleiding</a></nav>
+<select id="lang" aria-label="Taal"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" selected>Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Nederlands · Automatische vertaling · <a href="../KRVN-docs-Broker.md.html" lang="de">Deutsch</a></small><article><h1>Eigen KRVN-Broker werking</h1>
+<p>De exploitant heeft zijn eigen, toegankelijke adres en een geldig certificaat met de juiste DNS-Naam of het juiste IP in de Subject Alternatieve Naam. De service werkt in de gebruikerscontext. De KR De toepassing en de netwerkkern behoren in dezelfde map. Geen privésleutel hoort in het programmapakket.</p>
+<h2>Begin</h2>
+<p>Aan Windows zijn <code>KrvnBroker.exe</code> en <code>KrvnBrokerCore.dll</code> Samen. Voor een lokale test met een voorbereid testcertificaat voor 127.0.0.1 en afzonderlijk bekende CA:</p>
+<pre><code class="language-powershell">.\KrvnBroker.exe -listen 127.0.0.1:47935 -cert .\cert.pem -key .\key.pem -limit 8 -ttl 2h
+</code></pre>
+<p>Aan Linux zijn inbegrepen <code>KrvnBroker</code> en <code>libkrvnbroker.so</code> Samen. Dit voorbeeld bindt iedereen IPv4 interfaces. Het vereist een eigen certificaat en een door de exploitant toegestane dienst.</p>
+<pre><code class="language-sh">./KrvnBroker -listen 0.0.0.0:47935 -udp 0.0.0.0:47935 -cert /etc/krvn/fullchain.pem -key /etc/krvn/privkey.pem -limit 32 -ttl 2h
+</code></pre>
+<p>Een succesvolle start meldt de eigenlijk gebonden adressen met READY. Wanneer verbonden met poort 0 Geeft het besturingssysteem een vrije poort. Als makelaar adres in de cliënt, altijd gebruik maken van de specifieke gecertificeerde naam met de toepasselijke TCP- Port. Een wildcard zoals 0.0.0.0 Het is geen uitnodiging. Een nieuwe installatie start niet automatisch een openbare dienst.</p>
+<table>
+<thead>
+<tr>
+<th>Optie</th>
+<th>Effecten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-listen</code></td>
+<td>TCP voor TLS controle en TLS-Relay, standaard:47935</td>
+</tr>
+<tr>
+<td><code>-udp</code></td>
+<td>Standaard is hetzelfde lokale adres en poortnummer. <code>off</code> Uitgeschakeld UDP</td>
+</tr>
+<tr>
+<td><code>-cert</code>, <code>-key</code></td>
+<td>Publieke certificaatketen en bijbehorende private sleutel in afzonderlijke PEM-bestanden</td>
+</tr>
+<tr>
+<td><code>-limit</code></td>
+<td>2 tot 32 Deelnemers, inclusief hosts, kunnen verder worden beperkt door de kamer</td>
+</tr>
+<tr>
+<td><code>-ttl</code></td>
+<td>1 tweede tot 24 Uren van room creation, inclusief actieve games</td>
+</tr>
+</tbody>
+</table>
+<p>TCP en UDP toegankelijk zijn op de locatie van de exploitant, mits beide worden gebruikt. De software maakt geen firewall regels. Voor een andere TCP- Poortnummer ongeveer 443 de exploitant moet een vrij, toegestaan eindpunt verstrekken. De bemiddeling is geen HTTP-dienst. Een gewone webproxy begrijpt de binaire frames niet. Een puur TCP-Mode neemt verdere uitgaande verbindingen van de spelers. Het garandeert niet dat beperkende netwerken het protocol zullen toestaan.</p>
+<h2>Werking en bijwerking</h2>
+<ol>
+<li>Gebruik uw eigen account met certificaatketting en leesrechten in sleutels. Beperk het sleutelbestand tot de operationele context. Verdeel alleen openbaar CA-materiaal om expliciet te configureren testcliënten.</li>
+<li>Controleer afzonderlijk de toegankelijkheid van TCP en UDP door echt onafhankelijke connecties. Alleen activeren Relay voordat zij zich aanspannen of toetreden, indien de andere partij geen kandidaten mag ervaren. Adressen die al zijn onthuld kunnen niet worden teruggenomen.</li>
+<li>Monitor runtime, geheugen en bandbreedte van het proces. De vaste grenzen en het nieuws zijn in <a href="KRVN-docs-Transport.md.html">Transport.md</a>. De stopbericht telt de gemedieerde TCP- Gebruik bytes van beide richtingen zonder externe TLS- en controle bytes.</li>
+<li>Informeer gebruikers vóór onderhoud en wacht op het reguliere einde van het spel indien mogelijk. De voorgronddienst afmaken met Strg+C of lager Linux Met SIGTERM. De kern sluit luisteraars en sessies af, wachtend op de arbeiders. Er is geen aanhoudende staat van ruimte.</li>
+<li>Voor een update, altijd vervangen starter en netwerkkern samen. Lezen van certificaten Broker Bij het begin. Na verlenging, controleer de verificatie van de hostnaam en een volledige test uitnodiging. Voor een terugrol start u de vorige programmaversie samen met de kern ervan. Na elke herstart zijn nieuwe kamers en uitnodigingen vereist.</li>
+</ol>
+<p>De lokale functietest vervangt geen internetveldtest. Publiceer geen logs met toegangsgegevens of volledige uitnodigingen. Het publiek beheren DNS-Opdracht, certificaat term en externe eindpunten zelf.</p>
+</article>
+<a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a></main></body></html>

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en-US" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.1.0 · Local acceptance tests on 19. December 2026 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=en-US">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=en-US#d4">← Developer guide</a><a href="../../index.html?lang=en-US">Game guide</a></nav>
+<select id="lang" aria-label="Language"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" selected>English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>English (US) · Machine translation · <a href="../Dokumentation-Abnahme110.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.1.0 · Local acceptance tests on 19. December 2026</h1>
+<p>The Windows-x64 The version was created with the KR Compiler IDE 4.3.2, C++20, Rust and SDL3. The game build and the UI exams went under Windows. The second native server core ran on Ubuntu 24.04.1 in WSL. The acceptance does not include a four-hour test.</p>
+<h2>Checked files</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.1.0/EPostChaos-1.1.0-Windows-x64.zip">EPostChaos-1.1.0-Windows-x64.zip</a></td>
+<td><code>3334f06f896af2b0da58029cd9038c579b064503db675edaa16aefe51b7bb3ae</code></td>
+</tr>
+<tr>
+<td>EPostChaos.exe AMD64</td>
+<td><code>369ad9c3c4b97a7c45d9bd29963dc77bb78c7310db17f5acb609eaf1884b2c4f</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Spielanleitung.pdf">Spielanleitung.pdf</a> · 73 Sides</td>
+<td><code>ba0c11d5bf8e1d4fb8d5d19823e3802f3bebbd806fb86e5af03f536782b49c50</code></td>
+</tr>
+</tbody>
+</table>
+<p>The ZIP shall contain 28 files and has 18.820.423 Bytes. After unpacking, the included files were matched with the build output. The optional installer ran in a separate destination directory without linking. The portable EXE ran with one on Windows System folder restricted search path. SDL Audio and Windows-Voice output was ready for operation in the window test. The run-off track of the EXE was byte-like with that of the separately built simulation test bench.</p>
+<h2>Play and storage</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Tested scope and result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KR-Build</td>
+<td>422 successful examinations. Re-unpacking 422, plus window start, break, return and regular end.</td>
+</tr>
+<tr>
+<td>Game world</td>
+<td>29 Arenes × 75 events; 1.166.400 Simulation calls, no errors in selection, positions, stress and projectile boundaries.</td>
+</tr>
+<tr>
+<td>Dual matrix</td>
+<td>528 Pairs × 29 Stages × both sequences. 30.624 Duels, ten changing AI levels, no time limit exceeded. The second run yielded a byte-like CSV.</td>
+</tr>
+<tr>
+<td>Game modes</td>
+<td>128 Games of the previous series and 51 Other Games with 490 Test criteria. Additional 290 Plays for ten new modes on all stages. Two UI series with 321 and 221 successful tests.</td>
+</tr>
+<tr>
+<td>Campaign II</td>
+<td>All 15 Chapters and six secret archives with two and four AI places. The mixed group also reached the hidden end.</td>
+</tr>
+<tr>
+<td>Figures</td>
+<td>706 Figure checks, 721 engineering examinations; and 921 Editorial checks. 429 various representations, complete AI league with 528 meetings.</td>
+</tr>
+<tr>
+<td>Central</td>
+<td>133 successful tests with old profile 0.9.0, stages, network images, studio and 25 Jukebox titles.</td>
+</tr>
+<tr>
+<td>Company</td>
+<td>125 checks, including identity and stamp passports, from 1.0.0, maps, real combat run, hit card, simulator, profile change, export, recovery, corrupted data and mods.</td>
+</tr>
+<tr>
+<td>Film Archive</td>
+<td>19 Old Scenes from Version 1.0.0 locally read and transferred to the new format. Cut data and old network packets were rejected.</td>
+</tr>
+</tbody>
+</table>
+<p>The Separate <a href="Dokumentation-Figuren110.md.html">Figure rows</a> Included 94.560 Duels. Rita Winning 2.392 of 4.800 direct encounters, Torsten 2.395, 13 They ended in a tie. The distribution differs by stage. Won by professionals Rita 217 of 480 Contributions, on traineeship 300 of 480. The overall result does not occupy an even balance of each individual combination.</p>
+<p>During the integration, among other things, a double-read mod folder, a reset hit statistic, too short handles and special loads as well as a trap with mistakenly adopted final strength were noticeable. After the corrections, the associated checks were run again. In the statistical test, the 22 hit on the map the 22 Contacts in combat.</p>
+<h2>Measurements with VSync</h2>
+<p>Each run shall contain 780 images without voice load, 780 with a synthetic voice load, and 600 Replay images. Active time includes input, simulation, drawing and waiting time in SDL_RenderPresent. The waiting phase planned before the input is read in additionally flows into the output interval.</p>
+<table>
+<thead>
+<tr>
+<th>Measurement value</th>
+<th style="text-align:right">Developmental process</th>
+<th style="text-align:right">Final stand A</th>
+<th style="text-align:right">Final stand B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Active time, median in ms</td>
+<td style="text-align:right">8,978</td>
+<td style="text-align:right">8,980</td>
+<td style="text-align:right">8,991</td>
+</tr>
+<tr>
+<td>Active time, 99. Percentile in ms</td>
+<td style="text-align:right">12,805</td>
+<td style="text-align:right">10,646</td>
+<td style="text-align:right">9,673</td>
+</tr>
+<tr>
+<td>Active time, maximum in ms</td>
+<td style="text-align:right">29,656</td>
+<td style="text-align:right">60,164</td>
+<td style="text-align:right">40,400</td>
+</tr>
+<tr>
+<td>Active time over 16,67 ms</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>Output distance, median in ms</td>
+<td style="text-align:right">16,666</td>
+<td style="text-align:right">16,667</td>
+<td style="text-align:right">16,668</td>
+</tr>
+<tr>
+<td>output distance, 99. Percentile in ms</td>
+<td style="text-align:right">19,126</td>
+<td style="text-align:right">18,031</td>
+<td style="text-align:right">17,342</td>
+</tr>
+<tr>
+<td>Present returns per second</td>
+<td style="text-align:right">59,94</td>
+<td style="text-align:right">59,82</td>
+<td style="text-align:right">59,84</td>
+</tr>
+</tbody>
+</table>
+<p>The active time remained on 99. percentile in all three runs under 16,67 ms. Individual images crossed the threshold. The test bench measures the return from the presentation call. A guaranteed image time or the latency on the physical screen cannot be derived from this.</p>
+<h2>Network and Voice</h2>
+<p>The five local delay profiles each used 120 Answers without and 120 with synthetic voice load. The isolated test program used TCP 49289, The portable version of the regular port 47931.</p>
+<table>
+<thead>
+<tr>
+<th>Specification</th>
+<th style="text-align:right">P95 without voice load in ms</th>
+<th style="text-align:right">P95 with voice load in ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 ms</td>
+<td style="text-align:right">3,01</td>
+<td style="text-align:right">3,56</td>
+</tr>
+<tr>
+<td>40 ms</td>
+<td style="text-align:right">44,88</td>
+<td style="text-align:right">44,14</td>
+</tr>
+<tr>
+<td>80 ms</td>
+<td style="text-align:right">91,40</td>
+<td style="text-align:right">85,23</td>
+</tr>
+<tr>
+<td>150 ms</td>
+<td style="text-align:right">157,59</td>
+<td style="text-align:right">154,35</td>
+</tr>
+<tr>
+<td>80 ms with fluctuations</td>
+<td style="text-align:right">105,84</td>
+<td style="text-align:right">110,54</td>
+</tr>
+</tbody>
+</table>
+<p>All 1.200 TLS-Answers arrived. The largest queue measured included 423 Byte. No lost language block was counted. It is Relay Delivered additional 240 Answers. The native server cores each existed 341 Network image tests for 29 modes and 29 Arenas. Also checked were room access, group language, audience chat, connection breakdown, AI replacement, new resumption ticket and host change.</p>
+<p>The replacement host opens a new protected lobby. The group restarts the interrupted game there. The voice tests used virtual devices and test signals. Real headsets, room acoustics, Internet routes and public servers were not practically tested. The voluntary version comparison was checked with nine local responses. The English texts were machine-translated and partially editorially revised. In the case of composite texts, German fragments may remain.</p>
+<h2>Repeat</h2>
+<p><a href="Labor-README.md.html">Test suite</a> · <a href="Dokumentation-Entwicklung.md.html">Windows-Build</a> · <a href="Dokumentation-Modi110.md.html">Game modes</a> · <a href="Dokumentation-Figuren110.md.html">Figures and balance</a> · <a href="Dokumentation-Mehrspieler.md.html">Server and Language</a></p>
+</article>
+<a href="../../developer.html?lang=en-US#d4">← Developer guide</a></main></body></html>

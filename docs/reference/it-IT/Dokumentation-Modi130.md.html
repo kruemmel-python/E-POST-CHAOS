@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="it-IT" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.3 · Progetto turno notturno · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=it-IT">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=it-IT#d4">← Guida allo sviluppo</a><a href="../../index.html?lang=it-IT">Manuale di gioco</a></nav>
+<select id="lang" aria-label="Lingua"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" selected>Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Italiano · Traduzione automatica · <a href="../Dokumentation-Modi130.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.3 · Progetto turno notturno</h1>
+<p><strong>Venerdì, 21:59 Orologio.</strong> Ralf Installare un aggiornamento di ricerca sperimentale. Secondo dopo, le porte si bloccano. La macchina del caffè richiede diritti di amministratore.</p>
+<blockquote>
+<p><strong>SYSTEMMELDUNG</strong></p>
+<p>I dipendenti sono stati digitalizzati con successo. Dopo il lavoro è stato disattivato per motivi di efficienza. Grazie per la vostra collaborazione.</p>
+</blockquote>
+<h2>Avviare la Campagna IV</h2>
+<p>Si apre nel menu principale <strong>Lavoro operativo</strong>. Con <strong>Tab</strong>, con <strong>Y</strong> sul gamepad o cliccando sul titolo che si passa tra le quattro storie. Nel piano di turni, questo va anche con <strong>B</strong>. Votazioni <strong>IV · Progetto turno notturno</strong>. Impostare fino a quattro posti per la co-op in anticipo. Persone e computer possono giocare insieme.</p>
+<p>Seleziona sulla scheda capitolo con <strong>Sinistra</strong> e <strong>Giusto</strong> una proposta. <strong>Enter</strong> Inizia la missione. Dopo una vittoria, le elezioni e gli ordini laterali completati con successo rimangono memorizzati. <strong>N</strong> e successivamente <strong>Enter</strong> Inizia la storia scelta da zero. <strong>Esc</strong> Cancella la selezione. Le estremità rilevate rimangono sbloccate durante un riavvio. Con <strong>F</strong> Apri la galleria finale.</p>
+<p>Le carte del capitolo mostrano il dialogo, un&#x27;anteprima animata e il lavoro. I dialoghi appaiono come testo.</p>
+<p><strong>F6</strong> inizia una dimostrazione con i computer. L&#x27;IA può anche prendere decisioni, ripetere i capitoli e giocare alla fine. La dimostrazione porta ad una progressione separata e temporanea. Per i posti occupati esclusivamente con i computer, è sufficiente <strong>Enter</strong>.</p>
+<p><img src="https://github.com/kruemmel-python/E-POST-CHAOS/raw/main/Dokumentation/images/modi130-projekt-nachtschicht.png" alt="Prima carta capitolo con Ralf nell&#x27;ufficio dello sviluppatore e le due decisioni" /></p>
+<h3>Cinque decisioni ricorrenti</h3>
+<p>In ogni blocco di cinque, tutti i cinque argomenti si verificano una volta. L&#x27;effetto si aggiunge durante tutta la storia. L&#x27;elezione attuale funziona già al primo tentativo.</p>
+<table>
+<thead>
+<tr>
+<th>Capitolo per blocco</th>
+<th>Scelta sinistra</th>
+<th>Diritti di scelta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Risparmio di dipendenti riduce regolarmente lo stress di tutti i colleghi attivi.</td>
+<td>Spegnere le macchine aumenta i danni contro i boss.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>La fiducia nella gestione accelera le consegne.</td>
+<td>Il consiglio di lavoro dà la protezione del team all&#x27;inizio delle operazioni.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>L&#x27;IA convince riduce dal terzo voto il numero di alcune conchiglie.</td>
+<td>La ribellione aumenta il danno contro i boss.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Il software di Ralf dà un altro salto dopo l&#x27;atterraggio.</td>
+<td>L&#x27;isolamento dell&#x27;esperimento riduce i disturbi.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>La condivisione dei fusibili riempie l&#x27;esposizione finale all&#x27;inizio.</td>
+<td>La messa a fuoco vuoto riduce la pausa tra due interruttori.</td>
+</tr>
+</tbody>
+</table>
+<p>La quinta decisione ha solo un effetto tattico. Per i dodici finali, i primi quattro temi contano. Sei decisioni sono possibili in ogni argomento.</p>
+<p>&lt;details&gt;
+&lt;summary&gt;Mostra le condizioni di tutte le dodici estremità&lt;/summary&gt;</p>
+<p>Da quattro voti per la direzione, decide. Altrimenti, il consiglio di fabbrica prendera&#x27; il controllo. Da quattro voci software, l&#x27;aggiornamento di Ralf arriva alla finale. Altrimenti resterà isolato. Una ribellione riesce con almeno quattro voti per la ribellione. Un patto di AI richiede almeno quattro voti per la comprensione e quattro per il salvataggio. In tutti gli altri casi, il sistema è spento.</p>
+<table>
+<thead>
+<tr>
+<th>Gestione e ingegneria</th>
+<th>Spegnimento</th>
+<th>Patto dell&#x27;AI</th>
+<th>Ribellione</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gestione, isolato</td>
+<td>Analogue il lunedì</td>
+<td>La prima pausa AI</td>
+<td>La sedia rimane vuota</td>
+</tr>
+<tr>
+<td>Consiglio dei lavori, isolato</td>
+<td>L&#x27;ultimo francobollo</td>
+<td>Contratto di spostamento 2.0</td>
+<td>Pausa per tutti</td>
+</tr>
+<tr>
+<td>Gestione, Aggiornamento</td>
+<td>La società Offline</td>
+<td>Codice sorgente comune</td>
+<td>Un aggiornamento troppo</td>
+</tr>
+<tr>
+<td>Consiglio dei lavori, aggiornamento</td>
+<td>Il diritto di spegnere</td>
+<td>È TATARUS Protocollo</td>
+<td>Dopo il lavoro per sempre</td>
+</tr>
+</tbody>
+</table>
+<p>&lt;/details&gt;</p>
+<h3>Tutti 30 Capitolo 1</h3>
+<p>Premi gli interruttori contrassegnati con i tuoi attacchi. Quando si consegna, prendere la spedizione in mezzo e prendere alternativamente a entrambi i cancelli. Le stelle viola rimangono 30 Secondi raggiungibili. Riempiscono il bar finale. In ogni secondo capitolo di un blocco di tre, viene quindi aperto un archivio segreto. Bloccare sul portale e colpire tre chiavi in dieci secondi per alleviare lo stress e ricaricare l&#x27;energia finale.</p>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Capitolo 1</th>
+<th>Compiti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>21:59 orologio orologio orologio</td>
+<td>Incontra cinque stazioni nell&#x27;ufficio dello sviluppatore.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Solo con i diritti dell&#x27;amministratore</td>
+<td>Manda tre carte d&#x27;identità.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Espresso con sistema</td>
+<td>Saltare sulle onde espresso della macchina da caffè autonoma.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Il piano di carta</td>
+<td>Sei stazioni sull&#x27;asfalto si incontrano.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Sala senza uscita</td>
+<td>Consegna tre fusibili.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>L&#x27;espressione più lunga</td>
+<td>La valanga di carta di PRINTOS 9000 Evitare.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Interruttore vietato</td>
+<td>Sette stazioni alla stazione.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Una volta per lunedì</td>
+<td>Consegnare quattro pacchetti orali.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>La doppia contabilità</td>
+<td>Il leader del cambio digitale raddoppia gli straordinari. Il blocco protegge da stress aggiuntivo.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Tasto di prezzo invece del nome</td>
+<td>Sette stazioni al supermercato.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Non correttamente archiviato</td>
+<td>Portate quattro cartelle al museo.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Ultimo avviso</td>
+<td>Bloccare il file del personale titan. Ogni terzo avvertimento e&#x27; un colpo.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>La colazione a buffet</td>
+<td>Otto serrature aperte in hotel.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Massa negoziata</td>
+<td>Invia quattro richieste di pause.</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Pausa al comando</td>
+<td>Utilizzare la rottura del golem del consiglio di lavoro per evitare. Gli attacchi portano al blocco.</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Strati di galleggiamento</td>
+<td>Otto serrature sul pontone.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Per favore, allacciatevi</td>
+<td>Porta quattro pezzi di ricambio al roller coaster.</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Cartone per cartone</td>
+<td>Sblocca la consegna dal pacchetto colosso prima che si ripara da solo.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Neve artificiale</td>
+<td>Separare nove linee al mercato di Natale.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Cinque buoni motivi</td>
+<td>Cinque argomenti per l&#x27;IA.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Nuovi termini e condizioni</td>
+<td>Chat-Bert Ultra cambia gravità, energia finale o salto di servizio. L&#x27;annuncio indica la regola corrente.</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Il lato oscuro</td>
+<td>Nove stazioni sulla luna.</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Una questione di raffreddamento</td>
+<td>Consegnate cinque celle fredde.</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Piattaforma non trovata</td>
+<td>BUG-404 Omega rimuove il mazzo segnato rosso. Cambia rapidamente per terra sicura.</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Copia di backup di Ralf</td>
+<td>Sblocca 10 blocchi in laboratorio.</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Post dal futuro</td>
+<td>Consegnare cinque parti del programma.</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Un errore nella riga zero</td>
+<td>Il compilatore corrotto sposta piattaforme e trades pugno e speciale.</td>
+</tr>
+<tr>
+<td>28</td>
+<td>Il cuore della materia</td>
+<td>Undici canali di dati nel TATARUS- Apri il nucleo.</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Ultimo avviso</td>
+<td>Collegare sei computer sul tetto.</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Il livello senza fine</td>
+<td>NIGHT HISTORY.EXE richiama i programmi dei nove boss precedenti. Guarda il cambiamento di avvertimento.</td>
+</tr>
+</tbody>
+</table>
+<h2>Il giorno di lavoro normale</h2>
+<p>Lo strato speciale indipendente è sotto il menu principale <strong>Notte</strong>. Ha un proprio punto di partenza fuori dal 64 Regole del gioco. <strong>Enter</strong> Prendi il set dei sedili. <strong>F6</strong> Lascia che l&#x27;IA cominci. Il giorno lavorativo non cambia lo status di capitolo.</p>
+<p>Il primo 18 Il processo verbale di gioco passa al secondo. Um 06:01 Il caffè è vuoto all&#x27;orologio 06:03 La stampante è in sciopero e intorno 06:07 L&#x27;orologio sta pulendo Rita L&#x27;unica uscita. Stefan segnalato 06:12 Orologio straordinario. Um 06:15 Orologio aggiornato Ralf il software. Um 06:16 L&#x27;orologio è offline. Um 06:17 L&#x27;orologio ha spiegato Chat-Bert l&#x27;operazione per il funzionamento senza problemi. Um 06:18 Il primo capo appare.</p>
+<p>Sconfiggi la macchina del caffè e attiva sei stazioni. L&#x27;orologio salta in time-lapse alla sera. Corri alla porta destra con il cartello verde. C&#x27;è un&#x27;attesa Stefan.</p>
+<blockquote>
+<p>“Oh, dove ti vedo adesso.” - Hai cinque minuti?</p>
+</blockquote>
+<p><img src="https://github.com/kruemmel-python/E-POST-CHAOS/raw/main/Dokumentation/images/modi130-arbeitstag.png" alt="Stefan blocca l&#x27;uscita dopo il turno speciale" /></p>
+<h2>20 Altre regole del gioco</h2>
+<p>Apre nel piano di turni <strong>F2</strong>. Tutte le nuove modalità funzionano senza input umani. Le descrizioni usano nomi di azione. Le tue chiavi personali sono sotto <strong>F12</strong>.</p>
+<p><img src="https://github.com/kruemmel-python/E-POST-CHAOS/raw/main/Dokumentation/images/modi130-kuendigungsroyale.png" alt="64 sedie per ufficio allo stesso tempo lottano per un contratto" /></p>
+<table>
+<thead>
+<tr>
+<th>Modalità di modalità</th>
+<th>Principio del gioco e controllo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Il grande viaggio aziendale</td>
+<td>Nella squadra, cinque contatori hanno colpito l&#x27;autobus, sei colleghi segnati raccolgono e consegnano tre bagagli alle porte.</td>
+</tr>
+<tr>
+<td>Terminologia della Royale</td>
+<td>64 Richiedenti allo stesso tempo, un contratto. Steer a sinistra e a destra, salto dà impulso, blocco giù. Un colpo con direzione si estende altre sedie. Fino a quattro posti sono controllabili direttamente.</td>
+</tr>
+<tr>
+<td>Cattura del Caffè</td>
+<td>Raccogli il caffè alla macchina nemica e restituiscilo al tuo colore. I colpi interrompono il trasporto. Quattro tornati vincono.</td>
+</tr>
+<tr>
+<td>Il servizio pacchetto pazzo</td>
+<td>Raccogli il pacchetto nel mezzo e lascialo al cancello che splende. Un colpo sul vettore prende il controllo della consegna. Cinque consegne vincono.</td>
+</tr>
+<tr>
+<td>Impero di ufficio</td>
+<td><strong>Blocco + battito</strong> investe nella spedizione e aumenta le vendite. <strong>Blocco + Caricabatterie</strong> espande la ricerca per colpi più difficili. <strong>Blocco + Speciale</strong> Investire nel personale e ridurre lo stress. Ogni investimento costa tre euro. Un settore in crescita raddoppia il suo contributo al valore. Gli asini possono trasferire soldi.</td>
+</tr>
+<tr>
+<td>L&#x27;ultimo chicco di caffè</td>
+<td>Prendere il fagiolo e totale 60 Tieni i secondi. Un colpo può trasferirli all&#x27;attaccante.</td>
+</tr>
+<tr>
+<td>strato fantasma</td>
+<td>Chiunque se ne vada, controlla uno spirito con sinistra e destra. Sulla macchina dorata, un ictus innesca un attacco di pacchetto. Solo l&#x27;ultimo sopravvissuto può vincere.</td>
+</tr>
+<tr>
+<td>Il grande inventario</td>
+<td>Conta le caselle sopra la tua scheda di stato. <strong>Blocco + battito</strong> E poi sulla mensola destra, lo ordinano. Un errore costa un punto. Sulla mensola rossa, la stessa azione ridistribuisce le scorte degli avversari. Dieci consegne reali vincono.</td>
+</tr>
+<tr>
+<td>Ufficio karting</td>
+<td>Su e giù scegli un posto. A sinistra e a destra, cambia il veicolo. La sedia da ufficio cambia velocemente le viuzze, il carrello elevatore si muove più velocemente e il carrello elevatore viene meglio bloccando. Tre giri con gas a destra, saltare e bloccare per la pista, corsa per la scorciatoia e speciale per gli articoli trovati.</td>
+</tr>
+<tr>
+<td>Il terreno scompare</td>
+<td>Le piastre del pavimento e le piattaforme superiori diventano rosse e si staccano dopo un breve periodo. Cambiare in un&#x27;altra zona fino alla ricrescita.</td>
+</tr>
+<tr>
+<td>Capo contro il Consiglio dei lavori</td>
+<td>Nella scheda di partenza, determinare la linea o il trigger. In caso di 100 % con <strong>Blocco + Speciale</strong> Come capo, blocca gli attacchi speciali degli altri. Il consiglio di lavoro può invece chiamare uno sciopero curativo e fermare brevemente il capo.</td>
+</tr>
+<tr>
+<td>Sviluppatori contro i bug</td>
+<td>Ralf Guidare la squadra attraverso cinque onde di errore. I piccoli programmi attaccano, incendiano e disgregano le vostre azioni speciali.</td>
+</tr>
+<tr>
+<td>Infezione – virus lunedì</td>
+<td>La prima persona infetta è contrassegnata verde. Touch diffonde il virus. Le persone appena infettate ottengono un breve ritardo prima che siano contagiose. Almeno un posto sano deve tenere fuori fino alla scadenza.</td>
+</tr>
+<tr>
+<td>Ufficio golf</td>
+<td>Scegli la direzione sinistra e destra. Tieni il battito e lascialo andare. L&#x27;indicatore d&#x27;oro mostra la potenza. Speciale gioca un putt corto. Tre buchi vincono con il minor numero possibile di colpi. Se c&#x27;è una cravatta, il numero di arrivo precedente conta.</td>
+</tr>
+<tr>
+<td>Il team perfetto</td>
+<td>Due squadre di due giocano con cavi di rete elastici. A grande distanza, i partner si ritirano l&#x27;uno dall&#x27;altro. Nelle vicinanze dei carichi finali. I posti liberi occupano l&#x27;IA.</td>
+</tr>
+<tr>
+<td>Colleghi invisibili</td>
+<td>I passi lasciano brevi impressioni e suoni. Attacco e colpi rivelano la posizione. K. o. Contare positivamente, cade negativamente.</td>
+</tr>
+<tr>
+<td>Il caos delle lentezze</td>
+<td>Ogni colpo che passa lentamente il tempo. Conta K. o. meno cadute.</td>
+</tr>
+<tr>
+<td>Operatori di macchine</td>
+<td>Steer a sinistra e a destra, saltare e bloccare spostare la macchina su e giù. Lo sciopero spara al prossimo avversario. Lo Spezial succhia avversari nel robot di pulizia, ripara il serbatoio o raggi con il robot di carico.</td>
+</tr>
+<tr>
+<td>Il più lungo turno notturno</td>
+<td>Una serie di consegne, controparti e zone di controllo in corso. Ogni quarta porta entra in una camera del capo. Dopo una vittoria, aumenta il loro ritmo, il recupero, la protezione o il conto di vita. In caso di sconfitta, la serie finisce. Le migliori prestazioni rimangono memorizzate.</td>
+</tr>
+<tr>
+<td>La Grande Guerra d&#x27;Impresa</td>
+<td>Seleziona un&#x27;area gratuita sulla mappa. In battaglia, il tempo conta con la sua maggioranza nella zona segnata. Ogni gioco vincente assicura la divisione. Chi controlla cinque delle nove aree prima prende il controllo della società.</td>
+</tr>
+</tbody>
+</table>
+<h2>Torneo e punteggi</h2>
+<p>La coppa dell&#x27;azienda ora offre 4, 8, 16, 32 o 64 I posti. 64 I posti 63 Decisioni. Con <strong>Tab</strong> Passare tra la lista e l&#x27;albero del torneo. La lista mostra otto abbinamenti ciascuno. In caso di 64 L&#x27;albero del torneo mostra due gruppi con ogni 32 Partecipanti e la finale congiunta. Con su e giù si capovolgere attraverso le pagine.</p>
+<p><img src="https://github.com/kruemmel-python/E-POST-CHAOS/raw/main/Dokumentation/images/modi130-pokal64.png" alt="Seconda metà del torneo con posti da 33 a 64" /></p>
+<p>La sequenza di strati rimane per profilo in <code>Schichtfolge100.txt</code>. Il gioco legge i formati 1, 2 e 3 e scrive il formato 4 durante lo stoccaggio. Contiene anche la quarta storia, le sue estremità sbloccate, la progressione dello spazio procedurale e la mappa aziendale. Una sequenza di strati non valida rimane invariata. Prima di tornare a una versione precedente, è consigliata una copia del profilo.</p>
+<h2>Esame locale Windows x64</h2>
+<p>I quattro programmi di prova per 1.3.0 e non si è mai 19. Dicembre 2026 riapplicare la regolazione finale del saldo Rita e Torsten. Il test arretrato viene prelevato dal precedente percorso di sviluppo. I test utilizzano il codice di gioco e KR- Set di utensili. Essi funzionano con directory di output separate e non scrivono cambiamenti permanenti a un profilo del giocatore.</p>
+<h3>3.584 Impostazioni, di cui 1.120 Con nuove regole</h3>
+<p><code>Labor/modi130Matrix.cpp</code> Iniziare ciascuno dei 64 Regole con ciascuno dei 56 possibili selezioni di fase nel piano di spostamento. L&#x27;occupazione ruota tra due, tre e quattro posti AI. I ruoli che 15 I livelli di intelligenza artificiale e le tre impostazioni di gravità cambiano per selezione. Il valore di partenza casuale è <code>2301 + Bühne × 79 + Regel × 173</code>. Ogni combinazione funziona con un cast. Un incrocio completo di tutte le figure e passi non è quindi coperto.</p>
+<ul>
+<li>Il passaggio finale dopo la regolazione del bilanciamento Rita e Torsten Incluso <strong>9.699.746 Procedura di simulazione e nessun errore tecnico</strong>. La posizione, il ruolo, la fase, il proiettile, la condizione e gli esami finali sono stati eseguiti in ogni partita.</li>
+<li>3.363 I passaggi hanno preso il controllo della fase scelta. In 221 I casi erano carriera, campagna, turno notturno continuo o guerra aziendale la scelta sostituita dalla fase prevista nel rispettivo ordine. Le modalità di guida e golf utilizzano i propri parchi giochi.</li>
+<li>3.528 I turni hanno raggiunto il risultato. Il 56 I turni di allenamento aperti sono stati montati su telaio 1.800. Per le competizioni più lunghe, un duello, una stanza o una missione conta qui.</li>
+<li>I contatori di risultato sono stati registrati 3.362 Decisioni con un vincitore, 90 disegnare e 76 Nessun vincitore in modalità di attività. di questi, non erano 56 alla fine regolare del turno perpetuo, cinque al turno di notte zombie, cinque al viaggio di tempo, sette a macchina insurrezione e tre per lo sviluppatore contro gli insetti.</li>
+<li>Il 20 Nuove modalità realizzate da soli 1.088 Decisioni con un vincitore, 29 Disegnare e tre operazioni congiunte fallite. I contatori dei risultati controllano la fatturazione. Da questi numeri, non si possono ricavare possibilità individuali di vittoria delle figure.</li>
+</ul>
+<p>Al primo turno, tutto finito 56 Giochi di golf legati. L&#x27;intelligenza artificiale ha giocato troppo uniformemente. Ora misura la forza di pugno con uno spargimento a seconda del punteggio e della difficoltà. Inoltre, la traiettoria e la tie-scoring sono stati corretti. Nel secondo e ultimo round, i valori di partenza sono stati ottenuti per il Golf in ogni caso 55 Decisioni e un pareggio.</p>
+<h3>Campagne, serie e presentazioni</h3>
+<p><code>Labor/modi130.cpp</code> Nel refugo 902 Test. Due e quattro computer si sono laureati separatamente tutti 80 capitoli regolari e l&#x27;aggiunta della prima storia. Ciascuno dei due gruppi necessari 81 Esperimenti. Il test salva e carica dopo ogni tentativo. Controlla dieci incontri di boss della quarta storia, l&#x27;accessibilità di tutte le dodici estremità basate su 8.192 Modelli di decisione, il trasferimento di un punteggio dalla versione 1.2 e rifiuto di un file danneggiato.</p>
+<p>E si sono riuniti tutti 13 fasi della giornata lavorativa con Stefan, una guerra aziendale alla quinta area, otto sale consecutive tra cui due combattimenti boss e una 64-cup alla quinta area 63. Decisione.</p>
+<p><code>Labor/modi130Aktionen.cpp</code> stock 47 test mirati. Qui, le posizioni definite, gli input o i colpi sono specificati per situazioni individuali. Tra le altre cose, il pacchetto di acquisizione, i proventi di vendita, le macchine fantasma, sabotaggio di inventario, piattaforme fragili tra cui riparazione, contagio, tee e i nove programmi di attacco dell&#x27;ultimo capo campagna sono esaminati. Questi brevi scenari completano i giri regolari.</p>
+<h3>Funzionamento, visualizzazione e trasmissione</h3>
+<p>Il primo test grafico ha mostrato una vista a 64 tazze etichettata troppo densamente. Le due metà possono ora essere lette separatamente. Nella giornata lavorativa, il dialogo rimane visibile anche se un evento di caos occupa la pubblicità principale.</p>
+<p>Nella trasmissione degli ultimi quattro capitoli della campagna, il controllo numerico della rete ha respinto i campi di progresso validi. Questi tre campi bit sono ora letti come due parole ciascuna e controllati sulla base del numero effettivo dei capitoli. Il formato di dati rimane invariato. Il controllo di bordo accetta bit 29 e scarta il bit 30.</p>
+<p>La ripetizione era <code>Labor/modi130UI.cpp</code> <strong>514 Test</strong>. Il test prodotto 106 registrazione schermo con il SDL-Responsabile. Quattro di loro illustrano questa guida. Ha attraversato tutti loro 30 Capitolo con un luogo locale non attivato e tre aiutanti AI. La scelta del dialogo è cambiata in ogni capitolo. Dopo il completamento, il salvataggio e il caricamento seguiti, galleria, la cancellazione del reset e una dimostrazione AI separata. Poi c&#x27;erano le origini di 20 Nuove modalità per F6 e la giornata di lavoro tramite entrambi i percorsi del menu.</p>
+<p>Il test controlla i testi di dialogo e la codifica locale e decodifica degli stati di gioco. Le connessioni sonore, microfono e rete reale richiedono test separati. Non c&#x27;era una corsa di quattro ore.</p>
+<h3>Test di inversione</h3>
+<p>Anche i sei programmi di test più vecchi stavano funzionando 1.3-Progetto di successo. <code>modi100</code> laureato 163 giochi; <code>modi110</code> Altri 121 Giochi con 910 criteri e <code>modi120</code> Testato 539 Criteri. Test di superficie <code>modiUI</code>, <code>modi110UI</code> e <code>modi120UI</code> ciascuno dei seguenti 787, 256 e 493 Test. I programmi coprono in parte le stesse azioni di gioco.</p>
+<h3>Ripetere il test</h3>
+<p>I programmi di prova devono essere utilizzati con KR Compiler IDE prodotti <code>KR_BUILD/kr_cpp.cpp</code>, che è stato costruito Rust Biblioteca e il gioco di corrispondenza KR-Strumenti pronti. Di seguito PowerShell-Esempio di adattare il percorso di installazione all&#x27;ambiente locale. Eseguite nella varietà del progetto. I programmi si svolgono in successione. I registri e le immagini si trovano nella directory di controllo temporanea.</p>
+<pre><code class="language-powershell">$kr = 'H:\KR-Compiler\release-stage-v4.3.2\KR-Compiler-Windows-x64-v4.3.2'
+$out = Join-Path $env:TEMP ('EPost-Modi130-' + [guid]::NewGuid())
+$env:PATH = &quot;$kr\toolchain\bin;$env:PATH&quot;
+foreach ($job in 'modi130', 'modi130Aktionen', 'modi130Matrix', 'modi130UI') {
+    $target = Join-Path $out $job
+    &amp; .\Labor\Kern.ps1 -KR $kr -Out $target -Job $job
+    Push-Location $target
+    try {
+        &amp; &quot;.\$job.exe&quot; 2&gt;&amp;1 | Tee-Object -FilePath 'run.log'
+        if ($LASTEXITCODE -ne 0) { throw &quot;$job fehlgeschlagen&quot; }
+    }
+    finally { Pop-Location }
+}
+</code></pre>
+</article>
+<a href="../../developer.html?lang=it-IT#d4">← Guida allo sviluppo</a></main></body></html>

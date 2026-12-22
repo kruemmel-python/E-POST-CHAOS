@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拥有 KRVN-Broker 操作 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=zh-CN">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a><a href="../../index.html?lang=zh-CN">游戏指南</a></nav>
+<select id="lang" aria-label="语言"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" selected>简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>简体中文 · 机器翻译 · <a href="../KRVN-docs-Broker.md.html" lang="de">Deutsch</a></small><article><h1>拥有 KRVN-Broker 操作</h1>
+<p>操作员需要自己的、可访问的地址和附有适当证明的有效证书 DNS- 主题替代名称中的名称或适当的IP。 该服务在用户背景下工作. 电话 KR 应用程序和网络核心属于同一目录. 程序包中没有私钥属于.</p>
+<h2>开始</h2>
+<p>打开 Windows 已经 <code>KrvnBroker.exe</code> 财务报告和已审计财务报表 <code>KrvnBrokerCore.dll</code> 一起来 当地测试,并附有准备的测试证书,用于 127.0.0.1 和单独熟悉的 CA:</p>
+<pre><code class="language-powershell">.\KrvnBroker.exe -listen 127.0.0.1:47935 -cert .\cert.pem -key .\key.pem -limit 8 -ttl 2h
+</code></pre>
+<p>打开 Linux 包含 <code>KrvnBroker</code> 财务报告和已审计财务报表 <code>libkrvnbroker.so</code> 一起来 这个例子对每个人都有约束力 IPv4 接口。 需要自己的证明和经经营者授权的服务。</p>
+<pre><code class="language-sh">./KrvnBroker -listen 0.0.0.0:47935 -udp 0.0.0.0:47935 -cert /etc/krvn/fullchain.pem -key /etc/krvn/privkey.pem -limit 32 -ttl 2h
+</code></pre>
+<p>成功启动报告实际绑定地址 READY. 连接到端口时 0 指定操作系统为自由端口. 作为客户端的中介地址,始终使用具有适用性的特定认证名称 TCP- 波特 - 波特 - Port. 野生牌,像 0.0.0.0 这不是邀请。 新安装不会自动启动公共服务。</p>
+<table>
+<thead>
+<tr>
+<th>选项</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-listen</code></td>
+<td>TCP 备忘 TLS 控制及控制 TLS-Relay,默认情况下:47935</td>
+</tr>
+<tr>
+<td><code>-udp</code></td>
+<td>标准是同一个本地地址和端口号. <code>off</code> 已停用 UDP</td>
+</tr>
+<tr>
+<td><code>-cert</code>, <code>-key</code></td>
+<td>单独的 PEM 文件的公用证书链和匹配私钥</td>
+</tr>
+<tr>
+<td><code>-limit</code></td>
+<td>2 改为 32 包括东道主在内的与会者可受到会议室的进一步限制</td>
+</tr>
+<tr>
+<td><code>-ttl</code></td>
+<td>1 秒改为 24 房间创建时数,包括活动游戏</td>
+</tr>
+</tbody>
+</table>
+<p>TCP 财务报告和已审计财务报表 UDP 可在操作员所在地使用,但两者必须使用。 该软件不创建防火墙规则. 换个 TCP- 大约是港口号码 443 操作员必须提供自由、允许的终点。 调解不是HTTP服务. 普通的网络代理不理解二进制框架. 纯洁 TCP-模式从玩家那里取出更多连接 它不能保证限制性网络会允许协议.</p>
+<h2>运行和更新</h2>
+<ol>
+<li>使用您自己的账户, 并带有证书链和密钥读取权限 。 将密钥文件限制在操作上下文 。 只分发公开的CA材料,以明确配置测试客户端.</li>
+<li>单独检查访问权限 TCP 财务报告和已审计财务报表 UDP 透过真正独立的连接 仅激活 Relay 如果对方不允许对候选人进行体验,则在创建或加入之前。 已经披露的地址不能收回。</li>
+<li>监视进程的运行时间,内存和带宽. 固定边界和新闻在 <a href="KRVN-docs-Transport.md.html">Transport.md</a>. 停止消息数到已调用 TCP- 使用两个方向的字节,没有外部 TLS- 控制字节</li>
+<li>在维护前通知用户,并尽可能等正常的玩出结束. 完成前景服务 Strg+C 或以下 Linux 和Sigterm(美国著名歌手). 核心关闭听众和会话,等待工人. 空间状况没有持续不变。</li>
+<li>对于更新,总是将启动器和网络核心一起替换. 读取证书 Broker 开始。 续约后,检查主机名验证和全试邀请. 为了回滚,先用它的核心开始前一个程序版本. 每次重启后,需要新房间和邀请。</li>
+</ol>
+<p>本地函数测试不能取代互联网域测试. 不发布有访问数据或完整的邀请的日志 。 管理公众 DNS- 指定,证书术语和外部终点本身。</p>
+</article>
+<a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a></main></body></html>

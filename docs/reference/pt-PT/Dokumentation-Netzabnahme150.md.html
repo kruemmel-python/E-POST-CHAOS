@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-PT" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.5.0 · Rede e linguagem · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=pt-PT">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=pt-PT#d4">← Guia de desenvolvimento</a><a href="../../index.html?lang=pt-PT">Manual do jogo</a></nav>
+<select id="lang" aria-label="Idioma"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" selected>Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Português (Portugal) · Tradução automática · <a href="../Dokumentation-Netzabnahme150.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.5.0 · Rede e linguagem</h1>
+<p>O teste utiliza loopback e perfis temporários. Ele não precisa de serviços públicos. O cliente do jogo e o protocolo de uso do núcleo do servidor nativo 13. Stands de protocolos mais antigos podem ser abertos no Replay Studio. Para um jogo ao vivo, todos os participantes precisam da mesma versão.</p>
+<h2>Medições</h2>
+<ul>
+<li>O teste com o cliente do jogo tem 100 Executar modos em um convidado e duas instâncias de espectador. Todos os oito lugares activos e 24 Os espectadores estavam ocupados quando a máquina foi desconectada. O teste testou o avanço, a tomada do jogo atual por um convidado, a reconexão e a atribuição das posições do campus.</li>
+<li>Nas oito variantes do grande combate, as entradas posteriormente corrigidas resultaram nas mesmas imagens serializadas que as ações introduzidas no tempo para um a doze tiques de atraso. Estes foram 96 Comparações. Outros 108 Comparações testaram saltos, movimentos e escudos na noite de quatro modos, contrato de tempo e duelo de turno. Nos restantes quatro modos, o buffer de entrada permanece ativo. O cálculo de retorno ocorre no servidor ou servidor dedicado. O jogo não faz uma previsão sobre o PC convidado.</li>
+<li>O laboratório também verificou 600 Números de eventos, pacotes de corte e o papel secreto na ronda de espionagem. Convidado e espectador foram dadas cada um a publicidade permitida para o seu assento.</li>
+<li>O teste de áudio comparado com ecocópias deslocadas com 1, 53, 113 e 319 Amostras offset e uma trilha sonora independente. Além disso, o nível crescente de ruído, comportamento do canal e muting dos espectadores foram 24 Verificado.</li>
+<li>O local Windows O reconhecimento de voz detectou todos os seis comandos gerados com o Microsoft Hedda Desktop. A amostra captura a gramática e o caminho do PCM digital para o comando avaliado. A qualidade real do reconhecimento em salas altas e em diferentes microfones permanece aberta.</li>
+<li>No gerenciamento do servidor, os nomes carregados do núcleo nativo, a ligação ao loopback, foram adicionados ao TLS- Junte-se, mudo, desconecte, pare e reinicie verificado. A Relay- teste utilizado 31 ligações paralelas de hóspedes.</li>
+</ul>
+<h2>Repetir</h2>
+<p>In PowerShell com o jogo construído, as bibliotecas de servidores e OpenSSL No caminho de busca, os testes podem ser iniciados individualmente. Porto 47931 deve ser livre para clientes e testes de gestão. O gerenciamento de servidor usa Tk.</p>
+<pre><code class="language-powershell">./Labor/Sprachtest150.ps1
+./Labor/Kern.ps1 -Job netz150
+./tmp/labor/netz150.exe
+./Netztest.ps1 -Exe ./EPostChaos.exe
+python Online/Servertest.py
+python Online/Servertest.py --spiel ./EPostChaos.exe
+python Online/Relaytest.py
+python Online/Verwaltungstest.py
+</code></pre>
+<p>Ligado Linux verificar o núcleo nativo diretamente com Python 3.11 ou mais novo.</p>
+<pre><code class="language-bash">python3 Online/Serverbau.py
+python3 Online/Servertest.py
+python3 Online/Relaytest.py
+</code></pre>
+<p>Para o ensaio de linguagem Labor/sprach150.cpp com a C++20- Compilador da KR-Toolchain, SDL3, ole32, oleaut32 e construiu Uuid. Os seis argumentos são arquivos PCM brutos com um enunciado cada na ordem de “Post ready”, “Post waiting”, “Post lauser”, “Post silence”, “Post mute” e “Post subtitle”. formato S16LE, 16 kHz, um canal.</p>
+<h2>Protecção completa</h2>
+<p>A amostra separada Labor/sicherung150.cpp usa um perfil de teste recém-criado e o real EPostTatarus.dll. O jogo tem duas gerações com cada 100 Os organismos exportados, os ficheiros re- lidos e o serviço reiniciado. Também compararam o arquivo esportivo, a biografia e a cópia feita antes da importação. Um arquivo modificado, marcador de encerramento ausente e acesso a arquivos concorrentes foram rejeitados. Com um arquivo esportivo bloqueado para acessos de escrita, também foi verificado que os dados já lidos do perfil são reiniciados em caso de erro.</p>
+<h2>Âmbito de aplicação</h2>
+<p>Os participantes concomitantes foram processos locais e testam clientes. O teste não abrange as latências da Internet, as configurações de roteador e firewall em redes externas. Não foi realizado um teste de quatro horas.</p>
+</article>
+<a href="../../developer.html?lang=pt-PT#d4">← Guia de desenvolvimento</a></main></body></html>

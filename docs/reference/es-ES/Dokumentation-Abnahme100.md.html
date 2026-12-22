@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es-ES" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.0.0 · Pruebas de aceptación local · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=es-ES">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=es-ES#d4">← Guía de desarrollo</a><a href="../../index.html?lang=es-ES">Manual del juego</a></nav>
+<select id="lang" aria-label="Idioma"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" selected>Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Español · Traducción automática · <a href="../Dokumentation-Abnahme100.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.0.0 · Pruebas de aceptación local</h1>
+<p><strong>19. Diciembre 2026 · Windows x64 · KR Compiler IDE 4.3.2</strong></p>
+<p>El paquete que se examina se denomina <code>EPostChaos-1.0.0-Windows-x64.zip</code> y contiene 17 archivos. La SHA-256-valor de la ZIP es <code>f3a4f50b0415c975a581545065798f076abf469f1c8d85af5e650a9e63a34321</code>. El EXE tiene el tipo de máquina AMD64 y la SHA-256- valor <code>3b905aab533469ba63b870e9d594f082f7d5cdac68dd4c2d37d571411f929291</code>.</p>
+<p>Desempaca el archivo completamente. Comienzo <code>EPostChaos.exe</code> y elegir <strong>Juego rápido → Enter</strong> para la primera ronda. Alternativamente, copia el script contenido <code>Installieren.ps1</code> los archivos bajo el perfil de usuario local y crea un enlace. Para la prueba, el objetivo de instalación fue redirigido y el enlace se omitió. No se utilizó ningún perfil de usuario existente para las pruebas.</p>
+<h2>Pruebas</h2>
+<table>
+<thead>
+<tr>
+<th>Zona</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KR-Ascenso</td>
+<td>Windows-Edificio y estricto C++20-Test con <code>-Wall -Wextra -Werror</code> Contained</td>
+</tr>
+<tr>
+<td>Producto y paquete</td>
+<td>354 Pruebas exitosas en la construcción y las mismas 354 otra vez de la ZIP sin empaquetar. Comience con un camino de búsqueda reducido, menú principal, lucha, descanso, retorno y acabado con éxito. SDL e inicializó SAPI. Todos 17 Archivos byte-like.</td>
+</tr>
+<tr>
+<td>Centro de juegos</td>
+<td>Trazas de laboratorio y juego sin empaquetar de forma independiente se conforman</td>
+</tr>
+<tr>
+<td>Campaña y modos</td>
+<td>118 Juegos completos 195 Pruebas de interfaz. Todos 19 Modos por cada F6, 10 capítulos, Ralf Epilogo, 30 olas y torneos con 4, 8, 16 y 32 Participantes.</td>
+</tr>
+<tr>
+<td>Gráficos</td>
+<td>331 Pruebas de combate; 205 pruebas de cambio; y 421 Comprobaciones editoriales. Todos 168 Presentaciones de las 21 Los roles con ocho variantes cada uno eran diferentes en la comparación de píxel.</td>
+</tr>
+<tr>
+<td>Mundo del juego</td>
+<td>Todos 570 Combinaciones de 19 arenas; y 30 Eventos. 305.612 llamadas de simulación. Entre otras cosas, se examinaron la selección, las posiciones, el estrés y los límites de los proyectiles.</td>
+</tr>
+<tr>
+<td>Funciones y lugares</td>
+<td>7.980 Duels of 210 parejas, ambas órdenes de lugar y 19 Arenas. 7.980 Repeticiones con archivos de resultados byteidenticales incluyendo los valores de prueba de estado. No hay límite de tiempo alcanzado.</td>
+</tr>
+<tr>
+<td>Perfiles y Studio</td>
+<td>82 pruebas incluyendo almacenamiento de imágenes. Importación de uno de los 0.9.0-Programa de búsqueda generado archivo, respaldo, separación de perfiles, importación de arena, datos dañados, 900 Replay images, Ultrabreit in 2560 × 1080 y salida de audio en el flujo virtual para todos los diez títulos.</td>
+</tr>
+<tr>
+<td>Video</td>
+<td>Ocho segundos de AVI sin sonido. Muestra FF reconocida 240 Imágenes con 640 × 360 Pixels. FFmpeg decodificado el flujo completo sin errores.</td>
+</tr>
+<tr>
+<td>Manual</td>
+<td>51 Páginas, navegación interna, nuevas imágenes del juego. La creación no reportó ningún texto desbordamiento.</td>
+</tr>
+</tbody>
+</table>
+<p>Durante la integración, el ratón hace clic en el retrato desplazado de Ralf, la advertencia de TATARUS, la figura puede ser corregida después de una caída en la ruleta de capa y la inicialización de la prueba de la pantalla LAN. Las pruebas asociadas se repitieron.</p>
+<h2>Saldo</h2>
+<p>En un separado <a href="Dokumentation-Figuren100.md.html">Prueba de equilibrio</a> terminado 47.400 Los duelos dentro del límite de tiempo. En el 17.640 Los duelos con todo el equipo fueron las acciones ganadoras por papel entre 42,02 y 56,31 Porcentaje Ralf Ganador exactamente 50 Porcentaje Esta carrera usó las seis arenas clásicas. El escalado de rango extendido posterior se limita a la caja de arena.</p>
+<p>En comparación directa con siete etapas ganadas Rita 1.772 de 3.360 - Lotes; Torsten 1.585. Tres terminaron en una corbata. Las comparaciones más pequeñas a nivel profesional revelaron 114 y 116 Victorias para Rita cada uno de 240 Duels. De las mediciones, ninguna igualdad puede derivarse en ningún nivel o para los jugadores humanos.</p>
+<h2>Salida de imagen en 60 Hz</h2>
+<p>Dos carreras cada una 2.160 Fotos, cuatro figuras, carga de voz y repetición. VSync permaneció activo hasta la última imagen. El tiempo activo comienza después de la fase de espera programada e incluye entrada, simulación, visualización y tiempo de espera en SDL_RenderPresent. El intervalo entre dos retornos también incluye la fase de espera prevista.</p>
+<table>
+<thead>
+<tr>
+<th>Medición</th>
+<th style="text-align:right">Correte 1</th>
+<th style="text-align:right">Correte 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tiempo activo, mediana</td>
+<td style="text-align:right">9,00 ms</td>
+<td style="text-align:right">8,99 ms</td>
+</tr>
+<tr>
+<td>Tiempo activo, 99. Percentil</td>
+<td style="text-align:right">9,64 ms</td>
+<td style="text-align:right">9,37 ms</td>
+</tr>
+<tr>
+<td>Tiempo activo, máximo</td>
+<td style="text-align:right">19,22 ms</td>
+<td style="text-align:right">10,82 ms</td>
+</tr>
+<tr>
+<td>Tiempo activo 16,67 ms</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Distancia de salida, mediana</td>
+<td style="text-align:right">16,66 ms</td>
+<td style="text-align:right">16,66 ms</td>
+</tr>
+<tr>
+<td>distancia de salida, 99. Percentil</td>
+<td style="text-align:right">17,28 ms</td>
+<td style="text-align:right">17,02 ms</td>
+</tr>
+<tr>
+<td>Distancia de salida, máximo</td>
+<td style="text-align:right">26,89 ms</td>
+<td style="text-align:right">18,51 ms</td>
+</tr>
+<tr>
+<td>Regresos por segundo</td>
+<td style="text-align:right">60,003</td>
+<td style="text-align:right">60,015</td>
+</tr>
+</tbody>
+</table>
+<p>Es 99. Percentil de tiempo activo está debajo en ambas carreras 16,67 Sra. Un límite superior continuo 16,67 ms para cada imagen individual no está ocupada.</p>
+<h2>Red</h2>
+<p>Separación Windows Procesos en el mismo PC comprobaron la conexión local, tres invitados, salida de voz sin su propio eco, dos espectadores, todos 19 Modos, visualización LAN por UDP, votación, bloqueo, sustitución de IA y reconexión en el mismo lugar. Acerca de la lanzado por separado Relay Vino 240 Completa TLS- Respuestas.</p>
+<p>Entre los cinco ensayos locales siguientes se incluyeron 120 Respuestas sin y sin 120 con carga de voz sintética. La tabla muestra el tiempo de enviar la entrada a recibir el estado asociado. En los protocolos, no se contó ningún bloque de audio perdido.</p>
+<table>
+<thead>
+<tr>
+<th>Total de vencimientos adicionales</th>
+<th style="text-align:right">Mediano sin idioma</th>
+<th style="text-align:right">Mediano con Lengua</th>
+<th style="text-align:right">95. Percentil con Lengua</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 ms</td>
+<td style="text-align:right">1,54 ms</td>
+<td style="text-align:right">1,43 ms</td>
+<td style="text-align:right">2,93 ms</td>
+</tr>
+<tr>
+<td>40 ms</td>
+<td style="text-align:right">42,96 ms</td>
+<td style="text-align:right">48,23 ms</td>
+<td style="text-align:right">53,78 ms</td>
+</tr>
+<tr>
+<td>80 ms</td>
+<td style="text-align:right">82,90 ms</td>
+<td style="text-align:right">92,54 ms</td>
+<td style="text-align:right">101,49 ms</td>
+</tr>
+<tr>
+<td>150 ms</td>
+<td style="text-align:right">152,98 ms</td>
+<td style="text-align:right">153,41 ms</td>
+<td style="text-align:right">166,14 ms</td>
+</tr>
+<tr>
+<td>80 ms con fluctuaciones</td>
+<td style="text-align:right">95,02 ms</td>
+<td style="text-align:right">100,07 ms</td>
+<td style="text-align:right">114,88 ms</td>
+</tr>
+</tbody>
+</table>
+<h2>Límites y repetición</h2>
+<p>Las pruebas se realizaron con directorios aislados y varias llamadas de prueba separadas. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme100.ps1">Labor/Abnahme100.ps1</a> Recoge los pasos más importantes para las futuras repeticiones. Los dos históricos 13La serie .200 y el decodificador externo son exámenes adicionales de uno a uno. La llamada no fue re-corrida como un todo.</p>
+<p>Se excluyó un examen de cuatro horas. No se probaron los auriculares físicos y los controladores, sensación de juego con grupos humanos, PC separados, Internet público y real 75-, 120- o 144- Monitores de Hz. El botón de actualización abre el GitHub- Liberas en el navegador. El soldado Relay Necesita su propio servidor. No se prestó servicio público.</p>
+</article>
+<a href="../../developer.html?lang=es-ES#d4">← Guía de desarrollo</a></main></body></html>

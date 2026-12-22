@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es-ES" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.5.3 · Informe de prueba para Windows- ¡Liberen! · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=es-ES">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=es-ES#d4">← Guía de desarrollo</a><a href="../../index.html?lang=es-ES">Manual del juego</a></nav>
+<select id="lang" aria-label="Idioma"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" selected>Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Español · Traducción automática · <a href="../Dokumentation-Abnahme153.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.5.3 · Informe de prueba para Windows- ¡Liberen!</h1>
+<p><strong>Total de eliminación OPEN.</strong> El testado Windows- La versión es jugable. Los puntos abiertos que se enumeran a continuación evitan la liberación sin restricciones. La publicación documenta este banco de pruebas. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse153">Medidas y resúmenes</a> están disponibles en el repositorio. Los datos brutos completos y el orden externo permanecen en el paquete general local.</p>
+<h2>Posición inicial y separación de mediciones</h2>
+<p>Fuentes de proyectos en la sede 34e97de4a8b38086603d2d00abc1ed44fca6c756 Diferente desde c291bfb96bc8c2c0a81eb47e4f52e8bc5add7a33 Sólo en el léme. El archivo histórico original no era necesario. Para las simulaciones, las fuentes requeridas provienen del commit. La SHA suministrada256 Los valores y la evaluación histórica se revisaron en una copia separada. El 25.600 Líneas de Archiv140 son datos históricos exclusivamente.</p>
+<p>A indica el original. B contiene sólo Contactos.patch, C sólo Sport.patch, D ambos parches. E es la integración 1.5.3-Core. El 40.000 Se reefectó órdenes idénticas de emparejamiento para cada soporte. Sólo para E fueron la nueva comparación adicionalmente campo, muestras de figuras y batallas de cuatro vías totalmente medido. En este paquete, se hacen referencias F/binE a la última medición nuclear, E/logs en los cursos de organismos separados. FinalK es la muestra nuclear extendida. El último Windows-La revisión complementa el anuncio de observación y los anuncios en inglés. El núcleo de simulación no cambiado se utilizó para el Linux Se usan muestras. Los caminos de la tabla son relativos a los datos de medición.</p>
+<table>
+<thead>
+<tr>
+<th>Conclusiones</th>
+<th>Base de referencia</th>
+<th>Causa</th>
+<th>Corrección</th>
+<th>Necesidades</th>
+<th>Valor final medido</th>
+<th>Archivo documental</th>
+<th>Situación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vuelo de regreso, protección</td>
+<td>20 Error</td>
+<td>Contacto neutral causa limpia, protección por impulso</td>
+<td>kontakte.hpp reajusta por objetivo y reduce antes de la suma</td>
+<td>85/85</td>
+<td>85/85 Linux y Windows, 54 más pruebas de impulso más corbata, bloque, lanzamiento y objetivos separados</td>
+<td>FinalK/logs/sonder.txt, sonderwin.txt, Kontakte153.txt</td>
+<td>BESTANDEN</td>
+</tr>
+<tr>
+<td>Comparación dual</td>
+<td>A/B Histórica 3.100 rastros, 858 Productos</td>
+<td>Protección</td>
+<td>Valor máximo retenido</td>
+<td>D como B</td>
+<td>A/B 3.100 y 858, A/C, B/D y D/E per 0 filas modificadas</td>
+<td>vergleich.txt</td>
+<td>BESTANDEN</td>
+</tr>
+<tr>
+<td>Gráficos</td>
+<td>100 Rollers</td>
+<td>Regreso</td>
+<td>Matriz y comprobación de la figura</td>
+<td>Cobertura obtenida</td>
+<td>1.200 i) ictus de doble orden; 2.400 bloques; 288 muestras de simetría, 100 Ataques y ataques finales 2.168 Criterios</td>
+<td>F/binE/logs/matrix.txt, figuren150.txt</td>
+<td>BESTANDEN</td>
+</tr>
+<tr>
+<td>Tiro</td>
+<td>600 Gana P1</td>
+<td>Ciclo de carga de asiento</td>
+<td>modisport150.hpp toma el control Sport.patch, otros errores de sincronización usan la tecla redonda</td>
+<td>resultados positivos e intercambiables</td>
+<td>276/276/48, 240 Controles de espejo, tres y cuatro lugares, además, permutados</td>
+<td>FinalK/logs/Pruefung.txt, Grenzen.txt</td>
+<td>BESTANDEN</td>
+</tr>
+<tr>
+<td>Manager</td>
+<td>30 Estaciones perfectas</td>
+<td>Lanzar ventaja</td>
+<td>el mismo camino para el juego F6</td>
+<td>3/1/0, 12 Juegos</td>
+<td>360 simulaciones; 3 Copas. Otros 36 Real F6- Jugar con entrenamiento, transferencia, recarga y doble llamada para resultados</td>
+<td>FinalK/logs/Saison.csv, Manager153/run.log</td>
+<td>BESTANDEN</td>
+</tr>
+<tr>
+<td>Derby</td>
+<td>11 Puntos perdidos en 6 Jugar</td>
+<td>Valoración antes del último contacto</td>
+<td>Parte de la modidienstag.hpp in ingles sportsCommit fusionado, después resolveContacts in ingles simulation.hpp</td>
+<td>dos goles más éxitos</td>
+<td>200/200 Correcto, ambos se encuentran. 32 Referencias sin un derby vacío. Semillas 824024 Con posiciones iniciales originales 13 × 2 + 16 = 42</td>
+<td>Derby153.csv, F/binE/logs/derby.txt, FinalK/logs/Sportfeld.csv</td>
+<td>BESTANDEN</td>
+</tr>
+<tr>
+<td>10-fight</td>
+<td>Último paso perdido antes del cambio</td>
+<td>Cambios temprano</td>
+<td>conclusión idempostent por contacto</td>
+<td>10 × 480</td>
+<td>Todo el mundo 12 Empieza. Final y penúltimo objetivo con y sin meta cambio derby sorteo a la victoria</td>
+<td>Grenzen.txt</td>
+<td>BESTANDEN</td>
+</tr>
+<tr>
+<td>Distribución de las zonas de mar</td>
+<td>Corrección de impresión 122/36/42</td>
+<td>Diferentes formas de primera</td>
+<td>objetivos espejo, línea de inicio común, pistas de derby dibujadas</td>
+<td>Comprobación 5 Porcentaje de puntos</td>
+<td>nueva frase 5.200 Juegos, Derby +1,25 porcentaje de puntos 95 Intervalos porcentuales2,45 a +4,95. Otros 12 cada uno 0</td>
+<td>Bilanz.txt, Frisch.csv</td>
+<td>BESTANDEN</td>
+</tr>
+<tr>
+<td>Lunes</td>
+<td>200 Victorias por suspensión</td>
+<td>Diferencia como valoración</td>
+<td>tuesdayEnd Añadir ambos valores brutos, mostrar por separado</td>
+<td>0 Contradicciones</td>
+<td>300 casos; 0 contradicciones, 0 Victorias por suspensión</td>
+<td>FinalK/logs/eigene.txt, Grenzen.txt</td>
+<td>BESTANDEN</td>
+</tr>
+<tr>
+<td>Modos</td>
+<td>397 Diversiones</td>
+<td>Etapa designada</td>
+<td>Recorrido individual, capítulo, espacio y sector</td>
+<td>10.000 Comienzo válido</td>
+<td>23.811.411 - medidas; 397 declarado, 0 errores, 777 Acciones y 394 Criterios de efectos</td>
+<td>Buehnen.csv, F/binE/logs/modi150Matrix.txt</td>
+<td>BESTANDEN</td>
+</tr>
+<tr>
+<td>Objetivos básicos</td>
+<td>80 textos idénticos y la variante de copia</td>
+<td>Múltiples golpes</td>
+<td>81 Tareas vinculadas a tareas especiales, de estrés o previas a la acción</td>
+<td>Triggerability</td>
+<td>juegos positivos y negativos, 687 líneas del protocolo. Ciclo de memoria individual todavía abierto por objetivo</td>
+<td>schicht/run.log, Quellcode/docs/Meister153.tsv</td>
+<td>OFFEN</td>
+</tr>
+<tr>
+<td>Bernd y Lothar</td>
+<td>41,3 y 62,2 %</td>
+<td>IA y funciones no claramente separables</td>
+<td>serie de distancia controlada en lugar de un cambio de manta en valores</td>
+<td>Causa de solución</td>
+<td>1.960 y 2.961 Gana de la historia 4.752</td>
+<td>Reichweite.csv, Bilanz.txt</td>
+<td>OFFEN</td>
+</tr>
+<tr>
+<td>Libro VI</td>
+<td>45 capítulos cortos</td>
+<td>Objetivos de la reunión y la acción breves</td>
+<td>Análisis continuo, sin tiempo de espera insertado</td>
+<td>Sin éxito inmediato</td>
+<td>45 on 300 Por tripulación, mínimo 93 FIG. 76. Todos los libros 1.738 Criterios aprobados</td>
+<td>F/binE/logs/modi150.txt</td>
+<td>OFFEN</td>
+</tr>
+<tr>
+<td>TATARUS</td>
+<td>100 Rollers</td>
+<td>Seguridad y reanudación de la actividad</td>
+<td>Interfaz sin cambios</td>
+<td>1.250 Medidas por función</td>
+<td>9.600 estados neuronales, 100 Continuaciones, NERVUS y 6 Pruebas sociales, repetición idéntica</td>
+<td>E/logs/Organismen.txt, Schichten.csv, Wiederholung.csv</td>
+<td>BESTANDEN</td>
+</tr>
+<tr>
+<td>Rita</td>
+<td>No hay prueba directa</td>
+<td>Entrada desaparecida</td>
+<td>decisión conjunta de la cubierta figurenki.hpp, copia de prueba</td>
+<td>Originalmente obtenida</td>
+<td>0 antes y 44 por controversia entre las partes 100 Posibles valores aleatorios en esta carrera. 170 Criterios</td>
+<td>Rita/run.log, Rita/RitaNachher.png</td>
+<td>BESTANDEN</td>
+</tr>
+<tr>
+<td>Morale</td>
+<td>38 %, 57.532 Producción</td>
+<td>Factores invisibles</td>
+<td>Informe del último cálculo</td>
+<td>Max. 6 por paso, max. 22 Pasos</td>
+<td>2.304 Combinaciones, dinámicas de las cuatro velocidades 38 % y 57.532</td>
+<td>F/logs/Moral.csv, moral151/run.log</td>
+<td>BESTANDEN</td>
+</tr>
+<tr>
+<td>Observación</td>
+<td>Mediano 8,98 s</td>
+<td>Retiro temprano</td>
+<td>estrés público en su propio campo, modo silencioso sin cambio</td>
+<td>No hay influencia en la ronda</td>
+<td>2.400 Cuatros, mediana 8,98 s, p90 17,05 s, 420 de 15 s, 967 Pruebas de interfaz</td>
+<td>Bilanz.txt, UIFinal/Beobachtung.png</td>
+<td>BESTANDEN</td>
+</tr>
+<tr>
+<td>Redes y perfiles</td>
+<td>Antiguas propiedades</td>
+<td>Modificación de las normas</td>
+<td>Protocolo 14, registros antiguos legibles como imágenes del estado</td>
+<td>Compatibilidad controlada</td>
+<td>migración con copia de seguridad de byte, ambos servidores, 8 activos y activos 24 espectadores, Relay, Rollback, AI y Return. Completo viejo stock abierto</td>
+<td>F/binE/logs/Server.txt, profiltest.txt, netwin.txt</td>
+<td>OFFEN</td>
+</tr>
+<tr>
+<td>Windows y manuales</td>
+<td>1.5.2</td>
+<td>nueva versión</td>
+<td>KR Windows x64, C++20, Rust</td>
+<td>Pruebas integradas y PDF</td>
+<td>847 pruebas; 610 laterales, 4.209 enlaces internos, 100 ficheros; 300 registro; 76 Orientación práctica</td>
+<td>RCTest/Testbericht.txt, rcmanual.log</td>
+<td>BESTANDEN</td>
+</tr>
+<tr>
+<td>Duración y hardware</td>
+<td>No vale de cuatro horas</td>
+<td>Prueba a corto plazo</td>
+<td>aislado Windows Perfil</td>
+<td>14.400 Secundaria</td>
+<td>Ver RCDauer. Sin operación mixta de cuatro horas, sin parte de Internet humana</td>
+<td>RCDauer/Dauer.csv, Prozess.csv</td>
+<td>OFFEN</td>
+</tr>
+<tr>
+<td>Entrega</td>
+<td>Paquete anterior</td>
+<td>Cambio de archivos</td>
+<td>Re-envasado e instalado</td>
+<td>archivos idénticos, inicio y sonido</td>
+<td>62 archivos, reinstalación, desinstalación con la recepción de archivos de terceros, SDL-Audio, 240 TLS-Responses</td>
+<td>RC/portabel.log, RC/Portabel/Netz.log</td>
+<td>BESTANDEN</td>
+</tr>
+</tbody>
+</table>
+<h2>Clasificación</h2>
+<p>La serie de control 925000–925199 para A, D y el estado intermedio está en KontrolleA.csv, KontrolleD.csv y KontrolleE.csv. Después del cambio de camino 1025000–1025199 usado. Para cada competencia, ambas secuencias de asientos de una semilla forman un racimo. El intervalo en Bilanz.txt es la media de la diferencia P1 emparejada plus/minus 1,96 Errores estándar. No es una declaración sobre todas las condiciones de inicio posibles. Las viejas seis derby desviaciones se basaron en la construcción física original en Derby153.csv reproducido y corregido. El nuevo premio de puesta en marcha proporciona 824024 sin arreglar 88 Resultado 17 Ahora 32 a 32. Es otro viaje. En hockey, todos tenían 232 Dibujo del nuevo conjunto de metas. La fase más larga sin movimiento de puck horizontal duró 34 Pasos. Las columnas a la posesión de la pelota y el post se derivan de los últimos cambios de contacto y dirección.</p>
+<p>En la prueba de distancia 6.048 Constelaciones con entradas idénticas, seis oponentes, tres niveles, ambas reglas, ambos lados, con y sin cubierta medido. Sin cobertura Bernd hasta la distancia máxima probada 352, Lothar bis 336. Ambos causaron 15 Daños y estaban en el paso 53 Listo otra vez. El ganador más fuerte de AI no tiene ventaja de rango aquí. Se investigarán más a fondo las ventanas activas, las contraportunidades y la separación de la IA y los efectos de las funciones. No se concedió ninguna indemnización de tipo llano. El libro VI no contiene el cumplimiento inmediato en las carreras medida. Esto no prueba la exclusión de todas las decisiones dominantes.</p>
+<p>En el caso de la semilla 71 Día 10 Shown Petra siete valores de unidad cambiados y Norbert cero. Ambos tienen una diferencia de pulso. La pantalla se redondeará a cinco lugares decimales. Las variantes de estímulo, bonificación y cero están en E/logs/Schichten.csv. Linux Utilice el ajuste de zlib incluido. Estos archivos de prueba no pertenecen a Windows Perfiles.</p>
+<p>Bildmessung.csv documentado tres mediciones después de una carrera de calentamiento con 2.160 Fotos de las mismas escenas. Los valores se suman a la simulación, dibujo y presentación. Había una carga de prueba paralela. La máxima del candidato está entre 18,494 y 25,592 Sra. El conjunto de trabajo aumenta durante las escenas de alrededor 69 on 206 a 210 MiB. Esto no es prueba de estabilidad de almacenamiento a largo plazo. No se midió latencia de entrada. El último corto plazo real terminó regularmente después 180,009 segundos y 10.778 Imágenes. El separado 120- Los segundos no cuentan.</p>
+<h2>Repito</h2>
+<p>En el paquete completo sin empaquetar con Python de 3.11 ejecuta. La evaluación verifica todos los hashes, el ZIP interno, el hash EXE, ambos archivos manuales, la muestra central y la serie.</p>
+<pre><code class="language-text">python -B Quellcode/Labor/Paketcheck153.py
+</code></pre>
+<p>Para nuevas mediciones de la carpeta fuente. Las listas de objetivos serán nuevas. Los scripts fueron ejecutados en llamadas parciales separadas. Las entradas combinadas no se ejecutaron de nuevo como cadena de proceso continua. Un error da un estado diferente a cero, 2 En el caso de las entradas de bash, denota un objetivo ya ocupado. El Python La evaluación requiere afirmaciones activas.</p>
+<pre><code class="language-bash">bash Labor/Abnahme153.sh ../Auftrag /tmp/epc153-e
+# Im Git-Checkout mit Referenzcommit
+bash Labor/Basis153.sh ../Auftrag /tmp/epc153-ad
+python3 Labor/Vergleich153.py /tmp/epc153-e /tmp/epc153-ad
+</code></pre>
+<p>Windows Necesidad KR 4.3.2, PowerShell 7, Python con ReportLab y el pypdf y el OpenSSL-Edificio ambiente del proyecto. La lista deberá ServerBin debe ser EPostServer.dll y libepostserver.so De Online/Serverbau.py contenida. La medición se puede realizar con los núcleos de servidor probados adjuntos desde los Windows- El paquete se repite.</p>
+<pre><code class="language-powershell">./Labor/Abnahme153.ps1 -KR $KR -Ziel H:/EPC153-Neulauf -ServerBin $ServerBin -Python $Python -Dauer 180
+./Labor/Dauer.ps1 -Spiel ./EPostChaos-1.5.3 -Ziel H:/EPC153-Dauer -Sekunden 14400
+</code></pre>
+<p>El controlador continuo existente gira combate, entrenamiento y repetición. No cubre la operación de mezcla de cuatro horas requerida sola. Para ello, los cambios en deportes, campus, copia de pruebas, almacenamiento y carga, así como los ciclos de red permanecen abiertos en la misma carrera. Las pistas de laboratorio son simulaciones y clientes locales. La prueba de red no era una parte humana de Internet.</p>
+<h2>Prueba de campo abierto</h2>
+<ol>
+<li>Comienza con dos a cuatro personas. Retire de una lucha continua, el nocaut y compare los colores del lugar, gire en la representación calmada. La pantalla debe permanecer legible sin afectar a los jugadores activos.</li>
+<li>En alemán e inglés las llaves 1 a 3 Y usa la ruta del ratón. Con el teclado y el teclado real antes, durante y después de la disputa de Rita cancelar y cambiar perfil. En caso de que se trate 1280 × 720 y 1920 × 1080 El texto o los controles no se cortarán. Los datos originales deben conservarse.</li>
+<li>En el Sports Manager F6 Compare la entrada manual. Grabar el último gol, golpes, lanzamiento y acción de bola en el decathlete. HUD, facturación final, repetición guardada y coincide con ambos servidores por evento. Para todos los casos fronterizos y reflexiones geométricas, esta comparación completa sigue faltando.</li>
+<li>Old Records and Invitations from 1.5.2 cheque. Una vieja invitación puede no generar una sesión en curso con minutos mixtos. Las imágenes de archivo deben reproducirse sin cambios o rechazarse con un error comprensible.</li>
+<li>Con auriculares y controladores reales, juegue una habitación con ocho personas. Comprueba la activación, el muting, la separación, la reingenieración y el cambio de enfoque. Atascado, perdidos entradas y desechados asignaciones de lugares con tiempo y escena.</li>
+</ol>
+</article>
+<a href="../../developer.html?lang=es-ES#d4">← Guía de desarrollo</a></main></body></html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="sv-SE" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KR Language Analyzer · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=sv-SE">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a><a href="../../index.html?lang=sv-SE">Spelhandbok</a></nav>
+<select id="lang" aria-label="Språk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" selected>Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Svenska · Maskinöversättning · <a href="../tools-kr-language-analyzer-README.md.html" lang="de">Deutsch</a></small><article><h1>KR Language Analyzer</h1>
+<p>Rapporten visar vilka språk som finns i projektet. Filöversikten tilldelar varje byte till exakt ett filspråk. För <code>.kr</code> och <code>.kr.in</code> Den andra tabellen visar språksegmenten. Den som JSON Rapporten innehåller byte per fil och segment, fysiska rader och syntaktiskt erkända funktionsdefinitioner. En sista rad utan linje break räknas. Linjer av enskilda segment kan dela samma källlinje.</p>
+<h2>Lokalt från projektstammen</h2>
+<p>Du måste git, Python 3.12 och en JDK från 17. Bästa av alla dina egna Python Använd miljön. Dessa verktyg är uteslutande för analys.</p>
+<pre><code class="language-sh">git clone --filter=blob:none --no-checkout https://github.com/kruemmel-python/KR-Compiler.git ../kr-analyzer-compiler
+git -C ../kr-analyzer-compiler sparse-checkout set windows/src/kr/compile
+git -C ../kr-analyzer-compiler checkout --detach 05b9bc107d8948ab23f38bb52104b4b511fc6c17
+python -m pip install --only-binary=:all: -r tools/kr-language-analyzer/requirements.txt
+python tools/kr-language-analyzer/test_analyzer.py ../kr-analyzer-compiler
+python tools/kr-language-analyzer/analyzer.py --compiler ../kr-analyzer-compiler --json ../kr-report.json --check
+</code></pre>
+<p>Utan utan utan <code>--check</code> Verktyget uppdaterar den markerade delen av README och SVG. Med <code>--build KR_BUILD</code> Det undersöker också lokala genererade källor i JSON. Byggresultat och de genererade onlineinstruktionerna är fortfarande uteslutna från aktierna. På GitHub Varje kör skapar nedladdningen <code>kr-language-report</code>. Endast på huvudet kan ett separat jobb uppdatera de två dokumentationsfilerna.</p>
+<h2>Gränser och reproducerbarhet</h2>
+<ul>
+<li>Grunden är de oförändrade blobs i Git index. Nya lokala förändringar görs efter <code>git add</code> beaktas. Listan över källformat och rubrikuppdrag finns i <code>classify</code> och <code>EXT</code>. Data, media, konfiguration och dokumentation ingår inte i källkoden. Statistiken omfattar även utvecklingsverktyg och tester.</li>
+<li><a href="https://github.com/kruemmel-python/KR-Compiler/tree/05b9bc107d8948ab23f38bb52104b4b511fc6c17/windows/src/kr/compile">KR- Parsers</a> för C++, Go och Rust. Den som KRVN Mallar använder ytterligare Python-funktioner med <code>def</code> från kolumn ett. De är kända i förväg av trädet-sitter och för KR-Parser dolda positionellt. Oallokerade intervall och kommentarer kvarstår KR.</li>
+<li>Tree-sitter räknar namngivna funktions- och metoddefinitioner utan makroexpansion. <code>recovery: true</code> indikerar möjliga osäkerheter i syntaxträdet, till exempel i förprocessorgrenar. Värden är inte ett uttalande om språkets varaktighet eller mening.</li>
+<li>Den som <a href="https://github.com/kruemmel-python/kr-unified-grammar">TextMate Grammar</a> är ett separat bidrag till syntaxhöjdpunkter. GitHub beslutar självständigt om antagningen i lingvisten.</li>
+</ul>
+</article>
+<a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a></main></body></html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko-KR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.9.0 의 의 KRVN 1.0 · 로컬 테스트 보고서 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ko-KR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ko-KR#d4">← 개발자 안내서</a><a href="../../index.html?lang=ko-KR">게임 가이드</a></nav>
+<select id="lang" aria-label="언어"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" selected>한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>한국어 · 기계 번역 · <a href="../Dokumentation-Abnahme190.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.9.0 의 의 KRVN 1.0 · 로컬 테스트 보고서</h1>
+<p>Windows x64, Ryzen, ,  5 5600H, 우분투 x64 WSL은 같은 컴퓨터에서. 출발점이 1.8.0 Git base 6e63853로 작업 디렉토리에 있습니다. 다른 것 Linux-Game 서버는 이전 패키지로 변경되지 않습니다. 의 의 의 의 KRVN-Broker 새로운 건물.</p>
+<p>5 분 짐은 급행 요구에 본래 더 긴 것 대체합니다 L01- 룬. 첫 번째 연속 실행의 중단은 통과하지 않은 것으로 간주되지 않았습니다. 최종 테스트를 위해서는 개별 명령이 실행되었습니다. 결합된 호출은 반복 스크립트로 붙어 있고 다시 실행되지 않았습니다. 발견 된 내구 및 비 적합 한 씨앗은 JSON 0. 0</p>
+<p>각 경로가 추가되었습니다 100 의 특징 32-Byte-request-response 쌍은 측정됩니다. RTT p50/p95 우리에서 직접 UDP 2042/2169 으로 UDP-Relay 2025/2333. TCP p95 의 의 의 529 µs. 미디어의 0 사용 가능한 시간 해결책의 밑에 있었습니다. 측정은 응용 프로그램을 포함하고 WAN의 latencies는 없습니다. 지터, 기본 Goodput 값, 반복 및 큐에 대한 측정 데이터는 검출 폴더에 있습니다. 비교할 수 없습니다 SDL-프레임 타임 시리즈. CPU와 기억은 사용되었습니다 L01 경로를 따라 별도로 설정한다.</p>
+<p>Open Function 경계는 끊임없이 평가하는 대신 정적 경로 환경이며, 현재 스트림의 검증된 투명 변화와 자체의 독립적 안전 평가가 없습니다 UDP 프로토콜. 취소 할 때, 새로운, 핀 게임 연결이 필요합니다. 롤러 시험은 안 놀이 수로에서 실행됩니다. 짧은 코드는 혼자 접근을 위해 사용될 수 없습니다. 작업은 페이지의 매뉴얼에 있습니다 699 으로 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/krvn_adapter/README.md">인터넷 공간 안내</a> 기술.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>의 의 의</th>
+<th>* 이름</th>
+<th>의논하기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B01</td>
+<td>PASS</td>
+<td>참고, 끝, 임명, KR-Binaries 시작</td>
+<td>Je 974 테스트 재생. KR-Broker 그리고 예제 Windows Ubuntu 및 Ubuntu x64 시작. SDL OK.</td>
+</tr>
+<tr>
+<td>B02</td>
+<td>PASS</td>
+<td>공간의 독립 수출</td>
+<td>별도 내장 및 출시. 빌드에 게임 소스에 액세스 할 수 없습니다. 게임 폴더는 컴퓨터에 남아.</td>
+</tr>
+<tr>
+<td>P01</td>
+<td>PASS</td>
+<td>Codec, 초대장, 한계 및 일생</td>
+<td>Rust- 테스트, Go-Protocol 테스트 및 각 32 ABI 컨텍스트 Windows 의 의 Linux. 잘못된 작업 코드는 수정 후 거부됩니다.</td>
+</tr>
+<tr>
+<td>P02</td>
+<td>PASS</td>
+<td>접근, 암호, 수용량 및 고립</td>
+<td>2 개의 객실, 동시 요청, 잘못된 CA 및 탈선 핀, 32 그리고 거절의 33. 참여자.</td>
+</tr>
+<tr>
+<td>T01</td>
+<td>PASS</td>
+<td>16 MiB 방향과 경로 당</td>
+<td>TCP, 직접 UDP 의 의 UDP-Relay 플랫폼에 별도의 프로세스를 함으로써. 수송 시험에 있는 반대. TCP-Budget는 개정 후에 시내를 제동합니다.</td>
+</tr>
+<tr>
+<td>T02</td>
+<td>PASS</td>
+<td>1 MiB 방향 당 120 s 아래 방해</td>
+<td>6개의 런닝과 두 개의 스트레스가 모두 함께 실행됩니다 10 % 손실 및 3 s 실패가 발생했습니다. 지연, 손실, 중복 및 지역 시험 수송에서 재구성.</td>
+</tr>
+<tr>
+<td>T03</td>
+<td>PASS</td>
+<td>까지 결정 2 s 및 제어 실패</td>
+<td>직접적인 소통량 차단; UDP-Relay 의 의 의 1,87 s. UDP 완전하게 막힌, TCP 예산 내에서. Broker 의외적으로 시험.</td>
+</tr>
+<tr>
+<td>D01</td>
+<td>PASS</td>
+<td>직접 패키지 또는 후보자 없음 Relay</td>
+<td>주인, 손님, 둘 다, 혼합 로비 및 수송 시험에서 rejoin. 게임 체크 선택된 디딜 된 로비 및 게임 메시지 및 비활성화 LAN 발표. 외부 WAN 녹음 없음.</td>
+</tr>
+<tr>
+<td>G01</td>
+<td>PASS</td>
+<td>로비, 전투, 롤백, 음성 및 레진</td>
+<td>4개의 과정. 직접 손님, 손님 및 현장 Relay 의 의 TCP-참고 tick, Winner 및 최종 값의 일치.</td>
+</tr>
+<tr>
+<td>G02</td>
+<td>PASS</td>
+<td>회귀 및 종료</td>
+<td>호스트 및 abort, 재시작, LAN, EPOST14, 전 TLS-Relay, 단일 플레이어 테스트 및 전용 서버는 로컬로 확인.</td>
+</tr>
+<tr>
+<td>G03</td>
+<td>PASS</td>
+<td>소박한 손님과의 언어 데이터</td>
+<td>410 ms Guest Break 및 추가 게임 트래픽. KRB 카드 16 혼합 시험에 있는 지연된 구조, 및 128 으로 TCP- 시험. 합성 자료, 보청기 테스트.</td>
+</tr>
+<tr>
+<td>L01</td>
+<td>PASS</td>
+<td>100 주기 및 지정된 대로 5 분</td>
+<td>300,001 4명과 함께 28 측정과 219 핸들. 피크 RS 21.786.624 으로 객실, 티켓 및 활동 연결없이 종료. quotas 아래 마지막 흐름 보정을 실행합니다. 짧은 시험 및 인종 발견자는 후에 통과했습니다.</td>
+</tr>
+<tr>
+<td>L02</td>
+<td>BLOCKED</td>
+<td>재시작, WLAN 변화, 만료 및 재개</td>
+<td>Broker-지역, 만료, 취소, 재조합 및 데이터 교환을 통해 현지에서 확인할 수 있습니다. 물리적 WLAN 변화 및 NAT-이 필드에 열리기.</td>
+</tr>
+<tr>
+<td>W01</td>
+<td>BLOCKED</td>
+<td>2개의 연결, 외부 Broker 및 음성 채팅</td>
+<td>2개의 독립적인 연결 및 풀어 놓인 공중 시험 중개인이 유효한 없습니다. 인터넷이 없습니다.</td>
+</tr>
+</tbody>
+</table>
+<h2>회사의 여행의 검토</h2>
+<p>최종 빌드는 이전을 확장합니다 974 두 개의 게임 이미지를 포함한 7 가지 성공적인 컨트롤 테스트. 의 의 의 의 KR- 건물과 신선한 임명 각 통과하는 981 시험. 네트워크 테스트는 이 최종 UI 보정 전에 수행되었습니다.</p>
+<p>오래된 기업 본사의 볼트는 지불합니다 00:00 으로 05:59 의 시계 50 € 야간 교대 수당. Ab 06:00 시계는 시간의 창이라고 합니다. 첫 번째가 제외 된 후 즉시 두 번째 지불금. 노란색 행동은에 응답 Enter, 수 구획Enter 마우스를 클릭. 시험 복사에서, 모두에 100 역은 피드백이나 지역 변경이 일어났습니다. 의견은 모두에 있습니다 20 언어 변형이 가능합니다.</p>
+<h2>게임 지침 1.9.0</h2>
+<p>의 모든 20 PDF 및 텍스트 버전으로 언어 변형이 가능합니다. PDF 당 704 측, 4.765 내부 링크 및 7.563 텍스트 세그먼트가 체크되어 있습니다. 페이지의 새로운 장 699 으로 704. 오래된 이미지는 변하지 않는 재생 영역에 재사용되었습니다. 새로운 변경된 전망은에서 촬영되었습니다 1.9.0-빌딩 렌더링.</p>
+</article>
+<a href="../../developer.html?lang=ko-KR#d4">← 개발자 안내서</a></main></body></html>

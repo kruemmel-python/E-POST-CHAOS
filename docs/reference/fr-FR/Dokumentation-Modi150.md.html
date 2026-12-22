@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="fr-FR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.5.0 • Modes de jeu et campagne · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=fr-FR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=fr-FR#d4">← Guide de développement</a><a href="../../index.html?lang=fr-FR">Manuel du jeu</a></nav>
+<select id="lang" aria-label="Langue"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" selected>Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Français · Traduction automatique · <a href="../Dokumentation-Modi150.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.5.0 • Modes de jeu et campagne</h1>
+<h2>De la planification du changement de cap à la première ronde</h2>
+<p>Sélectionnez le mode, l&#x27;étape et les sièges dans le plan de changement de quart. <strong>Enter</strong> Démarrez le tour ou ouvrez l&#x27;écran de préparation approprié. <strong>F6</strong> Donnez les sièges à l&#x27;ordinateur. Les actions de jeu ci-dessous sont liées à votre affectation de clavier actuelle. Dans le jeu en ligne, l&#x27;hôte contrôle la sélection ronde. Le serveur évalue les tâches et les entrées des joueurs.</p>
+<h3>Les vingt nouvelles règles</h3>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Cible et contrôle du jeu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Après-travail Royale</td>
+<td>Trois listes de gauche à droite <strong>Attaque</strong> travail. Celui qui frappe alors sur la gauche du but gagne.</td>
+</tr>
+<tr>
+<td>Le sol est café</td>
+<td>Pour chaque demi-seconde dans le sec, il y a un point. Déplacez-vous sur les quais avant que la marée ne monte.</td>
+</tr>
+<tr>
+<td>Sous couverture du comité d&#x27;entreprise</td>
+<td>De trois endroits. Le groupe a besoin de huit fichiers, la taupe quatre ou une expiration de temps. <strong>Attaque</strong> Le bureau marqué compte pour votre propre côté. Dans le jeu local, couvrez la carte de rôle avant que le prochain joueur prenne le relais.</td>
+</tr>
+<tr>
+<td>La dernière prise de puissance</td>
+<td>L&#x27;équipe obtient un point par seconde tant qu&#x27;elle occupe le point de départ seul. Après huit secondes, le champ continue de bouger. L&#x27;objectif est 15 Ça va.</td>
+</tr>
+<tr>
+<td>Licence d&#x27;imprimante</td>
+<td>Réparé avec <strong>Attaque</strong> l&#x27;imprimante marquée avant que les autres ne l&#x27;atteignent. Douze réparations ont gagné.</td>
+</tr>
+<tr>
+<td>Bataille de cantine</td>
+<td>Avec <strong>Attaque</strong> Jetez de la nourriture dans le sens de la vue. Les succès réguliers font également partie de l&#x27;objectif de 22.</td>
+</tr>
+<tr>
+<td>Référence XY</td>
+<td>Comparez votre numéro avec les étiquettes au-dessus des bureaux. <strong>Attaque</strong> Confirmé. Une erreur coûte un point.</td>
+</tr>
+<tr>
+<td>Le patron arrive !</td>
+<td>Avec <strong>Attaque</strong> Vous travaillez. Arrêter à l&#x27;avertissement rouge <strong>Bloc</strong>. Ceux qui ne sont pas protégés dans le contrôle perdent cinq points.</td>
+</tr>
+<tr>
+<td>Service de nuit</td>
+<td>Steers alternativement aux deux marques extérieures et saute le trafic en sens inverse. La neuvième étape est décidée.</td>
+</tr>
+<tr>
+<td>Olympiades de bureau</td>
+<td>Choisissez l&#x27;une des douze disciplines ou le décathlon. Les règles sont dans la section suivante.</td>
+</tr>
+<tr>
+<td>Négociation salariale</td>
+<td>Premiers arguments de gauche et de droite avec <strong>Attaque</strong> Récupérer, puis racheter au patron au milieu. Qui que ce soit 400 € atteint, gagne.</td>
+</tr>
+<tr>
+<td>La dernière augmentation salariale</td>
+<td>Enregistrez automatiquement et au total le dossier doré 15 Attendez quelques secondes. Quand il frappe, il tombe.</td>
+</tr>
+<tr>
+<td>Le chaos de l&#x27;empilement des paquets</td>
+<td>La boîte de navette avec un seul <strong>Attaque</strong> Mettez l&#x27;empreinte dorée. La charge déplace le centre de gravité. Une erreur coûte deux étages.</td>
+</tr>
+<tr>
+<td>Service informatique d&#x27;urgence</td>
+<td>Cool douze serveurs avec <strong>Attaque</strong>. Chaque rendez-vous manqué consomme une réserve.</td>
+</tr>
+<tr>
+<td>Boucle lundi</td>
+<td>Tenez les marques de couleur pendant une minute. En deuxième minute, votre première piste sera une ombre. La plus haute somme gagne. La différence sert seulement de comparaison personnelle.</td>
+</tr>
+<tr>
+<td>La Grande Évacuation</td>
+<td>Un collègue à gauche <strong>Attaque</strong> Donnez-le et donnez-le à droite aussi. Six sauvetages créent le groupe ensemble.</td>
+</tr>
+<tr>
+<td>TATARUS- Arena</td>
+<td>Un duel avec la vie. Celui qui pousse le dernier adversaire hors de l&#x27;étape gagne.</td>
+</tr>
+<tr>
+<td>Les expériences de Ralf</td>
+<td>Tous 15 Deuxièmement, l&#x27;expérience change entre la gravité de la lune, la charge lourde, le champ magnétique, la poussée énergétique et la pluie de paquet.</td>
+</tr>
+<tr>
+<td>100- Escalade des salariés</td>
+<td>Jusqu&#x27;à quatre places actives forment des équipes sur un total de 100 Rôles. Formés avec <strong>Attaque</strong> sur son propre bureau. Après huit secondes, le jeu simule la prochaine rupture des valeurs de rôle, l&#x27;entraînement, les tactiques et les tours aléatoires. 36 les avertissements; et 63 D&#x27;autres duels déterminent le rôle gagnant et donc l&#x27;équipe gagnante.</td>
+</tr>
+<tr>
+<td>Le dernier jour de travail</td>
+<td>Confirmé conjointement 15 Tâches par <strong>Attaque</strong>, avant que la troisième plainte ne mette fin au changement.</td>
+</tr>
+</tbody>
+</table>
+<h3>Olympiades de bureau</h3>
+<p>Sélectionner après <strong>Enter</strong> discipline par la souris ou les touches fléchées. <strong>Enter</strong> jouer avec vos sièges, <strong>F6</strong> commence le sport sélectionné avec l&#x27;emploi d&#x27;ordinateur. Une seule compétition dure 30 secondes. Dans le décathlon, le jeu commence à une discipline de tirage au sort et passe à la prochaine toutes les huit secondes. L&#x27;or apporte trois, l&#x27;argent deux et le bronze un point. Les mêmes réalisations positives recevront la même médaille. Le député montre vos points de médaille précédents, P la note actuelle de la discipline.</p>
+<table>
+<thead>
+<tr>
+<th>Discipline</th>
+<th>Donc vous marquez</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Football d&#x27;entreprise</td>
+<td>Courez jusqu&#x27;au ballon et tirez avec l&#x27;attaque sur un but extérieur.</td>
+</tr>
+<tr>
+<td>Course de la chaise de bureau</td>
+<td>Voyage entre les drapeaux. L&#x27;attaque au point de tournant donne un coup de pouce.</td>
+</tr>
+<tr>
+<td>Courses de chariot élévateur</td>
+<td>Obtenez les palettes gauches avec attaque et chargez à droite.</td>
+</tr>
+<tr>
+<td>Largeur de l &#x27; emballage</td>
+<td>Gardez l&#x27;attaque jusqu&#x27;à peu de temps avant 100 % et laisser aller.</td>
+</tr>
+<tr>
+<td>Championnat du monde de papeterie</td>
+<td>Accroche-toi à l&#x27;attaque. Chantier naval à 70 % et gardez le saut pour l&#x27;ascenseur.</td>
+</tr>
+<tr>
+<td>Café synchrone</td>
+<td>Appuyez sur l&#x27;attaque exactement au gong, si possible tous en même temps.</td>
+</tr>
+<tr>
+<td>Dépôt de l&#x27;armoire à grand jet</td>
+<td>On a pris le placard avec une attaque. En cas de 90 Laisser partir % avec saut !</td>
+</tr>
+<tr>
+<td>Tirs à arc en papier</td>
+<td>Tirez avec attaque dès que la cible passe au milieu.</td>
+</tr>
+<tr>
+<td>Obstacle à l&#x27;impression</td>
+<td>Sautez sur l&#x27;imprimante au milieu et atteignez les drapeaux.</td>
+</tr>
+<tr>
+<td>basketball d&#x27;entreprise</td>
+<td>Frappe le panier du saut avec attaque sur la balle.</td>
+</tr>
+<tr>
+<td>Hockey intérieur avec un mop</td>
+<td>Poussez la rondelle sur le sol avec attaque dans la porte extérieure.</td>
+</tr>
+<tr>
+<td>Entreprise voiture derby</td>
+<td>Passez par les portes. Ramming avec attaque et collecte de coups.</td>
+</tr>
+</tbody>
+</table>
+<h3>Règles sportives 1.5.2</h3>
+<p>Sur le terrain de sport, les plates-formes de combat supérieures, les objets aléatoires et les événements de chaos sont éliminés. La voiture derby de la société est basée sur les hits habituels, reculs et temps de récupération. Un passage compte deux points. Chaque coup enregistré apporte un autre point. Dans le décathlon, l&#x27;effet derby se termine par le changement de discipline.</p>
+<p>Dans les onze autres compétitions, l&#x27;attaque sert l&#x27;action sportive respective. Lorsque le contact avec la balle est effectué en même temps, la distance de la balle est décidée. Au basket, vous sautez au terrain ou pressez le saut et l&#x27;attaque. Les marques dorées montrent les buts des trois compétitions de lancer. Pendant la course d&#x27;obstacle, vous devez sauter devant l&#x27;imprimante. Une collision coûte jusqu&#x27;à un point et se réinitialise sur le côté avant. Les numéros sur les drapeaux indiquent qui se dirige vers quelle destination.</p>
+<h2>Campagne VI • La boucle horaire</h2>
+<p>Dans le menu d&#x27;histoire mène <strong>Tab</strong> de livre en livre. Dans le sixième livre, vous décidez avant chaque mission avec gauche ou droite entre la protection de l&#x27;équipe et le rythme. <strong>Équipe</strong> Prolonge la protection de départ et réduit le stress. <strong>Temporaire</strong> Accélére le travail sur les commutateurs et renforce l&#x27;attaque du patron. Commence par le premier 25 Deuxième montre en or sur une plateforme. Chaque minute économisée donne plus d&#x27;énergie de départ dans les chapitres suivants.</p>
+<table>
+<thead>
+<tr>
+<th>Loi</th>
+<th>Chapitre 1</th>
+<th>Bosses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Encore lundi</td>
+<td>1–10</td>
+<td>Lundi immortel et l&#x27;horloge de la Damnation</td>
+</tr>
+<tr>
+<td>Klaus Sait ce qui est</td>
+<td>11–20</td>
+<td>Mise à jour de Microsoft 15:59 Horloge et le comité d&#x27;entreprise de 100 personnes</td>
+</tr>
+<tr>
+<td>Double emploi</td>
+<td>21–30</td>
+<td>La machine à café tout en savoir et Ralf d&#x27;un autre calendrier</td>
+</tr>
+<tr>
+<td>Sauvegarde interdite</td>
+<td>31–40</td>
+<td>La copie de sauvegarde incorrecte et le compilateur sans message d&#x27;erreur</td>
+</tr>
+<tr>
+<td>Compilation finale</td>
+<td>41–50</td>
+<td>La direction du futur et le mardi personnifié</td>
+</tr>
+<tr>
+<td>Mardi dernier</td>
+<td>51–60</td>
+<td>Les heures supplémentaires éternelles et RALF PRIME</td>
+</tr>
+</tbody>
+</table>
+<p><strong>T</strong> Une fois imprimé, créez une copie de la progression actuelle du livre VI et passez à celui-ci. Puis, change <strong>T</strong> entre l&#x27;original et la copie. L&#x27;en-tête affiche la chronologie active. <strong>N</strong> et par la suite <strong>Enter</strong> Recommencez seulement la timeline active. La galerie sous <strong>F</strong> Il contient les huit terminaisons découvertes ensemble. Les critères pertinents sont au moins 30 Votes par équipe, au moins 15 J&#x27;ai sauvé les minutes et la dernière décision. La finale peut être répétée avec un autre choix.</p>
+<p>La copie comprend le stand de chapitre, les votes d&#x27;équipe et les minutes enregistrées du livre VI. Le jeu met les deux disques dans le plan de changement <code>EPOST_SCHICHT_6</code>. Les plans de travail antérieurs demeurent lisibles. Les démonstrations d&#x27;IA pure ont leurs propres progrès.</p>
+<h2>Arenas et événements</h2>
+<p>Les 20 de nouvelles étapes de la salle d&#x27;horloge au terminal mardi apporter le catalogue 100 Des arènes. Les mouvements et les dangers réagissent au contexte des risques de scène. Les événements de chaos prolongés incluent 600 Entrées sélectionnables. 200 dont les nouvelles sont. Ils sont constitués 40 Effets avec cinq variantes pour la position, la force, la direction ou le battement. Dans le bac à sable Chaos, une entrée spécifique peut être sélectionnée de manière ciblée.</p>
+<h2>Essais pour les développeurs</h2>
+<p>Les pilotes de test suivants utilisent le noyau C++ de la KR- Construisez le projet. Après Windows-Construits par exemple <code>./Labor/Kern.ps1 -Job modi150Aktionen</code> le programme d&#x27;essai correspondant dans le classeur standard de laboratoire. Les programmes doivent être lancés à partir d&#x27;un dossier de travail séparé. Le test d&#x27;interface utilisateur écrit les images de l&#x27;écran là.</p>
+<table>
+<thead>
+<tr>
+<th>Conducteur d&#x27;essai</th>
+<th>Portée des essais</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>modi150</code></td>
+<td>Tous 181 Chapitre avec deux et quatre ordinateurs, chargement et épargne, arbre de tournoi, guerre d&#x27;entreprise et jour ouvrable. Les huit variantes finales du livre VI sont en outre vérifiées directement sur la logique de stockage.</td>
+</tr>
+<tr>
+<td><code>modi150Aktionen</code></td>
+<td>Actions ciblées des nouveaux modes, 100 différents rouleaux de départ et 99 Duels de tournoi, chacun 24 Concours CPU dans douze sports et décathlon.</td>
+</tr>
+<tr>
+<td><code>modi150Effekte</code></td>
+<td>Changements directs dans l&#x27;état des événements 250 à 599 et étapes 56 à 99, chacune à partir de l&#x27;index 0 compté.</td>
+</tr>
+<tr>
+<td><code>modi150UI</code></td>
+<td>Logiciel de rendu, carte chapitre, choix de la timeline et stockage, tous 60 nouveau chapitre, F6, sélection de souris des champs sport, facturation et réseau.</td>
+</tr>
+<tr>
+<td><code>modi150Matrix</code></td>
+<td>Tous 100 Modes avec chaque 100 Élections de scène. Les campagnes et certains concours peuvent remplacer l&#x27;élection par des règles. La formation sera terminée 1.800 Les cadres sont vérifiés pour la poursuite.</td>
+</tr>
+<tr>
+<td><code>spielwelt100</code></td>
+<td>Combinaisons de toutes les étapes et événements jusqu&#x27;à la première fenêtre d&#x27;événement respective, avec examen des valeurs de figure et des limites du projectile.</td>
+</tr>
+</tbody>
+</table>
+</article>
+<a href="../../developer.html?lang=fr-FR#d4">← Guide de développement</a></main></body></html>

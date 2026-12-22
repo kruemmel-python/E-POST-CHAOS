@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="da-DK" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fælles forvaltning · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=da-DK">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=da-DK#d4">← Udviklerhåndbog</a><a href="../../index.html?lang=da-DK">Spilvejledning</a></nav>
+<select id="lang" aria-label="Sprog"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" selected>Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Dansk · Maskinoversættelse · <a href="../Dokumentation-Vorstand160.md.html" lang="de">Deutsch</a></small><article><h1>Fælles forvaltning</h1>
+<p>Åbner ind E-POST CHAOS Gruppens hovedkvarter, start under scenarier <strong>Fælles forvaltning</strong> Og lad hovedkvarteret stå åbent. Firmaet kører på spillet regnemaskine. Andre mennesker arbejder med dig gennem browseren. Alle ser alle 19 Overførte områder. For en uafhængig virksomhed med sin egen server, er der <a href="Dokumentation-Wirtschaft170.md.html">Kontinuerlig drift</a>.</p>
+<h2>Prøv lokalt</h2>
+<p>Start i projektmappen Python fra 3.10 service. Argumentet er mappen med den aktive score, hvor spillet filer <code>Vorstand.txt</code> fremstillet.</p>
+<pre><code class="language-powershell">py -3 Online/Vorstand.py &quot;C:\Spiele\Mein Profil&quot;
+</code></pre>
+<p>Åbn <a href="http://127.0.0.1:8160/">Bestyrelsen </a> Indtast en af de ni nøgler, der blev udstedt ved lanceringen. Flere roller kan arbejde i separate faner. Tjenesten genererer nye nøgler, hver gang den genstarter.</p>
+<table>
+<thead>
+<tr>
+<th>Nøgle</th>
+<th>Områder, der kan udskiftes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Behandling</td>
+<td>Alle områder</td>
+</tr>
+<tr>
+<td>Finansiering</td>
+<td>Finansiering, investeringer, placeringer, konkurrence, fremtidig fond, verdensmarkedet</td>
+</tr>
+<tr>
+<td>IT</td>
+<td>KR Research Labs</td>
+</tr>
+<tr>
+<td>Forskning</td>
+<td>forskning og KR Research Labs</td>
+</tr>
+<tr>
+<td>Logistik</td>
+<td>Kontrakter, flåde, lokaliteter</td>
+</tr>
+<tr>
+<td>Sport</td>
+<td>Selskabssport</td>
+</tr>
+<tr>
+<td>Samarbejdsråd</td>
+<td>Samarbejdsråd</td>
+</tr>
+<tr>
+<td>Produktion</td>
+<td>Kontrakter, flåde, forskning, kaffe</td>
+</tr>
+<tr>
+<td>Personale</td>
+<td>Personale, privatliv, samarbejdsudvalg</td>
+</tr>
+</tbody>
+</table>
+<p>Vælg området øverst og bekræfte en handling med piletasterne på skærmen. Deres betydning svarer til venstre og højre i spillet. Skærmen opdateres hvert tredje sekund. Spillet kontrollerer ordren med de daværende data og de tilgængelige penge. Kontroller resultatet, før du træffer den næste beslutning. Tal til den valgte person når du ændrer. Tjenesten springer ikke over ventende ordrer. Hvis spilvisningen har været forbi 20 Hvis tjenesten mislykkes sekunder, vil den ikke acceptere nye ordrer.</p>
+<h2>I det private net</h2>
+<p>Brug en gyldig for værtsnavnet TLS- Certifikat og den tilhørende private nøgle. Erstat eksempeladressen med LAN @-@ adressen på spilcomputeren.</p>
+<pre><code class="language-powershell">py -3 Online/Vorstand.py &quot;C:\Spiele\Mein Profil&quot; --host 192.168.1.25 --port 8160 --cert zertifikat.pem --key schluessel.pem
+</code></pre>
+<p>Spillere åbner browseren HTTPS Adresse med det relevante værtsnavn og havn. Kun videregive den respektive hjulnøgle via en beskyttet kanal. Tjenesten er beregnet til en privat runde i den betroede LAN eller VPN. Gør det af med ham Strg+C. Spillet redder virksomheden som sædvanligt.</p>
+</article>
+<a href="../../developer.html?lang=da-DK#d4">← Udviklerhåndbog</a></main></body></html>

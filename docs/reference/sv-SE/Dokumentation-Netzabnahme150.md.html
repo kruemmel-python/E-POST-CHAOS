@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="sv-SE" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.5.0 · Nätverk och språk · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=sv-SE">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a><a href="../../index.html?lang=sv-SE">Spelhandbok</a></nav>
+<select id="lang" aria-label="Språk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" selected>Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Svenska · Maskinöversättning · <a href="../Dokumentation-Netzabnahme150.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.5.0 · Nätverk och språk</h1>
+<p>Testet använder loopback och tillfälliga profiler. Han behöver inte offentliga tjänster. Spelklienten och den inhemska server kärnan använder protokoll 13. Ståenden av äldre protokoll kan öppnas i Replay Studio. För ett livespel behöver alla deltagare samma version.</p>
+<h2>Mätningar</h2>
+<ul>
+<li>Testet med spelklienten har 100 Kör lägen på en gäst och två åskådare instanser. Alla åtta aktiva platser och 24 Spectatorer var upptagna när värden kopplades bort. Testet testade framstegen, övertagandet av det aktuella spelet av en gäst, återkoppling och uppdrag av campus positioner.</li>
+<li>I alla åtta varianter av den stora kampen resulterade de efterföljande korrigerade posterna i samma serielliserade bilder som de åtgärder som ingicks i tid för en till tolv fästingar fördröjning. Dessa var 96 Jämförelser. Övriga 108 Jämförelser testade hopp, rörelser och sköldar i fyra-modes kväll, tidskontrakt och skiftduell. I de återstående fyra moderna är ingångsbufferten fortfarande aktiv. Returberäkningen sker på värden eller dedikerad server. Spelet gör inte en förutsägelse på gästdatorn.</li>
+<li>Laboratoriet kontrollerade också 600 Eventnummer, cut-off-paket och den hemliga rollen i spionrundan. Gäst och åskådare fick var och en annons som tilläts för sin plats.</li>
+<li>Ljudtestet jämförde skiftade ekokopier med 1, 53, 113 och 319 Samplar kompenserar och ett oberoende soundtrack. Dessutom var den ökande ljudnivån, kanalbeteende och muting av tittarna 24 kontrolleras.</li>
+<li>Den lokala Windows Röstigenkänning upptäckte alla sex kommandon som genererats med Microsoft Hedda Desktop. Provet fångar grammatiken och vägen från den digitala PCM till det utvärderade kommandot. Den faktiska igenkänningskvaliteten i höga rum och på olika mikrofoner är fortfarande öppen.</li>
+<li>I serverhantering lades namnen från den inhemska kärnan, bindningen till loopback, till i TLS-Gå in, stum, koppla av, stoppa och starta om kontrollerad. Den som Relay-test används 31 parallella gästanslutningar.</li>
+</ul>
+<h2>Upprepa</h2>
+<p>In PowerShell med det byggda spelet, serverbiblioteken och OpenSSL På sökvägen kan testerna startas individuellt. Port Port 47931 måste vara gratis för klient- och förvaltningstest. Server management använder Tk.</p>
+<pre><code class="language-powershell">./Labor/Sprachtest150.ps1
+./Labor/Kern.ps1 -Job netz150
+./tmp/labor/netz150.exe
+./Netztest.ps1 -Exe ./EPostChaos.exe
+python Online/Servertest.py
+python Online/Servertest.py --spiel ./EPostChaos.exe
+python Online/Relaytest.py
+python Online/Verwaltungstest.py
+</code></pre>
+<p>På Linux kontrollera den inhemska kärnan direkt med Python 3.11 eller nyare.</p>
+<pre><code class="language-bash">python3 Online/Serverbau.py
+python3 Online/Servertest.py
+python3 Online/Relaytest.py
+</code></pre>
+<p>För språket repetition Labor/sprach150.cpp med C++20 Kompilator för KR Toolchain, SDL3, ole32, oleaut32 och byggt Uuid. De sex argumenten är råa PCM-filer med en yttrande var och en i ordningen &quot;Post ready&quot;, &quot;Post väntar&quot;, &quot;Post louder&quot;, &quot;Post tystare&quot;, &quot;Post mute&quot; och &quot;Post subtitle&quot;. S16LE-format, 16 kHz, En kanal.</p>
+<h2>Fullständigt skydd</h2>
+<p>Det separata provet Labor/sicherung150.cpp använder en nyskapad testprofil och den verkliga EPostTatarus.dll. Spelet har två generationer med varje 100 Organismer exporterade, filer återläsas och tjänsten startade om. De jämförde också sportfilen, biografin och kopian som gjordes innan importen. Ett modifierat arkiv, som saknade slutmarkör och konkurrerande filåtkomst avvisades. Med en sportfil som blockerats för skrivåtkomster kontrollerades det också att de redan lästa profildata återställs i händelse av ett fel.</p>
+<h2>Omfattning av tillämpning</h2>
+<p>De samtidiga deltagarna var lokala processer och testkunder. Testet täcker inte internetsenheter, router och brandväggskonfigurationer i externa nätverk. Ett fyra timmars test utfördes inte.</p>
+</article>
+<a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a></main></body></html>

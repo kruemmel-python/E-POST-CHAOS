@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko-KR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>월드컵 송신기 및 공동 회사 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ko-KR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ko-KR#d4">← 개발자 안내서</a><a href="../../index.html?lang=ko-KR">게임 가이드</a></nav>
+<select id="lang" aria-label="언어"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" selected>한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>한국어 · 기계 번역 · <a href="../Dokumentation-DauerWM210.md.html" lang="de">Deutsch</a></small><article><h1>월드컵 송신기 및 공동 회사</h1>
+<h2>의향</h2>
+<p>의 의 의 <strong>F5 → P</strong>, 역할을 설정 <strong>의 특징</strong> 그리고 목록을 업데이트합니다. 의 특징 <strong>TV-WM</strong> 또는 다른 주최자의 이름. 호스트는 같은 중간을 사용해야합니다. 대회 중에는 참여가 가능합니다. <strong>7</strong>, <strong>8</strong> 의 의 <strong>9</strong> 다음의 아나에 대한 투표, <strong>1</strong> 또는 <strong>2</strong> 우승자는 첫 반 전에 선정됩니다. <strong>J</strong> , <strong>C</strong> 그랜드 레이트 채널에 스위치.</p>
+<h2>수동으로 organise</h2>
+<p>에 게시 <strong>F5 → P</strong> 방. 손님은 spectators를 선택합니다. 연결 메뉴에서 시작 <strong>7</strong> WM의 지속적인 연구 있다 150 그룹 게임; 과 31 K.O. 게임. 최종 후, 다음 월드컵은 이전 수상자의 표시로 시작합니다. <strong>F7</strong> 독특한 시리즈를 시작하려면 계속 100 전투 모드.</p>
+<p><strong>8</strong> 대신, 그들은 일반적인 회사 층을 엽니다. 호스트는 청구를 제어합니다. 그룹은 모든 것을 결정한다 15 커피를 두 번째로 ()7), 새로운 채용 (8) 또는 기계장치 (9). 마지막 투표는 각 참가자에 대한 계산. 타이가 위에있는 경우, 더 낮은 버튼이 승리합니다. 돈이 누락되면 제한이 도달되거나 투표되지 않았거나, 구매없이 생산 실행. 직원은 처리량을 증가시키고, 기계가 충분하다는 것과 같이. 커피는 도덕을 향상시킵니다. 임금과 운영 비용은 낮은 처리량에 따라 처리됩니다.</p>
+<p>이동은 시작에 호스트 회사의 5 개 이상의 시작 값을 가지고 있습니다. 공동 균형 시트 및 생산은 회의의 끝까지 적용한다. 개인 점수는 변경되지 않습니다. <strong>Esc</strong> 뷰어의 연결 설정이 열립니다. 호스트는 층을 종료합니다.</p>
+<h2>자동 WM 송신기</h2>
+<p>주최자는 자체의 그래픽 게임 클라이언트를 사용할 수 있습니다 Windows- 사용자 계정 시작. 그는 활성 데스크톱 세션, 전체 게임 설치 및 액세스 할 수 있습니다 KRVN-2.0- 신뢰할 수있는 인증서를 가진 중급. 대기는 전송 모드를 중단합니다.</p>
+<pre><code class="language-powershell">$env:EPOST_WM_AUTO = '1'
+./EPostChaos.exe
+</code></pre>
+<p>클라이언트는 첫번째 저장된 중간 주소를 사용합니다. 대안적으로, 환경 변수는 <code>EPOST_KRVN_BROKER</code> 항구를 가진 주소. 객실은 TV-WM라고하며 작품이다 Relay-모드. 모든 좌석은 관찰자에 적합합니다. 공간 실행 시간 또는 연결 손실의 만료 후, 실행 클라이언트는 다시 로그. 열린 만남은 다시 시작한다. 이미 완료된 월드컵 게임은 메모리에 유지됩니다. Spectators는 새로운 방을 다시 찾고 있습니다. <strong>Esc</strong> 마라톤을 종료합니다. 프로세스 재시작은 첫 번째 그룹으로 시작합니다.</p>
+<h2>국제 등급</h2>
+<p>전용 서버를 시작 <strong>--rangliste</strong> 의 의 <strong>--saison</strong>. 유지 보수 지역 시즌 파일은 처리 될 수 있습니다 <strong>--welt</strong> 관련 기사 관련 키는 보안 서버에서만 유지됩니다. 연산자는 예를 들어, read-only 디렉토리를 통해 파일을 제공합니다. 같은 이름의 만 시즌이 함께 가져 왔습니다. 각 지역은 한 번만 포함될 수 있습니다. 같은 시즌 프로파일을 가진 게임은 함께 계산합니다. 수정된 파일은 이어즈트에서 5초 후에 다시 읽습니다. Erroneous 업데이트는 이전에 체크된 상태를 대체하지 않습니다. 새로운 연결 플레이어는 시즌보기에서 최고의 8 항목을 볼 수 있습니다. <strong>W</strong> 프로그램 종료까지 연결 메뉴에 분리 후 수신 마지막 테이블을 보여줍니다. 해당 서버 연산자는 해당 지역을 결정합니다. AI 전시회는 인간 시즌의 일부가 아닙니다.</p>
+</article>
+<a href="../../developer.html?lang=ko-KR#d4">← 개발자 안내서</a></main></body></html>

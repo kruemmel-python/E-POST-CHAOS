@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ar-SA" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>:: نسخة محلية 1.6.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ar-SA">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ar-SA#d4">← دليل المطور</a><a href="../../index.html?lang=ar-SA">دليل اللعبة</a></nav>
+<select id="lang" aria-label="اللغة"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" selected>العربية</option></select></header>
+<main class="reference"><small>العربية · ترجمة آلية · <a href="../Dokumentation-Kampf-und-Zugaenglichkeit.md.html" lang="de">Deutsch</a></small><article><h1>:: نسخة محلية 1.6.0</h1>
+<p>نقطة البداية كانت KR-القسم 4Fb1c08 مع اثني عشر محطة تعليمية وكان محفوظات المطورين المرتبطة بها قد قامت بـ..256 a25f80e8d1a41511798427984bad2e984df0297599732c8762a9340bc28f96cb. كلّ العمليات تستخدم أدلة منفصلة على (ه) و مواصفات الاختبار ولا تزال الصيغة العامة دون تغيير.</p>
+<h2>مطابقة في قلب اللعبة</h2>
+<p>البيانات التي لم تتغير Auftrag/Pruefstand عوملت مع pruefen.py والخيارات --umfang مرجعي --altstand على نسخة المصدر، التركيز على المصادر المتغيرة --umfang تم فحص المقارنات وتلقى كل عدد من الطبعات دليله الخاص. فعلى سبيل المثال، بالنسبة للاختبارات التي تلي المشروع، يكفي</p>
+<pre><code class="language-powershell">$cc = &quot;$env:KR_HOME/toolchain/bin/g++.exe&quot;
+python Auftrag/Pruefstand/pruefen.py . --compiler $cc --ausgabe H:/FokusNeu
+python Auftrag/Pruefstand/pruefen.py . --compiler $cc --umfang vergleich --ausgabe H:/VergleichNeu
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>القضية</th>
+<th>الاحتياجات</th>
+<th>Measured</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>- مكافحة واسعة النطاق؛ 430 الخطوات المتخذة</td>
+<td>لا يوجد إعادة تشغيل آلي</td>
+<td>من قبل 420 محمية الآن 42 في كل مكان من الـ8 الخطوات 42–44 من قبل 42 / 0 / 1, الآن 42 / 0 / 0</td>
+</tr>
+<tr>
+<td>Block 41 (أ) الخطوات؛ 1 حل الخطوة</td>
+<td>عدم تجديد الموارد فورا</td>
+<td>225 of of 430 محمية</td>
+</tr>
+<tr>
+<td>اللبنة القياسية</td>
+<td>الحدود والحواجز القائمة</td>
+<td>قبل وبعد 90 حمايه من, مذهلة 32, التعافي 47</td>
+</tr>
+<tr>
+<td>الكمال</td>
+<td>النوافذ والمدخلات المتلقاة</td>
+<td>15, &quot;أطلق سراح &quot;ريبو 60, ليتر) مُحتجز) 15. الحماية العادية للضرب 12</td>
+</tr>
+<tr>
+<td>ضربة واحدة مع الوقت المتبقي 2 (فيغ) 1</td>
+<td>بدء من العازل العادي</td>
+<td>من قبل 0 / 1, الآن 1 / 1</td>
+</tr>
+<tr>
+<td>المقارنة التاريخية</td>
+<td>الحسابات الكاملة</td>
+<td>1.200 (مودي) يهرب 9.900 (أ) المستحقات؛ 4 اسحب ثمانية أرقام مع عدد متغير من النصر، بما في ذلك لوثار +5. المرجع السابق له مستوى سعر مختلف</td>
+</tr>
+</tbody>
+</table>
+<h3>اختبارات فردية متكررة</h3>
+<p>من سلسلة المشاريع إلى C++20. والبرامج المختبرية مستقلة. ويستلزم فحص الاستوديو أيضاً توليد KR- وحدة الترجمة التحريرية، Rust المكتبة والمكتبة SDL المكتبات مثل Handbuch/illustrate.cpp. وضع في ملف اختبار فارغ مع نسخة من Mods/Nachtschalter.epmod أعدم</p>
+<pre><code class="language-powershell">foreach ($name in 'Kampfprobe','grosskampf','Kampfbalance') {
+    &amp; $cc -std=c++20 -Wall -Wextra -Werror -I. &quot;Labor/$name.cpp&quot; -o &quot;H:/$name.exe&quot;
+    if ($LASTEXITCODE) { throw $name }
+    &amp; &quot;H:/$name.exe&quot;
+    if ($LASTEXITCODE) { throw $name }
+}
+</code></pre>
+<ul>
+<li><strong>المعركة الكبرى</strong> في gross.hpp و achtkampf.hpp. 3.711 لا يوجد أي فحوصات غير مباشرة تشمل جميع القواعد الثمانية، الضربات المتعددة، الفرق، الرمي، الحركة البطيئة، الطاقة، الأحذية، الحماية، الحدود، التصويب. وفيما يلي المختار 30 اغلق الخطه و اطلق سراح واحد ايضاً خلال القفل 7 وحدات إضافية لكل اتصال معزول؛ 1 التعافي لكل خطوة حرّة الحركة لا تزال ممكنة القرب من الغراب يَحْملُ a تركيبة حرّة سابقاً. التكلفة الخاصة 50, تحتها يبقى الضربة العادية التفاصيل وشكل الشبكة <a href="Dokumentation-Grosskampf-Kampf.md.html">المعركة الكبرى</a>.</li>
+<li><strong>الناتج</strong> في steuergriffe.hpp, kampfpuffer.hpp, kampf.hpp, simulation.hpp و kontakte.hpp. 538 اختبارات بدون أخطاء أماكن بشرية منفصلة، سيطرة كلاسيكية وحديثة، دفع وحيازة، هبوط، ضربات، تغيير في العمل، عازل 0, 1, 5 و 8. فوراً أو حتى و بما في ذلك نون، ثمّ إنتهاء. التعيين 0 يُسمح للمدخلات السابقة أن تُعبر. ولا تزال الإجراءات المتخذة مستقلة. لا يُستَلمُ AI طابور جديد.</li>
+<li><strong>التلاعب</strong> في halle.hpp, kampfanzeige.hpp, achtkampf.hpp و tasten.hpp. قطع الدروع، فترة الانقطاع، التصدّي، القفزات، الإنقاذ والاحتواء في حالة 1 إلى 12 خطوات حمائية F4, F5 و F6 في قائمة الشغل، تغير العوازل، والتلميحات، والتغذية المرتدة التدريبية. F2 متاجر وتظهر صور الاختبارات مكانين وأربعة وثمانية، وأرقام متداخلة، ومدخل كبير، ومساعدات للرؤية اللوانية، وتقلل من الحركة. مقارنة بين الولايات قبل وبعد النجاح. وفي التفتيش البصري الانكليزي، عثر على خطأين في القاموس lexikon.hpp مصحح.</li>
+<li><strong>التعلم</strong> في lehrgang.hpp, aufbaukurs.hpp, kursanzeige.hpp, kursprofil.hpp, kursprobe.hpp و test.hpp. النجاح الحقيقي والفشل لكل من 24 ويتم التحقق من المحطات، وتوزيع المعدات، والاحتلال الخاص، والتبادل، والهدم، والاختيار، والتخطيط، وإعادة الشحن. ويحافظ يوم العمل الأول الذي يتكون من ثماني خطوات على تقدمه. <a href="Dokumentation-Tutorial-Kampf.md.html">الإجراءات والمعايير</a>.</li>
+<li><strong>الملاحة</strong> في navigator.hpp, navigationstest.hpp, schichtstart.hpp, spiel.hpp و zentrale.hpp. 300 الأهداف الواردة في فهرس اللعبة 55 مقصد قائمة متحققة، وصلة بينية ألمانية وإنكليزية، لوحة مفاتيح على الشاشة، متغيرات البحث، قائمة ضرب فارغة، هجرة مفضلة، فرز، مقطع مفقود، ملفوف. ويظل المعيار هو المدخل السابق. <a href="Dokumentation-Navigation-Kampf.md.html">الضوابط</a>.</li>
+<li><strong>التوافق مع الوحدات</strong> في Labor/StudioKampf.cpp. وصدرت شركة تشاوس ستوديو ليلاً بفصلين، فصلان، مرحلة وسرعة مقارنة بالواردات وبمجموعتي الطرود اللتين وجدتهما الماسحة.</li>
+<li><strong>الرصيد</strong> في kampf.hpp, kampftechnik.hpp و Labor/Kampfbalance.cpp. تقديرات لوثارس آي لسرعة الرف بنفس العامل 0,84 مثل المقذوفة على مسافة بعيدة 350 في حالة 351 و 360 فشل In 72 مستحقات مستهدفة 40 بدلاً من ذلك 41 النصائح لا تغيير في الضرر أو الوزن. The <a href="Dokumentation-Kampfbalance.md.html">تقييم الأرقام الخمسة</a> ويفصل هذه القياسات عن المصفوفة الكاملة التي بدأت بالفعل قبل التحويل.</li>
+</ul>
+<h2>التخزين والتواصل والإنجاب</h2>
+<ul>
+<li>Kampfhilfe.txt, Kampftutorial.txt و Spielzentrale.txt الملف و هو موجود sicherung.hpp أُرفقت بقائمة الملفات السابقة. البيانات المفقودة تعني العوازل 5, يساعد على تشخيص المدخلات، التمارين المفتوحة والبداية الكلاسيكية وتُحفظ المفضّلات القديمة كمصدر للهجرة.</li>
+<li>&quot;سنابشوت&quot; و المشروع ينسخان قصد الإدخال مع الشخصية netzrollback.hpp توقع هذه الولايات Labor/Kampfprobe.cpp ويقارن المجالات الصريحة بما في ذلك المواعيد النهائية الخفية بعد تقديم مدخلات في الوقت المناسب ثم تصحيحها. وترفض التصويبات المزدوجة. وفي المعركة الكبيرة، تشمل الأعمال المتأخرة أيضاً حمولة الدروع، والقفل، والمغادرة.</li>
+<li>netz.hpp, netzbild.hpp, netzlobby.hpp, netzliga.hpp, schnitt.hpp, Online/Serverkern.cpp و Online/Server.py. فقط خطوط اللعب، في تشغيل الشبكة الجديدة خمسة خطوات. الشركاء الجدد يؤكدون التمديد على Q0. الشركاء القدامى يحصلون على المنظر الأساسي ولا يزال المضيف القديم مسؤولا عن قواعده السابقة. ولا تُحيل الآراء نوايا مدخلات مفتوحة. الصور القديمة المُتَحدّدة بدون مُوقّعِاتِ مُتَبَهِّرةِ، الصور الجديدة تَتضمّنُ الموقّر كخيار. ورفضت الإضافات المقطعة، واختُبر الاستنساخ مع جهاز توقيت. الصور المُعادِلة تُستعمل للعرض و ليست من ولايات الذاكرة الدوارة</li>
+</ul>
+<h2>اختبار قبول Windows x64</h2>
+<table>
+<thead>
+<tr>
+<th>الاختبار</th>
+<th>النتيجة المتوقعة</th>
+<th>النتيجة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bauen.ps1 -أختبر KR 4.3.2, C++20, Rust و SDL3</td>
+<td>الفحص الدقيق واختبار اللعب</td>
+<td>965 حسناً، لا خطأ وفيما يتعلق بمشروع العمل، يُدر الدليل بصورة منفصلة. كما تدعم النسخة المطورةPython</td>
+</tr>
+<tr>
+<td>Netztest.ps1 -بالضبط Windows-بويلد</td>
+<td>اللعب المنتظم، والتغير، والفشل، والحرب الكبيرة</td>
+<td>Exit 0, ثلاثة ضيوف، مشاهدين، لغة، مضيفة احتياطية، أربعة وثمانية مقاعد 24 المشاهدون، الانضمام إلى ألعاب و TCP-الغسيل</td>
+</tr>
+<tr>
+<td>Online/Serverbau.py و Online/Servertest.py --kern مع Windows-DLL و Linux-SO</td>
+<td>قواعد متطابقة لللعب والحساب الخلفي</td>
+<td>كلا الخوادم موجودة، كل واحد منها 100 أساليب وطرق 1.163 صور الشبكة، تصحيحها 12 خطوات، كل المتغيرات الثمانية TLS مع 8 + 24 المركبات</td>
+</tr>
+<tr>
+<td>Servertest.py بالإضافة إلى --spiel و Windows-EXE</td>
+<td>عملاء حقيقيون TLS 1.3</td>
+<td>Exit 0, قتال منتظم ومكرس مع آخر ساحة ودور أخير</td>
+</tr>
+<tr>
+<td>Handbuch/Erstellen.ps1, manual.py و pruefen.py</td>
+<td>المراجع والأرقام الكاملة</td>
+<td>675 إلى جانبي 4.573 وصلات داخلية 100 ملفات الموظفين؛ 300 (أ) القيود على السجلات؛ 76 تعليمات عملية Einstieg.txt, kampf.txt, play.txt, illustrate.cpp, و F1/F8-Hinweise Updated</td>
+</tr>
+</tbody>
+</table>
+<p>ويستخدم الخادم في عمليات منفصلة وشهادات مؤقتة. وتم اختبار مدخلات البرمجيات وتخصيص المتحكمين. ولا تزال العملية التي تجري مع متحكمين ماديين، وتجربة أداء على الرؤوس، وجزء من شبكة الإنترنت عن طريق الحواسيب المستقلة مفتوحة. وشملت عمليات التحقق من التوافق أشكالا قديمة ووصلات مع التمديد ودون تمديد. لم تُجر ليلة كاملة للعب مع العملاء التاريخيين لم يكن هناك أربع ساعات هاربة ولا مصفوفة كاملة جديدة بعد التصويب.</p>
+</article>
+<a href="../../developer.html?lang=ar-SA#d4">← دليل المطور</a></main></body></html>

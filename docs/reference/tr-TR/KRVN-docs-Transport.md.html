@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tr-TR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KRVN 2.0 · Odalar ve çöpçatanlık · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=tr-TR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a><a href="../../index.html?lang=tr-TR">Oyun kılavuzu</a></nav>
+<select id="lang" aria-label="Dil"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" selected>Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Türkçe · Makine çevirisi · <a href="../KRVN-docs-Transport.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · Odalar ve çöpçatanlık</h1>
+<h2>Güven sınırları</h2>
+<p>Bir davet erişim kanıtıdır. Sadece güvenilir bir kanal aracılığıyla paylaşın. Onları tanıyan herkes, ek şifre kurulamazsa odanın sona ermesine veya kapatılmasına kadar katılabilir. Odayı yeniden yaratmak yeni bir sır verir. Yeniden dahil olmak üzere her katılımcı yeni bir akran kimlik ve taze ulaşım sırları alır. Kısa tanımlayıcı asla katılman için size ait değildir.</p>
+<p>Operatör kendini /kendisini kendisi ile gerçekleştirir TLS 1.3, Daha uygun DNS- veya IP kimliği ve geçerli bir sertifika zinciri. Açık bir CA dosyası olmadan, işletim sistemi kökleri uygulanır. CA dosyası ile, orada yapılan güven demirleri yalnızca uygulanır. Dosya özel bir anahtar içermez. Bir davetten asla yabancı bir güven demiri alma. Operatör kaynak adreslerini görür, uygulama tanımlayıcısı, katılma zamanı, trafik hacmi, uzay sırrı ve giriş yaparken opsiyonel şifre. Anahtar çıktı için UDP Operatör aracılığıyla yapılır. Ve dış olanlar da TCP/TLS-Verbindungen Orada sona er. Bu nedenle, gizli uygulama trafiği bağımsız bir iç koruma protokolü gerektirir. Uygulama, ev sahibi kimliğini bağımsız olarak davet edilenden doğrulamaktadır. Onları broker tarafından sağlanan bilgilerle değiştirmeyebilir.</p>
+<p>Ev sahibi akran 1. Diğer kimlikler oda başına monotondur 2 Daha fazlası değil 4294967295 Ödül verildi. Hiçbir akran hedefi paraload verileri veya ücretsiz bir soket parametresi ile belirlemez. The The Broker Onaylanmış bir üye ile aynı odanın ev sahibi arasındaki yıldıza izin verin. İzleyiciler gibi oyun rolleri, uygulamayı kendi kanallarında kontrol eder.</p>
+<h2>Davet Davet Davet</h2>
+<p>Prefix <code>KRVN1.</code>, Daha sonra, Connect&#x27;e göre nonpadded Base64url 4648, Birleştirilmiş daha fazla değil 1536 ASCII bytes. Decoded UTF-8-JSON-Text tam olarak yapı alanlarına sahiptir <code>Invitation</code> Aşağıdaki sırayla, alanlar arasında boşluklar olmadan. Referans kodlaması Go encoding/json.Marshal. Tekrar yayılmaya başladığında, ek alanlar, tekrar anahtarlar, yanlış türleri ve bilinmeyen versiyonları reddedilir.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Content Content Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Broker</td>
+<td>DNS Ad, canonical IPv4 veya IPv6 meydanda kolon ve decimal ile para kazanıyor TCP-Porta - 1 tom için 65535</td>
+</tr>
+<tr>
+<td>UDPPort</td>
+<td>UDP- Aynı ev sahibinin hakkı, 1 tom için 65535</td>
+</tr>
+<tr>
+<td>App, Pin</td>
+<td>ASCII mektupları, numerals, nokta, alt işaret veya hipnozlar, sırasıyla; 1 tom için 64 FIG. 128 Entities. Uygulama beton pin formatı tanımlar ve kontrol eder</td>
+</tr>
+<tr>
+<td>Kod Kodu</td>
+<td>5 rastgele bytes in Base32 and ve 2 Base32 SHA-256- İlk sekiz karakterin kontrolünü kontrol edin. Collisions devam ediyor Broker Excluded</td>
+</tr>
+<tr>
+<td>Hediye Hediye Hediyesi</td>
+<td>32 Kriptografik olarak rastgele bytes as 43 Base64url işareti olmadan padding</td>
+</tr>
+<tr>
+<td>Expiry</td>
+<td>UTC Unix zaman tüm saniyelerde, maksimum 24 Saatler geçerliliği. Müşteriler üst limiti kontrol ederken bir dakikaya katlanırlar</td>
+</tr>
+<tr>
+<td>RelayOnly</td>
+<td>Boolean Space Yönergesi. Bir misafir ayrıca onları yerel olarak aktifleştirebilir</td>
+</tr>
+</tbody>
+</table>
+<p>Özel modda 1.0 Kısa kod sadece bir takmadır. Açıkça metadata ile ayarlandığında <a href="KRVN-docs-Verzeichnis.md.html">Sürümün odaları 2.0</a> yapılandırılmış kod ile birlikte Broker Ve eğer uygulanabilirse, şifre, erişim kanıtı. Şifre asla davetin bir parçası değildir. Parsing sonra, uygulamalar operatörlerini kontrol etmeli ve bağlantı kurmadan önce onaylanmalıdır. <code>Open</code> Katılmak için ifade görevidir. <code>Parse</code> Açık soketler açmayın.</p>
+<h2>TLS- Kontrol protokolü</h2>
+<p>Her mesaj octets ile başlar <code>4b 52 01 00</code> For for KR, sürüm 1 ve rezerve edilen çıplaklık. Sonra bir işaretsiz var 16-Gitli düzen ve kesin olarak ağdaki uzun alan 1 tom için 4096 Bytes UTF-8-JSON. Uzun sadece mesaj gövdesi sayılır. Bir sapma durumunda, kanal sona erer. Versiyon sadece üst üste olmadan başlıkla kabul edilir. The The JSON-Body davette olduğu gibi kanonikdir. Sipariş ve türleri ayrıca, vericinin boş bir dize, sıfır veya sıfır olarak kullandığı kullanım alanları da kullanmaya devam eder. Yanlış yazı.</p>
+<pre><code class="language-json">{&quot;Type&quot;:&quot;ping&quot;,&quot;App&quot;:&quot;&quot;,&quot;Mode&quot;:&quot;&quot;,&quot;Policy&quot;:false,&quot;Code&quot;:&quot;&quot;,&quot;Token&quot;:&quot;&quot;,&quot;Password&quot;:&quot;&quot;,&quot;Limit&quot;:0,&quot;Peer&quot;:0,&quot;Session&quot;:&quot;&quot;,&quot;Expiry&quot;:0}
+</code></pre>
+<p>Tip, App, Mode, Code, Token, Password ve Oturum dizeleri, Politika Boolean. Limit tam bir tamsa, uzay yaratımında 2 tom için 32. Peer bir işaretsiz 32-bit numara. Açıklama bir işarettir-bound 64-bit numara. Roller sadece bağlantı ve kayıttan doğar.</p>
+<ol>
+<li>İlk mesaj ise <code>create</code>, <code>join</code> veya <code>data</code> İzin verdi. İlk ikisi App, Mode, Policy, Password ve Limit olarak adlandırılır. Ayrıca kod ve jetonları da çağırın. Ortak bir kilit altında işgal edilmiş bir rol girilir. The The Broker Cevap <code>ready</code> Peer, Kod, Hediye ve Expiry ile veya katılmak için reddediyor <code>full</code>, <code>denied</code>, <code>path</code> veya <code>busy</code>.</li>
+<li>Her iki mod arasındaki kesme her misafir için karar verir. <code>tcp</code> Yürüterek zorunlu olarak uygulanan zorunlu TCP, <code>relay</code> UDP-Relay, <code>direct</code> Doğrudan DoğrudanUDP ve <code>auto</code> Mevcut seçimi açık bırakır. Contradictory zorladı modları reddedilir. En az bir sayfa sadece bir kez Relay Sonra, doğrudan trafik daha önce çağrılmaktadır UDP Kayıt dışlanmış.</li>
+<li><code>offer</code> Misafir kimliği, pazarlık UDP-mode, politika, taze bir ortak 256-Bit çift anahtarları Jetonlarda ve ayrı ayrı bir 256- Oturumda sayfa başına gizli. Adres ve liman davettendir. Konuklar, kontrol kanalı aracılığıyla diğer katılımcıların bir adresini almazlar. Her iki taraf da girişimlerini rapor ediyor <code>vote</code> misafir ID ve kararlı mod ile. Kaynak, kaynaktan takip eder TLS- Kanal. Karşılıklı sonuç olana kadar kal UDP Uygulama için veri bloke edilir. <code>commit</code> Ortak doğrulanmış yolu açar. The The UDP-Probe ve kontrol trafiği dahil olmak üzere oyları beklemek ayrı tarihlere sahiptir. İkincisi altı saniyedir.</li>
+<li>In case of In case of TCP veya başarısız otomatik olarak başarısız UDP-Seçim ödülleri <code>link</code> İki farklı tür olanları 256- Pasiflerde biletler, her bir kanal ve partner. Her sayfa başka bir kontrol açılır TLS- Aynı şekilde bağlantıya geçmek Broker ve gönderir <code>data</code> Biletle. Görev atomik olarak tüketilir. Her iki uygulamadan sonra Broker Her veri kanalında bir tane <code>ok</code>-Frame. Değiştirilmiş iki yönlü akış daha sonra orada başlar. Bağlantı kaybolduğunda, her iki yönde de sonlanır. TCP Ayrı bir verigram kanalı sunmuyor.</li>
+<li>Müşteri tüm gönderir 15 Orta orta <code>ping</code>, İşte Broker Cevap <code>pong</code>. İnaktivite sınırıdır 45 saniyeler. <code>drop</code> Bir misafiri ayır, sadece ev sahibi veya misafir bunu tetikleyebilir. <code>leave</code>, Bir kanal sona er ya da sona erme üyeliği ortadan kaldırır. Ev sahibi alır <code>left</code> misafir ID ile. Host kaybı odayı sona erdirir. Yeni bir katılmaya gelince, uygulama tam kimlik doğrulama ve senkronizasyon süreci ile tekrar başlayacak. Kol şeklinde TLS- Mevcutlar yeniden kablolamamaktadır.</li>
+</ol>
+<h2>Kaynaklar Kaynakları Kaynaklar</h2>
+<p>Birden fazla süreç 256 Odalar ve odalar 1024 TCP- bağlantılar. kaynağı IP 128 Açık bağlantılar. Sabit bir ikinci pencere, bağlantı varsayımlarını sınırlatıyor 512 Küresel ve küresel olarak 128 IP başına kayıt, kayıtlar 48 IP ve kontrol mesajları 100 Üye başına. Per control kanal 128 giden mesaj kanalları mevcuttur. Müşteriler çoğu zaman tutar 128 Daha önce olaylar. Overload etkilenen sürecin reddedilmesine veya sona ermesine yol açıyor. Handshake ve kayıt sekiz saniye ile sınırlıdır. Çiftleşme, on saniye içinde hem veri kanalları gerektirir.</p>
+<p>TCP-Buffets her yöne sahiptir 32 KiB. 10 saniye sonra erişimleri yaz. Her yön bir saniye pencere tarafından uzatılabilir 16 MiB transfer. Kaynak IP ve uzaydaki üst sınırlar her biri 128 MiB, global 512 MiB. Bütçeler tükeniyorsa, etkilenen çift en fazla bir tane ile bekler 32-KiB Bir sonraki paylaşılan salıvermelere her yöne göz atın. Bu on saniye boyunca bırakılırsa, bağlantı kesildi. Bunlar koruyucu sınırlardır ve bir veri oranının garantisi değildir.</p>
+<p>Şifreler daha fazlası değildir 128 UTF-8-Uzun süreler. The The Broker Sadece ana bellekte, elde edilen test değerini tazele tutar 32-Kömert tuza andolsun. Profil v1 PBKDF2-HMAC-SHA kullanır256 with with 600000 Bulamalar ve 32 Sonuç olarak. Çoğu iki hesaplama aynı anda çalışıyor. Yukarıya 16 Daha fazla test, maksimum dört saniye boyunca devam etmesine izin verilir. Ne zaman aşırılık olursa, Busy takip eder. Müşteri protokolünde ihracat edilebilir bir şifre kontrol değeri yoktur.</p>
+<h2>Yeniden üretim</h2>
+<p>Modül kökünden modül kökünden Go 1.26 Ya da yeni ve standart kütüphaneye başlayın. Testler kalıcı bir sistem girişi olmadan geçici kendi sertifikalar yaratır.</p>
+<pre><code class="language-powershell">go test ./transport -run 'Test(P01|P02|T01TCP|L02)$' -count=1 -json
+powershell -NoProfile -File scripts/L01.ps1
+</code></pre>
+<p>L01 İlk başlar 100 izole izole TCP Broker çevrimler. Bundan sonra, dört misafir yeni bir ev sahibine bağlanır Broker Ve her beş dakika boyunca takas et 250 Her durumda ms 1024 Yöneylem başına yemin ederim. Her cevap, aste-bay-wise ile karşılaştırılmaktadır. Satıcı aynı şeyi kullanır Go- Süreç ayrı bağlantıları ve gerçek döngülü soketleri. Close memory and handles of the process Broker, Test programı ve müşterileri. Bu Windows-Sen aynı zamanda tüm yerelleri de yakalar IPv4-LoopbackTIME_WAIT- Bilgisayarın entries of the computer. Yabancı süreçler bu numarayı etkileyebilir. Açık iş sayısına karşılık gelmez. Yük ölçüm olmadan kısaltılmış saf entegrasyon için, normal go testi olmadan KRVN_L01 Kullanımı.</p>
+</article>
+<a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a></main></body></html>

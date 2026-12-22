@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar-SA" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KRVN 2.0 · :: دليل الغرف · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ar-SA">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ar-SA#d4">← دليل المطور</a><a href="../../index.html?lang=ar-SA">دليل اللعبة</a></nav>
+<select id="lang" aria-label="اللغة"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" selected>العربية</option></select></header>
+<main class="reference"><small>العربية · ترجمة آلية · <a href="../KRVN-docs-Verzeichnis.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · :: دليل الغرف</h1>
+<h2>الإجراءات التشغيلية</h2>
+<p>يحتاج وسيط إلى الوصول إليه DNS الأسماء المناسبة TLS- شهادة. في الميناء العادي 47935 يكون TCP لربط المراقبة واختياري UDP (ب) المسارات المباشرة؛ Relay مستعملة ويحتاج العميل إلى عنوان الوسيط من تشكيلة التطبيقات. اللاعبون لا يحتاجون عنوان ثابت ويشمل البحث الأماكن العامة للوسيط المختار ونفس تحديد الهوية التطبيقية. ويحتفظ العديد من الوسطاء المستقلين بقوائم منفصلة.</p>
+<p>في الميناء 0 يحاول أن Broker حتى 32 التجميد TCP- UDP- زوجين من الصدر وعندما يتم تثبيت الميناء، يُبلغ عن خطأ ملزم. وتظل الحدود القصوى على المستويات التالية 256 الغرف 32 المشاركون في كل غرفة بما في ذلك المضيف 128 (أ) الاتصالات لكل عنوان مصدر؛ 1.024 مجموع المركبات. ويسمح بثمانية استرجاعات من الدليل في الثانية لكل عنوان مصدر. ويستخدم التحقق من كلمة السر أيضاً عاملين متوازيين لكل منهما 600.000 PBKDF2. حتى 16 وتنتظر الفحوصات الإضافية أربع ثوانٍ كحد أقصى.</p>
+<h2>جيم ++ واجهة</h2>
+<ol>
+<li>أُنشئ على المضيف قبل النداء السابق <code>create</code> إلى UTF-8 الأسماء <code>title</code> حتى 64 (بايتس) اسم فارغ يستخدم طريقة الدعوة الخاصة القديمة ميادين أخرى <code>region</code>, <code>rating</code> of of 0 إلى 10.000, <code>game</code> of of 0 إلى 9.999 وهوية المفترس <code>spectate</code>. <code>listed</code> مُنعَة عن طريق الفشل <code>limit</code> يُعدّ اللاعبين النشطين والمفتشين، بما في ذلك المضيف.</li>
+<li>بعد <code>READY</code> التسليم <code>parse(invite()).code</code> رمز 10 أرقام قصير ثمانية Base32-العلامات عشوائية، واثنين من الشيكات تأمين جولات سرية بالإضافة إلى كلمة السر في الطريقة القديمة، فقط الدعوة الطويلة لا تزال تعمل.</li>
+<li>استخدمي خاصتك Context for <code>browse(broker,app,&quot;&quot;,rating,game)</code>. القيمة الاختيارية للمباراة1 أظهر كل الموديل على <code>LISTED</code> ما يلي <code>rooms()</code>. وتظهر الأماكن الحرة قبل أن تكون كاملة، ومفتوحة قبل حماية كلمة السر، ثم تقرر بعد ذلك المسافة إلى قوة اللعبة المحددة. إذا تم ربط الرمز، يجب أن يقرر الرمز. القوة واسم الغرفة من المضيف ولا تتضمن القائمة عناوين الشبكة أو كلمات السر أو مفاتيح الاستضافة. والألقاب هي مضمون عام.</li>
+<li>أكثر <code>joinCode(broker,app,pin,code,relayOnly,password)</code> انضم إلى ضيف <code>relayOnly</code> يعمل بالفشل الدبوس الفارغ يتحكم في الرمز القصير للوسيط المثق به ضعي دبوس معروف بشكل منفصل يجب أن يكون الطلب داخلي TLS-ابحث عن اتصالك قبل نقل المحتوى الخاص The Broker يشاهد عناوين الشبكة وبيانات تسجيلها</li>
+<li>ويفيد المضيف عن الطريقة الحالية للملاعب وتوافرها عن طريقها <code>update(game,spectatorOnly)</code>. ولا يزال التوزيع الفعلي للمقاعد وقواعد الانضمام ساري المفعول. وتستكمل القائمة في النداء التالي.</li>
+<li>فقط المضيف يستقبل <code>migrationKey()</code>. فقط تمرير هذه القيمة السرية المشفرة إلى الخليف المأذون به. عندما يفصل المضيف، يمكن للخلف أن 90 ثواني <code>reclaimCode</code> و <code>reclaimKey</code> استرجع نفس الرمز عندما تخلقه The Broker فقط تقبل نفس الطلب وستتلقى الدورة الجديدة بيانات جديدة عن الوصول. على الضيوف أن ينضموا ويوثقوا المضيف الجديد ويحول التطبيق ولاية اللعبة ويعيد تأكيد قواعد الوضوح وكلمات السر الأصلية. إعادة تشغيل السمسر أو تحميله الزائد للذاكرة الخلف المحدودة يمكن أن يحول دون الاستيلاء عليها.</li>
+</ol>
+<p>وتحتفظ اللجنة الاستشارية بأرقام العمليات السابقة. ووردت المكالمات الإضافية <code>api/krvn.h</code> معرّف. رجل عجوز Broker لا يدعم الحقول الجديدة أو البحث عن الدليل</p>
+<h2>اختيار المسارات والحدود</h2>
+<p>فقط بموافقة متبادلة وبيئة شبكة مناسبة تحاول اللعبة إنشاء مباشرة UDP-التواصل The Broker تبادل الذين تم التصديق عليهم UDP-لقد شاهدوا المرشحين في الشكل التلقائي UDP-Relay و TCP-الطوارئ لا يوجد شيء كامل <a href="https://www.rfc-editor.org/rfc/rfc8445.html">تنفيذ برنامج عمل اسطنبول</a>, لا توافق في TURN ولا يوجد خارج STUN- سيرفيك</p>
+<p>لأدوات التشخيص، إجاباتك الخاصة UDP-البورت بسيط <a href="https://www.rfc-editor.org/rfc/rfc8489.html">STUN الطلبات الملزمة</a> بدون صفات مع اكس أور-مبيد IPv4 و IPv6. الحد هو المجموع 32 طلبات التشخيص في الثانية. هذه الإجابات لا تحدد مسارات اللعبة</p>
+<p>إذا لم يتم استلام التأكيد أو لم يتم تلقي الراديو لفترة أطول، UDP-أحكم المهمة مجدداً ويحتاج الوسيط إلى تأكيد موثق للعنوان الجديد في ميناء مصدر جديد قبل أن يحل محل العنوان السابق. وتتلقى الاتصالات المباشرة العنوان العكسي المستكمل. إذا أجبرت Relay المرشح لا يزال مخبأ الحالي TCP- يجب الحفاظ على وصلة التحكم. وقد يتطلب التغيير الكامل في إمكانية الوصول إلى الإنترنت عقد الدورة مرة أخرى.</p>
+<h2>الامتحانات المحلية</h2>
+<p>لفحص الملف C++ KRVN مع مجموعة الأدوات في طريق البحث والملفات المُنشأة في <code>bin</code> على Windows:</p>
+<pre><code class="language-powershell">g++ -std=c++20 -Wall -Wextra -Werror -static tests/directory.cpp -o bin/directory.exe
+python tests/directory.py bin
+go test -count=1 ./udp ./transport
+</code></pre>
+<p>على Linux <code>g++ -std=c++20 -Wall -Wextra -Werror -DKRVN_DYNAMIC tests/directory.cpp -ldl -o bin/directory</code> و <code>python3 tests/directory.py bin</code> استخدم الفحوصات تبدأ بشكل حقيقي Broker مع شهادة مؤقتة لا يفتشون عن اتصالات عامة</p>
+</article>
+<a href="../../developer.html?lang=ar-SA#d4">← دليل المطور</a></main></body></html>

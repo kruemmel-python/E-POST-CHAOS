@@ -1,4 +1,11 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Figuren150 · E-POST CHAOS</title><link rel="stylesheet" href="../style.css"><main class="reference"><a href="../developer.html">← E-POST CHAOS · Developer</a><article><h1>Personalakte 1.5.0</h1>
+<!doctype html>
+<html lang="de-DE" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Personalakte 1.5.0 · E-POST CHAOS</title><link rel="stylesheet" href="../style.css">
+<script defer src="../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../index.html?lang=de-DE">E-POST <b>CHAOS</b></a>
+<nav><a href="../developer.html?lang=de-DE#d4">← Entwicklerhandbuch</a><a href="../index.html?lang=de-DE">Spielanleitung</a></nav>
+<select id="lang" aria-label="Sprache"><option value="de-DE" selected>Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Deutsch · Original</small><article><h1>Personalakte 1.5.0</h1>
 <h2>Feierabend zu viert</h2>
 <p>Im Atelier wählst du einen der <strong>100 Mitarbeiter</strong> aus. Unter <strong>Kampfstil</strong> legst du Berufstrick, Finale, passive Fähigkeit und KI-Verhalten fest. <strong>F5</strong> öffnet die Geschichte und zeigt, mit wem ein besonderes Teamfinale möglich ist. Die bisherigen Rollen behalten ihre Kennnummern.</p>
 <p>Zwei Verbündete brauchen für ein Teamfinale volle Finalbalken. Stellt euch dicht zusammen und drückt gleichzeitig <strong>Spezial</strong>. Von den 4.950 möglichen unterschiedlichen Paaren haben 200 eine eigene Kombination. Die übrigen erhalten die Doppelschicht. Mit der modernen Kampfsteuerung lösen drei oder vier bereite Verbündete stattdessen eine gemeinsame Welle aus. Der Abstand der äußersten Teilnehmer muss unter 280 Bildpunkten horizontal und 130 vertikal liegen. Ein gutes Übungsfeld für alle vier ist der gemeinsame Bosskampf.</p>
@@ -289,4 +296,5 @@ python Labor/figuren150.py ./tmp/figuren150 --reichweite
 </code></pre>
 <p>Der Pilot vergleicht alle 4.950 Paarungen je Stufe mit getauschten Plätzen und identischem Startwert. Das sind 198.000 Duelle plus 9.600 Rita-Torsten-Kontrollen. Die separate Bestätigung verwendet 60 andere Startwerte mit 28.800 weiteren Begegnungen. Ein Pilot allein belegt keine vollständige Ausgewogenheit.</p>
 <p>Der Lauf mit <code>--reichweite</code> verwendet dieselben Paarungen und Startwerte wie der Pilot, beschränkt auf Begegnungen mit Bernd Betriebsblind, Olaf Outlook, Katja Kantine oder Manfred Meeting. Das sind 390 verschiedene Paare, jeweils in beiden Sitzreihenfolgen und auf 20 Stufen. Die Prüfung in <code>figuren150.cpp</code> löst die Finales zusätzlich direkt in beiden Blickrichtungen aus und kontrolliert die sichere Entfernung von 710 Bildpunkten.</p>
-</article></main></html>
+</article>
+<a href="../developer.html?lang=de-DE#d4">← Entwicklerhandbuch</a></main></body></html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="cs-CZ" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Přijetí zkoušky E-POST CHAOS 1.3.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=cs-CZ">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a><a href="../../index.html?lang=cs-CZ">Návod ke hře</a></nav>
+<select id="lang" aria-label="Jazyk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" selected>Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Čeština · Strojový překlad · <a href="../Dokumentation-Abnahme130.md.html" lang="de">Deutsch</a></small><article><p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/README.md">Zpět k projektu</a> · <a href="Labor-README.md.html">Zkušební souprava</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse130">Údaje a protokoly měření</a></p>
+<h1>Přijetí zkoušky E-POST CHAOS 1.3.0</h1>
+<p>Am 19. prosinec 2026 n Windows x64 s KR Compiler IDE 4.3.2 - Zkontrolováno. Testy byly provedeny s jejich vlastními adresáři a testovacími profily. Čtyři hodiny jízdy byly vynechány na požádání.</p>
+<h2>Výsledky</h2>
+<table>
+<thead>
+<tr>
+<th>Oblast</th>
+<th>Výsledek</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows- Hra</td>
+<td>V KR- Build and the strict C++20- Test s <code>-Wall -Wextra -Werror</code> Byli úspěšní. 627 Integrované testy prošly v konstrukci a opět po vybalení.</td>
+</tr>
+<tr>
+<td>Instalace zařízení</td>
+<td>Všechny 42 Soubory v Zop shodují se sdílenou složkou. Hra začala s Windows- Systémové složky v cestě vyhledávání. okny, SDL A SAPI fungovalo. Instalace, aktualizace a odinstalování obdržely vlastní a upravené soubory. Instalace odmítla záměrně poškozenou kopii hudební banky.</td>
+</tr>
+<tr>
+<td>Profily a kontrola</td>
+<td>262 pozitivní zkoušky se zkušebním profilem 0.9.0. Ostatní 288 zkoušky s použitím údajů z testů 1.0.0 a 1.2.0. Při zkoušce se starými kartami se zkouška obsadila na vyhrazených sedadlech 192 do 299. Opravená sestava kontroluje skutečnou řadu 0 do 191 a 300 do 363 a atributy všech 64 Zaznamenávám.</td>
+</tr>
+<tr>
+<td><a href="Dokumentation-Studio130.md.html">Campus, Studio a Liga</a></td>
+<td>914 Zkouška s údaji ze zkoušek z  1.1.0. Včetně prohlídky všech 20 pokoje, uložené vztahy, výzkum, režisér, platformy, mod export, import, poškozené pojistky, 24 Sezóna osmi a jedna sezóna 231 Hry.</td>
+</tr>
+<tr>
+<td><a href="Dokumentation-Modi130.md.html">Kamery a režimy</a></td>
+<td>902 kritéria, 47 cílené akce ; 514 povrchové zkoušky a 106 záznam obrazovky. Kombinace 64 režimy a 56 Arenes byli nalezeni, aby 3.584 Případy s 9.699.746 Simulační kroky. Zkušební stav bere v úvahu pevné fáze, otevřený trénink a neúspěšné objednávky.</td>
+</tr>
+<tr>
+<td>Svět her</td>
+<td>56 arény a 250 Typy událostí v 14.000 kombinace, 7.508.854 Volání, žádné chyby.</td>
+</tr>
+<tr>
+<td>Chaos s Extras</td>
+<td>225.792 Souboje, všechny 2.016 V obou sekvencích sedadel se v aréně vyskytují páry rolí. 112.945 Vítězství na náměstí 1, 112.667 na náměstí 2, 180 Tasit. Medián 1.807 Simulační kroky. Všechny 250 První události se staly. Druhá simulace, která byla získána byte - jako CSV soubory.</td>
+</tr>
+<tr>
+<td><a href="Dokumentation-Figuren130.md.html">Číselné údaje</a></td>
+<td>1.832 Zkoušky základní mechaniky a 2.248, 3.325 a 2.455 Prodloužení zkoušek. 471 pozitivní posuvné zkoušky. Vzorek studia potvrdil 1.600 Různé prezentace a existovaly 2.524 Testy.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/assets/Orchester.json">Hudba</a></td>
+<td>55 Nahrávky v 21 Skupiny nástrojů s individuálně testovanými kontrolními součty PCM. Test byl vytvořen pro všechny 100 Tituly různých, konečných stereo signálů bez digitálního ovládání. Kvalita nahrávání byla technicky testována. Pro osobní dojem sluchu, jukebox je k dispozici.</td>
+</tr>
+<tr>
+<td><a href="Dokumentation-Netzabnahme130.md.html">Síť a jazyk</a></td>
+<td>Server jádra pro Windows a Linux pod WSL. Je 746 síťové obrázky, sedm velkých - měřítko bojových variant, osm aktivních míst a 16 Diváci. Přenosný balíček také prošel změnou hostitele se čtyřmi a osmi hráči, AI náhrada, follow @-@ up a test diváků. Dokončené Windows- Klienti existovali Relay- Vyšetření a obdržené 0, 40, 80 a 150 ms jmenovitý čas zaokrouhlení a při 80 ms s jitter v každém případě 240 Kompletní TLS- Odpovědi.</td>
+</tr>
+</tbody>
+</table>
+<h2>Rovnováha a hranice</h2>
+<p>V <a href="Dokumentation-Figuren130.md.html">551.520 Dvojitá a dvě další kontrolní řady</a> Změřte chování AI. Přímé hlavní srovnání je 3.578 Vítězství pro Rita, 3.590 pro Torsten a 32 Tasit. Nezávislá kontrola nad 36.000 Duels nevykazují statisticky prokazatelnou celkovou nevýhodu pro Rita. Rozdíly v členění podle úrovně AI existují. Torsten Byl ve výhodě učňovského, deskového a centrálního počítače, Rita pro stážisty. Další údaje reagují na tuto obtížnost také jinak. Alex Dosažen 41,36 % u stážistů a 65,61 % z legendy.</p>
+<p>Síťové testy používaly samostatné lokální procesy, umělé zpoždění a zkušební signály. Výsledky neumožňují žádné prohlášení o specifických internetových spojích nebo o kvalitě hlasu různých fyzikálních sluchátek. Pokyny byly uvedeny dne 156 Stránky jsou vytvořeny a kontrolovány pomocí vložených vzorků.</p>
+<h2>Hodiny s VSync</h2>
+<p>Každý test musí obsahovat  780 obrázky bez hlasové zátěže, 780 s hlasovým zatížením a 600 V REPLAY. VSync 1 Zůstal aktivní až do posledního snímku. Aktivní čas zahrnuje simulaci, kreslení a prezentační hovor. Úplná vzdálenost obsahuje další vstup a čeká na plánovaný čas.</p>
+<table>
+<thead>
+<tr>
+<th>Měřicí hodnota</th>
+<th style="text-align:right">Dráha 1</th>
+<th style="text-align:right">Dráha 2</th>
+<th style="text-align:right">Dráha 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aktivní doba, medián v ms</td>
+<td style="text-align:right">8,960</td>
+<td style="text-align:right">8,956</td>
+<td style="text-align:right">8,963</td>
+</tr>
+<tr>
+<td>Aktivní čas, P99 V ms</td>
+<td style="text-align:right">9,450</td>
+<td style="text-align:right">9,540</td>
+<td style="text-align:right">9,499</td>
+</tr>
+<tr>
+<td>Aktivní čas, maximální v ms</td>
+<td style="text-align:right">24,474</td>
+<td style="text-align:right">30,360</td>
+<td style="text-align:right">22,102</td>
+</tr>
+<tr>
+<td>Aktivní čas vypršel 16,67 ms, obrázky</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Rozpětí obrazu, medián v ms</td>
+<td style="text-align:right">16,667</td>
+<td style="text-align:right">16,666</td>
+<td style="text-align:right">16,667</td>
+</tr>
+<tr>
+<td>rozteč obrazu, P99 V ms</td>
+<td style="text-align:right">17,104</td>
+<td style="text-align:right">17,132</td>
+<td style="text-align:right">17,152</td>
+</tr>
+<tr>
+<td>Rozpětí obrazu, maximální v ms</td>
+<td style="text-align:right">32,342</td>
+<td style="text-align:right">38,038</td>
+<td style="text-align:right">29,959</td>
+</tr>
+<tr>
+<td>Prezentační hovory za sekundu</td>
+<td style="text-align:right">59,972</td>
+<td style="text-align:right">59,932</td>
+<td style="text-align:right">59,978</td>
+</tr>
+</tbody>
+</table>
+<p>In 7 ze 6.480 Obrázky se aktivně zpracovávají více než jednou 60- Hz perioda. V P99- Hodnoty aktivního zpracování zůstaly pod 16,67 ms. Úplné vzdálenosti obrazu byly blízko v mediánu 16,67 MS a IM 99. percentil nad tím. Kontinuální maximum 16,67 MS není obsazeno.</p>
+<h2>Provádění</h2>
+<p>Zkoušky byly prováděny v samostatných skupinách. Po aktualizaci aplikace byly přerušeny stavby a byly vypočteny chybějící nebo neúplné simulační bloky. Hodnocení zkontrolovalo kompletní seznam objednávek. Obě povrchové zkoušky pro provoz a studio byly provedeny bez optimalizace kompilátoru. Hra byla dodána s KR- Nově postavený řetěz. První dvě měření obrazu částečně překrývají s dalšími místními zkouškami. Třetí měření bylo provedeno po kontrole paketu.</p>
+<p>V <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse130/SHA256SUMS.txt">Kontrolní částky</a> viz skutečně zaškrtnutý soubor ZIP a PDF. Simulace hry balíčku s rozbalením a odkaz na bezokenní vytvořily stejný soubor expirace.</p>
+</article>
+<a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a></main></body></html>

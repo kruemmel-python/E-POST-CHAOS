@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="it-IT" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rete e lingua in E-POST CHAOS 1.2.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=it-IT">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=it-IT#d4">← Guida allo sviluppo</a><a href="../../index.html?lang=it-IT">Manuale di gioco</a></nav>
+<select id="lang" aria-label="Lingua"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" selected>Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Italiano · Traduzione automatica · <a href="../Dokumentation-Netzabnahme120.md.html" lang="de">Deutsch</a></small><article><h1>Rete e lingua in E-POST CHAOS 1.2.0</h1>
+<p>Test locale su 19. Dicembre 2026 con il KR-Windows-x64-Versione in una directory di progetto separata. Programma di test e script di ritardo utilizzato per il funzionamento parallelo TCP 49341 invece 47931. Tutti i composti sono rimasti nella configurazione di test locale. I valori misurati provengono da connessioni simulate e non sono una dichiarazione sulla qualità di una connessione Internet.</p>
+<h2>Risultato dei test di corrispondenza</h2>
+<ul>
+<li>Nel corso dell&#x27;UI sono stati 514 Esami di successo. La stazione vocale precedentemente nota è stata corretta. Il client di gioco utilizza nuovamente il numero di seduta effettivo per i sedili classici attivi.</li>
+<li>Al primo controllo della ripresa, l&#x27;ospite sostitutivo ha riferito un posto locale sbagliato. Dopo la correzione, entrambe le ripetizioni del tentativo si sono concluse con successo.</li>
+<li>In completo KR-Circulation, i quattro e otto posti erano occupati ciascuno con i propri processi di gioco. Gli ultimi ospiti hanno preso il controllo di un posto AI nel gioco attuale. L&#x27;host ha perso senza un segnale di log-off regolare TCP- La connessione. Nelle quattro camere, il collegamento è stato fatto a Tick 147 Separato e il sequel di Tick 203 Confermato. Nella stanza di otto le zecche corrispondenti sono state incluse 145 e 198. Gli altri ospiti tornarono ai loro posti originali. L&#x27;IA ha preso il controllo dello spazio ospite precedente.</li>
+<li>L&#x27;ospite sostitutivo lavora con l&#x27;ultima posizione di combattimento ricevuta. La simulazione classica utilizza posizioni arrotondate. Le particelle di effetto, le sequenze casuali e la storia ripetitiva locale possono differire dopo il recupero. È richiesto un PC di sostituzione accessibile e preparato volontariamente.</li>
+<li>I controlli audio utilizzano segnali di prova e dispositivi virtuali. L&#x27;influenza di cuffie in cemento e acustica delle camere rimane aperta. Tutte e quattro le slot WAV personali sono state memorizzate e giocate localmente. Anche l&#x27;arresto e un file danneggiato sono stati controllati.</li>
+<li>EPC8-9-Archiv.log Documenti la migrazione 19 Scene da 1.0.0 e 29 Scene da 1.1.0. Updatecheck.log Controlla il confronto della versione in base alle risposte locali. Non c&#x27;era nessuna richiesta di aggiornamento online e nessun test di quattro ore.</li>
+</ul>
+<p>Il <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse120">Serie di misura</a> contengono i tavoli anonimi. I nomi dei file con l&#x27;estensione .log fanno riferimento ai log dei controlli locali.</p>
+<h2>Delay</h2>
+<p>Per ogni profilo 120 Completa TLS- Risposte senza e 120 con carico vocale. I file CSV contengono anche i valori per il percorso di input. Carico vocale 1 indica la trasmissione vocale a commutazione. RTT81 è il profilo di prova 80 MS con Jitter.</p>
+<table>
+<thead>
+<tr>
+<th>RTT, ms</th>
+<th>Carico vocale</th>
+<th>N</th>
+<th>Condizione P50, - Sì</th>
+<th>P95, - Sì</th>
+<th>P99, - Sì</th>
+<th>Max. La coda di byte</th>
+<th>Pacchetti di lingua omessi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>120</td>
+<td>1,5582</td>
+<td>4,0495</td>
+<td>4,7269</td>
+<td>555</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>120</td>
+<td>1,4112</td>
+<td>2,8391</td>
+<td>2,9748</td>
+<td>555</td>
+<td>0</td>
+</tr>
+<tr>
+<td>40</td>
+<td>0</td>
+<td>120</td>
+<td>43,3182</td>
+<td>44,2694</td>
+<td>44,7205</td>
+<td>555</td>
+<td>0</td>
+</tr>
+<tr>
+<td>40</td>
+<td>1</td>
+<td>120</td>
+<td>43,1644</td>
+<td>44,4973</td>
+<td>48,0828</td>
+<td>555</td>
+<td>0</td>
+</tr>
+<tr>
+<td>80</td>
+<td>0</td>
+<td>120</td>
+<td>83,4039</td>
+<td>85,4816</td>
+<td>87,946</td>
+<td>555</td>
+<td>0</td>
+</tr>
+<tr>
+<td>80</td>
+<td>1</td>
+<td>120</td>
+<td>83,1232</td>
+<td>85,5056</td>
+<td>90,0449</td>
+<td>555</td>
+<td>0</td>
+</tr>
+<tr>
+<td>150</td>
+<td>0</td>
+<td>120</td>
+<td>153,3636</td>
+<td>156,8679</td>
+<td>164,4797</td>
+<td>555</td>
+<td>0</td>
+</tr>
+<tr>
+<td>150</td>
+<td>1</td>
+<td>120</td>
+<td>164,5378</td>
+<td>226,205</td>
+<td>296,4541</td>
+<td>555</td>
+<td>0</td>
+</tr>
+<tr>
+<td>80 + Jitter</td>
+<td>0</td>
+<td>120</td>
+<td>98,1821</td>
+<td>115,5549</td>
+<td>167,6608</td>
+<td>555</td>
+<td>0</td>
+</tr>
+<tr>
+<td>80 + Jitter</td>
+<td>1</td>
+<td>120</td>
+<td>99,5423</td>
+<td>108,6634</td>
+<td>177,4845</td>
+<td>555</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<h3>Misurazione supplementare nel caso di 150 ms RTT</h3>
+<p>Nella prima misura, diversi compilatori sono stati in parallelo. Sotto carico vocale P95 a) 226,205 ms e P99 a) 296,4541 - Signora. La misura aggiuntiva con le stesse impostazioni dopo la propria esecuzione del compilatore è in RTT150-Zusatz.csv documentato. Non c&#x27;era alcun onere linguistico P95 a) 157,7878 ms e con carico vocale 154,0094 - Signora. Tutti 240 Sono state ricevute ulteriori risposte. Lo stato della coda massima era in 555 Byte. Non sono stati lasciati pacchetti di lingua. La causa concreta del primo ustione non è provata da questa ripetizione da sola.</p>
+<h2>server di gioco; e Relay</h2>
+<ul>
+<li>WindowsServer.log e LinuxServer.log contengono i test nativi su Windows e Ubuntu sotto WSL. Server.log L&#x27;interplay del dedicato Windows server con KR- Gioca al cliente. Relay.log e RelayParallel.log esamina la mediazione privata.</li>
+<li>I test per il server dedicato includono TLS-Accesso, ripresa con nuovo biglietto, posizioni mondiali, 44 modalità; 41 Stage, quattro diverse dimensioni dei tornei, nonché la classificazione stagionale e il riconoscimento dei file di punteggio cambiati.</li>
+<li>Quello usato per l&#x27;interfaccia utente e la connessione KR La copia di prova è stata costruita prima dell&#x27;ultima fine tuning di zombie AI. I file supplementari nella cartella ServerNeu prova i seguenti test delle librerie di server di nuova costruzione.</li>
+</ul>
+<h2>SHA-256 dei core server più recenti</h2>
+<ul>
+<li>EPostServer.dll  7316b388208879036a4f3d969f6445eb4ba547dc492bb29d6cd5bdc2acca908f</li>
+<li>libepostserver.so  1680b654e0b3b6c7bd1f3691a0be2d99f0482822885d6e7c1365b0c54d8a4afc</li>
+</ul>
+</article>
+<a href="../../developer.html?lang=it-IT#d4">← Guida allo sviluppo</a></main></body></html>

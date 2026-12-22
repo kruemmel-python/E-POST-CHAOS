@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tr-TR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ortak yönetim · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=tr-TR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a><a href="../../index.html?lang=tr-TR">Oyun kılavuzu</a></nav>
+<select id="lang" aria-label="Dil"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" selected>Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Türkçe · Makine çevirisi · <a href="../Dokumentation-Vorstand160.md.html" lang="de">Deutsch</a></small><article><h1>Ortak yönetim</h1>
+<p>Açılışta açılış E-POST CHAOS Grup merkezi, senaryoların altında başlayın <strong>Ortak yönetim</strong> Ve karargahı açık bırakın. Şirket oyun hesaplayıcısında çalışır. Diğer insanlar tarayıcı aracılığıyla sizinle çalışır. Herkes herkesi görür 19 transfer edilen alanlar. Kendi sunucu ile bağımsız bir şirket için, orada var <a href="Dokumentation-Wirtschaft170.md.html">Sürekli Operasyon Sürekli Operasyon</a>.</p>
+<h2>Yerel olarak yerel olarak deneyin</h2>
+<p>Proje klasörüne başlayın Python From from 3.10 Hizmet. Tartışma, oyun dosyalarının oyun dosyalarının hangi oyundaki aktif puanın klasörüdür <code>Vorstand.txt</code> Üretildi.</p>
+<pre><code class="language-powershell">py -3 Online/Vorstand.py &quot;C:\Spiele\Mein Profil&quot;
+</code></pre>
+<p>Açık Açık <a href="http://127.0.0.1:8160/">Kurul</a> Başlangıçta yayınlanan dokuz anahtardan birini girin. Birden çok rol ayrı sekmelerde çalışabilir. Servis, her seferinde yeni anahtarlar yaratır.</p>
+<table>
+<thead>
+<tr>
+<th>Anahtar anahtar</th>
+<th>Değişimlenebilir alanlar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yönetim Yönetimi</td>
+<td>Tüm paylaşılan alanlar</td>
+</tr>
+<tr>
+<td>Finans Finans Finans</td>
+<td>Finans, yatırımlar, yerler, rekabet, gelecek fon, dünya pazarı</td>
+</tr>
+<tr>
+<td>IT</td>
+<td>KR Research Labs</td>
+</tr>
+<tr>
+<td>Araştırma Araştırma</td>
+<td>Araştırma ve araştırma ve araştırma KR Research Labs</td>
+</tr>
+<tr>
+<td>Lojistik Lojistik Lojistik</td>
+<td>Sözleşmeler, filo, konumlar</td>
+</tr>
+<tr>
+<td>Spor Spor</td>
+<td>Şirket sporu</td>
+</tr>
+<tr>
+<td>Works Council</td>
+<td>Works Council</td>
+</tr>
+<tr>
+<td>Prodüksiyon Pro</td>
+<td>Sözleşmeler, filo, araştırma, kahve</td>
+</tr>
+<tr>
+<td>Personel</td>
+<td>Personel, özel hayat, çalışır konsey</td>
+</tr>
+</tbody>
+</table>
+<p>Alanı üstte seçin ve ekranda ok anahtarları ile bir eylemi doğrulayın. Onların anlamı, oyunda sol ve sağ olarak karşılık gelir. Ekran her üç saniyede güncelleniyor. Oyun, daha sonra mevcut veriler ve mevcut para ile siparişi kontrol eder. Bir sonraki karar vermeden önce sonucu kontrol edin. Değişenken seçilmiş kişiye konuşun. Hizmet bekleme siparişlerini atmıyor. Oyun görüşü sona erdiğinde 20 Servis saniyeler başarısız olursa, yeni siparişleri kabul etmeyecektir.</p>
+<h2>Özel ağda</h2>
+<p>hostname için geçerli bir kullanım TLS-Certificate ve ilişkili özel anahtar. Oyun bilgisayarın LAN adresi ile örnek adresini değiştirin.</p>
+<pre><code class="language-powershell">py -3 Online/Vorstand.py &quot;C:\Spiele\Mein Profil&quot; --host 192.168.1.25 --port 8160 --cert zertifikat.pem --key schluessel.pem
+</code></pre>
+<p>Oyuncular tarayıcıyı açıklar HTTPS Uygun hostname ve port ile iletişime geçin. Sadece korumalı bir kanal aracılığıyla ilgili makara anahtarına geçiş. Servis güvenilir LAN veya VPN&#x27;de özel bir tur için tasarlanmıştır. Onu bitir onunla birlikte Strg+C. Oyun şirketi her zamanki gibi kurtarır.</p>
+</article>
+<a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a></main></body></html>

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="it-IT" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.1.0 · Test di accettazione locale su 19. Dicembre 2026 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=it-IT">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=it-IT#d4">← Guida allo sviluppo</a><a href="../../index.html?lang=it-IT">Manuale di gioco</a></nav>
+<select id="lang" aria-label="Lingua"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" selected>Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Italiano · Traduzione automatica · <a href="../Dokumentation-Abnahme110.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.1.0 · Test di accettazione locale su 19. Dicembre 2026</h1>
+<p>Il Windows-x64 La versione è stata creata con la KR Compiler IDE 4.3.2, C++20, Rust e SDL3. La costruzione del gioco e gli esami dell&#x27;interfaccia utente sono andati sotto Windows. Il secondo nucleo server nativo è stato eseguito su Ubuntu 24.04.1 in WSL. L&#x27;accettazione non include un test di quattro ore.</p>
+<h2>File controllati</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v1.1.0/EPostChaos-1.1.0-Windows-x64.zip">EPostChaos-1.1.0-Windows-x64.zip</a></td>
+<td><code>3334f06f896af2b0da58029cd9038c579b064503db675edaa16aefe51b7bb3ae</code></td>
+</tr>
+<tr>
+<td>EPostChaos.exe AMD64</td>
+<td><code>369ad9c3c4b97a7c45d9bd29963dc77bb78c7310db17f5acb609eaf1884b2c4f</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Spielanleitung.pdf">Spielanleitung.pdf</a> · 73 Lati</td>
+<td><code>ba0c11d5bf8e1d4fb8d5d19823e3802f3bebbd806fb86e5af03f536782b49c50</code></td>
+</tr>
+</tbody>
+</table>
+<p>La ZIP deve contenere 28 file e ha 18.820.423 Bytes. Dopo aver disacco, i file inclusi sono stati abbinati con l&#x27;output di build. L&#x27;installatore opzionale è stato eseguito in una directory di destinazione separata senza collegamento. Il portatile EXE ha funzionato con uno su Windows La cartella di sistema ha ristretto il percorso di ricerca. SDL Audio e Windows- L&#x27;uscita vocale era pronta per il funzionamento nel test della finestra. La pista di eliminazione dell&#x27;EXE era a forma di byte con quella del banco di prova di simulazione costruito separatamente.</p>
+<h2>Gioco e stoccaggio</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Campo di applicazione e risultato testati</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KR- Build</td>
+<td>422 esami di successo. Ri-sbloccaggio 422, più l&#x27;inizio della finestra, la pausa, il ritorno e l&#x27;estremità regolare.</td>
+</tr>
+<tr>
+<td>Gioco del mondo</td>
+<td>29 Arenes × 75 eventi; 1.166.400 Chiamate di simulazione, senza errori nella selezione, posizioni, stress e confini proiettili.</td>
+</tr>
+<tr>
+<td>Matrice doppia</td>
+<td>528 Coppie × 29 Fasi × entrambe le sequenze. 30.624 Duelli, dieci livelli di intelligenza artificiale in evoluzione, nessun limite di tempo è superato. Il secondo giro ha prodotto un byte-come CSV.</td>
+</tr>
+<tr>
+<td>Modalità di gioco</td>
+<td>128 Giochi della serie precedente e 51 Altri giochi con 490 Criteri di prova. Aggiuntivi 290 Gioca per dieci nuove modalità in tutte le fasi. Due serie UI con 321 e 221 test di successo.</td>
+</tr>
+<tr>
+<td>Campagna II</td>
+<td>Tutti 15 Capitoli e sei archivi segreti con due e quattro posti AI. Il gruppo misto raggiunse anche l&#x27;estremità nascosta.</td>
+</tr>
+<tr>
+<td>Figure</td>
+<td>706 Controllo delle cifre, 721 esami di ingegneria; e 921 Controllo editoriale. 429 varie rappresentazioni, completa lega AI con 528 incontri.</td>
+</tr>
+<tr>
+<td>Centro centrale</td>
+<td>133 test di successo con vecchio profilo 0.9.0, stadi, immagini di rete, studio e 25 I titoli di Jukebox.</td>
+</tr>
+<tr>
+<td>Azienda</td>
+<td>125 controlli, compresi i passaporti di identità e francobolli, da 1.0.0, mappe, corsa di combattimento reale, carta di successo, simulatore, cambiamento del profilo, esportazione, recupero, dati corrotti e mod.</td>
+</tr>
+<tr>
+<td>Archivio di film</td>
+<td>19 Le vecchie scene della versione 1.0.0 leggi e trasferisci localmente al nuovo formato. I dati di taglio e i vecchi pacchetti di rete sono stati respinti.</td>
+</tr>
+</tbody>
+</table>
+<p>Il Separato <a href="Dokumentation-Figuren110.md.html">Remi di figura</a> Incluso 94.560 Duelli. Rita Vincere 2.392 di 4.800 incontri diretti, Torsten 2.395, 13 Si sono finiti in una cravatta. La distribuzione differisce per fase. Vinto da professionisti Rita 217 di 480 Contributi, su tirocinio 300 di 480. Il risultato complessivo non occupa un equilibrio pari a ogni singola combinazione.</p>
+<p>Durante l&#x27;integrazione, tra l&#x27;altro, una cartella mod a doppio foglio, un reset ha colpito statistico, maniglie troppo corte e carichi speciali, così come una trappola con forza finale erroneamente adottata sono stati evidenti. Dopo le correzioni, i controlli associati sono stati eseguiti di nuovo. Nel test statistico 22 ha colpito sulla mappa 22 Contatti in combattimento.</p>
+<h2>Misure con VSync</h2>
+<p>Ogni corsa deve contenere 780 immagini senza carico vocale, 780 con un carico vocale sintetico, e 600 Riproduci immagini. Il tempo attivo include l&#x27;ingresso, la simulazione, il disegno e il tempo di attesa in SDL_RenderPresent. La fase di attesa prevista prima dell&#x27;ingresso viene letta in flussi anche nell&#x27;intervallo di uscita.</p>
+<table>
+<thead>
+<tr>
+<th>Valore di misura</th>
+<th style="text-align:right">Processo di sviluppo</th>
+<th style="text-align:right">Stand finale A</th>
+<th style="text-align:right">Stand finale B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tempo attivo, median in ms</td>
+<td style="text-align:right">8,978</td>
+<td style="text-align:right">8,980</td>
+<td style="text-align:right">8,991</td>
+</tr>
+<tr>
+<td>Tempo attivo, 99. Percentuale in ms</td>
+<td style="text-align:right">12,805</td>
+<td style="text-align:right">10,646</td>
+<td style="text-align:right">9,673</td>
+</tr>
+<tr>
+<td>Tempo attivo, massimo in ms</td>
+<td style="text-align:right">29,656</td>
+<td style="text-align:right">60,164</td>
+<td style="text-align:right">40,400</td>
+</tr>
+<tr>
+<td>Tempo attivo 16,67 - Si&#x27;</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>Distanza di uscita, mediana in ms</td>
+<td style="text-align:right">16,666</td>
+<td style="text-align:right">16,667</td>
+<td style="text-align:right">16,668</td>
+</tr>
+<tr>
+<td>distanza di uscita, 99. Percentuale in ms</td>
+<td style="text-align:right">19,126</td>
+<td style="text-align:right">18,031</td>
+<td style="text-align:right">17,342</td>
+</tr>
+<tr>
+<td>Ritorni attuali al secondo</td>
+<td style="text-align:right">59,94</td>
+<td style="text-align:right">59,82</td>
+<td style="text-align:right">59,84</td>
+</tr>
+</tbody>
+</table>
+<p>Il tempo attivo è rimasto su 99. percentualeile in tutte e tre le piste sotto 16,67 - Signora. Le immagini individuali hanno superato la soglia. La panca di prova misura il ritorno dalla chiamata di presentazione. Un tempo di immagine garantito o la latenza sullo schermo fisico non può essere derivata da questo.</p>
+<h2>Rete e voce</h2>
+<p>I cinque profili locali di ritardo ciascuno utilizzato 120 Risposte senza e 120 con carico vocale sintetico. Il programma di test isolato utilizzato TCP 49289, La versione portatile della porta regolare 47931.</p>
+<table>
+<thead>
+<tr>
+<th>Specificazione</th>
+<th style="text-align:right">P95 senza carico vocale in ms</th>
+<th style="text-align:right">P95 con carico vocale in ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 - Si&#x27;</td>
+<td style="text-align:right">3,01</td>
+<td style="text-align:right">3,56</td>
+</tr>
+<tr>
+<td>40 - Si&#x27;</td>
+<td style="text-align:right">44,88</td>
+<td style="text-align:right">44,14</td>
+</tr>
+<tr>
+<td>80 - Si&#x27;</td>
+<td style="text-align:right">91,40</td>
+<td style="text-align:right">85,23</td>
+</tr>
+<tr>
+<td>150 - Si&#x27;</td>
+<td style="text-align:right">157,59</td>
+<td style="text-align:right">154,35</td>
+</tr>
+<tr>
+<td>80 ms con fluttuazioni</td>
+<td style="text-align:right">105,84</td>
+<td style="text-align:right">110,54</td>
+</tr>
+</tbody>
+</table>
+<p>Tutti 1.200 TLS- Sono arrivati gli answer. La coda più grande misurata inclusa 423 Byte. Non è stato contato nessun blocco linguistico perso. È Relay Consegnato addizionale 240 Risposte. I core server nativi di ciascuno esistevano 341 Test di immagine di rete per 29 modalità e 29 Arenas. Anche controllato erano accesso in camera, lingua di gruppo, chat di pubblico, ripartizione della connessione, sostituto AI, nuovo biglietto di ripresa e cambio host.</p>
+<p>L&#x27;ospite sostitutivo apre una nuova lobby protetta. Il gruppo riavvia il gioco interrotto lì. I test vocali hanno usato dispositivi virtuali e segnali di prova. Intestazioni reali, acustica delle camere, percorsi Internet e server pubblici non sono stati praticamente testati. Il confronto delle versioni volontarie è stato controllato con nove risposte locali. I testi inglesi sono stati traslati in modo automatico e parzialmente revisionati. Nel caso di testi compositi, i frammenti tedeschi possono rimanere.</p>
+<h2>Ripeti</h2>
+<p><a href="Labor-README.md.html">Suite di prova</a> · <a href="Dokumentation-Entwicklung.md.html">Windows- Build</a> · <a href="Dokumentation-Modi110.md.html">Modalità di gioco</a> · <a href="Dokumentation-Figuren110.md.html">Figure e equilibrio</a> · <a href="Dokumentation-Mehrspieler.md.html">Server e lingua</a></p>
+</article>
+<a href="../../developer.html?lang=it-IT#d4">← Guida allo sviluppo</a></main></body></html>

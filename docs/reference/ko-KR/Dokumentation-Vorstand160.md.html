@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko-KR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>협력업체 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=ko-KR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=ko-KR#d4">← 개발자 안내서</a><a href="../../index.html?lang=ko-KR">게임 가이드</a></nav>
+<select id="lang" aria-label="언어"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" selected>한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>한국어 · 기계 번역 · <a href="../Dokumentation-Vorstand160.md.html" lang="de">Deutsch</a></small><article><h1>협력업체</h1>
+<p>의 역사 E-POST CHAOS 그룹 본사, 시나리오 아래 시작 <strong>협력업체</strong> 그리고 본부를 열어 놓습니다. 이 회사는 게임 계산기에 실행됩니다. 다른 사람들은 브라우저를 통해 당신과 함께 일합니다. 모두 모두 19 전송 영역. 자체 서버와 독립적 인 회사에 대해서는 <a href="Dokumentation-Wirtschaft170.md.html">연속 작동</a>.</p>
+<h2>현지에서</h2>
+<p>프로젝트 폴더에서 시작 Python 으로 3.10 의 서비스. 인수는 게임 파일이 있는 Active score의 폴더입니다 <code>Vorstand.txt</code> 생산.</p>
+<pre><code class="language-powershell">py -3 Online/Vorstand.py &quot;C:\Spiele\Mein Profil&quot;
+</code></pre>
+<p>의 의 의 <a href="http://127.0.0.1:8160/">널</a> 출시에서 발행된 9개의 키 중 하나를 입력합니다. 여러 역할은 별도의 탭에서 작동 할 수 있습니다. 서비스는 새로운 키를 매번 다시 시작합니다.</p>
+<table>
+<thead>
+<tr>
+<th>키 키</th>
+<th>관련 기사</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>- 연혁</td>
+<td>모든 공유 영역</td>
+</tr>
+<tr>
+<td>의정부</td>
+<td>금융, 투자, 위치, 경쟁, 미래 펀드, 세계 시장</td>
+</tr>
+<tr>
+<td>IT</td>
+<td>KR Research Labs</td>
+</tr>
+<tr>
+<td>연구분야</td>
+<td>연구 및 KR Research Labs</td>
+</tr>
+<tr>
+<td>물류</td>
+<td>계약, 함대, 위치</td>
+</tr>
+<tr>
+<td>의 의</td>
+<td>회사 스포츠</td>
+</tr>
+<tr>
+<td>사업장소개</td>
+<td>사업장소개</td>
+</tr>
+<tr>
+<td>의 특징</td>
+<td>계약, 함대, 연구, 커피</td>
+</tr>
+<tr>
+<td>의 의 의 의</td>
+<td>직원, 개인 생활, 업무의</td>
+</tr>
+</tbody>
+</table>
+<p>상단의 영역을 선택하고 화면의 화살표 키와 작업을 확인합니다. 그들의 의미는 왼쪽과 오른쪽 게임에 대응합니다. 3 초마다 디스플레이 업데이트. 게임은 그 다음 현재 데이터와 유효한 돈으로 주문을 확인합니다. 다음 결정을 내릴 때 결과를 확인합니다. 변경할 때 선택된 사람에 대해 말하십시오. 이 서비스는 대기 순서를 건너지 않습니다. 게임 보기가 계속되면 20 서비스가 초가 실패하면 새로운 주문을받지 않습니다.</p>
+<h2>개인 네트워크</h2>
+<p>hostname에 대한 유효성을 사용 TLS- 인증 및 관련 개인 키. 게임 컴퓨터의 LAN 주소로 예 주소를 대체합니다.</p>
+<pre><code class="language-powershell">py -3 Online/Vorstand.py &quot;C:\Spiele\Mein Profil&quot; --host 192.168.1.25 --port 8160 --cert zertifikat.pem --key schluessel.pem
+</code></pre>
+<p>Players는 브라우저를 엽니다 HTTPS 해당 호스트명과 포트로 주소. 보호된 채널을 통해 각각의 릴 키에 만 전달합니다. 서비스는 신뢰할 수있는 LAN 또는 VPN의 개인 라운드를 위해 예정됩니다. 그와 함께 Strg+C. 게임은 평소처럼 회사를 절약합니다.</p>
+</article>
+<a href="../../developer.html?lang=ko-KR#d4">← 개발자 안내서</a></main></body></html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="sv-SE" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KRVN 2.0 · UDP-paths · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=sv-SE">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a><a href="../../index.html?lang=sv-SE">Spelhandbok</a></nav>
+<select id="lang" aria-label="Språk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" selected>Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Svenska · Maskinöversättning · <a href="../KRVN-docs-UDP.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · UDP-paths</h1>
+<h2>engagemang och förtroende</h2>
+<p>Kontrolllänken ska vara TLS Priser tre oberoende per par och rättegång 32-Byte keys. Den som Broker Jag vet alla tre. Endast en deltagare får sin individuella mäklare hemlighet. Båda får den gemensamma direkta nyckeln. Efter varje förändring måste nya nycklar utfärdas. En nyckel får aldrig användas för en andra session. Den som UDP-Husskydd mot utomstående tredje parter. För end-to-end skydd mot Broker Ansökan måste ha en egen autentiserad kanal som det fasta speletTLS Användning.</p>
+<p>Testad med Go 1.27.0 på Windows amd64. Den installerade Go-Standardbibliotek (BSD-)3-Clause erbjuder med crypto/tls De är TLS-lager för QUIC, men inte en full QUIC-transport. I den testade modul cache, ingen quic-go var tillgänglig. Detta genomförande använder endast standardbibliotek, utan en ny VPN-tjänst, drivrutiner eller pakethämtning. Det är ett eget dataprotokoll, utan QUIC eller STUN- Förenlighetsanspråk.</p>
+<h2>Bygga och binda</h2>
+<p>Alla paket använder maximalt 1.200 Bytes UDP- nyttolast inklusive 53 Byte protokoll ansträngning. IP- och UDP-Huvudena läggs till. Gränsen garanterar inte fragmenteringsfrihet. Det är UDP- Mäklarens mål kommer från TLS- Kontrollkanal. Varje par kommer bara att ha en UDP-Socket används per sida för registrering, verifiering och sändning. DNS Identifiering av IP-familjen är före beslutstiden.</p>
+<p>HKDF-SHA-256 Derivation använder tomt salt, respektive sessionsnyckel och UTF-8 Text krvn/udp/v1/ följt av upp eller ner för mäklare länk och värd eller gäst för direktsändningsriktningen. Den första 32 Den byte ger AES-256 Nycklar, nästa 16 Byte av den offentliga uppgiftsidentifieraren. Standard GCM med slumpmässig 96-Bit-Nonce (Comer).NewGCMWithRandomNonceskyddar varje paket. Utgången slutar senast efter varje nyckel 2^31 Paket. Ett par behöver nya nycklar.</p>
+<table>
+<thead>
+<tr>
+<th>Position</th>
+<th>Innehåll</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–15</td>
+<td>Session och riktning identifierare</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Meddelande typ</td>
+</tr>
+<tr>
+<td>17–24</td>
+<td>Big-endian räknare 1, efter riktning och typ</td>
+</tr>
+<tr>
+<td>25–36</td>
+<td>Slumpmässigt nonce</td>
+</tr>
+<tr>
+<td>37 till 16 Byte före slutet</td>
+<td>Krypterad användbar data</td>
+</tr>
+<tr>
+<td>Senaste 16 Bytes</td>
+<td>GCM-Day</td>
+</tr>
+</tbody>
+</table>
+<p>Bytes 0–24 är ytterligare autentiserade data. Först efter giltig dag uppdaterar mottagaren mottagaren 512 Paketövergripande upprepa fönster per riktning, session och typ. TCP-Framing förekommer inte i dessa paket. Var och en av följande UDP-Datagram innehåller exakt en ram.</p>
+<table>
+<thead>
+<tr>
+<th>Typ av typ</th>
+<th>Användbara data och effekter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 HELLO</td>
+<td>1.147 Byte filling. Den som Broker Minns källtalet som observerats efter framgångsrik autentisering.</td>
+</tr>
+<tr>
+<td>2 CHALLENGE, 3 PROOF</td>
+<td>32 slumpmässig byte som en skyddad fråga och svara via samma adress.</td>
+</tr>
+<tr>
+<td>4 READY</td>
+<td>Först efter bekräftelse av båda adresserna. Tomma om bara Relay, annars tillåten kandidat i binärt format av netip.AddrPort (IP följt av Little-Endian-Port).</td>
+</tr>
+<tr>
+<td>5/6 RELAY PROBE/OK, 7/8 DIRECT PROBE/OK</td>
+<td>1.147 Byte med stora endian nanosekunder sedan lokal teststart och fyllning. Motparten skickar tillbaka värdet.</td>
+</tr>
+<tr>
+<td>9 SEGMENT</td>
+<td>8 Byte Segment Index, Big Endian 0, följt av 1–1.139 data bytes.</td>
+</tr>
+<tr>
+<td>10 RECEIPT</td>
+<td>Bekräftat segmentindex och nästa läsningsposition som två big-endian64-bit värderingar.</td>
+</tr>
+<tr>
+<td>11 MESSAGE</td>
+<td>Upp till 1.147 Byte oberoende, opålitliga budskap.</td>
+</tr>
+<tr>
+<td>12/13 PING/PONG</td>
+<td>8 Byte för att bevara anslutningen.</td>
+</tr>
+<tr>
+<td>14/15 FINISH/FINISHED</td>
+<td>Index bakom det senaste segmentet som 64-Bit-Big-Endian värde.</td>
+</tr>
+</tbody>
+</table>
+<p>Om endast Relay Det finns Broker Ingen adress till partnern och kunden utvärderar inte en kandidat. Den som Broker accepterar som målet endast den registrerade motsvarigheten. Vid <a href="KRVN-docs-Verzeichnis.md.html">Ändring av UDP-Uppdrag</a> En ny autentiserad utmaning bekräftar källporten. När kontrollkanalen går förlorad är en ny anslutningsinställning nödvändig. Den som Relay Processen begränsad till 1.024 Par och per sekund 30.000 Paket eller 21 MB till sändare och 250.000 FIG. 175 Total MB. Begränsningarna för upptaget av kontrollskiktet gäller dessutom.</p>
+<h2>Anslutningsbeteende</h2>
+<p>Handskakningen försöker för maximum 1.870 ms i intervaller av 100 ms den valda vägen. Inte mer än 20 Direktkontroller per sida är tillåtna. Det automatiska läget kontrollerar parallellen Relay-Street. En bekräftad direkt väg har prioritet. Om bekräftelsen inte är framgångsrik Relay-Test UDP-Relay vald. Kontrollskiktet balanserar både röster och kan användas i automatiskt läge om det misslyckas TCP Användning. Den som 1.200 Byte check upptäcker många MTU-problem men detekterar inte en exakt väg MTU. Vid fel i pågående överföring är en ny anslutningsinställning nödvändig. Det finns ingen transparent växling eller pågående kostnadsoptimering mellan vägar.</p>
+<p>Ett segment index betecknar en konstant sekvens av byte. Dess längd är den autentiska datagramlängden minus huvudstorlekar. Upprepad användning av samma index och färska paketnummer. Köen ska innehålla upp till 256 Segment per riktning. Endast ett komplett prefix levereras. Segment utanför det mottagande fönstret får inte bekräftelse. De skickas om när det inte finns något utrymme. Sändaren blockerar när fönstret är uttömt tills bekräftelsen eller tidsfristen. Indexet slutar innan 2^60. De separata datagram kö kasserar 32 Vänta meddelanden ytterligare ingångar.</p>
+<p>Överbelastningskontrollen ska börja vid 16 Det växer bara exponentiellt, tillsats efter första timeout. I händelse av förlust är fönstret iögonfallande på en gång per förlustintervall 80 Procent, minst sex segment. Sändaren begränsar utgången till 24 segment per pass med RTT-beroende växellåda. RTT-uppskattningen använder endast segment som inte är återsända. Filtret väger nya RTT-värden med 1/8 och absoluta avvikelser med 1/4. Timern använder RTT plus fem avvikelser, begränsade till 45 Ms till 2 s. Efter 20 utan bekräftelse på väntesegment, eller 40 s utan att ta emot avbryter anslutningen. Efter 15 s överföring paus, en varaktig skickas.</p>
+<p>CloseWrite väntar på alla segmentsbekräftelser och ett bekräftat slut. En skrivtidsfrist begränsar denna väntan. Stäng avbryter anslutningen omedelbart och kan kassera väntande data. En mottagande EOF kräver att hela det tillkännagivna prefixet har lästs. Ett ofullständigt mottaget slut leder till timeout istället för en låtsas framgångsrik EOF.</p>
+<h2>Lokala tester</h2>
+<p>I paketkatalogen med isolerad Go- och temp kataloger.</p>
+<pre><code class="language-powershell">go test -timeout 8m -parallel 4 -json -count=1 ./udp
+go test -timeout 80s -count=1 -json -run 'TestD01|TestT03Blackhole' ./transport
+</code></pre>
+<p>Den som UDP Test använder riktiga loopback sockets och kontrollerar båda riktningarna med byte-accurate jämförelse. Testprogrammet simulerar överföringen före respektive utgående klientuttag med 10 Mbit/s, 40 ms betyder envägsavskrivning och ±15 ms jitter. 3 Procent av paket misslyckas, i 1 procent skickas en kopia och 2 Procentandel erhållen 30 ms extra fördröjning. Frön 4, 42 och 2026 tillämpas på den första riktningen, frö plus en för motsatt riktning. Använda stresstestet 10 Procentfel och avbryter sekunder 1 till 4. Systemets schemaläggning och det faktiska antalet paket påverkar drifttiden. Detta är ett test inom en process. Dataskyddskontrollen fångar direkta paket vid överföringsgränsen och kandidatbyte av de dekrypterade READY-Nyheter. Det ersätter inte en komplett analys av inbäddade spelnyheter, eller ett försök över två Internetanslutningar.</p>
+</article>
+<a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a></main></body></html>

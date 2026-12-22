@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KRVN 2.0 · Integração em um segundo projeto · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=pt-BR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=pt-BR#d4">← Guia de desenvolvimento</a><a href="../../index.html?lang=pt-BR">Manual do jogo</a></nav>
+<select id="lang" aria-label="Idioma"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" selected>Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Português (Brasil) · Tradução automática · <a href="../KRVN-docs-API.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · Integração em um segundo projeto</h1>
+<p>Entendido api/krvn.h e api/krvn.hpp para o diretório de inclusão de seu KR Projeto. Use #include &quot;krvn.hpp&quot;na C++20 Seção de um main.kr. Adiante Linux Antes de incluir o cabeçalho KRVN_DYNAMIC deve ser definido, ou libkrvn.so deve ser ligado. Lugar KRVN.dll Ou libkrvn.so ao lado do executável. Adiante examples/main.kr.in Você pode encontrar um exemplo completo. Nem o cliente, nem o Broker Importações SDL ou código de jogo.</p>
+<h2>Ciclo de vida</h2>
+<p>Um dono por cada Context, Não há cópias. Antes de iniciar ca, limite e modo definido. criar recebe o endereço corretor com TCP-Porto, identificação da aplicação, identidade do hospedeiro, Relay- Política e senha opcional. Em caso de.. READY O convite está disponível. Primeiro ligue para o cliente e o identificador de aplicativo, digital e Broker Checado. Ligue para a junta somente após confirmação. Chamada bem sucedida significa ordem aceita. Só o Connected dá ao par para I/O Livre. O papel aceita o par quando recupera este evento. Verifique o homólogo com um protocolo interno autenticado antes de enviar conteúdo privado.</p>
+<p>A pesquisa não fornece nada, READY, CONNECTED, CLOSED, ERROR_EVENT, escutado ou parado. As estatísticas fornecem o caminho e a medição inicial do tempo de transporte em milissegundos. Não é uma medição contínua de latência. Depois de um erro de conexão, descarte o fluxo. Chame uma parada antes de uma nova sessão. Pare e saia, são repetiveis. Uma nova tentativa requer uma prova válida de acesso. DNS, TLS E as tomadas estão correndo Go-Trabalhadores. O destruidor descarta o cabo. Os trabalhadores terminam assincronicamente após a cessação.</p>
+<h2>C-ABI</h2>
+<p>krvn_v1 aceita um ponteiro para krvn_request De acordo com api/krvn.h. A chamada nativa usada uint64_t Para o monotonamente premiado punho, quatro uint32_t para operação, par, comprimento e capacidade, e o ponteiro para o buffer de chamada. Nova escreve a maçaneta. Livres o levarão. Máximo 32 Contextos por biblioteca, até 31 Opostos por quarto. Não há pontos após a ligação para o cliente. O API requer memória válida que é exclusivamente acessível durante a chamada.</p>
+<p>O CREADO espera 8 zero-terminados UTF-8- Campos em ordem Broker, App, Pin, Relay-Bit, senha, arquivo CA, modo, limite de participante. A sociedade está esperando um convite. Relay-Bit, senha, arquivo CA e modo. Relay-Bit é 0 Ou 1 como um sinal. PARSE pega um campo e responde com Broker, Pin, App, Alias e Relay-Bbit. INVITE devolve um convite zero. POLL e STATs usam tipo, identificação de pares, caminho, categoria de erro e milissegundos. Números são texto decimal. Controle de buffers não excedendo 8192 Byte. As despesas anulam a entrada. ACEPTO ou OBRE ativa o fluxo bidirecional do par. Fecha ou cancela isso. Identidades de pares só podem ser usadas na sessão.</p>
+<p>LEIA E ESCRITA Trabalha com qualquer bytes e permite acessos parciais. Retorno positivo para o número de bytes transferidos ou classificados; 0 para WOULD_BLOCK, −1 Para EOF ou par ausente, −2 Para argumentos inválidos3 Para limites de capacidade4 para uma condição errada e..5 para um canal não suportado. Repita chamadas temporariamente bloqueadas no próximo tique. A aplicação estabelece seu próprio limite de tempo total. TCP Os dados não estão disponíveis. UDP ENVIAR E RECEBER no máximo 1024 bytes de aplicação. Um tampão de recepção que é muito pequeno descarta o datagrama.</p>
+<p>O ABI é o ponto de encontro por par por direção 16 Bloqueios de fluxo à 32 KiB mais mais ativo I/O e até 12 Datagramas. A fila de eventos deve 128 Lugares por contexto. O excesso de fluxo termina o contexto afetado. Configuração de conexão e acessos de arquivos para os próprios arquivos CA são executados fora do loop do jogo. O envelope C++ só verifica o DLL no diretório de aplicativos e sistemas.</p>
+<h2>Adições à versão 2.0</h2>
+<p>Todas as ligações são feitas pelo mesmo ITB. É mesmo <a href="KRVN-docs-Verzeichnis.md.html">Lista de listas</a> Explicando o processo e limites. As entradas são cordas de caracteres terminadas por bytes nulos.</p>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Chamada para propostas</th>
+<th>Entrada ou retorno</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>19</td>
+<td>META</td>
+<td>Título, região, número de modo, força do jogo, público, espectador permitido, pino anfitrião. - Pronto antes de criar.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>BROWSE</td>
+<td>Broker, App, campo reservado, arquivo CA, força do alvo, número do jogo ou..1. Resultado do evento 6 (LISTED).</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ROOM</td>
+<td>-Indice desligado 0 no campo de pares. Fornece código, título, região, número do modo, força, participante, limite, senha necessária, Relay Só espectadores, espectadores, só espectadores.</td>
+</tr>
+<tr>
+<td>22</td>
+<td>SHORT</td>
+<td>Broker, App, Pin ou campo vazio, Código, Relay-Bit, senha, arquivo CA, modo de transporte.</td>
+</tr>
+<tr>
+<td>23</td>
+<td>SUCCESSOR</td>
+<td>Entrega ao anfitrião a chave confidencial para o sucessor.</td>
+</tr>
+<tr>
+<td>24</td>
+<td>RECLAIM</td>
+<td>Código espacial, chave do sucessor. - Está entre o Meta e o Create.</td>
+</tr>
+<tr>
+<td>25</td>
+<td>UPDATE</td>
+<td>Número do modo no campo de pares e um campo para o rótulo de &quot;somente visualizador&quot;.</td>
+</tr>
+</tbody>
+</table>
+</article>
+<a href="../../developer.html?lang=pt-BR#d4">← Guia de desenvolvimento</a></main></body></html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pl-PL" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1.6.0 · Bernd Betriebsblind oraz Lothar Lagerbestand · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=pl-PL">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=pl-PL#d4">← Poradnik programisty</a><a href="../../index.html?lang=pl-PL">Instrukcja gry</a></nav>
+<select id="lang" aria-label="Język"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" selected>Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Polski · Tłumaczenie maszynowe · <a href="../Dokumentation-Balance160.md.html" lang="de">Deutsch</a></small><article><h1>1.6.0 · Bernd Betriebsblind oraz Lothar Lagerbestand</h1>
+<p><strong>Ulepszona, pozostała różnica otwarta.</strong> Wyizolowane eksperymenty pokazują wpływ specjalnego ataku. Zaletą Lotharu pozostaje nawet identyczne wartości podstawowe dla bliskiego zasięgu walki, prędkości jazdy i wagi. Testowane akcje wymiany zmieniają znaki osobliwości i tylko częściowo wyjaśnić różnicę. Rdzeń bitwy zachowuje więc dwa wzory ataku i podstawowe wartości. Po drugiej próbie, tylko czas przeładowania dwóch ataków specjalnych został zmieniony.</p>
+<h2>Budownictwo</h2>
+<p>Próbka jest zgodna z trzema pierwszymi grupami serii kontrolnej w Labor/Adapter153/duelle.py. Inne role to inne 98 Stosuje się liczby z wyjątkiem dwóch liczb testowych. Porównanie bezpośrednie 80 Wynik 89 został usunięty z oceny tak, że przeciwnik pozostaje bez zmian w każdym porównaniu. Dwie role walczyły z tymi samymi przeciwnikami przy tych samych wartościach wyjściowych. Wynik jest na wariant i rolę 98 Opponent × 3 Wyjąć - wartości wychodzące × 2 Sekwencje zasiedzeń × 2 Środowisko = 1.176 Walki. Etap 1, Trzy życia, Classic, z obiektami i chaosem. Dla j 0 do 2 i przeciwnik k k stosuje wartość wyjściową 731001 + 100j + k i Arena ( 7k + 31j ) modulo 100.</p>
+<p>W oddzielnej kopii stanowiska do badań matrycy, pod MinGW GCC 16.1 ustawiono wartości ról na bieg i wywołania ognia w technice : : specjalne zróżnicowane. Eksperymentalne ustawienie zatrzymało rolkę - dane pocisku i późniejszą kontrolę trajektorii. Wzór ataku zawiera liczbę, wysokość startu, prędkość pionową i współczynnik prędkości. Kolumny pokazują zwycięstwa z każdego 1.176 Walki.</p>
+<table>
+<thead>
+<tr>
+<th>Badanie</th>
+<th style="text-align:right">Bernd</th>
+<th style="text-align:right">Lothar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bez zmian</td>
+<td style="text-align:right">499</td>
+<td style="text-align:right">730</td>
+</tr>
+<tr>
+<td>Zakres walki 95</td>
+<td style="text-align:right">507</td>
+<td style="text-align:right">705</td>
+</tr>
+<tr>
+<td>Uruchom - czas 330</td>
+<td style="text-align:right">498</td>
+<td style="text-align:right">718</td>
+</tr>
+<tr>
+<td>Masa ciała 100</td>
+<td style="text-align:right">482</td>
+<td style="text-align:right">700</td>
+</tr>
+<tr>
+<td>Wszystkie trzy poprawki</td>
+<td style="text-align:right">530</td>
+<td style="text-align:right">710</td>
+</tr>
+<tr>
+<td>Oba z ujęciem z wysokości 46, Pionowo 0, współczynnik 0,93</td>
+<td style="text-align:right">499</td>
+<td style="text-align:right">682</td>
+</tr>
+<tr>
+<td>Odwrócone wzory strzałów</td>
+<td style="text-align:right">545</td>
+<td style="text-align:right">682</td>
+</tr>
+<tr>
+<td>Wzór strzelecki i bliski zasięg walki odwrócony</td>
+<td style="text-align:right">576</td>
+<td style="text-align:right">660</td>
+</tr>
+</tbody>
+</table>
+<p>Lothar Hates podwójny strzał zaczyna się od wysokości 29 oraz 77, Pionowe, pionowe49, współczynnik 0,84. Przejęcie Bernd Ten wzór, zwiększa swój współczynnik wygranej 3,91 punkty procentowe. Lothar przegrywa przy przełączaniu na pojedynczy strzał 4,08 punkty procentowe. Zakres normalnego ataku sam w sobie nie wyjaśnia także jego wyniku. W sztucznej inteligencji używanej na tym poziomie, na przykład trajektorie i interakcja między czasem ataku a ruchem biegowym pozostają różne.</p>
+<p>Ta próba rozpoznawcza nie zastępuje 4.752 Walki o każdą liczbę od spadku 1.5.3. Kolejne potwierdzenie sprawdza, czy nie ma innej zmiany. Inne poziomy ptasiej grypy i gracze z człowieka nie są częścią tego pomiaru.</p>
+<h2>Druga seria z niezmienionymi wzorami zdjęć</h2>
+<p>Bernd Zmienia jedno szkło powiększające, Lothar ładuje dwa pudełka. Zmiany 4, 8 oraz 12 Ramki porównano z poprawą normalnego powrotu do zdrowia. Wartości ujemne stosuje się do Bernd, - Na pewno Lothar. Dla każdej komórki, to znowu jest 1.176 Walki. Wartość wyjściowa wynosi 22 Ramki, specjalne 52.</p>
+<table>
+<thead>
+<tr>
+<th>Specjalna / Normalna w ramkach</th>
+<th style="text-align:right">Wygrane Bernd</th>
+<th style="text-align:right">Wygrane przez Lothar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 / 0</td>
+<td style="text-align:right">499</td>
+<td style="text-align:right">730</td>
+</tr>
+<tr>
+<td>0 / ±2</td>
+<td style="text-align:right">513</td>
+<td style="text-align:right">718</td>
+</tr>
+<tr>
+<td>±4 / 0</td>
+<td style="text-align:right">520</td>
+<td style="text-align:right">696</td>
+</tr>
+<tr>
+<td>±8 / 0</td>
+<td style="text-align:right">516</td>
+<td style="text-align:right">676</td>
+</tr>
+<tr>
+<td>±12 / 0</td>
+<td style="text-align:right">544</td>
+<td style="text-align:right">643</td>
+</tr>
+<tr>
+<td>±6 / ±2</td>
+<td style="text-align:right">525</td>
+<td style="text-align:right">678</td>
+</tr>
+</tbody>
+</table>
+<p>Najbliższa odległość w tym ograniczonym poszukiwaniu została znaleziona na ±12 Ramki. In forschung.hpp technika zestawów : : uruchomienie specjalnej technologii 80 czas blokowania 40 oraz 89 dnia 64 Ramki. Dotyczy to również kopiowania odpowiedniej techniki. Zachować wszystkie inne techniki 52 Ramki. Aktywny atak pozostaje 21 Długie ramy. W przypadku 60 Hz oznacza zmianę każdego z następujących parametrów  0,2 Sekundy.</p>
+<h3>Potwierdzenie z utrzymywanymi sytuacjami startowymi</h3>
+<p>Dla każdego z nich 98 Przeciwnicy stali się grupami j = 4 do 11 planu kontroli, który nie wystąpił w wyszukiwaniu parametrów. Dla porównania bezpośredniego 400 Dalsze sytuacje początkowe z wartością wyjściową 21719011 + j i Arena ( )623 + 31j ) modulo 100 dla j = 0 do 399. Każda sytuacja ponownie obejmuje zarówno sekwencje siedzeń, jak i oba środowiska. Różnica polega na zmianie stopy wygranej w punktach procentowych. Zbliżenia 95 Odstęp procentowy opiera się na parametrach różnic na przeciwnika, w bezpośrednim porównaniu na wartość wyjściową, ze średnią ± 1,96 Standardowe błędy.</p>
+<table>
+<thead>
+<tr>
+<th>Ocena</th>
+<th style="text-align:right">Jak dotąd</th>
+<th style="text-align:right">Nowy</th>
+<th style="text-align:right">Zmiana</th>
+<th style="text-align:right">Interval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bernd przeciwko polu</td>
+<td style="text-align:right">1.300/3.136 (41,45 %)</td>
+<td style="text-align:right">1.403/3.136 (44,74 %)</td>
+<td style="text-align:right">+3,28</td>
+<td style="text-align:right">+1,48 do +5,09</td>
+</tr>
+<tr>
+<td>Lothar przeciwko polu</td>
+<td style="text-align:right">1.942/3.136 (61,93 %)</td>
+<td style="text-align:right">1.796/3.136 (57,27 %)</td>
+<td style="text-align:right">−4,66</td>
+<td style="text-align:right">−6,48 -2,83</td>
+</tr>
+<tr>
+<td>Bernd przeciwko Lotharowi</td>
+<td style="text-align:right">470/1.600 (29,38 %)</td>
+<td style="text-align:right">579/1.600 (36,19 %)</td>
+<td style="text-align:right">+6,81</td>
+<td style="text-align:right">+3,96 do +9,67</td>
+</tr>
+</tbody>
+</table>
+<p>Kierunek zmiany jest potwierdzony w obu liczbach. Bezpośrednie łączenie pozostaje wyraźnie na korzyść Lothara. Nowe kwoty w terenie również są poza zakresem 45 do 55 Procent</p>
+<h3>Krzyż - sprawdź zainstalowany stojak</h3>
+<p>Z niezmienionymi Labor/matrix.cpp A rdzeń został zbudowany 7.872 Bitwy bierzmowania są ponownie - wykonywane. Podczas pierwszego porównania plików jedynie pole grupowe odbiegło. Wyizolowany parametr uruchomił go do zmiany czasu blokady, a następnie napisał Grupę 0. Oryginalny program napisał wpisany 12. Z regularną grupą wejściową 0 dla oryginalnego programu wszystkie trzy wydania CSV były bajtowe - równe. Wyniki nie zostały poparte - przetworzone.</p>
+<p>Pary sterujące 5/1, 8/10 oraz 77/64 Grane dodatkowo na wszystkich 100 Arenas, z siedzeniami sekwencyjnymi i obydwoma środowiskami. W 1.200 Wyniki zainstalowanego stoiska były bajtowe - jak do kontroli z oryginalnego czasu blokady. Badanie to nie obejmuje innych par ani wariantów reguł.</p>
+</article>
+<a href="../../developer.html?lang=pl-PL#d4">← Poradnik programisty</a></main></body></html>

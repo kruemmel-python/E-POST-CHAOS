@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es-ES" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pruebas de aceptación E-POST CHAOS 1.3.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=es-ES">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=es-ES#d4">← Guía de desarrollo</a><a href="../../index.html?lang=es-ES">Manual del juego</a></nav>
+<select id="lang" aria-label="Idioma"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" selected>Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Español · Traducción automática · <a href="../Dokumentation-Abnahme130.md.html" lang="de">Deutsch</a></small><article><p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/README.md">Volver al proyecto</a> · <a href="Labor-README.md.html">Suite de prueba</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse130">Datos y protocolos de medición</a></p>
+<h1>Pruebas de aceptación E-POST CHAOS 1.3.0</h1>
+<p>Am 19. Diciembre 2026 on Windows x64 con el KR Compiler IDE 4.3.2 Lo comprobé. Las pruebas se realizaron con sus propios directorios y perfiles de prueba. La carrera de cuatro horas fue omitida bajo petición.</p>
+<h2>Resultados</h2>
+<table>
+<thead>
+<tr>
+<th>Zona</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows-Juego</td>
+<td>El KR-Edificio y el estricto C++20-Test con <code>-Wall -Wextra -Werror</code> Tenían éxito. 627 Las pruebas integradas pasaron en la construcción y otra vez después de desempaquetar.</td>
+</tr>
+<tr>
+<td>Instalación de la instalación</td>
+<td>Todos 42 Los archivos en el ZIP coinciden con la carpeta compartida. El juego comenzó con Windows-Carpetas de sistema en la ruta de búsqueda. ventanas, SDL Y SAPI funcionó. Instalación, actualización y desinstalación recibieron sus propios archivos y modificados. La instalación rechazó una copia dañada deliberadamente del banco de música.</td>
+</tr>
+<tr>
+<td>Perfiles y control</td>
+<td>262 pruebas positivas con el perfil de prueba 0.9.0. Otros 288 pruebas utilizando datos de prueba 1.0.0 y 1.2.0. En la prueba de la tarjeta vieja, la prueba ocupó los asientos reservados 192 a 299. La configuración corregida comprueba la serie real 0 a 191 y 300 a 363 y los atributos de todos 64 Reajustando.</td>
+</tr>
+<tr>
+<td><a href="Dokumentation-Studio130.md.html">Campus, Studio and League</a></td>
+<td>914 Pruebas con datos de prueba de 1.1.0. Incluyendo una visita guiada a todos 20 salas, relaciones almacenadas, investigación, director, plataformas, mod export, importación, fusibles dañados, 24 Una temporada de ocho y una temporada 231 Juegos.</td>
+</tr>
+<tr>
+<td><a href="Dokumentation-Modi130.md.html">Campañas y modos</a></td>
+<td>902 criterios, 47 - Acciones selectivas; 514 pruebas de superficie; y 106 grabaciones de pantalla. Las combinaciones de 64 modos y 56 Se encontró a Arenes 3.584 Casos con 9.699.746 Pasos de simulación. El banco de pruebas tiene en cuenta las etapas fijas, la formación abierta y los pedidos fallidos de juego.</td>
+</tr>
+<tr>
+<td>Mundo del juego</td>
+<td>56 arenas; y 250 Tipos de evento en 14.000 combinaciones, 7.508.854 Llama, no hay errores.</td>
+</tr>
+<tr>
+<td>Caos con extras</td>
+<td>225.792 Duels, todos 2.016 Parejas de roles por arena en ambas secuencias de asientos. 112.945 Gana en la plaza 1, 112.667 en cuadrado 2, 180 Dibuja. Mediano 1.807 Pasos de simulación. Todos 250 Ocurrieron los primeros acontecimientos. Una segunda simulación que produce archivos CSV de byte.</td>
+</tr>
+<tr>
+<td><a href="Dokumentation-Figuren130.md.html">Gráficos</a></td>
+<td>1.832 Pruebas mecánicas básicas; y 2.248, 3.325 y 2.455 Pruebas de extensión. 471 pruebas de cambio positivas. La muestra del estudio confirmada 1.600 Diferentes presentaciones y existieron 2.524 Pruebas.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/assets/Orchester.json">Música</a></td>
+<td>55 Grabaciones en 21 Grupos de instrumentos con sumas de comprobación PCM probadas individualmente. La prueba fue creada para todos 100 Títulos de diferentes señales estereoestereo finitas sin anulación digital. La calidad de grabación fue probada técnicamente. Para la impresión auditiva personal, el buzón de juke está disponible.</td>
+</tr>
+<tr>
+<td><a href="Dokumentation-Netzabnahme130.md.html">Red e idioma</a></td>
+<td>núcleos de servidor para Windows y Linux bajo WSL. Je 746 imágenes netas, siete variantes de combate a gran escala, ocho lugares activos y 16 Espectaores. El paquete portátil también pasó el cambio de host con cuatro y ocho jugadores, reemplazo de IA, seguimiento y la prueba del espectador. El acabado Windows- Los clientes existieron Relay- Examen y recepción 0, 40, 80 y 150 ms nominal de la hora y a 80 ms con jitter en cada caso 240 Completa TLS- Respuestas.</td>
+</tr>
+</tbody>
+</table>
+<h2>Balanza y límites</h2>
+<p>El <a href="Dokumentation-Figuren130.md.html">551.520 Serie de control dual y dos adicionales</a> Medir el comportamiento de AI. La comparación principal directa es 3.578 Victorias para Rita, 3.590 para Torsten y 32 Dibuja. El control independiente sobre 36.000 Los duelos no muestran desventajas globales estadísticamente demostrables Rita. Hay diferencias en el desglose por nivel de IA. Torsten Estaba en la ventaja del aprendiz, el tablero y el ordenador central, Rita para los aprendices. Otras cifras también reaccionan de manera diferente a la dificultad. Alex lograda 41,36 % en aprendices y 65,61 % en leyenda.</p>
+<p>Las pruebas de red utilizaron procesos locales separados, retrasos artificiales y señales de prueba. Los resultados no permiten ninguna declaración sobre conexiones específicas de Internet o la calidad de voz de varios auriculares físicos. Las instrucciones se dieron en 156 Las páginas son creadas y verificadas por muestras renderizadas.</p>
+<h2>Reloj con VSync</h2>
+<p>Cada carrera deberá contener 780 imágenes sin carga de voz, 780 con carga de voz y 600 en la repetición. VSync 1 Se mantuvo activo hasta la última imagen. El tiempo activo incluye simulación, dibujo y llamada de presentación. La distancia completa contiene entrada adicional y espera el tiempo programado.</p>
+<table>
+<thead>
+<tr>
+<th>Valor de medición</th>
+<th style="text-align:right">Correte 1</th>
+<th style="text-align:right">Correte 2</th>
+<th style="text-align:right">Correte 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tiempo activo, mediana en ms</td>
+<td style="text-align:right">8,960</td>
+<td style="text-align:right">8,956</td>
+<td style="text-align:right">8,963</td>
+</tr>
+<tr>
+<td>Tiempo activo, P99 En ms</td>
+<td style="text-align:right">9,450</td>
+<td style="text-align:right">9,540</td>
+<td style="text-align:right">9,499</td>
+</tr>
+<tr>
+<td>Tiempo activo, máximo en ms</td>
+<td style="text-align:right">24,474</td>
+<td style="text-align:right">30,360</td>
+<td style="text-align:right">22,102</td>
+</tr>
+<tr>
+<td>Tiempo activo 16,67 ms, imágenes</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Espaciamiento de imagen, mediana en ms</td>
+<td style="text-align:right">16,667</td>
+<td style="text-align:right">16,666</td>
+<td style="text-align:right">16,667</td>
+</tr>
+<tr>
+<td>imagen espaciamiento, P99 En ms</td>
+<td style="text-align:right">17,104</td>
+<td style="text-align:right">17,132</td>
+<td style="text-align:right">17,152</td>
+</tr>
+<tr>
+<td>Espaciamiento de imagen, máximo en ms</td>
+<td style="text-align:right">32,342</td>
+<td style="text-align:right">38,038</td>
+<td style="text-align:right">29,959</td>
+</tr>
+<tr>
+<td>Presentación de llamadas por segundo</td>
+<td style="text-align:right">59,972</td>
+<td style="text-align:right">59,932</td>
+<td style="text-align:right">59,978</td>
+</tr>
+</tbody>
+</table>
+<p>In 7 de 6.480 Las imágenes se procesan activamente más de una 60-Hz. El P99- Los valores de la tramitación activa se mantuvieron por debajo 16,67 Sra. Las distancias de imagen completas estaban cerca en el medio 16,67 MS e IM 99. percentil sobre eso. Un máximo continuo 16,67 La MS no está ocupada.</p>
+<h2>Aplicación</h2>
+<p>Los exámenes se realizaron en grupos separados. Después de una actualización de la aplicación, se reiniciaron los edificios interrumpidos y se calcularon bloques de simulación incompletos o faltantes. La evaluación comprobó las listas completas de pedidos. Las dos pruebas de superficie para operación y estudio se realizaron sin optimización del compilador. El juego fue entregado con el KR-Toolchain recién construido. Las dos primeras mediciones de imagen se superponen parcialmente con otros exámenes locales. La tercera medida se realizó después del cheque de paquete.</p>
+<p>El <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse130/SHA256SUMS.txt">Sumas de comprobación</a> consulte el archivo ZIP y PDF realmente comprobado. La simulación del juego del paquete desembalaje y la referencia sin ventanas generaban el mismo archivo de caducidad.</p>
+</article>
+<a href="../../developer.html?lang=es-ES#d4">← Guía de desarrollo</a></main></body></html>

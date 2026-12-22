@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="tr-TR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uyumluluk ve alan testi · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=tr-TR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a><a href="../../index.html?lang=tr-TR">Oyun kılavuzu</a></nav>
+<select id="lang" aria-label="Dil"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" selected>Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Türkçe · Makine çevirisi · <a href="../KRVN-docs-Kompatibilitaet.md.html" lang="de">Deutsch</a></small><article><h1>Uyumluluk ve alan testi</h1>
+<table>
+<thead>
+<tr>
+<th>Çevre</th>
+<th>Ayak Ayak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows x64</td>
+<td>KR-Broker, Headless müşteri, oyun ve kurulum yerel olarak test edildi</td>
+</tr>
+<tr>
+<td>Linux x64</td>
+<td>KR-Broker ve başsız müşteri, WSL&#x27;de ELF olarak test edildi</td>
+</tr>
+<tr>
+<td>UDP Kilitlenmemek</td>
+<td>Otomatik olarak seçmek için seçilir TCP. Oyun dili içeride iletiyor TLS-şimdi</td>
+</tr>
+<tr>
+<td>Sadece Sadece Relay</td>
+<td>Doğrudan aday yayınlanmadı. UDP-Relay veya TCP</td>
+</tr>
+<tr>
+<td>LAN, EPOST14 ve Python-Relay</td>
+<td>Eski yolları ayrı. Hayır kabul et KRVN LAN aramalarına Biletler</td>
+</tr>
+<tr>
+<td>EPOSTV1 tam güven veri olmadan</td>
+<td>Hiçbir katılım</td>
+</tr>
+<tr>
+<td>Halk Halkı Broker ve iki bağlantı</td>
+<td>Pending Pending</td>
+</tr>
+</tbody>
+</table>
+<p>For For W01 Yeminli bir şekilde, erişilebilir Broker Hizmeti kendi sertifikanızla başlatın. Host ve misafir aslında farklı bağlantıları kullanmak gerekir. İlk cihazdaki oyun kaynağında, aşağıdaki komutu uygulayın. İkinci cihazda barındırmak yerine misafiri belirtin. Denomination DNS Örnek isimleri değiştirin.</p>
+<pre><code class="language-powershell">./krvn_adapter/Feldversuch.ps1 -Game ./EPostChaos.exe -Role Host -Broker broker.example.org:47935 -Mode auto
+</code></pre>
+<p>Bir kez Only ile Relay ve çift serbest bırakılması ile. Çünkü TCP-Reference modu tcp. Katılım Süresi Onaylandı Enter Lobiye kadar, misafir başına gerçek yol, oyun ilerlemesi, son durumu ve her iki tarafta da başyapıt üzerinde duyarlılık doğruladı. WLAN&#x27;ı test cihazına bırakın ve geçerli bir davetle yeniden kontrol edin. Yabancı ağları rahatsız etme. Simülasyon ve yerel veri transferi bu kanıtı değiştirmiyor.</p>
+</article>
+<a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a></main></body></html>

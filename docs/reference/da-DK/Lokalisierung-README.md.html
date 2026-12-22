@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="da-DK" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>i18Token er E-POST CHAOS · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=da-DK">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=da-DK#d4">← Udviklerhåndbog</a><a href="../../index.html?lang=da-DK">Spilvejledning</a></nav>
+<select id="lang" aria-label="Sprog"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" selected>Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Dansk · Maskinoversættelse · <a href="../Lokalisierung-README.md.html" lang="de">Deutsch</a></small><article><h1>i18Token er E-POST CHAOS</h1>
+<h2>Oprindelse</h2>
+<p>Mappen i18Token indeholder C + + kernen fra projektet i18Token Motor - hovedudvikler. De leverede <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Lokalisierung/i18Token/LICENSE">Licensfil</a> er GNU AGPL v3. Det originale README @-@ skilt hedder MIT. Denne integration overtager den medfølgende licenstekst uændret. En afklaring af en eventuel separat løsladelse er rettighedshaverens ansvar.</p>
+<p>Am 20.12.2026 i denne kopi adgang til det aktive katalog C++20- Atomic skiftede, læse forespørgsler til eksamen suppleret, pladsholder indeks og rekursion dybde af eksamen begrænset, og flugt sekvenser suppleret for procent og rum. Kildefilerne for den oprindelige motor forbliver adskilte.</p>
+<h2>Løbetid</h2>
+<p>Det er KR- At binde projektet core.hpp En gang i hans oversættelsesenhed. Overskriften omfatter motorens implementering. En yderligere motor DLL er ikke påkrævet for dette.</p>
+<p>Epci18n : : belastninger af belastningsfunktionen UTF-8- Kataloger fra den angivne mappe. Den tjekker syntaks, dobbelttøgler, UTF-8, referencer, cykler og eksisterende sprogidentifikatorer. En mislykket ændring vil få den tidligere aktive visning. Et ugyldigt eller manglende eksplicit valgt katalog giver falsk. Tysk arbejder direkte via kildeteksterne, hvis katalogifilen mangler.</p>
+<p>I tilfælde af individuelle manglende registreringer, først portugisisk fra Portugal gælder for Brasilien og derefter britisk engelsk. Andre ikke @-@ tyske sprog bruger engelsk som reserve. En valgfri katalog header @ meta fallback = xx - XX kan ændre rækkefølgen. Hvis der ikke er nogen oversættelse, lookup bruger den tyske kilde tekst. Funktionen lookupToken forventer et ID og returnerer en tom streng, hvis id &amp;apos; et er ukendt.</p>
+<p>Den tyske streng bestemmer 16- cifret hexadecimal @-@ id ved hjælp af FNV - 1a 64 om det uændrede UTF-8- Bytes. Kapitalisering og tomrum er også relevante. Kataloget format giver mulighed for valgfri etiketter i parentes efter ID. Eksempel på output- tasten hello</p>
+<pre><code class="language-text">@meta locale=fr-FR
+a430d84680aabd0b: Bonjour
+</code></pre>
+<p>Placeholdere %0, %1 osv. kan ændre deres rækkefølge. Passerede spillernavne og andre argumenter er litterære. Et dobbelt procenttegn giver et procentvist tegn. Et dobbelt @ er lig med et enkelt @. Stavemåde \ &amp;apos; s får mellemrum på kanterne. Et dobbelt bagslag giver et enkelt bagslag. Varianterne { nul }, { en }, { to }, { få }, { mange } og { andre } er tilgængelige for heltal pluralister.</p>
+<h2>Test</h2>
+<p>I projektstammen med C++20- Værktøjskæde af KR Compiler IDE henrette.</p>
+<pre><code class="language-powershell">g++ -std=c++20 -Wall -Wextra -Werror Lokalisierung/test.cpp -o TestI18n.exe
+./TestI18n.exe
+g++ -std=c++20 -Wall -Wextra -Werror Lokalisierung/qa.cpp -o Katalogtest.exe
+./Katalogtest.exe Sprachen &gt; Kataloge.csv 2&gt; Katalogfehler.txt
+</code></pre>
+<p>Den isolerede motorprøvning genererer sine egne prøvefiler i den midlertidige mappe. Det er ikke muligt at foretage en sådan vurdering 20 Kataloger før hver erstatningsbeslutning mod de - DE. Den rapporterer manglende og uventede ID &amp;apos; er, tomme værdier, beskadigede tegn og defekte pladsholdere. De samme strenge tælles separat, da navne og nogle udtryk kan være de samme på tværs af sprog. Afkastet værdi 0 betyder, at den strukturelle test er bestået. Fuldstændigheden af det tyske kildekatalog, sproglig kvalitet og synlige tekstbredder kræver yderligere undersøgelser.</p>
+</article>
+<a href="../../developer.html?lang=da-DK#d4">← Udviklerhåndbog</a></main></body></html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pl-PL" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KR Combat Laboratory · 1.7.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=pl-PL">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=pl-PL#d4">← Poradnik programisty</a><a href="../../index.html?lang=pl-PL">Instrukcja gry</a></nav>
+<select id="lang" aria-label="Język"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" selected>Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Polski · Tłumaczenie maszynowe · <a href="../Dokumentation-Kampf170.md.html" lang="de">Deutsch</a></small><article><h1>KR Combat Laboratory · 1.7.0</h1>
+<p>Otwarcie lokalnego planu zmiany <strong>J</strong> Albo pójdź do laboratorium w środę. Wybierz linię z górną i dolną. Po lewej i prawej zmienić wartość, Enter Rozpoczyna akcję. Za pomocą myszy, zmieniasz wartość nad strzałkami. Esc Wróć.</p>
+<h2>Style dla P1 do P4</h2>
+<p>Podczas tej sesji wybór jest ważny dla każdego miejsca dla lokalnych pojedynków klasycznych, walk w czasie, drużyn i szkoleń. Rysunek i arena mają zastosowanie nawet po opuszczeniu planu zmiany. Laboratorium tymczasowo zmienia nowoczesne techniki, a następnie przywraca swoje zasady. Gracze netto, turnieje, tutorial i wielka walka zachować swoje poprzednie zasady.</p>
+<table>
+<thead>
+<tr>
+<th>Styl</th>
+<th>Skrobia</th>
+<th>Cena</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Klasyczne</td>
+<td>Poprzedni czas i niezmieniona AI</td>
+<td>Brak bonusów stylowych</td>
+</tr>
+<tr>
+<td>Ofensywa</td>
+<td>Prosty atak robi dwa kroki wcześniej. Odzysk jest do trzech kroków krótszy. Ataki i połączenie w powietrzu mogą rozpocząć się wcześniej. AI wykorzystuje luki w odzyskiwaniu.</td>
+<td>20 zamiast 16 Podpisz ładunek na trafienie, 23 zamiast 19 Na rolkę</td>
+</tr>
+<tr>
+<td>Taktyka</td>
+<td>Więcej kontroli powietrza i zakresu krawędzi, jeden krok bardziej doskonały dodge, silniejsze rzut do tyłu z uchwytu. AI priorytetyzuje obronę i kontratak.</td>
+<td>Dwa kroki dłuższe odzyskiwanie dla standardowych ataków uderzeniowych i kierunkowych</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ćwicz rzucanie do tyłu.</strong> Zacznij od nowoczesnych technik. Idź w kierunku przeciwnika, naciśnij blok i pociągnij z kierunkiem. Przytrzymaj strzał do uchwytu, a następnie zmień kierunek i zwolnij strzał. Krótki rzut stojący bez uchwytu nie uruchamia bonusu.</p>
+<p><strong>Czytać hity.</strong> Kierunki w stylu ofensywnym lub taktycznym podążają za odrzutem. Opcjonalny rozszerzony ruch wolniej podnosi się na szczególnie potężny hit na ostatnim życiu 100 Procent stresu. Czy uderzenie w nokaut. Prowadzi, pozostaje otwarta. Przy zmniejszonym ruchu oba efekty są eliminowane.</p>
+<h2>Szkolenie laboratoryjne</h2>
+<p>Pierwsze miejsce używa wybranego sterowania lub, jeśli urządzenie jest brakujące, klawiatury 1. Drugie miejsce stoi w miejscu, bloki, bije okresowo lub używa gry AI. Możesz powtórzyć tę samą sytuację bez rezerwacji kariery i szkolenia AI.</p>
+<table>
+<thead>
+<tr>
+<th>Klucz</th>
+<th>Funkcja</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>Ukryj lub ukryj strefy trafień. Żółta linia pokazuje zakres standardowego bitu, mały kwadrat punkt odniesienia na stopie. Czerwone powierzchnie pokazują bliskie ataki, żółte prostokąty pocisków. Maska, ochrona i zespoły mogą zapobiec uderzeniom.</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Pauza lub inne</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>Wykonać i zatrzymać etap symulacji</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>Prędkość w stopniach 10 między 10 oraz 100 Zmiany w procentach</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>Rozpoznanie obecnej sytuacji w pamięci</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>Odzyskaj sytuację, zacznij od początku. Po lewej, punkt pamięci wygasa.</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>Powrót do wyboru stylu</td>
+</tr>
+</tbody>
+</table>
+<p>Pola pokazują ostatni wzrost naprężeń, prędkość odbijania w pikselach na sekundę, odzysk ( CD ), ochrona przed uderzeniem ( INV ) i oszałamiające ( C )STUN) w etapach gry. Historia po lewej zawiera najnowsze aktywne polecenia z liczbą kroków. J, H, S, B i + oznaczają skok, uderzenie, specjalne, blokowanie i załadunek. Rzeczywiste zadanie kluczowe nadal obowiązuje.</p>
+<h2>Porównanie PWI</h2>
+<p>Wybierz arenę, style dla dwóch przeciwników, para, P1 przeciwko wszystkim lub wszystkich par, jak również 1 do 10 Wartości początkowe. <strong>Pomiar</strong> rozpoczyna swój proces z niskim priorytetem. Bieg z wszystkich par zawiera 9.900 Pojedynki na wartość wyjściową na wybranej arenie. Każda wartość wyjściowa jest powtarzana z odwróconymi miejscami. Styl A pozostaje z rys. A. Jest życie na każdy pojedynek, trudności 2 ( wartość wewnętrzna ), brak obiektów, zdarzeń losowych lub zagrożeń. Koniec maksimum 18.000 Wzywam symulacje. Proces ten trwa nawet po zamknięciu laboratorium.</p>
+<p><strong>Otwarcie sprawozdania</strong> otwiera najnowszy folder wyników w profilu pod CombatLab. In Duelle.csv oraz Duelle.json Zwycięzcą jest zwycięzca A ( A )0), B (1), remis ( - )1) lub niedokończonej walki ( -2). Rola i liczba arena zaczynają się od 1. strona jest miejscem wyjścia od A 0. Matrix.html offline pokazuje kwotę punktów z punktu widzenia linii. Remis liczy się w połowie. Niedokończone bitwy są oznaczone i usunięte z kwoty. Za pomocą okna dialogowego możesz JSON Wybierz plik innej budowy. Różnica w punktach procentowych pojawia się tylko w tej samej kolejności dla kompletnych, identycznie skonfigurowanych operacji.</p>
+<h2>Reprodukcja</h2>
+<p>Labor/Kampflabor170.cpp będzie jak Handbuch/illustrate.cpp z wytworzeniem KR nagłówki, Rust Biblioteka i SDL- oraz Windows Biblioteki zbudowane. Zacznij w oddzielnym folderze testowym z DLL runtime. Badanie generuje dwa obrazy kontrolne i rozpoczyna cztery pojedynki pomiarowe z wewnątrz procesu. Sprawdza, między innymi 100 Dane w trzech stylach, beat time, reappear, single image, slow motion, state recovery and a re - symulowane trajektoria. Kontrolerzy fizyczni nie są używane.</p>
+<h3>Stan zmierzony</h3>
+<p>Im Windows Przeszedł badanie 2.419 Testy. W zarządzaniu uruchomiono z wartością wyjściową 1 i klasyczny styl wszystko 4.950 pary po obu stronach. Od 9.900 Koniec pojedynków 4.715 z zwycięstwem niższej liczby figur, 5.182 z zwycięstwem wyższych i 3 Niezdecydowany. Nie ma czasu. CSV oraz JSON Pasują do każdej linii. Dwa oddzielne przejazdy izolowanego i zintegrowanego rdzenia bojowego doprowadziły do Duelle.csv Każda Sha -256 4f80275a581695bb13c70af904935d66c22c915ffd478ddd5bdfc6223182fed0. Próbka ta obejmuje arenę i wartość wyjściową.</p>
+</article>
+<a href="../../developer.html?lang=pl-PL#d4">← Poradnik programisty</a></main></body></html>

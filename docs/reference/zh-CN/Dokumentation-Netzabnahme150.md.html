@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.5.0 · 网络和语言 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=zh-CN">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a><a href="../../index.html?lang=zh-CN">游戏指南</a></nav>
+<select id="lang" aria-label="语言"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" selected>简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>简体中文 · 机器翻译 · <a href="../Dokumentation-Netzabnahme150.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.5.0 · 网络和语言</h1>
+<p>测试使用回回回回回和临时配置. 他不需要公共服务。 游戏客户端和本地服务器核心使用协议 13. 旧协议站点可以在回放工作室打开. 对于活游戏,所有参与者都需要相同的版本.</p>
+<h2>计量</h2>
+<ul>
+<li>与游戏客户端的测试有 100 运行模式在一个来宾和两个旁观者实例上 。 所有八个在任席位和 24 观众在主机断开时很忙. 测试测试了进取,由来宾接任了目前的游戏,重新连接和分配了校园位置.</li>
+<li>在&quot;大斗&quot;的所有8个变体中,后来被修正的条目导致的序列化图像与动作及时输入的一至十二分秒延迟相同. 这些是 96 比较. 其他人员 108 比较测试了跳跃,运动和盾牌在四相机晚会,时间合同和分班决斗中. 在剩余的四相机中,输入缓冲器仍然活性. 返回计算在主机或专用服务器进行. 游戏在嘉宾PC上没有预言.</li>
+<li>实验室也检查过 600 事件编号,截取包 和秘密角色 在间谍回合。 客人和观众每人都获得了允许其上座的广告。</li>
+<li>音频测试比对了 转换回声复制与 1, 53, 113 财务报告和已审计财务报表 319 样本相抵并有独立的音轨. 此外,噪音水平、频道行为和观众的变异程度不断提高 24 已确认。</li>
+<li>当地 Windows 语音识别检测出所有由Microsoft Hedda桌面生成的6个命令. 样本捕捉到从数字PCM到被评价指令的语法和路径. 响亮的房间和不同麦克风上的实际识别质量仍然开放.</li>
+<li>在服务器管理中,从原地核心装入的名称,即回回绑,被添加到 TLS- 加入,哑巴,断线,停止和重启检查。 电话 Relay- 测试 31 平行的客串连接。</li>
+</ul>
+<h2>重复( E)</h2>
+<p>In PowerShell 与已建游戏、服务器库和 OpenSSL 在搜索路径中,测试可以单独开始. 端口( T) 47931 客户端和管理测试必须免费。 服务器管理使用 Tk.</p>
+<pre><code class="language-powershell">./Labor/Sprachtest150.ps1
+./Labor/Kern.ps1 -Job netz150
+./tmp/labor/netz150.exe
+./Netztest.ps1 -Exe ./EPostChaos.exe
+python Online/Servertest.py
+python Online/Servertest.py --spiel ./EPostChaos.exe
+python Online/Relaytest.py
+python Online/Verwaltungstest.py
+</code></pre>
+<p>打开 Linux 直接检查本地核心 Python 3.11 或更新一点。</p>
+<pre><code class="language-bash">python3 Online/Serverbau.py
+python3 Online/Servertest.py
+python3 Online/Relaytest.py
+</code></pre>
+<p>语言排练时 Labor/sprach150.cpp 与 C++20- 汇编器 KR- 工具链, SDL3, ole32, oleaut32 并建造了&quot;乌伊&quot;. 这6个论点是原始的PCM文件,每个文件按“待发”、“待发”、“更响”、“更安静”、“哑声”和“字幕”的顺序各一个。 S16LE 格式, 单词 16 kHz, 一条运河</p>
+<h2>全面保护</h2>
+<p>单独的样本 Labor/sicherung150.cpp 使用新创建的测试配置文件及真实 EPostTatarus.dll. 游戏每款都有两代人 100 已导出有机体, 文件重新读取, 服务重新启动 。 他们还比较了体育档案、传记和进口前的拷贝。 修改后的文件归档、缺失终止标记和相竞的文件访问被拒绝。 由于一个运动文件被屏蔽用于写入访问,因此也检查了已经读取的配置文件数据在出错时被重置.</p>
+<h2>适用范围</h2>
+<p>参加人员是当地进程和测试客户。 测试不涵盖外部网络中的互联网后期,路由器和防火墙配置. 4小时的试验没有进行。</p>
+</article>
+<a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a></main></body></html>

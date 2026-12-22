@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es-ES" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KR Combat Laboratory · 1.7.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=es-ES">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=es-ES#d4">← Guía de desarrollo</a><a href="../../index.html?lang=es-ES">Manual del juego</a></nav>
+<select id="lang" aria-label="Idioma"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" selected>Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Español · Traducción automática · <a href="../Dokumentation-Kampf170.md.html" lang="de">Deutsch</a></small><article><h1>KR Combat Laboratory · 1.7.0</h1>
+<p>Apertura del plan de cambio local <strong>J</strong> O ir al laboratorio de combate el miércoles. Elige una línea con la parte superior e inferior. Izquierda y derecha cambian el valor, Enter activa la acción. Con el ratón, cambias un valor sobre las flechas. Esc Regresa.</p>
+<h2>Estilos para P1 a P4</h2>
+<p>Durante esta sesión, la selección es válida para cada asiento para los duels clásicos locales, peleas de tiempo, equipos y entrenamiento. La figura y la arena se aplican incluso después de dejar el plan de cambio. El laboratorio cambia temporalmente a las técnicas modernas y luego restaura sus reglas. Los jugadores netos, torneos, tutoriales y peleas grandes mantienen sus reglas anteriores.</p>
+<table>
+<thead>
+<tr>
+<th>Estilo</th>
+<th>Starch</th>
+<th>Precio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clásico</td>
+<td>Anterior Tiempo y IA sin cambios</td>
+<td>No hay primas de estilo</td>
+</tr>
+<tr>
+<td>Inmoral</td>
+<td>La huelga simple da dos pasos antes. La recuperación es hasta tres pasos más corto. Las huelgas aéreas y la conexión en el aire pueden comenzar antes. AI utiliza lagunas de recuperación.</td>
+<td>20 en lugar de eso 16 Carga de registro por golpe, 23 en lugar de eso 19 Per roll</td>
+</tr>
+<tr>
+<td>Tácticas</td>
+<td>Más control de aire y rango de borde, un paso más perfecto, más fuerte tirada hacia atrás desde el mango. AI prioriza la defensa y contraataque.</td>
+<td>Dos pasos más larga recuperación para ataque aéreo estándar y dirigido</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Practica el lanzamiento al revés.</strong> Comience con técnicas modernas. Vaya hacia el oponente y bloque de prensa y golpe con dirección. Mantenga el tiro al mango, luego cambie de dirección y suelte el disparo. Un corto tiro de pie sin un mango sostenido no activa el bono.</p>
+<p><strong>Lee los éxitos.</strong> Las líneas direccionales en estilo ofensivo o táctico siguen el retroceso. El movimiento lento opcional se acumula en un golpe particularmente poderoso en la última vida 100 Porcentaje de estrés. Ya sea el golpe en realidad al nocaut. Plomo, permanece abierto. Con un movimiento reducido, ambos efectos se eliminan.</p>
+<h2>Formación en laboratorio</h2>
+<p>El primer lugar utiliza el control seleccionado o, si el dispositivo está desaparecido, teclado 1. Segundo lugar se mantiene, bloques, golpea periódicamente o utiliza el juego AI. Puedes replayar la misma situación sin reservar tu carrera y entrenar AI.</p>
+<table>
+<thead>
+<tr>
+<th>Clave</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>Ocultar o ocultar zonas de impacto. La línea amarilla muestra el rango del latido estándar, el pequeño cuadrado el punto de referencia en el pie. Las superficies rojas muestran ataques de cerca, proyectiles rectángulos amarillos. La máscara, la protección y los equipos pueden prevenir golpes.</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Pausa o más</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>Realizar y detener un paso de simulación</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>Velocidad en pasos de 10 entre 10 y 100 Cambios en porcentaje</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>Reconocer la situación actual en la memoria</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>Recuperar la situación, empezar con el comienzo. Cuando se deja, el punto de memoria expira.</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>Volver a la elección de estilo</td>
+</tr>
+</tbody>
+</table>
+<p>Los campos muestran el último aumento de estrés, la velocidad del retroceso en píxeles por segundo, recuperación (CD), protección contra impactos (INV) y impresionante (C)STUN) en pasos de juego. La historia de la izquierda contiene los comandos activos más recientes con el número del paso. J, H, S, B y + soporte para salto, trazo, especial, bloque y carga. La asignación clave real sigue siendo aplicable.</p>
+<h2>Comparación de la información</h2>
+<p>Elige la arena, los estilos para los dos oponentes, un par, P1 contra todos o todos los pares, así como 1 a 10 Valores iniciales. <strong>Medición</strong> inicia tu propio proceso con baja prioridad. Una carrera con todos los pares incluye 9.900 Carretes por valor inicial en la arena seleccionada. Cada valor inicial se repite con lugares invertidos. Estilo A permanece con la figura A. Hay una vida para cada duelo, dificultad 2 (valor interno), no objetos, eventos aleatorios o peligros. Fin del máximo 18.000 Llamando a la simulación. El proceso continúa incluso después de que el laboratorio esté cerrado.</p>
+<p><strong>Apertura del informe</strong> abre la carpeta de resultados más reciente en el perfil bajo CombatLab. In Duelle.csv y Duelle.json El ganador es el ganador de A (A)0), B (1), un empate (-)1o una lucha inacabada (-2). El papel y los números de arena comienzan 1. lado es el lugar de partida de A 0. Matrix.html offline muestra la cuota de punto desde el punto de vista de la línea. Un sorteo cuenta la mitad. Las batallas inacabadas están marcadas y eliminadas de la cuota. A través del diálogo de archivo puede JSON Seleccione el archivo de otra compilación. La diferencia en puntos porcentuales aparece sólo en el mismo orden para las carreras completas y configuradas idénticamente.</p>
+<h2>Reproducción</h2>
+<p>Labor/Kampflabor170.cpp será como Handbuch/illustrate.cpp con el producido KR cabezas, Rust Biblioteca y la SDL- y Windows Bibliotecas construidas. Comienza en una carpeta de prueba separada con los DLLs de tiempo de ejecución. La prueba genera dos imágenes de control y comienza cuatro duels de medición desde dentro del propio proceso. Él mira, entre otras cosas, las 100 Figuras en tres estilos, tiempo de la derrota, reaparición, imagen individual, movimiento lento, recuperación del estado y una trayectoria re-imulada. No se usan controladores físicos.</p>
+<h3>Estado civil</h3>
+<p>Im Windows Pasó la prueba 2.419 Pruebas. En la gestión se ejecutó con valor inicial 1 y estilo clásico todo 4.950 pares en ambos lados. De 9.900 Duels ended 4.715 con la victoria del número de figura inferior, 5.182 con victoria de lo superior y 3 Indeciso. No hay tiempo libre. CSV y JSON Ellos coinciden con cada línea. Dos carreras separadas del núcleo de combate aislado e integrado dieron lugar a Duelle.csv cada uno de ellos256 4f80275a581695bb13c70af904935d66c22c915ffd478ddd5bdfc6223182fed0. Esta muestra cubre una arena y un valor inicial.</p>
+</article>
+<a href="../../developer.html?lang=es-ES#d4">← Guía de desarrollo</a></main></body></html>

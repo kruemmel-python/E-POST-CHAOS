@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="nl-NL" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.5.0 · Netwerk en taal · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=nl-NL">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a><a href="../../index.html?lang=nl-NL">Spelhandleiding</a></nav>
+<select id="lang" aria-label="Taal"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" selected>Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Nederlands · Automatische vertaling · <a href="../Dokumentation-Netzabnahme150.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.5.0 · Netwerk en taal</h1>
+<p>De test maakt gebruik van loopback en tijdelijke profielen. Hij heeft geen openbare diensten nodig. De spelclient en de native server core gebruiken protocol 13. Standaarden van oudere protocollen kunnen worden geopend in de Replay Studio. Voor een live spel hebben alle deelnemers dezelfde versie nodig.</p>
+<h2>Metingen</h2>
+<ul>
+<li>De test met de spelclient heeft 100 Start de modi op één gast en twee toeschouwers. Alle acht actieve stoelen en 24 De toeschouwers waren bezig toen de gastheer werd afgesloten. De test testte de vooruitgang, het overnemen van het huidige spel door een gast, de herverbinding en de toewijzing van de campusposities.</li>
+<li>In alle acht varianten van de grote strijd resulteerden de vervolgens gecorrigeerde inzendingen in dezelfde geserialiseerde beelden als de acties die op tijd werden ingevoerd voor een tot twaalf teken vertraging. Deze 96 Vergelijkingen. Andere 108 Vergelijkingen getest sprongen, bewegingen en schilden in de vier-modi avond, tijd contract en shift duel. In de overige vier modi blijft de invoerbuffer actief. De berekening van het rendement vindt plaats op de host of dedicated server. Het spel maakt geen voorspelling op de gast PC.</li>
+<li>Het laboratorium heeft ook gecontroleerd 600 Gebeurtenissennummers, afkappakketten en de geheime rol in de spionageronde. Gast en toeschouwer kregen elk de advertentie die voor hun stoel was toegestaan.</li>
+<li>De audiotest vergeleek verschoven echokopieën met 1, 53, 113 en 319 Monsters offset en een onafhankelijke soundtrack. Bovendien waren het toenemende geluidsniveau, kanaalgedrag en muting van kijkers 24 Gecheckt.</li>
+<li>De lokale Windows Spraakherkenning gedetecteerd alle zes commando&#x27;s gegenereerd met Microsoft Hedda Desktop. Het monster vangt de grammatica en het pad van de digitale PCM naar het geëvalueerde commando. De werkelijke herkenningskwaliteit in luide kamers en op verschillende microfoons blijft open.</li>
+<li>In het serverbeheer werden de namen die vanuit de native core geladen waren, de binding aan loopback toegevoegd aan de TLS-Join, mute, loskoppelen, stoppen en herstarten gecontroleerd. De Relay-test gebruikt 31 parallelle gastenverbindingen.</li>
+</ul>
+<h2>Herhaal</h2>
+<p>In PowerShell met het gebouwde spel, de serverbibliotheken en OpenSSL In het zoekpad kunnen de tests individueel worden gestart. Haven 47931 moet vrij zijn voor klant- en managementtests. Serverbeheer gebruikt Tk.</p>
+<pre><code class="language-powershell">./Labor/Sprachtest150.ps1
+./Labor/Kern.ps1 -Job netz150
+./tmp/labor/netz150.exe
+./Netztest.ps1 -Exe ./EPostChaos.exe
+python Online/Servertest.py
+python Online/Servertest.py --spiel ./EPostChaos.exe
+python Online/Relaytest.py
+python Online/Verwaltungstest.py
+</code></pre>
+<p>Aan Linux controleer de oorspronkelijke kern direct met Python 3.11 of nieuwer.</p>
+<pre><code class="language-bash">python3 Online/Serverbau.py
+python3 Online/Servertest.py
+python3 Online/Relaytest.py
+</code></pre>
+<p>Voor de taalrepetitie Labor/sprach150.cpp met de C++20- Compiler en Linker instellingen KR- Toolchain, SDL3, ole32, oleaut32 en bouwde Uuid. De zes argumenten zijn rauwe PCM-bestanden met een uitspraak elk in de volgorde van S16LE-formaat, 16 kHz, een kanaal.</p>
+<h2>Volledige bescherming</h2>
+<p>Het afzonderlijke monster Labor/sicherung150.cpp maakt gebruik van een nieuw gemaakt testprofiel en het echte EPostTatarus.dll. Het spel heeft twee generaties met elk 100 Organismen geëxporteerd, bestanden opnieuw gelezen en de service herstart. Ook vergeleken ze het sportdossier, de biografie en de kopie die voor invoer werd gemaakt. Een gewijzigd archief, ontbrekende eindmarkering en concurrerende bestandstoegang werden afgewezen. Met een sportbestand geblokkeerd voor schrijftoegangen, werd ook gecontroleerd dat de reeds gelezen profielgegevens worden gereset in het geval van een fout.</p>
+<h2>Toepassingsgebied</h2>
+<p>De deelnemers waren lokale processen en testcliënten. De test heeft geen betrekking op internetlatencies, router- en firewallconfiguraties in externe netwerken. Er is geen vier uur durende test uitgevoerd.</p>
+</article>
+<a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a></main></body></html>

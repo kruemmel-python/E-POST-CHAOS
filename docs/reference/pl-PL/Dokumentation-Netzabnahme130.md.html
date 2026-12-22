@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pl-PL" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Badania akceptacji sieci dla E-POST CHAOS 1.3.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=pl-PL">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=pl-PL#d4">← Poradnik programisty</a><a href="../../index.html?lang=pl-PL">Instrukcja gry</a></nav>
+<select id="lang" aria-label="Język"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" selected>Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Polski · Tłumaczenie maszynowe · <a href="../Dokumentation-Netzabnahme130.md.html" lang="de">Deutsch</a></small><article><h1>Badania akceptacji sieci dla E-POST CHAOS 1.3.0</h1>
+<p><strong>Stojący 19. Grudzień 2026 · Protokół 11 · Przegląd rozwoju lokalnego</strong></p>
+<p>Badanie było stosowane w osobnych procesach na komputerze deweloperskim. W Windows- oraz Linux- Rdzenie serwera zostały zainstalowane po korekcji salda dla Rita oraz Torsten nowo wybudowane z tego samego źródła. Badania w ramach Linux Biegli na WSL w Ubuntu.</p>
+<h2>Wyniki</h2>
+<table>
+<thead>
+<tr>
+<th>Obszar</th>
+<th>Obserwacja</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Serwery dedykowane</td>
+<td>Windows x64 oraz Linux x64 każdy z następujących elementów  746 testy obrazu netto w  64 tryby i 56 Arenas. Oba przerobione siedem dużych wariantów skali, jak również 8 Aktywne TLS- połączeń i 16 Spektatorzy w tym samym czasie. Dalsze połączenia powyżej limitu zostały odrzucone.</td>
+</tr>
+<tr>
+<td>Pokoje i sezon</td>
+<td>Katalog pokoju, hasło, gotowość, wznowienie z nowym biletem, wymiana AI, postęp, plany turniejów z 4, 8, 16, 32 oraz 64 Miejsca, zmiany sezonowe, odrzucenie zmienionych danych ratingowych oraz bieżące zamki IP i nieme obwody minęły. Egzamin turniej kontrolował harmonogram turniejów.</td>
+</tr>
+<tr>
+<td>Windows- Klient gry</td>
+<td>Klient testowy grał przeciwko zaktualizowanym Windows Serwer w klasycznym pokoju i w ośmiu - drużyna zawodników walki. Obie użyły finałowej areny i ostatniej grywalnej roli.</td>
+</tr>
+<tr>
+<td>Zmiana hosta w grze</td>
+<td>W rundzie czterech i ośmiu, inny gracz dołączył do trwającej walki. Po przymusie TCP- Anuluj przejął wcześniej potwierdzonego zastępcę. W ósmej rundzie, wszystkie potwierdzone 16 Spektatorzy przed i po zmianie miejsc. Al przejęło rolę uroczego gospodarza.</td>
+</tr>
+<tr>
+<td>Obrazy sieciowe</td>
+<td>15.759 Pokryte obrazy klasyczne 64 tryby ; 64 Dane liczbowe 56 areny ; oraz 15 Poziom SI. Największy był 1.909 Byte long. Wszystkie 250 Identyfikatory zdarzeń zostały sprawdzone oddzielnie. 47.469 Inne obrazy przechwycone wszystkie 392 Połączenie siedmiu zasad konkursu i 56 Arenae do czasu zakończenia.</td>
+</tr>
+<tr>
+<td>Archiwa</td>
+<td>19 EPC8-, 29 EPC9 - oraz 44 EPC10- Zdjęcia z poprzednich wyników zostały umieszczone lokalnie w EPC11 Przetłumacz i ponownie - przeczytaj. Czytnik sieci odrzucił stare formaty. Krótsze obrazy zostały odrzucone.</td>
+</tr>
+<tr>
+<td>Język</td>
+<td>Sygnały testowe obejmują kalibrację, redukcję hałasu i echa, automatyczną objętość, cztery filtry głosowe, czas biegania stereo i kierunek. Istniały również cztery lokalne sygnały, ogłoszenia WAV, napisy milczenia i oddzielny kanał przeglądarki. Windows- Diktat rozpoznał zestaw testów języka niemieckiego 200 syntetycznie generowane ramy audio.</td>
+</tr>
+<tr>
+<td>opóźnienie i Relay</td>
+<td>Klient deweloperski otrzymał 0, 40, 80 oraz 150 ms nominalny czas okrążenia i przy 80 ms z jitter w każdym przypadku 240 Kompletny TLS- Odpowiedzi. Oddzielny Relay- dane przesyłane do badań 23 równoległe połączenia gości. Dodatkowy bieg wykorzystywał procesy gier rzeczywistych.</td>
+</tr>
+</tbody>
+</table>
+<p>Podczas sprawdzania obrazu w sieci znaleziono dwa błędy odczytu. W Arenie 42 najbardziej wysunięty słupek może mieć tymczasowo zerową szerokość po wciśnięciu. W kombach powietrznych, liczby mogą latać powyżej poprzedniego zakresu wysokości. Po korekcie, cały test obrazu netto został zniesiony.</p>
+<h2>Weryfikacja</h2>
+<p>Najważniejsze powtarzalne testy są w projekcie. Oni potrzebują Python od 3.11, OpenSSL, odpowiedni rdzeń serwera rodzimego i dla testów gry Windows- Wersja z ich bibliotekami. Włączone Windows Lokalny port zabaw musi być wolny do testów. Testy zaczynają się po kolei.</p>
+<pre><code class="language-powershell">pwsh -NoProfile -File ./Netztest.ps1
+python -B Online/Servertest.py
+python -B Online/Servertest.py --spiel ./EPostChaos.exe
+python -B Online/Relaytest.py
+python -B Online/Relaytest.py --spiel ./EPostChaos.exe
+</code></pre>
+<p>Włączone Linux Badanie <code>python3 -B Online/Servertest.py</code> do Linux- Rdzeń. Opcje działania i serwerów są w <a href="Dokumentation-Mehrspieler.md.html">Instrukcje dla wielu graczy</a>.</p>
+<h2>Ograniczenia</h2>
+<p>Testy z procesami gry przebiegały na Loopback. Sztuczne opóźnienia nie są pomiarami rzeczywistych ścieżek internetowych. Test głosu używał sygnałów testowych i języka syntetycznego. Różne zestawy słuchawek, akustyka w pokoju i rozpoznawanie spontanicznie wypowiedziane zdania nie były praktycznie badane. Nie było żadnej służby publicznej i nie było czterech godzin testu.</p>
+<p>Pomiary z klientem deweloperskim, sprawdzenie archiwum i matryca obrazu netto zostały wykonane przed korektą salda końcowego. Po tym, zarówno sprawdzanie serwera i dwóch Windows Wielokrotne połączenia z nowo wybudowanymi rdzeniami serwerowymi. Przyjęcie przenośnego pakietu końcowego jest oddzielnym krokiem testowym.</p>
+</article>
+<a href="../../developer.html?lang=pl-PL#d4">← Poradnik programisty</a></main></body></html>

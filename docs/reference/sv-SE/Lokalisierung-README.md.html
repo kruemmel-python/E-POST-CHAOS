@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="sv-SE" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>i18Token in i E-POST CHAOS · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=sv-SE">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a><a href="../../index.html?lang=sv-SE">Spelhandbok</a></nav>
+<select id="lang" aria-label="Språk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" selected>Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Svenska · Maskinöversättning · <a href="../Lokalisierung-README.md.html" lang="de">Deutsch</a></small><article><h1>i18Token in i E-POST CHAOS</h1>
+<h2>Ursprung</h2>
+<p>Mappen i18Token innehåller C++-kärnan från projektet i18Token Engine-main av utvecklaren. Den levererade <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Lokalisierung/i18Token/LICENSE">Licensfil</a> är GNU AGPL v3. Den ursprungliga README-märket kallas MIT. Denna integration tar över den levererade licenstexten oförändrad. Förtydligande av en eventuell separat frigivning är rättsinnehavarens ansvar.</p>
+<p>Am 20.12.2026 i denna kopia tillgången till den aktiva katalogen på C++20-Atomics bytte, läste frågor för tentamen kompletterade, platshållarindex och återkommande djupet av tentamen begränsat, och flyktsekvenserna kompletteras för procent och utrymmen. Källafilerna för den ursprungliga motorn är fortfarande separata.</p>
+<h2>Runtime</h2>
+<p>Det är KR Bindande av projektet core.hpp En gång i sin enda översättningsenhet. Rubriken inkluderar motoriimplementering. En extra motor DLL krävs inte för detta.</p>
+<p>epci18n:: laddar funktionsbelastningar UTF-8-Kataloger från den angivna katalogen. Den kontrollerar syntax, dubbla nycklar, UTF-8, referenser, cykler och befintliga språkidentifierare. En misslyckad förändring kommer att få den tidigare aktiva utsikten. En ogiltig eller saknad uttryckligen vald katalog ger falsk. Tyska fungerar direkt via källtexterna om katalogen saknas.</p>
+<p>När det gäller enskilda saknade poster, första portugisiska från Portugal gäller Brasilien och sedan brittiska engelska. Andra icke-tyska språk använder engelska som reserv. En valfri katalogrubrik @meta fallback=xx-XX kan ändra beställningen. Om det inte finns någon översättning använder uppslagsschemat den tyska källtexten. Funktionen lookupToken Förväntar ett ID och returnerar en tom sträng om ID är okänd.</p>
+<p>Den tyska strängen bestämmer 16-Digit hexadecimal ID med hjälp av FNV-1a 64 Om det oförändrade UTF-8-Bytes. Kapitalisering och tomt utrymme är också relevanta. Katalogen format tillåter valfria etiketter i fästen efter ID. Exempel på utgångsnyckeln Hej</p>
+<pre><code class="language-text">@meta locale=fr-FR
+a430d84680aabd0b: Bonjour
+</code></pre>
+<p>Platsägare %0, %1 etc. kan ändra sin order. Passerade spelares namn och andra argument är bokstavliga. Ett dubbelt procentandelsskylt ger ett procenttal tecken. En dubbel @ är lika med en enda @. Stavningen \s får utrymmen på kanterna. En dubbel backslash ger en enda backslash. Varianterna {noll}, {en}, {two}, {few}, {många} och {andra} är tillgängliga för heltalsplurals.</p>
+<h2>Testa testtest</h2>
+<p>I projektet stam med C++20-Toolchain från KR Compiler IDE utför.</p>
+<pre><code class="language-powershell">g++ -std=c++20 -Wall -Wextra -Werror Lokalisierung/test.cpp -o TestI18n.exe
+./TestI18n.exe
+g++ -std=c++20 -Wall -Wextra -Werror Lokalisierung/qa.cpp -o Katalogtest.exe
+./Katalogtest.exe Sprachen &gt; Kataloge.csv 2&gt; Katalogfehler.txt
+</code></pre>
+<p>Det isolerade motortestet genererar sina egna provfiler i den tillfälliga katalogen. QA, å andra sidan, kontrollerar den faktiska 20 Katalogener före varje ersättningsresolution mot de-DE. Den rapporterar saknade och oväntade ID, tomma värden, skadade tecken och felaktiga platshållare. Samma strängar räknas separat, eftersom namn och vissa termer kan vara samma över språk. Return värde 0 innebär att det strukturella testet har gått. Fullständighet i den tyska källkatalogen, språklig kvalitet och synliga textbredder kräver ytterligare undersökningar.</p>
+</article>
+<a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a></main></body></html>

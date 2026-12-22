@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="it-IT" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KRVN 2.0 · UDP-paesi · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=it-IT">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=it-IT#d4">← Guida allo sviluppo</a><a href="../../index.html?lang=it-IT">Manuale di gioco</a></nav>
+<select id="lang" aria-label="Lingua"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" selected>Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Italiano · Traduzione automatica · <a href="../KRVN-docs-UDP.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · UDP-paesi</h1>
+<h2>Dedicazione e fiducia</h2>
+<p>Il collegamento di controllo è TLS premia tre indipendenti per coppia e prova 32- Le chiavi. Il Broker Conosco tutti e tre. Solo un partecipante riceve il suo segreto di broker individuale. Entrambi sono dati la chiave diretta comune. Dopo ogni cambiamento, devono essere emesse nuove chiavi. Una chiave non deve mai essere utilizzata per una seconda sessione. Il UDP-Housing protegge contro terzi esterni. Per la protezione end-to-end contro Broker l&#x27;applicazione deve avere il proprio canale autenticato come il gioco pinnedTLS uso.</p>
+<p>Testato con Go 1.27.0 su Windows amd64. L&#x27;installazione Go-Libria standard (BSD-)3-Clause offerte con crypto/tls sono TLS-strato per QUIC, ma non un trasporto completo QUIC. Nella cache del modulo testato, non è stato disponibile un quic-go. Questa implementazione utilizza solo librerie standard, senza un nuovo servizio VPN, driver o download di pacchetti. È il suo protocollo di dati, senza QUIC o STUN- Reclamo di compatibilità.</p>
+<h2>Edilizia e vincolanti</h2>
+<p>Tutti i pacchetti utilizzano il massimo 1.200 Bytes UDP- carico utile compreso 53 - Lo sforzo del protocollo byte. IP- e UDP- Si aggiungono i paraspiti. Il confine non garantisce la libertà di frammentazione. È UDP-L&#x27;obiettivo del broker proviene da TLS- Canale di controllo. Ogni coppia avrà solo uno UDP-Aiuto per pagina per la registrazione, la verifica e l&#x27;invio. DNS e l&#x27;identificazione della famiglia IP sono prima del tempo di decisione.</p>
+<p>Il HKDF-SHA-256 La derivation utilizza il sale vuoto, la rispettiva chiave di sessione e la UTF-8- Testo krvn/udp/v1/ seguito da up o down per il link di broker e host o guest per la direzione diretta di invio. Il primo 32 Il byte produce l&#x27;ES-256 Le chiavi, le prossime 16 Byte l&#x27;identificatore di assegnazione pubblica. GCM standard con casuale 96-Bit-Nonce (cipher).NewGCMWithRandomNonce) protegge ogni pacchetto. L&#x27;output termina al più tardi dopo ogni chiave 2^31 Pacchetti. Una nuova coppia ha bisogno di nuove chiavi.</p>
+<table>
+<thead>
+<tr>
+<th>Posizione</th>
+<th>Contenuto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–15</td>
+<td>Identificazione sessione e direzione</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Tipo di messaggio</td>
+</tr>
+<tr>
+<td>17–24</td>
+<td>Contatori di grande eno 1, per direzione e tipo</td>
+</tr>
+<tr>
+<td>25–36</td>
+<td>Nonce casuale</td>
+</tr>
+<tr>
+<td>37 a 16 Byte prima della fine</td>
+<td>Dati utili crittografati</td>
+</tr>
+<tr>
+<td>Ultime notizie 16 Bytes</td>
+<td>GCM-Giorno</td>
+</tr>
+</tbody>
+</table>
+<p>Bytes 0–24 sono dati autentici aggiuntivi. Solo dopo giorno valido il destinatario aggiorna il 512 Finestre di ripetizione a livello di pacchetto per direzione, sessione e tipo. TCP- La struttura non si verifica in questi pacchetti. Ciascuno dei seguenti UDP-Il diagramma contiene esattamente una cornice.</p>
+<table>
+<thead>
+<tr>
+<th>Tipo di tipo</th>
+<th>Dati utili e impatto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 HELLO</td>
+<td>1.147 Riempimento di byte. Il Broker ricorda l&#x27;indirizzo sorgente osservato dopo l&#x27;autenticazione di successo.</td>
+</tr>
+<tr>
+<td>2 CHALLENGE, 3 PROOF</td>
+<td>32 byte casuale come una query protetta e rispondere tramite lo stesso indirizzo.</td>
+</tr>
+<tr>
+<td>4 READY</td>
+<td>Solo dopo la conferma di entrambi gli indirizzi. Vuoto se solo Relay, altrimenti permesso candidato nel formato binario di netip.AddrPort (IP seguito da Little-Endian-Port).</td>
+</tr>
+<tr>
+<td>5/6 RELAY PROBE/OK, 7/8 DIRECT PROBE/OK</td>
+<td>1.147 Byte con nanosecondi di grande etÃ dal test locale inizio e riempimento. La controparte rispedisce il valore.</td>
+</tr>
+<tr>
+<td>9 SEGMENT</td>
+<td>8 Indice di segmento Byte, Big Endian 0, seguito da 1–1.139 byte di dati.</td>
+</tr>
+<tr>
+<td>10 RECEIPT</td>
+<td>Indice del segmento confermato e posizione di lettura successiva come due big-endian64- Valori a bit.</td>
+</tr>
+<tr>
+<td>11 MESSAGE</td>
+<td>Fino a 1.147 Byte messaggio indipendente e inaffidabile.</td>
+</tr>
+<tr>
+<td>12/13 PING/PONG</td>
+<td>8 Byte per preservare la connessione.</td>
+</tr>
+<tr>
+<td>14/15 FINISH/FINISHED</td>
+<td>Indice dietro l&#x27;ultimo segmento come 64-Bit-Big-Endian.</td>
+</tr>
+</tbody>
+</table>
+<p>Se solo Relay c&#x27;è Broker nessun indirizzo al partner e il cliente non valuta un candidato. Il Broker accetta come obiettivo solo la controparte registrata. In caso di <a href="KRVN-docs-Verzeichnis.md.html">Modifica dell&#x27;emendamento UDP-Assegnazione</a> Una nuova sfida autenticata conferma la porta di origine. Quando il canale di controllo viene perso, è necessario un nuovo setup di connessione. Il Relay Processo limitato a 1.024 Coppie e al secondo 30.000 Pacchetti o 21 MB per trasmettitore e 250.000 FIG. 175 Totale MB. Le restrizioni sull&#x27;assorbimento dello strato di controllo si applicano anche.</p>
+<h2>Comportamento di connessione</h2>
+<p>La stretta di mano prova per il massimo 1.870 ms a intervalli di 100 ms il percorso selezionato. Non più 20 Sono ammessi controlli diretti per pagina. La modalità automatica controlla il parallelo Relay- Street. Un percorso diretto confermato ha la priorità. Se la conferma non è riuscita Relay-Test UDP-Relay eletto. Lo strato di controllo bilancia entrambe le voci e può essere utilizzato in modalità automatica se non funziona TCP uso. Il 1.200 Byte check rileva molti problemi MTU, ma non rileva un percorso esatto MTU. In caso di guasto nella trasmissione in corso, è necessario un nuovo setup di connessione. Non esiste un passaggio trasparente o un&#x27;ottimizzazione dei costi continua tra i percorsi.</p>
+<p>Un indice di segmento indica una sequenza costante di byte. La sua lunghezza è la lunghezza autenticata dei datagram meno dimensioni della testa. Le ripetizioni utilizzano lo stesso indice e i numeri di pacchetto freschi. La coda deve contenere fino a 256 Segmenti per direzione. Viene consegnato solo un prefisso completo. I segmenti fuori dalla finestra di ricezione non ricevono la conferma. Essi vengono ritrasmessi quando non c&#x27;è spazio. Il trasmettitore blocca quando la finestra è esaurita fino alla conferma o alla scadenza. L&#x27;indice termina prima 2^60. La coda dei datagram separati scarta 32 messaggi di attesa ulteriori ingressi.</p>
+<p>Il controllo di sovraccarico deve iniziare a 16 Cresce solo esponenzialmente, additivamente dopo il primo timeout. In caso di perdita, la finestra è cospicua al massimo una volta per intervallo di perdita 80 Percentuale, almeno sei segmenti. Il trasmettitore limita l&#x27;output a 24 segmenti per passaggio con orologio di trasmissione dipendente RTT. La stima RTT utilizza solo segmenti che non sono risentri. Il filtro pesa nuovi valori RTT con 1/8 e deviazioni assolute con 1/4. Il timer utilizza RTT più cinque deviazioni, limitate a 45 ms a 2 s. Dopo 20 s senza conferma per segmenti di attesa, o 40 s senza ricevere si rompe la connessione. Dopo 15 s pausa di trasmissione, un manalive viene inviato.</p>
+<p>CloseWrite aspetta tutte le conferme del segmento e una fine confermata. Una scadenza di scrittura limita questa attesa. Chiudere termina la connessione immediatamente e può scartare i dati in sospeso. Un EOF ricevente richiede che l&#x27;intero prefisso annunciato sia stato letto. Un finale incompleto ha portato al timeout invece di un falso successo EOF.</p>
+<h2>Test locali</h2>
+<p>Nella directory dei pacchetti con isolato Go- e le directory tentate.</p>
+<pre><code class="language-powershell">go test -timeout 8m -parallel 4 -json -count=1 ./udp
+go test -timeout 80s -count=1 -json -run 'TestD01|TestT03Blackhole' ./transport
+</code></pre>
+<p>Il UDP Test utilizza prese loopback reali e controlla entrambe le direzioni con il confronto byte-accurate. Il programma di test simula la trasmissione prima della rispettiva presa client in uscita con 10 Mbit/s, 40 ms significa decelerazione a senso unico e ±15 - Si&#x27;, si&#x27;. 3 Percentuale di pacchetti falliscono, in 1 per cento viene inviato una copia e 2 Percentuale ricevuto 30 ms ulteriore ritardo. Semi di semi di 4, 42 e 2026 applicare alla prima direzione, seme più uno per la direzione opposta. Utilizzo del test di stress 10 Insufficienza percentuale e interrompe secondi 1 a 4. La programmazione del sistema operativo e il numero effettivo di pacchetti influiscono sul tempo di esecuzione. Questo è un test all&#x27;interno di un processo. Il controllo della protezione dei dati cattura i pacchetti diretti al limite di trasmissione e i byte candidati del decritto READY- Novità. Non sostituisce un&#x27;analisi completa delle notizie di gioco incorporate, né un tentativo su due connessioni Internet.</p>
+</article>
+<a href="../../developer.html?lang=it-IT#d4">← Guida allo sviluppo</a></main></body></html>

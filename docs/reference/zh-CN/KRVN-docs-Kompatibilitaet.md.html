@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>兼容性和实地测试 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=zh-CN">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a><a href="../../index.html?lang=zh-CN">游戏指南</a></nav>
+<select id="lang" aria-label="语言"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" selected>简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>简体中文 · 机器翻译 · <a href="../KRVN-docs-Kompatibilitaet.md.html" lang="de">Deutsch</a></small><article><h1>兼容性和实地测试</h1>
+<table>
+<thead>
+<tr>
+<th>环境</th>
+<th>常设</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows x64</td>
+<td>KR-Broker, 无头客户端, 游戏和安装测试本地</td>
+</tr>
+<tr>
+<td>Linux x64</td>
+<td>KR-Broker 和在 WSL 中测试为 Ubuntu 下的 ELF 的无头客户端</td>
+</tr>
+<tr>
+<td>UDP 没有锁定</td>
+<td>自动选择 TCP. 游戏在内部传输语言 TLS- 现值</td>
+</tr>
+<tr>
+<td>仅 Relay</td>
+<td>直接释放候选人。 UDP-Relay 或 减 减 TCP</td>
+</tr>
+<tr>
+<td>LAN, EPOST14 财务报告和已审计财务报表 Python-Relay</td>
+<td>分出旧道. 不接受一项 KRVN 局域网搜索的入场券</td>
+</tr>
+<tr>
+<td>ETOSTV1 缺乏完整的信任数据</td>
+<td>无加入</td>
+</tr>
+<tr>
+<td>公开 Broker 和两个连接</td>
+<td>待决</td>
+</tr>
+</tbody>
+</table>
+<p>用于 W01 由经授权、可进入的 Broker 以您的证书启动服务 。 主机和来宾实际上需要使用不同的连接. 在第一个设备上的游戏源中,执行以下命令. 在第二个设备上指定来宾而不是主机。 诽谤 DNS 替换示例名称。</p>
+<pre><code class="language-powershell">./krvn_adapter/Feldversuch.ps1 -Game ./EPostChaos.exe -Role Host -Broker broker.example.org:47935 -Mode auto
+</code></pre>
+<p>一次只与 Relay 并双放出. 给 TCP- 参考模式 tcp. 加入期限确认 Enter 上到大厅,每个客人的实际路径,游戏进展,确认最终状态和两侧文档上耳机的可视性. 将WLAN留在测试设备上,并持有效邀请函检查再入. 没有干扰外国网络。 模拟和本地数据传输不能取代此证明.</p>
+</article>
+<a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a></main></body></html>

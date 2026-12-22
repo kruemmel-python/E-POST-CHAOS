@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="cs-CZ" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boj a dostupnost · lokální verze 1.6.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=cs-CZ">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a><a href="../../index.html?lang=cs-CZ">Návod ke hře</a></nav>
+<select id="lang" aria-label="Jazyk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" selected>Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Čeština · Strojový překlad · <a href="../Dokumentation-Kampf-und-Zugaenglichkeit.md.html" lang="de">Deutsch</a></small><article><h1>Boj a dostupnost · lokální verze 1.6.0</h1>
+<p>Výchozí bod byl KR- Zdroj 4feb1c08 s dvanácti výukových stanic. Přidružený developer archiv měl SHA -256 a25f80e8d1a41511798427984bad2e984df0297599732c8762a9340bc28f96cb. Všechny běhy používají samostatné adresáře na H a testovací profily. Veřejná verze zůstává nezměněna.</p>
+<h2>Odpovídá jádru hry</h2>
+<p>Nezměněné údaje o Auftrag/Pruefstand byly léčeny přípravkem pruefen.py a možnosti --umfang odkaz, --altstand na zdrojovou kopii, zaměření běží na změněné zdroje a --umfang Porovnání ověřeno. Každé vydání získalo svůj vlastní adresář. Například pro post - test v projektu kmene, je dostačující</p>
+<pre><code class="language-powershell">$cc = &quot;$env:KR_HOME/toolchain/bin/g++.exe&quot;
+python Auftrag/Pruefstand/pruefen.py . --compiler $cc --ausgabe H:/FokusNeu
+python Auftrag/Pruefstand/pruefen.py . --compiler $cc --umfang vergleich --ausgabe H:/VergleichNeu
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Případ</th>
+<th>Požadavky</th>
+<th>Měřeno</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>velký - rozsah boje ; 430 Krok</td>
+<td>Žádný automatický restart</td>
+<td>před 420 Chráněna teď 42 na každém z osmi míst. Kroky 42–44 před 42 / 0 / 1, teď 42 / 0 / 0</td>
+</tr>
+<tr>
+<td>Blok 41 kroky ; 1 Řešení kroku</td>
+<td>Žádné okamžité doplnění</td>
+<td>225 ze 430 Chráněné</td>
+</tr>
+<tr>
+<td>Standardní blok</td>
+<td>Stávající hranice a překážky</td>
+<td>Před a po 90 Ochranné od, ohromující 32, vymáhání 47</td>
+</tr>
+<tr>
+<td>Perfektní blok</td>
+<td>Přijímat okna a vstupy</td>
+<td>15, uvolnil Riposte 60, Držené vrhy 15. Pravidelná ochrana před zásahem 12</td>
+</tr>
+<tr>
+<td>1 - vypnutí s zbývajícím časem 2 Fig. 1</td>
+<td>Začněte se standardním bufferem</td>
+<td>před 0 / 1, teď 1 / 1</td>
+</tr>
+<tr>
+<td>Historické srovnání</td>
+<td>Úplné účty</td>
+<td>1.200 režim běží, 9.900 souboje ; 4 Tasit. Osm číslic se změněným počtem vítězství, včetně Lotharu +5. Předchozí odkaz má odlišnou cenovou úroveň</td>
+</tr>
+</tbody>
+</table>
+<h3>Jednotlivé opakovatelné zkoušky</h3>
+<p>Od náročného projektu po C++20. Laboratorní programy jsou nezávislé. Studio zkoušky také vyžaduje generované KR- překladatelská jednotka, Rust Knihovna a SDL Knihovny jako Handbuch/illustrate.cpp. Je umístěn v prázdné testovací složce s kopií Mods/Nachtschalter.epmod popravena.</p>
+<pre><code class="language-powershell">foreach ($name in 'Kampfprobe','grosskampf','Kampfbalance') {
+    &amp; $cc -std=c++20 -Wall -Wextra -Werror -I. &quot;Labor/$name.cpp&quot; -o &quot;H:/$name.exe&quot;
+    if ($LASTEXITCODE) { throw $name }
+    &amp; &quot;H:/$name.exe&quot;
+    if ($LASTEXITCODE) { throw $name }
+}
+</code></pre>
+<ul>
+<li><strong>Velká bitva</strong> n gross.hpp a achtkampf.hpp. 3.711 Ne - kontrola závad včetně všech osmi pravidel, více hitů, týmů, házení, pomalý pohyb, energie, boti, ochrana, omezení a opravy. Zvolené jsou  30 aktivní zámky schodů s jedním uvolněním i během zámku, 7 dodatečné jednotky na zablokovaný kontakt a 1 Vyléčení za volný krok. Pohyb je stále možný. Near - hod zabírá dříve zdarma kombinaci. Speciálně náklady 50, Pod ním zůstává normální rytmus. Podrobnosti a formát sítě jsou v <a href="Dokumentation-Grosskampf-Kampf.md.html">Velká bitva</a>.</li>
+<li><strong>Vstup</strong> n steuergriffe.hpp, kampfpuffer.hpp, kampf.hpp, simulation.hpp a kontakte.hpp. 538 Testy bez chyb. Oddělené lidské místa, klasická a moderní kontrola, tlačení a držení, přistání, hity, změny akce, nárazníky 0, 1, 5 a 8. Okamžitě nebo do n + N včetně, poté vyprší. Nábor 0 umožňuje předchozí vstup projít. Zadržovací akce zůstávají nezávislé. AI neobdrží novou frontu.</li>
+<li><strong>Zobrazit</strong> n halle.hpp, kampfanzeige.hpp, achtkampf.hpp a tasten.hpp. štítné segmenty, doba zlomu, počítadlo, skoky, záchrana a obrys v případě  1 do 12 Ochranné schody. F4, F5 a F6 v nabídce obsazenosti změnit buffery, rady a školení zpětnou vazbu. F2 obchody. Testovací obrázky ukazují dvě, čtyři a osm míst, překrývající se postavy, velké písmo, pomůcky pro barevnou vizi a omezený pohyb. Porovnání států před a po úspěšném vykreslování. V anglické vizuální kontrole byly nalezeny dvě chyby ve slovníku v lexikon.hpp Opraveno.</li>
+<li><strong>Učení</strong> n lehrgang.hpp, aufbaukurs.hpp, kursanzeige.hpp, kursprofil.hpp, kursprobe.hpp a test.hpp. Skutečný úspěch a selhání pro každého z 24 Kontrolují se stanice, příděly vybavení, vlastní okupace, výměna, demolice, výběr, překládání a překládání. Osmička - první pracovní den si udržuje svůj pokrok. <a href="Dokumentation-Tutorial-Kampf.md.html">Postup a kritéria</a>.</li>
+<li><strong>Navigace</strong> n navigator.hpp, navigationstest.hpp, schichtstart.hpp, spiel.hpp a zentrale.hpp. 300 cíle v katalogu her a 55 Zaškrtnuté menu destinací, německé a anglické rozhraní, na - klávesnice, vyhledávací varianty, prázdný seznam hitů, oblíbená migrace, třídění, chybějící mod a samostatné profily. Standardem zůstává předchozí záznam. <a href="Dokumentation-Navigation-Kampf.md.html">Kontroly</a>.</li>
+<li><strong>Kompatibilita s mody</strong> n Labor/StudioKampf.cpp. Noční přepínač, Chaos Studio exportován se dvěma kapitolami, kapitola, jeviště a pasivita ve srovnání s importem a oba balíčky nalezené skenerem.</li>
+<li><strong>Zůstatek</strong> n kampf.hpp, kampftechnik.hpp a Labor/Kampfbalance.cpp. Lothars AI odhaduje rychlost police podle stejného faktoru 0,84 Jako projektil. Na dálku 350 hity, v případě  351 a 360 Selhání. In 72 Cílené soustruhy 40 místo 41 Victories. Žádná změna poškození nebo hmotnosti. V <a href="Dokumentation-Kampfbalance.md.html">Hodnocení pěti číslic</a> Oddělí tato měření od celé matice již zahájené před konverzí.</li>
+</ul>
+<h2>Skladování, vytváření sítí a rozmnožování</h2>
+<ul>
+<li>Kampfhilfe.txt, Kampftutorial.txt a Spielzentrale.txt Profil a jsou v sicherung.hpp Přiloženo na předchozí seznam souborů. Chybějící údaje znamenají vyrovnávací paměti 5, pomáhá na, vstup diagnózy off, otevřené cvičení a klasický start. Staré oblíbené jsou zachovány jako zdroj migrace.</li>
+<li>Snímek a projekt kopírují vstupní záměr s charakterem. netzrollback.hpp Očekávejte tyto státy. Labor/Kampfprobe.cpp porovnává explicitní pole včetně skrytých lhůt po včasném a následně opraveném vstupu. Dvojité opravy jsou zamítnuty. Při velkém boji, backlog také zahrnuje zatížení štítů, zámek a nechat jít.</li>
+<li>netz.hpp, netzbild.hpp, netzlobby.hpp, netzliga.hpp, schnitt.hpp, Online/Serverkern.cpp a Online/Server.py. Pouze herní buffery, v nové síťové uniformě pět kroků. Noví partneři potvrzují rozšíření Q0. Staří partneři mají základní názor. Starý hostitel zůstává zodpovědný za svá předchozí pravidla. Názory nepřenášejí otevřené vstupní záměry. Staré standardní obrázky zatížení bez časovače únavy, nové patří časovač jako možnost. Odříznuté přísady byly zamítnuty, reprodukce byla testována s časovačem. Replay obrázky se používají pro zobrazení a nejsou převrácené paměťové stavy.</li>
+</ul>
+<h2>Přijetí zkoušky na Windows x64</h2>
+<table>
+<thead>
+<tr>
+<th>Zkouška</th>
+<th>Očekávaný výsledek</th>
+<th>Výsledek</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bauen.ps1 - test s KR 4.3.2, C++20, Rust a SDL3</td>
+<td>Přísný test a test hry</td>
+<td>965 OK, žádná chyba. Pro pracovní projekt je manuál generován samostatně. Vývojářská verze také podporuje -Python</td>
+</tr>
+<tr>
+<td>Netztest.ps1 - Konec s Windows- Budovat</td>
+<td>pravidelné hry, změny, selhání a velký boj</td>
+<td>Východ 0, tři hosté, diváci, jazyk, náhradní hostitel, čtyři a osm míst, 24 diváci, spojující v běžeckých hrách a TCP- Zrušit</td>
+</tr>
+<tr>
+<td>Online/Serverbau.py a Online/Servertest.py --kern s Windows- DLL a Linux-SO</td>
+<td>Identická pravidla hry a zpět - počítání</td>
+<td>Oba servery existovaly, každý 100 režimy a arény, 1.163 Obrazy sítě, korekce na 12 Kroky, všech osm variant, TLS s 8 + 24 Sloučeniny</td>
+</tr>
+<tr>
+<td>Servertest.py kromě --spiel a Windows-EXE</td>
+<td>Skutečné klienty a TLS 1.3</td>
+<td>Východ 0, pravidelný a oddaný velký boj s poslední arénou a poslední role</td>
+</tr>
+<tr>
+<td>Handbuch/Erstellen.ps1, manual.py a pruefen.py</td>
+<td>Úplné křížové odkazy a čísla</td>
+<td>675 strany, 4.573 vnitřní vazby, 100 osobní záznamy ; 300 záznamy o registraci a 76 Praktické instrukce. Einstieg.txt, kampf.txt, play.txt, illustrate.cpp, ČTĚTE A F1/F8-Hinweise Aktualizováno</td>
+</tr>
+</tbody>
+</table>
+<p>Server běží s použitým blokem s oddělenými procesy a dočasnými certifikáty. Byly testovány vstupy a rozdělení regulátoru. Operace s fyzickými kontrolory, zvukový test na sluchátkách a internetová část prostřednictvím nezávislých počítačů zůstávají otevřené. Kontroly slučitelnosti se vztahovaly na staré formáty a spoje s rozšířením i bez rozšíření. Celá herní noc s historickými klienty nebyla vedena. Po opravě nebyla žádná čtyřhodinová jízda a žádná nová plná matrice.</p>
+</article>
+<a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a></main></body></html>

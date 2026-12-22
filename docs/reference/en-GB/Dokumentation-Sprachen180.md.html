@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-GB" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.8.0 · Languages · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=en-GB">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=en-GB#d4">← Developer guide</a><a href="../../index.html?lang=en-GB">Game guide</a></nav>
+<select id="lang" aria-label="Language"><option value="de-DE" >Deutsch</option><option value="en-GB" selected>English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>English (UK) · Machine translation · <a href="../Dokumentation-Sprachen180.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.8.0 · Languages</h1>
+<h2>Changing languages</h2>
+<p>Open in the main menu <strong>Company → Technology &amp; Security → Language</strong>. Change with the arrow keys or click on the language selection. The amendment shall apply immediately. With F8 Open the game guide for the selected language. If the appropriate PDF is missing, the game opens the German instructions.</p>
+<p>At the first start, the game follows Windows-Surface language. Older technical profiles take over their previous attitude for German or English. The game saves the new selection in the technique profile. Different participants in an online game can choose different languages. Free chat posts, profile names and codes remain in the original.</p>
+<table>
+<thead>
+<tr>
+<th>Language</th>
+<th>Identification</th>
+<th>Language</th>
+<th>Identification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>German</td>
+<td>de-DE</td>
+<td>Čeština</td>
+<td>cs-CZ</td>
+</tr>
+<tr>
+<td>English (UK)</td>
+<td>en-GB</td>
+<td>Turkey</td>
+<td>tr-TR</td>
+</tr>
+<tr>
+<td>English (US)</td>
+<td>en-US</td>
+<td>Українська</td>
+<td>uk-UA</td>
+</tr>
+<tr>
+<td>Français</td>
+<td>FRE</td>
+<td>Русский</td>
+<td>ru-RU</td>
+</tr>
+<tr>
+<td>Español</td>
+<td>ES</td>
+<td>Svenska’</td>
+<td>sv-SE</td>
+</tr>
+<tr>
+<td>Italiano</td>
+<td>it-IT</td>
+<td>Dansk</td>
+<td>da-DK</td>
+</tr>
+<tr>
+<td>Português (Portugal)</td>
+<td>Pt-PT</td>
+<td>日本語</td>
+<td>yes-JP</td>
+</tr>
+<tr>
+<td>Português (Brazil)</td>
+<td>pt-BR</td>
+<td>简体中文</td>
+<td>zh-CN</td>
+</tr>
+<tr>
+<td>Nederlands</td>
+<td>nl-NL</td>
+<td>한국어</td>
+<td>Co-KR</td>
+</tr>
+<tr>
+<td>Polski</td>
+<td>pl-PL</td>
+<td>العربية</td>
+<td>ar-SA</td>
+</tr>
+</tbody>
+</table>
+<h2>Language examination</h2>
+<p>Im KR Developer Control Center Open <strong>F4</strong> The Localization Studio. With the arrow keys you select a catalogue for comparison with the German template. <strong>F2</strong> turn on the live test. Leave the view and hold Strg above a text to compare token, source text and output. <strong>F5</strong> reloads the selected game language, <strong>F6</strong> exports a local CSV file and <strong>F7</strong> Check the available characters. A width warning shows that the game must fit the text into the available area.</p>
+<h2>Maintaining catalogues</h2>
+<p>The editable translations are in <code>Sprachen/&lt;Kennung&gt;.json</code>. One key is the German source text including its spaces. The JSON- Files also serve the manual and the server interface. On <code>Sprachen/Korrekturen</code> are the editorial translations that have been transferred to the respective language versions.</p>
+<p>Created by changes <code>python Lokalisierung/katalog.py</code> from the JSON- Files UTF-8-Catalogues for your own <a href="Lokalisierung-README.md.html">i18Token-Engine</a>. The C++ core is included in the game. For text display, neither a translation model nor API-Keys are required. The installation uses additional <code>Sprachen/Setup.json</code>.</p>
+<p>The game texts were created using locally executed translation models and editorially created terms. There is no complete native language decline. When making changes, check for word games, short single words, key names and dynamically composed messages. German is the reference version.</p>
+<h2>Building a manual</h2>
+<p>After KR-Build created <code>Handbuch/Erstellen.ps1 -Alle</code> the pictures and documents in all languages. Individual languages can be used, for example, with <code>-Sprachen fr-FR,ja-JP</code> Selection. For this purpose, the appropriate Windows- fonts are installed. For the actual PDF building Python, ReportLab and PYPDF is required. The German edition is at the game, further editions are under <code>Handbuch/&lt;Kennung&gt;</code>. Once created, a rebuild package also copies these documents into the distribution.</p>
+<p>For additions to the manual texts first <code>python Handbuch/manual.py --extract</code> and then the new entries <code>Handbuch/segmente.json</code> in the language files. The generator reports missing segments and missing characters.</p>
+</article>
+<a href="../../developer.html?lang=en-GB#d4">← Developer guide</a></main></body></html>

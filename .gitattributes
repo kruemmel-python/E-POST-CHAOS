@@ -18,3 +18,4 @@ docs/locales.js linguist-generated=true
 docs/refs.js linguist-generated=true
 docs/**/*.json text eol=lf
 tools/web/** text eol=lf
+docs/titles.js linguist-generated=true text eol=lf

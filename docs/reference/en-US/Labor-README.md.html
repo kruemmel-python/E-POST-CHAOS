@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en-US" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Windows-acceptance testing · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=en-US">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=en-US#d4">← Developer guide</a><a href="../../index.html?lang=en-US">Game guide</a></nav>
+<select id="lang" aria-label="Language"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" selected>English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>English (US) · Machine translation · <a href="../Labor-README.md.html" lang="de">Deutsch</a></small><article><h1>Windows-acceptance testing</h1>
+<h2>Acceptance testing 1.6.0</h2>
+<p><a href="Dokumentation-Abnahme160.md.html">Test report</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Konzern160.ps1">Group</a> · <a href="Dokumentation-Balance160.md.html">Balance</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Verbund160.py">Browser roles</a></p>
+<p>After KR-Build starts in the project folder PowerShell 7 Group audit with three local HTTP roles.</p>
+<pre><code class="language-powershell">$env:EPOST_PYTHON = 'python'
+./Labor/Konzern160.ps1
+python Online/Vorstandtest.py
+</code></pre>
+<p>The test bench sets its own folder <code>tmp</code> an. For the additional profile sample, you <code>EPOST_CAMPUS_FIXTURE</code> on a folder with copies of <code>Firma.txt</code> and <code>Konzern160.bin</code>. The call <code>./Labor/Konzern160.ps1 -Job CampusProfil160</code> checks the crew 30 Company minutes and reloading. Use a profile with a built-up campus and enough budget for the vacancies.</p>
+<h2>Acceptance testing 1.5.3</h2>
+<p><a href="Dokumentation-Abnahme153.md.html">Verification report and calls</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse153">Measurement values</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.ps1">Windows</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.sh">Linux and WSL</a></p>
+<p>The Linux-Check additionally requires the separately provided reference folder. The integrated Windows-Tests can be carried out with <code>./Bauen.ps1 -Test</code> execute.</p>
+<h2>Office Olympics</h2>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/derby.cpp">Derby</a> Test 32 Duels with the normal hit rating. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/sportprobe.cpp">Sport sample</a> Test 24 Runs per discipline and decathlete as well as targeted input for all twelve sports. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/modi150UI.cpp">Menu sample</a> starts each selection over F6 in the sports manager and in the discipline menu. The three tests are in Abnahme150.ps1 included.</p>
+<h2>Acceptance testing 1.5.2</h2>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/moral151.cpp">Morale test</a> Start with empty stock and zero morality. It reviews three company days in four speeds, working conditions, strike and recovery. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/control151.cpp">Control centre</a> Records the state before and after the first billing. The <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/pruefen.py">PDF verification</a> requires pypdf and runs after the manual has been created. The <a href="Dokumentation-Abnahme152.md.html">Acceptance testing</a> Document the extent tested.</p>
+<h2>Acceptance testing 1.5.1</h2>
+<pre><code>./Labor/Abnahme150.ps1 -ServerBin ./Online -Balance -Vermittlung
+</code></pre>
+<p>For Windows x64 Leading <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme150.ps1">Abnahme150.ps1</a> the build, core, profile, backup and packet checks, network delays and image measurement. As -ServerBin is a folder with EPostServer.dll and libepostserver.so from the same source. -Balance complements Pilot, Rita-Comparison and targeted range testing. -Referencing tests the local Relay. For the network checks port 47931 Keep the runs free and start the runs one after the other.</p>
+<p>The game version does not create a synthetic language. The optional language sample <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Sprachtest150.ps1">Sprachtest150.ps1</a> Needs the German Windows-Voice Hedda and a local recognizer. The migration sample <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/zeitlinien150.cpp">zeitlinien150.cpp</a> Need a copy of a valid TATARUS-140 test stands with 80 Persons in the working list. The list shall TATARUS-150 We must not yet exist there. As in the case of organismen150.cpp against the native DLL left. The sample evaluates two experiments, checks the separate profiles and loads the new generation with all of them 100 persons.</p>
+<p><a href="Dokumentation-Abnahme151.md.html">Test results 1.5.1</a> · <a href="Dokumentation-Abnahme150.md.html">Previous acceptance tests</a></p>
+<h2>Windows-acceptance testing</h2>
+<h2>Acceptance testing 1.6.0</h2>
+<p><a href="Dokumentation-Abnahme160.md.html">Test report</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Konzern160.ps1">Group</a> · <a href="Dokumentation-Balance160.md.html">Balance</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Verbund160.py">Browser roles</a></p>
+<p>After KR-Build starts in the project folder PowerShell 7 Group audit with three local HTTP roles.</p>
+<pre><code class="language-powershell">$env:EPOST_PYTHON = 'python'
+./Labor/Konzern160.ps1
+python Online/Vorstandtest.py
+</code></pre>
+<p>The test bench sets its own folder <code>tmp</code> an. For the additional profile sample, you <code>EPOST_CAMPUS_FIXTURE</code> on a folder with copies of <code>Firma.txt</code> and <code>Konzern160.bin</code>. The call <code>./Labor/Konzern160.ps1 -Job CampusProfil160</code> checks the crew 30 Company minutes and reloading. Use a profile with a built-up campus and enough budget for the vacancies.</p>
+<h2>Acceptance testing 1.5.3</h2>
+<p><a href="Dokumentation-Abnahme153.md.html">Verification report and calls</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse153">Measurement values</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.ps1">Windows</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.sh">Linux and WSL</a></p>
+<p>The Linux-Check additionally requires the separately provided reference folder. The integrated Windows-Tests can be carried out with <code>./Bauen.ps1 -Test</code> execute. for 1.4.0</p>
+<p>The Windows-Build requires the <a href="Dokumentation-Entwicklung.md.html">KR- Toolchain</a>, PowerShell 7, Python and which <a href="Dokumentation-Mehrspieler.md.html">Server cores</a> for Windows and Linux from the same source. The graphics measurement uses VSync and requires a Windows-Desktop session.</p>
+<pre><code class="language-powershell">./Labor/Abnahme140.ps1 -ServerBin ./Online -Balance -Vermittlung
+</code></pre>
+<p>The script bundles the individually executable exams for game, organisms, profiles, rules, figures, studio, music and network. Each run receives its own directory. The balance option starts the pilot test and an independent confirmation for Rita Result Torsten. The switching is optional. The run does not contain a four-hour test.</p>
+<p>The <a href="Dokumentation-Abnahme140.md.html">Acceptance test report</a> describes the individual runs actually performed and their limits. The following historical processes refer to the respective source status.</p>
+<h2>Windows-acceptance testing</h2>
+<h2>Acceptance testing 1.6.0</h2>
+<p><a href="Dokumentation-Abnahme160.md.html">Test report</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Konzern160.ps1">Group</a> · <a href="Dokumentation-Balance160.md.html">Balance</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Verbund160.py">Browser roles</a></p>
+<p>After KR-Build starts in the project folder PowerShell 7 Group audit with three local HTTP roles.</p>
+<pre><code class="language-powershell">$env:EPOST_PYTHON = 'python'
+./Labor/Konzern160.ps1
+python Online/Vorstandtest.py
+</code></pre>
+<p>The test bench sets its own folder <code>tmp</code> an. For the additional profile sample, you <code>EPOST_CAMPUS_FIXTURE</code> on a folder with copies of <code>Firma.txt</code> and <code>Konzern160.bin</code>. The call <code>./Labor/Konzern160.ps1 -Job CampusProfil160</code> checks the crew 30 Company minutes and reloading. Use a profile with a built-up campus and enough budget for the vacancies.</p>
+<h2>Acceptance testing 1.5.3</h2>
+<p><a href="Dokumentation-Abnahme153.md.html">Verification report and calls</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse153">Measurement values</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.ps1">Windows</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.sh">Linux and WSL</a></p>
+<p>The Linux-Check additionally requires the separately provided reference folder. The integrated Windows-Tests can be carried out with <code>./Bauen.ps1 -Test</code> execute. for 1.3.0</p>
+<p>The Windows-Build requires the <a href="Dokumentation-Entwicklung.md.html">KR- Toolchain</a>, PowerShell 7 and Python. The <a href="Dokumentation-Mehrspieler.md.html">Server cores</a> for Windows and Linux must be of the same status. For graphics and VSync, the local Windows-Session needed.</p>
+<pre><code class="language-powershell">./Labor/Abnahme130.ps1 -ServerBin ./Online -Balance -Vermittlung
+</code></pre>
+<p>The process creates a new folder, checks the game, older profiles, the modes, the campus, the studio, all of them 100 Title and the portable package. The Chaos Matrix is Starting 2.016 Pairings per stage on both sides, repeating the 225.792 Duels and compares the expenditures byte-byte. The separate balance test evaluates the difficulty levels and the direct duel Rita Result Torsten Off. A four-hour run is not one of them.</p>
+<h2>Archive of examinations</h2>
+<h3>Windows-acceptance testing</h3>
+<h2>Acceptance testing 1.6.0</h2>
+<p><a href="Dokumentation-Abnahme160.md.html">Test report</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Konzern160.ps1">Group</a> · <a href="Dokumentation-Balance160.md.html">Balance</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Verbund160.py">Browser roles</a></p>
+<p>After KR-Build starts in the project folder PowerShell 7 Group audit with three local HTTP roles.</p>
+<pre><code class="language-powershell">$env:EPOST_PYTHON = 'python'
+./Labor/Konzern160.ps1
+python Online/Vorstandtest.py
+</code></pre>
+<p>The test bench sets its own folder <code>tmp</code> an. For the additional profile sample, you <code>EPOST_CAMPUS_FIXTURE</code> on a folder with copies of <code>Firma.txt</code> and <code>Konzern160.bin</code>. The call <code>./Labor/Konzern160.ps1 -Job CampusProfil160</code> checks the crew 30 Company minutes and reloading. Use a profile with a built-up campus and enough budget for the vacancies.</p>
+<h2>Acceptance testing 1.5.3</h2>
+<p><a href="Dokumentation-Abnahme153.md.html">Verification report and calls</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse153">Measurement values</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.ps1">Windows</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.sh">Linux and WSL</a></p>
+<p>The Linux-Check additionally requires the separately provided reference folder. The integrated Windows-Tests can be carried out with <code>./Bauen.ps1 -Test</code> execute. for 1.2.0</p>
+<p>PowerShell 7, Python from 3.11 and those in the <a href="Dokumentation-Entwicklung.md.html">Development guidance</a> the tools mentioned above.</p>
+<pre><code class="language-powershell">./Labor/Abnahme120.ps1 -ServerBin ./Online -Balance -Vermittlung
+</code></pre>
+<p>Before the package check both <a href="Dokumentation-Mehrspieler.md.html">Server libraries</a> with Serverbau.py native under Windows and Linux create and produce; and EPostServer.dll and libepostserver.so in the specified server folder. For the normal game build, this step is optional. Labor/Alt100 and Labor/Alt110 contain the old test cards for the migration test.</p>
+<p>The barrel lays out a new list in <code>Ergebnis</code> an. The standard exam builds the game with KR, plays mode, arena and figure checks, takes over a 0.9.0-Test file, exported a movie, repeated 92.496 Duels and compares the two CSV files byte-wise. The 1.128 Figure pairs play in both sequences of positions 41 stages. The AI level rotates per pair and stage. This is followed by package unpackaging, separate installation without linking, window start, network and measurements with VSync. The Echo test with the name RTT81 Used 80 MS with fluctuating delay. The other designations indicate the nominal total maturity without jitter.</p>
+<p><code>-Balance</code> complements the <a href="Dokumentation-Figuren120.md.html">Figure check</a>, <code>-Vermittlung</code> to <a href="Dokumentation-Mehrspieler.md.html">Relay Test</a> with OpenSSL in the search path. This decrease does not have a four-hour run. For PDF creation before acceptance <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/Erstellen.ps1">Handbuch/Erstellen.ps1</a> Call for a first build.</p>
+<p>The sections from here document the historical tests of the previous version.</p>
+<h2>Windows-acceptance testing</h2>
+<h2>Acceptance testing 1.6.0</h2>
+<p><a href="Dokumentation-Abnahme160.md.html">Test report</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Konzern160.ps1">Group</a> · <a href="Dokumentation-Balance160.md.html">Balance</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Verbund160.py">Browser roles</a></p>
+<p>After KR-Build starts in the project folder PowerShell 7 Group audit with three local HTTP roles.</p>
+<pre><code class="language-powershell">$env:EPOST_PYTHON = 'python'
+./Labor/Konzern160.ps1
+python Online/Vorstandtest.py
+</code></pre>
+<p>The test bench sets its own folder <code>tmp</code> an. For the additional profile sample, you <code>EPOST_CAMPUS_FIXTURE</code> on a folder with copies of <code>Firma.txt</code> and <code>Konzern160.bin</code>. The call <code>./Labor/Konzern160.ps1 -Job CampusProfil160</code> checks the crew 30 Company minutes and reloading. Use a profile with a built-up campus and enough budget for the vacancies.</p>
+<h2>Acceptance testing 1.5.3</h2>
+<p><a href="Dokumentation-Abnahme153.md.html">Verification report and calls</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse153">Measurement values</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.ps1">Windows</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Abnahme153.sh">Linux and WSL</a></p>
+<p>The Linux-Check additionally requires the separately provided reference folder. The integrated Windows-Tests can be carried out with <code>./Bauen.ps1 -Test</code> execute. for 0.9.0</p>
+<p>PowerShell 7 and Python from 3.10 with NumPy use. PDF creation requires additional ReportLab. For the rapid test, this is enough GitHub-Repository with installed toolchain. The complete comparative test also requires the local test material from the development package. There, open the source code folder as your own project. The archives in review remain outside this root. The full basic copy comes from the Git archive 082.zip Commit 282d159.</p>
+<h2>Rapid sample</h2>
+<pre><code class="language-powershell">pwsh -NoProfile -File .\Labor\Abnahme090.ps1 -Modus Kurz
+</code></pre>
+<p>The call builds on KR, lead the Windows-Product tests and compiles the core for the learning stations, files, counters and spectators. The interpreter, if necessary, over -Python Indicate the name. Without the standard installation KR 4.3.2 and OpenSSL The paths with -KR and -OpenSSL handed over.</p>
+<h2>Full expiry</h2>
+<p>Start in the unpacked source code folder. For a new repetition, use a fresh output folder and a newly unpacked base copy. The offsets 70000 and 80000 have already been used. The corrected version used 70000 as regression and 80000 as its own final inspection. For repeating existing measurements, the mode comparison serves. A new final inspection must reserve a still unused offset in writing before each change.</p>
+<pre><code class="language-powershell">$Paket = Split-Path (Get-Location).Path -Parent
+$Pruefung = Join-Path $Paket 'Prüfstand'
+$Basis = Join-Path $Paket ('Basis-' + [guid]::NewGuid().ToString('N'))
+Expand-Archive &quot;$Pruefung/082.zip&quot; -DestinationPath $Basis
+$Parameter = @{
+    Projekt = (Get-Location).Path
+    BasisProjekt = $Basis
+    Tools090 = &quot;$Pruefung/Codex090&quot;
+    Historie = &quot;$Pruefung/Quellen-0.7.0.zip&quot;
+    Ausgabe = &quot;$Paket/Messungen&quot;
+    Python = 'python'
+}
+./Labor/Abnahme090.ps1 @Parameter -Modus Komplett -Balance
+</code></pre>
+<p>The switch <code>-Balance</code> Activated <code>vergleich090.py --balance</code> for version comparison. Historical comparison without a switch continues to demand byte equality. Both ways test the unchanged A/B-Wiederholungen. In balance comparison, keys, start state and rules must match. Changes shall be made Rita or Torsten concerning the matter. If the track is the same, only the number of special attacks requested may differ. An attack blocked by a malfunction already counts as a requirement in the input statistics. The sample shall spezialspur.cpp Records the case 70005. Aenderungen.csv contains each affected case with old and new result. The 55 tables contain Standard and Clean separately. Torsten is forward Rita, For Rita’s victories, therefore, the defeat column of Torsten Reading. Redraws remain in the denominator. For the previously delivered 0.9.0 All historical accounts are in line with Windows-Raw data with 0.8.2 Consensus.</p>
+<p>The sample test omits the optional four-hour run. Checked from unpacked main folder <code>pwsh -NoProfile -File .\Nachweise\Wiederholen.ps1 -Rohdaten</code> the existing measurements without a new build or further test batches.</p>
+<p>For the intentionally blocked last comparison additionally -FreigabeSchluss and offset with the pre-checked value. The call shall set a consumption brand before the first launch. The base and candidate directories must be separate projects. In the mode finish or comparison additionally -BasisLauf and -KandidatLauf The two absolute acceptance folders, as validated, shall be used. For this purpose, the associated matrix programs must be present on the same computer under tmp. For the pure raw data in the package vergleich090.py is used directly.</p>
+<table>
+<thead>
+<tr>
+<th>Mode mode</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base</td>
+<td>Unchanged status, reference, 40000 and 50000</td>
+</tr>
+<tr>
+<td>Candidate</td>
+<td>new status, including product, Zusatz090, negative samples, 40000 and 50000</td>
+</tr>
+<tr>
+<td>Comparison</td>
+<td>The two existing main barrels with the supplementary windows</td>
+</tr>
+<tr>
+<td>Conclusion</td>
+<td>Coupled comparison and protected reserve</td>
+</tr>
+<tr>
+<td>Practice</td>
+<td>TCP- Latency profiles and image changes of both stands, optionally four hours real time</td>
+</tr>
+<tr>
+<td>Complete</td>
+<td>All rows with the specified releases</td>
+</tr>
+</tbody>
+</table>
+<p>0 means to pass all requested automated tests. 1 Reports errors or missed binding targets. 2 stands for open conditions or external acceptance without already detected errors. Partial modes do not allow any statement about the still open measurements. Validieren.ps1 retains its own return values. A comparison without historical sources continues to evaluate independent criteria. The old tests of the established series remain. Without old source status, the historical build and its starting comparison are missing.</p>
+<h2>Reading the evaluation</h2>
+<ul>
+<li>In the 11×11-Tables is the line for space 1, the column for space 2. The cells indicate victories, defeats and draws. In the 55 Pairings is the first-mentioned figure of the reference. For 95 Percentage intervals pull NumPy 5.000 Samples with seed 20261219 from complete seed blocks. The six arenas, both seating arrangements and both versions remain together. The search is exploratory.</li>
+<li>In Kontakt.csv event means the order of take-off, effect, block, block break, fall, jump, landing off 0. Action counts 0 for empty, stroke, heavy, throw, special, finale, rescue and object. The serial number belongs to the owner. In case of fall, owner only mentions the acknowledged attribution. The plans 0 to 7 are standard, cleaned, only items, only chaos, mirrored recording, AI vs script, mirrored scripts and identical recording. Open input tracks after mirroring and scripts can reach time limits. These are separately identified diagnoses.</li>
+<li>The model sample uses the frame clock class of both projects. The basis shall be taktprobe.cpp Of Nachtest82. The adapter complements 120 and 144 Hz. In the real image test, the first 120 Picture the start. Times from reading to returning present and complete intervals remain separate. Entering to screen requires an external synchronous measurement.</li>
+<li>The file <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Spielertest.md">Spielertest.md</a> It describes devices and people. The empty CSV gives together with spieler.py The status open is returned.</li>
+<li>Dauer.ps1 Starts exclusively in a new test folder. The EXE needs an active desktop session during the run. She rotates modes and stages, plays replays and revenges, and writes time, progress, and buffer readings. The script watches handles and memory every five seconds. More than 30 Seconds without log progress are considered to be hangers. The first few minutes are for warming. A growth of the middle private storage by more than 64 MiB or the handle number by more than 50 shall trigger a verification.</li>
+</ul>
+<h2>Historical reference 0.8.2</h2>
+<p>The measurement uses the real KR-Build for Windows x64, the C++ unit generated by the compiler and the static Rust Library with <code>launch_speed</code>. The core adapter separates the unit immediately before <code>spiel.hpp</code>. Only the sound output is replaced in the core by an empty function. The product run is used SDL and the same input sequence from <code>spur.hpp</code>. The two tracks must be for all 900 calls are byte-like.</p>
+<h2>Start with PowerShell 7</h2>
+<p>Unpack the content of the source archive into its own directory. The folder <code>Labor</code> is included in the source code. The test archive shall contain the file <code>Quellen-0.7.0.zip</code> Next to <code>main.kr</code> lay. The historical source copy remains in the ZIP. No more unpacked KR-Put projects under the project stem. The IDE also searches subdirectories.</p>
+<pre><code class="language-powershell">$KR = 'H:\KR-Compiler\release-stage-v4.3.2\KR-Compiler-Windows-x64-v4.3.2'
+pwsh -NoProfile -File .\Labor\Validieren.ps1 -KR $KR -Historie .\Quellen-0.7.0.zip
+</code></pre>
+<p>In the existing work folder, the script recognizes the history under <code>Ergebnis/Basis</code> Or in git. In addition Python 3.10 or newer, which MinGW64-installation with OpenSSL and an interactive Windows-Desktop is needed. With <code>-Python</code> and <code>-OpenSSL</code> You can choose the paths. For the measurement, the Python-Standard modules. ReportLab It is required for PDF creation. Close a running game instance in the destination folder beforehand.</p>
+<p>The command creates a new folder for each passage <code>Ergebnis/Abnahme-*</code>. Code 1 It means a mistake. Code 2 stands for an incomplete reference test. Code 0 means that the automated reference steps were also completely completed. None of these codes certify the personal assessment of game feel, audio quality or accessibility.</p>
+<h2>Original verified reference</h2>
+<p>At start, the script in the order folder recognizes both the complete EPostChaos_Codex_Auftrag_mit_Pruefstand.zip and EPostChaos_0.7.0_Pruefstand.zip. The unchanged internal ZIP is commissioned in the test archive. If a separate source folder is used, either this subfolder next to main.kr copy or specify the zip with -point.</p>
+<pre><code class="language-powershell">pwsh -NoProfile -File .\Labor\Validieren.ps1 -Pruefstand .\Auftrag\EPostChaos_Codex_Auftrag_mit_Pruefstand.zip
+</code></pre>
+<p>referenz.py checks the SHA-256 the internal archive before unpacking. The expected value is f4231797641559c316214acedb78d93c77f05a8b6ced31a55ba60cff4f905b34. The unchanged original script runs in its own directory. It checks six files. The KR-Remeasurement of 0.7.0 Then checks each data line again, including order and output columns. When comparing text files, CRLF and LF are unified. A deviating source status or a difference in content is not counted as a match.</p>
+<p>The archive contains its own C++ excerpts. The additional Windows Comparison uses separate KR-Builds with the respective Rust-function. The driver for inputs.txt is taken directly from the tested archive. The Include for the combat core refers to the newly created KR-Unit. Then the other files are set referenz.py only the columns and order of the actually measured cases. The clash field in formats corresponds to the original anchors. The actual rectangles are in the column clash under A and B, the original anchors there under raw. The local table Originalgruppen.csv The seven key columns of four.csv derived. It does not contain any results. All 2400 occupancy shall be checked at each reference run.</p>
+<h2>Scenarios</h2>
+<ul>
+<li><code>duels</code> and <code>clean</code> comprise, respectively 13.200 Ordered pairings with three lives, professional and seeds 1 to 20 on all six arenas. At clean, items and events are off. <code>intro</code> Use both seating arrangements of Klaus and Torsten, Seeds 1 to 1000 and the envelope hall.</li>
+<li><code>career</code> start each of the six missions separately with Klaus Professional and Seeds 1 to 100. Victory conditions are played out regularly. The old quick integration tests in the product set some goals specifically. They do not count towards any winning rate.</li>
+<li><code>mirror</code> includes 3300 equal pairings per level, all arenas and seeds 1 to 50. Only those with EPOST_LAB Translated candidate can inject the historical schedules. <code>swap</code> and <code>sync</code> are 19.800 Diagnostic cases. <code>Altphase/old</code> is an additional barrel with original offset. decision0/1 count decisions, times0/1 contain the continuous checksums of their actual steps. In the old version, the condition for the control plans is replaced in a temporary copy. The productive run of the old version uses the unchanged expression.</li>
+<li><code>Kontrolle</code> Use the pre-determined offset 60000 and the independent selection of foursomes 60711. <code>Diagnose</code> contains in addition 26.400 simple script and tracking duels, 900 variations of the fifth insert; and 400 Boss fights. Script and tracking are intentionally simple input patterns. They can fail at the time limit.</li>
+<li>Each game gets a reset world and its own starting value. The border is at 10.800 active frames and 25.000 Calling for tic buying. Six processes handle disjoint keys each with 900 Seconds maturity limit. A missing or duplicate key ends the evaluation with error. No stratification by winner. Slow motion without progress is in slow. The countdown runs regularly and is not included in the active time.</li>
+<li>The result time is f/60. The waiting time is given by (f−eliminated)/60. Raw and clash are at most one frame. The quotient uses the sum of all frames. A marker is considered visible if the calculated rectangle is in the playing field. A geometric finding does not replace a user study. The child contains only the first event. <code>ereignisse.cpp</code> counts separately all triggers, even later ones.</li>
+<li>The final scores include life, stress, timing and a running fingerprint of position, combat and projectile development. It is a comparison aid, not a complete serialization. A and B are also compared byte-wise via their file checksums. A different case can be created by the matrix.exe with <code>Differenz.jobs Wiederholung.csv</code> Repeat directly.</li>
+<li>Grouped data and the two 11×11-Mating tables are under <code>Statistik</code>. ID 0 to 10 corresponds to the order in figuren.hpp. In the win percentages, draws count in the denominator. Time information P10, median and P90 in seconds. Experiments are reported as absolute case numbers and descriptive rates. No independent samples are derived from individual images.</li>
+<li><code>Last.csv</code> originates from SDL Software renderer. <code>Praxis/Bilderzeit.csv</code> contains a second measurement with Windows-Renderer, presentation and synthetic audio load. The additional <code>kernzeit.cpp</code> Measurement Windows thread time and cycles for 100 full time contract rounds. The Windows-CPU time is roughly quantized. Aggregate only per round.</li>
+</ul>
+<p>The Webprobe uses real processes and socket connections via loopback. Host and guest measure with the same QPC counter. Je 120 alternating block inputs with and without synthetic speech packets are measured up to the host processing and the re-read state image. The sample does not detect monitor latency or WAN interference. The language samples and room keys do not belong to the results archive.</p>
+<h2>Four-places and boss following</h2>
+<p>The overall package 0.8.1 already contains the starting values from 50001. The group from 40001 has been for 0.8.1 consumed. The offset reserve groups 10000 and 20000 They have already been 0.8.0 used. For the final inspection of 0.8.2 is the offset 60000 Reserved. The Linux- After-test and the Windows-Have had an interim 30000 already used. The four physical starting points are drawn in the production version before the round. Historic starting positions are separated twice over FestePlaetze.ps1 is tested.</p>
+<ul>
+<li>The current version looses the four physical starting points before free quadruples. The game state still contains exactly the same occupation with the same figures. The first and the later return points form one unit per game. The assignment is determined from the round key with its own generator. The other random draws remain independent of this.</li>
+<li>platzprobe.cpp plays the current case first and compares winner and end time with the main series. It then repeats it with historically fixed start and return positions and with reverse starting points for fixed return positions. The additional files Start-A.csv and Start-Kontrolle.csv included standard and reverse with the winners of these two additional attempts. The indices 0 to 3 denote P1 to P4. −1 It&#x27;s a draw. The separate main series with a fixed assignment also contains the original detail columns in the archive under Nachweise/Zusatz/Fest/A/four.csv.</li>
+<li>vierer.py calculates the difference P 1 minus P 4 with sign from the victory components. The descriptive 95 Percentage interval used 5000 Repeats with back. All of the groups, arenas and four rotations belonging to a seed remain together. The rows per arena only look at the four rotations of this arena per seed. The intervals are used for diagnosis.</li>
+<li>bossfolge.cpp Starts in defined positions and compares inaction with short block inputs against two consecutive attacks. The first attack and phase are given. The next attack is regularly determined. All six permitted sequences are required per phase and occupancy.</li>
+</ul>
+<h2>Additional samples</h2>
+<ul>
+<li>Ergaenzen.ps1 For writing and reading a synthetic profile, two separate processes start. The script also measures 120 TLS- Feedback with and without synthetic language packages. Delayed verzoegerung.py Both directions are locally around each 20 ms from the receipt of the data. The forwarding is terminated TLS Not. The time values also contain the Windows-Scheduler and both game processes. An Internet connection is not required for this.</li>
+<li>FestePlaetze.ps1 uses the same program as the main measurement with the switch for the original allocation. Both details are compared. The standard column in Start-A.csv contains the separately repeated winners of this fixed assignment.</li>
+<li>The test bench starts windows and processes without real voice recording. Physical devices, visible latency on the monitor and a supervised group remain separate acceptance points. An empty sheet is in the test archive.</li>
+</ul>
+<h2>Subsequent test 0.8.0 and counter-test 0.8.2</h2>
+<p>Nachtest.ps1 Builds two additional programs for the final measurement without EPOST_LAB. You check for the six regular rows in A and Control winners, active duration and event starts. The sequences of events are counter-tested as strings with leading zeros. The separate career rehearsal comprises per figure 100 Fighting against Stefan with normal rules, 100 with a life and 100 against the boss. It overlaps with the main row. Increases in stress can also be caused by environmental effects.</p>
+<p>In the unpacked test archive, the following command compares the delivered checksums, original groups, scenario keys and the Windows-Measurements. He reads the ZIP exclusively as data. The second Linux-Repetition is only confirmed by the included checksums. The Own Windows-Runs A and B are completely present.</p>
+<pre><code class="language-powershell">python .\Labor\nachvergleich.py .
+</code></pre>
+<h2>VSync and full image spacing</h2>
+<p>The test uses the same FrameClock Like the game loop. First, the shift plan is opened and its time in Praxis.log recorded. The fight begins afterwards. No battle image is rendered in advance. The 2.160 Steps with the previous phases, the three measurement sections and the limit 1.000/60 MS is retained. If an error occurs in SDL_SetRenderVSync, when testing the mode or when outputting, the attempt stops.</p>
+<ul>
+<li>Praxis/Zeiten.csv contains the previous series all from the beginning of the simulation to the return from SDL_RenderPresent. It includes the VSync wait time in this call.</li>
+<li>Praxis/Bildabstand.csv additionally, in nanoseconds, detects the complete distance between two returns ()interval_ns), the waiting time before entering (pace_ns), the event and audio processing before the tick (input_ns), the duration from tick to return (active_ns) and the presentation contained therein (present_ns). The first distance begins when the layer plan is opened. Between two returns there is additional administrative effort and logging.</li>
+<li>takt.py Matches all steps with the original time series. Praxis/Takt.csv both distributions including maxima and exceedances. The measurement ends in the process. A physical change of image on the monitor is not detected.</li>
+<li>A lower value for all alone occupies neither a higher frame rate nor permanently uniform image distances. The screen frequency remains unchanged. In the case of one 60-Hz monitor already the nominal period duration is exactly on the limit.</li>
+</ul>
+<h2>High-visibility vest sample and reconciliation</h2>
+<p>The automatic acceptance builds weste.cpp Without EPOST_LAB and checked 21 cases. Weste.csv indicates the time of the first effective hit. The last line checks the residual protection after re-entry. The five dates in the four-party celebration are also in symmetrie.hpp contained.</p>
+<p>The unpacked repository contains the complete data of the overall package. The following call reads these as data and compares winners, duration, status sequences and other fields with the Windows-Run. -Run. He does not need a separate Linux-installation.</p>
+<pre><code class="language-powershell">python .\Labor\vergleich081.py .
+</code></pre>
+<p>The previous call nachvergleich.py continues to refer to 0.8.0 and 0.8.1. The Windows-Rows for both stands are under Nachweise/Zwischen Filed under. The programme vergleich081.py compares 0.8.1 and 0.8.2 with the new package. The series 40000 and 50000 are additional measurements, the independent final control has the offset 60000.</p>
+<p>In the unpacked test archive, the command generates <code>python .\Labor\zeitverlauf.py .\Nachweise</code> the rough time map. He is testing for everyone 2.160 Steps of assigning scene, effect number and voice load to the pre-version.</p>
+</article>
+<a href="../../developer.html?lang=en-US#d4">← Developer guide</a></main></body></html>

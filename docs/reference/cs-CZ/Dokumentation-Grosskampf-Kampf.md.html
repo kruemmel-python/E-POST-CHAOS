@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="cs-CZ" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Velké bitvy · Boj a řízení · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=cs-CZ">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a><a href="../../index.html?lang=cs-CZ">Návod ke hře</a></nav>
+<select id="lang" aria-label="Jazyk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" selected>Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Čeština · Strojový překlad · <a href="../Dokumentation-Grosskampf-Kampf.md.html" lang="de">Deutsch</a></small><article><h1>Velké bitvy · Boj a řízení</h1>
+<h2>Kontroly</h2>
+<p>Zapnout <strong>Studio - Velká bitva</strong> Změny <strong>R</strong> mezi osmi známými pravidly. Enter Začni s člověkem, F6 s osmi roboty. Online, hostitel si vybere pravidlo s R. Velký boj využívá společný vstup klávesnice 1 a první kontrolor. Následující příklady se týkají standardního zadání.</p>
+<ul>
+<li><strong>S / B</strong> zablokované. Maximální 42 Aktivní ochrana kroků odpovídá normální rychlosti 0,7 sekund. Blokovaný kontakt pohltí dalších sedm jednotek. Několik zásahů ve stejném kroku, nabijte štít dohromady. Poslední chráněný krok odvrátí všechny pravidelné hity.</li>
+<li>Následující blok bude trvat 30 aktivní kroky, i. E. při normální rychlosti půl sekundy. Pohyb je stále možný. Uvolněte jednou pro re - blokování, i během zámku. Před přestávkou se každý krok bez bloku regeneruje přesně jedna jednotka. Téměř použitý štít tedy nelze okamžitě naplnit, když se krátce vzdáme.</li>
+<li><strong>S + F / B + X</strong> Další dosažitelný soupeř hodí před figurku, dokonce i přes aktivní blok. Rozsah rozsahu 65 horizontální, 54 Vertikální. Členové týmu a postavy s ochranou před zásahem nejsou platnými cíli. Odchov má 34 - Zchladí se to. Bez dosažitelného cíle zůstává vstup blokem. Zatím nebyl vytlačen nezávislý manévr.</li>
+<li><strong>G / Y</strong> Náklady 50 Energie. Bez dostatečné energie se spustí šok jako předtím, když se okamžitě uvolní. Pokud je příliš málo energie, není vyhrazena žádná zvláštní položka. Nadplňovaná Ralf Ve válce developerů si zachovává vlastní pravidla.</li>
+<li>Bar pod každým jménem ukazuje energii. Na jevišti, jasné závorky označují ochranu a sedm segmentů označují štít. Pod jevištěm je rezerva na zatížení, plus pro obnovu, vykřičník s maximální hodnotou sedmi jednotek, překlenovací bariéra nebo výzva k uvolnění. S náznaky na, malé tahy ukazují skoky a jeden bod naznačuje připravenost útoku. V boji není žádná speciální záchrana nebo Ripostenstatus.</li>
+</ul>
+<h2>Technická rozhodnutí</h2>
+<p>Omezení 42 odpovídá předchozímu stálému oknu. Sedm dalších jednotek odpovídá jedné šestině akcií. Blokování začíná v prvním nechráněném kroku, po kterém 29 zablokované kroky zůstávají. Hodnota zatížení a aktivní ukazatel znaku jsou oddělené. Osmička - simulace sedadla zpracovává vstupy všech míst před rozlišením kontaktu. Úder, znovuobjevení a přechod na nebo z AI vymazat otevřené záměry.</p>
+<p>Délka lokální bufferu je stanovena na začátku. Online, autorita počítá na pět aktivních kroků. Po zpracování vstupního kroku zůstává záměr platný maximálně do n + N včetně. Aktivní kroky bez pomalého pohybu při uvolnění vstupu nestárnou bufferem. Přeskočený vstupní krok je uložen s jeho modifikátory. Objevují se nové boky. Spojovací hod musí používat pouze stejný cíl a stejnou viditelnost. Blokování, pohyb a držení těžkých útoků nejsou dodatečnými nárazníkovými opatřeními.</p>
+<p>Dvanáct backlogů obsahuje celou dávku včetně pufru, zpožděného vstupu a rozbití stavů. Kanonický export používá explicitní pole bez vycpávek. Noví síťoví partneři sjednávají prodloužení prostřednictvím potvrzení Q0. Přenos obrazu neposílá předem označené klíče ani zamýšlené cíle. V 35 Byte Long Add - on obsahuje identifikátor, formát displeje, délku bufferu a čtyři veřejná pole na prostor. Staré pulty a diváci obdrží základní pohled. Pokud nedojde k rozšíření, reklama neslibuje žádná nová pravidla hry. Staré - módní obrázky číst aktivní štíty jako zatížení a začít bez obsahu bufferu. Změna hostitele zavrhne místní záměry. Noví hosté mohou použít q a byte 8 Smazat otevřené vstupy na hostiteli nebo serveru.</p>
+<h2>Důkazy</h2>
+<p>Historické vstupní údaje v pořadí zůstaly nezměněny. Následující příkazy nastaví KR- Kompiler v cestě k hledání. Výstupní a dočasné soubory jsou na H :.</p>
+<pre><code class="language-powershell">$env:TEMP = $env:TMP = 'H:/EPC160/gross'
+g++.exe -std=c++20 -Wall -Wextra -Werror -I. Auftrag/Pruefstand/Fokus.cpp -o H:/EPC160/gross/post.exe
+&amp; H:/EPC160/gross/post.exe
+g++.exe -std=c++20 -Wall -Wextra -Werror -I. Labor/grosskampf.cpp -o H:/EPC160/gross/check.exe
+&amp; H:/EPC160/gross/check.exe
+python -B Online/Serverbau.py --ausgabe H:/EPC160/gross
+python -B Online/Servertest.py --kern H:/EPC160/gross/EPostServer.dll --openssl C:/msys64/mingw64/bin/openssl.exe
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Oblast</th>
+<th>Cíl a monitorování</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zaostřit před a po změně</td>
+<td>Před 420 ze 430 a na krok 42 do 44 hodnoty 42, 0, 1. Pak, jak jste žádal 42 ze 430 a 42, 0, 0. Standardní boj beze změny přestávky 90, ohromující 32, vyčerpání 47.</td>
+</tr>
+<tr>
+<td>Osm místních míst</td>
+<td>Všech osm 42 ze 430. V případě 41 Pak, kroky a opakování 225 ze 430. blok 30, uvolněte během zámku, pohybu, vícenásobného kontaktu a zásahu zkontrolováno na hranici.</td>
+</tr>
+<tr>
+<td>Labor/grosskampf.cpp</td>
+<td>3.711 Úspěšné individuální zkoušky včetně všech osmi pravidel, dokončení robota, týmové filtry, simultánní házení, skok na přistání, omezení nárazníků 0, 1, 5 a 8, Zrušit, pomalý pohyb, energie, stav readback a srovnání korigované s včasným vstupní sekvence.</td>
+</tr>
+<tr>
+<td>Online/Servertest.py</td>
+<td>Windows- Server s 100 režimy a 100 arény, 1.163 Čisté obrázky, osm pravidel velké bitvy a zpětný výpočet úspěšný. TLS- Test na smyčce s osmi hráči a 24 Diváci včetně smíšeného provozu s vyjednávaným prodloužením a bez něj. V tomto přezkumu nejsou žádné nezávislé fyzické počítače nebo hardwarové regulátory.</td>
+</tr>
+<tr>
+<td>Prezentace</td>
+<td>Integrovaná zkouška v test.hpp Vyrobeno Grosskampf-Schild.png a Grosskampf-Bruch.png a porovnává kanonický stav před a po prezentaci.</td>
+</tr>
+</tbody>
+</table>
+<p>Změněné cesty zahrnují  gross.hpp, achtkampf.hpp, meisterschule.hpp, netzliga.hpp, netzrunde.hpp, netz.hpp, spiel.hpp, Online/Serverkern.cpp a Online/Server.py. Samostatné zkoušky se provádějí v  Labor/grosskampf.cpp, Online/Servertest.py a test.hpp.</p>
+</article>
+<a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a></main></body></html>

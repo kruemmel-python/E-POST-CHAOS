@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="sv-SE" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KR Virtual Network 2.0 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=sv-SE">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a><a href="../../index.html?lang=sv-SE">Spelhandbok</a></nav>
+<select id="lang" aria-label="Språk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" selected>Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Svenska · Maskinöversättning · <a href="../KRVN-README.md.html" lang="de">Deutsch</a></small><article><h1>KR Virtual Network 2.0</h1>
+<p>KRVN ansluter applikationer via utgående anslutningar till ett självopererat Broker. Version 2.0 kompletterar den privata inbjudan med <a href="KRVN-docs-Verzeichnis.md.html">Offentliga utrymmen, kort kod och värdbyte</a>. Peer peer 1 är värden. De återstående ID:erna är giltiga i det aktuella rummet. Ingen skall skapas Windows-nätverksadapter eller rutter.</p>
+<h2>Bygga självständigt</h2>
+<p>Förutsatt att PowerShell 7, komplett Windows Utfärdande av KR 4.3.2 inklusive Rust- och Zig-Toolchain samt Go 1.27. Testerna ska utföras utöver Python 3, OpenSSL och för Linux- Lansering av Ubuntu x64. Det kommer inte att finnas Go Tredjepartsmoduler laddade ner.</p>
+<pre><code class="language-powershell">$KR = 'H:/KR-Compiler/release-stage-v4.3.2/KR-Compiler-Windows-x64-v4.3.2'
+./scripts/Build.ps1 -KR $KR -Out H:/KRVN_Work/Windows
+./scripts/Build.ps1 -KR $KR -Out H:/KRVN_Work/Ubuntu -Linux
+python tests/abi.py H:/KRVN_Work/Windows/KRVN.dll
+python tests/smoke.py H:/KRVN_Work/Windows
+go test -count=1 -parallel 4 -timeout 8m ./udp ./transport
+</code></pre>
+<p>Byggnaden skapar två separata KR-Projekt från mäklare och exempel under den arbetskatalog som är valbar med -Work. Inlämningarna main.kr.in De finns där som main.kr Tillhandahållen. Så återkommande KR-Källa sök i moderspelet inga ytterligare ingångspunkter. Den som KR-CLI Producerad C++20 med Rust-Bordertestning och infödd Python-AOT policy. Mäklarkärnan och nätverkskunden är Go Bibliotek i samma process. Windows kräver respektive DLL bredvid EXE. På Linux .so filer hör till de körbara filerna. Efter packning, om nödvändigt chmod +x KrvnBroker KrvnExample utför.</p>
+<h2>Snabbt test</h2>
+<p>Im KRVN Källa mapp under Linux <code>sh scripts/Linux.sh /pfad/zum/bin --selftest</code> utför. Examen börjar verkliga processer med ett lokalt tillfälligt certifikat. Värd och gäst överför per väg 16 MiB i båda riktningarna. Inbjudan vidarebefordras genom anonyma processlinjer. Testet kräver inte externa tjänster.</p>
+<p>Manuellt börjar <code>KrvnExample host broker.example.org:47935 - tcp</code> Värden. Han utfärdar den privata inbjudan en gång på konsolen. motsvarighet <code>KrvnExample guest broker.example.org:47935 - tcp</code> överlämna inbjudan via standardinmatningen. Byt ut exemplet med ditt eget Broker. Istället är en PEM förtroendeankare möjlig. Exemplet kontrollerar endast bytestest och ingen oberoende applikationsidentitet. Dela inbjudningar via en betrodd kanal.</p>
+<ul>
+<li><a href="KRVN-docs-Broker.md.html">Operation och certifikat</a></li>
+<li><a href="KRVN-docs-Transport.md.html">Rymdprotokoll och säkerhetsgränser</a></li>
+<li><a href="KRVN-docs-UDP.md.html">Direkt direkt UDP-connections och Relay</a></li>
+<li><a href="KRVN-docs-API.md.html">C-ABI och integration</a></li>
+<li><a href="KRVN-docs-Bestand.md.html">Startpunkt för det första testprojektet</a></li>
+</ul>
+<p>Det aktuella beviset gäller för den lokala testmiljön. Det finns ingen förinställd offentlig tjänst och ingen garanti för att tredjepartsnätoperatörer kommer att tillåta anslutningarna.</p>
+</article>
+<a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a></main></body></html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="nl-NL" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KRVN 2.0 · UDP-pathen · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=nl-NL">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a><a href="../../index.html?lang=nl-NL">Spelhandleiding</a></nav>
+<select id="lang" aria-label="Taal"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" selected>Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Nederlands · Automatische vertaling · <a href="../KRVN-docs-UDP.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · UDP-pathen</h1>
+<h2>Toewijding en vertrouwen</h2>
+<p>De controleverbinding is TLS kent drie onafhankelijke per paar en proef 32- Byte sleutels. De Broker Ik ken ze alle drie. Slechts één deelnemer ontvangt zijn individuele makelaar geheim. Beiden krijgen de gemeenschappelijke directe sleutel. Na elke wijziging moeten nieuwe sleutels worden uitgegeven. Een sleutel mag nooit gebruikt worden voor een tweede sessie. De UDP- Woningbouw beschermt tegen derden. Voor end-to-end bescherming tegen Broker de aanvraag moet een eigen geauthentiseerd kanaal hebben, zoals het spel met de spellenTLS gebruik.</p>
+<p>Getest met Go 1.27.0 op Windows amd64. De geïnstalleerde Go-Standaard bibliotheek (BSD-)3-Clause aanbiedingen met crypto/tls het zijn TLS-laag voor QUIC, maar geen volledig QUIC transport. In de geteste modulecache was geen quic-go beschikbaar. Deze implementatie maakt gebruik van alleen standaardbibliotheken, zonder een nieuwe VPN-service, stuurprogramma&#x27;s of pakketdownload. Het is zijn eigen data protocol, zonder QUIC of STUN- Compatibiliteit claim.</p>
+<h2>Bouwen en binden</h2>
+<p>Alle pakketten gebruiken maximaal 1.200 Bytes UDP- vracht 53 Byte protocol inspanning. IP- en UDP-Headers zijn toegevoegd. De grens garandeert geen vrijheid van versnippering. Dat is het UDP- Het doel van de makelaar komt van TLS- Controlekanaal. Elk paar heeft er maar één UDP-Socket gebruikt per pagina voor registratie, verificatie en verzending. DNS en identificatie van de IP-familie is voor het besluit tijdstip.</p>
+<p>De HKDF-SHA..256 Afgeleide maakt gebruik van leeg zout, de respectieve sessiesleutel en de UTF-8- Tekst krvn/udp/v1/ gevolgd door omhoog of omlaag voor de makelaar link en gastheer of gast voor de directe verzenden richting. De eerste 32 De byte levert de AES-256 Sleutels, de volgende 16 Byte de publieke toewijzing identificatie. Standaard GCM met random 96- Bit-Nonce (cipher).NewGCMWithRandomNonce) beschermt elk pakket. De uitvoer eindigt uiterlijk na elke sleutel 2^31 Pakketten. Een nieuw paar heeft nieuwe sleutels nodig.</p>
+<table>
+<thead>
+<tr>
+<th>Positie</th>
+<th>Inhoud</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–15</td>
+<td>Sessie- en richtingsidentificatie</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Berichttype</td>
+</tr>
+<tr>
+<td>17–24</td>
+<td>Big-endiaanse tellers 1, naar richting en type</td>
+</tr>
+<tr>
+<td>25–36</td>
+<td>Willekeurige nonce</td>
+</tr>
+<tr>
+<td>37 tot 16 Byte voor einde</td>
+<td>Versleutelde nuttige gegevens</td>
+</tr>
+<tr>
+<td>Laatste 16 Bytes</td>
+<td>GCM-Day</td>
+</tr>
+</tbody>
+</table>
+<p>Bytes 0–24 aanvullende gewaarmerkte gegevens zijn. Pas na de geldige dag wordt de ontvanger bijgewerkt van de 512 Pakketbrede herhalingsvensters per richting, sessie en type. TCP-Framing komt niet voor in deze verpakkingen. elk van de volgende elementen UDP-Datagrammen bevatten precies één frame.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Nuttige gegevens en impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 HELLO</td>
+<td>1.147 Byte vullen. De Broker onthoudt het bronadres dat waargenomen is na succesvolle authenticatie.</td>
+</tr>
+<tr>
+<td>2 CHALLENGE, 3 PROOF</td>
+<td>32 willekeurige byte als een beschermde query en antwoord via hetzelfde adres.</td>
+</tr>
+<tr>
+<td>4 READY</td>
+<td>Pas na bevestiging van beide adressen. Leeg als alleen Relay, anderszins toegestaan kandidaat in het binaire formaat van netip.AddrPort (IP gevolgd door Little-Endian-Port).</td>
+</tr>
+<tr>
+<td>5/6 RELAY PROBE/OK, 7/8 DIRECT PROBE/OK</td>
+<td>1.147 Byte met grote-endiaanse nanoseconden sinds lokale test start en vullen. De tegenhanger stuurt de waarde terug.</td>
+</tr>
+<tr>
+<td>9 SEGMENT</td>
+<td>8 Byte segment Index, Big Endian 0, gevolgd door 1–1.139 data bytes.</td>
+</tr>
+<tr>
+<td>10 RECEIPT</td>
+<td>Bevestigde segmentindex en volgende leespositie als twee grote-endiaanse64-bit waarden.</td>
+</tr>
+<tr>
+<td>11 MESSAGE</td>
+<td>Tot 1.147 Byte onafhankelijk, onbetrouwbaar bericht.</td>
+</tr>
+<tr>
+<td>12/13 PING/PONG</td>
+<td>8 Byte om de verbinding te behouden.</td>
+</tr>
+<tr>
+<td>14/15 FINISH/FINISHED</td>
+<td>Index achter het laatste segment als 64- Bit-Big-Endian waarde.</td>
+</tr>
+</tbody>
+</table>
+<p>Was het maar zo Relay Er is Broker geen adres aan de partner en de cliënt beoordeelt een kandidaat niet. De Broker aanvaardt als doel alleen de geregistreerde tegenhanger. In geval van <a href="KRVN-docs-Verzeichnis.md.html">Wijziging van de UDP- Opdracht</a> Een nieuwe geauthentiseerde uitdaging bevestigt de bronpoort. Wanneer het controlekanaal verloren gaat, is een nieuwe verbinding nodig. De Relay Proces beperkt tot 1.024 Paren en per seconde 30.000 Verpakkingen of 21 MB per zender en 250.000 Vecht. 175 Totaal aantal MB. De beperkingen op de opname van de controlelaag gelden bovendien.</p>
+<h2>Verbindingsgedrag</h2>
+<p>De handdruk probeert maximaal 1.870 ms met intervallen van 100 ms het geselecteerde pad. Maximaal 20 Directe controles per pagina zijn toegestaan. De automatische modus controleert de parallel Relay-Street. Een bevestigd direct pad heeft prioriteit. Als de bevestiging niet succesvol is Relay- Test UDP-Relay gekozen. De controlelaag balanceert beide stemmen en kan in automatische modus worden gebruikt als het mislukt TCP gebruik. De 1.200 Byte check detecteert veel MTU problemen maar detecteert geen exacte pad MTU. In geval van een storing in de lopende transmissie is een nieuwe verbinding nodig. Er is geen transparante omschakeling of voortdurende kostenoptimalisatie tussen paden.</p>
+<p>Een segmentindex geeft een constante reeks bytes aan. De lengte is de geauthentiseerde datagram lengte minus hoofd maten. Herhaalt gebruik dezelfde index en nieuwe pakketnummers. De wachtrij bevat tot en met 256 Segmenten per richting. Alleen een compleet voorvoegsel wordt geleverd. Segmenten buiten het ontvangstvenster ontvangen geen bevestiging. Ze worden teruggezet als er geen ruimte is. De zender blokkeert wanneer het venster is uitgeput tot de bevestiging of de uiterste datum. De index eindigt voor 2^60. De aparte datagram-wachtrij gooit deze weg 32 wacht berichten verdere invoer.</p>
+<p>Overbelastingsregeling begint bij 16 Het groeit alleen exponentieel, additief na de eerste timeout. In geval van verlies, het venster is opvallend ten hoogste eenmaal per verliesinterval 80 Procent, minstens zes segmenten. De zender beperkt de uitvoer tot 24 segmenten per pas met RTT-afhankelijke transmissieklok. De RTT-schatting gebruikt alleen segmenten die niet opnieuw worden verzonden. Het filter weegt nieuwe RTT-waarden met 1/8 en absolute afwijkingen met 1/4. De timer gebruikt RTT plus vijf afwijkingen, beperkt tot 45 ms tot 2 s. Na 20 s zonder bevestiging voor wachtsegmenten, of 40 s zonder ontvangst breekt de verbinding af. Na 15 Er wordt een pauze van de transmissie verzonden.</p>
+<p>CloseWrite wacht op alle segmentbevestigingen en een bevestigd einde. Een schriftelijke deadline beperkt dit wachten. Sluiten beëindigt de verbinding onmiddellijk en kan wachtende gegevens weggooien. Een ontvangend EOF vereist dat het gehele aangekondigde voorvoegsel gelezen is. Een onvolledig ontvangen einde leidt tot de timeout in plaats van een pretend succesvol EOF.</p>
+<h2>Lokale tests</h2>
+<p>In de pakketmap met geïsoleerde Go- en tijdelijke directories.</p>
+<pre><code class="language-powershell">go test -timeout 8m -parallel 4 -json -count=1 ./udp
+go test -timeout 80s -count=1 -json -run 'TestD01|TestT03Blackhole' ./transport
+</code></pre>
+<p>De UDP Test maakt gebruik van echte loopback stopcontacten en controleert beide richtingen met byte-accurate vergelijking. Het testprogramma simuleert de transmissie voor de respectievelijke uitgaande client socket met 10 Mbit/s, 40 ms gemiddelde enkele-wegvertraging en ±15 Ms Jitter. 3 Percentage van de pakketten faalt, in 1 percentage wordt een kopie en 2 Ontvangen percentage 30 ms extra vertraging. Zaden 4, 42 en 2026 gelden voor de eerste richting, zaad plus één voor de tegenovergestelde richting. Gebruik van de stresstest 10 Procent falen en seconden onderbreken 1 tot 4. De planning van het besturingssysteem en het werkelijke aantal pakketten hebben invloed op de looptijd. Dit is een test binnen een proces. De gegevensbeschermingscontrole vangt directe pakketten op de transmissielimiet en kandidaat bytes van de gedecodeerde READY- Nieuws. Het vervangt geen volledige analyse van ingebedde game-nieuws, noch een poging over twee internetverbindingen.</p>
+</article>
+<a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a></main></body></html>

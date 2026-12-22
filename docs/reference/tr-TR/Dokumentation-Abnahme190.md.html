@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="tr-TR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-POST CHAOS 1.9.0 ve KRVN 1.0 · Yerel test raporu · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=tr-TR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a><a href="../../index.html?lang=tr-TR">Oyun kılavuzu</a></nav>
+<select id="lang" aria-label="Dil"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" selected>Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Türkçe · Makine çevirisi · <a href="../Dokumentation-Abnahme190.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.9.0 ve KRVN 1.0 · Yerel test raporu</h1>
+<p>Windows x64, Ryzen 5 5600H, Ubuntu x64 WSL aynı bilgisayarda. Başlangıç noktası oldu 1.8.0 Git üssü 6e63853 ile çalışma rehberi. Ayrı ayrı ayrı Linux-Game server önceki paketten değişmemektedir. The The KRVN-Broker Yeni binalardır.</p>
+<p>Beş dakikalık yük, orijinali ifade talebi üzerine değiştirir L01-Run. İlk sürekli koşunun kesintisi, geçildiği düşünülmemiştir. Son test için, bireysel komutlar idam edildi. Birleştirilmiş çağrı tekrarlanan bir senaryo olarak eklenir ve tekrar tam olarak uygulanmamıştır. Unutulmayan süreler ve uygulanabilir olmayan tohumlar içeridedir JSON sıfır.</p>
+<p>Her yol ek olarak her yol da aynı zamandaydı 100 Yerel Yerel 32-Byte-request-response çiftleri ölçülmektedir. RTT p50/p95 Bize doğrudan doğruyduk UDP 2042/2169 ve içinde UDP-Relay 2025/2333. TCP p95 At was at was 529 µs. Medyanın 0 Kullanılabilir zaman çözünürlüğünün altındaydı. Ölçümler uygulama içerir ve WAN latencies değildir. jitter, temel Goodput değerleri, tekrarlar ve kuyruklar tespit klasöründedir. Karşılaştırma yok SDL- Boyut zamanı serisi. CPU ve hafıza için kullanıldı L01 Yolun başına ayrı bir şekilde birlikte.</p>
+<p>Açık fonksiyonel sınırlar, histerilerle devam eden maliyet değerlendirme yerine statik yol tercihidir, mevcut akışta kanıtlanmış şeffaf bir değişiklik yoktur ve kendi bağımsız güvenlik değerlendirmelerinin kendi başına değerlendirilmez UDP Protokol. İptal edildiğinde, yeni, pined oyun bağlantısı gereklidir. Roller testi iç oyun kanalında yapılır. Kısa kod yalnızca katılım için kullanılamaz. Operasyon, sayfadan gelen kılavuzlarda 699 ve içinde <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/krvn_adapter/README.md">İnternet uzaylarına kılavuz</a> Açıklayın.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Durum durumu</th>
+<th>Gereksinimler Gereksinimler</th>
+<th>Bulmak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B01</td>
+<td>PASS</td>
+<td>Referans, endbuild, installation, KR-Binaries başlar</td>
+<td>Je 974 Play testleri. KR-Broker ve örneğin altında Windows ve Ubuntu x64 başladı. SDL OK.</td>
+</tr>
+<tr>
+<td>B02</td>
+<td>PASS</td>
+<td>Uzaylarla yolda bağımsız ihracat</td>
+<td>Ayrı olarak inşa edilmiş ve başlatılmıştır. Yapıda oyun kaynaklarına erişim gerekli değildir. Oyun klasörü bilgisayarda kaldı.</td>
+</tr>
+<tr>
+<td>P01</td>
+<td>PASS</td>
+<td>Kodc, davetler, sınırlar ve yaşam süresi</td>
+<td>Rust-test, Go-Protocol testleri ve her biri 32 ABI bağlamları altında Windows ve Linux. Invalid işlem kodları düzeltmeden sonra reddedilir.</td>
+</tr>
+<tr>
+<td>P02</td>
+<td>PASS</td>
+<td>Accession, Passwords, Kapasite ve Isolation</td>
+<td>İki oda, aynı anda talepler, CA ve pin&#x27;i tasarlar, 32 Ve reddedilme 33. Katılımcı.</td>
+</tr>
+<tr>
+<td>T01</td>
+<td>PASS</td>
+<td>16 MiB Perroad and road</td>
+<td>TCP, doğrudan UDP ve UDP-Relay Her iki platformda ayrı süreçlerde cezaevi. Ulaşım testi ile ilgili ön sınav. TCP-Budget düzeltmeden sonra akışı frenler.</td>
+</tr>
+<tr>
+<td>T02</td>
+<td>PASS</td>
+<td>1 MiB Per Yönü 120 s under rahatsızlıklar</td>
+<td>Tüm altı çalışır ve iki stres çalışır 10 % kaybı ve 3 Başarısızlık meydana geldi. Gecikme, kaybı, yerel test taşımalarında tekrarlar ve yeniden örgütleme.</td>
+</tr>
+<tr>
+<td>T03</td>
+<td>PASS</td>
+<td>Karara göre karar 2 s ve kontrollü başarısızlık</td>
+<td>Doğrudan trafiği engelleme; UDP-Relay Geometrik Geometri 1,87 s. UDP Tamamen bloke, TCP Bütçe içinde. Broker Kuşkusuz test edildi.</td>
+</tr>
+<tr>
+<td>D01</td>
+<td>PASS</td>
+<td>Doğrudan paketler veya adaylar sadece Relay</td>
+<td>Host, konuk, hem de karma lobi ve ulaşım testinde yeniden. Oyun, seçilmiş decoded lobi ve oyun mesajlarını kontrol eder ve devre dışı LAN duyuruyu reddeder. Dış WAN kaydı yok.</td>
+</tr>
+<tr>
+<td>G01</td>
+<td>PASS</td>
+<td>Lobi, Mücadele, Rollback, Voice and Rejoin</td>
+<td>Dört işlem. Konuk doğrudan, misafir ve seyirci Relay ve TCP-Reference. mak, kazanan ve son değerlerin eşleştirilmesi.</td>
+</tr>
+<tr>
+<td>G02</td>
+<td>PASS</td>
+<td>Regresyon ve sonlandırma</td>
+<td>Host ve abort&#x27;a katılın, yeniden başlayın, LAN, EPOST14, Eski TLS-Relay, tek oyuncu testleri ve adanmış sunucu yerel olarak kontrol etti.</td>
+</tr>
+<tr>
+<td>G03</td>
+<td>PASS</td>
+<td>Yavaş misafirli dil verileri</td>
+<td>410 ms Guest mola ve ek oyun trafiği. KRB discarded 16 Karışık testte gecikmiş çerçeveler ve 128 in in TCP-Test. Sentetik veriler, işitme testi değil.</td>
+</tr>
+<tr>
+<td>L01</td>
+<td>PASS</td>
+<td>100 Çevrimler ve belirtilen beş dakika</td>
+<td>300,001 Dört misafirle birlikte, 28 Ölçümler ile 219 Tutarlar. Peak RS 21.786.624 Byte. Odalar, biletler ve aktif bağlantıları olmadan sona er. Kontenjanların altında son akış düzeltmesinden önce koş. Kısa testler ve yarış deküratörü daha sonra geçti.</td>
+</tr>
+<tr>
+<td>L02</td>
+<td>BLOCKED</td>
+<td>Yeniden Başlayın, WLAN değişimi, sona erme ve yeniden tahmin</td>
+<td>Broker-Başlangıç, sona erme, iptal, yeniden-kaynma ve veri değişimi yerel olarak kontrol etti. Fiziksel WLAN değişimi ve NAT- Alanda değişim açık.</td>
+</tr>
+<tr>
+<td>W01</td>
+<td>BLOCKED</td>
+<td>İki bağlantı, dış bağlantılar Broker ve ses sohbet</td>
+<td>İki bağımsız bağlantı yok ve mevcut kamu test brokeri serbest bırakılmıyor. İnternet yayını yok.</td>
+</tr>
+</tbody>
+</table>
+<h2>Şirketin turunun gözden geçirilmesi</h2>
+<p>Son inşa önceki binayı genişletiyor 974 İki oyun görüntüleri dahil olmak üzere yedi başarılı kontrol için sınavlar. The The KR- Her biri tarafından inşa ve taze yükleme 981 Testler. Ağ testleri bu son UI düzeltmesi öncesinde yapıldı.</p>
+<p>Eski şirket karargahındaki tonlar için öder 00:00 tom için 05:59 Saat Saat 50 € Night değişim ücreti. Ab 06:00 Saat zamanın penceresini denir. İlki dışlanmış bir ikinci ödeme hemen sonra. Sarı eylem, yanıt verir Enter, numara blokEnter Ve fareye tıklayın. Test kopyasında, tüm için 100 İstasyonlar, bir geri bildirimin veya alanın değişiminin gerçekleşeceğini kontrol etti. Geri bildirim tümündedir 20 Dil çeşitleri mevcuttur.</p>
+<h2>Oyun talimatları 1.9.0</h2>
+<p>Bütün Bütün 20 Dil çeşitleri PDF ve metin versiyonu olarak mevcuttur. PDF&#x27;de 704 taraf, 4.765 İç bağlantılar ve iç bağlantılar 7.563 Text segmentleri kontrol edilir. Sayfada Yeni bölümler 699 tom için 704. Eski görüntüler değişmemiş oyun alanları için yeniden kullanıldı. Yeni ve değişen görüşlerden alındı 1.9.0-Yapı.</p>
+</article>
+<a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a></main></body></html>

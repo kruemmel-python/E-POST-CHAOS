@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grandes batalhas. Combate e controle · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<script defer src="../../reference.js"></script></head><body>
+<header><a id="brand" dir="ltr" href="../../index.html?lang=pt-BR">E-POST <b>CHAOS</b></a>
+<nav><a href="../../developer.html?lang=pt-BR#d4">← Guia de desenvolvimento</a><a href="../../index.html?lang=pt-BR">Manual do jogo</a></nav>
+<select id="lang" aria-label="Idioma"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" selected>Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
+<main class="reference"><small>Português (Brasil) · Tradução automática · <a href="../Dokumentation-Grosskampf-Kampf.md.html" lang="de">Deutsch</a></small><article><h1>Grandes batalhas. Combate e controle</h1>
+<h2>Controles</h2>
+<p>Adiante <strong>Estúdio - Grande Batalha</strong> Mudanças <strong>R</strong> entre as oito regras conhecidas. Enter Comece com um humano, F6 com oito robôs. Online, o anfitrião escolhe a regra com R. A grande luta usa a entrada comum do teclado 1 e o primeiro controlador. Os exemplos a seguir se relacionam com a tarefa padrão.</p>
+<ul>
+<li><strong>S / B</strong> Bloqueado. Máximo 42 A proteção ativa corresponde à velocidade normal 0,7 segundos. Um contato bloqueado consome mais sete unidades. Múltiplos golpes no mesmo passo, carreguem o escudo juntos. O último passo protegido vai afastar todos os sucessos regulares.</li>
+<li>O bloco seguinte vai durar 30 Passos ativos, ou seja, em velocidade normal meio segundo. O movimento ainda é possível. Solte uma vez para rebloquear, mesmo durante a fechadura. Antes de uma pausa, cada passo sem um bloco regenera exatamente uma unidade. Assim, um escudo quase usado não pode ser preenchido imediatamente por um breve desprendimento.</li>
+<li><strong>S + F / B + X</strong> Joga o próximo oponente alcançável na frente da figura, mesmo através de um bloco ativo. Alcance de alcance 65 horizontal, 54 vertical. Membros da equipe e personagens com proteção não são alvos válidos. A ninhada tem 34 Passos de esfriamento. Sem um objetivo realizável, a entrada permanece um bloco. Uma manobra independente até agora não foi deslocada.</li>
+<li><strong>G / Y</strong> Custos 50 Energia. Sem energia suficiente, um choque é desencadeado como antes quando liberado imediatamente. Se há pouca energia, nenhum especial é destinado. Um supercarregado Ralf Na guerra dos desenvolvedores, ele mantém suas próprias regras.</li>
+<li>O bar sob cada nome mostra energia. No palco, os suportes brilhantes marcam a proteção contra o golpe e sete segmentos marcam o escudo. Sob o palco estão a reserva de carga, um acréscimo para recuperação, um ponto de exclamação de um máximo de sete unidades, a barreira de quebra ou a chamada para liberação. Com dicas, pequenos traços indicam saltos e um ponto indica a prontidão para o ataque. Na grande luta, não há resgate especial ou Ripostenstatus.</li>
+</ul>
+<h2>Decisões técnicas</h2>
+<p>O limite de 42 corresponde à janela permanente anterior. Sete unidades adicionais correspondem a um sexto do estoque. O bloqueio começa no primeiro passo desprotegido, depois do qual 29 Os passos bloqueados permanecem. O valor de carga e o sinal ativo estão separados. A simulação de oito lugares processa as entradas de todos os lugares antes da resolução de contato. Acertos, reaparecimentos e mudança de IA ou deletar intenções abertas.</p>
+<p>O comprimento do tampão local está fixo no início. Online, a autoridade conta com cinco passos ativos. Após processar o passo de entrada, uma intenção permanece válida até, inclusive, n + N no máximo. Passos ativos sem entrada em câmera lenta não envelhecem o tampão. O passo de entrada pulado é armazenado com seus modificadores. Novos flancos estão surgindo. Um arremesso deve usar apenas o mesmo alvo e a mesma linha de visão. Bloquear, mover e realizar ataques pesados não são ações adicionais de amortecedores.</p>
+<p>Os 12 backlogs contêm todo o lote, incluindo buffer, entrada atrasada e estados de quebra. Exportação canônica usa campos explícitos sem estofamento. Novos parceiros negociam a extensão através da confirmação de Q0. A transmissão de imagens não envia chaves pré-marcadas ou alvos pretendidos. O 35 Byte Long add-on contém identificador, formato de exibição, comprimento do buffer e quatro campos públicos por espaço. Os antigos contadores e espectadores recebem a vista da base. Se não houver ampliação, o anúncio não promete novas regras do jogo. Imagens antigas lêem escudos ativos como uma carga e começam sem conteúdo de tampão. Uma mudança de hospedeiros descarta intenções locais. Novos convidados podem usar Q e Byte 8 Apagar entradas abertas no host ou servidor.</p>
+<h2>Evidência</h2>
+<p>Os dados históricos sob ordem permaneceram inalterados. Os seguintes comandos definiram o KR- Compilador no caminho de busca. A saída e arquivos temporários estão em H:.</p>
+<pre><code class="language-powershell">$env:TEMP = $env:TMP = 'H:/EPC160/gross'
+g++.exe -std=c++20 -Wall -Wextra -Werror -I. Auftrag/Pruefstand/Fokus.cpp -o H:/EPC160/gross/post.exe
+&amp; H:/EPC160/gross/post.exe
+g++.exe -std=c++20 -Wall -Wextra -Werror -I. Labor/grosskampf.cpp -o H:/EPC160/gross/check.exe
+&amp; H:/EPC160/gross/check.exe
+python -B Online/Serverbau.py --ausgabe H:/EPC160/gross
+python -B Online/Servertest.py --kern H:/EPC160/gross/EPostServer.dll --openssl C:/msys64/mingw64/bin/openssl.exe
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Área</th>
+<th>Objetivo e monitoramento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Foco antes e depois da mudança</td>
+<td>Antes 420 de 430 e de uma vez 42 para 44 Os valores 42, 0, 1. Então, como solicitado 42 de 430 e 42, 0, 0. Combate padrão sem mudanças 90, impressionante 32, exaustão 47.</td>
+</tr>
+<tr>
+<td>Oito lugares locais</td>
+<td>Todos os oito deles 42 de 430. Em caso de.. 41 Então, os passos e a repetição do 225 de 430. Bloco de 30, liberação durante a fechadura, movimento, contato múltiplo e atingido verificado na fronteira.</td>
+</tr>
+<tr>
+<td>Labor/grosskampf.cpp</td>
+<td>3.711 Testes individuais bem sucedidos, incluindo todas as oito regras, completação de robôs, filtros de equipe, lançamentos simultâneos, salto na aterrissagem, limites de buffer 0, 1, 5 e 8, abortar, câmera lenta, energia, reajuste do estado e comparação do corrigido com a sequência de entrada oportuna.</td>
+</tr>
+<tr>
+<td>Online/Servertest.py</td>
+<td>Windows- Servo com 100 -Modos e.. 100 arenas, 1.163 Imagens líquidas, oito regras de grande batalha e cálculo atrasado bem sucedido. TLS-Teste em loopback com oito jogadores e 24 Espectadores incluindo operação mista com e sem extensão negociada. Nenhum PC ou controlador de hardware independente nesta revisão.</td>
+</tr>
+<tr>
+<td>Apresentação</td>
+<td>O teste integrado em test.hpp Produzido Grosskampf-Schild.png e Grosskampf-Bruch.png e compara o estado canônico antes e depois da apresentação.</td>
+</tr>
+</tbody>
+</table>
+<p>Caminhos mudados incluem gross.hpp, achtkampf.hpp, meisterschule.hpp, netzliga.hpp, netzrunde.hpp, netz.hpp, spiel.hpp, Online/Serverkern.cpp e Online/Server.py. Os exames separados serão realizados em Labor/grosskampf.cpp, Online/Servertest.py e test.hpp.</p>
+</article>
+<a href="../../developer.html?lang=pt-BR#d4">← Guia de desenvolvimento</a></main></body></html>
