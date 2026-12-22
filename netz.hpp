@@ -296,7 +296,7 @@ bool startHost(bool loopback=false,string promotedPin="",bool virtualRoom=false)
     shortCode=to_string(10000+publicNumber%90000);
     if(virtualRoom){
         if(!transport::makeStream||!internet::begin(true,roomPin,phrase)){
-            leave("KRVN nicht verfügbar. Broker und Zertifikat prüfen.");return false;
+            leave(internet::pairing()?"P2P fehlgeschlagen. Neue Einladung oder Relay verwenden.":"KRVN nicht verfügbar. Broker und Zertifikat prüfen.");return false;
         }
         code="KRVN";combatAuthority=true;state=Hosting;successorEnabled=false;
         closeFd(directory);listed=publicJoin=publishOutside=false;
@@ -324,7 +324,7 @@ bool join(bool again=false,bool virtualRoom=false){
     localOptions=opt;std::copy_n(mode,4,localModes);std::copy_n(slot,4,localSlots);
     if(virtualRoom){
         if(!transport::makeStream||!internet::begin(false,expectedPin,phrase)){
-            leave("KRVN nicht verfügbar. Broker und Zertifikat prüfen.",again);return false;
+            leave(internet::pairing()?"P2P fehlgeschlagen. Neue Einladung oder Relay verwenden.":"KRVN nicht verfügbar. Broker und Zertifikat prüfen.",again);return false;
         }
         server.heard=SDL_GetTicks();state=Connecting;message="Verbindung wird aufgebaut …";return true;
     }
@@ -486,7 +486,7 @@ void lostLink(){
     if(state==Guest&&!internet::active)queueTransfer();
     bool switchable=transfer.pending&&!serverEnded;
     int attempts=switchable?2:5;
-    retry=retry&&!serverEnded&&count<attempts&&identity.size()==64&&credential.size()==16&&
+    retry=retry&&!internet::pairing()&&!serverEnded&&count<attempts&&identity.size()==64&&credential.size()==16&&
           (scene!=Lobby||large||count>0||switchable||wasViewer);
     server.reset();
     leave(state==Guest?"Verbindung beendet.":"Code, Version oder freie Plätze prüfen.",retry||switchable);panel=true;
@@ -539,16 +539,17 @@ void poll(){
             }
             if(event.type==krvn::CLOSED||(event.type==krvn::ERROR_EVENT&&event.peer&&host())){
                 if(host()){
+                    if(internet::pairing()&&event.type==krvn::ERROR_EVENT)info("Kein UDP-Pfad. Neue Einladung oder Relay verwenden.");
                     for(auto& x:peers)if(event.peer&&x.peerId==event.peer)dropPeer(x);
                 }else if(event.peer==server.peerId){lostLink();return;}
             }
             if(event.type==krvn::STOPPED||(event.type==krvn::ERROR_EVENT&&(!event.peer||!host()))){
                 if(client()&&(state==Guest||reconnects))lostLink();
-                else{leave("KRVN nicht verfügbar. Broker und Zertifikat prüfen.");panel=true;}
+                else{leave(internet::pairing()?"P2P fehlgeschlagen. Neue Einladung oder Relay verwenden.":"KRVN nicht verfügbar. Broker und Zertifikat prüfen.");panel=true;}
                 return;
             }
         }
-        if((!internet::ready||(state==Connecting&&!server.valid()))&&SDL_GetTicks()-internet::since>20000){
+        if((!internet::ready||(state==Connecting&&!server.valid()))&&SDL_GetTicks()-internet::since>(internet::pairing()?185000u:20000u)){
             leave("Host nicht erreichbar. Adresse und Port prüfen.");panel=true;return;
         }
         if(!internet::ready||(state==Connecting&&!server.valid()))return;

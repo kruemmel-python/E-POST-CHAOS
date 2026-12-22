@@ -9,6 +9,7 @@ import "C"
 import (
 	"bytes"
 	"context"
+	"krvn/qr"
 	"krvn/transport"
 	"net"
 	"strconv"
@@ -38,7 +39,7 @@ type session struct {
 	cancel context.CancelFunc
 	events [][]string
 	peers  map[uint32]*peer
-	invite string
+	client *transport.Client
 	dead   bool
 }
 
@@ -63,7 +64,7 @@ func (s *session) stop() {
 	}
 	s.transition(4)
 	s.ctx = nil
-	s.invite = ""
+	s.client = nil
 	s.peers = nil
 	s.events = nil
 }
@@ -76,7 +77,11 @@ func (s *session) event(t string, id uint32, path, err string, rtt time.Duration
 	s.events = append(s.events, []string{t, num(id), path, err, strconv.FormatInt(rtt.Milliseconds(), 10)})
 }
 func (s *session) open(ctx context.Context, c transport.Config) {
-	cl, err := transport.Open(ctx, c)
+	open := transport.Open
+	if c.Broker == "P2P" && c.Mode == "pair" {
+		open = transport.OpenPair
+	}
+	cl, err := open(ctx, c)
 	s.Lock()
 	if ctx != s.ctx {
 		s.Unlock()
@@ -93,7 +98,7 @@ func (s *session) open(ctx context.Context, c transport.Config) {
 	}
 	defer cl.Close()
 	s.transition(2)
-	s.invite = cl.Invite
+	s.client = cl
 	s.event("1", 0, "", "", 0)
 	s.Unlock()
 	for {
@@ -220,7 +225,7 @@ func fields(b []byte, cap C.uint32_t, n int) []string {
 
 //export krvn_v1
 func krvn_v1(r *C.krvn_request) C.int32_t {
-	if r == nil || r.op < C.KRVN_NEW || r.op > C.KRVN_LEAVE || r.length > r.capacity || r.capacity > 1<<20 || (r.capacity > 0 && r.buffer == nil) {
+	if r == nil || r.op < C.KRVN_NEW || r.op > C.KRVN_QR || r.length > r.capacity || r.capacity > 1<<20 || (r.capacity > 0 && r.buffer == nil) {
 		return -2
 	}
 	op, id := int(r.op), uint32(r.peer)
@@ -268,7 +273,7 @@ func krvn_v1(r *C.krvn_request) C.int32_t {
 		if v == nil {
 			return -2
 		}
-		a, e := transport.Parse(v[0])
+		a, e := transport.ParseApp(v[0])
 		if e != nil {
 			return -2
 		}
@@ -294,7 +299,7 @@ func krvn_v1(r *C.krvn_request) C.int32_t {
 			if v == nil {
 				return -2
 			}
-			a, e := transport.Parse(v[0])
+			a, e := transport.ParseApp(v[0])
 			if e != nil {
 				return -2
 			}
@@ -309,7 +314,21 @@ func krvn_v1(r *C.krvn_request) C.int32_t {
 		go s.open(s.ctx, cfg)
 		return out("1")
 	case C.KRVN_INVITE:
-		return out(s.invite)
+		if s.client == nil {
+			return out("")
+		}
+		return out(s.client.Code())
+	case C.KRVN_ANSWER:
+		v := fields(src, r.capacity, 1)
+		if v == nil || s.client == nil || !s.client.Answer(v[0]) {
+			return -2
+		}
+		return out("1")
+	case C.KRVN_QR:
+		if s.client == nil {
+			return -2
+		}
+		return out(qr.Bitmap(s.client.Code()))
 	case C.KRVN_POLL:
 		if len(s.events) == 0 {
 			return 0

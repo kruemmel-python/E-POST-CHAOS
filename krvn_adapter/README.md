@@ -1,6 +1,25 @@
 # Internetraum in E-POST CHAOS 1.9.0
 
-## Spielen
+## P2P ohne Broker · experimentell
+
+Beide PCs brauchen den Spielbuild und die KRVN-Bibliothek dieses Branches. Die veröffentlichte Version 1.9.0 kennt diese Codes noch nicht. In der Verbindungsansicht ist P für P2P reserviert. In der Leitstelle bleibt P die Passwortfunktion.
+
+1. Host öffnet **F5 → P → Enter**. Das bestätigt die direkte IP-Verbindung. Mit **C** die Einladung kopieren oder mit **Q** den QR-Code zeigen. Q schließt die Ansicht wieder.
+2. Der Gast kopiert den vollständigen Text mit dem Präfix `KRVNP1.` und drückt im Online-Menü **Strg+V → Enter**. Mit **C** oder **Q** die Antwort an den Host zurückgeben. Sie beginnt mit `KRVNA1.`.
+3. Der Host fügt diese Antwort mit **Strg+V** im offenen P2P-Raum ein. Für jeden weiteren Gast eine neue Einladung kopieren. Pro Einladung ist nur eine gültige Antwort möglich. Nach drei Minuten verfällt sie. Die Uhrzeit beider PCs sollte stimmen.
+4. Zum Scannen einen externen QR-Leser verwenden und den erkannten Text in die Zwischenablage des Ziel-PCs übertragen. Das Spiel öffnet keine Kamera. Die QR-Codes enthalten dieselben vertraulichen Daten wie die Textcodes.
+
+Beide Seiten teilen IP-Adressen und Ports. Nur mit vertrauten Personen und über einen authentifizierten privaten Kanal nutzen. Keine Codes in öffentliche Chats, Streams oder Fehlerberichte stellen. Der bisherige Broker-Modus mit „Nur Relay“ bleibt separat verfügbar. P2P umgeht diese Voreinstellung ausschließlich nach expliziter Wahl und Bestätigung. Bei Verbindungsverlust eine neue Einladung verwenden.
+
+### Erreichbarkeit und Tests
+
+KRVN versucht mit demselben UDP-Socket bis zu fünf Adressen pro Seite. Ohne Zusatzkonfiguration nutzt es lokale IPv4- und globale IPv6-Adressen. DS-Lite kann über IPv6 funktionieren, sofern beide Anschlüsse einen gemeinsamen UDP-Pfad zulassen. Je nach Netz kann eine Firewallfreigabe erforderlich sein. Es gibt keine automatische Änderung von Router oder Firewall.
+
+Für IPv4 hinter NAT kann jede Seite vor dem Start die Umgebungsvariable `EPOST_P2P_STUN` auf den DNS-Namen oder die IPv4-Adresse eines vertrauenswürdigen STUN-Dienstes einschließlich Port setzen. Das ist optional. Der Dienst sieht bei der Abfrage die Quelladresse. Unterstützt wird STUN Binding mit XOR-MAPPED-ADDRESS für IPv4. Dies ist kein vollständiger ICE-Stack. Bei portabhängiger NAT-Zuordnung, gesperrtem UDP oder fehlender gemeinsamer IP-Familie kann die Direktverbindung scheitern. Dann separat mit **I** einen erreichbaren KRVN-Broker wählen und eine neue Einladung teilen.
+
+Zum Bauen die bestehende Bauen.ps1 mit der KR-Toolchain und lokalem OpenSSL verwenden. Keine alte KRVN.dll über -KrvnBin einsetzen. Die automatische Erstellung baut den Client neu. Für die Netzwerkprüfungen im Verzeichnis KRVN `go test -race -count=1 -parallel 4 -timeout 8m ./udp ./transport ./qr` ausführen. Der C++20-Test tests/pair.cpp prüft die ABI mit der neu gebauten Bibliothek und benötigt eine nutzbare Netzwerkschnittstelle. Für den realen Abnahmetest zwei getrennte Anschlüsse verwenden, eine Runde mit Sprachchat spielen und die Fälle abgelaufene Einladung, wiederverwendete Antwort und gesperrtes UDP prüfen.
+
+## Spielen mit Broker
 
 1. Der Betreiber stellt den Broker mit TLS-Zertifikat bereit. Kopiere seine Adresse einschließlich Port, etwa `spiel.example.org:47935` als reines Formatbeispiel. Es gibt keinen voreingestellten öffentlichen Broker.
 2. Öffne im Spiel **Online spielen**. Für ein optionales Passwort zuerst das Passwort kopieren und in der Leitstelle mit D und P setzen. Danach die Adresse erneut kopieren. Das Passwort separat an die Freunde weitergeben.

@@ -4,6 +4,8 @@ namespace online::internet {
 inline krvn::Context net;
 inline bool active=false,relayOnly=true,ready=false,review=false,creating=false;
 inline string broker,ticket;
+inline bool showQR=false;
+inline bool pairing(){return broker=="P2P";}
 inline Uint64 since=0,corrections=0;
 inline string env(const char* key){
     auto p=SDL_getenv(key);return p?p:"";
@@ -11,15 +13,15 @@ inline string env(const char* key){
 inline bool begin(bool host,const string& pin,const string& password){
     net.ca=env("EPOST_KRVN_CA");
     auto path=env("EPOST_KRVN_MODE");
-    net.mode=path.empty()?"auto":path;
+    net.mode=pairing()?"pair":(path.empty()?"auto":path);
     since=SDL_GetTicks();ready=false;
-    active=host?net.create(broker,"EPOST14",pin,relayOnly,password):net.join(ticket,relayOnly,password);
+    active=host?net.create(broker,"EPOST14",pin,pairing()?false:relayOnly,password):net.join(ticket,pairing()?false:relayOnly,password);
     review=false;
     return active;
 }
 inline void end(bool preserve){
     if(active)net.stop();
-    active=ready=review=false;
+    showQR=active=ready=review=false;
     if(!preserve){ticket.clear();broker.clear();creating=false;}
 }
 inline bool inspect(const string& text){

@@ -74,6 +74,8 @@ public:
   return !rpc(KRVN_JOIN,0,{invitation,relayOnly?"1":"0",password,ca,mode}).empty();
  }
  Invitation parse(std::string invitation){auto v=rpc(KRVN_PARSE,0,{invitation});if(v.size()!=5)return {};return {v[0],v[1],v[2],v[3],v[4]=="1"};}
+ bool answer(const std::string& code){return !rpc(KRVN_ANSWER,0,{code}).empty();}
+ std::string qr(){auto v=rpc(KRVN_QR,0);return v.empty()?std::string{}:v[0];}
  Event poll(){return status(KRVN_POLL,0);}
  Event stats(uint32_t peer){return status(KRVN_STATS,peer);}
  std::string invite(){auto v=rpc(KRVN_INVITE,0);return v.empty()?std::string{}:v[0];}

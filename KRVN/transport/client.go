@@ -26,6 +26,7 @@ type Event struct {
 	RTT  time.Duration
 }
 type Client struct {
+	pair                  *pairing
 	Invite                string
 	ID                    uint32
 	Events                chan Event
@@ -342,6 +343,9 @@ func (c *Client) connect(f frame, s *slot) {
 	c.publish(f.Peer, s)
 }
 func (c *Client) Drop(peer uint32) {
+	if c.pair != nil {
+		return
+	}
 	if c.ID != 1 {
 		peer = c.ID
 	}

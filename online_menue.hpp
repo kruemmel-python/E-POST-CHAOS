@@ -81,10 +81,23 @@ string connectionLabel(const Link& x){
 }
 bool krKey(SDL_Keycode k){
     using namespace internet;
-    if(active&&host()&&(k==SDLK_C||k==SDLK_K)){
+    if(state==Off&&!review&&k==SDLK_P){
+        broker="P2P";creating=review=true;ticket.clear();message.clear();return true;
+    }
+    if(active&&pairing()&&(host()||state==Connecting)){
+        if(k==SDLK_Q||(showQR&&k==SDLK_ESCAPE)){showQR=!showQR;return true;}
+        if(host()&&k==SDLK_V&&(SDL_GetModState()&SDL_KMOD_CTRL)){
+            char* text=SDL_GetClipboardText();
+            bool accepted=text&&net.answer(text);
+            SDL_free(text);showQR=false;
+            info(accepted?"Antwort angenommen. UDP-Verbindung wird geprüft.":"Antwort ungültig, abgelaufen oder bereits verwendet.");
+            return true;
+        }
+    }
+    if(active&&(host()||(pairing()&&state==Connecting))&&(k==SDLK_C||k==SDLK_K)){
         auto value=net.invite();
         if(value.empty())info("Verbindung wird aufgebaut …");
-        else if(SDL_SetClipboardText(value.c_str()))info("Einladung kopiert");
+        else if(SDL_SetClipboardText(value.c_str()))info(host()?"Einladung kopiert":"Antwort kopiert");
         return true;
     }
     if(active&&k==SDLK_F)return true;
@@ -106,7 +119,7 @@ bool krKey(SDL_Keycode k){
     }
     if(!review)return false;
     if(k==SDLK_R){
-        if(creating||!net.parse(ticket).relayOnly)relayOnly=!relayOnly;
+        if(!pairing()&&(creating||!net.parse(ticket).relayOnly))relayOnly=!relayOnly;
     }else if(k==SDLK_Z&&!creating)watchOnly=!watchOnly;
     else if(k==SDLK_ESCAPE||k==SDLK_F5)end(false);
     else if(k==SDLK_RETURN||k==SDLK_KP_ENTER){
@@ -179,8 +192,9 @@ void mouse(float x,float y){
         if(y>=465&&y<532)key(SDLK_RETURN);
         return;
     }
+    if(pane==Pane::Connection&&state==Off&&x>118&&x<576&&y>=433&&y<475){key(SDLK_P);return;}
     if(pane==Pane::Connection&&state==Off&&x>118&&x<576&&y>=368&&y<432){key(SDLK_I);return;}
-    if(internet::active&&host()&&pane==Pane::Connection&&y>=171&&y<265){key(SDLK_C);return;}
+    if(internet::active&&(host()||(internet::pairing()&&state==Connecting))&&pane==Pane::Connection&&y>=171&&y<265){key(SDLK_C);return;}
     if(x>=545&&x<790&&y>=28&&y<=72){key(SDLK_D);return;}
     if(pane!=Pane::Connection){extrasMouse(x,y);return;}
     if(y>=620&&y<661&&x>=80&&x<1200){
@@ -225,12 +239,19 @@ void draw(){
     if(internet::review){
         label(internet::creating?"Internetraum erstellen":"Raum beitreten",640,123,46,gold,1,0,1000);
         box(110,178,1060,380,0x303451);
+        if(internet::pairing()){
+            label("P2P   /   Direkte UDP-Verbindung",640,214,25,gold,1);
+            label("Beide Seiten sehen IP-Adressen. Codes nur privat mit vertrauten Personen teilen.",640,273,20,milk,1,0,970);
+            label(internet::creating?"Pro Gast eine Einladung senden und die Antwort mit Strg + V einfügen.":"Nach dem Beitritt den Antwortcode mit C kopieren und dem Host schicken.",640,329,19,pale,1,0,970);
+            label("Ohne erreichbaren UDP-Pfad ist ein separater Relay-Raum nötig.",640,384,18,pale,1);
+        }else{
         label("Broker prüfen und mit Enter bestätigen",640,214,24,milk,1,0,970);
         label(internet::broker,640,259,30,gold,1,0,964,false);
         label("Der Broker sieht deine IP-Adresse.",640,307,18,pale,1,0,975);
         label("Bei Direktverbindungen sehen Host und Gast ihre IP-Adressen.",640,335,19,pale,1,0,975);
         stripe(338,364,598,47,ink);
         label("R   "+krText("Nur Relay")+"   /   "+krText(internet::relayOnly?"Ein":"Aus"),640,387,23,gold,1,0,577,false);
+        }
         if(!internet::creating)label("Z   "+krText(watchOnly?"Zuschauen":"Mitspielen"),640,440,20,milk,1,0,740,false);
         stripe(338,469,598,58,red);
         label("ENTER   "+krText(internet::creating?"Internetraum erstellen":"Raum beitreten"),640,497,23,milk,1,0,560,false);
@@ -244,7 +265,8 @@ void draw(){
         label("H   Auf diesem PC hosten",350,314,22,focus==0?ink:milk,1);
         stripe(152,369,387,58,0x444966);
         label("I   "+krText("Internetraum erstellen"),350,397,21,milk,1,0,364,false);
-        label("Strg + V   Einladung einfügen",350,465,18,pale,1);
+        label("P   P2P ohne Broker",350,451,21,gold,1);
+        label("Strg + V   Einladung einfügen",350,497,18,pale,1);
         label("B   Beitreten",915,209,27,gold,1);
         for(int i=1;i<=2;i++){
             int y=248+(i-1)*90;
@@ -259,8 +281,22 @@ void draw(){
     }else{
         box(149,171,982,368,0x303451);
         if(internet::active){
-            label(host()?"C   "+krText("Einladung kopieren"):krText("Privater Internetraum"),640,198,23,gold,1,0,906,false);
-            label(internet::broker,640,243,21,pale,1,0,917,false);
+            if(internet::pairing()){
+                if(!host()&&state!=Connecting)internet::showQR=false;
+                if(internet::showQR){
+                    const auto bits=internet::net.qr();
+                    if(bits.size()==57*57){
+                        box(445,164,390,390,0xFFFFFF);
+                        for(int y=0;y<57;++y)for(int x=0;x<57;++x)
+                            if(bits[y*57+x]=='1')box(469+x*6,188+y*6,6,6,0x000000);
+                        label("Q   Schließen    /    C   Code kopieren",640,582,19,gold,1);
+                        return;
+                    }
+                    internet::showQR=false;
+                }
+                label(host()?"C   Einladung kopieren    /    Q   QR-Code    /    Strg + V   Antwort":state==Connecting?"C   Antwort kopieren    /    Q   QR-Code":"P2P   /   Direktverbindung",640,198,22,gold,1,0,944);
+            }else label(host()?"C   "+krText("Einladung kopieren"):krText("Privater Internetraum"),640,198,23,gold,1,0,906,false);
+            label(internet::pairing()?(host()?"P2P   /   Jede Einladung gilt für einen Gast.":state==Connecting?"P2P   /   Antwort an den Host senden.":"UDP"):internet::broker,640,243,21,pale,1,0,917,false);
             if(!internet::ready||(!host()&&!server.secure))label("Verbindung wird aufgebaut …",640,304,23,milk,1);
             else if(host()){
                 vector<string> links;
@@ -308,7 +344,7 @@ void draw(){
         if(!host()&&!internet::active)optionTile(1,2,620,"F    Adresse speichern");
     }
     bool feedback=inRoom()&&t<until&&!notice.empty();
-    if(internet::active&&!feedback){label(internet::relayOnly?"Nur Relay":"Bei Direktverbindungen sehen Host und Gast ihre IP-Adressen.",640,687,17,pale,1,0,1100);return;}
+    if(internet::active&&!feedback){label(!internet::pairing()&&internet::relayOnly?"Nur Relay":"Bei Direktverbindungen sehen Host und Gast ihre IP-Adressen.",640,687,17,pale,1,0,1100);return;}
     label(feedback?notice:"TLS 1.3   /   TCP 47931   •   D   Profil, Passwort und Vermittlung   •   Einladung privat teilen",640,687,17,feedback?gold:pale,1,0,1100);
 }
 }
