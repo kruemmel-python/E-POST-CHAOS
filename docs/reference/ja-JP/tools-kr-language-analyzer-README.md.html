@@ -16,7 +16,7 @@ python -m pip install --only-binary=:all: -r tools/kr-language-analyzer/requirem
 python tools/kr-language-analyzer/test_analyzer.py ../kr-analyzer-compiler
 python tools/kr-language-analyzer/analyzer.py --compiler ../kr-analyzer-compiler --json ../kr-report.json --check
 </code></pre>
-<p>なし <code>--check</code> ツールは、READMEとSVGのマークされたセクションを更新します。 とりあえず <code>--build KR_BUILD</code> ローカル生成されたソースも調べます JSON. 出力をビルドし、生成されたオンライン指示は株式から除外されます。 オンリー GitHub 各実行はダウンロードを作成します <code>kr-language-report</code>. 主に2つのドキュメントファイルを別のジョブ更新することができます。</p>
+<p>なし <code>--check</code> ツールは、マークされたセクションを更新します README とそれ SVG. とりあえず <code>--build KR_BUILD</code> ローカル生成されたソースも調べます JSON. 出力をビルドし、生成されたオンライン指示は株式から除外されます。 オンリー GitHub 各実行はダウンロードを作成します <code>kr-language-report</code>. 主に2つのドキュメントファイルを別のジョブ更新することができます。</p>
 <h2>限界と再現性</h2>
 <ul>
 <li>ベースはGitインデックスの変更されていないblobsです。 現地での変更は、その後に行われます。 <code>git add</code> 口座に取り込む ソース形式とヘッダの割り当てのリストは、 <code>classify</code> とりあえず <code>EXT</code>. ソースコードにデータ、メディア、構成、文書は含まれていません。 統計には、開発ツールやテストも含まれます。</li>

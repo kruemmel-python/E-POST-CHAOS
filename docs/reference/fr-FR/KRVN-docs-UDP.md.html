@@ -8,10 +8,10 @@
 <main class="reference"><small>Français · Traduction automatique · <a href="../KRVN-docs-UDP.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · UDP- voies</h1>
 <h2>Dédicace et confiance</h2>
 <p>La liaison de commande doit être TLS décerne trois indépendants par paire et par essai 32- Les clés sont à jour. Les Broker Je connais les trois. Un seul participant reçoit son secret individuel de courtier. Tous deux reçoivent la clé directe commune. Après chaque changement, de nouvelles clés doivent être émises. Une clé ne doit jamais être utilisée pour une deuxième session. Les UDP- Le logement protège contre les tiers extérieurs. Pour une protection de bout en bout contre Broker l&#x27;application doit avoir son propre canal authentifié tel que le jeu épingléTLS Utilisation.</p>
-<p>Testé avec Go 1.27.0 sur Windows amd64. Le système installé Go- Bibliothèque standard (BSD-)3-Clause offres avec crypto/tls ils sont TLS-la couche pour QUIC, mais pas un transport QUIC complet. Dans le cache du module testé, aucun quic-go n&#x27;était disponible. Cette implémentation utilise uniquement des bibliothèques standard, sans nouveau service VPN, pilotes ou téléchargement de paquets. C&#x27;est son propre protocole de données, sans QUIC ou STUN- Demande de compatibilité.</p>
+<p>Testé avec Go 1.27.0 sur Windows amd64. Le système installé Go- Bibliothèque standard ()BSD-3-Clause offres avec crypto/tls ils sont TLS couche pour QUIC, mais pas une complète QUIC Transports. Dans le cache du module testé, aucun quic-go n&#x27;était disponible. Cette implémentation utilise uniquement des bibliothèques standard, sans nouvelles VPN Service, pilote ou téléchargement de paquets. C&#x27;est un protocole de données séparé, sans QUIC- ou STUN- Demande de compatibilité.</p>
 <h2>Construction et liaison</h2>
-<p>Tous les paquets utilisent maximum 1.200 Cerfs UDP- charge utile, y compris 53 Efforts de protocole par octets. IP- et UDP- Les têtes sont ajoutées. La frontière ne garantit pas la liberté de fragmentation. C&#x27;est vrai UDP- Le but du courtier vient de TLS- Canal de contrôle. Chaque paire n&#x27;en aura qu&#x27;une UDP-Socket utilisé par page pour l&#x27;enregistrement, la vérification et l&#x27;envoi. DNS et l&#x27;identification de la famille de PI sont avant le moment de la décision.</p>
-<p>Le HKDF-SHA..256 La dérivation utilise le sel vide, la clé de session respective et la UTF-8- Texte krvn/udp/v1/ suivi de haut ou de bas pour le lien courtier et hôte ou invité pour la direction d&#x27;envoi directe. La première 32 L&#x27;octet donne l&#x27;AES-256 Les clés, la suivante 16 Parier l&#x27;identificateur d&#x27;affectation publique. GCM standard avec aléatoire 96- Bit-Nonce (ci-dessus).NewGCMWithRandomNonce) protège chaque paquet. La sortie se termine au plus tard après chaque clé 2^31 Des colis. Une nouvelle paire a besoin de nouvelles clés.</p>
+<p>Tous les paquets utilisent maximum 1.200 Cerfs UDP- charge utile, y compris 53 Efforts de protocole par octets. IP- et UDP- Les têtes sont ajoutées. La frontière ne garantit pas la liberté de fragmentation. C&#x27;est vrai UDP- Le but du courtier vient de TLS- Canal de contrôle. Chaque paire n&#x27;en aura qu&#x27;une UDP-Socket utilisé par page pour l&#x27;enregistrement, la vérification et l&#x27;envoi. DNS et d &#x27; identifier les IP La famille est avant le temps de décision.</p>
+<p>Les HKDF-SHA-256 La dérivation utilise le sel vide, la clé de session respective et la UTF-8- Texte krvn/udp/v1/ suivi de haut ou de bas pour le lien courtier et hôte ou invité pour la direction d&#x27;envoi directe. La première 32 Le octet donne le AES-256 Les clés, la suivante 16 Parier l&#x27;identificateur d&#x27;affectation publique. NormeGCM avec au hasard 96- Bit-Nonce (ci-dessus).NewGCMWithRandomNonce) protège chaque paquet. La sortie se termine au plus tard après chaque clé 2^31 Des colis. Une nouvelle paire a besoin de nouvelles clés.</p>
 <table>
 <thead>
 <tr>
@@ -42,11 +42,11 @@
 </tr>
 <tr>
 <td>Dernière 16 Cerfs</td>
-<td>Jour du GCM</td>
+<td>GCM Date</td>
 </tr>
 </tbody>
 </table>
-<p>Cerfs 0–24 sont des données authentifiées supplémentaires. Seulement après la journée valide le destinataire met à jour la 512 Fenêtres de répétition à l&#x27;échelle du paquet par direction, session et type. TCP-Le framing ne se produit pas dans ces paquets. Chacune des catégories suivantes UDP-Datagram contient exactement un cadre.</p>
+<p>octets 0–24 sont des données authentifiées supplémentaires. Seulement après la journée valide le destinataire met à jour la 512 Fenêtres de répétition à l&#x27;échelle du paquet par direction, session et type. TCP-Le framing ne se produit pas dans ces paquets. Chacune des catégories suivantes UDP-Datagram contient exactement un cadre.</p>
 <table>
 <thead>
 <tr>
@@ -65,7 +65,7 @@
 </tr>
 <tr>
 <td>4 READY</td>
-<td>Seulement après confirmation des deux adresses. Vide si seulement Relay, autrement autorisé candidat dans le format binaire de netip.AddrPort (IP suivi de Little-Endian-Port).</td>
+<td>Seulement après confirmation des deux adresses. Vide si seulement Relay, autrement autorisé candidat dans le format binaire de netip.AddrPort (IP suivi de Little-Endian-Port.</td>
 </tr>
 <tr>
 <td>5/6 RELAY PROBE/OK, 7/8 DIRECT PROBE/OK</td>
@@ -77,7 +77,7 @@
 </tr>
 <tr>
 <td>10 RECEIPT</td>
-<td>Indice de segment confirmé et position de lecture suivante en tant que deux grands-endians64- valeurs bit.</td>
+<td>Indice de segment confirmé et position de lecture suivante en tant que deux grands-endians64-Bit- valeurs.</td>
 </tr>
 <tr>
 <td>11 MESSAGE</td>
@@ -89,16 +89,16 @@
 </tr>
 <tr>
 <td>14/15 FINISH/FINISHED</td>
-<td>Index derrière le dernier segment 64- Valeur endienne.</td>
+<td>Index derrière le dernier segment 64-Bit- Une valeur énorme.</td>
 </tr>
 </tbody>
 </table>
 <p>Si seulement Relay Il y a Broker aucune adresse au partenaire et au client n&#x27;évalue un candidat. Les Broker accepte comme cible seulement la contrepartie enregistrée. En cas de <a href="KRVN-docs-Verzeichnis.md.html">Amendement de la UDP- Affectation</a> Un nouveau défi authentifié confirme le port source. Lorsque le canal de commande est perdu, une nouvelle configuration de connexion est nécessaire. Les Relay Processus limité à 1.024 Paires et par seconde 30.000 Emballages ou 21 MB par émetteur et 250.000 - C&#x27;est pas vrai. 175 Total des dépenses de fonctionnement. Les restrictions sur l&#x27;absorption de la couche témoin s&#x27;appliquent également.</p>
 <h2>Comportement de connexion</h2>
-<p>La poignée de main essaie de maximiser 1.870 ms à intervalles de 100 ms le chemin sélectionné. Pas plus de 20 Des vérifications directes par page sont autorisées. Le mode automatique vérifie le parallèle Relay- Une rue. Une voie directe confirmée a la priorité. Si la confirmation n&#x27;est pas réussie Relay- Essai UDP-Relay élus. La couche de commande équilibre les deux voix et peut être utilisée en mode automatique si elle échoue TCP Utilisation. Les 1.200 Le contrôle par octet détecte de nombreux problèmes de MTU mais ne détecte pas un chemin exact de MTU. En cas de défaut dans la transmission en cours, une nouvelle configuration de connexion est nécessaire. Il n&#x27;y a pas de commutation transparente ou d&#x27;optimisation continue des coûts entre les chemins.</p>
+<p>La poignée de main essaie de maximiser 1.870 ms à intervalles de 100 ms le chemin sélectionné. Pas plus de 20 Des vérifications directes par page sont autorisées. Le mode automatique vérifie le parallèle Relay- Une rue. Une voie directe confirmée a la priorité. Si la confirmation n&#x27;est pas réussie Relay- Essai UDP-Relay élus. La couche de commande équilibre les deux voix et peut être utilisée en mode automatique si elle échoue TCP Utilisation. Les 1.200-Les tests par octet reconnaissent beaucoup MTU- Des problèmes, mais ne détermine pas un chemin exact..MTU. En cas de défaut dans la transmission en cours, une nouvelle configuration de connexion est nécessaire. Il n&#x27;y a pas de commutation transparente ou d&#x27;optimisation continue des coûts entre les chemins.</p>
 <p>Un indice de segment indique une séquence constante d&#x27;octets. Sa longueur est la longueur de datagramme authentifiée moins les tailles de tête. Les répétitions utilisent le même index et les mêmes numéros de colis frais. La file d&#x27;attente doit contenir jusqu&#x27;à 256 Segments par direction. Seul un préfixe complet est livré. Les segments situés à l&#x27;extérieur de la fenêtre de réception ne reçoivent pas de confirmation. Ils sont retransmis quand il n&#x27;y a pas d&#x27;espace. L&#x27;émetteur bloque lorsque la fenêtre est épuisée jusqu&#x27;à la confirmation ou la date limite. L&#x27;indice se termine avant 2^60. La file d&#x27;attente de datagrammes séparés se débarque 32 les messages d&#x27;attente d&#x27;autres entrées.</p>
-<p>La commande de surcharge doit commencer à 16 Il ne pousse que de façon exponentielle, additive après la première période d&#x27;absence. En cas de perte, la fenêtre est visible au plus une fois par intervalle de perte 80 Pourcentage, au moins six segments. L&#x27;émetteur limite la sortie à 24 segments par passage avec horloge de transmission dépendante du RTT. L&#x27;estimation RTT utilise seulement des segments qui ne sont pas ré-sentés. Le filtre pèse de nouvelles valeurs RTT avec 1/8 et des écarts absolus avec 1/4. Le minuteur utilise le RTT plus cinq déviations, limité à 45 ms à 2 s. Après 20 s sans confirmation pour les segments d&#x27;attente, ou 40 s sans recevoir de coupures de la connexion. Après 15 s pause de transmission, un maintien est envoyé.</p>
-<p>CloseWrite attend toutes les confirmations de segment et une fin confirmée. Une date limite limite cette attente. Fermer met fin à la connexion immédiatement et peut jeter les données en attente. Un EOF récepteur exige que le préfixe annoncé entier ait été lu. Une fin incomplète conduit à la temporisation au lieu d&#x27;un EOF prétendument réussi.</p>
+<p>La commande de surcharge doit commencer à 16 Il ne pousse que de façon exponentielle, additive après la première période d&#x27;absence. En cas de perte, la fenêtre est visible au plus une fois par intervalle de perte 80 Pourcentage, au moins six segments. L&#x27;émetteur limite la sortie à 24 segments par passage avec RTT- une horloge de transmission dépendante. Les RTT L&#x27;estimation ne fait appel qu&#x27;à des segments qui ne sont pas ré-sentés. Le filtre pèse nouveau RTT-valeurs avec 1/8 et des écarts absolus avec 1/4. Le minuteur est utilisé RTT + cinq écarts, limités à 45 ms à 2 s. Après 20 s sans confirmation pour les segments d&#x27;attente, ou 40 s sans recevoir de coupures de la connexion. Après 15 s pause de transmission, un maintien est envoyé.</p>
+<p>CloseWrite attend toutes les confirmations de segment et une fin confirmée. Une date limite limite cette attente. Fermer met fin à la connexion immédiatement et peut jeter les données en attente. Une réceptionEOF suppose que le préfixe annoncé entier a été lu. Une fin incomplètement reçue conduit à la timeout au lieu d&#x27;un prétendu succès EOF.</p>
 <h2>Essais locaux</h2>
 <p>Dans le répertoire de paquets avec isolé Go- et les répertoires de temp.</p>
 <pre><code class="language-powershell">go test -timeout 8m -parallel 4 -json -count=1 ./udp

@@ -6,17 +6,59 @@
 <nav><a href="../../developer.html?lang=pl-PL#d4">← Poradnik programisty</a><a href="../../index.html?lang=pl-PL">Instrukcja gry</a></nav>
 <select id="lang" aria-label="Język"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" selected>Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
 <main class="reference"><small>Polski · Tłumaczenie maszynowe · <a href="../KRVN-docs-API.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · Integracja w drugim projekcie</h1>
-<p>Kopiuj api/krvn.h oraz api/krvn.hpp do katalogu include Twojego KR projekt. Stosowanie #include &quot;krvn.hpp&quot; W przypadku C++20 sekcja main.kr. Włączone Linux przed włączeniem nagłówka KRVN_DYNAMIC muszą być określone, lub libkrvn.so muszą być połączone. Miejsce KRVN.dll lub libkrvn.so obok wykonywalnego. Włączone examples/main.kr.in można znaleźć kompletny przykład. Ani klient, ani Broker Przywóz SDL lub kod gry.</p>
+<p>Kopiuj api/krvn.h oraz api/krvn.hpp do katalogu include Twojego KR projekt. Stosowanie <code>#include &quot;krvn.hpp&quot;</code> od C++20 sekcja main.kr. Włączone Linux przed włączeniem nagłówka KRVN_DYNAMIC muszą być określone, lub libkrvn.so muszą być połączone. Miejsce KRVN. dll lub libkrvn.so obok wykonywalnego. Włączone examples/main.kr.in można znaleźć kompletny przykład. Ani klient, ani Broker Przywóz SDL lub kod gry.</p>
 <h2>Cykl życia</h2>
-<p>Jeden właściciel na Context, - Nie ma kopii. Przed uruchomieniem ca, limit i tryb ustawiony. utworzyć otrzymuje adres brokera z TCP- port, identyfikator aplikacji, tożsamość hosta, Relay- Polityka i hasło opcjonalne. W przypadku READY Zaproszenie jest dostępne. Pierwsze wywołanie parse u gościa i identyfikator aplikacji, odcisk palca i Broker - Tak. Zadzwoń do nas dopiero po potwierdzeniu. Udane wezwanie oznacza przyjęte zamówienie. Tylko CONNECTED daje partnerowi dla I/O Wolny. Wrapper akceptuje partnera podczas pobierania tego wydarzenia. Przed przedłożeniem treści prywatnych należy sprawdzić odpowiednika za pomocą wewnętrznego uwierzytelnionego protokołu.</p>
-<p>sondaż nie zapewnia NIE, READY, CONNECTED, CLOSED, ERROR_EVENT, LISTOWANY lub ZATRZYMANY. statystyki zapewniają ścieżkę i początkowy pomiar czasu transportu w milisekundach. To nie jest ciągły pomiar latencji. Po błędzie połączenia, wyrzucić strumień. Zawołaj przystanek przed nową sesją. Zatrzymaj się i odejdź. Nowa próba wymaga ważnego dowodu dostępu. DNS, TLS I gniazda są uruchomione Go- Pracowników. Destruktor wyrzuca uchwyt. Pracownicy kończą asynchronicznie po zakończeniu.</p>
+<p>Jeden właściciel na Context, - Nie ma kopii. Przed rozpoczęciem leczenia <code>ca</code>, <code>limit</code> oraz <code>mode</code> musi być skonfigurowana. <code>create</code> otrzymuje adres brokera z TCP- port, identyfikator aplikacji, tożsamość hosta, Relay- Polityka i hasło opcjonalne. W przypadku <code>READY</code> jest  <code>invite</code> Dostępny. Najpierw gość <code>parse</code> wywołanie i identyfikator aplikacji, odcisk palca i Broker - Tak. Dopiero po potwierdzeniu <code>join</code> Dzwonię. Udane wezwanie oznacza przyjęte zamówienie. Najpierw <code>CONNECTED</code> Daj partnerowi I/O Wolny. Wrapper akceptuje partnera podczas pobierania tego wydarzenia. Przed przedłożeniem treści prywatnych należy sprawdzić odpowiednika za pomocą wewnętrznego uwierzytelnionego protokołu.</p>
+<p><code>poll</code> Dostawa <code>NONE</code>, <code>READY</code>, <code>CONNECTED</code>, <code>CLOSED</code>, <code>ERROR_EVENT</code>, <code>LISTED</code> lub <code>STOPPED</code>. <code>stats</code> Zapewnia ścieżkę i początkowe czasochłonne transportu w milisekundach. To nie jest ciągły pomiar latencji. Po błędzie połączenia, wyrzucić strumień. Przed nowym posiedzeniem <code>stop</code> Dzwonię. <code>stop</code> oraz <code>leave</code> są powtarzalne. Nowa próba wymaga ważnego dowodu dostępu. DNS, TLS I gniazda są uruchomione Go- Pracowników. Destruktor wyrzuca uchwyt. Pracownicy kończą asynchronicznie po zakończeniu.</p>
 <h2>C-ABI</h2>
-<p>krvn_v1 akceptuje wskaźnik do krvn_request według api/krvn.h. Użyto rozmowy natywnej uint64_t za jednostronnie nagrodzony uchwyt, cztery uint32_t dla operacji, rówieśnika, długości i pojemności oraz wskaźnika do bufora dzwoniącego. Nowy pisze uchwyt. Wolny go zabierze. Maksymalnie 32 Kontekty na bibliotekę, do 31 Przeciwieństwa w pokoju. Nie ma wskazówek po rozmowie z klientem. W API wymaga poprawnej pamięci, która jest dostępna wyłącznie podczas połączenia.</p>
-<p>CREATE oczekuje ośmiu zero - zakończone UTF-8- pola w porządku Broker, App, Pin, Relay- Bit, hasło, plik CA, tryb, limit uczestników. / Join oczekuje zaproszenia. Relay- Bit, hasło, plik CA i tryb. Relay- Bit is 0 lub 1 jako znak. PARSE bierze pole i odpowiedzi z Broker, Pin, App, Alias i Relay- trochę. INVITE zwraca zerowe zaproszenie. POLL i STATS używają typu, rówieśnika, ścieżki, kategorii błędów i milisekund. Liczby są po przecinku. Zderzaki sterujące, o masie nieprzekraczającej  8192 Byte. Wydatki przewyższają nakłady. ACEPT lub OPEN aktywuje jeden strumień dwukierunkowy rówieśnika. Blisko lub discunnect anuluje to. Identyfikatory rówieśników mogą być używane tylko w trakcie ich sesji.</p>
-<p>Czytać i pisać pracować z dowolnym bajtem i pozwolić częściowy dostęp. dodatni wynik dla liczby bajtów przekazanych lub zaklasyfikowanych ; 0 zamiast WOULD_BLOCK, −1 w przypadku EOF lub nieobecnego partnera, −2 dla argumentów niepoprawnych, −3 w odniesieniu do ograniczeń zdolności przepustowej, −4 za niewłaściwy stan i −5 dla niewspieranego kanału. Powtórz tymczasowo zablokowane rozmowy w następnym kleszczu. Wniosek ustala swój własny termin. TCP Datagramy nie są dostępne. UDP SEND i RECEIVE używać maksymalnie 1024 bajty aplikacji. Bufor odbiorczy, który jest zbyt mały, odrzuca datagram.</p>
-<p>bufory ABI na jednego partnera za kierunek aż do 16 Streamblocks à 32 KiB plus bardziej aktywny I/O i do 12 Datagramy. Kolejka zdarzeń  128 Miejsca w kontekście. Przepływ kończy kontekst dotknięty. Konfiguracja połączenia i dostęp do plików własnych plików CA uruchamianych poza pętlą gry. Koperta C + + sprawdza tylko DLL w katalogu aplikacji i systemu.</p>
+<p>krvn_v1 akceptuje wskaźnik do krvn_request według api/krvn.h. Użyto rozmowy natywnej uint64_t za jednostronnie nagrodzony uchwyt, cztery uint32_t dla operacji, rówieśnika, długości i pojemności oraz wskaźnika do bufora dzwoniącego. <code>NEW</code> Pisze uchwyt. <code>FREE</code> uwalnia uchwyt. Maksymalnie 32 Kontekty na bibliotekę, do 31 rówieśnicy w pokoju. Nie ma wskazówek po rozmowie z klientem. W API wymaga poprawnej pamięci, która jest dostępna wyłącznie podczas połączenia.</p>
+<p><code>CREATE</code> Oczekiwane osiem zero - zakończone UTF-8- pola w porządku Broker, App, Pin, Relay- bit, hasło, CA- Plik, tryb, limit uczestników. <code>JOIN</code> czeka na zaproszenie, Relay- bit, hasło, CA- Plik i tryb. Relay- Bit is 0 lub 1 jako znak. <code>PARSE</code> Bierze pole i odpowiedzi z Broker, Pin, App, Alias i Relay- trochę. <code>INVITE</code> zwraca zerowe - zakończone zaproszenie. <code>POLL</code> oraz <code>STATS</code> Typ zastosowania, partnerka -ID, ścieżka, kategoria błędów i milisekundy. Liczby to po przecinku. Maksymalny rozmiar bufora kontrolnego 8192 Bytes. Wyjście nadpisuje dane wejściowe. <code>ACCEPT</code> lub <code>OPEN</code> aktywuje jeden strumień dwukierunkowy rówieśnika. <code>CLOSE</code> lub <code>DISCONNECT</code> - Przestań. Identyfikatory rówieśników mogą być używane tylko w trakcie ich sesji.</p>
+<p><code>READ</code> oraz <code>WRITE</code> wspierać częściowe transfery. <code>WRITE</code> kolejki co najwyżej 32768 bajty na telefon. Pozytywna wartość zwrotu wskazuje liczbę bajtów odczytanych lub w kolejce. Wyślij tylko pozostałe bajty na następnym telefonie.</p>
+<table>
+<thead>
+<tr>
+<th>Wartość zwrotu</th>
+<th>Stałe</th>
+<th>Znaczenie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>KRVN_AGAIN</code></td>
+<td>Tymczasowo zablokowane</td>
+</tr>
+<tr>
+<td>−1</td>
+<td><code>KRVN_EOF</code></td>
+<td>Połączenie zamknięte lub nieznany</td>
+</tr>
+<tr>
+<td>−2</td>
+<td><code>KRVN_INVALID</code></td>
+<td>Nieprawidłowe argumenty</td>
+</tr>
+<tr>
+<td>−3</td>
+<td><code>KRVN_LIMIT</code></td>
+<td>Osiągnięty limit mocy</td>
+</tr>
+<tr>
+<td>−4</td>
+<td><code>KRVN_STATE</code></td>
+<td>Nieprawidłowy stan</td>
+</tr>
+<tr>
+<td>−5</td>
+<td><code>KRVN_UNSUPPORTED</code></td>
+<td>Nieobsługiwany kanał</td>
+</tr>
+</tbody>
+</table>
+<p>Powtórz tymczasowo zablokowane rozmowy w następnym kleszczu. Wniosek ustala swój własny termin. TCP Datagramy nie są dostępne. UDP <code>SEND</code> oraz <code>RECEIVE</code> Nie więcej niż 1024 bajty aplikacji. Jeżeli datagram przekracza niepusty bufor odbiorczy <code>RECEIVE</code> odrzuca i zwraca <code>KRVN_LIMIT</code>.</p>
+<p>W ABI zderzaki na jednego partnera na kierunek do 16 Streamblocks à 32 KiB plus bardziej aktywny I/O i do 12 Datagramy. Kolejka zdarzeń  128 Miejsca w kontekście. Przepływ kończy kontekst dotknięty. Konfiguracja połączeń i dostęp do plików dla własnych CA- Pliki są poza pętlą gry. Koperta C + + sprawdza DLL tylko w katalogu aplikacji i systemu.</p>
 <h2>Dodawanie do wersji 2.0</h2>
-<p>Wszystkie połączenia są wykonywane przez ten sam ABI. Jest <a href="KRVN-docs-Verzeichnis.md.html">Lista list</a> Wyjaśnienie procesu i ograniczeń. Wprowadzone są łańcuchy znaków zakończone przez null bajtów.</p>
+<p>Wszystkie rozmowy są wykonywane przez ten sam ABI. Jest <a href="KRVN-docs-Verzeichnis.md.html">Lista list</a> Wyjaśnienie procesu i ograniczeń. Wprowadzone są łańcuchy znaków zakończone przez null bajtów.</p>
 <table>
 <thead>
 <tr>
@@ -28,37 +70,37 @@
 <tbody>
 <tr>
 <td>19</td>
-<td>META</td>
-<td>Tytuł, region, numer trybu, siła gry, publiczny, widzów dozwolone, pin host. Ustaw przed CREATE.</td>
+<td><code>META</code></td>
+<td>Tytuł, region, numer trybu, siła gry, publiczny, widzów dozwolone, pin host. Przewidywanie <code>CREATE</code> - Wstawiłem.</td>
 </tr>
 <tr>
 <td>20</td>
-<td>BROWSE</td>
-<td>Broker, Aplikacja, zarezerwowane pole, plik CA, siła docelowa, numer gry lub −1. Wynik zdarzenia 6 (LISTED).</td>
+<td><code>BROWSE</code></td>
+<td>Broker, App, zastrzeżone pole, CA- Plik, siła celu, numer gry lub -@@1. Wynik zdarzenia 6 (<code>LISTED</code>).</td>
 </tr>
 <tr>
 <td>21</td>
-<td>ROOM</td>
+<td><code>ROOM</code></td>
 <td>Wskaźnik wyłączony 0 na polu rówieśników. Podaje kod, tytuł, region, numer trybu, siłę, uczestnika, limit, wymagane hasło, Relay Zmuszeni, dopuszczeni widzowie, tylko widzowie.</td>
 </tr>
 <tr>
 <td>22</td>
-<td>SHORT</td>
-<td>Broker, App, Pin lub puste pole, Kod, Relay- Bit, hasło, plik CA, tryb transportu.</td>
+<td><code>SHORT</code></td>
+<td>Broker, App, Pin lub puste pole, Kod, Relay- bit, hasło, CA- Plik, tryb transportu.</td>
 </tr>
 <tr>
 <td>23</td>
-<td>SUCCESSOR</td>
+<td><code>SUCCESSOR</code></td>
 <td>Dostarcza gospodarzowi poufny klucz do następcy.</td>
 </tr>
 <tr>
 <td>24</td>
-<td>RECLAIM</td>
-<td>Kod kosmiczny, klucz następcy. Ustaw między META a CREATE.</td>
+<td><code>RECLAIM</code></td>
+<td>Kod kosmiczny, klucz następcy. Między <code>META</code> oraz <code>CREATE</code> - Wstawiłem.</td>
 </tr>
 <tr>
 <td>25</td>
-<td>UPDATE</td>
+<td><code>UPDATE</code></td>
 <td>Numer trybu w polu rówieśnika i jedno pole dla tylko etykiety przeglądarki.</td>
 </tr>
 </tbody>

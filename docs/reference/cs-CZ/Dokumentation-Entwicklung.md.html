@@ -12,10 +12,10 @@
 <ul>
 <li><a href="https://github.com/kruemmel-python/KR-Compiler-IDE">KR Compiler IDE</a> pro Windows. Pro verzi 1.6.0 A tohle se stalo Windows- Balení 4.3.2 pro použití.</li>
 <li>Kompletní řetězec nástrojů s JDK, Cargo, C++20- Kompiler a SDL3. Stavební skript čeká na podsložky <code>dist</code>, <code>runtime</code> a <code>toolchain</code> n KR- instalační adresář.</li>
-<li>Pro <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/TLS.ps1">TLS.ps1</a> do MSYS2-MinGW64- GCC s OpenSSL 3.6 a statických knihoven. Standardní cesta je C : /msys64/mingw64, schopné přepisovat <code>-OpenSSL</code>. Přenosný DLL obsahuje OpenSSL Je potřeba pouze pro online hry. Před zahájením IDE se začne používat jednou PowerShell Script Bauen.ps1 Vykonávejte.</li>
+<li>Pro <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/TLS.ps1">TLS.ps1</a> do MSYS2-MinGW64-GCC s OpenSSL 3.6 a statických knihoven. Standardní cesta je C : /msys64/mingw64, schopné přepisovat <code>-OpenSSL</code>. Přenosný DLL Obsahující OpenSSL Je potřeba pouze pro online hry. Před IDE- Začni s tím PowerShell Script Bauen.ps1 Vykonávejte.</li>
 <li>V Windows- Psaní Impact a Segoe UI. Pro výrobu manuálu navíc Consolas, Python 3, ReportLab a PYPDF.</li>
 </ul>
-<p>Znaky, arény, hudba a efekty jsou vytvořeny v programovém kódu. Komentáře jsou čistě text obrazovky. Používejte vlastní nahrávky, hudbu a chat SDL. Volitelné lokální hlasové rozpoznávání zpracovává vstupy. Python je vyžadován pro tvorbu PDF a automatické hodnocení v laboratoři.</p>
+<p>Znaky, arény, hudba a efekty jsou vytvořeny v programovém kódu. Komentáře jsou čistě text obrazovky. Používejte vlastní nahrávky, hudbu a chat SDL. Volitelné lokální hlasové rozpoznávání zpracovává vstupy. Python Pro ty, kteří PDF- Vytvoření a automatické hodnocení požadované v laboratoři.</p>
 <h2>Windows- Budovat</h2>
 <h3>V IDE</h3>
 <p>Otevřít složku projektu <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/EPostChaos.krproject">EPostChaos. krproject</a>. Vstupním bodem je  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/main.kr">main.kr</a>. Vyberte <strong>Windows x64</strong> A začni stavět. Vygenerované EXE a <code>SDL3.dll</code> jsou následně umístěny v <code>KR_BUILD</code>.</p>
@@ -24,7 +24,7 @@
 <pre><code class="language-powershell">$KR = 'C:\Tools\KR-Compiler-Windows-x64-v4.3.2'
 .\Bauen.ps1 -KR $KR -Test
 </code></pre>
-<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Bauen.ps1">Bauen.ps1</a> Volání KR- Kompiler a vede s <code>-Test</code> Hrají testy. Parametr <code>-KR</code> Přepíše lokální výchozí cestu skriptu. Přehrávatelná verze je vytvořena ve složce <code>EPostChaos-1.6.0</code>. Scénář také kopíruje EXE a runtime soubory do kořene projektu.</p>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Bauen.ps1">Bauen.ps1</a> Volání KR- Kompiler a vede s <code>-Test</code> Hrají testy. Parametr <code>-KR</code> Přepíše lokální výchozí cestu skriptu. Přehrávatelná verze je vytvořena ve složce <code>EPostChaos-1.6.0</code>. Scénář kopíruje EXE a runtime soubory také do projektu master.</p>
 <table>
 <thead>
 <tr>
@@ -59,7 +59,7 @@
 </tr>
 <tr>
 <td><code>libiconv-Lizenz.txt</code></td>
-<td>Licence GNU libinove</td>
+<td>Licence GNU libikonv</td>
 </tr>
 <tr>
 <td><code>EPostTLS.dll</code></td>
@@ -200,9 +200,9 @@ try {
 </table>
 <h3>Simulace a síť</h3>
 <p>Hra se počítá 60 Simulace krok za sekundu. V Rust Funkce <code>launch_speed</code> n <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/main.kr">main.kr</a> Vypočítá zpětný ráz od stresu, útočné síly a hmotnosti. Pro rychlé opakování, až osm sekund snímků zůstávají v paměti. Studio samostatně ukládá v místních a self - hostil hry až do 54.000 sady obrazových dat pro maximální počet 30 minuty v 30 Obrázky za sekundu. Reloading a video export běží lokálně.</p>
-<p>Hostitel simuluje svět her. Hosté posílají vstupy a přijímají snímky. Verze 1.6.0 Použitý protokol 14 Přepínám TCP- Port <code>47931</code>. Hostitel předává hlasy ostatním PC stejným spojením. Všechny kanály jsou u konce TLS 1.3 s novým vlastním - podepsaný certifikát na pokoj a SHA -256- Svírá. Hostitel poskytuje prostorovou identitu. Relace nemá jednoduchý textový režim.</p>
+<p>Hostitel simuluje svět her. Hosté posílají vstupy a přijímají snímky. Verze 1.6.0 Použitý protokol 14 Přepínám TCP- Port <code>47931</code>. Hostitel předává hlasy ostatním PC stejným spojením. Všechny kanály jsou u konce TLS 1.3 s novým vlastním - podepsaný certifikát na pokoj a SHA-256- Svírá. Hostitel poskytuje prostorovou identitu. Relace nemá jednoduchý textový režim.</p>
 <h3>Zpracování jazyka</h3>
-<p>SDL3 detekuje monosignál, který obsahuje 16 kHz v blocích  20 ms. Kodex pro stanovení μg vyžaduje přibližně 128 kbit/s audio data. Místní hlasová aktivace bere v úvahu úrovně, hluk pozadí a periodicitu. Hlavička obsahuje až  120 MS včetně začátku jazyka. Automatické systémové mosty se od sebe dělí až po 360 ms. Jazykové údaje nejsou součástí opakování nebo profilových souborů.</p>
+<p>SDL3 detekuje monosignál, který obsahuje 16 kHz v blocích  20 ms. Kodex pro &amp;quot; PM &amp;quot; vyžaduje jeden vysílač PC a příjemci zaokrouhleni 128 kbit/s audio data. Místní hlasová aktivace bere v úvahu úrovně, hluk pozadí a periodicitu. Hlavička obsahuje až  120 MS včetně začátku jazyka. Automatické systémové mosty se od sebe dělí až po 360 ms. Jazykové údaje nejsou součástí opakování nebo profilových souborů.</p>
 <h2>Řídící centrum v 1.5.1</h2>
 <p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kontrollzentrum.hpp">kontrollzentrum.hpp</a> obsahuje příkazy, rozhraní, záznam a návrat k předchozímu skóre. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kollegen.hpp">kollegen.hpp</a> Plány fungují, přestávky a kontakty. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/abteilungen.hpp">abteilungen.hpp</a> Natáhněte stanice. Zkoušky <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/control151.cpp">control151. cpp</a> a <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/organismen150.cpp">organismen150. cpp</a> Zkontrolujte herní rozhraní a vraťte se do původního v rodné službě.</p>
 <h2>TATARUS n 1.5.1</h2>
@@ -246,7 +246,7 @@ try {
 </tr>
 <tr>
 <td><code>Firma.txt</code></td>
-<td>Statistika, mapy, objednávky, kancelář, talenty a televizní sezóna</td>
+<td>statistiky, mapy, objednávky, kancelář, talent a TV- Sezóna</td>
 </tr>
 <tr>
 <td><code>KI-Training.txt</code></td>
@@ -280,7 +280,7 @@ try {
 <p>Dokončené <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Spielanleitung.pdf">Příručka ke hře</a> je v kufru projektu. Pro nové vydání, první vedení KR- Vybudovat. Tak je použij pro to samé PowerShell- Sezení požadované Python- Tlumočník s nainstalovaným ReportLab.</p>
 <pre><code class="language-powershell">.\Handbuch\Erstellen.ps1 -KR $KR -Python python
 </code></pre>
-<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/illustrate.cpp">illustrate.cpp</a> vydává herní scény a data o vzorcích s SDL3. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/manual.py">manual.py</a> nastavuje 73 Stránky včetně navigace a záložek. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/Erstellen.ps1">Erstellen.ps1</a> To dává PDF pod <code>output\pdf</code> a zkopíruje jej na kořenový projekt, stejně jako stávající složky pro sestavení a verzi.</p>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/illustrate.cpp">illustrate.cpp</a> vydává herní scény a data o vzorcích s SDL3. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/manual.py">manual.py</a> nastavuje 73 Stránky včetně navigace a záložek. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/Erstellen.ps1">Erstellen.ps1</a> stanoví, že  PDF n <code>output\pdf</code> a zkopíruje jej na kořenový projekt, stejně jako stávající složky pro sestavení a verzi.</p>
 <h2>Zkoušení přijetí 0.9.0</h2>
 <p>Všechny 56 hlavních cílů a 108 Bylo dosaženo cílů statistické skupiny. Místní test včetně 2.160 aktivní časy snímků včetně VSync s maximálním počtem 10,87 ms. Celková vzdálenost mezi dvěma náklady dosáhla maximální 18,48 ms. Verze rovnováhy neprošla čtyřhodinovým jízdou.</p>
 <h3>Rita Výsledek Torsten</h3>
@@ -312,9 +312,9 @@ try {
 <p>Celkové součty zahrnují také počáteční hodnoty používané pro vývoj. V samostatné kontrolní skupině byla Rita Ve standardní hře snadno za Torsten. Jak lidé zažívají rovnováhu zůstává otevřená.</p>
 <h3>rychlost času snímku a Windows- Balení</h3>
 <p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/bildtakt.hpp">Časová kontrola</a> čeká na aktivní VSync a zobrazovací periody 12 do 18 ms před vstupním dotazem. Pro simulaci a výstup si vyhrazuje alespoň  9 ms. Je poslední čas na výpočetní techniku plus 3 ms nad tímto, rezerva okamžitě zvyšuje a snižuje postupně. Po opožděném výstupu řízení koriguje fázi. V případě 120 nebo 144 Hz, je vyloučena dodatečná čekací doba. Předchozí ochranná hranice v hlavní smyčce zůstává. <a href="Labor-README.md.html">Postup měření</a></p>
-<p>Oddělená <a href="Labor-README.md.html">Zkušební souprava</a> popisuje příkaz opakování, klíčové údaje a kompletní porovnání se šesti původními soubory. Aktuální údaje o zkoušce jsou uvedeny v <a href="Dokumentation-Abnahme153.md.html">Protokol o zkoušce přijetí</a>. Procesy přenosné zkoušky viz pouze v cestě vyhledávání Windows- Systémová složka. SDL3 Potřebuje dodávané libiconv-2.dll. Knihovna je z KR- Nástrojový řetěz a souhlasí s instalovaným <a href="https://packages.msys2.org/package/mingw-w64-x86_64-libiconv">MSYS2 Balíček pro GNU libikonv</a> 1.19-1 Souhlas.</p>
+<p>Oddělená <a href="Labor-README.md.html">Zkušební souprava</a> popisuje příkaz opakování, klíčové údaje a kompletní porovnání se šesti původními soubory. Aktuální údaje o zkoušce jsou uvedeny v <a href="Dokumentation-Abnahme153.md.html">Protokol o zkoušce přijetí</a>. Procesy přenosné zkoušky viz pouze v cestě vyhledávání Windows- Systémová složka. SDL3 Potřebuje dodávané libiconv-2.dll. Knihovna je z KR- Nástrojový řetěz a souhlasí s instalovaným <a href="https://packages.msys2.org/package/mingw-w64-x86_64-libiconv">MSYS2 Balení GNU libikonv</a> 1.19-1 Souhlas.</p>
 <p>Bojové kroky jsou v <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/simulation.hpp">simulation.hpp</a>, rozlišení kontaktů v <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kontakte.hpp">kontakte.hpp</a>, označení v <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/marken.hpp">marken.hpp</a> a řízení profilu v <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/profil.hpp">profil.hpp</a>. V <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/tls.cpp">TLS- Spojení</a> Použité OpenSSL 3.6.3, která je  TLS.ps1 statický v EPostTLS.dll je spojen. Úroveň zdroje nepoužívá externí služby pro místní kolo.</p>
 <h2>Souvislost</h2>
-<p>Jako návrh pro herní módy, školení úkoly, výstavba arény a retrospektivně sloužil <a href="https://www.mariowiki.com/Super_Smash_Bros._Brawl">Recenze hry v Super Mario Wiki</a>. Čísla a grafika jsou vytvořeny v programovém kódu. V <a href="Dokumentation-Studio130.md.html">Nátěrové barvy</a> přehrává nahrávky s dokumentovaným vydáním CC0.</p>
+<p>Jako návrh pro herní módy, školení úkoly, výstavba arény a retrospektivně sloužil <a href="https://www.mariowiki.com/Super_Smash_Bros._Brawl">Recenze hry v Super Mario Wiki</a>. Čísla a grafika jsou vytvořeny v programovém kódu. V <a href="Dokumentation-Studio130.md.html">Nátěrové barvy</a> Přehrává nahrávky s dokumentovaným CC0- Propuštěn.</p>
 </article>
 <a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a></main></body></html>

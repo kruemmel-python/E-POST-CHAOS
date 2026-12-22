@@ -6,17 +6,59 @@
 <nav><a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a><a href="../../index.html?lang=cs-CZ">Návod ke hře</a></nav>
 <select id="lang" aria-label="Jazyk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" selected>Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
 <main class="reference"><small>Čeština · Strojový překlad · <a href="../KRVN-docs-API.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · Integrace do druhého projektu</h1>
-<p>Kopírovat api/krvn.h a api/krvn.hpp do adresáře včetně KR Projekt. Použití #include &quot;krvn.hpp&quot; Inhibitory proteázy jsou  C++20 část a main.kr. Zapnout Linux před zahrnutím hlavičky KRVN_DYNAMIC musí být definovány nebo libkrvn.so musí být propojeny. Místo KRVN.dll nebo libkrvn.so vedle vykonatelného. Zapnout examples/main.kr.in můžete najít kompletní příklad. Ani klient, ani Broker Dovoz SDL nebo herní kód.</p>
+<p>Kopírovat api/krvn.h a api/krvn.hpp do adresáře včetně KR Projekt. Použití <code>#include &quot;krvn.hpp&quot;</code> od C++20 část a main.kr. Zapnout Linux před zahrnutím hlavičky KRVN_DYNAMIC musí být definovány nebo libkrvn.so musí být propojeny. Místo KRVN. DLL nebo libkrvn.so vedle vykonatelného. Zapnout examples/main.kr.in můžete najít kompletní příklad. Ani klient, ani Broker Dovoz SDL nebo herní kód.</p>
 <h2>Celoživotní cyklus</h2>
-<p>Jeden vlastník na Context, Žádné kopie. Před startem ca, limit a režim nastaven. vytvořit přijímá adresu broker s TCP- port, identifikátor aplikace, hostitelská identita, Relay- Zásady a volitelné heslo. V případě READY Pozvánka je k dispozici. První výzva na straně hosta a identifikátor aplikace, otisk prstu a Broker - Dobře. Zavolejte, až po potvrzení. Úspěšné volání znamená přijatý rozkaz. Pouze Connected dává peer pro I/O Svobodná. Obálka přijímá peer při vyzvednutí této události. Před odesláním soukromého obsahu ověřte protějšek interním ověřeným protokolem.</p>
-<p>- Ne. READY, CONNECTED, CLOSED, ERROR_EVENT, - Vyloučeno nebo zastaveno. Statistiky poskytují cestu a počáteční časové měření dopravy v milisekundách. Toto není kontinuální měření latence. Po chybě spojení se proud zlikvidujte. Zastavit před novým zasedáním. Zastavit a odejít se dá opakovat. Nový pokus vyžaduje platný důkaz o přístupu. DNS, TLS A zásuvky běží dovnitř Go- Pracovníci. Destrukční zařízení vyřadí rukojeť. Pracovníci končí asynchronně po ukončení.</p>
+<p>Jeden vlastník na Context, Žádné kopie. Před začátkem <code>ca</code>, <code>limit</code> a <code>mode</code> musí být nastaveno. <code>create</code> přijímá adresu makléře s TCP- port, identifikátor aplikace, hostitelská identita, Relay- Zásady a volitelné heslo. V případě <code>READY</code> je  <code>invite</code> K dispozici. Host první <code>parse</code> volací a identifikátor žádosti, otisk prstu a Broker - Dobře. Pouze po potvrzení <code>join</code> Volám. Úspěšné volání znamená přijatý rozkaz. První <code>CONNECTED</code> Dej mi toho peer I/O Svobodná. Obálka přijímá peer při vyzvednutí této události. Před odesláním soukromého obsahu ověřte protějšek interním ověřeným protokolem.</p>
+<p><code>poll</code> Dodávka <code>NONE</code>, <code>READY</code>, <code>CONNECTED</code>, <code>CLOSED</code>, <code>ERROR_EVENT</code>, <code>LISTED</code> nebo <code>STOPPED</code>. <code>stats</code> Poskytuje cestu a počáteční časový průběh přepravy v milisekundách. Toto není kontinuální měření latence. Po chybě spojení se proud zlikvidujte. Před novou schůzkou <code>stop</code> Volám. <code>stop</code> a <code>leave</code> jsou opakovatelné. Nový pokus vyžaduje platný důkaz o přístupu. DNS, TLS A zásuvky běží dovnitř Go- Pracovníci. Destrukční zařízení vyřadí rukojeť. Pracovníci končí asynchronně po ukončení.</p>
 <h2>C-ABI</h2>
-<p>krvn_v1 přijímá ukazatel na krvn_request podle api/krvn.h. Použitý rodný hovor uint64_t pro jednostranně udělené rukojeti čtyři uint32_t pro provoz, protějšek, délku a kapacitu a ukazatel bufferu volajícího. Novinka píše rukojeť. Svobodný ho odvede. Maximální 32 Kontexty v knihovně, až do 31 Protiklady na pokoj. Po zavolání klientovi už žádné rady nezůstanou. V API vyžaduje platnou paměť, která je během hovoru přístupná výhradně.</p>
-<p>CREATE očekává 8 0 - ukončeno UTF-8- pole v pořadí Broker, App, Pin, Relay- Bit, heslo, CA soubor, režim, limit pro účastníky. JOIN očekává pozvání, Relay- Trochu, heslo, CA soubor a režim. Relay- je to trochu.. 0 nebo 1 jako znamení. PARSE bere pole a odpovědi s Broker, Pin, App, Alias a Relay- kousek. INVITE vrací nulovou pozvánku. Typ použití POLL a STATS, ID, cesta, kategorie chyb a milisekund. Čísla jsou desetinná. Kontrolní nárazníky nepřesahující  8192 Byte. Výdaje převáží vstup. Přijetí nebo OPEN aktivuje jeden obousměrný proud protějšku. Zavřít nebo ZNEČISTÍVAT to zruší. Peer ID lze použít pouze během jejich zasedání.</p>
-<p>ČTĚTE a VÍTEJTE pracovat s jakýmikoli byty a umožňují částečné přístupy. pozitivní na počet přenesených nebo klasifikovaných bytů ; 0 pro WOULD_BLOCK, −1 pro EOF nebo chybějící peer, −2 u neplatných argumentů, −3 pro omezení kapacity, −4 za nesprávný stav a −5 pro nepodporovaný kanál. Opakujte dočasně zablokované hovory v dalším klíště. Aplikace stanoví svou vlastní celkovou lhůtu. TCP Datagramy nejsou k dispozici. UDP Vyslání a příjem maximálně 1024 Aplikační bytes. Přijímací buffer, který je příliš malý, vyvrací datagram.</p>
-<p>ABI buffery na peer na směr až do 16 Streamblocks à 32 KiB + aktivnější I/O a až 12 Datagramy. Událá fronta  128 Místa v kontextu. Překročení končí ovlivněným kontextem. Nastavení připojení a přistup k souboru pro vlastní soubory CA běží mimo herní smyčku. Obálka C + + kontroluje pouze DLL v adresáři aplikace a systému.</p>
+<p>krvn_v1 přijímá ukazatel na krvn_request podle api/krvn.h. Použitý rodný hovor uint64_t pro jednostranně udělené rukojeti čtyři uint32_t pro provoz, protějšek, délku a kapacitu a ukazatel bufferu volajícího. <code>NEW</code> Napíše rukojeť. <code>FREE</code> uvolňuje rukojeť. Maximální 32 Kontexty v knihovně, až do 31 Peers na pokoj. Po zavolání klientovi už žádné rady nezůstanou. V API vyžaduje platnou paměť, která je během hovoru přístupná výhradně.</p>
+<p><code>CREATE</code> Očekává se, že osm nula - ukončeno UTF-8- pole v pořadí Broker, App, Pin, Relay- bit, heslo, CA- Soubor, režim, limit pro účastníky. <code>JOIN</code> čeká na pozvání, Relay- bit, heslo, CA- Soubor a režim. Relay- je to trochu.. 0 nebo 1 jako znamení. <code>PARSE</code> Bere pole a odpovídá s Broker, Pin, App, Alias a Relay- kousek. <code>INVITE</code> vrací nulu - ukončená pozvánka. <code>POLL</code> a <code>STATS</code> Typ použití, protějšek -ID, trasa, chybová kategorie a milisekundy. Čísla jsou desetinné řetězce. Maximální velikost tlumiče 8192 Bytes. Výstup přepíše vstup. <code>ACCEPT</code> nebo <code>OPEN</code> aktivuje jeden obousměrný proud protějšku. <code>CLOSE</code> nebo <code>DISCONNECT</code> Tohle se přeruší. Peer ID lze použít pouze během jejich zasedání.</p>
+<p><code>READ</code> a <code>WRITE</code> podporovat částečné převody. <code>WRITE</code> Maximálně fronty 32768 Bytes na jeden hovor. Pozitivní návratová hodnota označuje počet bajtů čtených nebo kvartedovaných. Pošlete jen zbývající byty na další hovor.</p>
+<table>
+<thead>
+<tr>
+<th>Return value</th>
+<th>Konstantní</th>
+<th>Význam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>KRVN_AGAIN</code></td>
+<td>Dočasně zablokované</td>
+</tr>
+<tr>
+<td>−1</td>
+<td><code>KRVN_EOF</code></td>
+<td>Spojení uzavřeno nebo neznámý protějšek</td>
+</tr>
+<tr>
+<td>−2</td>
+<td><code>KRVN_INVALID</code></td>
+<td>Neplatné argumenty</td>
+</tr>
+<tr>
+<td>−3</td>
+<td><code>KRVN_LIMIT</code></td>
+<td>Dosažené omezení kapacity</td>
+</tr>
+<tr>
+<td>−4</td>
+<td><code>KRVN_STATE</code></td>
+<td>Neplatný stav</td>
+</tr>
+<tr>
+<td>−5</td>
+<td><code>KRVN_UNSUPPORTED</code></td>
+<td>Nepodporovaný kanál</td>
+</tr>
+</tbody>
+</table>
+<p>Opakujte dočasně zablokované hovory v dalším klíště. Aplikace stanoví svou vlastní celkovou lhůtu. TCP Datagramy nejsou k dispozici. UDP <code>SEND</code> a <code>RECEIVE</code> Nepoužívejte více než 1024 Aplikační bytes. Pokud datagram překročí non - prázdný příjem bufferu <code>RECEIVE</code> Vyhodí a vrátí <code>KRVN_LIMIT</code>.</p>
+<p>V ABI bufery na peer ve směru až do 16 Streamblocks à 32 KiB + aktivnější I/O a až 12 Datagramy. Událá fronta  128 Místa v kontextu. Překročení končí ovlivněným kontextem. Nastavení připojení a přístup k souborům pro vlastní CA- Soubory běží mimo herní smyčku. Obálka C + + kontroluje DLL pouze v adresáři aplikace a systému.</p>
 <h2>Přidání k verzi 2.0</h2>
-<p>Všechny hovory jsou uskutečňovány přes stejnou ABI. To je <a href="KRVN-docs-Verzeichnis.md.html">Seznam seznamů</a> Vysvětluje to proces a omezení. Vstupy jsou řetězce znaků ukončené nullovými byty.</p>
+<p>Všechny hovory jsou uskutečňovány prostřednictvím stejného ABI. To je <a href="KRVN-docs-Verzeichnis.md.html">Seznam seznamů</a> Vysvětluje to proces a omezení. Vstupy jsou řetězce znaků ukončené nullovými byty.</p>
 <table>
 <thead>
 <tr>
@@ -28,37 +70,37 @@
 <tbody>
 <tr>
 <td>19</td>
-<td>META</td>
-<td>Titul, region, číslo režimu, síla hry, veřejnost, divák povolen, hostitelský pin. Nastavit před CREATE.</td>
+<td><code>META</code></td>
+<td>Titul, region, číslo režimu, síla hry, veřejnost, divák povolen, hostitelský pin. Překročení <code>CREATE</code> - Dej to tam.</td>
 </tr>
 <tr>
 <td>20</td>
-<td>BROWSE</td>
-<td>Broker, App, vyhrazené pole, CA soubor, cílová pevnost, číslo hry nebo −1. Výsledek události 6 (LISTED).</td>
+<td><code>BROWSE</code></td>
+<td>Broker, App, vyhrazené pole, CA- Soubor, cílová pevnost, číslo hry nebo −1. Výsledek události 6 (<code>LISTED</code>).</td>
 </tr>
 <tr>
 <td>21</td>
-<td>ROOM</td>
+<td><code>ROOM</code></td>
 <td>Odpočítávat 0 V terénu. Poskytuje kód, název, region, číslo režimu, sílu, účastník, limit, heslo potřebné, Relay Nucený, povolený divák, jen divák.</td>
 </tr>
 <tr>
 <td>22</td>
-<td>SHORT</td>
-<td>Broker, App, Pin nebo prázdné pole, Kód, Relay- Trochu, heslo, CA soubor, transportní režim.</td>
+<td><code>SHORT</code></td>
+<td>Broker, App, Pin nebo prázdné pole, Kód, Relay- bit, heslo, CA- Složka, transportní mód.</td>
 </tr>
 <tr>
 <td>23</td>
-<td>SUCCESSOR</td>
+<td><code>SUCCESSOR</code></td>
 <td>Doručuje hostiteli tajný klíč pro nástupce.</td>
 </tr>
 <tr>
 <td>24</td>
-<td>RECLAIM</td>
-<td>Vesmírný kód, klíč od nástupce. Nastavit mezi META a CREATE.</td>
+<td><code>RECLAIM</code></td>
+<td>Vesmírný kód, klíč od nástupce. Mezi <code>META</code> a <code>CREATE</code> - Dej to tam.</td>
 </tr>
 <tr>
 <td>25</td>
-<td>UPDATE</td>
+<td><code>UPDATE</code></td>
 <td>Číslo režimu v protějšku a jedno pole pouze pro prohlížeč.</td>
 </tr>
 </tbody>

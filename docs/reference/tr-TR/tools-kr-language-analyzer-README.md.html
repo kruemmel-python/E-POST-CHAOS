@@ -16,7 +16,7 @@ python -m pip install --only-binary=:all: -r tools/kr-language-analyzer/requirem
 python tools/kr-language-analyzer/test_analyzer.py ../kr-analyzer-compiler
 python tools/kr-language-analyzer/analyzer.py --compiler ../kr-analyzer-compiler --json ../kr-report.json --check
 </code></pre>
-<p>Olmadan <code>--check</code> Araç, OKME ve SVG&#x27;nin işaretli bölümünü günceller. With With <code>--build KR_BUILD</code> Ayrıca yerel üretilen kaynakları da inceler JSON. Çıktılar inşa edin ve üretilen online talimatlar paylardan dışlanır. Onda GitHub Her run indirme indirgeiyor <code>kr-language-report</code>. Sadece ana üzerinde ayrı bir iş iki belge dosyası güncelleştirmesi mümkündür.</p>
+<p>Olmadan <code>--check</code> Araç, işaretli bölümü güncelliyor README Ve işte bu SVG. With With <code>--build KR_BUILD</code> Ayrıca yerel üretilen kaynakları da inceler JSON. Çıktılar inşa edin ve üretilen online talimatlar paylardan dışlanır. Onda GitHub Her run indirme indirgeiyor <code>kr-language-report</code>. Sadece ana üzerinde ayrı bir iş iki belge dosyası güncelleştirmesi mümkündür.</p>
 <h2>Limitler ve reproducability</h2>
 <ul>
 <li>Temel, Git indeksinde değişmemiş blobs. Yeni yerel değişiklikler daha sonra yapılır <code>git add</code> Hesapa alındı. Kaynak formatlarının ve üst düzey atamaların listesi içeridedir <code>classify</code> ve <code>EXT</code>. Veriler, medya, yapılandırma ve dokümantasyon kaynak koduna dahil değildir. İstatistikler ayrıca gelişim araçları ve testleri içerir.</li>

@@ -8,7 +8,7 @@
 <main class="reference"><small>Polski · Tłumaczenie maszynowe · <a href="../Dokumentation-Mehrspieler.md.html" lang="de">Deutsch</a></small><article><p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/README.md">← Powrót do E-POST CHAOS</a> · <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Spielanleitung.pdf">Podręcznik gry</a></p>
 <h1>Multiplayer i czat głosowy</h1>
 <p>Dwoje ludzi może dzielić klawiaturę. Dla rundy czterech, można połączyć dodatkowe gamepads lub połączyć się do trzech więcej komputerów przez sieć. Cztery miejsca są dostępne w planie zmiany. Sieć gier oferuje osiem wariantów zasad dla maksymalnie ośmiu aktywnych komputerów graczy. Do 24 Inne komputery mogą oglądać.</p>
-<h2>Na komputerze</h2>
+<h2>W odniesieniu do jednego z następujących PC</h2>
 <ol>
 <li>Wybierz z planu zmiany <strong>←</strong> oraz <strong>→</strong> jedno miejsce.</li>
 <li>Dopuszcza, że <strong>Statki kosmiczne</strong>, Do czasu uzyskania pożądanego urządzenia, <strong>Komputery</strong> lub <strong>Ekzyza</strong> Pojawia się. Za pomocą myszy można użyć strzałek obok nazwy urządzenia.</li>
@@ -16,28 +16,28 @@
 <li>otwarte <strong>F2</strong> zasady gry. <strong>Enter</strong> Wrócisz do planu zmiany. Sekundę <strong>Enter</strong> Runda się zaczyna.</li>
 </ol>
 <p><img src="https://github.com/kruemmel-python/E-POST-CHAOS/raw/main/Dokumentation/images/schichtplan.png" alt="Plan zmiany z Ralf na klawiaturze 1, Torsten jako przeciwnik komputera i dwa wolne miejsca" /></p>
-<p>Dla wspólnej gry przeciwko szefowi wybrałeś <strong>Wizyty z kierownictwem</strong>. Wskazanie <strong>Pojedynek warstw</strong> P1 i P3 należą do siebie, jak również P2 i P4.</p>
+<p>Dla wspólnej gry przeciwko szefowi wybrałeś <strong>Wizyty z kierownictwem</strong>. Wskazanie <strong>Pojedynek warstw</strong> są włączone P1 oraz P3 razem, jak również P2 oraz P4.</p>
 <h3>Dostosuj przyciski</h3>
 <p>otwarte <strong>F12</strong> kluczowe zadanie w planie zmiany lub na przerwie. Wybierz pole i naciśnij pożądany przycisk. W podwójnej obsadzie, akcje wymieniają klucze. Dwa klawisze mają własne klucze bojowe. Wszystkie gamepady dzielą się zadaniami. Krzyż sztywno @-@ sterujący pozostaje mocno zajęty. Skróty dla menu i szkolenia są zastrzeżone.</p>
 <p><strong>F2</strong> sklepy. <strong>Projekt</strong> ładuje standardowe klucze do potwierdzenia. <strong>Esc</strong> anuluje bieżące wejście lub odrzuca projekt. Z <strong>F1</strong> Widzisz zapisane klucze bojowe.</p>
 <h2>Ponad kilka komputerów</h2>
 <blockquote>
 <p>[!IMPORTANT]
-TLS 1.3 chroni konfigurację połączenia i transmisję kodu przestrzeni, gry i głosu. Gospodarz przetwarza wszystkie głosy. Używa zaufanej sieci LAN lub współdzielonej prywatnej sieci VPN. Podziel się adresem i kodem pokoju tylko z innymi graczami.</p>
+TLS 1.3 chroni konfigurację połączenia i transmisję kodu przestrzeni, gry i głosu. Gospodarz przetwarza wszystkie głosy. Używa godnego zaufania LAN Albo dzielony prywatny VPN. Podziel się adresem i kodem pokoju tylko z innymi graczami.</p>
 </blockquote>
 <p>Wszystkie komputery muszą mieć wersję gry 1.5.3 Z protokołem 14 stosować. Lokalne pliki filmowe z 1.0.0, 1.1.0, 1.2.0, 1.3.0 oraz 1.4.0 pozostawać czytelne w studio odtwarzania. Gospodarzem potrzebuje gościa - osiągalny IPv4 adres i TCP- Port <code>47931</code>. Gra nie otwiera akcji routera i nie zmienia zasad firewalla.</p>
 <h3>Jako gospodarz</h3>
 <ol>
-<li>Umieść przewidziane miejsca dla gości P2 do P4 <strong>Ekzyza</strong> lub <strong>Komputery</strong>.</li>
+<li>Miejsce przeznaczenia miejsc dla gości P2 do P4 dnia <strong>Ekzyza</strong> lub <strong>Komputery</strong>.</li>
 <li>otwarte <strong>F5</strong> menu online i naciśnij <strong>H</strong>. Jeśli jest ich kilka IPv4- Adresy wybierają adresy wspólnej sieci.</li>
-<li>Z → wybrać adres. <strong>C</strong> kopie zaproszenia, w tym miejsca przeznaczenia, portu, kodu i SHA -256- Odcisk palca. Podziel się nimi w tajemnicy, a następnie usuń je ze schowka. Powrót <strong>Esc</strong> Wracamy do planu zmiany. Pokój jest otwarty.</li>
+<li>Z → wybrać adres. <strong>C</strong> kopie zaproszenia, w tym miejsca przeznaczenia, portu, kodu oraz SHA-256- Odcisk palca. Podziel się nimi w tajemnicy, a następnie usuń je ze schowka. Powrót <strong>Esc</strong> Wracamy do planu zmiany. Pokój jest otwarty.</li>
 <li>Poczekaj, aż wszyscy goście wybiorą swoją postać. Podmiot <strong>F2</strong> ustaw zasady i rozpocząć grę w planie zmiany <strong>Enter</strong>.</li>
 </ol>
 <h3>Jako gość</h3>
 <ol>
 <li>Otwórz <strong>F5</strong> I daj zaproszenie otrzymane w zaufaniu <strong>Strg + V</strong> Jeden. Więc sprawdź znaki IPv4 i ciśnienia Enter. Z nowym pokojem, potrzebujesz nowego zaproszenia.</li>
 <li>Alternatywnie, naciśnij <strong>B</strong>, Daj im IPv4 i kod miejsca każdy z Enter Jeden. Porównaj wszystkie 64 Charakter wyświetlanego odcisku palca za pośrednictwem niezależnego kanału z hostem. Tylko w przypadku pełnej zgodności z przepisami <strong>J</strong> Potwierdź, w przeciwnym razie Esc. Po pięciu nieudanych próbach, pokój blokuje dalsze rejestracje aż do najstarszej próby 30 - Kilka sekund temu.</li>
-<li>Wybierz postać nad paskiem portretu lub z <strong>↑</strong> oraz <strong>↓</strong>. Również na P2, P3 lub P4, które używasz na komputerze <strong>Klawiatura 1</strong> lub <strong>Gamepad 1</strong>.</li>
+<li>Wybierz postać nad paskiem portretu lub z <strong>↑</strong> oraz <strong>↓</strong>. Również na P2, P3 lub P4 Ty użyj swojego PC <strong>Klawiatura 1</strong> lub <strong>Gamepad 1</strong>.</li>
 </ol>
 <h3>Razem w pokoju</h3>
 <p>Z <strong>F5</strong> Możesz dotrzeć do menu online. Odbiór <strong>L</strong> lub <strong>Statki kosmiczne</strong> Otwórz przeglądarkę serwerową przed dołączeniem do sieci, a następnie omówienie pokoju. <strong>Esc</strong> W każdym przypadku prowadzi do samolotu.</p>
@@ -51,23 +51,23 @@ TLS 1.3 chroni konfigurację połączenia i transmisję kodu przestrzeni, gry i 
 <tbody>
 <tr>
 <td>Lokalni i odlegli gracze Mix</td>
-<td>Przypisz hosta dodatkowe klawiatury lub gamepads. Goście zajmują wolne miejsca lub miejsca w sztucznej inteligencji tylko na P2 do P4. Na każdym komputerze, gra osoba.</td>
+<td>Przypisz hosta dodatkowe klawiatury lub gamepads. Goście zajmują tylko wolne miejsca lub AI na P2 do P4. I każdego gościaPC Gram człowieka.</td>
 </tr>
 <tr>
 <td>Tworzenie prywatnej przestrzeni</td>
 <td><strong>H</strong> Zacznij od gospodarza prywatnie. Podziel się zaproszeniem tylko z grupą.</td>
 </tr>
 <tr>
-<td>Identyfikacja pokoju LAN</td>
+<td>LAN- Zwolnienie przestrzeni</td>
 <td>Jako gospodarz w planie zmiany <strong>F5 → L → P</strong> I ostrzeżeniem <strong>P</strong> Potwierdzenie. Inny <strong>P</strong> Zamknie wolny dostęp. Już podłączone komputery pozostają w pokoju.</td>
 </tr>
 <tr>
-<td>Poszukiwanie sieci LAN</td>
+<td>Im LAN Szukaj</td>
 <td><strong>F5 → L</strong>, z <strong>↑ ↓</strong> wybór, <strong>Enter</strong> Naciśnij i porównaj odcisk palca z gospodarzem.</td>
 </tr>
 <tr>
 <td>Ocal przyjaciół</td>
-<td><strong>F</strong> zapisuje zaznaczony IPv4- Adres. Przejmuje przeglądarkę <strong>N</strong> Krótka ksywka ze schowka. <strong>Tab</strong> zastępcze między LAN a przyjaciółmi, <strong>Projekt</strong> Usuń ulubione.</td>
+<td><strong>F</strong> zapisuje zaznaczony IPv4- Adres. Przejmuje przeglądarkę <strong>N</strong> Krótka ksywka ze schowka. <strong>Tab</strong> na przemian między LAN i przyjaciół, <strong>Projekt</strong> Usuń ulubione.</td>
 </tr>
 <tr>
 <td>Oglądanie</td>
@@ -75,26 +75,26 @@ TLS 1.3 chroni konfigurację połączenia i transmisję kodu przestrzeni, gry i 
 </tr>
 </tbody>
 </table>
-<p><strong>Ważne w wydaniu.</strong> Pokoje LAN wysłać w planie zmiany UDP- Port <code>47932</code> lokalny wyświetlacz z modem, areną i darmowym fotelami gracza. Wyświetlacz nie zawiera kodu ani odcisków palców. Podczas uwalniania <strong>Każdy, kto ma dostęp do komputera</strong> Dołącz bez kodu pokoju. Dodatkowe hasło pozostaje skuteczne. Użyj tego tylko w znanej sieci. W czystej wyszukiwarce LAN przeglądarka słucha biernie. Dopiero po wprowadzeniu adresu przełączania wysyła pytania do tego katalogu. W osobnych WLAN, sieciach gości i wielu VPN, automatyczne wyszukiwanie może nie działać. W tym przypadku, prywatne zaproszenie pomoże.</p>
+<p><strong>Ważne w wydaniu.</strong> LAN- Pokoje wysyłają plan zmiany UDP- Port <code>47932</code> lokalny wyświetlacz z modem, areną i darmowym fotelami gracza. Wyświetlacz nie zawiera kodu ani odcisków palców. Podczas uwalniania <strong>Każdy, kto ma dostęp do komputera</strong> Dołącz bez kodu pokoju. Dodatkowe hasło pozostaje skuteczne. Użyj tego tylko w znanej sieci. Dla czystej LAN- Szukaj w przeglądarce biernie słuchając. Dopiero po wprowadzeniu adresu przełączania wysyła pytania do tego katalogu. W osobnych WLAN, sieciach gości i wielu VPN, automatyczne wyszukiwanie może nie działać. W tym przypadku, prywatne zaproszenie pomoże.</p>
 <p>Do 20 Adresy i lokalne przezwiska znajdują się w <code>Kontakte.txt</code> obok paszportu. Jest to lista ulubionych bez kont i statusu obecności. Do prywatnych pokoi, nadal potrzebujesz aktualnego kodu lub zaproszenia. Zapisany adres nie potwierdza tożsamości.</p>
 <h3>Dane liczbowe, początek i głosowanie</h3>
 <p>Przegląd <strong>F5 → L</strong> Pokazuje wybrane liczby, status na siedzenie i ostatni zmierzony czas zwrotu do hosta w milisekundach. Odbiór 150 Czas ms wygląda na czerwony. Pomiar obejmuje przetwarzanie na obu komputerach i nie zastępuje pomiaru całkowitego opóźnienia wejściowego.</p>
 <ul>
 <li><strong>R</strong> Gospodarz będzie gotowy. Goście zgłosić się do pokoju <strong>R</strong> lub <strong>Enter</strong> Gotowy. Zmiana części i początek okrążenia usunąć gotowość. Samotność i czyste rundy SI można również rozpocząć z gośćmi.</li>
-<li><strong>Q</strong> oraz <strong>E</strong> lub <strong>Tab</strong> Zmień głos przez wszystkie areny i wstrzymaj się od głosu. Każdy podłączony odtwarzacz PC ma głos. Gospodarz przejmuje kontrolę <strong>Enter</strong> W przeglądzie, wyraźnie zwycięzca. Jeżeli sytuacja pozostanie taka sama, zostanie wybrany poprzedni arenę.</li>
+<li><strong>Q</strong> oraz <strong>E</strong> lub <strong>Tab</strong> Zmień głos przez wszystkie areny i wstrzymaj się od głosu. Każdy gracz podłączony -PC Ma głos. Gospodarz przejmuje kontrolę <strong>Enter</strong> W przeglądzie, wyraźnie zwycięzca. Jeżeli sytuacja pozostanie taka sama, zostanie wybrany poprzedni arenę.</li>
 <li><strong>Esc</strong> Dwukrotnie wraca gospodarz do planu zmiany. Zaczyna się tam <strong>Enter</strong> rundę. Rzeczywista arena może być wstępnie zdefiniowana przez tryb.</li>
-<li>Prowadzący kontroluje pauzę, zemstę i powtarzanie. W przypadku <strong>Indukcja</strong>, <strong>Kontrola ekspresowa</strong>, <strong>Kariera</strong>, <strong>Warstwa trwała</strong> i na początku komputera <strong>F6</strong> Spójrz na gości. Przepustka na znaczkach ocenia tylko ludzkich graczy na komputerze gospodarza.</li>
+<li>Prowadzący kontroluje pauzę, zemstę i powtarzanie. W przypadku <strong>Indukcja</strong>, <strong>Kontrola ekspresowa</strong>, <strong>Kariera</strong>, <strong>Warstwa trwała</strong> i na początku komputera <strong>F6</strong> Spójrz na gości. Przełęcz Pieczęć ocenia tylko ludzkich graczy w gospodarzuPC Wyłączam.</li>
 </ul>
 <h3>Odciąć - wyłączyć i ponownie połączyć</h3>
 <p>W przypadku odcięcia połączenia podczas aktywnej rundy, AI przejmuje kontrolę. Przez dwadzieścia sekund, host będzie trzymał tę samą przestrzenię okrągłych do ponownego połączenia. Gra próbuje nawet pięć razy dotrzeć do wcześniej potwierdzonego hosta. Klucz dostępu pozostaje w pamięci głównej. <strong>Esc</strong> Odpada. Jeśli przerwa trwa dłużej, poczekaj na następny plan zmiany i dołącz ponownie.</p>
 <p>Z <strong>F5 → Wychodzenie</strong> Świadomie wychodzisz. Host kończy sesję z <strong>F5 Zamykanie pokoju</strong>. Po wyjściu nie ma automatycznego powrotu. W przypadku nieoczekiwanej porażki, wcześniej uzgodniony zastępczy host może przejąć kontrolę.</p>
 <h3>Wytwarzanie, blokowanie i sprawozdawczość</h3>
-<p>Wybierz pod <strong>F5 → L</strong> z <strong>← →</strong> Jedno miejsce. <strong>S</strong> - Nie, nie, nie. Gospodarz może być z <strong>B</strong> i drugie potwierdzenie blokować sieciowy adres miejsce dla bieżący sesja. Dla wszystkich 24 Otwarcie foteli widowiskowych <strong>F5 → D → V → U</strong> Galeria. Z <strong>Klucze strzałek</strong> Jeśli wybierzesz miejsce, <strong>B</strong> Zamknij po potwierdzeniu. Blok ma zastosowanie do wszystkich połączeń tego samego IP, w tym przy łącznym dostępie do Internetu lub Relay. Gospodarz może zamknąć pokój i rozpocząć od nowego prywatnego zaproszenia.</p>
-<p><strong>M</strong> Zapisz wpis lokalny w <code>Meldungen.txt</code> obok wyniku. Zawiera czas w UTC, Miejsce, Rysunek, Moda, Arena, Scena i ramka. Przed przejściem, uzupełnij się tym, co się stało. Gra nie wysyła wiadomości do osób trzecich i nie przechowuje żadnych nagrań głosowych, zaproszeń ani adresów IP.</p>
+<p>Wybierz pod <strong>F5 → L</strong> z <strong>← →</strong> Jedno miejsce. <strong>S</strong> - Nie, nie, nie. Gospodarz może być z <strong>B</strong> i drugie potwierdzenie blokować sieciowy adres miejsce dla bieżący sesja. Dla wszystkich 24 Otwarcie foteli widowiskowych <strong>F5 → D → V → U</strong> Galeria. Z <strong>Klucze strzałek</strong> Jeśli wybierzesz miejsce, <strong>B</strong> Zamknij po potwierdzeniu. Zamek stosuje się do wszystkich połączeń tego samego IP, w tym wspólny dostęp do Internetu ; lub Relay. Gospodarz może zamknąć pokój i rozpocząć od nowego prywatnego zaproszenia.</p>
+<p><strong>M</strong> Zapisz wpis lokalny w <code>Meldungen.txt</code> obok wyniku. Zawiera on czas, w którym  UTC, Miejsce, rysunek, tryb, Arena, scena i ramka. Przed przejściem, uzupełnij się tym, co się stało. Gra nie wysyła wiadomości do osób trzecich i nie przechowuje żadnych nagrań głosowych, zaproszeń lub IP- Adresy.</p>
 <h2>Sieć gier, świat korporacyjny i sezon</h2>
 <p>Prasa <strong>F5 → D → V</strong> Albo kliknij na dolny pasek w centrum sterowania. Górny rząd sieci gier zawiera najważniejsze działania. <strong>Tab</strong> Otwiera tabelę podłączonego serwera sezonu.</p>
 <h3>Znalezienie dopasowania z przyjaciółmi</h3>
-<p>W przeglądarce serwerów rozpoczyna się i kończy <strong>M</strong> Automatyczne przeszukiwanie. Z <strong>+ / −</strong> Ustaw wymagane wolne miejsca. <strong>R</strong> ogranicza wyszukiwanie do wybranego trybu, <strong>A</strong> na wybranej arenie, <strong>8</strong> w dużych - walki na skalę i <strong>B</strong> na przechowywanych adresach. <strong>W</strong> naprzemiennie pomiędzy wszystkimi etapami, lobby i gry bieżące. Hit bierze również pod uwagę jakość połączenia z ostatnim 15 Protokół na tym samym komputerze. Odczyty pochodzą z poprzednich sesji i znikają wraz z końcem gry. Sprawdź adres i odciski palców. Z <strong>Enter</strong> Dołączysz. Przeszukanie nie zastrzega żadnych miejsc.</p>
+<p>W przeglądarce serwerów rozpoczyna się i kończy <strong>M</strong> Automatyczne przeszukiwanie. Z <strong>+ / −</strong> Ustaw wymagane wolne miejsca. <strong>R</strong> ogranicza wyszukiwanie do wybranego trybu, <strong>A</strong> na wybranej arenie, <strong>8</strong> w dużych - walki na skalę i <strong>B</strong> na przechowywanych adresach. <strong>W</strong> naprzemiennie pomiędzy wszystkimi etapami, lobby i gry bieżące. Hit bierze również pod uwagę jakość połączenia z ostatnim 15 Protokół w tej samej sprawie PC. Odczyty pochodzą z poprzednich sesji i znikają wraz z końcem gry. Sprawdź adres i odciski palców. Z <strong>Enter</strong> Dołączysz. Przeszukanie nie zastrzega żadnych miejsc.</p>
 <h3>Osiem aktywnych graczy</h3>
 <p>W wielkiej walce, zasady gry uruchomić w ich ośmiu własnych - rdzeń gracza z kompaktowych etapów i wspólnego systemu walki. Dla czterech graczy, szczegółowy mechanizm roll, historia, pojedynki turniejowe i wszystkie pozostają 100 Mody dostępne w planie zmiany.</p>
 <table>
@@ -135,25 +135,25 @@ TLS 1.3 chroni konfigurację połączenia i transmisję kodu przestrzeni, gry i 
 </tr>
 <tr>
 <td>79</td>
-<td>Ralf przeciwko reszcie świata. P1 Ralf, P2 do P8 tworzą drugą drużynę.</td>
+<td>Ralf przeciwko reszcie świata. P1 jest  Ralf, P2 do P8 Zmyślaj drugą drużynę.</td>
 </tr>
 </tbody>
 </table>
 <p>Zaczynając walkę z siedmioma Ralf Z podwójną liczbą żyć plus jeszcze jedno życie, maksymalnie dziewięć. Jego specjalny atak uderza w większą część. Lepiej odłóż trafienia i ładuj energię nawet bez trafień. Jeżeli upływa ten czas, decyduje o udziale pozostałych osób w danym zapasie wyjściowym. Jeśli chodzi o remis, to jest remis.</p>
 <ol>
-<li>Począwszy od poniżej <strong>F5 → H</strong> Prywatny pokój. Otwórz <strong>D</strong> i ciśnienia <strong>8</strong> Raz. Centrum kontroli oferuje teraz osiem miejsc do wielkiej walki. Gospodarz gra na P1. Siedem więcej komputerów może grać jako gracze i 24 Dołącz do nas jako widz.</li>
-<li>Podziel się zaproszeniem. Komputery gości używają pierwszej klawiatury lub gamepad. Każdy wybiera w sieci gier <strong>Q</strong> oraz <strong>E</strong> Jego charakter. Wolne miejsca zajmują SI. W wielkiej walce, jedna osoba i jeden kanał audio uczestniczyć na PC.</li>
+<li>Począwszy od poniżej <strong>F5 → H</strong> Prywatny pokój. Otwórz <strong>D</strong> i ciśnienia <strong>8</strong> Raz. Centrum kontroli oferuje teraz osiem miejsc do wielkiej walki. Host gra na P1. Siedem więcej komputerów może grać jako gracze i 24 Dołącz do nas jako widz.</li>
+<li>Podziel się zaproszeniem. Komputery gości używają pierwszej klawiatury lub gamepad. Każdy wybiera w sieci gier <strong>Q</strong> oraz <strong>E</strong> Jego charakter. Wolne miejsca zajmują SI. W wielkiej walce wziąć pro PC Jedna osoba i jeden kanał audio każdy.</li>
 <li>Host zaczyna się od drugiej prasy <strong>8</strong>. Wcześniej host zmienia ręce w sieci gier <strong>R</strong> pomiędzy ośmioma zasadami. <strong>T</strong> Zmiany w oznaczonym miejscu pomiędzy drużyną A, Drużyną B i Automatyką. Otwarte podczas wielkiej walki <strong>F5</strong> menu online. Z <strong>Esc</strong> Host kończy bitwę i wraca do sieci gier.</li>
-<li>Odbiór <strong>0</strong> Host przełącza się z powrotem na cztery zwykłe siedzenia. Najpierw goście na P5 do P8 opuszczają pokój.</li>
+<li>Odbiór <strong>0</strong> Host przełącza się z powrotem na cztery zwykłe siedzenia. Najpierw goście wychodzą P5 do P8 Pokój.</li>
 </ol>
 <p><strong>J</strong> W sieci gier, host włącza się na śledzenie - up. Teraz goście mogą przejąć wolne miejsce SI z postaci tam walczy w trwających bitwach. Zarezerwowane miejsca pozostają zamknięte do ponownego podłączenia. Dla tej funkcji nie są wymagane rundy i gry solowe ze stałym harmonogramem turniejów. Publicznie notowany host wyświetla również pokój, kiedy dzieli się śledzenie - w górę.</p>
-<p>Wybierz z sieci gier <strong>↑ ↓</strong> To miejsce. <strong>S</strong> tłumi głos lokalnie, <strong>+ −</strong> Zmień ich poziom. Z <strong>G</strong> Gospodarz przydziela grupę. <strong>B</strong> Po potwierdzeniu zablokuje adres IP dla tej sesji. W przypadku jednego Relay Blok może dotyczyć kilku osób. Aktywne postacie mogą być słyszane przestrzennie. Darmowa kamera dla widzów działa również w wielkiej walce.</p>
+<p>Wybierz z sieci gier <strong>↑ ↓</strong> To miejsce. <strong>S</strong> tłumi głos lokalnie, <strong>+ −</strong> Zmień ich poziom. Z <strong>G</strong> Gospodarz przydziela grupę. <strong>B</strong> Następnie, po potwierdzeniu IP- Adres na tę sesję. W przypadku jednego Relay Blok może dotyczyć kilku osób. Aktywne postacie mogą być słyszane przestrzennie. Darmowa kamera dla widzów działa również w wielkiej walce.</p>
 <h3>Co się dzieje w opóźnionych prasach klawiszy</h3>
 <p>Regularne tryby pracy, umowy czasu i pojedynek przesunięcia, jak również wszystkie osiem głównych wariantów walki wsparcia rollback. W przypadku zmiany wejścia gość wysyła numer kroku gry. Serwer hosta lub dedykowany może ponownie obliczyć do dwunastu kroków. W przypadku 60 Maksymalne wartości kroków na sekundę 200 Milliseconds. Następny obraz serwera pokazuje korektę. Dotyczy to również zmiany kierunku, tarczy i ciężkich ataków. Po zmianie pozycji, nagranie zaczyna się ponownie. W czterech - droga bitwy, to dotyczy również zwolnionego ruchu. Wyniki są nadal ustalone. Inne tryby używają bufora wejściowego.</p>
 <h3>Razem przez korporacyjny świat</h3>
-<p>Otwiera się w tym samym pomieszczeniu przed bitwą na każdym odtwarzaczu PC zaangażowanych <strong>F5 → D → V → W</strong> na wycieczkę, lub <strong>F5 → D → V → 9</strong> dla kampusu z 100 Upoważnienia. W rufowym pokoju, P1 do P8 i wszystko 24 Widzowie przed walką. Można rozpoznać gości od P1 do P8 i Z1 do Z24. Widzowie mają swoje miejsca w galerii i oddzielny kanał głosowy. W tym samym obszarze pojawiają się pozycje i dane liczbowe pozostałych uczestników. Obszar, pozycja i liczba są przenoszone. Oszczędzony postęp jednego gracza pozostaje lokalny. Każdy, kto opuści obszar lub straci połączenie znika po krótkim czasie. Świat korporacyjny może być również punktem wyjścia dla prywatnej grupy w czacie głosowym.</p>
+<p>Otwiera się w tym samym pomieszczeniu przed walką na każdego graczaPC <strong>F5 → D → V → W</strong> na wycieczkę, lub <strong>F5 → D → V → 9</strong> dla kampusu z 100 Upoważnienia. W rufie, mogą P1 do P8 i wszystko 24 Widzowie przed walką. Poznajesz gości? P1 do P8 oraz Z1 do Z24. Widzowie mają swoje miejsca w galerii i oddzielny kanał głosowy. W tym samym obszarze pojawiają się pozycje i dane liczbowe pozostałych uczestników. Obszar, pozycja i liczba są przenoszone. Oszczędzony postęp jednego gracza pozostaje lokalny. Każdy, kto opuści obszar lub straci połączenie znika po krótkim czasie. Świat korporacyjny może być również punktem wyjścia dla prywatnej grupy w czacie głosowym.</p>
 <h3>Region i przyjaciele</h3>
-<p>Włączone <strong>F5 → D → V → H</strong> Gospodarz ustala region do publikacji. W przeglądarce serwera <strong>F5 → L</strong> Zmiany <strong>G</strong> filtr. Z <strong>+</strong> oraz <strong>−</strong> Ty decydujesz, ile wolnych miejsc potrzebuje twoja grupa. <strong>R</strong> Ogranicza wyszukiwanie do aktualnie wybranej reguły. <strong>M</strong> Szukaj otwartej przestrzeni, aż do trafienia lub jesteś z <strong>M</strong> Odchodzę. Szukaj pomija pokoje z hasłem. Każda osoba dołącza do siebie. Przeszukanie nie zastrzega żadnych miejsc. Obecny tryb, zajmowane miejsca i pożądana rola gracza lub widzów wpływają na wybór. Potwierdzenie tylko po sprawdzeniu adresu <strong>Enter</strong>. Dostępne są wszystkie regiony, Europa, Ameryka Północna, Ameryka Południowa, Azja, Oceania i Afryka. Region jest oznaką operatora. Rzeczywisty ping jest wyświetlany w centrum sterowania po połączeniu. Z <strong>F</strong> oraz <strong>N</strong> zapisać pokój lub znany IP z nazwą przyjaciela. Lista jest lokalna. Do prywatnych pokoi, nadal potrzebujesz aktualne zaproszenie lub aktualny kod pokoju.</p>
+<p>Włączone <strong>F5 → D → V → H</strong> Gospodarz ustala region do publikacji. W przeglądarce serwera <strong>F5 → L</strong> Zmiany <strong>G</strong> filtr. Z <strong>+</strong> oraz <strong>−</strong> Ty decydujesz, ile wolnych miejsc potrzebuje twoja grupa. <strong>R</strong> Ogranicza wyszukiwanie do aktualnie wybranej reguły. <strong>M</strong> Szukaj otwartej przestrzeni, aż do trafienia lub jesteś z <strong>M</strong> Odchodzę. Szukaj pomija pokoje z hasłem. Każda osoba dołącza do siebie. Przeszukanie nie zastrzega żadnych miejsc. Obecny tryb, zajmowane miejsca i pożądana rola gracza lub widzów wpływają na wybór. Potwierdzenie tylko po sprawdzeniu adresu <strong>Enter</strong>. Dostępne są wszystkie regiony, Europa, Ameryka Północna, Ameryka Południowa, Azja, Oceania i Afryka. Region jest oznaką operatora. Rzeczywisty ping jest wyświetlany w centrum sterowania po połączeniu. Z <strong>F</strong> oraz <strong>N</strong> Oszczędzasz pokój lub znany IP z imieniem przyjaciela. Lista jest lokalna. Do prywatnych pokoi, nadal potrzebujesz aktualne zaproszenie lub aktualny kod pokoju.</p>
 <h3>Punktacja sezonowa</h3>
 <p>Każdy sezon należy do operacyjnego serwera dedykowanego. Wymaga serwera z włączonym rankingiem. Dołącz do zweryfikowanego odcisku palca i otwórz w planie zmiany <strong>F5 → D → V → Tab</strong>.</p>
 <ul>
@@ -186,7 +186,7 @@ TLS 1.3 chroni konfigurację połączenia i transmisję kodu przestrzeni, gry i 
 </tr>
 <tr>
 <td><strong>U</strong></td>
-<td>Host może wyświetlić pokój już udostępniony w sieci LAN po potwierdzeniu w katalogu publicznym.</td>
+<td>Host może już być w LAN Po potwierdzeniu, również wyświetlić w publikowanym katalogu publicznym.</td>
 </tr>
 <tr>
 <td><strong>G</strong></td>
@@ -206,7 +206,7 @@ TLS 1.3 chroni konfigurację połączenia i transmisję kodu przestrzeni, gry i 
 </tr>
 <tr>
 <td><strong>Y</strong></td>
-<td>Host pozwala na zastępstwo hosta. Gracz PC raportuje z <strong>Y</strong> dobrowolnie i w ten sposób uwalnia swój IP w pokoju.</td>
+<td>Host pozwala na zastępstwo hosta. Jeden gracz -PC Sprawozdania <strong>Y</strong> - I dać mu to IP Wolny w kosmosie.</td>
 </tr>
 <tr>
 <td><strong>X</strong></td>
@@ -226,12 +226,12 @@ TLS 1.3 chroni konfigurację połączenia i transmisję kodu przestrzeni, gry i 
 <p>Wskazanie <strong>Puchar online</strong> Goście towarzyszący zajmują swoje miejsca przed przydzieleniem. Host wybiera rozmiar turnieju i potwierdza plan gry. Każdy, kto nie ma pojedynku, obserwuje. Centrum sterowania pokazuje rozmiar i punktowane pojedynki.</p>
 <h3>Jakość połączeń, kamera i brak aktywności</h3>
 <p>W centrum kontrolnym można zobaczyć ostatni zmierzony czas reakcji, wygładzoną zmianę pomiędzy pomiarami, przesyłaną ilość danych użytkownika, poprzedni najwyższy poziom kolejki wysyłkowej i lokalnie pominięte pakiety językowe. Dla gościa, pomiary odnoszą się do drogi do gospodarza. Zero oznacza przed pierwszym pomiarem, że nie ma jeszcze wartości.</p>
-<p>Jeśli pomoc AFK jest aktywna, to 45 Sekundy bez wejścia do SI. Wniosek lub działanie daje kontrolę nad sobą. Jeśli dwoje ludzi jest na jednym urządzeniu, test jest na placu zabaw.</p>
+<p>Czy to.. AFK- Pomoc aktywna, przejmuje kontrolę po 45 Sekundy bez wejścia do SI. Wniosek lub działanie daje kontrolę nad sobą. Jeśli dwoje ludzi jest na jednym urządzeniu, test jest na placu zabaw.</p>
 <p>W galerii można zmienić podczas rundy z <strong>Tab</strong> między przeglądem, darmowym aparatem i indywidualnymi danymi. <strong>Klucze strzałek</strong> Przesuń darmowy aparat, <strong>Obrazek ↑</strong> oraz <strong>Obrazek ↓</strong> Zmień powiększenie. Dla graczy, normalne przyciski bojowe pozostają aktywne.</p>
 <h3>Opcjonalna zmiana hosta</h3>
-<p>Funkcja ta jest przeznaczona dla komputerów w zaufanej sieci. Host i co najmniej jeden gość aktywować każdy z <strong>Y</strong>. W przypadku kilku wolontariuszy, pierwsze odpowiednie miejsce gracza jest wybierane. Gra przekazuje swój IP i odcisk palca przygotowanego TLS Certyfikat w ramach istniejącej sesji szyfrowanej. Klucz prywatny pozostaje na zastępczym komputerze.</p>
-<p>Po nieoczekiwanej awarii hosta grupa stara się dotrzeć do poprzedniego hosta ponownie. Jeśli to nie wypali, zastępczy komputer otwiera nowy pokój prywatny. Pozostałe podłączone komputery próbują połączyć się z potwierdzonym odciskiem palca. W trwających pojedynkach i bitwach o dużą skalę, zastępczy gospodarz przejmuje ostatni potwierdzony status bojowy. AI gra osieroconą przestrzeń gospodarza. Pozostali goście otrzymują oddzielne, krótkie - żył klucze miejsca z góry. Symulacja czeka na powrót po przejęciu. Zagubiona aktualizacja może spowodować niewielką odskocznię. Symulacja klasyczna rekonstruuje przeniesiony status i rozpoczyna nową historię powtarzania. Przypadkowe sekwencje i cząstki mogą się zmienić. Osoba zastępcza otrzymuje poufne dane okrągłe, w tym ukrytą rolę. Zaryzykuje zmianę tylko z zaufaną grupą. Kariery osobiste i profile plików nie są przenoszone. Re - w razie potrzeby ustal lobby, hasło i lokalne miejsca. Świadome zamknięcie pokoju nie powoduje zmiany gospodarza.</p>
-<p>Zamienny komputer PC  TCP- Port <code>47931</code> Można go używać i udostępniać innym gościom. NAT, odłączonego połączenia sieciowego lub Relay Mogą zapobiec zmianie. W przypadku separacji sieci można utworzyć kilka pomieszczeń. W tym przypadku, sprawdź razem, w którym pokoju nadal grać.</p>
+<p>Funkcja ta jest przeznaczona dla komputerów w zaufanej sieci. Host i co najmniej jeden gość aktywować każdy z <strong>Y</strong>. W przypadku kilku wolontariuszy, pierwsze odpowiednie miejsce gracza jest wybierane. Gra przekazuje do nich IP i odciski palców przygotowanych TLS Certyfikat w ramach istniejącej sesji szyfrowanej. Klucz prywatny pozostaje na zastępstwiePC.</p>
+<p>Po nieoczekiwanej awarii hosta grupa stara się dotrzeć do poprzedniego hosta ponownie. Jeśli to się nie uda, to zamiennik się otworzyPC Nowa prywatna przestrzeń. Pozostałe podłączone komputery próbują połączyć się z potwierdzonym odciskiem palca. W trwających pojedynkach i bitwach o dużą skalę, zastępczy gospodarz przejmuje ostatni potwierdzony status bojowy. AI gra osieroconą przestrzeń gospodarza. Pozostali goście otrzymują oddzielne, krótkie - żył klucze miejsca z góry. Symulacja czeka na powrót po przejęciu. Zagubiona aktualizacja może spowodować niewielką odskocznię. Symulacja klasyczna rekonstruuje przeniesiony status i rozpoczyna nową historię powtarzania. Przypadkowe sekwencje i cząstki mogą się zmienić. Osoba zastępcza otrzymuje poufne dane okrągłe, w tym ukrytą rolę. Zaryzykuje zmianę tylko z zaufaną grupą. Kariery osobiste i profile plików nie są przenoszone. Re - w razie potrzeby ustal lobby, hasło i lokalne miejsca. Świadome zamknięcie pokoju nie powoduje zmiany gospodarza.</p>
+<p>Zastępstwo - -PC musi być  TCP- Port <code>47931</code> Można go używać i udostępniać innym gościom. NAT, odłączonego połączenia sieciowego lub Relay Mogą zapobiec zmianie. W przypadku separacji sieci można utworzyć kilka pomieszczeń. W tym przypadku, sprawdź razem, w którym pokoju nadal grać.</p>
 <h2>Ustawianie słuchawek</h2>
 <p>otwarte <strong>O</strong> ustawienia. Kliknij poniżej <strong>Zestaw słuchawkowy</strong> na urządzeniach wyjściowych i rejestrujących. <strong>Windows Standardowy</strong> następuje wybór odpowiedniego systemu. <strong>F5</strong> W tym menu uaktualnij listę urządzeń.</p>
 <p><img src="https://github.com/kruemmel-python/E-POST-CHAOS/raw/main/Dokumentation/images/headset.png" alt="Lokalny test mikrofonu z rozpoznanym sygnałem głosowym i wskaźnikiem poziomu" /></p>
@@ -271,7 +271,7 @@ TLS 1.3 chroni konfigurację połączenia i transmisję kodu przestrzeni, gry i 
 </table>
 <p>Test działa bez połączenia. Podczas ustawień, Twój czat głosowy wstrzymuje. Próbka pozostaje w pamięci i jest usuwana po zamknięciu menu. Wybrane urządzenie wyjściowe odtwarza głosy, muzykę i efekty. Nagrania własne również są wykonywane na wybranym urządzeniu.</p>
 <h2>Rozmawiam w pokoju</h2>
-<p>Każdy gracz PC ma wspólny klucz głosu. Podczas przerwy kanał kosmiczny pozostaje aktywny. Stojak ma oddzielny, opcjonalny kanał głosowy. Host dostarcza dane głosowe. Odbiór <strong>F5 → L</strong> Wybierasz z <strong>← →</strong> miejsce i pasuje do <strong>↑ ↓</strong> Pojedynczy głos w dziesiątkach kroków. <strong>T</strong> naprzemiennie pomiędzy przestrzenią a kanałem zespołowym. Jak tylko jedna strona korzysta z kanału zespołu, obie słyszą się tylko w tej samej drużynie w pojedynku zmiany, napadu na pakiet, footballu biurowego lub kolegi combo. Poza tymi meczami, kanał zespołu się wstrzymuje.</p>
+<p>Każdy gracz -PC Ma wspólny klucz głosu. Podczas przerwy kanał kosmiczny pozostaje aktywny. Stojak ma oddzielny, opcjonalny kanał głosowy. Host dostarcza dane głosowe. Odbiór <strong>F5 → L</strong> Wybierasz z <strong>← →</strong> miejsce i pasuje do <strong>↑ ↓</strong> Pojedynczy głos w dziesiątkach kroków. <strong>T</strong> naprzemiennie pomiędzy przestrzenią a kanałem zespołowym. Jak tylko jedna strona korzysta z kanału zespołu, obie słyszą się tylko w tej samej drużynie w pojedynku zmiany, napadu na pakiet, footballu biurowego lub kolegi combo. Poza tymi meczami, kanał zespołu się wstrzymuje.</p>
 <table>
 <thead>
 <tr>
@@ -294,7 +294,7 @@ TLS 1.3 chroni konfigurację połączenia i transmisję kodu przestrzeni, gry i 
 </tr>
 <tr>
 <td><strong>F9</strong></td>
-<td>Voice chat for your own PC on or off</td>
+<td>Głos czat dla własnego PC Włączanie lub wyłączanie</td>
 </tr>
 <tr>
 <td><strong>F10</strong></td>
@@ -306,7 +306,7 @@ TLS 1.3 chroni konfigurację połączenia i transmisję kodu przestrzeni, gry i 
 </tr>
 </tbody>
 </table>
-<p><strong>Auto / Mikrofon gotowy</strong> Oznacza to, że komputer sprawdza sygnał lokalnie. <strong>DU SENDEST</strong> oznacza transmisję prądu. Inne głosy i głośne dźwięki mogą również wywołać automat. Podczas zmiany okna, nagranie się zatrzymuje. Po powrocie system automatyczny znów staje się aktywny. Po wyjściu z pokoju gra wraca do klucza mówiącego.</p>
+<p><strong>AUTO / Mikrofon gotowy</strong> To znaczy, że twój PC sprawdza sygnał lokalnie. <strong>DU SENDEST</strong> oznacza transmisję prądu. Inne głosy i głośne dźwięki mogą również wywołać automat. Podczas zmiany okna, nagranie się zatrzymuje. Po powrocie system automatyczny znów staje się aktywny. Po wyjściu z pokoju gra wraca do klucza mówiącego.</p>
 <h2>Częste problemy</h2>
 <table>
 <thead>
@@ -318,14 +318,14 @@ TLS 1.3 chroni konfigurację połączenia i transmisję kodu przestrzeni, gry i 
 <tbody>
 <tr>
 <td>Przestrzeń niedostępna</td>
-<td>Sprawdź wersję gry, adres, kod i wolne miejsca. Za przyłączenie się do toczących się walk, gospodarz musi pozwolić na postęp. <code>127.0.0.1</code> Łączy tylko instancje na tym samym komputerze.</td>
+<td>Sprawdź wersję gry, adres, kod i wolne miejsca. Za przyłączenie się do toczących się walk, gospodarz musi pozwolić na postęp. <code>127.0.0.1</code> łączy tylko instancje na tej samej PC.</td>
 </tr>
 <tr>
 <td>Gość może tylko oglądać</td>
 <td>Dołącz do planu zmiany jako gracz zamiast widzów i udostępnij wspólny tryb z <strong>Enter</strong> Start.</td>
 </tr>
 <tr>
-<td>Na komputerze gościa, zła klawiatura reaguje</td>
+<td>W Gościu..PC Reaguje na niewłaściwą klawiaturę</td>
 <td>Niezależnie od numeru miejsca, zajmowanie klawiatury 1 stosować.</td>
 </tr>
 <tr>
@@ -400,26 +400,26 @@ Enter Bezpośrednia zemsta pozostaje. Włączone <strong>O → Efekty → Rada R
 <p>Im <strong>Studio</strong> Wybierasz z <strong>1</strong> do <strong>4</strong> - Wyłącznik. Dostępne są miejsca Matchstart, pierwszy K. O., Extension and Victory.</p>
 <ol>
 <li>Prasa <strong>T</strong> I porozmawiaj z mikrofonem. Odnowione <strong>T</strong> Dokończ próbkę. <strong>P</strong> Puść to.</li>
-<li>Z <strong>F3</strong> zapisać rozpoznaną próbkę lokalnie jako plik WAV. Potwierdź nadpisanie drukiem. Działania te pozostają również na odejściu z UE <strong>Esc</strong> skuteczne.</li>
+<li>Z <strong>F3</strong> Jeśli przechowujesz uznaną próbkę lokalnie WAV- Akta. Potwierdź nadpisanie drukiem. Działania te pozostają również na odejściu z UE <strong>Esc</strong> skuteczne.</li>
 <li><strong>H</strong> odtwarza zapisaną płytę. <strong>V</strong> aktywuje lub wyłącza wybrany wyzwalacz. <strong>Projekt</strong> Drugie potwierdzenie usunie plik.</li>
 <li>Automatyczne ogłoszenie jest odtwarzane tylko lokalnie. Aby wysłać wybrane nagranie wyraźnie do graczy, wybrać jako hosta w centrum kontroli <strong>C</strong> firmowe radio. otwarte <strong>V</strong> sieć gier i wysłać z <strong>F</strong>. Odnowione <strong>F</strong> Zatrzymać transmisję.</li>
 </ol>
-<p>Pliki <code>Durchsage-1.wav</code> do <code>Durchsage-4.wav</code> Jest obok lokalnego profilu. maksymalny czas trwania sześciu sekund, 16 kHz, mono, 16- Trochę PCM. Dezaktywacja wyzwalacza nie usuwa jego zapisu. Tylko przenieś nagrania, dla których masz udział.</p>
+<p>Pliki <code>Durchsage-1.wav</code> do <code>Durchsage-4.wav</code> Jest obok lokalnego profilu. maksymalny czas trwania sześciu sekund, 16 kHz, mono, 16- bit -PCM. Dezaktywacja wyzwalacza nie usuwa jego zapisu. Tylko przenieś nagrania, dla których masz udział.</p>
 <h2>Rejestr publiczny</h2>
-<p>Grupa może prowadzić własny katalog bez kont użytkowników. Start <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Online/Verzeichnis.py">Verzeichnis.py</a> z Python 3.11 lub nowsze. Domyślnie usługa jest dostępna tylko na komputerze.</p>
+<p>Grupa może prowadzić własny katalog bez kont użytkowników. Start <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Online/Verzeichnis.py">Verzeichnis.py</a> z Python 3.11 lub nowsze. Domyślnie usługa jest tylko na własną rękę PC Do uzyskania.</p>
 <pre><code class="language-powershell">python Online/Verzeichnis.py --bind 0.0.0.0
 </code></pre>
-<p>Usługa wykorzystuje UDP- Port <code>47934</code>. Tylko jeśli chcesz zewnętrznej dostępności, świadcz usługę za pośrednictwem odpowiedniego IP serwera i zarządzania własną siecią. W grze, każdy komputer pod <strong>F5 → D → R</strong> Te, które zostały skopiowane wcześniej IPv4 listę. Gospodarz daje swój pokój pod <strong>F5 → L → P</strong> Wolny i potwierdzony <strong>D → U</strong> dodatkowe publikacje. Wyświetlacz wygasa kilka sekund po ostatniej aktualizacji.</p>
-<p>W przeglądarce <strong>F5 → L</strong> pokazuje pięć - cyfra <strong>Kod krótki</strong> Opublikowany pokój. Kopiuj kod i naciśnij w przeglądarce <strong>K</strong>, aby wybrać wpis. Porównaj duplikaty kodów również w OD. Krótki kod jest publiczny. Nie zastępuje weryfikacji odcisków palców ani dodatkowego hasła.</p>
-<p>Wykaz ten jest aktualizowany do  32 Wpisy ze źródłowym IP, kodem krótkim, modem, areną, liczbą wolnych miejsc i statusem hasła. UDP- Reklamy są nieuwierzytelnione. Dlatego sprawdź odcisk palca przed przyłączeniem się przez niezależny kanał. Katalog zawiera adresy przestrzenne. Dla rzeczywistego połączenia, host musi być osiągalny. Szeregowy Relay- Most dalej w dół jest przeznaczony do połączeń bez bezpośredniej dostępności.</p>
+<p>Usługa wykorzystuje UDP- Port <code>47934</code>. Tylko jeśli chcesz zewnętrznej dostępności, wykonaj usługę przez odpowiedni serwerIP i ich własne zarządzanie siecią gotowe. W grze, wszyscy PC dnia <strong>F5 → D → R</strong> Te, które zostały skopiowane wcześniej IPv4 listę. Gospodarz daje swój pokój pod <strong>F5 → L → P</strong> Wolny i potwierdzony <strong>D → U</strong> dodatkowe publikacje. Wyświetlacz wygasa kilka sekund po ostatniej aktualizacji.</p>
+<p>W przeglądarce <strong>F5 → L</strong> pokazuje pięć - cyfra <strong>Kod krótki</strong> Opublikowany pokój. Kopiuj kod i naciśnij w przeglądarce <strong>K</strong>, aby wybrać wpis. Porównaj również duplikaty kodów IP. Krótki kod jest publiczny. Nie zastępuje weryfikacji odcisków palców ani dodatkowego hasła.</p>
+<p>Wykaz ten jest aktualizowany do  32 Wpisy z każdym źródłem -IP, kod krótki, tryb, arena, liczba wolnych miejsc i status hasła. UDP- Reklamy są nieuwierzytelnione. Dlatego sprawdź odcisk palca przed przyłączeniem się przez niezależny kanał. Katalog zawiera adresy przestrzenne. Dla rzeczywistego połączenia, host musi być osiągalny. Szeregowy Relay- Most dalej w dół jest przeznaczony do połączeń bez bezpośredniej dostępności.</p>
 <h2>Serwer dedykowany do gry pod Windows oraz Linux</h2>
-<p>Z <code>python Online/Serververwaltung.py</code> Otwórz zarządzanie serwerem lokalnym Python i Tk. Wybierz tryb, Arena i AI na podstawie ich nazw. <strong>Start</strong> Na początku, tylko wiąże się z własnym komputerem. Dla gier LAN nosisz lokalne IPv4 karty sieciowej. Tylko przekazać zaproszenie prywatnie. Z listy graczy można wyciszyć lub odłączyć pojedyncze miejsce. Zmiany są ważne do końca tego połączenia. Trwałe umiar, ochrona haseł i klasyfikacja sezonowa są ustawiane za pośrednictwem linii poleceń.</p>
-<p>Opcjonalne serwery działają z Python 3.11 lub później, program linii poleceń OpenSSL i odpowiedni rodzimy x64- Na rogu gry. Programy serwerowe nie otwierają okien gier. Włączone Windows jest nazywany rdzeniem <code>Online/EPostServer.dll</code>, poniżej Linux <code>Online/libepostserver.so</code>. Symulacja używa tego samego kodu bojowego i modowego co gra. W Linux Biblioteka wymagana w opakowaniu x86-64 i glibc 2.38. Przetestowano go z Ubuntu 24.04.1 pod WSL. Z pełnego kodu źródłowego można użyć rdzenia w odpowiednim systemie docelowym z C++20- zdolnych do budowy samego GCC. Użyj pierwszego polecenia tylko dla własnego budynku. Z odpowiednią biblioteką, drugie polecenie jest wystarczające.</p>
+<p>Z <code>python Online/Serververwaltung.py</code> Otwórz zarządzanie serwerem lokalnym Python i Tk. Wybierz tryb, Arena i AI na podstawie ich nazw. <strong>Start</strong> Po pierwsze, tylko wiąże się z twoim własnym PC. Za LAN- Nosisz lokalne zapałki IPv4 karty sieciowej. Tylko przekazać zaproszenie prywatnie. Z listy graczy można wyciszyć lub odłączyć pojedyncze miejsce. Zmiany są ważne do końca tego połączenia. Trwałe umiar, ochrona haseł i klasyfikacja sezonowa są ustawiane za pośrednictwem linii poleceń.</p>
+<p>Opcjonalne serwery działają z Python 3.11 lub później, program linii poleceń OpenSSL i odpowiedni rodzimy x64- Na rogu gry. Programy serwerowe nie otwierają okien gier. Włączone Windows jest nazywany rdzeniem <code>Online/EPostServer.dll</code>, poniżej Linux <code>Online/libepostserver.so</code>. Symulacja używa tego samego kodu bojowego i modowego co gra. W Linux Biblioteka wymagana w opakowaniu x86-64 i glibc 2.38. Przetestowano go z Ubuntu 24.04.1 dnia WSL. Z pełnego kodu źródłowego można użyć rdzenia w odpowiednim systemie docelowym z C++20 Zdolne do pracy z  GCC Zbudujcie się. Użyj pierwszego polecenia tylko dla własnego budynku. Z odpowiednią biblioteką, drugie polecenie jest wystarczające.</p>
 <pre><code class="language-powershell">python Online/Serverbau.py
 python Online/Server.py --minimum 2 --wartezeit 12 --bereit
 </code></pre>
 <p>Włączone Linux otrzymuje brzmienie  Python- Polecenie często <code>python3</code>. Pierwszy start jest dostępny lokalnie. Program generuje tymczasowy certyfikat i pisze prywatne zaproszenie w <code>Einladung.txt</code>. Nie nadpisuje istniejącego zaproszenia i usuwa plik, gdy jest regularnie rzucany. Przekazywać ten plik tylko uczestnik i usuwać dowolny kopia zostawiony po odtwarzanie. Świadectwo jest ważne przez siedem dni. Uruchom nowy pokój do dłuższego użytku.</p>
-<p>Dla grupy w sieci LAN, na przykład, można wybrać określony adres IP przypisany do tego serwera. Użyj własnego IPv4 oraz plik z chronionym lokalnie hasłem.</p>
+<p>Dla grupy LAN Na przykład, możesz użyć konkretnego serwera przypisanego do tego serwera IP Wybór. Użyj własnego IPv4 oraz plik z chronionym lokalnie hasłem.</p>
 <pre><code class="language-powershell">python Online/Server.py --bind 192.168.10.25 --lan --passwort Raum.txt --modus 2 --arena 7 --teams BAB --gruppen 121 --tribuene
 </code></pre>
 <table>
@@ -448,7 +448,7 @@ python Online/Server.py --minimum 2 --wartezeit 12 --bereit
 </tr>
 <tr>
 <td><code>--teams</code>, <code>--gruppen</code></td>
-<td>dane dotyczące P2 do P4 lub z <code>--acht</code> dla P1 do P8. A, B lub minus dla zespołu i 0 do 3 dla grupy. 0 nie oznacza grupy.</td>
+<td>Informacje dotyczące  P2 do P4 lub <code>--acht</code> zamiast P1 do P8. A, B lub minus dla zespołu i 0 do 3 dla grupy. 0 nie oznacza grupy.</td>
 </tr>
 <tr>
 <td><code>--lan</code>, <code>--verzeichnis</code></td>
@@ -468,7 +468,7 @@ python Online/Server.py --minimum 2 --wartezeit 12 --bereit
 </tr>
 <tr>
 <td><code>--rangliste</code>, <code>--saison</code></td>
-<td>Ścieżka do pliku punktowego i opcjonalna nazwa sezonu od aż do 20 Litery, liczby, minus lub podkreślenie.</td>
+<td>Ścieżka do pliku punktowego i opcjonalna nazwa sezonu od aż do 20 ASCII- Listy, liczby, minus lub podkreślenie.</td>
 </tr>
 <tr>
 <td><code>--acht</code></td>
@@ -492,7 +492,7 @@ python Online/Server.py --minimum 2 --wartezeit 12 --bereit
 </tr>
 </tbody>
 </table>
-<p>W klasycznym trybie dedykowanego serwera, AI P1 przejmuje kontrolę. Goście komputerów używać P2 do P4. Serwer rozpoczyna się po osiągnięciu warunków, przejmuje skoordynowaną arenę, jeśli zostanie wyraźnie wybrany i otwiera plan zmiany ponownie po zakończeniu. Firma Puchar wykorzystuje automatyczny plan turnieju. Serwer nie posiada lokalnej tablicy profilu ani interfejsu gracza. Nie ma przepisu na zmianę gospodarza.</p>
+<p>W klasycznym trybie dedykowanego serwera, AI przejmuje P1. Użyj komputerów gości P2 do P4. Serwer rozpoczyna się po osiągnięciu warunków, przejmuje skoordynowaną arenę, jeśli zostanie wyraźnie wybrany i otwiera plan zmiany ponownie po zakończeniu. Firma Puchar wykorzystuje automatyczny plan turnieju. Serwer nie posiada lokalnej tablicy profilu ani interfejsu gracza. Nie ma przepisu na zmianę gospodarza.</p>
 <p>Z <code>python Online/Servertest.py</code> sprawdź tryby, katalog, TLS, Ochrona haseł i ponowne połączenie. Włączone Windows Możesz również dodać <code>--spiel .\EPostChaos.exe</code> określić, aby podłączyć klienta gry do dedykowanego serwera.</p>
 <h3>Turniej i sezon jako operator</h3>
 <p>Przykładem lokalnego testu z ośmioma - drzewem turniejowym, gotowością i własnym sezonem jest</p>
@@ -502,11 +502,11 @@ python Online/Server.py --minimum 2 --wartezeit 12 --bereit
 <p>Dla walki zespołowej z ośmiu aktywnych komputerów i oddzielnych stoisk, można uruchomić ten serwer. Czeka na wszystkie osiem potwierdzeń z <strong>A</strong> dnia <strong>F5 → D → V</strong>.</p>
 <pre><code class="language-powershell">python Online/Server.py --acht --modus 2 --minimum 8 --bereit --teams ABABABAB --zuschauer 24 --tribuene
 </code></pre>
-<p>Dla uśredniania można utworzyć plik lokalny i z <code>--moderation Moderation.txt</code> Podaj nazwę. Linie jak <code>mute 192.168.10.17</code> Powstrzymuje wysyłanie głosu. <code>ban 192.168.10.19</code> oddziela wszystkie związki wskazanego IPv4 zablokować nową rejestrację. Komentarze zaczynają się od <code>#</code>. Serwer odczytuje zmiany co dwie sekundy. Usuń regułę z pliku, aby ją usunąć. W przypadku nieprawidłowych zmian obowiązują nadal ostatnie obowiązujące zasady. Często Relay lub wspólny dostęp do Internetu może mieć kilka osób tego samego IP.</p>
+<p>Dla uśredniania można utworzyć plik lokalny i z <code>--moderation Moderation.txt</code> Podaj nazwę. Linie jak <code>mute 192.168.10.17</code> Powstrzymuje wysyłanie głosu. <code>ban 192.168.10.19</code> oddziela wszystkie związki wskazanego IPv4 zablokować nową rejestrację. Komentarze zaczynają się od <code>#</code>. Serwer odczytuje zmiany co dwie sekundy. Usuń regułę z pliku, aby ją usunąć. W przypadku nieprawidłowych zmian obowiązują nadal ostatnie obowiązujące zasady. Często Relay lub wspólny dostęp do Internetu może być taki sam dla kilku osób IP Mam.</p>
 <p>Serwer ranking wymaga praw zapisu dla wybranego lokalnego katalogu danych. Na pierwszym początku, umieszcza losowy klucz obok pliku z zakończeniem <code>.key</code> a. następujące &amp;quot; technologie &amp;quot; : Chronić dane i klucze od dostępu osób trzecich i zabezpieczyć je razem. Użyj pliku rankingowego tylko z pojedynczą instancją uruchomioną. Jeśli dane są zmienione lub zmienia się zły klucz, serwer przestaje działać. W tym przypadku, przywróć oba pliki z tego samego zaufanego kopii zapasowej. Nowy sezon zaczyna się od innej nazwy <code>--saison</code>. Jeśli nie podano nazwy, serwer używa roku i miesiąca przy starcie.</p>
 <p>Hasła, pliki dostępu, zaproszenia do gracza, rankingi i klucze należą do własnego katalogu danych poza kodem źródłowym i pakietami gier. Plik oceny zawiera nazwy profilu i pochodzące z rozpoznawania gier. Wcześniejszy, niepodważalny stojak bezpieczeństwa może być ponownie zainstalowany przez operatora. Ochrona integralności nie uniemożliwia takich resetów.</p>
 <h2>Opcjonalnie Relay Dla grup prywatnych</h2>
-<p>W <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Online/Relay.py">Mediation</a> jest oddzielnie uruchomiony Python- Program. Potrzebuje Python 3.11 lub nowsze TLS 1.3 Żadnych dodatkowych paczek. Nie ma centralnej służby. Członek grupy działa dla <strong>Pokój</strong> Serwer z poprawną TLS- Certyfikat i klucz prywatny. Host PC i pensjonariuszy PC łączą się z nim stamtąd. Połączenie gry z odciskiem palca hosta jest utrzymywane w tunelu.</p>
+<p>W <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Online/Relay.py">Mediation</a> jest oddzielnie uruchomiony Python- Program. Potrzebuje Python 3.11 lub nowsze TLS 1.3 Żadnych dodatkowych paczek. Nie ma centralnej służby. Członek grupy działa dla <strong>Pokój</strong> Serwer z poprawną TLS- Certyfikat i klucz prywatny. Gospodarz..PC A komputery gości łączą się z tym. Połączenie gry z odciskiem palca hosta jest utrzymywane w tunelu.</p>
 <ol>
 <li>
 <p>Utwórz nowe wejścia na serwerze w katalogu chronionym i uruchom usługę. Adres łączny musi pasować do serwera. Dopuszczalne głębi TCP w porcie <code>47933</code> Tylko dla twojej grupy. Bez <code>--bind</code> Posłuchaj programu wyłącznie lokalnie.</p>
@@ -523,7 +523,7 @@ python Online/Relay.py dienst Raum fullchain.pem privkey.pem --bind 0.0.0.0
 </code></pre>
 </li>
 <li>
-<p>Na każdym pensjonacie musi być TCP- Port <code>47931</code> Lokalnie za darmo. Uruchom most gościnny, niech biegnie i dołączyć do gry <strong>F5 → Strg + V → Enter</strong> w sprawie Relay- Zaproszenie.</p>
+<p>I każdego gościaPC musi być  TCP- Port <code>47931</code> Lokalnie za darmo. Uruchom most gościnny, niech biegnie i dołączyć do gry <strong>F5 → Strg + V → Enter</strong> w sprawie Relay- Zaproszenie.</p>
 <pre><code class="language-powershell">python Online/Relay.py gast relay.example.org Gast.txt
 </code></pre>
 </li>
@@ -531,7 +531,7 @@ python Online/Relay.py dienst Raum fullchain.pem privkey.pem --bind 0.0.0.0
 <p>Po rundzie skończysz mosty i usługi z <strong>Strg + C</strong>. Utrzymuj pliki dostępu poza kodem źródłowym, folderami w chmurze i wydawaj pakiety. Uruchom nową usługę dla nowej grupy z nowymi plikami dostępu. Jeśli plik jest uszkodzony, usługa natychmiast się zakończy.</p>
 </li>
 </ol>
-<p>Przełączanie par do maksimum 31 Powiązania gości z gospodarzem domaga się lokalnej gry. Operator widzi adresy sieci, czas i wolumen danych. W gospodarzu, wszyscy goście pośrednicy pojawiają się pod tym samym adresem lokalnym. Blokada IP może zatem rozdzielić wszystkich przez ten most. Wyszukiwarka nie jest przekazywana.</p>
-<p>Do lokalnych testów na komputerze deweloperskim z OpenSSL oraz Python jest <code>python Online/Relaytest.py</code>. Z <code>--spiel .\EPostChaos.exe</code> Ponadto, zintegrowane procesy gry przebiegają przez most. Używane są tylko adresy typu &amp;quot; loopback &amp;quot;.</p>
+<p>Przełączanie par do maksimum 31 Powiązania gości z gospodarzem domaga się lokalnej gry. Operator widzi adresy sieci, czas i wolumen danych. W gospodarzu, wszyscy goście pośrednicy pojawiają się pod tym samym adresem lokalnym. Jeden IP- Zamek może więc rozdzielić wszystkich za tym mostem. W LAN- Nie przekierowuję.</p>
+<p>Do lokalnych testów na rozwój -PC z OpenSSL oraz Python jest <code>python Online/Relaytest.py</code>. Z <code>--spiel .\EPostChaos.exe</code> Ponadto, zintegrowane procesy gry przebiegają przez most. Używane są tylko adresy typu &amp;quot; loopback &amp;quot;.</p>
 </article>
 <a href="../../developer.html?lang=pl-PL#d4">← Poradnik programisty</a></main></body></html>

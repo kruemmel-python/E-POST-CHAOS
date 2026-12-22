@@ -8,7 +8,7 @@
 <main class="reference"><small>日本語 · 機械翻訳 · <a href="../KRVN-docs-Verzeichnis.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · ・ルームディレクトリ</h1>
 <h2>業務手順</h2>
 <p>仲介人がアクセス可能なニーズ DNS 適格な名前 TLS-認証 標準的な港で 47935 と TCP 制御リンクおよび任意のため UDP 直接パスの場合 Relay 使用される。 クライアントは、アプリケーション設定から仲介のアドレスを必要とします。 プレイヤーは固定アドレスを必要としません。 検索には、選択した仲介者と同じアプリケーション識別子のパブリックスペースが含まれているものとします。 独立した複数の仲介者は、別々のリストを保持します。</p>
-<p>ポート 0 トリスが Broker まで 32 凍結 TCP- と UDP-ポートペア。 ポートが固定されると、バインディングエラーが報告されます。 天井は、次のレベルにとどまる。 256 ルーム, 32 ホストを含む部屋あたりの参加者 128 ソースアドレスごとの接続; 1.024 総合化合物。 ソースアドレスごとに、8ディレクトリの検索が許可されます。 パスワード認証は、それぞれ2つの平行ワーカーを使用します。 600.000 PBKDF2の反復。 までの流れ 16 さらなる検査では最大4秒間待ちます。</p>
+<p>ポート 0 トリスが Broker まで 32 凍結 TCP- と UDP-ポートペア。 ポートが固定されると、バインディングエラーが報告されます。 天井は、次のレベルにとどまる。 256 ルーム, 32 ホストを含む部屋あたりの参加者 128 ソースアドレスごとの接続; 1.024 総合化合物。 ソースアドレスごとに、8ディレクトリの検索が許可されます。 パスワード認証は、それぞれ2つの平行ワーカーを使用します。 600.000 PBKDF2-Iterations。 までの流れ 16 さらなる検査では最大4秒間待ちます。</p>
 <h2>C++インターフェイス</h2>
 <ol>
 <li>前の呼び出しの前にホストにセットアップ <code>create</code> に へ へ へ UTF-8 お名前(漢字) <code>title</code> まで 64 バイト。 空の名は、古いプライベート招待状モードを使用します。 その他フィールド <code>region</code>, <code>rating</code> のり 0 に へ へ へ 10.000, <code>game</code> のり 0 に へ へ へ 9.999 検体識別と <code>spectate</code>. <code>listed</code> デフォルトではオフです。 <code>limit</code> ホストを含むアクティブなプレーヤーや観客をカウントします。</li>
@@ -18,10 +18,10 @@
 <li>ホストは、現在のモードとプレイグラウンドの可用性を経由して報告します <code>update(game,spectatorOnly)</code>. 座席とアクセスルールの実際の割り当ては、強制的に残っています。 リストは、次の呼び出しで更新されます。</li>
 <li>ホストのみが受け取る <code>migrationKey()</code>. 認証された成功者に暗号化されたこの秘密値を渡すだけです。 ホストが分離されると、後継者は 90 秒単位 <code>reclaimCode</code> とりあえず <code>reclaimKey</code> 作成時に同じコードを返します。 とりあえず Broker 同一のアプリケーションのみを受け付けます。 新規セッションでは、新しいアクセスデータが届きます。 新規ホストを再度参加して認証する必要があります。 アプリケーションの転送は、ゲームの状態を転送し、元の可視性とパスワードルールをリセットします。 ブローカーは、限られた成功者のメモリの再起動または過負荷を解除して、買収を防ぐことができます。</li>
 </ol>
-<p>C-ABIは、以前のすべての操作番号を保持します。 追加呼び出しは、 <code>api/krvn.h</code> 定義される。 老人男性 Broker 新規フィールドやディレクトリ検索をサポートしていません。</p>
+<p>の C-ABI 以前の操作番号をすべて保存してください。 追加呼び出しは、 <code>api/krvn.h</code> 定義される。 老人男性 Broker 新規フィールドやディレクトリ検索をサポートしていません。</p>
 <h2>パスの選択と境界</h2>
-<p>相互の同意と適切なネットワーク環境で、ゲームは直接作成しようとする UDP-接続。 とりあえず Broker 認証を受けた者を交換する UDP- ポケットは候補者を見ました。 自動モードは要求に応じて続きます UDP-Relay とりあえず TCP- 通貨。 完全ではありません <a href="https://www.rfc-editor.org/rfc/rfc8445.html">ICE導入</a>, 、TURNの両立性および外的な無し STUN-サービス。</p>
-<p>診断ツールの回答には、あなた自身の答え UDP- ポートのシンプル <a href="https://www.rfc-editor.org/rfc/rfc8489.html">STUN ビンディングリクエスト</a> XOR-MAPPED-ADDRESS の属性なし IPv4 とりあえず IPv6. 制限は合計です 32 秒単位の診断要求。 これらの答えはゲームパスを決定しません。</p>
+<p>相互の同意と適切なネットワーク環境で、ゲームは直接作成しようとする UDP-接続。 とりあえず Broker 認証を受けた者を交換する UDP- ポケットは候補者を見ました。 自動モードは要求に応じて続きます UDP-Relay とりあえず TCP- 通貨。 完全ではありません <a href="https://www.rfc-editor.org/rfc/rfc8445.html">ICE-導入事例</a>, なし TURN 互換性と外部なし STUN-サービス。</p>
+<p>診断ツールの回答には、あなた自身の答え UDP- ポートのシンプル <a href="https://www.rfc-editor.org/rfc/rfc8489.html">STUN ビンディングリクエスト</a> 属性なし XOR-MAPPED-ADDRESS のり IPv4 とりあえず IPv6. 制限は合計です 32 秒単位の診断要求。 これらの答えはゲームパスを決定しません。</p>
 <p>確認が届かない場合や、長時間のラジオが届かない場合は、 UDP-再び割り当てをクリアします。 仲介者は、以前のアドレスを置き換える前に、新しいソースポートで新しいアドレスの認証確認が必要です。 直接接続が更新されたコンバースアドレスを受け取ります。 強制的な場合 Relay 候補者は隠されています。 流れ TCP- コントロールリンクは維持されなければなりません。 インターネットアクセスの完全変更は、セッションのセットアップを再び必要とすることができます。</p>
 <h2>現地試験</h2>
 <p>フォルダ内のC++チェック KRVN 検索パスとビルドされたファイル内のツールチェーンを使って <code>bin</code> にほんご Windows:</p>
@@ -29,6 +29,6 @@
 python tests/directory.py bin
 go test -count=1 ./udp ./transport
 </code></pre>
-<p>オンリー Linux <code>g++ -std=c++20 -Wall -Wextra -Werror -DKRVN_DYNAMIC tests/directory.cpp -ldl -o bin/directory</code> とりあえず <code>python3 tests/directory.py bin</code> 利用する。 試験は実際のテストを開始します Broker 仮の証明書を使って。 公衆WAN接続は確認できません。</p>
+<p>オンリー Linux <code>g++ -std=c++20 -Wall -Wextra -Werror -DKRVN_DYNAMIC tests/directory.cpp -ldl -o bin/directory</code> とりあえず <code>python3 tests/directory.py bin</code> 利用する。 試験は実際のテストを開始します Broker 仮の証明書を使って。 公衆に確認しない WAN コンタクト</p>
 </article>
 <a href="../../developer.html?lang=ja-JP#d4">← 開発者ガイド</a></main></body></html>

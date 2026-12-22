@@ -12,17 +12,17 @@
 <li>W biegu na autostradzie były 514 Egzaminy się udały. Wcześniej zauważalna stacja głosowa została poprawiona. Klient gry używa rzeczywistego numeru siedzenia ponownie dla aktywnych klasycznych miejsc.</li>
 <li>Podczas pierwszej kontroli wznowienia, zastępczy gospodarz zgłosił złe miejsce. Po korekcji oba powtórzenia próby zakończyły się pomyślnie.</li>
 <li>W całości KR- cyrkulacja, cztery i osiem miejsc były zajęte przez ich własnych procesów gry. Ostatni goście przejęli miejsce SI w obecnej grze. Host stracił bez regularnego logowania - wyłączonego sygnału TCP- połączenia. W czterech pokojach, połączenie zostało wykonane w Tick 147 Oddziel i kontynuuj Tick 203 Potwierdzam. W pokoju ośmiu odpowiednie kleszcze zostały włączone 145 oraz 198. Inni goście wrócili na swoje oryginalne miejsca. AI przejęła poprzednią przestrzeń gospodarza.</li>
-<li>Zastępca gospodarza pracuje z ostatnią otrzymaną pozycją bojową. Klasyczna symulacja wykorzystuje zaokrąglone pozycje. Cząstki oddziaływania, sekwencje losowe i historia powtarzania się lokalnego mogą się różnić po odzyskaniu. Wymagany jest dostępny, wcześniej przygotowany dobrowolnie komputer zastępczy.</li>
-<li>Kontrola dźwięku wykorzystuje sygnały testowe i urządzenia wirtualne. Wpływ betonowych słuchawek i akustyki pomieszczenia pozostaje otwarty. Wszystkie cztery osobiste szczeliny WAV były przechowywane i odtwarzane lokalnie. Sprawdziliśmy również zamknięcie i uszkodzony plik.</li>
+<li>Zastępca gospodarza pracuje z ostatnią otrzymaną pozycją bojową. Klasyczna symulacja wykorzystuje zaokrąglone pozycje. Cząstki oddziaływania, sekwencje losowe i historia powtarzania się lokalnego mogą się różnić po odzyskaniu. Osiągalny, wcześniej przygotowany dobrowolnie zamiennik -PC jest konieczne.</li>
+<li>Kontrola dźwięku wykorzystuje sygnały testowe i urządzenia wirtualne. Wpływ betonowych słuchawek i akustyki pomieszczenia pozostaje otwarty. Wszystkie cztery osobiste WAV- Sloty były przechowywane lokalnie i odtwarzane. Sprawdziliśmy również zamknięcie i uszkodzony plik.</li>
 <li>EPC8-9-Archiv.log Dokumenty migracji 19 Sceny z 1.0.0 oraz 29 Sceny z 1.1.0. Updatecheck.log Sprawdź porównanie wersji na podstawie lokalnych odpowiedzi. Nie było prośby o aktualizację online i nie było testu na cztery godziny.</li>
 </ul>
 <p>W <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/Ergebnisse120">Seria pomiarów</a> zawierają anonimowe tabele. Nazwy plików z rozszerzeniem. log odnoszą się do lokalnych dzienników kontrolnych.</p>
 <h2>Opóźnienie</h2>
-<p>Dla każdego profilu 120 Kompletny TLS- Odpowiedzi bez i 120 z obciążeniem głosowym. Pliki CSV zawierają również wartości dla ścieżki wejściowej. Obciążenie głosowe 1 wskazuje włączoną transmisję głosową. RTT81 jest profilem testowym 80 MS z Jitterem.</p>
+<p>Dla każdego profilu 120 Kompletny TLS- Odpowiedzi bez i 120 z obciążeniem głosowym. W CSV- Pliki zawierają również wartości ścieżki wejściowej. Obciążenie głosowe 1 wskazuje włączoną transmisję głosową. RTT81 jest profilem testowym 80 MS z Jitterem.</p>
 <table>
 <thead>
 <tr>
-<th>RTT, ms</th>
+<th>RTT, s</th>
 <th>Obciążenie głosowe</th>
 <th>N</th>
 <th>Stan P50, s</th>
@@ -136,7 +136,7 @@
 </tbody>
 </table>
 <h3>Dodatkowe pomiary w przypadku  150 ms RTT</h3>
-<p>W pierwszym pomiarze, kilka kompilatorów przebiegało równolegle. Pod obciążeniem głosowym P95 at 226,205 ms oraz P99 at 296,4541 Pani. Dodatkowy pomiar z tymi samymi ustawieniami po uruchomieniu własnego kompilatora jest w RTT150-Zusatz.csv udokumentowane. Nie było żadnego obciążenia językowego P95 at 157,7878 ms i z obciążeniem głosowym 154,0094 Pani. Wszystkie 240 Otrzymano dodatkowe odpowiedzi. Maksymalny status kolejki był na 555 Byte. Nie pominięto żadnych pakietów językowych. Konkretna przyczyna pierwszego odejścia nie jest potwierdzona tym powtórzeniem.</p>
+<p>W pierwszym pomiarze, kilka kompilatorów przebiegało równolegle. Pod obciążeniem głosowym P95 at 226,205 ms oraz P99 at 296,4541 Pani. Dodatkowy pomiar z tymi samymi ustawieniami po uruchomieniu własnego kompilatora jest w RTT150-Zusatz.csv udokumentowane. Nie było żadnego obciążenia językowego P95 at 157,7878 ms i z obciążeniem głosowym 154,0094 Pani. Wszystkie 240 Otrzymano dodatkowe odpowiedzi. Maksymalny status kolejki był na 555 Bytes. Nie pominięto żadnych pakietów językowych. Konkretna przyczyna pierwszego odejścia nie jest potwierdzona tym powtórzeniem.</p>
 <h2>serwery gier ; oraz Relay</h2>
 <ul>
 <li>WindowsServer.log oraz LinuxServer.log zawierać rodzime testy na Windows i Ubuntu pod WSL. Server.log Interplay dedykowanego Windows serwery z KR- Graj klienta. Relay.log oraz RelayParallel.log zbadać prywatną mediację.</li>

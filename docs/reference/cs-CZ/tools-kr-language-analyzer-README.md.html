@@ -16,7 +16,7 @@ python -m pip install --only-binary=:all: -r tools/kr-language-analyzer/requirem
 python tools/kr-language-analyzer/test_analyzer.py ../kr-analyzer-compiler
 python tools/kr-language-analyzer/analyzer.py --compiler ../kr-analyzer-compiler --json ../kr-report.json --check
 </code></pre>
-<p>Bez <code>--check</code> Nástroj aktualizuje označenou část README a SVG. S <code>--build KR_BUILD</code> Zkoumá také místní zdroje JSON. Vybudovat výstupy a generované online pokyny zůstávají vyloučeny z akcií. Zapnout GitHub Každý běh vytvoří stahování <code>kr-language-report</code>. Pouze na hlavní může samostatnou práci aktualizovat dva soubory dokumentace.</p>
+<p>Bez <code>--check</code> nástroj aktualizuje označenou část README a že SVG. S <code>--build KR_BUILD</code> Zkoumá také místní zdroje JSON. Vybudovat výstupy a generované online pokyny zůstávají vyloučeny z akcií. Zapnout GitHub Každý běh vytvoří stahování <code>kr-language-report</code>. Pouze na hlavní může samostatnou práci aktualizovat dva soubory dokumentace.</p>
 <h2>Mezní hodnoty a reprodukovatelnost</h2>
 <ul>
 <li>Základem jsou nezměněné skvrny v Git indexu. Nové místní změny se provádějí po <code>git add</code> zohledněno. Seznam formátů zdrojů a přiřazení hlaviček je v <code>classify</code> a <code>EXT</code>. Údaje, média, konfigurace a dokumentace nejsou zahrnuty ve zdrojovém kódu. Statistiky zahrnují také vývojové nástroje a testy.</li>

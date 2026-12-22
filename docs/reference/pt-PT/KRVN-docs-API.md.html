@@ -6,17 +6,59 @@
 <nav><a href="../../developer.html?lang=pt-PT#d4">← Guia de desenvolvimento</a><a href="../../index.html?lang=pt-PT">Manual do jogo</a></nav>
 <select id="lang" aria-label="Idioma"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" selected>Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
 <main class="reference"><small>Português (Portugal) · Tradução automática · <a href="../KRVN-docs-API.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · Integração em um segundo projeto</h1>
-<p>Copiar api/krvn.h e api/krvn.hpp para o diretório de inclusão do seu KR projecto. Utilização #include &quot;krvn.hpp&quot; na C++20 secção de a main.kr. Ligado Linux antes de incluir o cabeçalho KRVN_DYNAMIC devem ser definidas, ou libkrvn.so devem estar ligados. Local KRVN.dll ou libkrvn.so ao lado do executável. Ligado examples/main.kr.in você pode encontrar um exemplo completo. Nem o cliente nem o Broker Importações SDL ou código de jogo.</p>
+<p>Copiar api/krvn.h e api/krvn.hpp para o diretório de inclusão do seu KR projecto. Utilização <code>#include &quot;krvn.hpp&quot;</code> de C++20 secção de a main.kr. Ligado Linux antes de incluir o cabeçalho KRVN_DYNAMIC devem ser definidas, ou libkrvn.so devem estar ligados. Local KRVN.dll ou libkrvn.so ao lado do executável. Ligado examples/main.kr.in você pode encontrar um exemplo completo. Nem o cliente nem o Broker Importações SDL ou código de jogo.</p>
 <h2>Ciclo de vida</h2>
-<p>Um proprietário por cada Context, Não há cópias. Antes de iniciar ca, limite e ajuste de modo. criar recebe o endereço de corretor com TCP-porta, identificador da aplicação, identidade da máquina, Relay- Política e uma senha opcional. Em caso de READY O convite está disponível. Primeiro, chame o assistente e o identificador da aplicação, a impressão digital e Broker Confirmado. Chamar só depois da confirmação. Chamada bem-sucedida significa ordem aceita. Apenas CONNECTED dá ao par para I/O Livre. O wrapper aceita o par ao recuperar este evento. Verifique a contraparte com um protocolo interno autenticado antes de enviar conteúdo privado.</p>
-<p>A sondagem não fornece NENHUMA, READY, CONNECTED, CLOSED, ERROR_EVENT, escutado ou parado. as estatísticas fornecem o caminho e a medição inicial do tempo de transporte em milissegundos. Esta não é uma medida de latência contínua. Após um erro de conexão, descarte o fluxo. Chama uma paragem antes de uma nova sessão. Parar e sair são repetiveis. Uma nova tentativa requer uma prova válida de acesso. DNS, TLS E as tomadas estão a funcionar Go- Trabalhadores. O destruidor descarta o cabo. Os trabalhadores terminam assincronicamente após a cessação.</p>
+<p>Um proprietário por cada Context, Não há cópias. Antes de começar <code>ca</code>, <code>limit</code> e <code>mode</code> deve ser configurado. <code>create</code> recebe o endereço do corretor com TCP-porta, identificador da aplicação, identidade da máquina, Relay- Política e uma senha opcional. Em caso de <code>READY</code> é <code>invite</code> Disponível. O primeiro convidado <code>parse</code> chamada e o identificador da aplicação, impressão digital e Broker Confirmado. Apenas após confirmação <code>join</code> A ligar. Chamada bem-sucedida significa ordem aceita. Primeiro <code>CONNECTED</code> Dar ao par para I/O Livre. O wrapper aceita o par ao recuperar este evento. Verifique a contraparte com um protocolo interno autenticado antes de enviar conteúdo privado.</p>
+<p><code>poll</code> Entrega <code>NONE</code>, <code>READY</code>, <code>CONNECTED</code>, <code>CLOSED</code>, <code>ERROR_EVENT</code>, <code>LISTED</code> ou <code>STOPPED</code>. <code>stats</code> Fornece caminho e tempo de transporte inicial em milissegundos. Esta não é uma medida de latência contínua. Após um erro de conexão, descarte o fluxo. Antes de uma nova reunião <code>stop</code> A ligar. <code>stop</code> e <code>leave</code> são repetiveis. Uma nova tentativa requer uma prova válida de acesso. DNS, TLS E as tomadas estão a funcionar Go- Trabalhadores. O destruidor descarta o cabo. Os trabalhadores terminam assincronicamente após a cessação.</p>
 <h2>C-ABI</h2>
-<p>krvn_v1 aceita um ponteiro para krvn_request de acordo com api/krvn.h. A chamada nativa usada uint64_t para o punho monotonamente premiado, quatro uint32_t para operação, par, comprimento e capacidade, e o ponteiro para o buffer de chamada. NOVA escreve o cabo. Livres o levarão. Máximo 32 Contextos por biblioteca, até 31 Opostos por quarto. Não restam pontos após a chamada para o cliente. A API requer memória válida que seja exclusivamente acessível durante a chamada.</p>
-<p>O CREADO espera oito zero-terminados UTF-8- campos em ordem Broker, App, Pin, Relay-Bit, senha, arquivo CA, modo, limite de participante. A AJIR está à espera de um convite, Relay-Bit, senha, arquivo CA e modo. Relay-bit é 0 ou 1 como sinal. PARSE pega um campo e responde com Broker, Pin, App, Alias e Relay- Um pouco. INVITE retorna um convite com zero término. POLL e STATS usam o tipo, o ID de pares, o caminho, a categoria de erro e milissegundos. Os números são texto decimal. Tampões de comando não superior a 8192 Byte. As despesas anulam a entrada. ACCEPT ou OPEN ativa o fluxo bidirecional do par. Fechar ou cancelar isso. IDs de pares só podem ser usados dentro de sua sessão.</p>
-<p>LEIA e ESCREVA trabalhar com quaisquer bytes e permitir acessos parciais. Retorno positivo para o número de bytes transferidos ou classificados; 0 em vez de WOULD_BLOCK, −1 para EOF ou par ausente, −2 para argumentos inválidos, −3 para limites de capacidade, −4 para uma condição errada e −5 para um canal não suportado. Repetir chamadas temporariamente bloqueadas no próximo tique. O aplicativo estabelece seu próprio prazo total. TCP Os dadosgramas não estão disponíveis. UDP ENVIAR e RECEBER no máximo 1024 bytes de aplicação. Um buffer de recepção que é muito pequeno descarta o datagram.</p>
-<p>Os buffers ABI por par por direcção até 16 Streamblocks à 32 KiB mais mais ativo I/O e até 12 Datagramas. A fila de eventos deve 128 Locais por contexto. O excesso de fluxo termina o contexto afetado. Configuração de conexão e acessos de arquivos para os próprios arquivos CA são executados fora do loop do jogo. O envelope C++ só verifica a DLL no diretório de aplicativos e sistemas.</p>
+<p>krvn_v1 aceita um ponteiro para krvn_request de acordo com api/krvn.h. A chamada nativa usada uint64_t para o punho monotonamente premiado, quatro uint32_t para operação, par, comprimento e capacidade, e o ponteiro para o buffer de chamada. <code>NEW</code> escreve a maçaneta. <code>FREE</code> liberta o cabo. Máximo 32 Contextos por biblioteca, até 31 pares por quarto. Não restam pontos após a chamada para o cliente. A API requer memória válida que seja exclusivamente acessível durante a chamada.</p>
+<p><code>CREATE</code> Espera oito zero-terminado UTF-8- campos em ordem Broker, App, Pin, Relay-bit, senha, CA- Arquivo, modo, limite de participante. <code>JOIN</code> aguarda convite, Relay-bit, senha, CA- Arquivo e modo. Relay-bit é 0 ou 1 como sinal. <code>PARSE</code> Toma um campo e responde com Broker, Pin, App, Alias e Relay- Um pouco. <code>INVITE</code> retorna um convite com zero término. <code>POLL</code> e <code>STATS</code> Usar o tipo, par..ID, caminho, categoria de erro e milissegundos. Os números são cadeias decimais. Tamanho máximo do buffer de controlo 8192 bytes. O resultado substitui a entrada. <code>ACCEPT</code> ou <code>OPEN</code> ativa o fluxo bidirecional do par. <code>CLOSE</code> ou <code>DISCONNECT</code> Separa isto. IDs de pares só podem ser usados dentro de sua sessão.</p>
+<p><code>READ</code> e <code>WRITE</code> apoiar transferências parciais. <code>WRITE</code> filas no máximo 32768 bytes por chamada. Um valor de retorno positivo indica o número de bytes lidos ou em fila. Envie apenas os bytes restantes na próxima chamada.</p>
+<table>
+<thead>
+<tr>
+<th>Valor de retorno</th>
+<th>Constante</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>KRVN_AGAIN</code></td>
+<td>Bloqueado temporariamente</td>
+</tr>
+<tr>
+<td>−1</td>
+<td><code>KRVN_EOF</code></td>
+<td>Ligação fechada ou desconhecida</td>
+</tr>
+<tr>
+<td>−2</td>
+<td><code>KRVN_INVALID</code></td>
+<td>Argumentos inválidos</td>
+</tr>
+<tr>
+<td>−3</td>
+<td><code>KRVN_LIMIT</code></td>
+<td>Limite de capacidade atingido</td>
+</tr>
+<tr>
+<td>−4</td>
+<td><code>KRVN_STATE</code></td>
+<td>Estado inválido</td>
+</tr>
+<tr>
+<td>−5</td>
+<td><code>KRVN_UNSUPPORTED</code></td>
+<td>Canal não suportado</td>
+</tr>
+</tbody>
+</table>
+<p>Repetir chamadas temporariamente bloqueadas no próximo tique. O aplicativo estabelece seu próprio prazo total. TCP Os dadosgramas não estão disponíveis. UDP <code>SEND</code> e <code>RECEIVE</code> Utilizar não mais do que 1024 bytes de aplicação. Se um datagram exceder o buffer de recepção não vazio <code>RECEIVE</code> descarta- o e devolve- o <code>KRVN_LIMIT</code>.</p>
+<p>A ABI buffers por par por direcção até 16 Streamblocks à 32 KiB mais mais ativo I/O e até 12 Datagramas. A fila de eventos deve 128 Locais por contexto. O excesso de fluxo termina o contexto afetado. Configuração de conexão e acesso de arquivos próprios CA- Os ficheiros são executados fora do circuito do jogo. O envelope C++ verifica o DLL apenas no diretório de aplicação e sistema.</p>
 <h2>Adições à versão 2.0</h2>
-<p>Todas as chamadas são feitas através do mesmo ITB. É sim <a href="KRVN-docs-Verzeichnis.md.html">Lista de listas</a> Explicar o processo e os limites. As entradas são cadeias de caracteres terminadas por bytes nulos.</p>
+<p>Todas as chamadas são feitas através da mesma ABI. É sim <a href="KRVN-docs-Verzeichnis.md.html">Lista de listas</a> Explicar o processo e os limites. As entradas são cadeias de caracteres terminadas por bytes nulos.</p>
 <table>
 <thead>
 <tr>
@@ -28,37 +70,37 @@
 <tbody>
 <tr>
 <td>19</td>
-<td>META</td>
-<td>Título, região, número de modo, força do jogo, público, espectador permitido, anfitrião. Preparar antes de criar.</td>
+<td><code>META</code></td>
+<td>Título, região, número de modo, força do jogo, público, espectador permitido, anfitrião. Preceder <code>CREATE</code> Põe-te.</td>
 </tr>
 <tr>
 <td>20</td>
-<td>BROWSE</td>
-<td>Broker, App, campo reservado, arquivo CA, força do alvo, número de jogo ou −1. Resultado no evento 6 (LISTED).</td>
+<td><code>BROWSE</code></td>
+<td>Broker, App, campo reservado, CA- Arquivo, força do alvo, número do jogo ou −1. Resultado no evento 6 (<code>LISTED</code>).</td>
 </tr>
 <tr>
 <td>21</td>
-<td>ROOM</td>
+<td><code>ROOM</code></td>
 <td>Índice desligado 0 no campo dos pares. Fornece código, título, região, número de modo, força, participante, limite, senha necessária, Relay Só espectadores, espectadores, só espectadores.</td>
 </tr>
 <tr>
 <td>22</td>
-<td>SHORT</td>
-<td>Broker, App, Pin ou campo vazio, Código, Relay-Bit, senha, ficheiro CA, modo de transporte.</td>
+<td><code>SHORT</code></td>
+<td>Broker, App, Pin ou campo vazio, Código, Relay-bit, senha, CA- Arquivo, modo de transporte.</td>
 </tr>
 <tr>
 <td>23</td>
-<td>SUCCESSOR</td>
+<td><code>SUCCESSOR</code></td>
 <td>Entrega ao anfitrião a chave confidencial para o sucessor.</td>
 </tr>
 <tr>
 <td>24</td>
-<td>RECLAIM</td>
-<td>Código espacial, chave do sucessor. Ajustado entre o META e o CREATE.</td>
+<td><code>RECLAIM</code></td>
+<td>Código espacial, chave do sucessor. Entre <code>META</code> e <code>CREATE</code> Põe-te.</td>
 </tr>
 <tr>
 <td>25</td>
-<td>UPDATE</td>
+<td><code>UPDATE</code></td>
 <td>Número do modo no campo de pares e um campo para o rótulo ‘apenas visualizador’.</td>
 </tr>
 </tbody>

@@ -16,7 +16,7 @@ python -m pip install --only-binary=:all: -r tools/kr-language-analyzer/requirem
 python tools/kr-language-analyzer/test_analyzer.py ../kr-analyzer-compiler
 python tools/kr-language-analyzer/analyzer.py --compiler ../kr-analyzer-compiler --json ../kr-report.json --check
 </code></pre>
-<p>Без <code>--check</code> Инструмент обновляет отмеченный раздел README и SVG. С <code>--build KR_BUILD</code> Также рассматриваются местные источники в JSON. Выводы и генерируемые онлайн-инструкции остаются исключенными из акций. Над GitHub Каждый запуск создает загрузку <code>kr-language-report</code>. Только на основной можно отдельно обновить два файла документации.</p>
+<p>Без <code>--check</code> Инструмент обновляет отмеченный раздел README и это SVG. С <code>--build KR_BUILD</code> Также рассматриваются местные источники в JSON. Выводы и генерируемые онлайн-инструкции остаются исключенными из акций. Над GitHub Каждый запуск создает загрузку <code>kr-language-report</code>. Только на основной можно отдельно обновить два файла документации.</p>
 <h2>Пределы и воспроизводимость</h2>
 <ul>
 <li>Основой являются неизмененные капли в индексе Git. Местные изменения вносятся после <code>git add</code> Учитывается. Список форматов исходных кодов и заголовок заданий находится в <code>classify</code> и <code>EXT</code>. Данные, носители, конфигурация и документация не включены в исходный код. Статистика также включает инструменты разработки и тесты.</li>

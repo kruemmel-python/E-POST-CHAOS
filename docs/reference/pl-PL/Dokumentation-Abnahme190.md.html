@@ -6,9 +6,9 @@
 <nav><a href="../../developer.html?lang=pl-PL#d4">← Poradnik programisty</a><a href="../../index.html?lang=pl-PL">Instrukcja gry</a></nav>
 <select id="lang" aria-label="Język"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" selected>Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
 <main class="reference"><small>Polski · Tłumaczenie maszynowe · <a href="../Dokumentation-Abnahme190.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.9.0 oraz KRVN 1.0 · Lokalny raport z testów</h1>
-<p>Windows x64, Ryzen 5 5600H, Ubuntu x64 WSL na tym samym komputerze. Punktem wyjścia było 1.8.0 w katalogu roboczym z bazą Git 6e63853. Oddzielny Linux- Serwer gier nie zmienia się z poprzedniego pakietu. W KRVN-Broker są nowymi budynkami.</p>
+<p>Windows x64, Ryzen 5 5600H, Ubuntu x64 dnia WSL na tym samym komputerze. Punktem wyjścia było 1.8.0 w katalogu roboczym z bazą Git 6e63853. Oddzielny Linux- Serwer gier nie zmienia się z poprzedniego pakietu. W KRVN-Broker są nowymi budynkami.</p>
 <p>Pięciominutowe obciążenie zastępuje oryginał dłuższy na żądanie ekspresowe L01- Uciekaj. Uznano, że przerwa w pierwszym ciągłym biegu nie została zakończona. W końcowym teście, poszczególne polecenia zostały wykonane. Połączenie połączone jest dołączane jako skrypt powtarzający i nie zostało ponownie w pełni wykonane. Nieobjęte czas trwania i niemające zastosowania nasiona znajdują się w JSON zero.</p>
-<p>Każda ścieżka była dodatkowo 100 Lokalne 32- Byte - żądanie - pary odpowiedzi są mierzone. RTT p50/p95 w nas były bezpośrednie UDP 2042/2169 oraz UDP-Relay 2025/2333. TCP p95 był w 529 µs. Mediana 0 było poniżej użytecznej rozdzielczości czasu. Pomiary obejmują zastosowanie i nie są opóźnieniem WAN. Dane pomiarowe na jitterze, podstawowych wartościach Goodput, powtórzeniach i kolejkach znajdują się w folderze detekcji. Nie ma porównania SDL- Seria frametime. Do stosowania w leczeniu L01 razem zamiast oddzielnie na ścieżkę.</p>
+<p>Każda ścieżka była dodatkowo 100 Lokalne 32- Byte - żądanie - pary odpowiedzi są mierzone. RTT p50/p95 w nas były bezpośrednie UDP 2042/2169 oraz UDP-Relay 2025/2333. TCP p95 był w 529 µs. Mediana 0 było poniżej użytecznej rozdzielczości czasu. Pomiary obejmują zastosowanie i nie są WAN- Latencje. Dane pomiarowe na jitterze, podstawowych wartościach Goodput, powtórzeniach i kolejkach znajdują się w folderze detekcji. Nie ma porównania SDL- Seria frametime. CPU A sklepy były dla L01 razem zamiast oddzielnie na ścieżkę.</p>
 <p>Otwarte granice funkcjonalne to preferencje statyczne zamiast bieżącej oceny kosztów z histerezą, brak udowodnionej przejrzystej zmiany w obecnym strumieniu oraz niezależna ocena bezpieczeństwa własnego UDP Protokół. Po anulowaniu, konieczne jest nowe, przymocowane połączenie gry. Badanie wałka jest przeprowadzane w wewnętrznym kanale odtwarzania. Nie można stosować tylko do celów przystąpienia. Operacja jest w podręcznikach ze strony 699 oraz <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/krvn_adapter/README.md">Przewodnik po przestrzeniach internetowych</a> Opisany.</p>
 <table>
 <thead>
@@ -36,13 +36,13 @@
 <td>P01</td>
 <td>PASS</td>
 <td>Kod, zaproszenia, ograniczenia i okres ważności</td>
-<td>Rust- test, Go- Testy protokołowe i każdy 32 Kontekst ABI w ramach Windows oraz Linux. Nieprawidłowe kody operacji są odrzucane po korekcie.</td>
+<td>Rust- test, Go- Testy protokołowe i każdy 32 ABI Kontekst pod Windows oraz Linux. Nieprawidłowe kody operacji są odrzucane po korekcie.</td>
 </tr>
 <tr>
 <td>P02</td>
 <td>PASS</td>
 <td>Przystąpienie, hasła, zdolność przewozowa i izolacja</td>
-<td>Dwa pokoje, symultaniczne prośby, nieważna CA i odchylona szpilka, 32 i odrzucenie 33. Uczestnik.</td>
+<td>Dwa pokoje, jednoczesne wnioski, nieważny CA i inny szpilka, 32 i odrzucenie 33. Uczestnik.</td>
 </tr>
 <tr>
 <td>T01</td>
@@ -66,7 +66,7 @@
 <td>D01</td>
 <td>PASS</td>
 <td>Brak bezpośrednich pakietów lub kandydatów na tylko Relay</td>
-<td>Host, gość, oba, mieszane lobby i dołączyć do testu transportowego. Sprawdzanie gry wybrane dekodowane lobby i wiadomości gier oraz dezaktywowane ogłoszenie LAN. Brak zewnętrznego nagrania WAN.</td>
+<td>Host, gość, oba, mieszane lobby i dołączyć do testu transportowego. Sprawdzanie gry wybrane dekodowane lobby i wiadomości gry i dezaktywowane LAN- Ogłoszenie. Brak zewnętrznych WAN- Odpowiednia.</td>
 </tr>
 <tr>
 <td>G01</td>
@@ -78,25 +78,25 @@
 <td>G02</td>
 <td>PASS</td>
 <td>Regresja i zakończenie</td>
-<td>Host i dołączyć przerwać, ponownie uruchomić, LAN, EPOST14, były TLS-Relay, testy jednego gracza i serwer dedykowany sprawdzone lokalnie.</td>
+<td>Host i dołączyć anulowanie, ponownie uruchomić, LAN, EPOST14, były TLS-Relay, testy jednego gracza i serwer dedykowany sprawdzone lokalnie.</td>
 </tr>
 <tr>
 <td>G03</td>
 <td>PASS</td>
 <td>Dane językowe z wolnym gościem</td>
-<td>410 ms Guest break i dodatkowy ruch gry. KRB odrzucono 16 opóźnione ramy w badaniu mieszanym, oraz 128 w TCP- Test. Syntetyczne dane, nie test słuchu.</td>
+<td>410 ms Guest break i dodatkowy ruch gry. KRB wyrzucić 16 opóźnione ramy w badaniu mieszanym, oraz 128 w TCP- Test. Syntetyczne dane, nie test słuchu.</td>
 </tr>
 <tr>
 <td>L01</td>
 <td>PASS</td>
 <td>100 Cykle i pięć minut, jak określono</td>
-<td>300,001 s z czterema gośćmi, 28 Pomiary 219 - Uchwyty. Szczyt RS 21.786.624 Byte. Koniec bez pokoi, biletów i aktywnych połączeń. Uruchom przed ostatnią korektą przepływu poniżej kwot. Krótkie testy i wykrywacz wyścigowy zdali później.</td>
+<td>300,001 s z czterema gośćmi, 28 Pomiary 219 - Uchwyty. Szczyt -RSS 21.786.624 Bytes. Koniec bez pokoi, biletów i aktywnych połączeń. Uruchom przed ostatnią korektą przepływu poniżej kwot. Krótkie testy i wykrywacz wyścigowy zdali później.</td>
 </tr>
 <tr>
 <td>L02</td>
 <td>BLOCKED</td>
-<td>Wznawiaj, zmieniaj, wygasaj i wznawiaj</td>
-<td>Broker- Ponowne uruchomienie, wygaśnięcie, anulowanie, ponowne - łączenie i wymiana danych sprawdzane lokalnie. Zmiana fizycznej WLAN i NAT- Zmiana na polu.</td>
+<td>ponowne uruchomienie, WLAN Zmiana, okres ważności i ponowne wykonanie</td>
+<td>Broker- Ponowne uruchomienie, wygaśnięcie, anulowanie, ponowne - łączenie i wymiana danych sprawdzane lokalnie. Fizyczny WLAN- zmian i NAT- Zmiana na polu.</td>
 </tr>
 <tr>
 <td>W01</td>
@@ -110,6 +110,6 @@
 <p>Ostateczna budowa rozszerza poprzednie 974 Egzaminy do siedmiu udanych kontroli, w tym dwóch obrazów gry. W KR- Zbudować i świeży montaż każdy przechodzący 981 Testy. Testy sieci przeprowadzono przed ostateczną korektą UI.</p>
 <p>Skarbiec w starej siedzibie firmy płaci za 00:00 do 05:59 zegar 50 Dodatek na nocną zmianę. Ab 06:00 Zegar nazywa się oknem czasu. Druga wypłata bezpośrednio po pierwszym jest wykluczona. Żółte działanie odpowiada na Enter, blok numerEnter i kliknij myszką. W egzemplarzu testowym, dla wszystkich 100 Stacje sprawdzały, czy ma miejsce informacja zwrotna lub zmiana obszaru. Referat jest w całości 20 Dostępne są warianty językowe.</p>
 <h2>Instrukcje dotyczące gry 1.9.0</h2>
-<p>Wszystkie 20 Warianty językowe dostępne są w wersji PDF i tekstowej. Na PDF 704 boki, 4.765 wewnętrzne powiązania oraz 7.563 Segmenty tekstu są sprawdzane. Nowe rozdziały na stronie 699 do 704. Starsze obrazy były ponownie używane do niezmienionych playareas. Nowe i zmienione poglądy zostały zaczerpnięte z 1.9.0- Buduj.</p>
+<p>Wszystkie 20 Warianty językowe są jak PDF i wersja tekstowa. Je PDF są  704 boki, 4.765 wewnętrzne powiązania oraz 7.563 Segmenty tekstu są sprawdzane. Nowe rozdziały na stronie 699 do 704. Starsze obrazy były ponownie używane do niezmienionych playareas. Nowe i zmienione poglądy zostały zaczerpnięte z 1.9.0- Buduj.</p>
 </article>
 <a href="../../developer.html?lang=pl-PL#d4">← Poradnik programisty</a></main></body></html>

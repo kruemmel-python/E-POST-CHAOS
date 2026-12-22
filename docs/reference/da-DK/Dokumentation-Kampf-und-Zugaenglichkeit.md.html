@@ -6,7 +6,7 @@
 <nav><a href="../../developer.html?lang=da-DK#d4">← Udviklerhåndbog</a><a href="../../index.html?lang=da-DK">Spilvejledning</a></nav>
 <select id="lang" aria-label="Sprog"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" selected>Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
 <main class="reference"><small>Dansk · Maskinoversættelse · <a href="../Dokumentation-Kampf-und-Zugaenglichkeit.md.html" lang="de">Deutsch</a></small><article><h1>Bekæmpelse og tilgængelighed · lokal version 1.6.0</h1>
-<p>Udgangspunktet var KR- Kilde 4feb1c08 med tolv tutorial stationer. Det tilknyttede udviklerarkiv havde SHA -256 a25f80e8d1a41511798427984bad2e984df0297599732c8762a9340bc28f96cb. Alle kørsler anvendes separat mapper på H og testprofiler. Den offentlige udgave forbliver uændret.</p>
+<p>Udgangspunktet var KR- kildeniveau 4feb1c08 med tolv tutorial stationer. Det tilknyttede udviklerarkiv havde SHA-256 a25f80e8d1a41511798427984bad2e984df0297599732c8762a9340bc28f96cb. Alle kørsler anvendes separat mapper på H og testprofiler. Den offentlige udgave forbliver uændret.</p>
 <h2>Matchende i kernen af spillet</h2>
 <p>De uændrede data for Auftrag/Pruefstand er blevet behandlet med pruefen.py og tilvalg --umfang reference --altstand på kildekopien, fokus køre på de ændrede kilder og --umfang Sammenligning kontrolleret. Hver udgave modtog sin egen mappe. For eksempel er det for post - test i projektstammen, det er tilstrækkeligt</p>
 <pre><code class="language-powershell">$cc = &quot;$env:KR_HOME/toolchain/bin/g++.exe&quot;
@@ -99,7 +99,7 @@ python Auftrag/Pruefstand/pruefen.py . --compiler $cc --umfang vergleich --ausga
 <td>Afslut 0, tre gæster, tilskuere, sprog, ekstra vært, fire og otte sæder, 24 tilskuere, deltage i kørende spil og TCP- Annullér</td>
 </tr>
 <tr>
-<td>Online/Serverbau.py og Online/Servertest.py --kern med Windows- DLL og Linux-SO</td>
+<td>Online/Serverbau.py og Online/Servertest.py --kern med Windows-DLL og Linux-SO</td>
 <td>Identiske regler for spillet og tilbage - tælle</td>
 <td>Begge servere eksisterede, hver 100 modes og arenaer 1.163 Netværksbilleder, korrektion til 12 Alle otte varianter. TLS med 8 + 24 Forbindelser</td>
 </tr>

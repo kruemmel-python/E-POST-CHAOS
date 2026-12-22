@@ -12,19 +12,19 @@
 <ul>
 <li><a href="https://github.com/kruemmel-python/KR-Compiler-IDE">KR Compiler IDE</a> のり Windows. バージョンについて 1.6.0 と、このことは、 Windows- パッケージ 4.3.2 ご使用にあたって</li>
 <li>完全なツールチェーンと JDK, 、貨物、 C++20-コンパイラと SDL3. ビルドスクリプトはサブフォルダを待っています <code>dist</code>, <code>runtime</code> とりあえず <code>toolchain</code> でん KR-installationディレクトリ。</li>
-<li>のために <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/TLS.ps1">TLS.ps1</a> に へ へ へ MSYS2-MinGW64-GCCと OpenSSL 3.6 静的ライブラリ。 標準パスはC:/msys64/mingw64, 、と過度にであることができる <code>-OpenSSL</code>. ポータブルDLLは含まれています OpenSSL オンラインゲームのみで必要です。 IDEが開始する前に、 PowerShell スクリプト Bauen.ps1 実行します。</li>
+<li>のために <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/TLS.ps1">TLS.ps1</a> に へ へ へ MSYS2-MinGW64-GCC とりあえず OpenSSL 3.6 静的ライブラリ。 標準パスはC:/msys64/mingw64, 、と過度にであることができる <code>-OpenSSL</code>. ポータブル DLL メンテナンス OpenSSL オンラインゲームのみで必要です。 前のページへ IDE 一度スタート PowerShell スクリプト Bauen.ps1 実行します。</li>
 <li>とりあえず Windows-インパクトとSegoe UIの書き込み。 マニュアルの制作のために、追加のコンソラ, Python 3, ReportLab と PYPDF.</li>
 </ul>
-<p>キャラクター、アリーナ、音楽、エフェクトはプログラムコードで作成されます。 コメントは、純粋な画面テキストです。 自分の録音、音楽、チャットを使用するか SDL. ローカル音声認識プロセスの入力を任意に処理します。 Python 研究室でのPDF作成・自動評価の必要がございます。</p>
+<p>キャラクター、アリーナ、音楽、エフェクトはプログラムコードで作成されます。 コメントは、純粋な画面テキストです。 自分の録音、音楽、チャットを使用するか SDL. ローカル音声認識プロセスの入力を任意に処理します。 Python 誰が PDF-実験室で必要な創造と自動化された評価。</p>
 <h2>Windows- 建物</h2>
-<h3>IDEで</h3>
-<p>プロジェクトフォルダを で開く <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/EPostChaos.krproject">EPostChaos.krprojectの特長</a>. エントリーポイントは、次の点とします。 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/main.kr">main.kr</a>. おすすめ <strong>Windows x64</strong> ビルドを開始します。 生成された EXE と <code>SDL3.dll</code> 続いて配置されます <code>KR_BUILD</code>.</p>
+<h3>で に の IDE</h3>
+<p>プロジェクトフォルダを で開く <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/EPostChaos.krproject">EPostChaos.krprojectの特長</a>. エントリーポイントは、次の点とします。 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/main.kr">main.kr</a>. おすすめ <strong>Windows x64</strong> ビルドを開始します。 生成された EXE とりあえず <code>SDL3.dll</code> 続いて配置されます <code>KR_BUILD</code>.</p>
 <h3>とりあえず PowerShell</h3>
 <p>プロジェクトのトランクでコマンドを実行します。 パスをパスに適応させる KR-インストール。 ビルド前に実行しているゲームインスタンスを閉じます。</p>
 <pre><code class="language-powershell">$KR = 'C:\Tools\KR-Compiler-Windows-x64-v4.3.2'
 .\Bauen.ps1 -KR $KR -Test
 </code></pre>
-<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Bauen.ps1">Bauen.ps1</a> コールする KR-コンパイラとリード <code>-Test</code> プレイテスト。 パラメータ <code>-KR</code> スクリプトのローカルデフォルトパスを上書きします。 再生可能なバージョンはフォルダ内で作成されます <code>EPostChaos-1.6.0</code>. スクリプトは、EXE とランタイムファイルをプロジェクトルートにコピーします。</p>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Bauen.ps1">Bauen.ps1</a> コールする KR-コンパイラとリード <code>-Test</code> プレイテスト。 パラメータ <code>-KR</code> スクリプトのローカルデフォルトパスを上書きします。 再生可能なバージョンはフォルダ内で作成されます <code>EPostChaos-1.6.0</code>. スクリプトはコピーします EXE 実行時にもプロジェクトマスターにファイルも表示されます。</p>
 <table>
 <thead>
 <tr>
@@ -59,7 +59,7 @@
 </tr>
 <tr>
 <td><code>libiconv-Lizenz.txt</code></td>
-<td>GNU の libiconv 免許証</td>
+<td>ライセンス GNU ライビコンフ</td>
 </tr>
 <tr>
 <td><code>EPostTLS.dll</code></td>
@@ -200,9 +200,9 @@ try {
 </table>
 <h3>シミュレーションとネットワーク</h3>
 <p>ゲームは計算されます 60 秒単位のシミュレーションステップ。 とりあえず Rust 機能 <code>launch_speed</code> でん <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/main.kr">main.kr</a> ストレス、攻撃力、体重から反動を計算します。 速い繰り返しの場合、スナップショットの8秒まではメモリに残ります。 スタジオは、ローカルで店舗を運営し、自家でゲームを運営する 54.000 最大の画像データセット 30 分岐時間 30 秒あたりの画像。 ローカルでリロードとビデオエクスポートを実行します。</p>
-<p>ホストはゲームの世界をシミュレートします。 送信先の入力を送受信し、スナップショットを受信します。 コンテンツ 1.6.0 使用されるプロトコル 14 オーバーオーバー TCP-ポート <code>47931</code>. ホストは同じ接続を介して他のPCに音声を転送します。 すべてのチャネルは上にあります TLS 1.3 個室とSHA-の新入自署名証明書付き256-ピンイン。 ホストは空間アイデンティティを提供します。 セッションは、プレーンテキストモードを持たない。</p>
+<p>ホストはゲームの世界をシミュレートします。 送信先の入力を送受信し、スナップショットを受信します。 コンテンツ 1.6.0 使用されるプロトコル 14 オーバーオーバー TCP-ポート <code>47931</code>. ホストは同じ接続を介して他のPCに音声を転送します。 すべてのチャネルは上にあります TLS 1.3 個室1室につき、自家署名証明書を新たに使用 SHA-256-ピンイン。 ホストは空間アイデンティティを提供します。 セッションは、プレーンテキストモードを持たない。</p>
 <h3>語学処理</h3>
-<p>SDL3 モノシグナルの比較を検知 16 kHz ブロック内 20 エムス μ-Law コーディングは、周りを要求します 128 kbit/s オーディオデータ。 ローカルボイス活性化は、アカウントレベル、バックグラウンドノイズ、定期的な情報にかかります。 ヘッダーは、以下を構成するものとします。 120 言葉の始まりを含むMS。 自動システム橋は、最大から 360 エムス 言語データは、繰り返しやプロファイルファイルの一部ではありません。</p>
+<p>SDL3 モノシグナルの比較を検知 16 kHz ブロック内 20 エムス μ-Law コーディングは送信機ごとに必要 PC および受取人のラウンド 128 kbit/s オーディオデータ。 ローカルボイス活性化は、アカウントレベル、バックグラウンドノイズ、定期的な情報にかかります。 ヘッダーは、以下を構成するものとします。 120 言葉の始まりを含むMS。 自動システム橋は、最大から 360 エムス 言語データは、繰り返しやプロファイルファイルの一部ではありません。</p>
 <h2>コントロールセンター 1.5.1</h2>
 <p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kontrollzentrum.hpp">kontrollzentrum.hpp</a> コマンド、インターフェイス、ログ、および前のスコアに戻る。 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kollegen.hpp">kollegen.hpp</a> 工事、休憩、連絡を計画します。 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/abteilungen.hpp">abteilungen.hpp</a> 駅を引く。 試験 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/control151.cpp">control151.cpp の</a> とりあえず <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/organismen150.cpp">organismen150.cpp の</a> ゲームインターフェイスを確認し、ネイティブサービスで元の状態に戻ります。</p>
 <h2>TATARUS でん 1.5.1</h2>
@@ -246,7 +246,7 @@ try {
 </tr>
 <tr>
 <td><code>Firma.txt</code></td>
-<td>統計、地図、注文、オフィス、才能、テレビの季節</td>
+<td>統計、地図、注文、オフィス、才能および TV 季節限定</td>
 </tr>
 <tr>
 <td><code>KI-Training.txt</code></td>
@@ -280,7 +280,7 @@ try {
 <p>終了した <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Spielanleitung.pdf">ゲームマニュアル</a> プロジェクトのトランクです。 新規版では、まず最初にリードします KR- ビルドアウト。 同じように使う。 PowerShell- 目的のセッション Python-インストールした通訳者 ReportLab.</p>
 <pre><code class="language-powershell">.\Handbuch\Erstellen.ps1 -KR $KR -Python python
 </code></pre>
-<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/illustrate.cpp">illustrate.cpp</a> ゲームシーンとサンプルデータをレンダリング SDL3. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/manual.py">manual.py</a> 設定する 73 ナビゲーションやブックマークを含むページ。 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/Erstellen.ps1">Erstellen.ps1</a> PDFを下に配置 <code>output\pdf</code> プロジェクトのルートや既存のビルドとバージョンのフォルダにコピーします。</p>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/illustrate.cpp">illustrate.cpp</a> ゲームシーンとサンプルデータをレンダリング SDL3. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/manual.py">manual.py</a> 設定する 73 ナビゲーションやブックマークを含むページ。 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/Erstellen.ps1">Erstellen.ps1</a> 以下をレイアウトします。 PDF にほんご <code>output\pdf</code> プロジェクトのルートや既存のビルドとバージョンのフォルダにコピーします。</p>
 <h2>アクセダンステスト 0.9.0</h2>
 <p>全て すべて 56 主な目的;および 108 統計的なグループ目標を達成しました。 ローカルテストが含まれています 2.160 アクティブフレーム時間VSyncを含む最大 10,87 エムス 費用が2回分の完全距離で最大 18,48 エムス バランスバージョンは4時間連続で行かない。</p>
 <h3>Rita 結果発表 Torsten</h3>
@@ -312,9 +312,9 @@ try {
 <p>開発に使用する開始値も合計に含まれています。 別々のコントロールグループでは Rita 背後から簡単に標準ゲームで Torsten. バランスの取れたままの体験はいかがでしょうか。</p>
 <h3>フレームのクロック率;および Windows- パッケージ</h3>
 <p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/bildtakt.hpp">時間制御</a> アクティブVSyncと表示期間の待ち時間 12 に へ へ へ 18 入力クエリの前に ms を入力します。 シミュレーションと出力のために、少なくとも予約します。 9 エムス 最後の計算時間プラス 3 上記は、予約がすぐに増加し、徐々に減少します。 遅延出力後、制御はフェーズを修正します。 場合の 120 または 144 Hz は、追加の待ち時間が排除されます。 メインループの前の保護限界は残っています。 <a href="Labor-README.md.html">測定手順</a></p>
-<p>別の <a href="Labor-README.md.html">試験スイート</a> 繰り返しコマンド、キーの数字、6つの元のファイルとの完全一致を記述します。 現在のテスト図は <a href="Dokumentation-Abnahme153.md.html">受入試験報告書</a>. ポータブルテストのプロセスは検索パスのみで確認します Windows-システムフォルダ。 SDL3 供給される必要性 libiconv-2.dll. ライブラリは、 KR-Toolchain とインストールされたバイト単位で同意します <a href="https://packages.msys2.org/package/mingw-w64-x86_64-libiconv">MSYS2 GNU の libiconv のパッケージ</a> 1.19-1 合意。</p>
+<p>別の <a href="Labor-README.md.html">試験スイート</a> 繰り返しコマンド、キーの数字、6つの元のファイルとの完全一致を記述します。 現在のテスト図は <a href="Dokumentation-Abnahme153.md.html">受入試験報告書</a>. ポータブルテストのプロセスは検索パスのみで確認します Windows-システムフォルダ。 SDL3 供給される必要性 libiconv-2.dll. ライブラリは、 KR-Toolchain とインストールされたバイト単位で同意します <a href="https://packages.msys2.org/package/mingw-w64-x86_64-libiconv">MSYS2 パッケージ GNU ライビコンフ</a> 1.19-1 合意。</p>
 <p>戦闘のステップはあります <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/simulation.hpp">simulation.hpp</a>, の接触の決断の <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kontakte.hpp">kontakte.hpp</a>, の印の <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/marken.hpp">marken.hpp</a> プロフィール管理 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/profil.hpp">profil.hpp</a>. とりあえず <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/tls.cpp">TLS-コネクション</a> 中古品 OpenSSL 3.6.3, 以下 TLS.ps1 静的で EPostTLS.dll はつまみです。 ソースレベルは、ローカルラウンドの外部サービスを使用しません。</p>
 <h2>背景</h2>
-<p>ゲームモード、トレーニングタスク、アリーナの建設、レトロスペクティブに提供されている提案として <a href="https://www.mariowiki.com/Super_Smash_Bros._Brawl">スーパーマリオウィキのゲームレビュー</a>. プログラミングコードで図とグラフィックを作成しました。 とりあえず <a href="Dokumentation-Studio130.md.html">検体検査</a> CC0 リリースで録画を再生します。</p>
+<p>ゲームモード、トレーニングタスク、アリーナの建設、レトロスペクティブに提供されている提案として <a href="https://www.mariowiki.com/Super_Smash_Bros._Brawl">スーパーマリオウィキのゲームレビュー</a>. プログラミングコードで図とグラフィックを作成しました。 とりあえず <a href="Dokumentation-Studio130.md.html">検体検査</a> 文書化した記録を再生する CC0-リリース。</p>
 </article>
 <a href="../../developer.html?lang=ja-JP#d4">← 開発者ガイド</a></main></body></html>

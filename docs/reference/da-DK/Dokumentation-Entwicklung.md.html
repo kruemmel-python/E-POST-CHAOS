@@ -12,10 +12,10 @@
 <ul>
 <li><a href="https://github.com/kruemmel-python/KR-Compiler-IDE">KR Compiler IDE</a> til Windows. Til version 1.6.0 Og det her kom frem Windows- Pakke 4.3.2 til brug.</li>
 <li>Den komplette værktøjskæde med JDK, Cargo, C++20- Kompiler og SDL3. Buildscript venter undermapper <code>dist</code>, <code>runtime</code> og <code>toolchain</code> er KR- installationsmappe.</li>
-<li>til <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/TLS.ps1">TLS.ps1</a> til MSYS2-MinGW64- GCC med OpenSSL 3.6 og statiske biblioteker. Standardsti er C : /msys64/mingw64, med en bredde på ikke over 20 mm <code>-OpenSSL</code>. Den bærbare DLL indeholder OpenSSL Det er kun nødvendigt for online spil. Før IDE starter en gang PowerShell Script Bauen.ps1 henrette.</li>
+<li>til <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/TLS.ps1">TLS.ps1</a> til MSYS2-MinGW64-GCC med OpenSSL 3.6 og statiske biblioteker. Standardsti er C : /msys64/mingw64, med en bredde på ikke over 20 mm <code>-OpenSSL</code>. Den bærbare DLL Med indhold af OpenSSL Det er kun nødvendigt for online spil. Før IDE- Start denne gang PowerShell Script Bauen.ps1 henrette.</li>
 <li>Den Windows- Skriver &amp;quot; Impact &amp;quot; og Segoe UI. Til fremstilling af manualen, derudover Consolas, Python 3, ReportLab og PYPDF.</li>
 </ul>
-<p>Tegn, arenaer, musik og effekter er skabt i programkoden. Kommentarer er ren tekst på skærmen. Brug dine egne optagelser, musik og chat SDL. De valgfrie lokale talegenkendelser processer input. Python er nødvendige for PDF @-@ oprettelse og automatiseret evaluering i laboratoriet.</p>
+<p>Tegn, arenaer, musik og effekter er skabt i programkoden. Kommentarer er ren tekst på skærmen. Brug dine egne optagelser, musik og chat SDL. De valgfrie lokale talegenkendelser processer input. Python For dem, der PDF- Oprettelse og automatiseret evaluering påkrævet i laboratoriet.</p>
 <h2>Windows- Byg</h2>
 <h3>I IDE</h3>
 <p>Åbn projektmappen med <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/EPostChaos.krproject">EPostChaos. krproject</a>. Indgangsstedet er  <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/main.kr">main.kr</a>. Vælg <strong>Windows x64</strong> Og start bygningen. Den genererede EXE og <code>SDL3.dll</code> er efterfølgende anbragt i <code>KR_BUILD</code>.</p>
@@ -24,7 +24,7 @@
 <pre><code class="language-powershell">$KR = 'C:\Tools\KR-Compiler-Windows-x64-v4.3.2'
 .\Bauen.ps1 -KR $KR -Test
 </code></pre>
-<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Bauen.ps1">Bauen.ps1</a> EU @-@ Kommissionen KR- Kompiler og ledninger med <code>-Test</code> Spilleprøver. Parameteren <code>-KR</code> Overskriver scriptets lokale standardsti. Den spilbare version er oprettet i mappen <code>EPostChaos-1.6.0</code>. Scriptet kopierer også EXE - og runtime @-@ filerne til projektets rod.</p>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Bauen.ps1">Bauen.ps1</a> EU @-@ Kommissionen KR- Kompiler og ledninger med <code>-Test</code> Spilleprøver. Parameteren <code>-KR</code> Overskriver scriptets lokale standardsti. Den spilbare version er oprettet i mappen <code>EPostChaos-1.6.0</code>. Scriptet kopierer EXE og runtime filer også ind i projektlederen.</p>
 <table>
 <thead>
 <tr>
@@ -59,7 +59,7 @@
 </tr>
 <tr>
 <td><code>libiconv-Lizenz.txt</code></td>
-<td>Licens på GNU libiconv</td>
+<td>Licens til GNU libiconv</td>
 </tr>
 <tr>
 <td><code>EPostTLS.dll</code></td>
@@ -200,9 +200,9 @@ try {
 </table>
 <h3>Simulering og netværk</h3>
 <p>Spillet er beregnet 60 Simulering trin per sekund. Den Rust Funktion <code>launch_speed</code> er <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/main.kr">main.kr</a> beregner rekylen fra stress, angrebsstyrke og vægt. For hurtig gentagelse, er op til otte sekunders snapshots tilbage i hukommelsen. Separately, studio butikker i lokale og selv - hostede spil op til 54.000 Billeddatasæt for maksimum 30 minutter 30 Billeder per sekund. Genindlæsning og videoeksport foregår lokalt.</p>
-<p>Værten simulerer spilverdenen. Gæsterne sender input og modtager snapshots. Version 1.6.0 Anvendt protokol 14 Over TCP- Port <code>47931</code>. Værten sender stemmer til de andre pc &amp;apos; er via samme forbindelse. Alle kanaler er forbi TLS 1.3 med et nyt selv- underskrevet certifikat per værelse og SHA -256- Binder. Værten giver den rumlige identitet. Sessionen har ikke en almindelig teksttilstand.</p>
+<p>Værten simulerer spilverdenen. Gæsterne sender input og modtager snapshots. Version 1.6.0 Anvendt protokol 14 Over TCP- Port <code>47931</code>. Værten sender stemmer til de andre pc &amp;apos; er via samme forbindelse. Alle kanaler er forbi TLS 1.3 med et nyt selv- underskrevet certifikat pr. værelse og SHA-256- Binder. Værten giver den rumlige identitet. Sessionen har ikke en almindelig teksttilstand.</p>
 <h3>Sprogbehandling</h3>
-<p>SDL3 detekterer et mono @-@ signal bestående 16 kHz i blokke af  20 ms. μ @-@ lov kodning kræver omkring 128 kbit/s lyddata. Lokal stemmeaktivering tager højde for niveauer, baggrundsstøj og hyppighed. Overskriften skal omfatte op til  120 MS, herunder begyndelsen af sproget. De automatiske broer bryder op fra og med 360 ms. Sprogdata er ikke en del af gentagelser eller profilfiler.</p>
+<p>SDL3 detekterer et mono @-@ signal bestående 16 kHz i blokke af  20 ms. μ @-@ Law kodning kræver per sender PC og modtagere runde 128 kbit/s lyddata. Lokal stemmeaktivering tager højde for niveauer, baggrundsstøj og hyppighed. Overskriften skal omfatte op til  120 MS, herunder begyndelsen af sproget. De automatiske broer bryder op fra og med 360 ms. Sprogdata er ikke en del af gentagelser eller profilfiler.</p>
 <h2>Kontrolcenter i 1.5.1</h2>
 <p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kontrollzentrum.hpp">kontrollzentrum.hpp</a> indeholder kommandoer, interface, log og vende tilbage til den foregående score. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kollegen.hpp">kollegen.hpp</a> Planer virker, pauser og kontakter. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/abteilungen.hpp">abteilungen.hpp</a> træk stationerne. Prøvningerne <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/control151.cpp">control151. cpp</a> og <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Labor/organismen150.cpp">organismen150. cpp</a> Tjek spilgrænsefladen og vend tilbage til originalen i den indfødte tjeneste.</p>
 <h2>TATARUS er 1.5.1</h2>
@@ -246,7 +246,7 @@ try {
 </tr>
 <tr>
 <td><code>Firma.txt</code></td>
-<td>Statistik, kort, ordrer, kontor, talenter og tv @-@ sæson</td>
+<td>statistik, kort, ordrer, kontor, talenter og TV- Sæson</td>
 </tr>
 <tr>
 <td><code>KI-Training.txt</code></td>
@@ -280,7 +280,7 @@ try {
 <p>Den færdige <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Spielanleitung.pdf">Spilmanual</a> er i projektstammen. For en ny udgave, først lede KR- Byg ud. Så brug dem til det samme PowerShell- Session af den ønskede Python- Tolk med installeret ReportLab.</p>
 <pre><code class="language-powershell">.\Handbuch\Erstellen.ps1 -KR $KR -Python python
 </code></pre>
-<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/illustrate.cpp">illustrate.cpp</a> gør game scener og prøve data med SDL3. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/manual.py">manual.py</a> sætter 73 Sider, herunder navigation og bogmærker. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/Erstellen.ps1">Erstellen.ps1</a> Det sætter PDF under <code>output\pdf</code> og kopierer det til projektets rod samt de eksisterende bygge @-@ og versionsmapper.</p>
+<p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/illustrate.cpp">illustrate.cpp</a> gør game scener og prøve data med SDL3. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/manual.py">manual.py</a> sætter 73 Sider, herunder navigation og bogmærker. <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Handbuch/Erstellen.ps1">Erstellen.ps1</a> fastsætter  PDF om <code>output\pdf</code> og kopierer det til projektets rod samt de eksisterende bygge @-@ og versionsmapper.</p>
 <h2>Acceptprøvning 0.9.0</h2>
 <p>Alle 56 de vigtigste mål, og 108 Der blev opnået statistiske gruppemål. Den lokale test omfattede 2.160 aktive rammetider, herunder VSync med et maksimum på 10,87 ms. Den samlede afstand mellem to omkostninger nåede et maksimum 18,48 ms. Balanceversionen gik ikke igennem en fire @-@ timers kørsel.</p>
 <h3>Rita Resultat Torsten</h3>
@@ -312,9 +312,9 @@ try {
 <p>De samlede tal omfatter også de udgangsværdier, der anvendes til udvikling. I den separate kontrolgruppe var Rita I standard spillet nemt bag Torsten. Hvordan folk oplever balance forbliver åben.</p>
 <h3>rammekurrente og Windows- Pakke</h3>
 <p><a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/bildtakt.hpp">Tidsstyring</a> venter på aktiv VSync og vise perioder af 12 til 18 ms før inddata forespørgsel. For simulering og output forbeholder den sig som minimum  9 ms. Er den sidste computing tid plus 3 over dette, reserven straks stiger og falder gradvist. Efter en forsinket udgang, retter kontrollen fasen. I tilfælde af 120 eller 144 Hz, den ekstra ventetid er elimineret. Den tidligere beskyttelsesgrænse i hovedsløjfen er fortsat. <a href="Labor-README.md.html">Måleprocedure</a></p>
-<p>Den separate <a href="Labor-README.md.html">Test suite</a> beskriver gentagelseskommandoen, nøgletallene og den fuldstændige matchning med de seks originale filer. De nuværende testtal er i <a href="Dokumentation-Abnahme153.md.html">Acceptprøvningsrapport</a>. Processerne for den bærbare test se kun i søgestien Windows- System mappe. SDL3 Har brug for den leverede libiconv-2.dll. Biblioteket er fra KR- Værktøjskæde og er enig med den installerede <a href="https://packages.msys2.org/package/mingw-w64-x86_64-libiconv">MSYS2 Pakke til GNU libiconv</a> 1.19-1 Konsensus.</p>
+<p>Den separate <a href="Labor-README.md.html">Test suite</a> beskriver gentagelseskommandoen, nøgletallene og den fuldstændige matchning med de seks originale filer. De nuværende testtal er i <a href="Dokumentation-Abnahme153.md.html">Acceptprøvningsrapport</a>. Processerne for den bærbare test se kun i søgestien Windows- System mappe. SDL3 Har brug for den leverede libiconv-2.dll. Biblioteket er fra KR- Værktøjskæde og er enig med den installerede <a href="https://packages.msys2.org/package/mingw-w64-x86_64-libiconv">MSYS2 Pakning GNU libiconv</a> 1.19-1 Konsensus.</p>
 <p>Kampene er i <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/simulation.hpp">simulation.hpp</a>, kontaktopløsningen i <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/kontakte.hpp">kontakte.hpp</a>, markeringer i <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/marken.hpp">marken.hpp</a> og profilstyring i <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/profil.hpp">profil.hpp</a>. Den <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/tls.cpp">TLS- Forbindelse</a> Brugt OpenSSL 3.6.3, som skal være  TLS.ps1 statisk EPostTLS.dll er forbundet. Kildeniveauet bruger ikke eksterne tjenester til den lokale runde.</p>
 <h2>Baggrund</h2>
-<p>Som et forslag til spil modes, uddannelse opgaver, arena konstruktion og efterfølgende tjent <a href="https://www.mariowiki.com/Super_Smash_Bros._Brawl">Spil anmeldelse i Super Mario Wiki</a>. Tal og grafik er skabt i programkoden. Den <a href="Dokumentation-Studio130.md.html">Samplere</a> afspilles optagelser med dokumenteret CC0 @-@ udgivelse.</p>
+<p>Som et forslag til spil modes, uddannelse opgaver, arena konstruktion og efterfølgende tjent <a href="https://www.mariowiki.com/Super_Smash_Bros._Brawl">Spil anmeldelse i Super Mario Wiki</a>. Tal og grafik er skabt i programkoden. Den <a href="Dokumentation-Studio130.md.html">Samplere</a> Afspiller optagelser med dokumenteret CC0- Løsladt.</p>
 </article>
 <a href="../../developer.html?lang=da-DK#d4">← Udviklerhåndbog</a></main></body></html>

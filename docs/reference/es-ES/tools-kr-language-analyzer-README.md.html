@@ -16,7 +16,7 @@ python -m pip install --only-binary=:all: -r tools/kr-language-analyzer/requirem
 python tools/kr-language-analyzer/test_analyzer.py ../kr-analyzer-compiler
 python tools/kr-language-analyzer/analyzer.py --compiler ../kr-analyzer-compiler --json ../kr-report.json --check
 </code></pre>
-<p>Sin <code>--check</code> La herramienta actualiza la sección marcada de la README y el SVG. Con <code>--build KR_BUILD</code> También examina las fuentes generadas locales en JSON. Construir productos y las instrucciones generadas en línea siguen excluidas de las acciones. Encendida GitHub Cada ejecución crea la descarga <code>kr-language-report</code>. Sólo en la base puede un trabajo separado actualizar los dos archivos de documentación.</p>
+<p>Sin <code>--check</code> la herramienta actualiza la sección marcada de la README y eso SVG. Con <code>--build KR_BUILD</code> También examina las fuentes generadas locales en JSON. Construir productos y las instrucciones generadas en línea siguen excluidas de las acciones. Encendida GitHub Cada ejecución crea la descarga <code>kr-language-report</code>. Sólo en la base puede un trabajo separado actualizar los dos archivos de documentación.</p>
 <h2>Límites y reproducibilidad</h2>
 <ul>
 <li>La base es los bloques inalterados en el índice Git. Nuevos cambios locales se hacen después <code>git add</code> tomada en cuenta. La lista de formatos fuente y asignaciones de encabezados está en <code>classify</code> y <code>EXT</code>. Los datos, medios de comunicación, configuración y documentación no están incluidos en el código fuente. Las estadísticas también incluyen herramientas y pruebas de desarrollo.</li>

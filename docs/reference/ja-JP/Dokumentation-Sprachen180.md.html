@@ -7,7 +7,7 @@
 <select id="lang" aria-label="言語"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" selected>日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
 <main class="reference"><small>日本語 · 機械翻訳 · <a href="../Dokumentation-Sprachen180.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.8.0 · ・言語</h1>
 <h2>言語の変更</h2>
-<p>メインメニューで開く <strong>会社案内 → テクノロジーとセキュリティ → 言語</strong>. 矢印キーの変更、または言語選択をクリックします。 変更は直ちに申し込むものとします。 とりあえず F8 選択した言語のゲームガイドを開きます。 適切なPDFが見つからない場合、ゲームはドイツの説明を開きます。</p>
+<p>メインメニューで開く <strong>会社案内 → テクノロジーとセキュリティ → 言語</strong>. 矢印キーの変更、または言語選択をクリックします。 変更は直ちに申し込むものとします。 とりあえず F8 選択した言語のゲームガイドを開きます。 正しいものの欠如 PDF, ゲームのドイツ語の指示が開きます。</p>
 <p>スタート時にゲームが続く Windows- 表面言語。 以前の技術プロファイルは、ドイツや英語の以前の態度を引き継ぎます。 ゲームの新選択を技術プロファイルに保存します。 異なる参加者は、オンラインゲームで異なる言語を選ぶことができます。 チャット投稿、プロフィール名、コードはオリジナルに残っています。</p>
 <table>
 <thead>
@@ -82,13 +82,13 @@
 </tbody>
 </table>
 <h2>語学試験</h2>
-<p>Im KR Developer Control Center 営業部 <strong>F4</strong> ローカリゼーションスタジオ。 矢印キーで、ドイツテンプレートと比較するためのカタログを選択します。 <strong>F2</strong> ライブテストをオンにします。 眺めを離れ、把握 Strg トークン、ソーステキスト、出力を比較するテキストの上に。 <strong>F5</strong> 選択したゲーム言語をリロードし、 <strong>F6</strong> ローカルCSVファイルをエクスポートし、 <strong>F7</strong> 利用可能な文字を確認してください。 ゲームのテキストを利用できる領域に収まる必要があるという幅の警告が表示されます。</p>
+<p>Im KR Developer Control Center 営業部 <strong>F4</strong> ローカリゼーションスタジオ。 矢印キーで、ドイツテンプレートと比較するためのカタログを選択します。 <strong>F2</strong> ライブテストをオンにします。 眺めを離れ、把握 Strg トークン、ソーステキスト、出力を比較するテキストの上に。 <strong>F5</strong> 選択したゲーム言語をリロードし、 <strong>F6</strong> ローカルのエクスポート CSV-ファイルと <strong>F7</strong> 利用可能な文字を確認してください。 ゲームのテキストを利用できる領域に収まる必要があるという幅の警告が表示されます。</p>
 <h2>資料の保管</h2>
 <p>編集可能な翻訳は、 <code>Sprachen/&lt;Kennung&gt;.json</code>. 一つのキーは、そのスペースを含むドイツのソーステキストです。 とりあえず JSON- ファイルはまた、マニュアルとサーバーインターフェイスを提供します。 オンリー <code>Sprachen/Korrekturen</code> それぞれの言語バージョンに転送された編集翻訳です。</p>
 <p>変更によって作成された <code>python Lokalisierung/katalog.py</code> から まで JSON- ファイル UTF-8-あなた自身のためにカテロハ <a href="Lokalisierung-README.md.html">i18Token-エンジン</a>. コアはC++コアがゲームに含まれています。 テキスト表示では、翻訳モデルも、 API-キーが必要です。 インストールは追加で使用します <code>Sprachen/Setup.json</code>.</p>
 <p>ローカルの翻訳モデルと編集された用語を使用してゲームテキストを作成しました。 完全なネイティブ言語の低下はありません。 変更を行う場合は、単語ゲーム、短い単一単語、キー名、動的に構成されたメッセージをチェックしてください。 ドイツ語は参照版です。</p>
 <h2>マニュアルの構築</h2>
-<p>アフター KR- ビルド作成 <code>Handbuch/Erstellen.ps1 -Alle</code> すべての言語で写真や文書を撮影します。 個々の言語は、例えば、 <code>-Sprachen fr-FR,ja-JP</code> 選択。 そのためには、適宜 Windows- フォントがインストールされます。 実際のPDF構築のために Python, ReportLab と PYPDF が必要です。 ドイツの版はゲームで、さらに版は下にあります <code>Handbuch/&lt;Kennung&gt;</code>. 作成したら、再ビルドパッケージはこれらの文書を配布にコピーします。</p>
+<p>アフター KR- ビルド作成 <code>Handbuch/Erstellen.ps1 -Alle</code> すべての言語で写真や文書を撮影します。 個々の言語は、例えば、 <code>-Sprachen fr-FR,ja-JP</code> 選択。 そのためには、適宜 Windows- フォントがインストールされます。 実際のところ PDF- 建設は Python, ReportLab と PYPDF が必要です。 ドイツの版はゲームで、さらに版は下にあります <code>Handbuch/&lt;Kennung&gt;</code>. 作成したら、再ビルドパッケージはこれらの文書を配布にコピーします。</p>
 <p>マニュアルテキストに加えて、最初に <code>python Handbuch/manual.py --extract</code> それから新しい記入項目。 <code>Handbuch/segmente.json</code> 言語ファイルで。 ジェネレーターは、セグメントと欠落している文字を報告します。</p>
 </article>
 <a href="../../developer.html?lang=ja-JP#d4">← 開発者ガイド</a></main></body></html>

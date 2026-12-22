@@ -16,7 +16,7 @@ python -m pip install --only-binary=:all: -r tools/kr-language-analyzer/requirem
 python tools/kr-language-analyzer/test_analyzer.py ../kr-analyzer-compiler
 python tools/kr-language-analyzer/analyzer.py --compiler ../kr-analyzer-compiler --json ../kr-report.json --check
 </code></pre>
-<p>Без категорії <code>--check</code> Інструмент оновлює позначений розділ РЕДАМЕ та СВГ. З <code>--build KR_BUILD</code> Також досліджено локальні джерела, що створюються у JSON. Здійснити вихід і створити онлайн інструкції, що залишаються виключеними з акцій. Навігація GitHub Кожен запуск створює завантаження <code>kr-language-report</code>. Тільки на головному може бути окрема робота, оновлення двох документів.</p>
+<p>Без категорії <code>--check</code> інструмент оновлює позначений розділ README і SVG. З <code>--build KR_BUILD</code> Також досліджено локальні джерела, що створюються у JSON. Здійснити вихід і створити онлайн інструкції, що залишаються виключеними з акцій. Навігація GitHub Кожен запуск створює завантаження <code>kr-language-report</code>. Тільки на головному може бути окрема робота, оновлення двох документів.</p>
 <h2>Ліміти та репродуктивність</h2>
 <ul>
 <li>Основа — незмінні блохи в індексі Git. Нові локальні зміни вносяться після <code>git add</code> враховано. Перелік вихідних форматів та завдань заголовка в <code>classify</code> і <code>EXT</code>. Дані, медіа, конфігурація та документація не включені до початкового коду. Достаток також відносяться інструменти розробки та тести.</li>

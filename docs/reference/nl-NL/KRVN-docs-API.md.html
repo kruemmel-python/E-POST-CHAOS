@@ -6,17 +6,59 @@
 <nav><a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a><a href="../../index.html?lang=nl-NL">Spelhandleiding</a></nav>
 <select id="lang" aria-label="Taal"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" selected>Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
 <main class="reference"><small>Nederlands · Automatische vertaling · <a href="../KRVN-docs-API.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · Integratie in een tweede project</h1>
-<p>Kopiëren api/krvn.h en api/krvn.hpp naar de map van uw include KR project. Gebruik #include &quot;krvn.hpp&quot; in de C++20 sectie van a main.kr. Aan Linux voordat de kop wordt opgenomen KRVN_DYNAMIC moeten worden gedefinieerd, of libkrvn.so moet met elkaar verbonden zijn. Plaats KRVN.dll of libkrvn.so naast het uitvoerbare bestand. Aan examples/main.kr.in U kunt een compleet voorbeeld vinden. Noch de cliënt noch de Broker Invoer SDL of spelcode.</p>
+<p>Kopiëren api/krvn.h en api/krvn.hpp naar de map van uw include KR project. Gebruik <code>#include &quot;krvn.hpp&quot;</code> van C++20 sectie van a main.kr. Aan Linux voordat de kop wordt opgenomen KRVN_DYNAMIC moeten worden gedefinieerd, of libkrvn.so moet met elkaar verbonden zijn. Plaats KRVN.dll of libkrvn.so naast het uitvoerbare bestand. Aan examples/main.kr.in U kunt een compleet voorbeeld vinden. Noch de cliënt noch de Broker Invoer SDL of spelcode.</p>
 <h2>Levenscyclus</h2>
-<p>Eén eigenaar per Context, Geen kopieën. Voor het starten van ca, limiet en modus ingesteld. aanmaken ontvangt het makelaar adres met TCP-poort, toepassingsidentificatie, gastheeridentiteit; Relay- Beleid en een optioneel wachtwoord. In geval van READY Uitnodiging is beschikbaar. Eerste oproep parse op de gast en de toepassing identificatie, vingerafdruk en Broker Check. Call alleen lid na bevestiging. Succesvolle oproep betekent geaccepteerde orde. Alleen CONNECTED geeft de peer voor I/O Vrij. De wikkelaar accepteert de peer bij het ophalen van deze gebeurtenis. Controleer de tegenhanger met een intern geauthentiseerd protocol voordat u privé-inhoud indient.</p>
-<p>De peiling levert geen enkele, READY, CONNECTED, CLOSED, ERROR_EVENT, Geluisterd of gestopt. stats biedt pad en de eerste tijdmeting van het transport in milliseconden. Dit is geen continue latentiemeting. Na een verbindingsfout, gooi de stroom weg. Bel een stop voor een nieuwe sessie. Stop en vertrek zijn herhaalbaar. Een nieuwe poging vereist een geldig bewijs van toegang. DNS, TLS En er komen stopcontacten binnen Go- Werklui. De vernietiger gooit het handvat weg. Werknemers beëindigen asynchroon na beëindiging.</p>
+<p>Eén eigenaar per Context, Geen kopieën. Voordat ik begin <code>ca</code>, <code>limit</code> en <code>mode</code> moet geconfigureerd zijn. <code>create</code> ontvangt het makelaarsadres met TCP-poort, toepassingsidentificatie, gastheeridentiteit; Relay- Beleid en een optioneel wachtwoord. In geval van <code>READY</code> is <code>invite</code> Beschikbaar. De gast eerst <code>parse</code> oproep en de toepassingsidentificatie, vingerafdrukken en Broker Check. Alleen na bevestiging <code>join</code> Ik bel. Succesvolle oproep betekent geaccepteerde orde. Eerste <code>CONNECTED</code> Geef de peer voor I/O Vrij. De wikkelaar accepteert de peer bij het ophalen van deze gebeurtenis. Controleer de tegenhanger met een intern geauthentiseerd protocol voordat u privé-inhoud indient.</p>
+<p><code>poll</code> Levering <code>NONE</code>, <code>READY</code>, <code>CONNECTED</code>, <code>CLOSED</code>, <code>ERROR_EVENT</code>, <code>LISTED</code> of <code>STOPPED</code>. <code>stats</code> Geeft pad en eerste tijd bijhouden van het vervoer in milliseconden. Dit is geen continue latentiemeting. Na een verbindingsfout, gooi de stroom weg. Voor een nieuwe vergadering <code>stop</code> Ik bel. <code>stop</code> en <code>leave</code> zijn herhaalbaar. Een nieuwe poging vereist een geldig bewijs van toegang. DNS, TLS En er komen stopcontacten binnen Go- Werklui. De vernietiger gooit het handvat weg. Werknemers beëindigen asynchroon na beëindiging.</p>
 <h2>C-ABI</h2>
-<p>krvn_v1 accepteert een aanwijzer om krvn_request volgens api/krvn.h. De oorspronkelijke oproep gebruikt uint64_t voor de monotoon bekroonde handgreep, vier uint32_t voor bediening, peer, lengte en capaciteit, en de aanwijzer naar de bellerbuffer. NIEUW schrijft de hendel. Vrije zal hem weghalen. Maximum 32 Contexten per bibliotheek, tot 31 Tegenstand per kamer. Er blijven geen aanwijzingen over na het gesprek met de klant. De API vereist geldig geheugen dat tijdens de oproep uitsluitend toegankelijk is.</p>
-<p>CREATE verwacht acht nul-getermineerd UTF-8-velden in orde Broker, App, Pin, Relay-Bit, wachtwoord, CA-bestand, modus, deelnemer limiet. JOIN verwacht een uitnodiging, Relay-Bit, wachtwoord, CA-bestand en modus. Relay-bit is 0 of 1 als teken. PARESe neemt een veld en antwoorden met Broker, Pin, App, Alias en Relay- Bit. INVITE geeft een nul-gedetermineerde uitnodiging terug. POLL en STATS gebruiken type, peer ID, pad, foutcategorie en milliseconden. De nummers zijn decimale tekst. b. een &quot;pulsduur&quot; van meer dan 10 m; 8192 Byte. Uitgaven overschrijden de input. ACCEPT of OPEN activeert de ene bidirectionele stroom van de peer. CLOSE of DISCONTECT annuleert dit. Peer ID&#x27;s mogen alleen binnen hun sessie worden gebruikt.</p>
-<p>LEES en WRITE werken met bytes en maken gedeeltelijke toegang mogelijk. het aantal overgedragen of gegradeerde bytes positief teruggeven; 0 voor WOULD_BLOCK, −1 voor EOF of afwezige peer, −2 voor ongeldige argumenten, −3 voor capaciteitsgrenzen, −4 voor verkeerde conditie en −5 voor een niet ondersteund kanaal. Herhaal tijdelijk geblokkeerde oproepen in de volgende vink. De aanvraag stelt zijn eigen totale tijdslimiet vast. TCP Datagrams zijn niet beschikbaar. UDP Maximaal SEND- en ONTVANGSTgebruik 1024 Toepassingsbytes. Een ontvangende buffer die te klein is gooit het datagram weg.</p>
-<p>De ABI buffers per peer per richting tot 16 Stroomblokken 32 KiB plus meer actief I/O en tot 12 Datagrams. De gebeurtenisrij moet 128 Plaatsen per context. Overflow beëindigt de getroffen context. Verbinding setup en bestand toegangen voor eigen CA-bestanden die buiten de game loop. De C++ envelop controleert alleen de DLL in de toepassings- en systeemdirectory.</p>
+<p>krvn_v1 accepteert een aanwijzer om krvn_request volgens api/krvn.h. De oorspronkelijke oproep gebruikt uint64_t voor de monotoon bekroonde handgreep, vier uint32_t voor bediening, peer, lengte en capaciteit, en de aanwijzer naar de bellerbuffer. <code>NEW</code> schrijft de handgreep. <code>FREE</code> Laat het handvat los. Maximum 32 Contexten per bibliotheek, tot 31 peers per kamer. Er blijven geen aanwijzingen over na het gesprek met de klant. De API vereist geldig geheugen dat tijdens de oproep uitsluitend toegankelijk is.</p>
+<p><code>CREATE</code> Verwacht acht nul-getermineerd UTF-8-velden in orde Broker, App, Pin, Relay-bit, wachtwoord, CA- Bestand, modus, limiet van de deelnemer. <code>JOIN</code> wacht op uitnodiging, Relay-bit, wachtwoord, CA- Bestand en modus. Relay-bit is 0 of 1 als teken. <code>PARSE</code> Neemt een veld en antwoordt met Broker, Pin, App, Alias en Relay- Bit. <code>INVITE</code> Geeft een nul-gedetermineerde uitnodiging terug. <code>POLL</code> en <code>STATS</code> Gebruik type, peer-ID, pad, foutcategorie en milliseconden. Nummers zijn decimale tekenreeksen. Maximale controlebuffergrootte 8192 bytes. Uitvoer overschrijft de invoer. <code>ACCEPT</code> of <code>OPEN</code> activeert de ene bidirectionele stroom van de peer. <code>CLOSE</code> of <code>DISCONNECT</code> Breek dit af. Peer ID&#x27;s mogen alleen binnen hun sessie worden gebruikt.</p>
+<p><code>READ</code> en <code>WRITE</code> gedeeltelijke overdrachten te ondersteunen. <code>WRITE</code> hoogstens wachtrijen 32768 bytes per oproep. Een positieve rendementswaarde geeft het aantal bytes dat gelezen of in de wachtrij stond aan. Stuur alleen de resterende bytes op de volgende oproep.</p>
+<table>
+<thead>
+<tr>
+<th>Rendement</th>
+<th>Constant</th>
+<th>Betekenis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>KRVN_AGAIN</code></td>
+<td>Tijdelijk geblokkeerd</td>
+</tr>
+<tr>
+<td>−1</td>
+<td><code>KRVN_EOF</code></td>
+<td>Verbinding gesloten of onbekende peer</td>
+</tr>
+<tr>
+<td>−2</td>
+<td><code>KRVN_INVALID</code></td>
+<td>Ongeldige argumenten</td>
+</tr>
+<tr>
+<td>−3</td>
+<td><code>KRVN_LIMIT</code></td>
+<td>Capaciteitslimiet bereikt</td>
+</tr>
+<tr>
+<td>−4</td>
+<td><code>KRVN_STATE</code></td>
+<td>Ongeldige status</td>
+</tr>
+<tr>
+<td>−5</td>
+<td><code>KRVN_UNSUPPORTED</code></td>
+<td>Niet ondersteund kanaal</td>
+</tr>
+</tbody>
+</table>
+<p>Herhaal tijdelijk geblokkeerde oproepen in de volgende vink. De aanvraag stelt zijn eigen totale tijdslimiet vast. TCP Datagrams zijn niet beschikbaar. UDP <code>SEND</code> en <code>RECEIVE</code> Niet meer dan 1024 Toepassingsbytes. Als een datagram de niet-lege buffer overschrijdt <code>RECEIVE</code> Gooit het weg en keert terug <code>KRVN_LIMIT</code>.</p>
+<p>De ABI buffers per peer per richting tot 16 Stroomblokken 32 KiB plus meer actief I/O en tot 12 Datagrams. De gebeurtenisrij moet 128 Plaatsen per context. Overflow beëindigt de getroffen context. Verbindingsopstelling en bestandstoegang voor eigen CA- Bestanden lopen buiten de spellus. De C++-envelop controleert de DLL alleen in de toepassings- en systeemmap.</p>
 <h2>Toevoegingen aan de versie 2.0</h2>
-<p>Alle gesprekken worden via dezelfde ABI gevoerd. Dat is het <a href="KRVN-docs-Verzeichnis.md.html">Lijst van lijsten</a> Het proces en de grenzen uitleggen. De invoer is tekenreeksen die worden beëindigd door null bytes.</p>
+<p>Alle gesprekken worden via dezelfde ABI. Dat is het <a href="KRVN-docs-Verzeichnis.md.html">Lijst van lijsten</a> Het proces en de grenzen uitleggen. De invoer is tekenreeksen die worden beëindigd door null bytes.</p>
 <table>
 <thead>
 <tr>
@@ -28,37 +70,37 @@
 <tbody>
 <tr>
 <td>19</td>
-<td>META</td>
-<td>Titel, regio, modenummer, spelsterkte, publiek, toeschouwer toegestaan, host pin. Stel in voor het create.</td>
+<td><code>META</code></td>
+<td>Titel, regio, modenummer, spelsterkte, publiek, toeschouwer toegestaan, host pin. Voorgang <code>CREATE</code> Zet maar in.</td>
 </tr>
 <tr>
 <td>20</td>
-<td>BROWSE</td>
-<td>Broker, App, gereserveerd veld, CA-bestand, doelsterkte, spelnummer of −1. Resultaat bij gebeurtenis 6 (LISTED).</td>
+<td><code>BROWSE</code></td>
+<td>Broker, App, gereserveerd veld, CA- Bestand, doelsterkte, spelnummer of −1. Resultaat bij gebeurtenis 6 (<code>LISTED</code>).</td>
 </tr>
 <tr>
 <td>21</td>
-<td>ROOM</td>
+<td><code>ROOM</code></td>
 <td>Index uit 0 in het peerveld. Biedt code, titel, regio, modenummer, sterkte, deelnemer, limiet, wachtwoord vereist, Relay Gedwongen, toegestane toeschouwers, alleen toeschouwers.</td>
 </tr>
 <tr>
 <td>22</td>
-<td>SHORT</td>
-<td>Broker, App, Pin of leeg veld, Code, Relay- Bit, wachtwoord, CA-bestand, transportmodus.</td>
+<td><code>SHORT</code></td>
+<td>Broker, App, Pin of leeg veld, Code, Relay-bit, wachtwoord, CA- Bestand, transportmodus.</td>
 </tr>
 <tr>
 <td>23</td>
-<td>SUCCESSOR</td>
+<td><code>SUCCESSOR</code></td>
 <td>Levert de gastheer de vertrouwelijke sleutel voor de opvolger.</td>
 </tr>
 <tr>
 <td>24</td>
-<td>RECLAIM</td>
-<td>Ruimtecode, opvolgersleutel. Stel in tussen META en CREATE.</td>
+<td><code>RECLAIM</code></td>
+<td>Ruimtecode, opvolgersleutel. Tussen <code>META</code> en <code>CREATE</code> Zet maar in.</td>
 </tr>
 <tr>
 <td>25</td>
-<td>UPDATE</td>
+<td><code>UPDATE</code></td>
 <td>Modusnummer in het peer-veld en één veld voor het</td>
 </tr>
 </tbody>

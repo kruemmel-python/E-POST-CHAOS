@@ -7,7 +7,7 @@
 <select id="lang" aria-label="语言"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" selected>简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
 <main class="reference"><small>简体中文 · 机器翻译 · <a href="../Dokumentation-Kampf170.md.html" lang="de">Deutsch</a></small><article><h1>KR Combat Laboratory · 1.7.0</h1>
 <p>在地方轮班计划中开始 <strong>J</strong> 或者星期三去战斗实验室 选择一条与上下相通的行. 左右两地都改变值, Enter 触发了动作。 使用鼠标,您会改变一个值,而不是箭头。 Esc 归来.</p>
-<h2>P1 到 P4 的样式</h2>
+<h2>样式 P1 改为 P4</h2>
 <p>本届赛事期间,每个席位的选秀资格均有效,可以参加当地经典的决斗,时间搏斗,队伍和训练. 即使在离开分班计划后,图和竞技场也适用. 实验室暂时改变现代技术,然后恢复你的规则. 网球员,联赛,教程和大打出手都保持了他们之前的规则.</p>
 <table>
 <thead>
@@ -77,13 +77,13 @@
 </tr>
 </tbody>
 </table>
-<p>球场显示最后的应力增加,击出后坐力速度以像素每秒为单位,恢复(CD),击出防护(INV)和惊人(C)STUN)在游戏步道上. 左边的历史包含有最新的主动命令并有步骤的编号. J,H,S,B和+ 站起起跳,中风,特殊,阻塞和加载. 实际的关键任务仍然有效。</p>
+<p>球场显示压力最后一次增加,后坐力速度以像素每秒击出,恢复(CD),命中防护(C)INV和惊人(STUN)在游戏步道上. 左边的历史包含有最新的主动命令并有步骤的编号. J,H,S,B和+ 站起起跳,中风,特殊,阻塞和加载. 实际的关键任务仍然有效。</p>
 <h2>AI 比较</h2>
-<p>选择竞技场,两个对手的风格,一对一,P1对一或全部对一,以及 1 改为 10 开始值。 <strong>计量</strong> 以低优先级启动您自己的进程 。 包括所有对子的跑步 9.900 决出每个起始值 在选定的竞技场。 每个起始值被倒转位置重复. 样式A与图A同为残存. 每一场决斗,都有生命,困难 2 (内部值),无对象,随机事件或危险. 最大值结束 18.000 呼叫模拟器 即使在实验室关闭之后,这一过程也仍在继续。</p>
+<p>选择竞技场, 风格的两位对手, 一对, P1 对抗所有或所有对子 1 改为 10 开始值。 <strong>计量</strong> 以低优先级启动您自己的进程 。 包括所有对子的跑步 9.900 决出每个起始值 在选定的竞技场。 每个起始值被倒转位置重复. 样式A与图A同为残存. 每一场决斗,都有生命,困难 2 (内部值),无对象,随机事件或危险. 最大值结束 18.000 呼叫模拟器 即使在实验室关闭之后,这一过程也仍在继续。</p>
 <p><strong>报告开始</strong> 打开配置文件下的最新结果文件夹 CombatLab. In Duelle.csv 财务报告和已审计财务报表 Duelle.json 胜者为取出甲(甲)0), B (1),平分(-)1)或未完成的战斗(-2). 角色和舞台数字始于 1. 侧是 A 的起步点 0. Matrix.html 线下显示线上点配额。 画图算一半 未完之战被标出并被取消配额. 通过您可以使用的文件对话框 JSON 选择另一个构建的文件 。 百分比点的差别仅以相同顺序出现,用于完整、相同的运行。</p>
 <h2>复制</h2>
 <p>Labor/Kampflabor170.cpp 将变成 Handbuch/illustrate.cpp 生产量 KR 信头 Rust 图书馆和图书馆 SDL- 和 Windows 图书馆建成. 以运行时间 DLLs 启动于单独的测试文件夹 。 测试生成出两个控制图像,并从自己的进程内开始出四个测量决斗. 他检查,除了其他 100 数字分为三种风格,拍出时间,再现,单相相像,慢相相相相相 物理控制器不使用.</p>
 <h3>计量状态</h3>
-<p>Im Windows 考试通过 2.419 考证. 在管理层中,以起始值运行 1 和经典风格 4.950 双相相相相相 从 9.900 决斗结束 4.715 以下图胜出, 5.182 与上层的胜利 3 所未决. 不得有时. 简历和 JSON 每一行都一样 孤立和综合作战核心的两道单跑导致 Duelle.csv 每个SHA -256 4f80275a581695bb13c70af904935d66c22c915ffd478ddd5bdfc6223182fed0. 这个样本包括一个竞技场和一个起步值.</p>
+<p>Im Windows 考试通过 2.419 考证. 在管理层中,以起始值运行 1 和经典风格 4.950 双相相相相相 从 9.900 决斗结束 4.715 以下图胜出, 5.182 与上层的胜利 3 所未决. 不得有时. CSV 财务报告和已审计财务报表 JSON 每一行都一样 孤立和综合作战核心的两道单跑导致 Duelle.csv 每一个 SHA-256 4f80275a581695bb13c70af904935d66c22c915ffd478ddd5bdfc6223182fed0. 这个样本包括一个竞技场和一个起步值.</p>
 </article>
 <a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a></main></body></html>

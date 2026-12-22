@@ -16,7 +16,7 @@ python -m pip install --only-binary=:all: -r tools/kr-language-analyzer/requirem
 python tools/kr-language-analyzer/test_analyzer.py ../kr-analyzer-compiler
 python tools/kr-language-analyzer/analyzer.py --compiler ../kr-analyzer-compiler --json ../kr-report.json --check
 </code></pre>
-<p>Sans <code>--check</code> L&#x27;outil met à jour la section marquée du README et du SVG. Avec <code>--build KR_BUILD</code> Il examine également les sources locales de JSON. Les sorties de construction et les instructions en ligne générées restent exclues des parts. À GitHub Chaque exécution crée le téléchargement <code>kr-language-report</code>. Ce n&#x27;est que sur le site principal qu&#x27;une tâche distincte peut être mise à jour dans les deux fichiers de documentation.</p>
+<p>Sans <code>--check</code> l&#x27;outil met à jour la section marquée de la README et que SVG. Avec <code>--build KR_BUILD</code> Il examine également les sources locales de JSON. Les sorties de construction et les instructions en ligne générées restent exclues des parts. À GitHub Chaque exécution crée le téléchargement <code>kr-language-report</code>. Ce n&#x27;est que sur le site principal qu&#x27;une tâche distincte peut être mise à jour dans les deux fichiers de documentation.</p>
 <h2>Limites et reproductibilité</h2>
 <ul>
 <li>La base est les blobs inchangés dans l&#x27;indice Git. De nouvelles modifications locales sont apportées après <code>git add</code> prise en compte. La liste des formats sources et des en-têtes est dans <code>classify</code> et <code>EXT</code>. Les données, les supports, la configuration et la documentation ne sont pas inclus dans le code source. Les statistiques comprennent également des outils et des tests de développement.</li>

@@ -6,7 +6,7 @@
 <nav><a href="../../developer.html?lang=ru-RU#d4">← Руководство разработчика</a><a href="../../index.html?lang=ru-RU">Руководство по игре</a></nav>
 <select id="lang" aria-label="Язык"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" selected>Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
 <main class="reference"><small>Русский · Машинный перевод · <a href="../Dokumentation-Kampf-und-Zugaenglichkeit.md.html" lang="de">Deutsch</a></small><article><h1>Боевые действия и доступность · локальная версия 1.6.0</h1>
-<p>Отправной точкой была KR-Источник 4feb1c08 с двенадцатью учебными станциями. В архиве разработчиков был SHA-256 a25f80e8d1a41511798427984bad2e984df0297599732c8762a9340bc28f96cb. Все забеги используют отдельные каталоги на H и тестовые профили. Публичная версия осталась без изменений.</p>
+<p>Отправной точкой была KR- уровень источника 4feb1c08 Двенадцать учебных станций. Архив разработчиков имел SHA-256 a25f80e8d1a41511798427984bad2e984df0297599732c8762a9340bc28f96cb. Все забеги используют отдельные каталоги на H и тестовые профили. Публичная версия осталась без изменений.</p>
 <h2>Матч в ядре игры</h2>
 <p>Неизменные данные в Auftrag/Pruefstand лечатся с pruefen.py и варианты --umfang ссылка, --altstand на исходной копии, фокус на изменившихся источниках и --umfang Сравнение проверено. Каждое издание получало свой каталог. Например, для посттеста в проекте деформации достаточно</p>
 <pre><code class="language-powershell">$cc = &quot;$env:KR_HOME/toolchain/bin/g++.exe&quot;
@@ -99,7 +99,7 @@ python Auftrag/Pruefstand/pruefen.py . --compiler $cc --umfang vergleich --ausga
 <td>Выход 0, три гостя, зрители, язык, запасной хозяин, четыре и восемь мест, 24 зрителей, участвующих в играх и TCP- Отменить</td>
 </tr>
 <tr>
-<td>Online/Serverbau.py и Online/Servertest.py --kern с Windows-ДЛЛ и Linux-SO</td>
+<td>Online/Serverbau.py и Online/Servertest.py --kern с Windows-DLL и Linux-SO</td>
 <td>Идентичные правила игры и обратный счет</td>
 <td>Оба сервера существуют, каждый 100 музеи и арены, 1.163 Сетевые изображения, коррекция 12 Шаги, все восемь вариантов, TLS с 8 + 24 Соединения</td>
 </tr>
@@ -111,7 +111,7 @@ python Auftrag/Pruefstand/pruefen.py . --compiler $cc --umfang vergleich --ausga
 <tr>
 <td>Handbuch/Erstellen.ps1, manual.py и pruefen.py</td>
 <td>Полные перекрестные ссылки и цифры</td>
-<td>675 стороны, 4.573 внутренние ссылки, 100 кадровые файлы; 300 регистрировать записи; и 76 Практические инструкции. Einstieg.txt, kampf.txt, play.txt, illustrate.cpp, Читайте и F1/F8-Hinweise обновленный</td>
+<td>675 стороны, 4.573 внутренние ссылки, 100 кадровые файлы; 300 регистрировать записи; и 76 Практические инструкции. Einstieg.txt, kampf.txt, play.txt, illustrate.cpp, README и F1/F8-Hinweise обновленный</td>
 </tr>
 </tbody>
 </table>

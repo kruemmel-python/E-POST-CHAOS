@@ -6,7 +6,7 @@
 <nav><a href="../../developer.html?lang=da-DK#d4">← Udviklerhåndbog</a><a href="../../index.html?lang=da-DK">Spilvejledning</a></nav>
 <select id="lang" aria-label="Sprog"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" selected>Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
 <main class="reference"><small>Dansk · Maskinoversættelse · <a href="../Dokumentation-Abnahme110.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.1.0 · Lokale godkendelsestest på 19. December 2026</h1>
-<p>Den Windows-x64 Den version blev skabt med KR Compiler IDE 4.3.2, C++20, Rust og SDL3. Spillets opbygning og UI eksamener gik under Windows. Den anden indfødte server kerne kørte på Ubuntu 24.04.1 i WSL. Accepten omfatter ikke en fire @-@ timers test.</p>
+<p>Den Windows-x64 Den version blev skabt med KR Compiler IDE 4.3.2, C++20, Rust og SDL3. Spillets opbygning og UI eksamener gik under Windows. Den anden indfødte server kerne kørte på Ubuntu 24.04.1 er WSL. Accepten omfatter ikke en fire @-@ timers test.</p>
 <h2>Kontrollerede filer</h2>
 <table>
 <thead>
@@ -30,7 +30,7 @@
 </tr>
 </tbody>
 </table>
-<p>ZIP &amp;apos; et skal indeholde  28 filer og har 18.820.423 Bytes. Efter udpakning, de medfølgende filer blev matchet med den bygge output. Den valgfrie installatør kørte i en separat destination mappe uden at linke. Den bærbare EXE løb med en på Windows Systemmappe begrænset søgesti. SDL Lyd og Windows- Stemmeuddata var klar til operation i vinduestesten. Løbet - off track af EXE var byte - ligesom med den separat bygget simuleringsprøvebænk.</p>
+<p>Det er ZIP Med indhold af 28 filer og har 18.820.423 Bytes. Efter udpakning, de medfølgende filer blev matchet med den bygge output. Den valgfrie installatør kørte i en separat destination mappe uden at linke. Den bærbare EXE var med en af de Windows Systemmappe begrænset søgesti. SDL Lyd og Windows- Stemmeuddata var klar til operation i vinduestesten. Sporet af EXE var byte - ligesom den på den separat byggede simuleringsprøvebænk.</p>
 <h2>Spil og opbevaring</h2>
 <table>
 <thead>
@@ -50,7 +50,7 @@
 </tr>
 <tr>
 <td>Dobbelt matrix</td>
-<td>528 Pars × 29 Stadier × begge sekvenser. 30.624 Dueller, ti skiftende AI @-@ niveauer, ingen tidsbegrænsning overskredet. Den anden løb gav en byte - ligesom CSV.</td>
+<td>528 Pars × 29 Stadier × begge sekvenser. 30.624 Dueller, ti skiftende AI @-@ niveauer, ingen tidsbegrænsning overskredet. Den anden løb resulterede i en byte - ligesom CSV.</td>
 </tr>
 <tr>
 <td>Spiltilstande</td>
@@ -175,7 +175,7 @@
 </tr>
 </tbody>
 </table>
-<p>Alle 1.200 TLS- Svar. Den største målte kø er inkluderet 423 Byte. Ingen tabt sprogblok blev talt. Det er Relay Afgivet yderligere 240 Svar. De indfødte serverkerner eksisterede hver især 341 Netværksbilledtest til  29 modes og 29 Arenas. Kontrollerede også var roomaccess, gruppesprog, audienschat, sammenkoblingssammenbrud, AI udskiftning, ny genoptagelsesbillet og værtsskifte.</p>
+<p>Alle 1.200 TLS- Svar. Den største målte kø er inkluderet 423 bytes. Ingen tabt sprogblok blev talt. Det er Relay Afgivet yderligere 240 Svar. De indfødte serverkerner eksisterede hver især 341 Netværksbilledtest til  29 modes og 29 Arenas. Kontrollerede også var roomaccess, gruppesprog, audienschat, sammenkoblingssammenbrud, AI udskiftning, ny genoptagelsesbillet og værtsskifte.</p>
 <p>Erstatningsværten åbner en ny beskyttet lobby. Gruppen genstarter det afbrudt spil der. Stemmeprøverne brugte virtuelle enheder og testsignaler. Reelle headset, rummets akustik, internetruter og offentlige servere blev ikke praktisk taget testet. Sammenligningen af den frivillige version blev kontrolleret med ni lokale svar. De engelske tekster blev maskinoversat og delvist redigeret. I forbindelse med sammensatte tekster kan der fortsat være tyske fragmenter.</p>
 <h2>Gentag</h2>
 <p><a href="Labor-README.md.html">Test suite</a> · <a href="Dokumentation-Entwicklung.md.html">Windows- Byg</a> · <a href="Dokumentation-Modi110.md.html">Spiltilstande</a> · <a href="Dokumentation-Figuren110.md.html">Tal og balance</a> · <a href="Dokumentation-Mehrspieler.md.html">Server og sprog</a></p>

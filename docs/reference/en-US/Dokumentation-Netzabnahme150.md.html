@@ -1,19 +1,19 @@
 <!doctype html>
 <html lang="en-US" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>E-POST CHAOS 1.5.0 · Network and Language · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<title>E-POST CHAOS 1.5.0 · Networking and voice chat · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
 <script defer src="../../reference.js"></script></head><body>
 <header><a id="brand" dir="ltr" href="../../index.html?lang=en-US">E-POST <b>CHAOS</b></a>
 <nav><a href="../../developer.html?lang=en-US#d4">← Developer guide</a><a href="../../index.html?lang=en-US">Game guide</a></nav>
 <select id="lang" aria-label="Language"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" selected>English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
-<main class="reference"><small>English (US) · Machine translation · <a href="../Dokumentation-Netzabnahme150.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.5.0 · Network and Language</h1>
+<main class="reference"><small>English (US) · Machine translation · <a href="../Dokumentation-Netzabnahme150.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.5.0 · Networking and voice chat</h1>
 <p>The test uses loopback and temporary profiles. He does not need public services. The game client and the native server core use protocol 13. Stands of older protocols can be opened in the Replay Studio. For a live game, all participants need the same version.</p>
 <h2>Measurements</h2>
 <ul>
 <li>The test with the game client has 100 Run modes on one guest and two spectator instances. All eight active seats and 24 Spectators were busy when the host was disconnected. The test tested the advancement, the taking over of the current game by a guest, the reconnection and the assignment of the campus positions.</li>
-<li>In all eight variants of the big fight, the subsequently corrected entries resulted in the same serialized images as the actions entered in time for one to twelve ticks delay. These were 96 Comparisons. Other 108 Comparisons tested jumps, movements and shields in the four-modes evening, time contract and shift duel. In the remaining four-modes, the input buffer remains active. The return calculation takes place at the host or dedicated server. The game does not make a prediction on the guest PC.</li>
+<li>In all eight variants of the big fight, the subsequently corrected entries resulted in the same serialized images as the actions entered in time for one to twelve ticks delay. These were 96 Comparisons. Other 108 Comparisons tested jumps, movements and shields in the four-modes evening, time contract and shift duel. In the remaining four-modes, the input buffer remains active. The return calculation takes place at the host or dedicated server. The game does not make a prediction on the guest-PC Off.</li>
 <li>The laboratory also checked 600 Event numbers, cut-off packages and the secret role in the spying round. Guest and spectator were each given the advertisement allowed for their seat.</li>
 <li>The audio test compared shifted echocopies with 1, 53, 113 and 319 Samples offset and an independent soundtrack. In addition, the increasing noise level, channel behavior and muting of viewers were 24 checked.</li>
-<li>The local Windows Voice recognition detected all six commands generated with Microsoft Hedda Desktop. The sample captures the grammar and the path from the digital PCM to the evaluated command. The actual recognition quality in loud rooms and on different microphones remains open.</li>
+<li>The local Windows Voice recognition detected all six commands generated with Microsoft Hedda Desktop. The sample captures the grammar and the path of digital PCM until the evaluated command. The actual recognition quality in loud rooms and on different microphones remains open.</li>
 <li>In server management, the names loaded from the native core, the binding to loopback, were added to the TLS-Join, mute, disconnect, stop and restart checked. The Relay-test used 31 parallel guest connections.</li>
 </ul>
 <h2>Repeat</h2>
@@ -32,7 +32,7 @@ python Online/Verwaltungstest.py
 python3 Online/Servertest.py
 python3 Online/Relaytest.py
 </code></pre>
-<p>For the language rehearsal Labor/sprach150.cpp with the C++20-Compiler of the KR-Toolchain, SDL3, ole32, oleaut32 and built Uuid. The six arguments are raw PCM files with one utterance each in the order of “Post ready”, “Post waiting”, “Post louder”, “Post quieter”, “Post mute” and “Post subtitle”. S16LE format, 16 kHz, a canal.</p>
+<p>For the language rehearsal Labor/sprach150.cpp with the C++20-Compiler of the KR-Toolchain, SDL3, ole32, oleaut32 and built Uuid. The six arguments are raw PCM- Files with one utterance each in the order “Post ready”, “Post waiting”, “Post louder”, “Post quieter”, “Post mute” and “Post subtitle”. Format S16LE, 16 kHz, a canal.</p>
 <h2>Complete protection</h2>
 <p>The separate sample Labor/sicherung150.cpp uses a newly created test profile and the real EPostTatarus.dll. The game has two generations with each 100 Organisms exported, files re-read and the service restarted. They also compared the sports file, the biography and the copy made before importation. A modified archive, missing terminating marker and competing file access were rejected. With a sports file blocked for write accesses, it was also checked that the already read profile data are reset in the event of an error.</p>
 <h2>Scope of application</h2>

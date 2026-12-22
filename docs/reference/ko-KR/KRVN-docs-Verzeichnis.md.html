@@ -8,7 +8,7 @@
 <main class="reference"><small>한국어 · 기계 번역 · <a href="../KRVN-docs-Verzeichnis.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · 룸 디렉토리</h1>
 <h2>작업 절차</h2>
 <p>중급은 접근 가능 DNS 적합한 이름 TLS- 인증. 표준 포트에서 47935 의 은 TCP 제어 링크 및 옵션에 대한 UDP 직접 경로; 및 Relay 사용. 클라이언트는 애플리케이션 구성에서 중간의 주소를 필요로 합니다. Players는 고정 주소를 필요로하지 않습니다. 검색은 선택한 중개인과 동일한 응용 식별자의 공공 공간을 포함한다. 몇몇 독립적인 중간은 분리된 명부를 지킬 것입니다.</p>
-<p>항구에 0 의 승리 Broker 으로 32 의논하기 TCP- 및 UDP- 포트 쌍. 포트가 고정되면 바인딩 오류가보고됩니다. 천장은 다음과 같은 수준에 남아있을 것입니다  256 객실, 32 호스트를 포함한 객실당 참가자 128 소스 주소 당 연결; 및 1.024 총 화합물. 초당 8개의 디렉토리 검색은 소스 주소 당 허용됩니다. 비밀번호 확인은 두 개의 병렬 노동자를 각각 사용합니다 600.000 PBKDF2 이탈. 으로 16 더 많은 시험은 최대 4 초를 기다립니다.</p>
+<p>항구에 0 의 승리 Broker 으로 32 의논하기 TCP- 및 UDP- 포트 쌍. 포트가 고정되면 바인딩 오류가보고됩니다. 천장은 다음과 같은 수준에 남아있을 것입니다  256 객실, 32 호스트를 포함한 객실당 참가자 128 소스 주소 당 연결; 및 1.024 총 화합물. 초당 8개의 디렉토리 검색은 소스 주소 당 허용됩니다. 비밀번호 확인은 두 개의 병렬 노동자를 각각 사용합니다 600.000 PBKDF2-이중. 으로 16 더 많은 시험은 최대 4 초를 기다립니다.</p>
 <h2>C++ 인터페이스</h2>
 <ol>
 <li>이전 전화의 앞에 호스트 설정 <code>create</code> 으로 UTF-8 이름 * <code>title</code> 으로 64 으로 빈 이름은 오래된 개인 초대 모드를 사용합니다. 다른 분야는 <code>region</code>, <code>rating</code> 의 의 0 으로 10.000, <code>game</code> 의 의 0 으로 9.999 그리고 spectator 식별 <code>spectate</code>. <code>listed</code> 기본값으로 끄는 것. <code>limit</code> 호스트를 포함한 활성 플레이어 및 spectators를 계산합니다.</li>
@@ -18,10 +18,10 @@
 <li>호스트는 현재 모드와 놀이터의 가용성을 통해 보고 <code>update(game,spectatorOnly)</code>. 좌석 및 출입 규칙의 실제 할당은 힘에 남아 있습니다. 이 목록은 다음 호출에서 업데이트됩니다.</li>
 <li>호스트는 수신 <code>migrationKey()</code>. 이 비밀 값은 암호화된 권한의 성공자에 전달합니다. 호스트가 분리되면, 승계는 할 수 있습니다 90 초 이상 <code>reclaimCode</code> 의 의 <code>reclaimKey</code> 만들 때 같은 코드를 다시 한 번 구합니다. 의 의 의 의 Broker 동일한 응용 프로그램을 수락합니다. 새로운 세션은 신선한 액세스 데이터를 받게됩니다. 새로운 호스트를 재조인하고 인증해야 합니다. 이 응용 프로그램은 게임 상태를 전송하고 원래의 가시성과 암호 규칙을 재설정합니다. 브로커 재시작 또는 제한된 성공자의 메모리의 과부하가 테이크 오버를 방지 할 수 있습니다.</li>
 </ol>
-<p>C-ABI는 이전의 운영 번호를 유지합니다. 추가 통화는 <code>api/krvn.h</code> 정의. 노인들 Broker 새 필드 또는 디렉토리 검색을 지원하지 않습니다.</p>
+<p>C-의ABI 이전 작업 번호를 유지하십시오. 추가 통화는 <code>api/krvn.h</code> 정의. 노인들 Broker 새 필드 또는 디렉토리 검색을 지원하지 않습니다.</p>
 <h2>경로 선택 및 경계</h2>
-<p>상호 동의와 적절한 네트워크 환경은 직접 만들 수있는 게임 시도 UDP- 연결. 의 의 의 의 Broker 정정된 사람들 UDP-소켓은 후보자를 밖으로 보았습니다. 자동 모드에서 필요에 따라 UDP-Relay 의 의 TCP- 통화. 은 없습니다 <a href="https://www.rfc-editor.org/rfc/rfc8445.html">ICE 구현</a>, TURN 호환성 없음 및 외부 없음 STUN-서비스</p>
-<p>진단 도구의 경우, 당신의 자신의 답변 UDP-Port 간단한 <a href="https://www.rfc-editor.org/rfc/rfc8489.html">STUN 의논하기</a> XOR-MAPPED-ADDRESS와 속성 없이 IPv4 의 의 IPv6. 제한은 총 32 초당 진단 요청. 이 답변은 게임 경로를 결정하지 않습니다.</p>
+<p>상호 동의와 적절한 네트워크 환경은 직접 만들 수있는 게임 시도 UDP- 연결. 의 의 의 의 Broker 정정된 사람들 UDP-소켓은 후보자를 밖으로 보았습니다. 자동 모드에서 필요에 따라 UDP-Relay 의 의 TCP- 통화. 은 없습니다 <a href="https://www.rfc-editor.org/rfc/rfc8445.html">ICE- 발효</a>, 없음 TURN 호환성 및 외부 없음 STUN-서비스</p>
+<p>진단 도구의 경우, 당신의 자신의 답변 UDP-Port 간단한 <a href="https://www.rfc-editor.org/rfc/rfc8489.html">STUN 의논하기</a> 속성 없이 XOR-MAPPED-ADDRESS 의 의 의 IPv4 의 의 IPv6. 제한은 총 32 초당 진단 요청. 이 답변은 게임 경로를 결정하지 않습니다.</p>
 <p>확인이받지 않거나 라디오가 더 긴 기간 동안받지 않는 경우 UDP- 다시 할당을 클라이언트. 중급은 이전의 것을 대체하기 전에 새로운 소스 포트에 새 주소의 정정 확인을 요구합니다. 직접 연결은 업데이트된 converse 주소를받습니다. 강제적인 경우 Relay 이 후보는 숨겨져 있습니다. 현재 위치 TCP- 제어 링크가 유지되어야 합니다. 인터넷 접속의 전체 변경은 세션 설정이 다시 요구될 수 있습니다.</p>
 <h2>지역 시험</h2>
 <p>C++ 폴더에 대한 체크 KRVN 검색 경로의 도구 체인과 내장 된 파일 <code>bin</code> 의 의 Windows:</p>
@@ -29,6 +29,6 @@
 python tests/directory.py bin
 go test -count=1 ./udp ./transport
 </code></pre>
-<p>으로 Linux <code>g++ -std=c++20 -Wall -Wextra -Werror -DKRVN_DYNAMIC tests/directory.cpp -ldl -o bin/directory</code> 의 의 <code>python3 tests/directory.py bin</code> ... 시험은 실제 시작 Broker 임시 증명서로. 그들은 공공 WAN 연결을 확인하지 않습니다.</p>
+<p>으로 Linux <code>g++ -std=c++20 -Wall -Wextra -Werror -DKRVN_DYNAMIC tests/directory.cpp -ldl -o bin/directory</code> 의 의 <code>python3 tests/directory.py bin</code> ... 시험은 실제 시작 Broker 임시 증명서로. 그들은 공공을 검사하지 않습니다 WAN-문의</p>
 </article>
 <a href="../../developer.html?lang=ko-KR#d4">← 개발자 안내서</a></main></body></html>

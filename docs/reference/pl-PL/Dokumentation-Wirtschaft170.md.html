@@ -148,13 +148,13 @@
 <p>Poniżej odpowiedniego limitu moralnego, niezależne przedsiębiorstwa tymczasowo zatrudniają osobę z aktywnej siły roboczej, jeżeli istnieje wystarczająca płynność. Zmiana trwa siedem dni. Inicjatywa i obciążenie wpływają na wybór. RoboPost woli prowadzić trwający projekt badawczy, który następnie wstrzymuje się. Poprzednie ryzyko rozproszenia morale pod 35 % to dodatkowe. Ochrona oferuje współpracę lub przejęcie w obszarze <strong>Konkurencja</strong>.</p>
 <p>Co siedem dni wydaje się także zaproszenie do składania ofert bez składania ofert. W przypadku odrębnej oferty okres siedmiu dni stosuje się od daty złożenia wniosku. Uczestniczący rywale płacą każdy 1.000 €. Strategia cenowa dostosowuje się do sytuacji w zakresie zamówień i płynności. Ocena uwzględnia jakość, sieć oddziałów i formę dzienną. Po przyznaniu nagrody zwycięzca otrzyma nagrodę. Nabyte firmy nie oferują już przeciwko własnej firmie.</p>
 <h2>Sprawozdanie roczne</h2>
-<p>Potwierdź dzienną, tygodniową, miesięczną lub roczną linię wykresu paskowego. Przedziały obejmują  1, 7, 30 lub 365 Dni firmowe, w tym dzisiaj. Koszty posiedzeń są wliczane do kosztów. Eksport CSV zapisuje w folderze profilu <strong>Bilanz170.csv</strong> o maksymalnej 365 Wartości dzienne i średnik jako separator. Bieżący dzień zawiera poprzednie rezerwacje.</p>
+<p>Potwierdź dzienną, tygodniową, miesięczną lub roczną linię wykresu paskowego. Przedziały obejmują  1, 7, 30 lub 365 Dni firmowe, w tym dzisiaj. Koszty posiedzeń są wliczane do kosztów. W CSV- Eksport zapisuje w folderze profilu <strong>Bilanz170.csv</strong> o maksymalnej 365 Wartości dzienne i średnik jako separator. Bieżący dzień zawiera poprzednie rezerwacje.</p>
 <h2>Serwer własny spółki w ramach Windows</h2>
 <p>W <a href="Dokumentation-Vorstand160.md.html">Poprzednia operacja przeglądarki</a> Z otwartą grą, pozostaje dostępna. Otwarte dla niezależnej symulacji PowerShell w rozpakowanym folderze gier i używać własnego folderu danych.</p>
 <pre><code class="language-powershell">New-Item -ItemType Directory -Force H:/Firmenserver
 py -3 Online/Vorstand.py H:/Firmenserver --spiel ./EPostChaos.exe --tempo 10
 </code></pre>
-<p>Python od 3.10 rozpoczyna Windows- EXE bez okna gry. Rdzeń firmy działa niezależnie od zarejestrowanych graczy. <strong>Vorstand170</strong> jest twoim własnym profilem w podanym folderze danych. Symulacja jest uruchomiona z 1, 10, 60, 100 lub 250 / Minuty kompanii na sekundę / jako prędkość docelowa. Prędkość, którą można osiągnąć, zależy od procesora i czasu przechowywania. Adres jest lokalny <strong>http://127.0.0.1:8160/</strong>. W przypadku sieci prywatnej <strong>--host</strong>, <strong>--cert</strong> oraz <strong>--key</strong> wymagane. Przekażemy tylko odpowiedni klucz. Klucze zmieniają się za każdym razem, gdy usługa się rozpoczyna.</p>
+<p>Python od 3.10 rozpoczyna Windows-EXE bez okna gry. Rdzeń firmy działa niezależnie od zarejestrowanych graczy. <strong>Vorstand170</strong> jest twoim własnym profilem w podanym folderze danych. Symulacja jest uruchomiona z 1, 10, 60, 100 lub 250 / Minuty kompanii na sekundę / jako prędkość docelowa. Prędkość osiągalna zależy od CPU i czas przechowywania. Adres jest lokalny <strong>http://127.0.0.1:8160/</strong>. W przypadku sieci prywatnej <strong>--host</strong>, <strong>--cert</strong> oraz <strong>--key</strong> wymagane. Przekażemy tylko odpowiedni klucz. Klucze zmieniają się za każdym razem, gdy usługa się rozpoczyna.</p>
 <table>
 <thead>
 <tr>
@@ -207,7 +207,7 @@ py -3 Online/Vorstand.py H:/Firmenserver --spiel ./EPostChaos.exe --tempo 10
 <ul>
 <li><strong>piton Online/Vorstandtest.py</strong> sprawdza prawa, kolejkę, protokół i sprawozdanie z roli.</li>
 <li><strong>Labor/Fonds170.cpp</strong> można połączyć z C++20 jako stoisko - sama symulacja przez trzy lata.</li>
-<li><strong>Labor/Bilanz170.cpp</strong> Używany przez KR Jednostka tłumaczeniowa z tymi samymi bibliotekami co generator ręczny. Uruchom tylko w pustym folderze testowym. Test obejmuje stary format, CSV, backup i ochrony odczytu.</li>
+<li><strong>Labor/Bilanz170.cpp</strong> Używany przez KR Jednostka tłumaczeniowa z tymi samymi bibliotekami co generator ręczny. Uruchom tylko w pustym folderze testowym. Badanie powinno obejmować stary format, CSV, ochrona i czytanie ochrony.</li>
 </ul>
 </article>
 <a href="../../developer.html?lang=pl-PL#d4">← Poradnik programisty</a></main></body></html>

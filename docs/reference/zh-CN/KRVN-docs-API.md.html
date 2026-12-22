@@ -6,17 +6,59 @@
 <nav><a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a><a href="../../index.html?lang=zh-CN">游戏指南</a></nav>
 <select id="lang" aria-label="语言"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" selected>简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
 <main class="reference"><small>简体中文 · 机器翻译 · <a href="../KRVN-docs-API.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · 纳入第二个项目</h1>
-<p>复制 api/krvn.h 财务报告和已审计财务报表 api/krvn.hpp 中包含的目录 KR 项目。 使用 #include &quot;krvn.hpp&quot; ,在 C++20 a 节 main.kr. 打开 Linux 在包括标题之前 KRVN_DYNAMIC 必须加以界定,或 libkrvn.so 必须有链接。 地点 KRVN.dll 或 减 减 libkrvn.so 。在可执行文件旁边。 打开 examples/main.kr.in 您可以找到一个完整的示例。 客户和客户都不 Broker 进口 SDL 或游戏代码。</p>
+<p>复制 api/krvn.h 财务报告和已审计财务报表 api/krvn.hpp 中包含的目录 KR 项目。 使用 <code>#include &quot;krvn.hpp&quot;</code> 从 C++20 a 节 main.kr. 打开 Linux 在包括标题之前 KRVN_DYNAMIC 必须加以界定,或 libkrvn.so 必须有链接。 地点 KRVN.dll 或 单曲 libkrvn.so 。在可执行文件旁边。 打开 examples/main.kr.in 您可以找到一个完整的示例。 客户和客户都不 Broker 进口 SDL 或游戏代码。</p>
 <h2>生命周期</h2>
-<p>一人拥有者 Context,没有副本。 在开始前, 设定限制和模式 。 创建接收代理地址 TCP- 端口、应用程序标识符、主机身份 Relay- 政策和可选密码 发生时 READY 已邀请。 第一次呼叫分析 客人和应用程序标识 指纹和 Broker 检查。 呼叫在确认后才会加入。 成功呼叫意味着接受命令. 只有 CONNEEDEP 给出对等点 I/O 免费的。 包装器在检索此事件时接受对等点 。 在提交私人内容之前,先用内部认证的协议对对应方进行验证。</p>
-<p>民意调查没有, READY, CONNECTED, CLOSED, ERROR_EVENT,被收录或停止。 统计器提供路径和以毫秒计的运输初始时间测量. 这不是一个连续的耐久性测量。 连接出错后, 丢弃流 。 在新会话前叫停 停放出行可复出. 新的尝试需要有效的访问证明. DNS, TLS 插座在运行 Go- 工人们 毁道者弃取取取取取 工人在终止合同后同步终止合同。</p>
+<p>一人拥有者 Context,没有副本。 开始之前 <code>ca</code>, <code>limit</code> 财务报告和已审计财务报表 <code>mode</code> 配置必须配置。 <code>create</code> 接收经纪人地址 TCP- 端口、应用程序标识符、主机身份 Relay- 政策和可选密码 发生时 <code>READY</code> 即 <code>invite</code> 可用。 客人先来 <code>parse</code> 呼叫和应用程序识别符、指纹和 Broker 检查。 只有在确认后 <code>join</code> 呼叫,请回答 成功呼叫意味着接受命令. 第一届 <code>CONNECTED</code> 给端点 I/O 免费的。 包装器在检索此事件时接受对等点 。 在提交私人内容之前,先用内部认证的协议对对应方进行验证。</p>
+<p><code>poll</code> 交付 <code>NONE</code>, <code>READY</code>, <code>CONNECTED</code>, <code>CLOSED</code>, <code>ERROR_EVENT</code>, <code>LISTED</code> 或 减 减 <code>STOPPED</code>. <code>stats</code> 提供以毫秒计的运输路径和初始时间。 这不是一个连续的耐久性测量。 连接出错后, 丢弃流 。 在新会议之前 <code>stop</code> 呼叫,请回答 <code>stop</code> 财务报告和已审计财务报表 <code>leave</code> 重复。 新的尝试需要有效的访问证明. DNS, TLS 插座在运行 Go- 工人们 毁道者弃取取取取取 工人在终止合同后同步终止合同。</p>
 <h2>C-ABI</h2>
-<p>krvn_v1 接受指针 krvn_request 依据 api/krvn.h. 本地电话 uint64_t 单指手柄,四把 uint32_t 用于操作,对等,长度和容量,以及指向呼叫器缓冲器的指针. 新的写手柄。 自由会把他带走的 最大值( O) 32 每个库的背景,最多 31 每间房的对手 呼叫客户后,没有指示器。 电话 API 需要完全在呼叫中可访问的有效内存。</p>
-<p>CREATE 预计将有8个零终止 UTF-8- 场位顺序 Broker, App, Pin, , , Relay-Bit 密码 CA文件 模式 参与者限制 Join正在等待邀请 Relay-Bit 密码 CA文件和模式 Relay- 位数是 0 或 减 减 1 以示众生. PARSE 取出一个字段并用 Broker, 平、App、别名和 Relay- 毕特 INVITE 返回一个零终止邀请 。 POLL和STATS使用类型,对等ID,路径,出错类别,并使用毫秒. 数字是小数的文本。 控制缓冲器,不超过 8192 字节. 支出超过投入。 AccessepT或OPEN激活对等点的双向流。 关闭或 DISCONNECT 取消此操作 。 同伴身份识别只能在其会话内使用.</p>
-<p>READ和WRITE与任何字节合作,允许部分访问. 返回正数,表示已转移或已分级的字节数; 0 备忘 WOULD_BLOCK, −1 用于 EOF 或 缺席对等点, -2 无效参数,−3 限制容量,−4 条件错误,且 -5 用于不支持的频道。 在下个勾选时重复暂时封杀的呼叫 。 申请表规定了自己的总时限。 TCP 数据图没有可用。 UDP 最多使用SEND和接收 1024 应用字节. 一个接收到的缓冲器太小,会丢弃数据克.</p>
-<p>ABI 缓冲器,每个对等方每个方向,最多 16 溪流( 溪流) 32 KiB 加上更活跃 I/O 最多为 12 数据图. 活动队列应 128 每一上下文的位置 。 过度流结束受影响的上下文. 游戏循环之外运行的自有CA文件的连接设置和文件访问权限. C++ 信封只检查应用程序和系统目录中的 DLL 。</p>
+<p>krvn_v1 接受指针 krvn_request 依据 api/krvn.h. 本地电话 uint64_t 单指手柄,四把 uint32_t 用于操作,对等,长度和容量,以及指向呼叫器缓冲器的指针. <code>NEW</code> 写出手柄。 <code>FREE</code> 释放出手柄。 最大值( O) 32 每个库的背景,最多 31 同伴每间. 呼叫客户后,没有指示器。 电话 API 需要完全在呼叫中可访问的有效内存。</p>
+<p><code>CREATE</code> 期望8个零终止 UTF-8- 场位顺序 Broker, App, Pin, , , Relay- 密码, CA- 文件、模式、参与者限制 <code>JOIN</code> 等待邀请 Relay- 密码, CA- 文件和模式 Relay- 位数是 0 或 减 减 1 以示众生. <code>PARSE</code> 取一个字段并回答 Broker, 平、App、别名和 Relay- 毕特 <code>INVITE</code> 返回零终止邀请。 <code>POLL</code> 财务报告和已审计财务报表 <code>STATS</code> 使用类型, 端点..ID,路径,出错类别和毫秒。 数字是小数字符串。 最大控制缓冲大小 8192 字节。 输出覆盖输入。 <code>ACCEPT</code> 或 减 减 <code>OPEN</code> 激活对等点的双向流。 <code>CLOSE</code> 或 减 减 <code>DISCONNECT</code> 把这个断了 同伴身份识别只能在其会话内使用.</p>
+<p><code>READ</code> 财务报告和已审计财务报表 <code>WRITE</code> 支持部分转让。 <code>WRITE</code> 最多排队数 32768 每通电话的字节数 。 阳性返回值表示已读取或队列的字节数 。 下一场呼叫只发送剩下的字节.</p>
+<table>
+<thead>
+<tr>
+<th>返回值</th>
+<th>常数</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>KRVN_AGAIN</code></td>
+<td>暂时封锁</td>
+</tr>
+<tr>
+<td>−1</td>
+<td><code>KRVN_EOF</code></td>
+<td>连接已关闭或未知端点</td>
+</tr>
+<tr>
+<td>−2</td>
+<td><code>KRVN_INVALID</code></td>
+<td>无效的参数</td>
+</tr>
+<tr>
+<td>−3</td>
+<td><code>KRVN_LIMIT</code></td>
+<td>达到能力限制</td>
+</tr>
+<tr>
+<td>−4</td>
+<td><code>KRVN_STATE</code></td>
+<td>无效状态</td>
+</tr>
+<tr>
+<td>−5</td>
+<td><code>KRVN_UNSUPPORTED</code></td>
+<td>不支持的频道</td>
+</tr>
+</tbody>
+</table>
+<p>在下个勾选时重复暂时封杀的呼叫 。 申请表规定了自己的总时限。 TCP 数据图没有可用。 UDP <code>SEND</code> 财务报告和已审计财务报表 <code>RECEIVE</code> 使用时间不超过 1024 应用字节. 如果一个数据图超过非空域接收缓冲器 <code>RECEIVE</code> 丢弃它,然后返回 <code>KRVN_LIMIT</code>.</p>
+<p>电话 ABI 每个方向的对等方缓冲器,最多 16 溪流( 溪流) 32 KiB 加上更活跃 I/O 最多为 12 数据图. 活动队列应 128 每一上下文的位置 。 过度流结束受影响的上下文. 自己连接的设置和文件访问 CA- 档案运行在游戏循环之外。 C++ 信封检查 DLL 仅在应用程序和系统目录中。</p>
 <h2>版本的添加 2.0</h2>
-<p>所有电话都是通过同一个ABI打的. 就是这样 <a href="KRVN-docs-Verzeichnis.md.html">清单</a> 解释过程和限制. 输入是用空字节终止的字符串 。</p>
+<p>所有电话都是通过同一方式打的 ABI. 就是这样 <a href="KRVN-docs-Verzeichnis.md.html">清单</a> 解释过程和限制. 输入是用空字节终止的字符串 。</p>
 <table>
 <thead>
 <tr>
@@ -28,37 +70,37 @@
 <tbody>
 <tr>
 <td>19</td>
-<td>META</td>
-<td>标题 区域 模式编号 游戏强度 公有 观众允许 主机针 设定在CREATE之前.</td>
+<td><code>META</code></td>
+<td>标题 区域 模式编号 游戏强度 公有 观众允许 主机针 占先 <code>CREATE</code> 装入。</td>
 </tr>
 <tr>
 <td>20</td>
-<td>BROWSE</td>
-<td>Broker, App, 保留字段, CA 文件, 目标强度, 游戏编号或 -1. 事件结果 6 (LISTED).</td>
+<td><code>BROWSE</code></td>
+<td>Broker, App, 保留字段, CA- 文件、目标强度、游戏编号或 -1. 事件结果 6 (<code>LISTED</code>).</td>
 </tr>
 <tr>
 <td>21</td>
-<td>ROOM</td>
+<td><code>ROOM</code></td>
 <td>索引关闭 0 位于对等领域。 提供代码,标题,区域,模式编号,强度,参与者,限制,密码要求, Relay 强迫,允许旁观者,只允许旁观者.</td>
 </tr>
 <tr>
 <td>22</td>
-<td>SHORT</td>
-<td>Broker, App, Pin 或空域, 代码, Relay-Bit 密码 CA文件 运输模式</td>
+<td><code>SHORT</code></td>
+<td>Broker, App, Pin 或空域, 代码, Relay- 密码, CA- 档案,运输模式。</td>
 </tr>
 <tr>
 <td>23</td>
-<td>SUCCESSOR</td>
+<td><code>SUCCESSOR</code></td>
 <td>向东道主提供后续者的保密密钥。</td>
 </tr>
 <tr>
 <td>24</td>
-<td>RECLAIM</td>
-<td>空间代码,接续键. 设定在 META 和 CREATE 之间 。</td>
+<td><code>RECLAIM</code></td>
+<td>空间代码,接续键. 介于 <code>META</code> 财务报告和已审计财务报表 <code>CREATE</code> 装入。</td>
 </tr>
 <tr>
 <td>25</td>
-<td>UPDATE</td>
+<td><code>UPDATE</code></td>
 <td>端点字段的模式编号和“仅查看者”标签的一个字段。</td>
 </tr>
 </tbody>

@@ -16,7 +16,7 @@ python -m pip install --only-binary=:all: -r tools/kr-language-analyzer/requirem
 python tools/kr-language-analyzer/test_analyzer.py ../kr-analyzer-compiler
 python tools/kr-language-analyzer/analyzer.py --compiler ../kr-analyzer-compiler --json ../kr-report.json --check
 </code></pre>
-<p>Zonder <code>--check</code> Het gereedschap werkt het gemarkeerde gedeelte van de README en de SVG bij. Met <code>--build KR_BUILD</code> Het onderzoek van de lokale bronnen in JSON. Bouw outputs en de gegenereerde online instructies blijven uitgesloten van de aandelen. Aan GitHub Elke run maakt de download <code>kr-language-report</code>. Alleen op hoofd kan een aparte taak bijwerken van de twee documentatiebestanden.</p>
+<p>Zonder <code>--check</code> het gereedschap werkt de gemarkeerde sectie van de README en dat SVG. Met <code>--build KR_BUILD</code> Het onderzoek van de lokale bronnen in JSON. Bouw outputs en de gegenereerde online instructies blijven uitgesloten van de aandelen. Aan GitHub Elke run maakt de download <code>kr-language-report</code>. Alleen op hoofd kan een aparte taak bijwerken van de twee documentatiebestanden.</p>
 <h2>Grenswaarden en reproduceerbaarheid</h2>
 <ul>
 <li>De basis is de onveranderde blobs in de Git index. Nieuwe lokale wijzigingen worden aangebracht na <code>git add</code> rekening gehouden. De lijst met bronformaten en header-toewijzingen is in <code>classify</code> en <code>EXT</code>. Gegevens, media, configuratie en documentatie zijn niet opgenomen in de broncode. De statistieken omvatten ook ontwikkelingsinstrumenten en tests.</li>

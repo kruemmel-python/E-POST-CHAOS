@@ -7,11 +7,11 @@
 <select id="lang" aria-label="语言"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" selected>简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
 <main class="reference"><small>简体中文 · 机器翻译 · <a href="../KRVN-docs-Transport.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · 房间和配对</h1>
 <h2>信任限度</h2>
-<p>邀会是访问的证明. 仅通过信任的频道共享 。 任何知道他们的人都可以加入,直到房间到期或关闭时为止,如果没有设置额外的密码. 重造房间给主持人新的秘密. 每一次加盟,包括再加盟,都获得新的同级ID和新的运输秘密. 仅凭简短的标识符就永远不能使您加入 。</p>
-<p>操作员自己认证 TLS 1.3,更适当 DNS- 或IP身份和有效证书链。 没有明确的CA文件,操作系统根就适用. 有了CA文件,只有存入其中的公有托管主播才适用. 文件没有包含私钥 。 千万别让外国信任主播从邀请中走出来 操作员在登录时可以看到源地址,应用程序标识符,加入时间,流量,空间秘密和可选密码. 用于 UDP 是通过操作员完成的。 外道也相会 TCP/TLS-Verbindungen 结束那里。 因此,机密申请交易需要独立的内部保护协议。 应用程序从独立收到的邀请中验证主机身份. 它不得由经纪人提供的资料取而代之。</p>
+<p>邀会是访问的证明. 仅通过信任的频道共享 。 任何知道他们的人都可以加入,直到房间到期或关闭时为止,如果没有设置额外的密码. 重造房间给主持人新的秘密. 每一个加入,包括重新加入,都将有一个新的同行 –  – ID 和新的运输秘密。 仅凭简短的标识符就永远不能使您加入 。</p>
+<p>操作员自己认证 TLS 1.3,更适当 DNS- 或 说 IP-身份和有效证书链。 没有明确 CA- 操作系统根部的操作 与 CA- 仅适用其中交存的公有信托锚。 文件没有包含私钥 。 千万别让外国信任主播从邀请中走出来 操作员在登录时可以看到源地址,应用程序标识符,加入时间,流量,空间秘密和可选密码. 用于 UDP 是通过操作员完成的。 外道也相会 TCP/TLS- 连接结束在那里。 因此,机密申请交易需要独立的内部保护协议。 应用程序从独立收到的邀请中验证主机身份. 它不得由经纪人提供的资料取而代之。</p>
 <p>主机为对等端 1. 其他身份证是单通每间房 2 不超过 4294967295 获授. 没有同伴通过有效载荷数据或自由套接字参数确定目标. 电话 Broker 仅允许在确认的成员和同室主机之间相接相接的恒星. 玩角色如观众在自己的频道内检查应用程序.</p>
 <h2>邀请</h2>
-<p>前缀 <code>KRVN1.</code>,随后根据 RFC 解开 Base64url 键入 4648,合计不超过 1536 ASCII 字节. 解码器 UTF-8-JSON- 文字有确切的结构领域 <code>Invitation</code> ,在字段之间没有空格。 参考编码是 Go encoding/json.Marshal. 重复编码时偏离,额外的字段,重复密钥,错误的类型和未知版本被拒绝.</p>
+<p>前缀 <code>KRVN1.</code>,随后未添加 Base64url 之后 RFC 4648,合计不超过 1536 ASCII- 贝特斯 解码器 UTF-8-JSON- 文字有确切的结构领域 <code>Invitation</code> ,在字段之间没有空格。 参考编码是 Go encoding/json.Marshal. 重复编码时偏离,额外的字段,重复密钥,错误的类型和未知版本被拒绝.</p>
 <table>
 <thead>
 <tr>
@@ -30,19 +30,19 @@
 </tr>
 <tr>
 <td>应用,平</td>
-<td>a. 分别是ASCII字母、数字、点、下划线或连字符; 1 改为 64 菲格。 \ N 128 实体。 应用程序定义并检查了混凝土的平针格式</td>
+<td>每项措施如下 ASCII- 字母、数字、指向、下划线或连字符, 1 改为 64 菲格。 \ N 128 实体。 应用程序定义并检查了混凝土的平针格式</td>
 </tr>
 <tr>
 <td>代码</td>
-<td>5 随机字节数 Base32 并且没有铺垫 2 Base32 斯哈的标志256- 检查前八个字符的和数 碰撞正在进行中 Broker 不包括</td>
+<td>5 随机字节数 Base32 并且没有铺垫 2 Base32 标志 SHA-256- 检查前八个字符的和数 碰撞正在进行中 Broker 不包括</td>
 </tr>
 <tr>
 <td>调试</td>
-<td>32 密码随机字节为 43 基数64url 标志, 不加贴</td>
+<td>32 密码随机字节为 43 Base64url 不粘贴的标志</td>
 </tr>
 <tr>
 <td>过期</td>
-<td>UTC 时间 整秒, 最大 24 小时有效。 客户端在检查上限时可容忍一分钟的领先</td>
+<td>UTC 以整秒计的解开时间, 最大 24 小时有效。 客户端在检查上限时可容忍一分钟的领先</td>
 </tr>
 <tr>
 <td>RelayOnly</td>
@@ -55,18 +55,18 @@
 <p>每条消息都从八分点开始 <code>4b 52 01 00</code> 备忘 KR, 版本 1 并保留了无字节。 那时,有一个没有标志的 16- 网字节顺序和准确度的比特长度字段 1 改为 4096 字节 UTF-8-JSON. 长度只计算信件正文 。 如果出现偏差,则频道终止. 该版本完全通过头接受,不降级. 电话 JSON- 博迪像邀请函一样夸张 顺序和类型也适用于发射机作为空白字符串,0或0而使用的未用字段. 写错了</p>
 <pre><code class="language-json">{&quot;Type&quot;:&quot;ping&quot;,&quot;App&quot;:&quot;&quot;,&quot;Mode&quot;:&quot;&quot;,&quot;Policy&quot;:false,&quot;Code&quot;:&quot;&quot;,&quot;Token&quot;:&quot;&quot;,&quot;Password&quot;:&quot;&quot;,&quot;Limit&quot;:0,&quot;Peer&quot;:0,&quot;Session&quot;:&quot;&quot;,&quot;Expiry&quot;:0}
 </code></pre>
-<p>类型, App, 模式, 代码, 托肯, 密码和会话是字符串, 策略是布尔( Boolean) 。 限制是整数, 在空间创建中 2 改为 32. 平头是无迹可寻的 32- 位数。 过期是签注 64- 位数。 作用完全来自联系和登记。</p>
+<p>类型, App, 模式, 代码, 托肯, 密码和会话是字符串, 策略是布尔( Boolean) 。 限制是整数, 在空间创建中 2 改为 32. 平头是无迹可寻的 32-Bit- 数 过期是签注 64-Bit- 数 作用完全来自联系和登记。</p>
 <ol>
 <li>第一个信息是 <code>create</code>, <code>join</code> 或 减 减 <code>data</code> 允许。 前两作分别取名&quot;App&quot;,&quot;Mode&quot;,&quot;政策&quot;,&quot;密码&quot;和&quot;限制&quot;. 也加入呼叫代码和信使. 被占用的角色被输入到一个共同的锁下. 电话 Broker 答 问 <code>ready</code> 与对等者、 代码、 托肯和过期或拒绝加入 <code>full</code>, <code>denied</code>, <code>path</code> 或 减 减 <code>busy</code>.</li>
 <li>两个模式之间的切口都由每位来宾决定. <code>tcp</code> 已执行 TCP, <code>relay</code> UDP-Relay, <code>direct</code> 直接UDP 财务报告和已审计财务报表 <code>auto</code> 留下可用的选择。 相互矛盾的强制模式被拒绝。 仅一次 Relay 然后,直接交通在 UDP 登记被排除在外。</li>
-<li><code>offer</code> 给客人取名 , 谈判 UDP- 模式,政策,一个新鲜的普通 256- 硬币上的双键和单独的 256- 每一页都保密 地址和端口来自邀请函. 客人不通过控制频道获得其他参与者的地址. 双方报告其企图 <code>vote</code> 带有嘉宾身份和确定模式。 来源于 TLS- 频道 一直到结果 UDP 应用程序的数据被屏蔽 。 <code>commit</code> 解锁联合确认的路径 。 电话 UDP- 检查和等待投票,包括控制交通有不同的最后期限。 第二为六相.</li>
+<li><code>offer</code> 打电话给客人..ID,谈判 UDP- 模式,政策,一个新鲜的普通 256- 硬币上的双键和单独的 256- 每一页都保密 地址和端口来自邀请函. 客人不通过控制频道获得其他参与者的地址. 双方报告其企图 <code>vote</code> 和客人一起来..ID 和定出的方式, 来源于 TLS- 频道 一直到结果 UDP 应用程序的数据被屏蔽 。 <code>commit</code> 解锁联合确认的路径 。 电话 UDP- 检查和等待投票,包括控制交通有不同的最后期限。 第二为六相.</li>
 <li>发生时 TCP 或失败的自动 UDP- 获选奖 <code>link</code> 两种不同的类型 256- 票价为代币,每个频道和合伙人各一张。 每个页面打开另一个已检查 TLS- 连接到同一个地方 Broker 发送 <code>data</code> 带着票 任务在解剖学上被消耗. 申请后 Broker 每个数据通道上一个 <code>ok</code>- 佛莱姆 不变的双向字节流从那里开始。 失去连接时,双向终止. TCP 不提供单独的数据格网。</li>
-<li>客户端发送所有 15 中学 <code>ping</code>,其中 Broker 答 问 <code>pong</code>. 无活动限制是 45 秒数。 <code>drop</code> 将客人分开,只有主持人或客人本人可以触发这个. <code>leave</code>, 频道结束或到期后,成员即被取消。 接收主机 <code>left</code> 带客人身份证 失去主机会结束房间 在新加入后,应用程序将再次从其完全认证和同步进程入手. 袖子形状 TLS- 电流没有重接</li>
+<li>客户端发送所有 15 中学 <code>ping</code>,其中 Broker 答 问 <code>pong</code>. 无活动限制是 45 秒数。 <code>drop</code> 将客人分开,只有主持人或客人本人可以触发这个. <code>leave</code>, 频道结束或到期后,成员即被取消。 接收主机 <code>left</code> 和客人一起来..ID. 失去主机会结束房间 在新加入后,应用程序将再次从其完全认证和同步进程入手. 袖子形状 TLS- 电流没有重接</li>
 </ol>
 <h2>资源</h2>
-<p>不超过一个进程 256 会议室和 1024 TCP- 连接。 每个源 IP 128 打开连接。 固定的一秒钟窗口限制连接假设 512 全球及 128 每个IP,注册时间 48 每个IP和控制信件 100 每一成员。 每一个控制通道 128 正在发送的消息通道可供使用 。 客户最多持有 128 之前的事件。 超载导致受影响过程被否决或终止. 握手和注册时间限为8秒. 配对需要在10秒内实现两个数据通道.</p>
-<p>TCP- 水管有每个方向 32 KiB. 写权限在10秒后失效. 每个方向可扩展一秒钟窗口,最多可达到 16 MiB 转调。 每个源IP和空格的上限各有 128 MiB, 环球 512 MiB. 如果预算用完,受影响的夫妇最多只能等待一次 32-KiB 将每个方向的缓冲读取到下一个共享发布. 如果这个留了十秒, 连接就会断开 。 这些是保护性限制,而不是数据率的保证。</p>
-<p>密码不超过 128 UTF-8- 长的 电话 Broker 仅在主内存中保留带新鲜度的衍生测试值 32- 烧盐 配置 v1 使用 PBKDF2- HMAC- SHA256 与 600000 重复次数和 32 字节结果. 最多两个计算同时进行。 最高 16 还应允许进行最长为四秒钟的试验。 超载时,忙来相随. 客户端协议中没有可导密码检查值 。</p>
+<p>不超过一个进程 256 会议室和 1024 TCP- 连接。 每个来源IP 128 打开连接。 固定的一秒钟窗口限制连接假设 512 全球及 128 百分比 IP,在 48 百分比 IP 和控制信件的 100 每一成员。 每一个控制通道 128 正在发送的消息通道可供使用 。 客户最多持有 128 之前的事件。 超载导致受影响过程被否决或终止. 握手和注册时间限为8秒. 配对需要在10秒内实现两个数据通道.</p>
+<p>TCP- 水管有每个方向 32 KiB. 写权限在10秒后失效. 每个方向可扩展一秒钟窗口,最多可达到 16 MiB 转调。 每个来源的上限IP 空间各占一 128 MiB, 环球 512 MiB. 如果预算用完,受影响的夫妇最多只能等待一次 32-KiB 将每个方向的缓冲读取到下一个共享发布. 如果这个留了十秒, 连接就会断开 。 这些是保护性限制,而不是数据率的保证。</p>
+<p>密码不超过 128 UTF-8- 长的 电话 Broker 仅在主内存中保留带新鲜度的衍生测试值 32- 烧盐 使用配置文件 v1 PBKDF2-HMAC-SHA-256 与 600000 重复次数和 32 字节结果. 最多两个计算同时进行。 最高 16 还应允许进行最长为四秒钟的试验。 超载时,忙来相随. 客户端协议中没有可导密码检查值 。</p>
 <h2>复制</h2>
 <p>从模块根 Go 1.26 或起新而有标准之库. 测试生成临时的自有证书,而不包含永久系统条目.</p>
 <pre><code class="language-powershell">go test ./transport -run 'Test(P01|P02|T01TCP|L02)$' -count=1 -json

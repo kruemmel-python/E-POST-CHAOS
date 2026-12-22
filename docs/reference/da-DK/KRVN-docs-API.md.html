@@ -6,15 +6,57 @@
 <nav><a href="../../developer.html?lang=da-DK#d4">← Udviklerhåndbog</a><a href="../../index.html?lang=da-DK">Spilvejledning</a></nav>
 <select id="lang" aria-label="Sprog"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" selected>Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
 <main class="reference"><small>Dansk · Maskinoversættelse · <a href="../KRVN-docs-API.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · Integration i et andet projekt</h1>
-<p>Kopiér api/krvn.h og api/krvn.hpp til mappen med dine KR projekt. Anvendelse #include &quot;krvn.hpp&quot; EU @-@ landene C++20 a main.kr. Til Linux før overskriften er medtaget KRVN_DYNAMIC skal defineres, eller libkrvn.so skal være forbundet. Sted KRVN.dll eller libkrvn.so ved siden af den eksekverbare. Til examples/main.kr.in du kan finde et komplet eksempel. Hverken kunden eller Broker Import SDL eller spilkode.</p>
+<p>Kopiér api/krvn.h og api/krvn.hpp til mappen med dine KR projekt. Anvendelse <code>#include &quot;krvn.hpp&quot;</code> fra C++20 a main.kr. Til Linux før overskriften er medtaget KRVN_DYNAMIC skal defineres, eller libkrvn.so skal være forbundet. Sted KRVN. dll eller libkrvn.so ved siden af den eksekverbare. Til examples/main.kr.in du kan finde et komplet eksempel. Hverken kunden eller Broker Import SDL eller spilkode.</p>
 <h2>Livscyklus</h2>
-<p>En ejer pr Context, ingen kopier. Før start ca, grænse og tilstand indstillet. create modtager mægleradressen med TCP- havn, ansøgningsnummer, værtsidentitet Relay- Politik og en valgfri adgangskode. I tilfælde af READY Invitation er tilgængelig. Første kalde op parse på gæst og ansøgningen id, fingeraftryk og Broker Tjek. Ring først til efter bekræftelse. Succesfuld opkald betyder accepteret ordre. Kun CONNECTED giver peer for I/O Fri. Indpakningen accepterer peer, når du henter denne begivenhed. Verificer modstykket med en intern godkendt protokol, før du indsender privat indhold.</p>
-<p>meningsmåling giver NONE, READY, CONNECTED, CLOSED, ERROR_EVENT, er optaget eller er blevet afbrudt. statistik giver sti og den indledende tidsmåling af transport i millisekunder. Dette er ikke en kontinuerlig latensitetsmåling. Efter en forbindelsesfejl, kassér strømmen. Ring til et stop før en ny session. Stop og gå er gentagelige. Et nyt forsøg kræver et gyldigt bevis for adgang. DNS, TLS Og stikkontakter er på vej Go- Arbejdstagere. Ødelæggeren smider håndtaget ud. Arbejderne ophører asynkron efter opsigelse.</p>
+<p>En ejer pr Context, ingen kopier. Før du begynder <code>ca</code>, <code>limit</code> og <code>mode</code> skal konfigureres. <code>create</code> modtager mægleradressen med TCP- havn, ansøgningsnummer, værtsidentitet Relay- Politik og en valgfri adgangskode. I tilfælde af <code>READY</code> er  <code>invite</code> Tilgængelig. Gæsten først <code>parse</code> opkaldsnummer og ansøgningsnummer, fingeraftryk og Broker Tjek. Først efter bekræftelse <code>join</code> - Jeg ringer. Succesfuld opkald betyder accepteret ordre. Første <code>CONNECTED</code> Giv peer for I/O Fri. Indpakningen accepterer peer, når du henter denne begivenhed. Verificer modstykket med en intern godkendt protokol, før du indsender privat indhold.</p>
+<p><code>poll</code> Levering <code>NONE</code>, <code>READY</code>, <code>CONNECTED</code>, <code>CLOSED</code>, <code>ERROR_EVENT</code>, <code>LISTED</code> eller <code>STOPPED</code>. <code>stats</code> Giver sti og indledende tidsmåling af transport i millisekunder. Dette er ikke en kontinuerlig latensitetsmåling. Efter en forbindelsesfejl, kassér strømmen. Før et nyt møde <code>stop</code> - Jeg ringer. <code>stop</code> og <code>leave</code> er repeterbare. Et nyt forsøg kræver et gyldigt bevis for adgang. DNS, TLS Og stikkontakter er på vej Go- Arbejdstagere. Ødelæggeren smider håndtaget ud. Arbejderne ophører asynkron efter opsigelse.</p>
 <h2>C-ABI</h2>
-<p>krvn_v1 accepterer en pointer til krvn_request I henhold til api/krvn.h. Det indfødte opkald bruges uint64_t for det monotonalt tildelte håndtag, fire uint32_t for drift, peer, længde og kapacitet samt pointeren til opkaldsbufferen. New York skriver håndtaget. Fri vil tage ham væk. Maksimum 32 Kontekster pr. bibliotek, op til 31 Modsætninger pr. værelse. Der er ingen tips tilbage efter opkaldet til klienten. Den API kræver gyldig hukommelse, der udelukkende er tilgængelig under opkaldet.</p>
-<p>CREATE forventer otte nul - afsluttet UTF-8- felter i rækkefølge Broker, App, Pin, Relay- Bit, password, CA @-@ fil, mode, deltagergrænse. JOIN forventer en invitation, Relay- Lidt, kodeord, CA @-@ fil og tilstand. Relay- er bit 0 eller 1 som et tegn. PARSE tager et felt og svar med Broker, Pin, App, Alias og Relay- bit. INVITE returnerer en nulløsning. POLL og STATS bruger type, peer @-@ ID, sti, fejlkategori og millisekunder. Numre er decimaler. Styrepuffere, der ikke overstiger  8192 Byte. Udgifterne går over input. ACCEPT eller OPEN aktiverer peer &amp;apos; ens ene tovejs strøm. Lukning eller diskonnektion annullerer dette. Peer @-@ id &amp;apos; er må kun anvendes i deres session.</p>
-<p>LÆS og WRITE arbejde med alle bytes og tillade delvis adgang. tilbagefører positivt for antallet af byte, der er overført eller klassificeret 0 til WOULD_BLOCK, −1 for EOF eller fraværende peer, −2 - for ugyldige argumenter3 - for kapacitetsbegrænsninger4 for forkert tilstand og −5 for en ikke understøttet kanal. Gentag midlertidigt blokerede opkald i næste kryds. Ansøgningen fastsætter sin egen samlede frist. TCP Datagrundlag er ikke tilgængelige. UDP SEND og RECEVE højst 1024 Application bytes. En modtagebuffer, der er for lille til at kassere datagrammet.</p>
-<p>ABI @-@ bufferne pr. peer pr. retning op til 16 Streamblocks à 32 KiB plus mere aktiv I/O og op til 12 Datamater. Begivenhedskøen skal  128 Steder pr. kontekst. Overflow afslutter den berørte kontekst. Forbindelsesopsætning og filadgang til egne CA @-@ filer kører uden for spilløkken. C + + kuvert kun kontrollerer DLL i ansøgningen og systemet mappe.</p>
+<p>krvn_v1 accepterer en pointer til krvn_request I henhold til api/krvn.h. Det indfødte opkald bruges uint64_t for det monotonalt tildelte håndtag, fire uint32_t for drift, peer, længde og kapacitet samt pointeren til opkaldsbufferen. <code>NEW</code> skriver håndtaget. <code>FREE</code> frigiver håndtaget. Maksimum 32 Kontekster pr. bibliotek, op til 31 peers per room. Der er ingen tips tilbage efter opkaldet til klienten. Den API kræver gyldig hukommelse, der udelukkende er tilgængelig under opkaldet.</p>
+<p><code>CREATE</code> Forventede 8 nul - afsluttet UTF-8- felter i rækkefølge Broker, App, Pin, Relay- bit, password, CA- Fil, tilstand, deltagergrænse. <code>JOIN</code> venter på invitationen, Relay- bit, password, CA- Fil og tilstand. Relay- er bit 0 eller 1 som et tegn. <code>PARSE</code> Tager et felt og svar med Broker, Pin, App, Alias og Relay- bit. <code>INVITE</code> returnerer en nulstillet invitation. <code>POLL</code> og <code>STATS</code> Brugstype, peer -ID, sti, fejlkategori og millisekunder. Numre er decimalstrenge. Maksimal kontrolbufferstørrelse 8192 bytes. Output overskriver input. <code>ACCEPT</code> eller <code>OPEN</code> aktiverer peer @-@ ens ene tovejsstrøm. <code>CLOSE</code> eller <code>DISCONNECT</code> - Stop det her. Peer @-@ id &amp;apos; er må kun anvendes i deres session.</p>
+<p><code>READ</code> og <code>WRITE</code> støtte delvise overførsler. <code>WRITE</code> højst køer 32768 Bytes per opkald. En positiv returværdi angiver antallet af bytes, der er læst eller i kø. Send kun de resterende bytes ved næste opkald.</p>
+<table>
+<thead>
+<tr>
+<th>Afkastet værdi</th>
+<th>Konstant</th>
+<th>Betydning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>KRVN_AGAIN</code></td>
+<td>Midlertidigt blokeret</td>
+</tr>
+<tr>
+<td>−1</td>
+<td><code>KRVN_EOF</code></td>
+<td>Forbindelse lukket eller ukendt peer</td>
+</tr>
+<tr>
+<td>−2</td>
+<td><code>KRVN_INVALID</code></td>
+<td>Ugyldige argumenter</td>
+</tr>
+<tr>
+<td>−3</td>
+<td><code>KRVN_LIMIT</code></td>
+<td>Kapacitetsgrænse nået</td>
+</tr>
+<tr>
+<td>−4</td>
+<td><code>KRVN_STATE</code></td>
+<td>Ugyldig tilstand</td>
+</tr>
+<tr>
+<td>−5</td>
+<td><code>KRVN_UNSUPPORTED</code></td>
+<td>Ikke understøttet kanal</td>
+</tr>
+</tbody>
+</table>
+<p>Gentag midlertidigt blokerede opkald i næste kryds. Ansøgningen fastsætter sin egen samlede frist. TCP Datagrundlag er ikke tilgængelige. UDP <code>SEND</code> og <code>RECEIVE</code> Brug ikke mere end 1024 Application bytes. Hvis et datagram overstiger den ikke @-@ tomme modtager buffer <code>RECEIVE</code> kasserer det og returnerer <code>KRVN_LIMIT</code>.</p>
+<p>Den ABI puffere pr. peer pr. retning op til 16 Streamblocks à 32 KiB plus mere aktiv I/O og op til 12 Datamater. Begivenhedskøen skal  128 Steder pr. kontekst. Overflow afslutter den berørte kontekst. Forbindelsesopsætning og filadgang til egen CA- Filer kører uden for spilloop. C + + konvolutten kontrollerer DLL kun i application og system mappe.</p>
 <h2>Tilføjelser til versionen 2.0</h2>
 <p>Alle opkald foretages via samme ABI. Det er <a href="KRVN-docs-Verzeichnis.md.html">Liste over lister</a> Forklarer processen og grænserne. Input er tegnstrenge afsluttet af null bytes.</p>
 <table>
@@ -28,37 +70,37 @@
 <tbody>
 <tr>
 <td>19</td>
-<td>META</td>
-<td>Titel, region, mode nummer, vildt styrke, offentlig, tilskuer tilladt, vært pin. Sæt før CREATE.</td>
+<td><code>META</code></td>
+<td>Titel, region, mode nummer, vildt styrke, offentlig, tilskuer tilladt, vært pin. Forudsætninger <code>CREATE</code> - Jeg har lagt det i.</td>
 </tr>
 <tr>
 <td>20</td>
-<td>BROWSE</td>
-<td>Broker, App, reserveret felt, CA @-@ fil, mål styrke, spilnummer eller −1. Resultat af begivenheden 6 (LISTED).</td>
+<td><code>BROWSE</code></td>
+<td>Broker, App, reserveret felt, CA- File, target styrke, spilnummer eller −1. Resultat af begivenheden 6 (<code>LISTED</code>).</td>
 </tr>
 <tr>
 <td>21</td>
-<td>ROOM</td>
+<td><code>ROOM</code></td>
 <td>Indeks uden 0 i peer @-@ feltet. Giver kode, titel, region, mode nummer, styrke, deltager, grænse, adgangskode kræves, Relay Tvangsfulde, tilladelige tilskuere, kun tilskuere.</td>
 </tr>
 <tr>
 <td>22</td>
-<td>SHORT</td>
-<td>Broker, App, Pin eller tom felt, Kode, Relay- Lidt, kodeord, CA @-@ fil, transporttilstand.</td>
+<td><code>SHORT</code></td>
+<td>Broker, App, Pin eller tom felt, Kode, Relay- bit, password, CA- Fil, transportmåde.</td>
 </tr>
 <tr>
 <td>23</td>
-<td>SUCCESSOR</td>
+<td><code>SUCCESSOR</code></td>
 <td>Leverer værten den fortrolige nøgle for efterfølgeren.</td>
 </tr>
 <tr>
 <td>24</td>
-<td>RECLAIM</td>
-<td>Rumkode, efterfølgernøgle. Sæt mellem META og CREATE.</td>
+<td><code>RECLAIM</code></td>
+<td>Rumkode, efterfølgernøgle. Mellem <code>META</code> og <code>CREATE</code> - Jeg har lagt det i.</td>
 </tr>
 <tr>
 <td>25</td>
-<td>UPDATE</td>
+<td><code>UPDATE</code></td>
 <td>Mode nummer i peer field og et felt til den eneste seerliste.</td>
 </tr>
 </tbody>

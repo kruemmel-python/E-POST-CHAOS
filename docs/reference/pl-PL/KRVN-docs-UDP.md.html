@@ -8,10 +8,10 @@
 <main class="reference"><small>Polski · Tłumaczenie maszynowe · <a href="../KRVN-docs-UDP.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · UDP- ścieżki</h1>
 <h2>Dedykacja i zaufanie</h2>
 <p>Przewód sterujący musi być  TLS trzy niezależne nagrody na parę i proces 32- Kluczyki Byte. W Broker Znam wszystkie trzy. Tylko jeden uczestnik otrzymuje jego indywidualny sekret brokera. Oba mają wspólny bezpośredni klucz. Po każdej zmianie należy wydać nowe klucze. Klucz nie może być używany na drugiej sesji. W UDP- Obudowa chroni przed osobami trzecimi. Dla końca - do - zakończenia ochrony przed Broker wniosek musi mieć własny, uwierzytelniony kanał, taki jak gra przypiętaTLS stosować.</p>
-<p>Testowane z Go 1.27.0 dnia Windows amd64. Instalowane Go- Biblioteka standardowa ( BSD - )3- Klauzula oferty z crypto/tls są  TLS- warstwa do QUIC, ale nie pełny transport QUIC. W testowanym module cache nie było żadnych quic - go. Ta implementacja wykorzystuje tylko standardowe biblioteki, bez nowej usługi VPN, sterowników lub pakietów do pobrania. Jest to własny protokół danych, bez QUIC lub STUN- Wniosek o zgodność.</p>
+<p>Testowane z Go 1.27.0 dnia Windows amd64. Instalowane Go- Biblioteka standardowa ( )BSD-3- Klauzula oferty z crypto/tls są  TLS warstwa QUIC, ale nie kompletny QUIC Transport. W testowanym module cache nie było żadnych quic - go. Ta implementacja wykorzystuje tylko standardowe biblioteki, bez nowych VPN Usługi, sterownik lub pakiet do pobrania. Jest to oddzielny protokół danych, bez QUIC- lub STUN- Wniosek o zgodność.</p>
 <h2>Budowa i wiążące</h2>
-<p>Wszystkie pakiety używają maksimum 1.200 Bytes UDP- ładunek, w tym 53 - To był wysiłek protokołu. IP - oraz UDP- Nagłówki są dodawane. Granica nie gwarantuje swobody rozdrobnienia. Jest UDP- Bramka brokera jest z TLS- Kanał kontrolny. Każda para będzie miała tylko jedną UDP- Gniazdo używane na stronie do rejestracji, weryfikacji i wysyłania. DNS oraz identyfikacja rodziny IP przed upływem czasu podejmowania decyzji.</p>
-<p>HKDF - SHA -256 Pochodzenie wykorzystuje pustą sól, odpowiedni klucz sesji i UTF-8- Tekst krvn/udp/v1/ a następnie w górę lub w dół do łącza brokera i host lub gość do bezpośredniego wysyłania. Pierwszy 32 Byte daje AES -256 Klucze, następny 16 Należy podać identyfikator przydziału publicznego. Standardowy GCM z losowym 96- Bit - Nonce ( szyfr ).NewGCMWithRandomNonce) chroni każdy pakiet. Wyjście kończy się najpóźniej po każdym klawiszu 2^31 Pakiety. Nowa para potrzebuje nowych kluczy.</p>
+<p>Wszystkie pakiety używają maksimum 1.200 Bytes UDP- ładunek, w tym 53 - To był wysiłek protokołu. IP- oraz UDP- Nagłówki są dodawane. Granica nie gwarantuje swobody rozdrobnienia. Jest UDP- Bramka brokera jest z TLS- Kanał kontrolny. Każda para będzie miała tylko jedną UDP- Gniazdo używane na stronie do rejestracji, weryfikacji i wysyłania. DNS oraz identyfikacja IP Rodzina jest przed czasem decyzji.</p>
+<p>W HKDF-SHA-256 Pochodzenie wykorzystuje pustą sól, odpowiedni klucz sesji i UTF-8- Tekst krvn/udp/v1/ a następnie w górę lub w dół do łącza brokera i host lub gość do bezpośredniego wysyłania. Pierwszy 32 Byte daje AES-256 Klucze, następny 16 Należy podać identyfikator przydziału publicznego. StandardowyGCM z losowym 96- Bit - Nonce ( szyfr ).NewGCMWithRandomNonce) chroni każdy pakiet. Wyjście kończy się najpóźniej po każdym klawiszu 2^31 Pakiety. Nowa para potrzebuje nowych kluczy.</p>
 <table>
 <thead>
 <tr>
@@ -42,11 +42,11 @@
 </tr>
 <tr>
 <td>Najnowsze 16 Bytes</td>
-<td>GCM - dzień</td>
+<td>GCM Data</td>
 </tr>
 </tbody>
 </table>
-<p>Bytes 0–24 są dodatkowymi danymi potwierdzonymi. Dopiero po ważnym dniu, czy odbiorca aktualizacji 512 Pakiet - szerokie okna powtarzające się w zależności od kierunku, sesji i typu. TCP- W tych opakowaniach nie ma miejsca kadrowanie. a. następujące urządzenia do pomiaru lub kontroli ciśnienia  UDP- Datagram zawiera dokładnie jedną ramkę.</p>
+<p>bajty 0–24 są dodatkowymi danymi potwierdzonymi. Dopiero po ważnym dniu, czy odbiorca aktualizacji 512 Pakiet - szerokie okna powtarzające się w zależności od kierunku, sesji i typu. TCP- W tych opakowaniach nie ma miejsca kadrowanie. a. następujące urządzenia do pomiaru lub kontroli ciśnienia  UDP- Datagram zawiera dokładnie jedną ramkę.</p>
 <table>
 <thead>
 <tr>
@@ -65,7 +65,7 @@
 </tr>
 <tr>
 <td>4 READY</td>
-<td>Tylko po potwierdzeniu obu adresów. Puste, jeśli tylko Relay, w inny sposób dozwolone kandydata w formacie binarnym netip.AddrPort ( IP, po którym następuje Little - Endian - Port ).</td>
+<td>Tylko po potwierdzeniu obu adresów. Puste, jeśli tylko Relay, w inny sposób dozwolone kandydata w formacie binarnym netip.AddrPort (IP po której następuje Little - Endian - Port.</td>
 </tr>
 <tr>
 <td>5/6 RELAY PROBE/OK, 7/8 DIRECT PROBE/OK</td>
@@ -77,7 +77,7 @@
 </tr>
 <tr>
 <td>10 RECEIPT</td>
-<td>Potwierdzony indeks segmentu i pozycja następnego czytania jako dwa duże - endian64- wartości bitowe.</td>
+<td>Potwierdzony indeks segmentu i pozycja następnego czytania jako dwa duże - endian64-Bit- wartości.</td>
 </tr>
 <tr>
 <td>11 MESSAGE</td>
@@ -89,16 +89,16 @@
 </tr>
 <tr>
 <td>14/15 FINISH/FINISHED</td>
-<td>Indeks za ostatnim segmentem jako 64- Bit - Big - Endian value.</td>
+<td>Indeks za ostatnim segmentem jako 64-Bit- Duża - endyjska wartość.</td>
 </tr>
 </tbody>
 </table>
 <p>Jeśli tylko Relay Jest Broker żaden adres partnera i klient nie ocenia kandydata. W Broker przyjmuje jako cel jedynie zarejestrowanego odpowiednika. W przypadku <a href="KRVN-docs-Verzeichnis.md.html">Zmiana UDP- Przydział</a> Nowe, uwierzytelnione wyzwanie potwierdza port źródłowy. Po utracie kanału sterowania konieczna jest nowa konfiguracja połączenia. W Relay Proces ograniczony do 1.024 Pary i na sekundę 30.000 Opakowania lub 21 MB na nadajnik i 250.000 FIG. 175 Całkowita MB. Dodatkowo stosuje się ograniczenia dotyczące absorpcji warstwy kontrolnej.</p>
 <h2>Zachowanie połączenia</h2>
-<p>Uścisk dłoni stara się maksymalnie 1.870 ms w odstępach czasu 100 ms wybrana ścieżka. Nie więcej niż 20 Dozwolone są bezpośrednie kontrole na stronie. Tryb automatyczny sprawdza równoległe Relay- Ulica. Potwierdzona bezpośrednia ścieżka ma pierwszeństwo. Jeśli potwierdzenie nie jest skuteczne Relay- Test UDP-Relay Wybrany. Warstwa sterująca równoważy głosy i może być używana w trybie automatycznym, jeśli nie udaje się TCP stosować. W 1.200 Sprawdzanie bajtów wykrywa wiele problemów z MTU, ale nie wykrywa dokładnej ścieżki MTU. W przypadku niepowodzenia w bieżącej transmisji konieczne jest nowe ustawienie połączenia. Nie ma przejrzystego przełączania lub bieżącej optymalizacji kosztów między ścieżkami.</p>
+<p>Uścisk dłoni stara się maksymalnie 1.870 ms w odstępach czasu 100 ms wybrana ścieżka. Nie więcej niż 20 Dozwolone są bezpośrednie kontrole na stronie. Tryb automatyczny sprawdza równoległe Relay- Ulica. Potwierdzona bezpośrednia ścieżka ma pierwszeństwo. Jeśli potwierdzenie nie jest skuteczne Relay- Test UDP-Relay Wybrany. Warstwa sterująca równoważy głosy i może być używana w trybie automatycznym, jeśli nie udaje się TCP stosować. W 1.200- Badania Byte rozpoznają wiele MTU- Problemy, ale nie określa dokładnej ścieżki -MTU. W przypadku niepowodzenia w bieżącej transmisji konieczne jest nowe ustawienie połączenia. Nie ma przejrzystego przełączania lub bieżącej optymalizacji kosztów między ścieżkami.</p>
 <p>Indeks segmentu oznacza stałą sekwencję bajtów. Jego długość jest uwierzytelniona długość datagramu minus rozmiar głowy. Powtarzanie używa tego samego indeksu i świeżych numerów pakietów. Kolejka zawiera do  256 Segmenty w zależności od kierunku. Tylko kompletny przedrostek jest dostarczany. Segmenty poza oknem odbiorczym nie otrzymują potwierdzenia. Są one retransmitowane, gdy nie ma miejsca. Nadajnik blokuje się, gdy okno jest wyczerpane do czasu potwierdzenia lub ostatecznego terminu. Indeks kończy się przed 2^60. Oddzielna kolejka danych odrzucona 32 oczekujące wiadomości dalsze wejścia.</p>
-<p>Kontrola przeciążania rozpoczyna się od  16 Rośnie wykładniczo, dodatkowo po pierwszym przerwie. W przypadku utraty, okno jest widoczne co najwyżej raz na przedział strat 80 Procent, co najmniej sześć segmentów. Nadajnik ogranicza wyjście do 24 segmenty na przełęcz z RTT - zależny zegar transmisji. Szacunki dotyczące RTT dotyczą tylko segmentów, które nie zostały ponownie wysłane. Filtr obciąża nowe wartości RTT z 1/8 i odchylenia bezwzględne z 1/4. Zegar wykorzystuje RTT plus pięć odchyleń, ograniczone do 45 ms do 2 s. Po 20 s bez potwierdzenia dla segmentów oczekujących, lub 40 s bez odbioru przerywa połączenie. Po 15 Przekaz się zatrzymał, wysłano żywą osobę.</p>
-<p>CloseWrite czeka na wszystkie potwierdzenia segmentów i potwierdzone zakończenie. Termin na pisanie ogranicza to czekanie. Zamknij połączenie natychmiast i może usunąć oczekujące dane. Odbierający EOF wymaga, aby cały ogłoszony przedrostek został przeczytany. Niecałkowicie otrzymany koniec prowadzi do przerwy zamiast udawania udanego EOF.</p>
+<p>Kontrola przeciążania rozpoczyna się od  16 Rośnie wykładniczo, dodatkowo po pierwszym przerwie. W przypadku utraty, okno jest widoczne co najwyżej raz na przedział strat 80 Procent, co najmniej sześć segmentów. Nadajnik ogranicza wyjście do 24 segmenty na przełęcz RTT- zależny zegar transmisji. W RTT Szacunkowe stosuje się tylko segmenty, które nie są ponownie wysłane. Nowe wagi filtra RTT- wartości z 1/8 i odchylenia bezwzględne z 1/4. Zegar jest używany RTT plus pięć odchyleń, ograniczone do 45 ms do 2 s. Po 20 s bez potwierdzenia dla segmentów oczekujących, lub 40 s bez odbioru przerywa połączenie. Po 15 Przekaz się zatrzymał, wysłano żywą osobę.</p>
+<p>CloseWrite czeka na wszystkie potwierdzenia segmentów i potwierdzone zakończenie. Termin na pisanie ogranicza to czekanie. Zamknij połączenie natychmiast i może usunąć oczekujące dane. Recepcja -EOF Zakłada, że cały ogłoszony przedrostek został przeczytany. Niecałkowicie odebrany koniec prowadzi do timeout zamiast udawania sukcesu EOF.</p>
 <h2>Testy lokalne</h2>
 <p>W katalogu pakietów z izolowanym Go- i katalogi temporalne.</p>
 <pre><code class="language-powershell">go test -timeout 8m -parallel 4 -json -count=1 ./udp

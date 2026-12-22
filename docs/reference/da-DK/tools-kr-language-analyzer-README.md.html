@@ -16,7 +16,7 @@ python -m pip install --only-binary=:all: -r tools/kr-language-analyzer/requirem
 python tools/kr-language-analyzer/test_analyzer.py ../kr-analyzer-compiler
 python tools/kr-language-analyzer/analyzer.py --compiler ../kr-analyzer-compiler --json ../kr-report.json --check
 </code></pre>
-<p>Uden <code>--check</code> Værktøjet opdaterer den markerede del af README og SVG. med <code>--build KR_BUILD</code> Det undersøger også lokale kilder i JSON. Byg udgange og de genererede online instruktioner forbliver udelukket fra aktierne. Til GitHub Hvert løb opretter download <code>kr-language-report</code>. Kun på hovedkontoret kan en separat jobopdatering de to dokumentationsfiler.</p>
+<p>Uden <code>--check</code> værktøjet opdaterer den markerede del af README og at SVG. med <code>--build KR_BUILD</code> Det undersøger også lokale kilder i JSON. Byg udgange og de genererede online instruktioner forbliver udelukket fra aktierne. Til GitHub Hvert løb opretter download <code>kr-language-report</code>. Kun på hovedkontoret kan en separat jobopdatering de to dokumentationsfiler.</p>
 <h2>Grænser og reproducerbarhed</h2>
 <ul>
 <li>Grundlaget er de uændrede klatter i Git @-@ indekset. Nye lokale ændringer foretages efter <code>git add</code> der tages hensyn til. Listen over kildeformater og header opgaver er i <code>classify</code> og <code>EXT</code>. Data, medier, konfiguration og dokumentation er ikke omfattet af kildekoden. Statistikkerne omfatter også udviklingsværktøjer og test.</li>

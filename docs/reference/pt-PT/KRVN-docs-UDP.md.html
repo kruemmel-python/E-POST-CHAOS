@@ -8,10 +8,10 @@
 <main class="reference"><small>Português (Portugal) · Tradução automática · <a href="../KRVN-docs-UDP.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · UDP- caminhos</h1>
 <h2>Dedicação e confiança</h2>
 <p>A ligação de controlo deve ser TLS premia três independentes por par e julgamento 32- Chaves de Byte. A Broker Eu conheço os três. Apenas um participante recebe o seu segredo de corretor individual. Ambas recebem a chave directa comum. Após cada alteração, novas chaves devem ser emitidas. Uma chave nunca deve ser usada para uma segunda sessão. A UDP-A habitação protege contra terceiros externos. Para protecção de ponta a ponta contra Broker a aplicação deve ter o seu próprio canal autenticado, como o jogo predefinidoTLS utilizar.</p>
-<p>Testado com Go 1.27.0 em Windows amd64. O instalado Go- Biblioteca padrão (BSD-)3-Clause ofertas com crypto/tls são TLS-camada para QUIC, mas não um transporte QUIC completo. No cache do módulo testado, nenhum quic-go estava disponível. Esta implementação usa apenas bibliotecas padrão, sem um novo serviço VPN, drivers ou download de pacotes. É o seu próprio protocolo de dados, sem QUIC ou STUN- Alegação de compatibilidade.</p>
+<p>Testado com Go 1.27.0 em Windows amd64. O instalado Go- Biblioteca padrão ()BSD-3-Clause ofertas com crypto/tls são TLS camada para QUIC, mas não um completo QUIC Transporte. No cache do módulo testado, nenhum quic-go estava disponível. Esta implementação utiliza apenas bibliotecas padrão, sem novas VPN Serviço, driver ou download do pacote. É um protocolo de dados separado, sem QUIC- ou STUN- Alegação de compatibilidade.</p>
 <h2>Construção e ligação</h2>
-<p>Todos os pacotes usam o máximo 1.200 Bytes UDP- carga útil, incluindo 53 - Esforço do protocolo Byte. IP e UDP- Os cabecilhas são adicionados. A fronteira não garante a liberdade de fragmentação. É sim UDP- O objectivo do corretor vem de TLS- Canal de controlo. Cada par terá apenas um UDP-Soquete usado por página para registro, verificação e envio. DNS e a identificação da família de PI estão antes do tempo de decisão.</p>
-<p>A HKDF-SHA..256 A derivação usa sal vazio, a respectiva chave de sessão e o UTF-8- Texto krvn/udp/v1/ seguido por cima ou para baixo para o link corretor e host ou convidado para a direção direta de envio. A primeira 32 O byte rende o AES-256 Chaves, a próxima 16 Byte o identificador de atribuição pública. GCM padrão com aleatório 96- Bit-Nonce (cifra).NewGCMWithRandomNonce) protege cada pacote. O resultado termina o mais tardar após cada tecla 2^31 Pacotes. Um novo par precisa de chaves novas.</p>
+<p>Todos os pacotes usam o máximo 1.200 Bytes UDP- carga útil, incluindo 53 - Esforço do protocolo Byte. IP- e UDP- Os cabecilhas são adicionados. A fronteira não garante a liberdade de fragmentação. É sim UDP- O objectivo do corretor vem de TLS- Canal de controlo. Cada par terá apenas um UDP-Soquete usado por página para registro, verificação e envio. DNS e identificar o IP A família está antes da hora da decisão.</p>
+<p>A HKDF-SHA-256 A derivação usa sal vazio, a respectiva chave de sessão e o UTF-8- Texto krvn/udp/v1/ seguido por cima ou para baixo para o link corretor e host ou convidado para a direção direta de envio. A primeira 32 O byte dá a AES-256 Chaves, a próxima 16 Byte o identificador de atribuição pública. PadrãoGCM com aleatório 96- Bit-Nonce (cifra).NewGCMWithRandomNonce) protege cada pacote. O resultado termina o mais tardar após cada tecla 2^31 Pacotes. Um novo par precisa de chaves novas.</p>
 <table>
 <thead>
 <tr>
@@ -42,11 +42,11 @@
 </tr>
 <tr>
 <td>Última 16 Bytes</td>
-<td>Dia do GCM</td>
+<td>GCM Data</td>
 </tr>
 </tbody>
 </table>
-<p>Bytes 0–24 são dados autenticados adicionais. Somente após o dia válido o destinatário atualiza o 512 Janelas de repetição largas por direção, sessão e tipo. TCP- O framing não ocorre nestes pacotes. Cada um dos seguintes elementos UDP- O Datagram contém exactamente uma moldura.</p>
+<p>bytes 0–24 são dados autenticados adicionais. Somente após o dia válido o destinatário atualiza o 512 Janelas de repetição largas por direção, sessão e tipo. TCP- O framing não ocorre nestes pacotes. Cada um dos seguintes elementos UDP- O Datagram contém exactamente uma moldura.</p>
 <table>
 <thead>
 <tr>
@@ -65,7 +65,7 @@
 </tr>
 <tr>
 <td>4 READY</td>
-<td>Só depois da confirmação de ambos os endereços. Vazio, se apenas Relay, caso contrário, o candidato permitido no formato binário de netip.AddrPort (IP seguido de Little-Endian-Port).</td>
+<td>Só depois da confirmação de ambos os endereços. Vazio, se apenas Relay, caso contrário, o candidato permitido no formato binário de netip.AddrPort (IP seguido por Little-Endian-Port.</td>
 </tr>
 <tr>
 <td>5/6 RELAY PROBE/OK, 7/8 DIRECT PROBE/OK</td>
@@ -77,7 +77,7 @@
 </tr>
 <tr>
 <td>10 RECEIPT</td>
-<td>Índice de segmento confirmado e posição de leitura seguinte como dois big-endian64- valores de bits.</td>
+<td>Índice de segmento confirmado e posição de leitura seguinte como dois big-endian64-Bit- Valores.</td>
 </tr>
 <tr>
 <td>11 MESSAGE</td>
@@ -89,16 +89,16 @@
 </tr>
 <tr>
 <td>14/15 FINISH/FINISHED</td>
-<td>Índice atrás do último segmento como 64- Valor de Big-Endian.</td>
+<td>Índice atrás do último segmento como 64-Bit- Um grande valor.</td>
 </tr>
 </tbody>
 </table>
 <p>Se ao menos Relay existe Broker não há endereço para o parceiro e o cliente não avalia um candidato. A Broker aceita como alvo apenas a contraparte registada. Em caso de <a href="KRVN-docs-Verzeichnis.md.html">Alteração da UDP- Atribuição</a> Um novo desafio autenticado confirma a porta de origem. Quando o canal de controle é perdido, uma nova configuração de conexão é necessária. A Relay Processo limitado a 1.024 Par e por segundo 30.000 Pacotes ou 21 MB por transmissor e 250.000 FIG. 175 Total MB. As restrições à captação da camada de controlo aplicam-se adicionalmente.</p>
 <h2>Comportamento da ligação</h2>
-<p>O aperto de mão tenta o máximo 1.870 ms em intervalos de 100 ms o caminho selecionado. Não mais do que 20 São permitidas verificações diretas por página. O modo automático verifica o paralelo Relay- Rua. Um caminho directo confirmado tem prioridade. Se a confirmação não for bem sucedida Relay- Teste UDP-Relay eleito. A camada de controle balanceia ambas as vozes e pode ser usada em modo automático se falhar TCP utilizar. A 1.200 A verificação de byte detecta muitos problemas MTU, mas não detecta um caminho exato MTU. No caso de uma falha na transmissão contínua, é necessária uma nova configuração de conexão. Não há comutação transparente ou otimização de custos contínua entre caminhos.</p>
+<p>O aperto de mão tenta o máximo 1.870 ms em intervalos de 100 ms o caminho selecionado. Não mais do que 20 São permitidas verificações diretas por página. O modo automático verifica o paralelo Relay- Rua. Um caminho directo confirmado tem prioridade. Se a confirmação não for bem sucedida Relay- Teste UDP-Relay eleito. A camada de controle balanceia ambas as vozes e pode ser usada em modo automático se falhar TCP utilizar. A 1.200-Byte teste reconhece muitos MTU- Problemas, mas não determina um caminho..MTU. No caso de uma falha na transmissão contínua, é necessária uma nova configuração de conexão. Não há comutação transparente ou otimização de custos contínua entre caminhos.</p>
 <p>Um índice de segmento denota uma sequência constante de bytes. Seu comprimento é o comprimento autenticado do datagram menos tamanhos de cabeça. Repetições usam o mesmo índice e números de embalagem novos. A fila deve conter, até 256 Segmentos por direcção. Apenas um prefixo completo é entregue. Segmentos fora da janela de recepção não recebem confirmação. São retransmitidos quando não há espaço. O transmissor bloqueia quando a janela está esgotada até a confirmação ou prazo. O índice termina antes 2^60. A fila de dados separada é descartada 32 mensagens de espera adicionais entradas.</p>
-<p>O controlo da sobrecarga deve ter início em 16 Só cresce exponencialmente, aditivamente após o primeiro intervalo. Em caso de perda, a janela é visível no máximo uma vez por intervalo de perda 80 Percentagem, pelo menos seis segmentos. O transmissor limita a saída para 24 segmentos por passagem com relógio de transmissão dependente de RTT. A estimativa RTT utiliza apenas segmentos que não são reenviados. O filtro pesa novos valores RTT com 1/8 e desvios absolutos com 1/4. O temporizador utiliza RTT mais cinco desvios, limitados a 45 ms to 2 s. Após 20 s sem confirmação para segmentos de espera, ou 40 s sem receber interrompe a ligação. Após 15 a pausa de transmissão, uma manutenção é enviada.</p>
-<p>CloseWrite espera por todas as confirmações de segmento e um final confirmado. Um prazo limite para escrever esta espera. Fechar termina a conexão imediatamente e pode descartar dados pendentes. Um EOF receptor requer que todo o prefixo anunciado tenha sido lido. Um fim recebido incompletamente leva ao tempo limite em vez de um EOF de sucesso.</p>
+<p>O controlo da sobrecarga deve ter início em 16 Só cresce exponencialmente, aditivamente após o primeiro intervalo. Em caso de perda, a janela é visível no máximo uma vez por intervalo de perda 80 Percentagem, pelo menos seis segmentos. O transmissor limita a saída para 24 segmentos por passagem com RTT- Relógio de transmissão dependente. A RTT Estimativa apenas utiliza segmentos que não são reenviados. O filtro pesa novo RTT- valores com 1/8 e desvios absolutos com 1/4. O temporizador é utilizado RTT mais cinco desvios, limitados a 45 ms to 2 s. Após 20 s sem confirmação para segmentos de espera, ou 40 s sem receber interrompe a ligação. Após 15 a pausa de transmissão, uma manutenção é enviada.</p>
+<p>CloseWrite espera por todas as confirmações de segmento e um final confirmado. Um prazo limite para escrever esta espera. Fechar termina a conexão imediatamente e pode descartar dados pendentes. Uma recepção..EOF assume que todo o prefixo anunciado foi lido. Um fim recebido incompletamente leva ao tempo limite em vez de um sucesso fingido EOF.</p>
 <h2>Testes locais</h2>
 <p>No diretório de pacotes com isolado Go- e listas temporárias.</p>
 <pre><code class="language-powershell">go test -timeout 8m -parallel 4 -json -count=1 ./udp

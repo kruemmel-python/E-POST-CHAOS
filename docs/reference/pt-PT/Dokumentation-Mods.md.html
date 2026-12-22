@@ -9,8 +9,8 @@
 <p>Abrir <strong>Gestão de mods da empresa</strong>. Com <strong>Enter</strong> Você joga a campanha selecionada. Com <strong>F6</strong> Os computadores lutam em todos os lugares. E quando se trata de vitória Enter no próximo capítulo. Em caso de derrota, repita o round. A apresentação deve sempre continuar a navegar. <strong>Esc</strong> e depois <strong>Q</strong> Levar de volta à lista do intervalo.</p>
 <h2>Criar o seu próprio pacote</h2>
 <ol>
-<li>Copiar <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Mods/Nachtschalter.epmod">Nachtschalter.epmod</a> da pasta de jogos. A pasta mod está ao lado do EXE ou em <code>%APPDATA%\KR\EPostChaos\Mods</code>.</li>
-<li>Abrir a cópia num editor de texto, como o KR Compiler IDE. Mude o título, o nome do autor e os valores desejados. Armazenamento como UTF-8 sem BOM com o final <code>.epmod</code>. Uma etapa de compilação é omitida.</li>
+<li>Copiar <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Mods/Nachtschalter.epmod">Nachtschalter.epmod</a> da pasta de jogos. A pasta mod está ao lado da EXE ou em <code>%APPDATA%\KR\EPostChaos\Mods</code>.</li>
+<li>Abrir a cópia num editor de texto, como o KR Compiler IDE. Mude o título, o nome do autor e os valores desejados. Armazenamento como UTF-8 Sem BOM com o fim <code>.epmod</code>. Uma etapa de compilação é omitida.</li>
 <li>Pressão na administração <strong>Tab</strong>. Um pacote inválido aparece no número “Rejeitado”. Para uma primeira tentativa, basta mudar a última rodada para <code>RUNDE 0 5 1 2 &quot;Rita räumt den Serverraum auf!&quot;</code>.</li>
 </ol>
 <h2>Estrutura e valores</h2>
@@ -18,7 +18,7 @@
 <table>
 <thead>
 <tr>
-<th>Secção 1</th>
+<th>Secção</th>
 <th>Informação da esquerda para a direita</th>
 </tr>
 </thead>
@@ -45,7 +45,7 @@
 </tr>
 <tr>
 <td><code>MUSIK</code></td>
-<td>Temporário 72–172 BPM e oito valores de meio tom de 0 para 36. Zero pausa a melodia.</td>
+<td>Temporário 72–172 BPM e oito valores de 0 para 36. Zero pausa a melodia.</td>
 </tr>
 <tr>
 <td><code>RUNDE</code></td>
@@ -61,7 +61,7 @@
 <h2>Limitações</h2>
 <p>A administração tem a 32 embalagens diferentes, cada uma com um máximo de 8192 Bytes. As definições combinam as regras integradas de combate, objetos e efeitos. Os pacotes não contêm comandos executáveis e nenhum arquivo externo. Aplicam-se apenas aos jogos locais. Cartões de identificação, aprendizagem de IA, selos e competições online permanecem separados disso.</p>
 <h2>Formato 2 do Chaos Studio</h2>
-<p>A <a href="Dokumentation-Studio120.md.html">editor gráfico</a> Exportado <code>EPC_MOD_2</code>. A primeira versão de formato permanece legível. Formato 2 Permite o figurino 0–19, cenário 0–34 e em redondo adicionalmente o valor 4 para a visita do chefe. Após a MUSIC, segue-se um STUDIO de linha com 16 campos inteiros.</p>
+<p>A <a href="Dokumentation-Studio120.md.html">editor gráfico</a> Exportado <code>EPC_MOD_2</code>. A primeira versão de formato permanece legível. Formato 2 Permite o figurino 0–19, cenário 0–34 e in RUNDE Além disso, o valor 4 para a visita do chefe. Após MUSIK Então segue uma linha STUDIO com 16 campos inteiros.</p>
 <table>
 <thead>
 <tr>
@@ -84,9 +84,9 @@
 </tr>
 </tbody>
 </table>
-<p>Cada rodada recebe mais quatro números após o diálogo. Os dois primeiros são os números do capítulo em vitória e derrota. O Zero usa o comportamento normal. Os valores positivos contam de um e só podem apontar para capítulos mais tarde, existentes. O terceiro número escolhe vitória, vitória sem queda, vitória com cinco hits ou vitória em um minuto (em alemão)0–3). O quarto número seleciona a introdução ()0–3).</p>
+<p>Cada um dos seguintes elementos RUNDE recebe mais quatro números após o diálogo. Os dois primeiros são os números do capítulo em vitória e derrota. O Zero usa o comportamento normal. Os valores positivos contam de um e só podem apontar para capítulos mais tarde, existentes. O terceiro número escolhe vitória, vitória sem queda, vitória com cinco hits ou vitória em um minuto (em alemão)0–3). O quarto número seleciona a introdução ()0–3).</p>
 <h2>Versão 3</h2>
-<p>A <a href="Dokumentation-Studio130.md.html">Gestão de fases</a> salvar com o marcador <code>EPC_MOD_3</code>. Papel e adversários alcançar 63, A ferramenta até 64, O traje até 24, A paisagem até 49 e o evento até 249. Entre o ESTUDO e os capítulos <code>REGIE 130 Persönlichkeit Anzahl</code>. 130 denota a versão necessária das regras do objeto. A personalidade é −1 para automática ou 0 para 9. Depois, siga até 29 Linhas <code>TEIL Typ X Y Breite Gruppe</code>.</p>
+<p>A <a href="Dokumentation-Studio130.md.html">Gestão de fases</a> salvar com o marcador <code>EPC_MOD_3</code>. Papel e adversários alcançar 63, A ferramenta até 64, O traje até 24, A paisagem até 49 e o evento até 249. Entre STUDIO e os capítulos são <code>REGIE 130 Persönlichkeit Anzahl</code>. 130 denota a versão necessária das regras do objeto. A personalidade é −1 para automática ou 0 para 9. Depois, siga até 29 Linhas <code>TEIL Typ X Y Breite Gruppe</code>.</p>
 <p>Por ordem de 0 para 11 plataforma, elevador, porta, caminhão, água, lava, luz, copo de vidro, gatilho, interruptor, oponente e chefe estão disponíveis. X está entre 115 e 1100, Y entre 161 e 533, a largura entre 42 e 326. A borda direita pode ser 1165 não superior a. Quatro grupos de 0 para 3 Ligar interruptores e portas. Duplicar coordenadas, pontos de partida duplos, versões de objetos inadequados e ramos inválidos impedem a importação. A exportação valida antes de substituir e cria uma cópia do arquivo anterior.</p>
 </article>
 <a href="../../developer.html?lang=pt-PT#d4">← Guia de desenvolvimento</a></main></body></html>

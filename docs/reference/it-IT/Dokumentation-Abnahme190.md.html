@@ -6,9 +6,9 @@
 <nav><a href="../../developer.html?lang=it-IT#d4">← Guida allo sviluppo</a><a href="../../index.html?lang=it-IT">Manuale di gioco</a></nav>
 <select id="lang" aria-label="Lingua"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" selected>Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
 <main class="reference"><small>Italiano · Traduzione automatica · <a href="../Dokumentation-Abnahme190.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.9.0 e KRVN 1.0 · Rapporto di prova locale</h1>
-<p>Windows x64, Ryzen 5 5600H, Ubuntu x64 WSL sullo stesso computer. Il punto di partenza era 1.8.0 nella directory di lavoro con Git base 6e63853. Il separato Linux-Game server è invariato dal pacchetto precedente. Il KRVN-Broker sono nuovi edifici.</p>
+<p>Windows x64, Ryzen 5 5600H, Ubuntu x64 su WSL sullo stesso computer. Il punto di partenza era 1.8.0 nella directory di lavoro con base Git 6e63853. Il separato Linux-Game server è invariato dal pacchetto precedente. Il KRVN-Broker sono nuovi edifici.</p>
 <p>Il carico di cinque minuti sostituisce quello originale più lungo su richiesta espressa L01- Re. L&#x27;interruzione del primo ciclo continuo non era considerata passata. Per la prova finale, i singoli comandi sono stati eseguiti. La chiamata combinata è attaccata come uno script di ripetizione e non è stata eseguita completamente di nuovo. Durata scoperta e semi non applicabili sono presenti JSON zero.</p>
-<p>Ogni percorso era inoltre 100 Locale locale 32-Le coppie di risposta-Byte sono misurate. RTT p50/p95 in noi era il diretto UDP 2042/2169 e in UDP-Relay 2025/2333. TCP p95 era 529 µs. La mediana di 0 era sotto la risoluzione del tempo utilizzabile. Le misure includono l&#x27;applicazione e non sono le latencies WAN. I dati di misurazione su jitter, i valori base di Goodput, le ripetizioni e le code sono nella cartella di rilevamento. Non c&#x27;è comparazione SDL- Serie temporale. CPU e memoria sono stati utilizzati per L01 insieme invece di separatamente per percorso.</p>
+<p>Ogni percorso era inoltre 100 Locale locale 32-Le coppie di risposta-Byte sono misurate. RTT p50/p95 in noi era il diretto UDP 2042/2169 e in UDP-Relay 2025/2333. TCP p95 era 529 µs. La mediana di 0 era sotto la risoluzione del tempo utilizzabile. Le misure includono l&#x27;applicazione e non sono WAN- Taranza. I dati di misurazione su jitter, i valori base di Goodput, le ripetizioni e le code sono nella cartella di rilevamento. Non c&#x27;è comparazione SDL- Serie temporale. CPU e i negozi erano per L01 insieme invece di separatamente per percorso.</p>
 <p>I confini funzionali aperti sono la preferenza del percorso statico invece di una valutazione dei costi continua con isteresi, nessun cambiamento trasparente provato nel flusso attuale e nessuna valutazione indipendente della sicurezza del proprio UDP Protocollo. Quando è stato cancellato, è necessario un nuovo, collegamento di gioco pinned. Il test del rullo viene effettuato nel canale di gioco interno. Il codice breve non può essere utilizzato per l&#x27;adesione da solo. L&#x27;operazione è nei manuali da pagina 699 e in <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/krvn_adapter/README.md">Guida agli spazi Internet</a> descritto.</p>
 <table>
 <thead>
@@ -36,13 +36,13 @@
 <td>P01</td>
 <td>PASS</td>
 <td>Codec, inviti, limiti e vita</td>
-<td>Rust- Test, Go-Protocollo test e ciascuno 32 ABI contesti sotto Windows e Linux. I codici di funzionamento non validi vengono respinti dopo la correzione.</td>
+<td>Rust- Test, Go-Protocollo test e ciascuno 32 ABI Contesti sotto Windows e Linux. I codici di funzionamento non validi vengono respinti dopo la correzione.</td>
 </tr>
 <tr>
 <td>P02</td>
 <td>PASS</td>
 <td>Accesso, password, capacità e isolamento</td>
-<td>Due camere, richieste simultanee, CA non valida e pin deviante, 32 e rifiuto del 33. Partecipa.</td>
+<td>Due camere, richieste simultanee, invalide CA e perno diverso, 32 e rifiuto del 33. Partecipa.</td>
 </tr>
 <tr>
 <td>T01</td>
@@ -66,7 +66,7 @@
 <td>D01</td>
 <td>PASS</td>
 <td>Nessun pacchetto diretto o candidato a Solo Relay</td>
-<td>Host, guest, entrambi, lobby mista e si uniscono al test di trasporto. Controlli di gioco selezionati lobby decoded e messaggi di gioco e annuncio LAN disattivato. Nessuna registrazione WAN esterna.</td>
+<td>Host, guest, entrambi, lobby mista e si uniscono al test di trasporto. Controlli di gioco selezionati lobby decoded e messaggi di gioco e disattivato LAN- Annuncio. Nessuna esterna WAN- Corrispondente.</td>
 </tr>
 <tr>
 <td>G01</td>
@@ -78,7 +78,7 @@
 <td>G02</td>
 <td>PASS</td>
 <td>Regressione e cessazione</td>
-<td>Host e unisciti aborti, riavvia, LAN, EPOST14, ex TLS-Relay, test singoli e server dedicato controllati localmente.</td>
+<td>Host e unisciti alla cancellazione, riavviare, LAN, EPOST14, ex TLS-Relay, test singoli e server dedicato controllati localmente.</td>
 </tr>
 <tr>
 <td>G03</td>
@@ -90,13 +90,13 @@
 <td>L01</td>
 <td>PASS</td>
 <td>100 Cicli e cinque minuti come specificato</td>
-<td>300,001 s con quattro ospiti, 28 Misure con 219 Maniglie. Massimo RS 21.786.624 Byte. Fine senza camere, biglietti e connessioni attive. Correre prima dell&#x27;ultima correzione di flusso sotto le quote. Dopo i test brevi e il rivelatore di gara è passato.</td>
+<td>300,001 s con quattro ospiti, 28 Misure con 219 Maniglie. Peak-RSS 21.786.624 byte. Fine senza camere, biglietti e connessioni attive. Correre prima dell&#x27;ultima correzione di flusso sotto le quote. Dopo i test brevi e il rivelatore di gara è passato.</td>
 </tr>
 <tr>
 <td>L02</td>
 <td>BLOCKED</td>
-<td>Riavviare, WLAN cambiamento, scadenza e ripresa</td>
-<td>Broker-Riavviare, accelerare, cancellare, ricongiungersi e scambio di dati controllati localmente. Cambiamento della WLAN fisica e NAT-Cambia aperta sul campo.</td>
+<td>riavvia, WLAN Cambiamento, Espirazione e Ripresa</td>
+<td>Broker-Riavviare, accelerare, cancellare, ricongiungersi e scambio di dati controllati localmente. Fisica WLAN-cambiamenti e NAT-Cambia aperta sul campo.</td>
 </tr>
 <tr>
 <td>W01</td>
@@ -108,8 +108,8 @@
 </table>
 <h2>Recensione del tour della società</h2>
 <p>La costruzione finale espande il precedente 974 Esperimenti per sette controlli di successo, tra cui due immagini di gioco. Il KR-Impostazioni fresche e pulite ogni passato 981 Test. I test di rete sono stati effettuati prima di questa correzione finale dell&#x27;interfaccia utente.</p>
-<p>La volta nella vecchia sede aziendale paga per 00:00 a 05:59 orologio orologio orologio 50 € Indennità di turno notturno. Ab 06:00 L&#x27;orologio è chiamato finestra del tempo. Un secondo pagamento subito dopo il primo è escluso. L&#x27;azione gialla risponde Enter, blocco numericoEnter e cliccare sul mouse. Nella copia di prova, per tutti 100 Le stazioni hanno controllato che un feedback o un cambiamento di area si svolge. Il feedback è in tutto 20 Sono disponibili varianti linguistiche.</p>
+<p>La volta nella vecchia sede aziendale paga per 00:00 a 05:59 orologio 50 € Indennità di turno notturno. Ab 06:00 L&#x27;orologio è chiamato finestra del tempo. Un secondo pagamento subito dopo il primo è escluso. L&#x27;azione gialla risponde Enter, blocco numericoEnter e cliccare sul mouse. Nella copia di prova, per tutti 100 Le stazioni hanno controllato che un feedback o un cambiamento di area si svolge. Il feedback è in tutto 20 Sono disponibili varianti linguistiche.</p>
 <h2>Istruzioni per il gioco 1.9.0</h2>
-<p>Tutti 20 Le varianti linguistiche sono disponibili in versione PDF e testo. Per PDF 704 lati, 4.765 collegamenti interni e 7.563 I segmenti di testo sono controllati. Nuovi capitoli a pagina 699 a 704. Le immagini più vecchie sono state riutilizzate per aree di gioco invariate. Le nuove e cambiate opinioni sono state prese da 1.9.0- Fatto.</p>
+<p>Tutti 20 Varianti linguistici sono come PDF e versione del testo. Je PDF sono 704 lati, 4.765 collegamenti interni e 7.563 I segmenti di testo sono controllati. Nuovi capitoli a pagina 699 a 704. Le immagini più vecchie sono state riutilizzate per aree di gioco invariate. Le nuove e cambiate opinioni sono state prese da 1.9.0- Fatto.</p>
 </article>
 <a href="../../developer.html?lang=it-IT#d4">← Guida allo sviluppo</a></main></body></html>

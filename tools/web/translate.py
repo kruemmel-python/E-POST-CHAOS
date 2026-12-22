@@ -10,6 +10,8 @@ extra=r'--[\w-]+|\$\w+|#include|systemctl daemon-reload|systemctl enable --now k
 roster=json.loads(Path('docs/library/de-DE/book.json').read_text('utf8'))['pages'][440:540]
 names=sorted({t.split(None,1)[1] for t,_ in roster},key=len,reverse=True)
 extra=r'\b[0-9a-f]{12,64}\b|\b(?i:'+'|'.join(map(re.escape,names))+r')\b|KR Developer Control Center|KR Language Analyzer|KR Virtual Network|KR Combat Laboratory|KR Compiler IDE|KR Research Labs|i18Token|GitHub Actions|E-POST LIVE|'+extra
+extra=r'(?<!\w)(?:P\d+|[A-Z]{2,}\d+|[A-Z][A-Z0-9]{2,}|IP|PC|TV|CA|XP|ID|x64|x86|Direct3D|Win32|WebSocket|SHA-256|i18Token|64-Bit|32-Bit)(?!\w)|[▲▼]|'+extra
+extra=r'2²⁰|\b[0-9a-f]{7,11}\b|epci18n::load|Base64url|\.ps1\b|\bZ\d+\b|'+extra
 protect=re.compile('('+extra+'|'+protect.pattern[1:],re.S)
 terms={
  'Abnahme':'Acceptance testing','-Abnahme':'-acceptance testing','Abnahme auf':'Acceptance testing on','Abnahme des':'Acceptance testing of the',
@@ -55,6 +57,28 @@ terms.update({
  'Starten':'Start','Klicke':'Click','Speichere':'Save','Schalte':'Switch','Prüfe':'Check','Eingabe':'Input',
  'Ausgabe':'Output','Spielerzahl':'Player count','Betrieb':'Operation','Technik':'Technology','Kompilieren':'Compile'
 })
+terms.update({
+    'Ein Besitzer pro':'One owner per','keine Kopien.':'no copies.',', keine Kopien.':', no copies.',
+    '· Netzwerk und Sprache':'· Networking and voice chat','Lesen':'Read','Erstellen':'Create',
+    'gibt den Handle frei.':'releases the handle.','schreibt den Handle.':'writes the handle.',
+    'Rückgabe':'Return value','Konstante':'Constant','Bedeutung':'Meaning','Vorübergehend blockiert':'Temporarily blocked',
+    'Verbindung geschlossen oder Gegenstelle unbekannt':'Connection closed or unknown peer',
+    'Ungültige Argumente':'Invalid arguments','Kapazitätsgrenze erreicht':'Capacity limit reached',
+    'Falscher Zustand':'Invalid state','Kanal nicht unterstützt':'Unsupported channel',
+    'erlauben Teilzugriffe.':'support partial transfers.','reiht pro Aufruf höchstens':'queues at most',
+    'Bytes ein.':'bytes per call.','Ein positiver Rückgabewert gibt die Anzahl gelesener oder eingereihter Bytes an.':'A positive return value indicates the number of bytes read or queued.',
+    'Sende beim nächsten Aufruf nur den Rest.':'Send only the remaining bytes on the next call.',
+    'Wenn das Datagramm größer als der nicht leere Empfangspuffer ist, verwirft':'If a datagram exceeds the non-empty receive buffer,',
+    'es und liefert':'discards it and returns','Gegenstellen je Raum.':'peers per room.',
+    'Ausgaben überschreiben die Eingabe.':'Output overwrites the input.',
+    'Zahlen sind Dezimaltext.':'Numbers are decimal strings.',
+    'Steuerpuffer höchstens':'Maximum control buffer size','Kopiere':'Copy',
+    'Die Anzeigen':'The indicators','stehen für die günstigste und ungünstigste persönliche Gegnerbilanz.':'indicate the best and worst individual matchup records.',
+    'auf den':'on the','Vor dem Start':'Before starting,','festlegen.':'must be configured.',
+    'Bytes':'bytes','Byte.':'bytes.','Acht Geräte abschalten.':'Switch off eight devices.',
+    '€ je zehn Basissendungen':'€ per ten standard shipments','ersten elf Befehle':'first eleven commands'
+})
+terms.update({'Kapitel':'Chapter','Abschnitt':'Section','Zehnkampf':'Decathlon','Stelle unter':'Position under'})
 def pieces(body):
     for i,block in enumerate(protect.split(body)):
         if block.startswith('<img ') and 'alt="' in block:
@@ -125,4 +149,5 @@ if __name__=='__main__':
     print(len(words),sum(map(len,words)),max(map(len,words)),flush=True)
     (cache/'words.json').write_text(json.dumps(words),'utf8')
     (cache/'done').unlink(missing_ok=True)
-    with ProcessPoolExecutor(4) as pool:list(pool.map(run,['de_en']+['en_'+c for c in codes]))
+    with ProcessPoolExecutor(1) as first:first.submit(run,'de_en').result()
+    with ProcessPoolExecutor(4) as pool:list(pool.map(run,['en_'+c for c in codes]))

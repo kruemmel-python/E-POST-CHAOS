@@ -16,15 +16,15 @@ python tests/abi.py H:/KRVN_Work/Windows/KRVN.dll
 python tests/smoke.py H:/KRVN_Work/Windows
 go test -count=1 -parallel 4 -timeout 8m ./udp ./transport
 </code></pre>
-<p>A construção cria dois separados KR-Projetos de corretor e exemplos sob o diretório de trabalho selecionáveis com -Work. As submissões main.kr.in Eles estão lá como main.kr Providenciado. Então, o recursivo KR- Busca de fontes no jogo dos pais sem mais pontos de entrada. O KR-CLI Produzido C++20 com Rust- Teste de fronteira e nativo Python-A política de trânsito. O núcleo corretor e o cliente da rede são Go Bibliotecas no mesmo processo. Windows requer o respectivo DLL ao lado do EXE. Adiante Linux Os arquivos .so pertencem ao lado dos arquivos executáveis. Depois de desempacotar, se necessário, chmod +x KrvnBroker KrvnExample Executar.</p>
+<p>A construção cria dois separados KR-Projetos de corretor e exemplos sob o diretório de trabalho selecionáveis com -Work. As submissões main.kr.in Eles estão lá como main.kr Providenciado. Então, o recursivo KR- Busca de fontes no jogo dos pais sem mais pontos de entrada. O KR-CLI Produzido C++20 com Rust- Teste de fronteira e nativo Python-AOT- Política. O núcleo corretor e o cliente da rede são Go Bibliotecas no mesmo processo. Windows Precisa dos respectivos DLL ao lado da EXE. Adiante Linux Os arquivos .so pertencem ao lado dos arquivos executáveis. Depois de desempacotar, se necessário, chmod +x KrvnBroker KrvnExample Executar.</p>
 <h2>Teste rápido</h2>
 <p>Im KRVN- Pasta de código fonte sob Linux <code>sh scripts/Linux.sh /pfad/zum/bin --selftest</code> Executar. O exame começa com um certificado temporário local. Host e convidado transmitem por caminho 16 MiB em ambas as direções. O convite é transmitido através de linhas anônimas de processo. O teste não requer serviços externos.</p>
-<p>Manualmente começa <code>KrvnExample host broker.example.org:47935 - tcp</code> O anfitrião. Ele faz o convite privado uma vez no console. O par <code>KrvnExample guest broker.example.org:47935 - tcp</code> Entregue o convite através da entrada padrão. Substitua o nome do exemplo pelo seu Broker. Em vez disso, uma âncora de confiança PEM é possível. O exemplo só verifica os bytes de teste e nenhuma identidade independente. Compartilhe convites através de um canal confiável.</p>
+<p>Manualmente começa <code>KrvnExample host broker.example.org:47935 - tcp</code> O anfitrião. Ele faz o convite privado uma vez no console. O par <code>KrvnExample guest broker.example.org:47935 - tcp</code> Entregue o convite através da entrada padrão. Substitua o nome do exemplo pelo seu Broker. Em vez disso - é um PEM- Confiar na âncora possível. O exemplo só verifica os bytes de teste e nenhuma identidade independente. Compartilhe convites através de um canal confiável.</p>
 <ul>
 <li><a href="KRVN-docs-Broker.md.html">Operação e certificados</a></li>
 <li><a href="KRVN-docs-Transport.md.html">Protocolo espacial e limites de segurança</a></li>
 <li><a href="KRVN-docs-UDP.md.html">Direto UDP-conexões e Relay</a></li>
-<li><a href="KRVN-docs-API.md.html">C-ABI e integração</a></li>
+<li><a href="KRVN-docs-API.md.html">C-ABI e envolvimento</a></li>
 <li><a href="KRVN-docs-Bestand.md.html">Ponto de partida do primeiro projeto de teste</a></li>
 </ul>
 <p>A prova atual se aplica ao ambiente de teste local. Não há serviço público pré-estabelecido e nenhuma garantia de que operadores de rede terceiros permitirão as conexões.</p>

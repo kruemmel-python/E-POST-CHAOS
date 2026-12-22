@@ -6,7 +6,7 @@
 <nav><a href="../../developer.html?lang=nl-NL#d4">← Ontwikkelaarshandleiding</a><a href="../../index.html?lang=nl-NL">Spelhandleiding</a></nav>
 <select id="lang" aria-label="Taal"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" selected>Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
 <main class="reference"><small>Nederlands · Automatische vertaling · <a href="../Dokumentation-Kampf-und-Zugaenglichkeit.md.html" lang="de">Deutsch</a></small><article><h1>Bestrijding en toegankelijkheid · lokale versie 1.6.0</h1>
-<p>Het uitgangspunt was KR-Bron 4feb1c08 met twaalf tutorial stations. Het bijbehorende ontwikkelaar archief had SHA-256 a25f80e8d1a41511798427984bad2e984df0297599732c8762a9340bc28f96cb. Alle draait gebruikt aparte mappen op H en testprofielen. De publieke versie blijft ongewijzigd.</p>
+<p>Het uitgangspunt was KR-bronniveau 4feb1c08 met twaalf tutorial stations. Het bijbehorende ontwikkelaar archief had SHA-256 a25f80e8d1a41511798427984bad2e984df0297599732c8762a9340bc28f96cb. Alle draait gebruikt aparte mappen op H en testprofielen. De publieke versie blijft ongewijzigd.</p>
 <h2>Matchen in de kern van het spel</h2>
 <p>De ongewijzigde gegevens in Auftrag/Pruefstand werden behandeld met pruefen.py en de opties --umfang referentie, --altstand op de bronkopie, de focus op de veranderde bronnen en --umfang Vergelijking gecontroleerd. Elke editie kreeg zijn eigen directory. Voor de natest in de projectstam is het bijvoorbeeld voldoende</p>
 <pre><code class="language-powershell">$cc = &quot;$env:KR_HOME/toolchain/bin/g++.exe&quot;
@@ -99,7 +99,7 @@ python Auftrag/Pruefstand/pruefen.py . --compiler $cc --umfang vergleich --ausga
 <td>Afsluiten 0, drie gasten, toeschouwers, taal, reserve-gast, vier en acht zitplaatsen, 24 toeschouwers, deelnemen aan lopende spellen en TCP- Annuleren</td>
 </tr>
 <tr>
-<td>Online/Serverbau.py en Online/Servertest.py --kern met Windows- DLL en Linux-SO</td>
+<td>Online/Serverbau.py en Online/Servertest.py --kern met Windows-DLL en Linux-SO</td>
 <td>Identieke regels van het spel en back-counting</td>
 <td>Beide servers bestonden, elk 100 modes en arena&#x27;s, 1.163 Netwerkbeelden, correctie naar 12 Stappen, alle acht varianten, TLS met 8 + 24 Verbindingen</td>
 </tr>
@@ -111,7 +111,7 @@ python Auftrag/Pruefstand/pruefen.py . --compiler $cc --umfang vergleich --ausga
 <tr>
 <td>Handbuch/Erstellen.ps1, manual.py en pruefen.py</td>
 <td>Volledige verwijzingen en cijfers</td>
-<td>675 zijwanden, 4.573 interne koppelingen; 100 personeelsdossiers; 300 registratie van de vermeldingen, en 76 Praktische instructies. Einstieg.txt, kampf.txt, play.txt, illustrate.cpp, LEES EN F1/F8-Hinweise Bijgewerkt</td>
+<td>675 zijwanden, 4.573 interne koppelingen; 100 personeelsdossiers; 300 registratie van de vermeldingen, en 76 Praktische instructies. Einstieg.txt, kampf.txt, play.txt, illustrate.cpp, README en F1/F8-Hinweise Bijgewerkt</td>
 </tr>
 </tbody>
 </table>

@@ -6,7 +6,7 @@
 <nav><a href="../../developer.html?lang=tr-TR#d4">← Geliştirici rehberi</a><a href="../../index.html?lang=tr-TR">Oyun kılavuzu</a></nav>
 <select id="lang" aria-label="Dil"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" selected>Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
 <main class="reference"><small>Türkçe · Makine çevirisi · <a href="../Dokumentation-Kampf-und-Zugaenglichkeit.md.html" lang="de">Deutsch</a></small><article><h1>Savaş ve erişilebilirlik · yerel sürüm 1.6.0</h1>
-<p>Başlangıç noktası oldu KR-Kaynak 4feb1c08 on iki ders istasyonları ile. İlgili geliştirici arşivi SHA-A&#x27;ya sahipti256 a25f80e8d1a41511798427984bad2e984df0297599732c8762a9340bc28f96cb. Tüm işler H ve test profilleri üzerinde ayrı yönetmenler kullandı. Halk versiyonu değişmeden kalır.</p>
+<p>Başlangıç noktası oldu KR-kaynak seviyesi 4feb1c08 On iki ders istasyonu ile. İlgili geliştirici arşivi vardı SHA-256 a25f80e8d1a41511798427984bad2e984df0297599732c8762a9340bc28f96cb. Tüm işler H ve test profilleri üzerinde ayrı yönetmenler kullandı. Halk versiyonu değişmeden kalır.</p>
 <h2>Oyunun özüne Maç</h2>
 <p>Değişen verilerdeki Auftrag/Pruefstand tedavi edildi pruefen.py Ve seçenekler ve --umfang Referans, --altstand Kaynak kopyasına, odak değişmiş kaynaklar üzerinde çalışır ve --umfang Karşılaştırma kontrol etti. Her baskı kendi rehberini aldı. Örneğin, proje basıncındaki post-test için, yeterli</p>
 <pre><code class="language-powershell">$cc = &quot;$env:KR_HOME/toolchain/bin/g++.exe&quot;
@@ -28,7 +28,7 @@ python Auftrag/Pruefstand/pruefen.py . --compiler $cc --umfang vergleich --ausga
 <td>Daha önce daha önce 420 Şimdi korumayı korumak için 42 Her sekiz yerde. Adım Adım 42–44 Daha önce daha önce 42 / 0 / 1, Şimdi 42 / 0 / 0</td>
 </tr>
 <tr>
-<td>Blok Blok Blok 41 adımlar; 1 Adımı Çözün</td>
+<td>Blok 41 adımlar; 1 Adımı Çözün</td>
 <td>Hemen bir yenileme yok</td>
 <td>225 Of of Of 430 Korumalı Koruma</td>
 </tr>
@@ -84,7 +84,7 @@ python Auftrag/Pruefstand/pruefen.py . --compiler $cc --umfang vergleich --ausga
 <tr>
 <th>Test Testi Test</th>
 <th>Beklenmiş sonuç</th>
-<th>Sonuç Sonuç Sonuç</th>
+<th>Sonuç</th>
 </tr>
 </thead>
 <tbody>
@@ -96,7 +96,7 @@ python Auftrag/Pruefstand/pruefen.py . --compiler $cc --umfang vergleich --ausga
 <tr>
 <td>Netztest.ps1 -Exe with with Windows-Building -</td>
 <td>Düzenli oyun, değişim, başarısızlık ve büyük kavga</td>
-<td>Çıkış Çıkış Çıkış 0, Üç misafir, seyirciler, dil, ev sahibi, dört ve sekiz koltuk, 24 seyirciler, koşu oyunlarına ve TCP-Cancel</td>
+<td>Çıkış 0, Üç misafir, seyirciler, dil, ev sahibi, dört ve sekiz koltuk, 24 seyirciler, koşu oyunlarına ve TCP-Cancel</td>
 </tr>
 <tr>
 <td>Online/Serverbau.py ve Online/Servertest.py --kern with with Windows-DLL ve Linux-SO</td>
@@ -106,12 +106,12 @@ python Auftrag/Pruefstand/pruefen.py . --compiler $cc --umfang vergleich --ausga
 <tr>
 <td>Servertest.py Ayrıca ek olarak --spiel ve Windows-EXE</td>
 <td>Gerçek müşteriler ve TLS 1.3</td>
-<td>Çıkış Çıkış Çıkış 0, düzenli ve son arena ile büyük kavgaya adanmış ve son rol</td>
+<td>Çıkış 0, düzenli ve son arena ile büyük kavgaya adanmış ve son rol</td>
 </tr>
 <tr>
 <td>Handbuch/Erstellen.ps1, manual.py ve pruefen.py</td>
 <td>Tam geçiş referansları ve rakamlar</td>
-<td>675 taraf, 4.573 İç bağlantılar, 100 Personel dosyaları; 300 Kayıt girişleri; ve 76 Pratik talimatlar. Einstieg.txt, kampf.txt, play.txt, illustrate.cpp, OKME ve F1/F8-Hinweise Güncelleme Güncelleme</td>
+<td>675 taraf, 4.573 İç bağlantılar, 100 Personel dosyaları; 300 Kayıt girişleri; ve 76 Pratik talimatlar. Einstieg.txt, kampf.txt, play.txt, illustrate.cpp, README ve F1/F8-Hinweise Güncelleme Güncelleme</td>
 </tr>
 </tbody>
 </table>

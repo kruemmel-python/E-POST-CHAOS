@@ -9,8 +9,8 @@
 <p>Otwórz <strong>Zarządzanie modem przez firmę</strong>. Z <strong>Enter</strong> Grasz w wybraną kampanię. Z <strong>F6</strong> Komputery walczą w każdym miejscu. A jeśli chodzi o zwycięstwo Enter do następnego rozdziału. W razie porażki, powtarzasz rundę. Prezentacja musi zawsze być kontynuowana. <strong>Esc</strong> i po nim <strong>Q</strong> / i wrócić do listy od przerwy.</p>
 <h2>Utwórz własny pakiet</h2>
 <ol>
-<li>Kopiuj <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Mods/Nachtschalter.epmod">Nachtschalter.epmod</a> z folderu gry. Folder mod jest obok EXE lub w <code>%APPDATA%\KR\EPostChaos\Mods</code>.</li>
-<li>Otwórz kopię w edytorze tekstu, takich jak KR Compiler IDE. Zmień tytuł, autor zaznacza nazwę i żądane wartości. Przechowywanie jako UTF-8 bez BOM z zakończeniem <code>.epmod</code>. Jeden krok kompilacji jest pominięty.</li>
+<li>Kopiuj <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Mods/Nachtschalter.epmod">Nachtschalter.epmod</a> z folderu gry. Folder mod jest obok EXE lub <code>%APPDATA%\KR\EPostChaos\Mods</code>.</li>
+<li>Otwórz kopię w edytorze tekstu, takich jak KR Compiler IDE. Zmień tytuł, autor zaznacza nazwę i żądane wartości. Przechowywanie jako UTF-8 Bez BOM z zakończeniem <code>.epmod</code>. Jeden krok kompilacji jest pominięty.</li>
 <li>Ciśnienie w podawaniu <strong>Tab</strong>. Nieprawidłowy pakiet pojawia się w numerze Addited Remissed. Po raz pierwszy, zmień ostatnią rundę na <code>RUNDE 0 5 1 2 &quot;Rita räumt den Serverraum auf!&quot;</code>.</li>
 </ol>
 <h2>Struktura i wartości</h2>
@@ -18,7 +18,7 @@
 <table>
 <thead>
 <tr>
-<th>Sekcja 1</th>
+<th>Sekcja</th>
 <th>Informacje od lewej do prawej</th>
 </tr>
 </thead>
@@ -61,7 +61,7 @@
 <h2>Ograniczenia</h2>
 <p>Administracja odczytuje 32 różne opakowania, z których każde maksymalnie  8192 Bytes. Definicje łączą wbudowane - w zasadach walki, obiektów i efektów. Pakiety nie zawierają poleceń wykonywalnych i nie zawierają plików zewnętrznych. Dotyczy tylko gier lokalnych. Dokumenty identyfikacyjne, nauka o ptasiej grypy, znaczki i konkursy online pozostają oddzielone od tego.</p>
 <h2>Format 2 z Chaos Studio</h2>
-<p>W <a href="Dokumentation-Studio120.md.html">edytor graficzny</a> Wywóz <code>EPC_MOD_2</code>. Pierwsza wersja formatu pozostaje czytelna. Format 2 Dopuszczalne kostiumy 0–19, dekoracje 0–34 i w okrążeniu dodatkowo wartość 4 na wizytę szefa. Po MUSIC, linia STUDIO następuje z 16 pola całkowite.</p>
+<p>W <a href="Dokumentation-Studio120.md.html">edytor graficzny</a> Wywóz <code>EPC_MOD_2</code>. Pierwsza wersja formatu pozostaje czytelna. Format 2 Dopuszczalne kostiumy 0–19, dekoracje 0–34 oraz RUNDE Ponadto wartość 4 na wizytę szefa. Po MUSIK Potem podążaj za linią STUDIO z 16 pola całkowite.</p>
 <table>
 <thead>
 <tr>
@@ -84,9 +84,9 @@
 </tr>
 </tbody>
 </table>
-<p>Każda runda otrzymuje cztery kolejne liczby po dialogu. Pierwsze dwa to liczby rozdziałów w zwycięstwie i porażce. Zero używa normalnego zachowania. Wartości dodatnie liczą się od jednego i mogą wskazywać tylko na późniejsze istniejące rozdziały. Trzecia liczba wybiera zwycięstwo, zwycięstwo bez upadku, zwycięstwo z pięcioma uderzeniami lub zwycięstwo w ciągu jednej minuty ( po niemiecku )0–3). Czwarta liczba wybiera wstęp ( )0–3).</p>
+<p>a. następujące urządzenia do pomiaru lub kontroli ciśnienia  RUNDE otrzymuje cztery kolejne liczby po dialogu. Pierwsze dwa to liczby rozdziałów w zwycięstwie i porażce. Zero używa normalnego zachowania. Wartości dodatnie liczą się od jednego i mogą wskazywać tylko na późniejsze istniejące rozdziały. Trzecia liczba wybiera zwycięstwo, zwycięstwo bez upadku, zwycięstwo z pięcioma uderzeniami lub zwycięstwo w ciągu jednej minuty ( po niemiecku )0–3). Czwarta liczba wybiera wstęp ( )0–3).</p>
 <h2>Wersja 3</h2>
-<p>W <a href="Dokumentation-Studio130.md.html">Zarządzanie etapami</a> Zapisz z markerem <code>EPC_MOD_3</code>. Rola i przeciwnicy sięgają do 63, Narzędzie do 64, Kostium aż 24, Krajobrazy aż 49 i wydarzenie do czasu 249. Między STUDIO a rozdziałami <code>REGIE 130 Persönlichkeit Anzahl</code>. 130 określa wymaganą wersję reguł obiektu. Osobowość jest −1 do automatycznych lub 0 do 9. Następnie kontynuuj 29 Linie <code>TEIL Typ X Y Breite Gruppe</code>.</p>
+<p>W <a href="Dokumentation-Studio130.md.html">Zarządzanie etapami</a> Zapisz z markerem <code>EPC_MOD_3</code>. Rola i przeciwnicy sięgają do 63, Narzędzie do 64, Kostium aż 24, Krajobrazy aż 49 i wydarzenie do czasu 249. Między STUDIO a rozdziały są <code>REGIE 130 Persönlichkeit Anzahl</code>. 130 określa wymaganą wersję reguł obiektu. Osobowość jest −1 do automatycznych lub 0 do 9. Następnie kontynuuj 29 Linie <code>TEIL Typ X Y Breite Gruppe</code>.</p>
 <p>W kolejności 0 do 11 Platforma, winda, drzwi, ciężarówka, woda, lawa, światło, szkło, wystrzał, przełącznik, przeciwnik i szef są dostępne. X jest pomiędzy 115 oraz 1100, Y między 161 oraz 533, szerokość między 42 oraz 326. Prawą krawędzią może być  1165 nie przekracza. 4 grupy 0 do 3 Podłącz przełączniki i drzwi. Duplikowane współrzędne, podwójne punkty startowe, nieodpowiednie wersje obiektów i nieprawidłowe gałęzie uniemożliwiają import. Eksport potwierdza przed zastąpieniem i tworzy kopię poprzedniego pliku.</p>
 </article>
 <a href="../../developer.html?lang=pl-PL#d4">← Poradnik programisty</a></main></body></html>

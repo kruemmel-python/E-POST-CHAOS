@@ -6,7 +6,7 @@
 <nav><a href="../../developer.html?lang=en-US#d4">← Developer guide</a><a href="../../index.html?lang=en-US">Game guide</a></nav>
 <select id="lang" aria-label="Language"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" selected>English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
 <main class="reference"><small>English (US) · Machine translation · <a href="../KRVN-docs-Broker.md.html" lang="de">Deutsch</a></small><article><h1>Own KRVN-Broker operation</h1>
-<p>The operator needs its own, accessible address and a valid certificate with the appropriate DNS-Names or the appropriate IP in the Subject Alternative Name. The service works in the user context. The KR The application and the network core belong in the same directory. No private key belongs in the program package.</p>
+<p>The operator needs its own, accessible address and a valid certificate with the appropriate DNS Names or the appropriate IP In the subject alternative name. The service works in the user context. The KR The application and the network core belong in the same directory. No private key belongs in the program package.</p>
 <h2>Start</h2>
 <p>On Windows are <code>KrvnBroker.exe</code> and <code>KrvnBrokerCore.dll</code> together. For a local test with a prepared test certificate for 127.0.0.1 and separately familiar CA:</p>
 <pre><code class="language-powershell">.\KrvnBroker.exe -listen 127.0.0.1:47935 -cert .\cert.pem -key .\key.pem -limit 8 -ttl 2h
@@ -33,7 +33,7 @@
 </tr>
 <tr>
 <td><code>-cert</code>, <code>-key</code></td>
-<td>Public certificate chain and matching private key in separate PEM files</td>
+<td>Public certificate chain and matching private key in separate PEM- Files</td>
 </tr>
 <tr>
 <td><code>-limit</code></td>
@@ -45,10 +45,10 @@
 </tr>
 </tbody>
 </table>
-<p>TCP and UDP be accessible at the operator’s location, provided that both are used. The software does not create firewall rules. For another TCP-Port number approximately 443 the operator must provide a free, permitted endpoint. The mediation is not an HTTP service. An ordinary web proxy does not understand the binary frames. A pure TCP-Mode takes further outgoing connections from the players. It does not guarantee that restrictive networks will allow the protocol.</p>
+<p>TCP and UDP be accessible at the operator’s location, provided that both are used. The software does not create firewall rules. For another TCP-Port number approximately 443 the operator must provide a free, permitted endpoint. The mediation is not HTTP-Service. An ordinary web proxy does not understand the binary frames. A pure TCP-Mode takes further outgoing connections from the players. It does not guarantee that restrictive networks will allow the protocol.</p>
 <h2>Operation and updating</h2>
 <ol>
-<li>Use your own account with certificate chain and key read rights. Limit the key file to the operational context. Only distribute public CA material to explicitly configured test clients.</li>
+<li>Use your own account with certificate chain and key read rights. Limit the key file to the operational context. Only distribute public CA- Material to explicitly configured test clients.</li>
 <li>Check separately the accessibility of TCP and UDP through truly independent connections. Activate Only Relay before creating or joining, if the other side is not allowed to experience candidates. Addresses that have already been revealed cannot be taken back.</li>
 <li>Monitor runtime, memory and bandwidth of the process. The fixed boundaries and the news are in <a href="KRVN-docs-Transport.md.html">Transport.md</a>. The stop message counts the mediated TCP-Use bytes of both directions without external TLS- and control bytes.</li>
 <li>Inform users before maintenance and wait for regular end of play if possible. Finish the foreground service with Strg+C or below Linux with SIGTERM. The core closes listeners and sessions, waiting for the workers. There is no persistent state of space.</li>

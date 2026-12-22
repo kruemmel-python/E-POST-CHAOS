@@ -6,9 +6,9 @@
 <nav><a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a><a href="../../index.html?lang=cs-CZ">Návod ke hře</a></nav>
 <select id="lang" aria-label="Jazyk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" selected>Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
 <main class="reference"><small>Čeština · Strojový překlad · <a href="../Dokumentation-Abnahme190.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.9.0 a KRVN 1.0 · Místní zkušební protokol</h1>
-<p>Windows x64, Ryzen 5 5600H, Ubuntu x64 WSL na stejném počítači. Výchozí bod byl 1.8.0 v pracovním adresáři se základnou Git 6e63853. Oddělená Linux- Game server se nezměnil z předchozího balíčku. V KRVN-Broker jsou nové budovy.</p>
+<p>Windows x64, Ryzen 5 5600H, Ubuntu x64 n WSL na stejném počítači. Výchozí bod byl 1.8.0 v pracovním adresáři se základnou Git 6e63853. Oddělená Linux- Game server se nezměnil z předchozího balíčku. V KRVN-Broker jsou nové budovy.</p>
 <p>Pět minut zatížení nahrazuje původní delší na výslovnou žádost L01- Utíkej. Přerušení prvního nepřetržitého běhu nebylo považováno za prošlé. Pro závěrečnou zkoušku byly provedeny jednotlivé příkazy. Kombinovaný hovor je připojen jako opakující se skript a nebyl znovu zcela proveden. Nekrytá doba trvání a nepoužitelná semena jsou v JSON Nula.</p>
-<p>Každá cesta byla navíc 100 Místní 32- Byte - požadavek - jsou měřeny páry odezvy. RTT p50/p95 v nás byli přímí UDP 2042/2169 a v UDP-Relay 2025/2333. TCP p95 byl v 529 µs. Střední hodnota 0 byl pod použitelným časovým rozlišením. Měření zahrnují aplikaci a nejsou WAN zpoždění. Měřicí data o jitteru, základních hodnotách Goodputu, opakovaných a frontách jsou v detekční složce. Není zde žádná komparativní SDL- Souřadnice. CPU a paměť byly použity pro L01 společně místo odděleně na cestu.</p>
+<p>Každá cesta byla navíc 100 Místní 32- Byte - požadavek - jsou měřeny páry odezvy. RTT p50/p95 v nás byli přímí UDP 2042/2169 a v UDP-Relay 2025/2333. TCP p95 byl v 529 µs. Střední hodnota 0 byl pod použitelným časovým rozlišením. Měření zahrnují aplikaci a nejsou WAN- Zdržuje. Měřicí data o jitteru, základních hodnotách Goodputu, opakovaných a frontách jsou v detekční složce. Není zde žádná komparativní SDL- Souřadnice. CPU a obchody byly pro L01 společně místo odděleně na cestu.</p>
 <p>Otevřené funkční hranice jsou přednost statické cesty namísto průběžného hodnocení nákladů s hysterezi, žádná prokázaná transparentní změna v proudu a žádné nezávislé posouzení bezpečnosti vlastní UDP Protokol. Po zrušení je nutné nové, připnuté herní spojení. Zkouška válečkem se provádí ve vnitřním hracím kanálu. Krátký kód nelze použít pouze pro přistoupení. Operace je v manuálu ze stránky 699 a v <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/krvn_adapter/README.md">Průvodce internetovými prostory</a> Popis.</p>
 <table>
 <thead>
@@ -36,13 +36,13 @@
 <td>P01</td>
 <td>PASS</td>
 <td>Kodek, pozvánky, limity a životnost</td>
-<td>Rust- test, Go- Protocol tests and each 32 Kontexty ABI pod Windows a Linux. Neplatné provozní kódy se po opravě zamítají.</td>
+<td>Rust- test, Go- Protocol tests and each 32 ABI Kontexty pod Windows a Linux. Neplatné provozní kódy se po opravě zamítají.</td>
 </tr>
 <tr>
 <td>P02</td>
 <td>PASS</td>
 <td>Přistoupení, Hesla, Kapacita a izolace</td>
-<td>Dva pokoje, souběžné žádosti, neplatná CA a odchylující se čep, 32 a odmítnutí 33. Účastník.</td>
+<td>Dva pokoje, simultánní požadavky, neplatné CA a různé špendlíky, 32 a odmítnutí 33. Účastník.</td>
 </tr>
 <tr>
 <td>T01</td>
@@ -66,7 +66,7 @@
 <td>D01</td>
 <td>PASS</td>
 <td>Žádné přímé balíčky nebo kandidáti pouze Relay</td>
-<td>Hostitel, host, oba, smíšený lobby a připojit se k transportní test. Kontrola hry zvolená dekódovaná lobby a herní zprávy a deaktivované LAN oznámení. Žádné externí WAN nahrávání.</td>
+<td>Hostitel, host, oba, smíšený lobby a připojit se k transportní test. Kontrola hry vybrané dekódované lobby a herní zprávy a deaktivovány LAN- Oznámení. Žádné vnější WAN- Odpovídá.</td>
 </tr>
 <tr>
 <td>G01</td>
@@ -78,25 +78,25 @@
 <td>G02</td>
 <td>PASS</td>
 <td>Regrese a ukončení</td>
-<td>Hostit a připojit se k přerušení, restart, LAN, EPOST14, bývalý TLS-Relay, Jednohráčské testy a dedikovaný server ověřeny lokálně.</td>
+<td>Hostit a připojit zrušení, restart, LAN, EPOST14, bývalý TLS-Relay, Jednohráčské testy a dedikovaný server ověřeny lokálně.</td>
 </tr>
 <tr>
 <td>G03</td>
 <td>PASS</td>
 <td>Jazyková data s pomalým hostem</td>
-<td>410 ms Přestávka pro hosty a další provoz hry. KRB zlikvidován 16 odložené rámy ve smíšené zkoušce a 128 n TCP- Test. Syntetická data, ne test sluchu.</td>
+<td>410 ms Přestávka pro hosty a další provoz hry. KRB Vyřazeno 16 odložené rámy ve smíšené zkoušce a 128 n TCP- Test. Syntetická data, ne test sluchu.</td>
 </tr>
 <tr>
 <td>L01</td>
 <td>PASS</td>
 <td>100 Cykly a pět minut podle specifikace</td>
-<td>300,001 s se čtyřmi hosty, 28 Měření s 219 Rukojeti. Vrchol RS 21.786.624 Byte. Konec bez pokojů, vstupenek a aktivních spojení. Běží před poslední korekcí průtoku pod kvótami. Krátké testy a detektor závodu prošly poté.</td>
+<td>300,001 s se čtyřmi hosty, 28 Měření s 219 Rukojeti. Vrchol -RSS 21.786.624 Bytes. Konec bez pokojů, vstupenek a aktivních spojení. Běží před poslední korekcí průtoku pod kvótami. Krátké testy a detektor závodu prošly poté.</td>
 </tr>
 <tr>
 <td>L02</td>
 <td>BLOCKED</td>
-<td>Restartovat, WLAN změna, expirace a obnovení</td>
-<td>Broker- Restartovat, expirace, zrušení, re - připojení a výměna dat kontrolována lokálně. Fyzická změna WLAN a NAT- V terénu se to mění.</td>
+<td>restart, WLAN Změna, ukončení platnosti a pokračování</td>
+<td>Broker- Restartovat, expirace, zrušení, re - připojení a výměna dat kontrolována lokálně. Fyzické WLAN- změny a NAT- V terénu se to mění.</td>
 </tr>
 <tr>
 <td>W01</td>
@@ -110,6 +110,6 @@
 <p>Konečná stavba rozšiřuje předchozí 974 Zkoušky pro sedm úspěšných ovladačů včetně dvou herních obrázků. V KR- Budovat a čerstvé instalace každý prošel 981 Testy. Síťové testy byly provedeny před touto konečnou opravou UI.</p>
 <p>Trezor ve starém korporátním ústředí platí za 00:00 do 05:59 hodiny 50 Příspěvek na noční směnu. Ab 06:00 Hodiny se nazývají okno času. Druhá výplata bezprostředně po první výplatě je vyloučena. Žlutá akce reaguje na Enter, číselný blokEnter a kliknutím myši. Ve zkušební kopii, pro všechny 100 Stanice zkontrolovaly, že dochází ke zpětnému vazby nebo ke změně oblasti. Zpětná vazba je ve všech 20 Jsou k dispozici jazykové varianty.</p>
 <h2>Pokyny k hře 1.9.0</h2>
-<p>Všechny 20 Jazykové varianty jsou k dispozici ve formátu PDF a ve verzi textu. Per PDF 704 strany, 4.765 vnitřní vazby a 7.563 Zkontroluje se textové segmenty. Nové kapitoly na stránce 699 do 704. Starší obrázky byly použity pro nezměněné oblasti hry. Nové a změněné názory byly převzaty z 1.9.0- Stavět.</p>
+<p>Všechny 20 Varianty jazyka jsou jako PDF a textová verze. Je PDF jsou  704 strany, 4.765 vnitřní vazby a 7.563 Zkontroluje se textové segmenty. Nové kapitoly na stránce 699 do 704. Starší obrázky byly použity pro nezměněné oblasti hry. Nové a změněné názory byly převzaty z 1.9.0- Stavět.</p>
 </article>
 <a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a></main></body></html>

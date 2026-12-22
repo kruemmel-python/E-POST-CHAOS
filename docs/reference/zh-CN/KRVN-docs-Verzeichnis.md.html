@@ -8,20 +8,20 @@
 <main class="reference"><small>简体中文 · 机器翻译 · <a href="../KRVN-docs-Verzeichnis.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · 房间目录</h1>
 <h2>业务程序</h2>
 <p>中介需要一个无障碍 DNS 名称为合适 TLS- 证书 在标准端口 47935 应为 TCP 用于控制链接和可选 UDP 用于直接路径;以及 Relay 已使用。 客户端需要从应用程序配置中获取中介地址. 玩家不需要固定地址. 查询应包括所选中介的公共场所和同样的应用标识。 几个独立的中介机构应分别保存名单。</p>
-<p>在港口 0 尝试 Broker 最高 32 冻结 TCP- 和 UDP- 端口对接 已固定的端口时,报告约束错误. 最高比率应维持在以下等值 256 房间, 32 包括东道主、 128 每一源地址的连接;以及 1.024 化合物总量。 每个源地址允许每秒有8个目录检索. 密码验证也使用两个平行的工人 600.000 PBKDF2 迭代图. 最高 16 进一步检查最多等待4秒.</p>
+<p>在港口 0 尝试 Broker 最高 32 冻结 TCP- 和 UDP- 端口对接 已固定的端口时,报告约束错误. 最高比率应维持在以下等值 256 房间, 32 包括东道主、 128 每一源地址的连接;以及 1.024 化合物总量。 每个源地址允许每秒有8个目录检索. 密码验证也使用两个平行的工人 600.000 PBKDF2- 重复的动作 最高 16 进一步检查最多等待4秒.</p>
 <h2>C++ 接口</h2>
 <ol>
 <li>在上次通话前在主机上设置 <code>create</code> 改为 UTF-8 名称 <code>title</code> 最多不超过 64 字节. 空名使用旧的私人邀请模式. 其他领域是 <code>region</code>, <code>rating</code> 编 0 改为 10.000, <code>game</code> 编 0 改为 9.999 和观众身份识别 <code>spectate</code>. <code>listed</code> 默认关闭。 <code>limit</code> 计算包括主机在内的活跃玩家和观众.</li>
 <li>之后 <code>READY</code> 交付 <code>parse(invite()).code</code> 10位数的短码。 八号 Base32- 信号是随机的,两个是验收 额外密码,保密子弹 在旧模式下,只有长邀请仍然有效.</li>
-<li>自己用吧 自己用吧 自己用吧 Context 备忘 <code>browse(broker,app,&quot;&quot;,rating,game)</code>. 游戏的可选值 -1 显示所有模式 。 打开 <code>LISTED</code> 如下 <code>rooms()</code>. 空格在完整前出现,在密码保护前打开,之后与指定游戏强度的距离决定. 如果密码是绑定的,则密码会决定. 力与室名出自宿主. 列表中不包含网络地址,密码或主机密钥. 标题是公开内容。</li>
+<li>自己用吧 Context 备忘 <code>browse(broker,app,&quot;&quot;,rating,game)</code>. 游戏的可选值 -1 显示所有模式 。 打开 <code>LISTED</code> 如下 <code>rooms()</code>. 空格在完整前出现,在密码保护前打开,之后与指定游戏强度的距离决定. 如果密码是绑定的,则密码会决定. 力与室名出自宿主. 列表中不包含网络地址,密码或主机密钥. 标题是公开内容。</li>
 <li>完毕 <code>joinCode(broker,app,pin,code,relayOnly,password)</code> 参一宾. <code>relayOnly</code> 默认活动。 一个空的接针接管了信任的中介确认的主机接针的短码. 明确设置一个单独的已知的接针 。 申请必须是内在的 TLS-在传送私人内容之前先检查一下自己 电话 Broker 查看网络地址和登录数据。</li>
 <li>主办方报告目前通过下列途径提供游乐场的模式和可用性 <code>update(game,spectatorOnly)</code>. 席位的实际分配和加入规则仍然有效。 下一场通话将更新名单。</li>
 <li>只有主机收到 <code>migrationKey()</code>. 只将加密后继者传递到此密件值 。 当主机分离时,继任者可以 90 秒过 <code>reclaimCode</code> 财务报告和已审计财务报表 <code>reclaimKey</code> 创建时重取同一代码一次. 电话 Broker 只接受同一申请。 新的会议将获得新的访问数据。 客人必须重新加入,并认证新的主持人. 应用程序会转移游戏状态并重回原可见度和密码规则. 经纪公司重启或超载有限后继内存可以阻止收购.</li>
 </ol>
-<p>C-ABI保留了之前所有的业务编号. 额外电话在 <code>api/krvn.h</code> 定义。 一个老人 Broker 不支持新字段或目录搜索。</p>
+<p>丙型肝脏..ABI 保留所有先前的操作编号 。 额外电话在 <code>api/krvn.h</code> 定义。 一个老人 Broker 不支持新字段或目录搜索。</p>
 <h2>路径选择和边界</h2>
-<p>游戏只有在双方同意和合适的网络环境下,才试图创建直接的 UDP- 连接。 电话 Broker 交换那些被认证的人 UDP- 索克特人把候选人都关了 自动模式随需要 UDP-Relay 财务报告和已审计财务报表 TCP- 紧急 没有完整的 <a href="https://www.rfc-editor.org/rfc/rfc8445.html">ICE 执行情况</a>,没有TURN兼容性和外部 STUN-服务</p>
-<p>诊断工具,你自己的答案 UDP- 简单 <a href="https://www.rfc-editor.org/rfc/rfc8489.html">STUN 具有约束力的请求</a> 不需要 XOR- MAPPED- 解答属性 IPv4 财务报告和已审计财务报表 IPv6. 限制是总计 32 每秒诊断请求。 这些答案不能决定游戏路径 。</p>
+<p>游戏只有在双方同意和合适的网络环境下,才试图创建直接的 UDP- 连接。 电话 Broker 交换那些被认证的人 UDP- 索克特人把候选人都关了 自动模式随需要 UDP-Relay 财务报告和已审计财务报表 TCP- 紧急 没有完整的 <a href="https://www.rfc-editor.org/rfc/rfc8445.html">ICE- 执行</a>,无 TURN 兼容性和无外部 STUN-服务</p>
+<p>诊断工具,你自己的答案 UDP- 简单 <a href="https://www.rfc-editor.org/rfc/rfc8489.html">STUN 具有约束力的请求</a> 没有属性 XOR-MAPPED-ADDRESS 备忘 IPv4 财务报告和已审计财务报表 IPv6. 限制是总计 32 每秒诊断请求。 这些答案不能决定游戏路径 。</p>
 <p>如果未收到确认或无线电在较长时期内没有收到,则 UDP-再把任务交给你 中介机构要求新源端口对新地址进行认证确认后,才能替换上一个端口. 直接连接接收更新的反向地址 。 如果强迫 Relay 候选人仍然隐蔽。 当前 TCP- 必须保持控制连接。 互联网接入的彻底改变可能需要再次设置会话.</p>
 <h2>地方考试</h2>
 <p>用于文件夹中的 C++ 检查 KRVN 和已建文件在搜索路径中的工具链 <code>bin</code> 打开 Windows:</p>
@@ -29,6 +29,6 @@
 python tests/directory.py bin
 go test -count=1 ./udp ./transport
 </code></pre>
-<p>打开 Linux <code>g++ -std=c++20 -Wall -Wextra -Werror -DKRVN_DYNAMIC tests/directory.cpp -ldl -o bin/directory</code> 财务报告和已审计财务报表 <code>python3 tests/directory.py bin</code> 使用时。 测试开始真的 Broker 带有临时证书。 他们不会检查公共广域网连接。</p>
+<p>打开 Linux <code>g++ -std=c++20 -Wall -Wextra -Werror -DKRVN_DYNAMIC tests/directory.cpp -ldl -o bin/directory</code> 财务报告和已审计财务报表 <code>python3 tests/directory.py bin</code> 使用时。 测试开始真的 Broker 带有临时证书。 他们不检查公众 WAN- 联系人</p>
 </article>
 <a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a></main></body></html>

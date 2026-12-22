@@ -6,7 +6,7 @@
 <nav><a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a><a href="../../index.html?lang=sv-SE">Spelhandbok</a></nav>
 <select id="lang" aria-label="Språk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" selected>Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
 <main class="reference"><small>Svenska · Maskinöversättning · <a href="../KRVN-docs-Broker.md.html" lang="de">Deutsch</a></small><article><h1>Egen egen KRVN-Broker drift</h1>
-<p>Operatören behöver sin egen, tillgänglig adress och ett giltigt certifikat med lämpliga DNS-Names eller lämplig IP i det alternativa ämnet. Tjänsten fungerar i användarsammanhang. Den som KR Ansökan och nätverkskärnan hör hemma i samma katalog. Ingen privat nyckel hör hemma i programpaketet.</p>
+<p>Operatören behöver sin egen, tillgänglig adress och ett giltigt certifikat med lämpliga DNS Namn eller lämpligt IP I ämnet alternativt namn. Tjänsten fungerar i användarsammanhang. Den som KR Ansökan och nätverkskärnan hör hemma i samma katalog. Ingen privat nyckel hör hemma i programpaketet.</p>
 <h2>Börja</h2>
 <p>På Windows är <code>KrvnBroker.exe</code> och <code>KrvnBrokerCore.dll</code> tillsammans. För ett lokalt test med ett förberedt testcertifikat för 127.0.0.1 och separat bekant CA:</p>
 <pre><code class="language-powershell">.\KrvnBroker.exe -listen 127.0.0.1:47935 -cert .\cert.pem -key .\key.pem -limit 8 -ttl 2h
@@ -33,7 +33,7 @@
 </tr>
 <tr>
 <td><code>-cert</code>, <code>-key</code></td>
-<td>Offentlig certifikatkedja och matchande privat nyckel i separata PEM-filer</td>
+<td>Offentlig certifikatkedja och matchande privat nyckel i separat PEM Filer</td>
 </tr>
 <tr>
 <td><code>-limit</code></td>
@@ -45,10 +45,10 @@
 </tr>
 </tbody>
 </table>
-<p>TCP och UDP vara tillgänglig på operatörens plats, förutsatt att båda används. Programvaran skapar inte brandväggsregler. För en annan TCP-Port nummer ungefär 443 Operatören måste tillhandahålla en fri, tillåten slutpunkt. Medlingen är inte en HTTP-tjänst. En vanlig webbproxy förstår inte de binära ramarna. En ren TCP-Mode tar ytterligare utgående anslutningar från spelarna. Det garanterar inte att restriktiva nätverk tillåter protokollet.</p>
+<p>TCP och UDP vara tillgänglig på operatörens plats, förutsatt att båda används. Programvaran skapar inte brandväggsregler. För en annan TCP-Port nummer ungefär 443 Operatören måste tillhandahålla en fri, tillåten slutpunkt. Medlingen är inte HTTP Tjänst. En vanlig webbproxy förstår inte de binära ramarna. En ren TCP-Mode tar ytterligare utgående anslutningar från spelarna. Det garanterar inte att restriktiva nätverk tillåter protokollet.</p>
 <h2>Operation och uppdatering</h2>
 <ol>
-<li>Använd ditt eget konto med certifikatkedja och nyckelläsarrättigheter. Begränsa nyckelfilen till det operativa sammanhanget. Distribuera endast offentligt CA-material till explicit konfigurerade testkunder.</li>
+<li>Använd ditt eget konto med certifikatkedja och nyckelläsarrättigheter. Begränsa nyckelfilen till det operativa sammanhanget. Endast distribuera allmänheten CA- Material till uttryckligt konfigurerade testkunder.</li>
 <li>Kontrollera separat tillgängligheten av TCP och UDP genom verkligt oberoende förbindelser. Aktivera endast Relay innan du skapar eller går med, om den andra sidan inte får uppleva kandidater. Adresser som redan har avslöjats kan inte tas tillbaka.</li>
 <li>Övervaka runtime, minne och bandbredd av processen. De fasta gränserna och nyheterna är i <a href="KRVN-docs-Transport.md.html">Transport.md</a>. Stoppa meddelandet räknar med TCP Använd byte av båda riktningarna utan yttre TLS och kontroll byte.</li>
 <li>Informera användare innan underhåll och vänta på regelbunden slut om möjligt. Avsluta förgrundstjänsten med Strg+C eller nedan Linux med SIGTERM. Kärnan stänger lyssnare och sessioner, väntar på arbetarna. Det finns inget ihållande tillstånd av rymden.</li>

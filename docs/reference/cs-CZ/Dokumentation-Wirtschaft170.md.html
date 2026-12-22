@@ -148,13 +148,13 @@
 <p>Pod příslušným morálním limitem nezávislé společnosti dočasně najímají osobu z aktivní pracovní síly, pokud existuje dostatečná likvidita. Změna trvá sedm dní. Iniciativa a zátěž ovlivňují volbu. RoboPost Preferuje vést probíhající výzkumný projekt, který pak pozastaví. Předchozí riziko rozptýlení v morálce 35 % je navíc. Ochrana nabízí spolupráci nebo převzetí v oblasti <strong>Hospodářská soutěž</strong>.</p>
 <p>Každé sedm dní se vyhlašuje i nabídkové řízení bez nabídky. V případě samostatné nabídky se lhůta sedmi dnů použije ode dne podání žádosti. Účastníci soupeři platí každý 1.000 €. Cenová strategie se přizpůsobuje situaci a likviditě objednávky. Rating bere v úvahu kvalitu, síť poboček a denní formu. Když je cena udělena, vítěz obdrží cenu. Získané společnosti již nenabízejí proti své vlastní společnosti.</p>
 <h2>Výroční zpráva</h2>
-<p>Potvrďte denní, týdenní, měsíční nebo roční řádek pro bar grafu. Intervaly musí zahrnovat  1, 7, 30 nebo 365 Dny společnosti včetně dneška. Výdaje na zasedání jsou zahrnuty v výdajích. Export CSV zapíše do složky profilu <strong>Bilanz170.csv</strong> s maximální rychlostí 365 Denní hodnoty a středník jako oddělovač. Aktuální den obsahuje předchozí rezervace.</p>
+<p>Potvrďte denní, týdenní, měsíční nebo roční řádek pro bar grafu. Intervaly musí zahrnovat  1, 7, 30 nebo 365 Dny společnosti včetně dneška. Výdaje na zasedání jsou zahrnuty v výdajích. V CSV- Export zapisuje do složky profilu <strong>Bilanz170.csv</strong> s maximální rychlostí 365 Denní hodnoty a středník jako oddělovač. Aktuální den obsahuje předchozí rezervace.</p>
 <h2>Vlastní firemní server pod Windows</h2>
 <p>V <a href="Dokumentation-Vorstand160.md.html">Předchozí provoz prohlížeče</a> S otevřenou hrou, je stále k dispozici. Otevřeno pro nezávislou simulaci PowerShell v nebalené složce hry a použijte vlastní složku s daty.</p>
 <pre><code class="language-powershell">New-Item -ItemType Directory -Force H:/Firmenserver
 py -3 Online/Vorstand.py H:/Firmenserver --spiel ./EPostChaos.exe --tempo 10
 </code></pre>
-<p>Python od 3.10 začíná Windows- EXE bez herního okna. Společnost jádro běží nezávisle na registrovaných hráčů. <strong>Vorstand170</strong> je váš vlastní profil pod zadanou datovou složkou. Simulace běží s 1, 10, 60, 100 nebo 250 Záznamy o rychlosti cíle. Rychlost, které lze dosáhnout, závisí na době CPU a doby skladování. Adresa je místní <strong>http://127.0.0.1:8160/</strong>. Pro soukromou síť <strong>--host</strong>, <strong>--cert</strong> a <strong>--key</strong> požadované. Předej jen příslušný klíč. Klíče se mění pokaždé, když začne služba.</p>
+<p>Python od 3.10 začíná Windows-EXE bez herního okna. Společnost jádro běží nezávisle na registrovaných hráčů. <strong>Vorstand170</strong> je váš vlastní profil pod zadanou datovou složkou. Simulace běží s 1, 10, 60, 100 nebo 250 Záznamy o rychlosti cíle. Dosažitelná rychlost závisí na CPU a doba skladování. Adresa je místní <strong>http://127.0.0.1:8160/</strong>. Pro soukromou síť <strong>--host</strong>, <strong>--cert</strong> a <strong>--key</strong> požadované. Předej jen příslušný klíč. Klíče se mění pokaždé, když začne služba.</p>
 <table>
 <thead>
 <tr>
@@ -207,7 +207,7 @@ py -3 Online/Vorstand.py H:/Firmenserver --spiel ./EPostChaos.exe --tempo 10
 <ul>
 <li><strong>python Online/Vorstandtest.py</strong> kontroluje práva, frontu, protokol a zprávu o úloze.</li>
 <li><strong>Labor/Fonds170.cpp</strong> lze kombinovat s C++20 jako stojan - simulace sama po dobu tří let.</li>
-<li><strong>Labor/Bilanz170.cpp</strong> Použito podle KR Překladatelská jednotka se stejnými knihovnami jako manuální generátor. Běží jen v prázdné testovací složce. Test zahrnuje starý formát, CSV, záložní a čtečku.</li>
+<li><strong>Labor/Bilanz170.cpp</strong> Použito podle KR Překladatelská jednotka se stejnými knihovnami jako manuální generátor. Běží jen v prázdné testovací složce. Zkouška musí obsahovat starý formát, CSV, ochrana a čtení ochrany.</li>
 </ul>
 </article>
 <a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a></main></body></html>

@@ -6,15 +6,57 @@
 <nav><a href="../../developer.html?lang=en-US#d4">← Developer guide</a><a href="../../index.html?lang=en-US">Game guide</a></nav>
 <select id="lang" aria-label="Language"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" selected>English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
 <main class="reference"><small>English (US) · Machine translation · <a href="../KRVN-docs-API.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · Integration into a second project</h1>
-<p>Copy api/krvn.h and api/krvn.hpp to the include directory of your KR project. Use #include &quot;krvn.hpp&quot; in the C++20 section of a main.kr. On Linux before including the header KRVN_DYNAMIC must be defined, or libkrvn.so must be linked. Place KRVN.dll or libkrvn.so next to the executable. On examples/main.kr.in you can find a complete example. Neither the client nor the Broker Imports SDL or game code.</p>
+<p>Copy api/krvn.h and api/krvn.hpp to the include directory of your KR project. Use <code>#include &quot;krvn.hpp&quot;</code> from C++20 section of a main.kr. On Linux before including the header KRVN_DYNAMIC must be defined, or libkrvn.so must be linked. Place KRVN.dll or libkrvn.so next to the executable. On examples/main.kr.in you can find a complete example. Neither the client nor the Broker Imports SDL or game code.</p>
 <h2>Lifecycle</h2>
-<p>One owner per Context, no copies. Before starting ca, limit and mode set. create receives the broker address with TCP-port, application identifier, host identity, Relay- Policy and an optional password. In case of READY Invite is available. First call up parse at the guest and the application identifier, fingerprint and Broker check. Call join only after confirmation. Successful call means accepted order. Only CONNECTED gives the peer for I/O Free. The wrapper accepts the peer when retrieving this event. Verify the counterpart with an internal authenticated protocol before submitting private content.</p>
-<p>poll provides NONE, READY, CONNECTED, CLOSED, ERROR_EVENT, LISTED or STOPPED. stats provides path and the initial time measurement of transport in milliseconds. This is not a continuous latency measurement. After a connection error, discard the stream. Call a stop before a new session. Stop and leave are repeatable. A new attempt requires a valid proof of access. DNS, TLS And sockets are running in Go-Workers. The destructor discards the handle. Workers terminate asynchronously after termination.</p>
+<p>One owner per Context, no copies. Before starting <code>ca</code>, <code>limit</code> and <code>mode</code> must be configured. <code>create</code> receives the broker address with TCP-port, application identifier, host identity, Relay- Policy and an optional password. In case of <code>READY</code> is <code>invite</code> Available. The guest first <code>parse</code> call up and the application identifier, fingerprint and Broker check. Only after confirmation <code>join</code> Calling. Successful call means accepted order. First <code>CONNECTED</code> Give the peer for I/O Free. The wrapper accepts the peer when retrieving this event. Verify the counterpart with an internal authenticated protocol before submitting private content.</p>
+<p><code>poll</code> Delivery <code>NONE</code>, <code>READY</code>, <code>CONNECTED</code>, <code>CLOSED</code>, <code>ERROR_EVENT</code>, <code>LISTED</code> or <code>STOPPED</code>. <code>stats</code> Provides path and initial timekeeping of transport in milliseconds. This is not a continuous latency measurement. After a connection error, discard the stream. Before a new meeting <code>stop</code> Calling. <code>stop</code> and <code>leave</code> are repeatable. A new attempt requires a valid proof of access. DNS, TLS And sockets are running in Go-Workers. The destructor discards the handle. Workers terminate asynchronously after termination.</p>
 <h2>C-ABI</h2>
-<p>krvn_v1 accepts a pointer to krvn_request according to api/krvn.h. The native call used uint64_t for the monotonously awarded handle, four uint32_t for operation, peer, length and capacity, and the pointer to the caller buffer. NEW writes the handle. Free will take him away. Maximum 32 Contexts per library, up to 31 Opposites per room. No pointers remain after the call to the client. The API requires valid memory that is exclusively accessible during the call.</p>
-<p>CREATE expects eight zero-terminated UTF-8-fields in order Broker, App, Pin, Relay-Bit, password, CA file, mode, participant limit. JOIN is expecting an invitation, Relay-Bit, password, CA file and mode. Relay-bit is 0 or 1 as a sign. PARSE takes a field and answers with Broker, Pin, App, Alias and Relay-bit. INVITE returns a zero-terminated invitation. POLL and STATS use type, peer ID, path, error category, and milliseconds. Numbers are decimal text. Control buffers not exceeding 8192 Byte. Expenditure overrides the input. ACCEPT or OPEN activates the one bidirectional stream of the peer. CLOSE or DISCONNECT cancels this. Peer IDs may only be used within their session.</p>
-<p>READ and WRITE work with any bytes and allow partial accesses. return positive for the number of bytes transferred or graded; 0 for WOULD_BLOCK, −1 for EOF or absent peer, −2 for invalid arguments, −3 for capacity limits, −4 for wrong condition and −5 for an unsupported channel. Repeat temporarily blocked calls in the next tick. The application sets its own total time limit. TCP Datagrams are not available. UDP SEND and RECEIVE use at most 1024 Application bytes. A receiving buffer that is too small discards the datagram.</p>
-<p>The ABI buffers per peer per direction up to 16 Streamblocks à 32 KiB plus more active I/O and up to 12 Datagrams. The event queue shall 128 Places per context. Overflow ends the affected context. Connection setup and file accesses for own CA files run outside the game loop. The C++ envelope only checks the DLL in the application and system directory.</p>
+<p>krvn_v1 accepts a pointer to krvn_request according to api/krvn.h. The native call used uint64_t for the monotonously awarded handle, four uint32_t for operation, peer, length and capacity, and the pointer to the caller buffer. <code>NEW</code> writes the handle. <code>FREE</code> releases the handle. Maximum 32 Contexts per library, up to 31 peers per room. No pointers remain after the call to the client. The API requires valid memory that is exclusively accessible during the call.</p>
+<p><code>CREATE</code> Expects eight zero-terminated UTF-8-fields in order Broker, App, Pin, Relay-bit, password, CA- File, mode, participant limit. <code>JOIN</code> awaits invitation, Relay-bit, password, CA- File and mode. Relay-bit is 0 or 1 as a sign. <code>PARSE</code> Takes a field and answers with Broker, Pin, App, Alias and Relay-bit. <code>INVITE</code> returns a zero-terminated invitation. <code>POLL</code> and <code>STATS</code> Use type, peer-ID, path, error category and milliseconds. Numbers are decimal strings. Maximum control buffer size 8192 bytes. Output overwrites the input. <code>ACCEPT</code> or <code>OPEN</code> activates the one bidirectional stream of the peer. <code>CLOSE</code> or <code>DISCONNECT</code> breaks this off. Peer IDs may only be used within their session.</p>
+<p><code>READ</code> and <code>WRITE</code> support partial transfers. <code>WRITE</code> queues at most 32768 bytes per call. A positive return value indicates the number of bytes read or queued. Send only the remaining bytes on the next call.</p>
+<table>
+<thead>
+<tr>
+<th>Return value</th>
+<th>Constant</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>KRVN_AGAIN</code></td>
+<td>Temporarily blocked</td>
+</tr>
+<tr>
+<td>−1</td>
+<td><code>KRVN_EOF</code></td>
+<td>Connection closed or unknown peer</td>
+</tr>
+<tr>
+<td>−2</td>
+<td><code>KRVN_INVALID</code></td>
+<td>Invalid arguments</td>
+</tr>
+<tr>
+<td>−3</td>
+<td><code>KRVN_LIMIT</code></td>
+<td>Capacity limit reached</td>
+</tr>
+<tr>
+<td>−4</td>
+<td><code>KRVN_STATE</code></td>
+<td>Invalid state</td>
+</tr>
+<tr>
+<td>−5</td>
+<td><code>KRVN_UNSUPPORTED</code></td>
+<td>Unsupported channel</td>
+</tr>
+</tbody>
+</table>
+<p>Repeat temporarily blocked calls in the next tick. The application sets its own total time limit. TCP Datagrams are not available. UDP <code>SEND</code> and <code>RECEIVE</code> Use not more than 1024 Application bytes. If a datagram exceeds the non-empty receive buffer <code>RECEIVE</code> discards it and returns <code>KRVN_LIMIT</code>.</p>
+<p>The ABI buffers per peer per direction up to 16 Streamblocks à 32 KiB plus more active I/O and up to 12 Datagrams. The event queue shall 128 Places per context. Overflow ends the affected context. Connection setup and file access for own CA- Files run outside the game loop. The C++ envelope checks the DLL only in the application and system directory.</p>
 <h2>Additions to the version 2.0</h2>
 <p>All calls are made via the same ABI. It is <a href="KRVN-docs-Verzeichnis.md.html">List of lists</a> Explaining the process and limits. The inputs are character strings terminated by null bytes.</p>
 <table>
@@ -28,37 +70,37 @@
 <tbody>
 <tr>
 <td>19</td>
-<td>META</td>
-<td>Title, region, mode number, game strength, public, spectator allowed, host pin. Set before CREATE.</td>
+<td><code>META</code></td>
+<td>Title, region, mode number, game strength, public, spectator allowed, host pin. Preceeding <code>CREATE</code> put in.</td>
 </tr>
 <tr>
 <td>20</td>
-<td>BROWSE</td>
-<td>Broker, App, reserved field, CA file, target strength, game number or −1. Result on event 6 (LISTED).</td>
+<td><code>BROWSE</code></td>
+<td>Broker, App, reserved field, CA- File, target strength, game number or −1. Result on event 6 (<code>LISTED</code>).</td>
 </tr>
 <tr>
 <td>21</td>
-<td>ROOM</td>
+<td><code>ROOM</code></td>
 <td>Index off 0 in the peer field. Provides code, title, region, mode number, strength, participant, limit, password required, Relay Forced, allowed spectators, only spectators.</td>
 </tr>
 <tr>
 <td>22</td>
-<td>SHORT</td>
-<td>Broker, App, Pin or empty field, Code, Relay-Bit, password, CA file, transport mode.</td>
+<td><code>SHORT</code></td>
+<td>Broker, App, Pin or empty field, Code, Relay-bit, password, CA- File, transport mode.</td>
 </tr>
 <tr>
 <td>23</td>
-<td>SUCCESSOR</td>
+<td><code>SUCCESSOR</code></td>
 <td>Delivers the host the confidential key for the successor.</td>
 </tr>
 <tr>
 <td>24</td>
-<td>RECLAIM</td>
-<td>Space code, successor key. Set between META and CREATE.</td>
+<td><code>RECLAIM</code></td>
+<td>Space code, successor key. Between <code>META</code> and <code>CREATE</code> put in.</td>
 </tr>
 <tr>
 <td>25</td>
-<td>UPDATE</td>
+<td><code>UPDATE</code></td>
 <td>Mode number in the peer field and one field for the ‘viewer only’ label.</td>
 </tr>
 </tbody>

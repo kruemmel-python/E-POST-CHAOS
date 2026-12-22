@@ -6,17 +6,59 @@
 <nav><a href="../../developer.html?lang=ja-JP#d4">← 開発者ガイド</a><a href="../../index.html?lang=ja-JP">ゲームガイド</a></nav>
 <select id="lang" aria-label="言語"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" selected>日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
 <main class="reference"><small>日本語 · 機械翻訳 · <a href="../KRVN-docs-API.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · ・第二プロジェクトへの統合</h1>
-<p>コピー api/krvn.h とりあえず api/krvn.hpp ディレクトリのincludeディレクトリへ KR プロジェクト 利用条件 #include &quot;krvn.hpp&quot; で に &#x27; C++20 セクション main.kr. オンリー Linux ヘッダーを含む前に、 KRVN_DYNAMIC 定義されるべきか、または libkrvn.so 必ずリンクしてください。 開催場所 KRVN.dll または libkrvn.so 実行可能の横にある。 オンリー examples/main.kr.in 完全な例が見つかります。 クライアントもクライアントも Broker インポート SDL またはゲームコード。</p>
+<p>コピー api/krvn.h とりあえず api/krvn.hpp ディレクトリのincludeディレクトリへ KR プロジェクト 利用条件 <code>#include &quot;krvn.hpp&quot;</code> から C++20 セクション main.kr. オンリー Linux ヘッダーを含む前に、 KRVN_DYNAMIC 定義されるべきか、または libkrvn.so 必ずリンクしてください。 開催場所 KRVN.dll または libkrvn.so 実行可能の横にある。 オンリー examples/main.kr.in 完全な例が見つかります。 クライアントもクライアントも Broker インポート SDL またはゲームコード。</p>
 <h2>ライフサイクル</h2>
-<p>1人1人1 Context, コピーなし 開始前に、ca、限界およびモード セット。 ブローカーアドレスを受け取ります TCP-port、アプリケーション識別子、ホストID、 Relay- 方針および任意パスワード。 場合の READY 招待状は受け付けております。 最初にゲストとアプリケーション識別子、指紋とでパースを呼び出します Broker チェック 確認後のみ参加をお願いしております。 成功するコールは、受け入れられた注文を意味します。 CONNECTED だけがピアを I/O 無料でご利用いただけます。 ラップパーは、このイベントをリトライするときに、ピアを受け入れます。 秘密のコンテンツを提出する前に、内部認証プロトコルでカウンターパートを検証します。</p>
-<p>pollはNONEを提供します、 READY, CONNECTED, CLOSED, ERROR_EVENT, 、リストされたか、または止め釘。 統計は、ミリ秒単位で輸送の経路と初期時間測定を提供します。 連続レイテンシ測定ではありません。 接続エラーの後、ストリームを破棄します。 新規セッションの前に停止を呼びます。 ストップ・残留は繰り返し可能です。 新規の試みは、有効なアクセスの証明を必要とします。 DNS, TLS ソケットはで動くこと Go- 講師 ドストラクタはハンドルを破棄します。 作業員は、終了後に非同期的に終了します。</p>
+<p>1人1人1 Context, コピーなし はじめに、 <code>ca</code>, <code>limit</code> とりあえず <code>mode</code> 設定する必要があります。 <code>create</code> ブローカーアドレスを受け取った TCP-port、アプリケーション識別子、ホストID、 Relay- 方針および任意パスワード。 場合の <code>READY</code> は <code>invite</code> 対応可能。 初めてのお客様 <code>parse</code> コールアップとアプリケーション識別子、指紋、 Broker チェック 確認後のみ <code>join</code> コール. 成功するコールは、受け入れられた注文を意味します。 ファースト <code>CONNECTED</code> ピアを I/O 無料でご利用いただけます。 ラップパーは、このイベントをリトライするときに、ピアを受け入れます。 秘密のコンテンツを提出する前に、内部認証プロトコルでカウンターパートを検証します。</p>
+<p><code>poll</code> 配達 <code>NONE</code>, <code>READY</code>, <code>CONNECTED</code>, <code>CLOSED</code>, <code>ERROR_EVENT</code>, <code>LISTED</code> または <code>STOPPED</code>. <code>stats</code> ミリ秒単位で輸送の経路と初期のタイムキープを提供します。 連続レイテンシ測定ではありません。 接続エラーの後、ストリームを破棄します。 新規会議の前に <code>stop</code> コール. <code>stop</code> とりあえず <code>leave</code> 繰り返し可能です。 新規の試みは、有効なアクセスの証明を必要とします。 DNS, TLS ソケットはで動くこと Go- 講師 ドストラクタはハンドルを破棄します。 作業員は、終了後に非同期的に終了します。</p>
 <h2>C-ABI</h2>
-<p>krvn_v1 指先を受入れ krvn_request に従って api/krvn.h. ネイティブコールを使用 uint64_t モノトーンリーのハンドルは、4 uint32_t 操作、ピア、長さ、キャパシティ、およびコーダバッファへのポインタ。 ハンドルを書いています。 無料でお越し下さい。 マックス 32 ライブラリごとのコンテキスト、最大 31 室内にオポジットが入る クライアントへの呼び出し後、ポインタは残らない。 とりあえず API コール中にのみアクセス可能な有効なメモリが必要です。</p>
-<p>クリエイトは8つのゼロ終了を期待 UTF-8- 注文フィールド Broker, 、App、ピン、 Relay-ビット、パスワード、CAファイル、モード、参加者制限。 招待状を期待しているJOINは、 Relay-ビット、パスワード、CAファイル、モード。 Relay-bit は 0 または 1 サインとして。 PARSEはフィールドをとり、一緒に答えます Broker, ピン、アプリ、別名、 Relay-bit. は、 INVITEはゼロで終了した招待状を返します。 POLL と STATS は、タイプ、ピア ID、パス、エラーカテゴリ、ミリ秒単位で使用されます。 数値は非公式なテキストです。 バッファを超過しない制御 8192 ツイート 過剰な入出力を期待する。 ACCEPT または Open は、ピアの1つの双方向ストリームをアクティブにします。 クロースまたはディスコネクトは、これをキャンセルします。 ピアIDはセッション内でのみ利用する場合があります。</p>
-<p>READ と WRITE は、任意のバイトで動作し、部分的なアクセスを許可します。 転送またはグレードされたバイトの数の正当を返します。 0 のり WOULD_BLOCK, −1 EOF または 不在の仲間の場合、 −2 無効な引数の場合、 −3 容量制限のため、 −4 間違った状態のため、-5 未サポートのチャンネルで。 一時的に次のティックで呼び出しをブロックします。 申請は、独自の合計時間制限を設定します。 TCP データは利用できません。 UDP 最少のSENDとRECEIVE使用 1024 アプリケーションのバイト。 小さなバッファがデータグラムを破棄する受信バッファ。</p>
-<p>ABIは、方向ごとのピアバッファ 16 Streamblocks の 32 KiB より活動的なプラス I/O まで 12 データグラム。 イベントのキューは、次のものでなければなりません。 128 コンテキストごとに配置します。 オーバーフローは影響を受けるコンテキストを終了します。 接続設定とファイルアクセスは、ゲームループの外で実行する独自のCAファイルです。 C++ は、アプリケーションとシステムディレクトリの DLL のみを調べます。</p>
+<p>krvn_v1 指先を受入れ krvn_request に従って api/krvn.h. ネイティブコールを使用 uint64_t モノトーンリーのハンドルは、4 uint32_t 操作、ピア、長さ、キャパシティ、およびコーダバッファへのポインタ。 <code>NEW</code> ハンドルを記述します。 <code>FREE</code> ハンドルを解放して下さい。 マックス 32 ライブラリごとのコンテキスト、最大 31 会議室1室あたりの仲間。 クライアントへの呼び出し後、ポインタは残らない。 とりあえず API コール中にのみアクセス可能な有効なメモリが必要です。</p>
+<p><code>CREATE</code> ゼロテルミンを8回期待 UTF-8- 注文フィールド Broker, 、App、ピン、 Relay-bit、パスワード、 CA- ファイル、モード、参加者の制限。 <code>JOIN</code> 招待状をお待ちしています。 Relay-bit、パスワード、 CA- ファイルとモード。 Relay-bit は 0 または 1 サインとして。 <code>PARSE</code> フィールドをとり、一緒に答えます Broker, ピン、アプリ、別名、 Relay-bit. は、 <code>INVITE</code> ゼロで終了した招待状を返します。 <code>POLL</code> とりあえず <code>STATS</code> 種類、仲間の使用ID, パス, エラーカテゴリとミリ秒. 数値は小数の文字列です。 最高の制御緩衝サイズ 8192 バイト。 出力は入力を上書きします。 <code>ACCEPT</code> または <code>OPEN</code> ピアの1つの双方向ストリームをアクティブにします。 <code>CLOSE</code> または <code>DISCONNECT</code> これを解く。 ピアIDはセッション内でのみ利用する場合があります。</p>
+<p><code>READ</code> とりあえず <code>WRITE</code> 部分的な転送をサポート。 <code>WRITE</code> 一番のキュー 32768 呼び出しあたりのバイト数。 正の戻り値は、読み込まれたバイト数またはキューされたバイト数を示します。 残りのバイトのみを次の呼び出しに送信します。</p>
+<table>
+<thead>
+<tr>
+<th>戻り値</th>
+<th>定 員 数</th>
+<th>意味する</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>KRVN_AGAIN</code></td>
+<td>一時的にブロックされる</td>
+</tr>
+<tr>
+<td>−1</td>
+<td><code>KRVN_EOF</code></td>
+<td>接続は閉鎖または未知の仲間</td>
+</tr>
+<tr>
+<td>−2</td>
+<td><code>KRVN_INVALID</code></td>
+<td>Invalid 引数</td>
+</tr>
+<tr>
+<td>−3</td>
+<td><code>KRVN_LIMIT</code></td>
+<td>容量の限界に達しました</td>
+</tr>
+<tr>
+<td>−4</td>
+<td><code>KRVN_STATE</code></td>
+<td>無効な状態</td>
+</tr>
+<tr>
+<td>−5</td>
+<td><code>KRVN_UNSUPPORTED</code></td>
+<td>サポートされていないチャネル</td>
+</tr>
+</tbody>
+</table>
+<p>一時的に次のティックで呼び出しをブロックします。 申請は、独自の合計時間制限を設定します。 TCP データは利用できません。 UDP <code>SEND</code> とりあえず <code>RECEIVE</code> 以上使用 1024 アプリケーションのバイト。 データをデータグラムが空でない受信バッファを超えた場合、 <code>RECEIVE</code> 捨てて返します <code>KRVN_LIMIT</code>.</p>
+<p>とりあえず ABI 方向ごとの1つのピアごとの緩衝 16 Streamblocks の 32 KiB より活動的なプラス I/O まで 12 データグラム。 イベントのキューは、次のものでなければなりません。 128 コンテキストごとに配置します。 オーバーフローは影響を受けるコンテキストを終了します。 接続設定とファイルアクセス CA- ゲームループの外でファイルを実行します。 C++ の封筒は、 DLL アプリケーションディレクトリとシステムディレクトリのみ。</p>
 <h2>バージョンへの追加 2.0</h2>
-<p>同じABIですべての呼び出しを行います。 です。 <a href="KRVN-docs-Verzeichnis.md.html">リスト一覧</a> プロセスと限界の説明。 入力は、nullバイトで終了した文字列です。</p>
+<p>同じ呼び出しですべての呼び出しが行われています ABI. です。 <a href="KRVN-docs-Verzeichnis.md.html">リスト一覧</a> プロセスと限界の説明。 入力は、nullバイトで終了した文字列です。</p>
 <table>
 <thead>
 <tr>
@@ -28,37 +70,37 @@
 <tbody>
 <tr>
 <td>19</td>
-<td>META</td>
-<td>タイトル、地域、モード番号、ゲーム強度、パブリック、スペクター許可、ホストピン。 クリエイトの前にセットします。</td>
+<td><code>META</code></td>
+<td>タイトル、地域、モード番号、ゲーム強度、パブリック、スペクター許可、ホストピン。 プレス <code>CREATE</code> に置く。</td>
 </tr>
 <tr>
 <td>20</td>
-<td>BROWSE</td>
-<td>Broker, アプリ, 予約フィールド, CA ファイル, ターゲット強度, ゲーム番号 または −1. イベント開催実績 6 (LISTED).</td>
+<td><code>BROWSE</code></td>
+<td>Broker, アプリ, フィールド予約, CA- ファイル、ターゲット強度、ゲーム番号、または −1. イベント開催実績 6 (<code>LISTED</code>).</td>
 </tr>
 <tr>
 <td>21</td>
-<td>ROOM</td>
+<td><code>ROOM</code></td>
 <td>インデックスオフ 0 ピアフィールドで。 コード、タイトル、地域、モード番号、強度、参加者、制限、パスワードが必要です。 Relay 強制的に、許可された観客、観客のみ。</td>
 </tr>
 <tr>
 <td>22</td>
-<td>SHORT</td>
-<td>Broker, 、App、ピンまたは空の分野、コード、 Relay-ビット、パスワード、CAファイル、トランスポートモード。</td>
+<td><code>SHORT</code></td>
+<td>Broker, 、App、ピンまたは空の分野、コード、 Relay-bit、パスワード、 CA- ファイル、輸送モード。</td>
 </tr>
 <tr>
 <td>23</td>
-<td>SUCCESSOR</td>
+<td><code>SUCCESSOR</code></td>
 <td>ホストを成功者に守秘鍵として届けます。</td>
 </tr>
 <tr>
 <td>24</td>
-<td>RECLAIM</td>
-<td>スペースコード、後継キー。 メタとクリエイトのセット</td>
+<td><code>RECLAIM</code></td>
+<td>スペースコード、後継キー。 間 間 間 <code>META</code> とりあえず <code>CREATE</code> に置く。</td>
 </tr>
 <tr>
 <td>25</td>
-<td>UPDATE</td>
+<td><code>UPDATE</code></td>
 <td>ピアフィールドのモード番号と「ビューアのみ」ラベルの1つのフィールド。</td>
 </tr>
 </tbody>

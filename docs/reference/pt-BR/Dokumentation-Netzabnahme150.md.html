@@ -1,19 +1,19 @@
 <!doctype html>
 <html lang="pt-BR" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>E-POST CHAOS 1.5.0 · Rede e linguagem · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<title>E-POST CHAOS 1.5.0 · Rede e bate-papo de voz · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
 <script defer src="../../reference.js"></script></head><body>
 <header><a id="brand" dir="ltr" href="../../index.html?lang=pt-BR">E-POST <b>CHAOS</b></a>
 <nav><a href="../../developer.html?lang=pt-BR#d4">← Guia de desenvolvimento</a><a href="../../index.html?lang=pt-BR">Manual do jogo</a></nav>
 <select id="lang" aria-label="Idioma"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" selected>Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
-<main class="reference"><small>Português (Brasil) · Tradução automática · <a href="../Dokumentation-Netzabnahme150.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.5.0 · Rede e linguagem</h1>
+<main class="reference"><small>Português (Brasil) · Tradução automática · <a href="../Dokumentation-Netzabnahme150.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.5.0 · Rede e bate-papo de voz</h1>
 <p>O teste usa loopback e perfis temporários. Ele não precisa de serviços públicos. O cliente do jogo e o núcleo de servidor nativo usam o protocolo 13. Stands de protocolos antigos podem ser abertos no Estúdio de Replay. Para um jogo ao vivo, todos os participantes precisam da mesma versão.</p>
 <h2>Medições</h2>
 <ul>
 <li>O teste com o cliente do jogo tem 100 Execute modos em um convidado e duas instâncias de espectadores. Todos os oito assentos ativos e 24 Os espectadores estavam ocupados quando o hospedeiro foi desconectado. O teste testou o avanço, a tomada do jogo atual por um convidado, a reconexão e a atribuição das posições do campus.</li>
-<li>Em todas as oito variantes da grande luta, as entradas posteriormente corrigidas resultaram nas mesmas imagens serializadas que as ações introduzidas no tempo para um a doze tiques de atraso. Estes eram.. 96 Comparações. Outro 108 Comparações testaram saltos, movimentos e escudos na noite de quatro modos, contrato de tempo e duelo de turno. Nos quatro modos restantes, o buffer de entrada permanece ativo. O cálculo de retorno ocorre no anfitrião ou servidor dedicado. O jogo não faz uma previsão sobre o PC convidado.</li>
+<li>Em todas as oito variantes da grande luta, as entradas posteriormente corrigidas resultaram nas mesmas imagens serializadas que as ações introduzidas no tempo para um a doze tiques de atraso. Estes eram.. 96 Comparações. Outro 108 Comparações testaram saltos, movimentos e escudos na noite de quatro modos, contrato de tempo e duelo de turno. Nos quatro modos restantes, o buffer de entrada permanece ativo. O cálculo de retorno ocorre no anfitrião ou servidor dedicado. O jogo não faz uma previsão sobre o convidado..PC Desliga.</li>
 <li>O laboratório também verificou 600 Números de eventos, pacotes de corte e o papel secreto na ronda de espionagem. Convidado e espectador foram dadas a cada um o anúncio permitido para o seu assento.</li>
 <li>O teste de áudio comparou ecocópias trocadas com 1, 53, 113 e 319 Amostras offset e uma trilha sonora independente. Além disso, o nível crescente de ruído, comportamento do canal e muting dos espectadores foram 24 Verificado.</li>
-<li>O local Windows Reconhecimento de voz detectou todos os seis comandos gerados com Microsoft Hedda Desktop. A amostra capta a gramática e o caminho do PCM digital para o comando avaliado. A qualidade real de reconhecimento em salas altas e em diferentes microfones permanece aberta.</li>
+<li>O local Windows Reconhecimento de voz detectou todos os seis comandos gerados com Microsoft Hedda Desktop. A amostra capta a gramática e o caminho do digital PCM até o comando avaliado. A qualidade real de reconhecimento em salas altas e em diferentes microfones permanece aberta.</li>
 <li>Na gestão do servidor, os nomes carregados do núcleo nativo, a ligação ao loopback, foram adicionados ao TLS- Junte-se, mudo, desconecte, pare e reinicie verificado. O Relay- teste usado 31 Conexões de convidados paralelas.</li>
 </ul>
 <h2>Repito</h2>
@@ -32,7 +32,7 @@ python Online/Verwaltungstest.py
 python3 Online/Servertest.py
 python3 Online/Relaytest.py
 </code></pre>
-<p>Para o ensaio de linguagem Labor/sprach150.cpp com o C++20- Compilador do KR-Toolchain, SDL3, ole32, oleaut32 e construiu Uuid. Os seis argumentos são arquivos PCM brutos com um enunciado cada um na ordem de &quot;Post pronto&quot;, &quot;Post esperando&quot;, &quot;Post mais alto&quot;, &quot;Post silencioso&quot;, &quot;Post mudo&quot; e &quot;Post subtitle&quot;. S16LE formato, 16 kHz, Um canal.</p>
+<p>Para o ensaio de linguagem Labor/sprach150.cpp com o C++20- Compilador do KR-Toolchain, SDL3, ole32, oleaut32 e construiu Uuid. Os seis argumentos são crus PCM- Arquivos com um enunciado cada na ordem &quot;Post apronta&quot;, &quot;Post a espera&quot;, &quot;Post a mais alto&quot;, &quot;Post a menos&quot;, &quot;Post a menos&quot; e &quot;Post a subtítulo&quot;. Formato S16LE, 16 kHz, Um canal.</p>
 <h2>Proteção total</h2>
 <p>A amostra separada Labor/sicherung150.cpp usa um perfil de teste recém-criado e o real EPostTatarus.dll. O jogo tem duas gerações com cada um 100 Organismos exportados, arquivos re-leados e o serviço reiniciado. Também compararam o arquivo esportivo, a biografia e a cópia feita antes da importação. Um arquivo modificado, o marcador de encerramento e acesso a arquivos concorrentes foram rejeitados. Com um arquivo esportivo bloqueado para acessos de escrita, também foi verificado que os dados já lidos do perfil são reiniciados em caso de erro.</p>
 <h2>Âmbito de aplicação</h2>

@@ -1,27 +1,27 @@
 <!doctype html>
 <html lang="zh-CN" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>没有固定播放器IP地址的公用房间 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<title>公共空间,没有固定的玩家IP · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
 <script defer src="../../reference.js"></script></head><body>
 <header><a id="brand" dir="ltr" href="../../index.html?lang=zh-CN">E-POST <b>CHAOS</b></a>
 <nav><a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a><a href="../../index.html?lang=zh-CN">游戏指南</a></nav>
 <select id="lang" aria-label="语言"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" selected>简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
-<main class="reference"><small>简体中文 · 机器翻译 · <a href="../Dokumentation-P2P-Konzept.md.html" lang="de">Deutsch</a></small><article><h1>没有固定播放器IP地址的公用房间</h1>
+<main class="reference"><small>简体中文 · 机器翻译 · <a href="../Dokumentation-P2P-Konzept.md.html" lang="de">Deutsch</a></small><article><h1>公共空间,没有固定的玩家IP</h1>
 <p><strong>原草案 2.1.0.</strong> 解释执行状况和限度 <a href="KRVN-docs-Verzeichnis.md.html">KRVN 2.0</a> 以及哪些 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/krvn_adapter/README.md">游戏集成</a>. 版本 2.0.0 用于私人互联网房间 <a href="KRVN-docs-Broker.md.html">KRVN-Broker</a>. 电话 <a href="https://github.com/kruemmel-python/E-POST-CHAOS/tree/f952f23/krvn_adapter">实验分支</a> 通过一个私人频道,每个客人交换两个短命代码。 这些代码载有地址数据,不属于公共会议室名单。</p>
 <h2>玩家看见什么</h2>
 <ol>
 <li><strong>在线 • 公开 → 开放空间</strong>. 选择模式,语言,自由座位,观众和可选密码.</li>
 <li><strong>查找空间</strong>. 来宾会看到标题,游戏版本,区域,模式和占用. 一击就保留了地方 谁想私下玩,共享一个短命的房间代码.</li>
-<li><strong>连接</strong> 显示“ 调制”、“ 直接” 或“ 新连接 ” 。 公共游戏从 IP 保护开始 Relay. 直接连接需要双方同意,因为双方都有相反的地址。 观众们留在上面 Relay.</li>
+<li><strong>连接</strong> 显示“ 调制”、“ 直接” 或“ 新连接 ” 。 公共游戏从开始 IP- 保护结束 Relay. 直接连接需要双方同意,因为双方都有相反的地址。 观众们留在上面 Relay.</li>
 <li>一个人领导模拟。 没人可以打这个电脑的地址 如果线条被断开,则在确认后由合适的玩家接手. 没有共同的立正, 批量暂停重接。</li>
 </ol>
 <h2>技术步骤</h2>
 <ul>
 <li>多个可接触的中介机构 DNS 以稳定服务名命名的广告。 服务器地址可能会改变 。 拥有 Broker 仍然可以配置。 没有已知的会场或外部互换邀请,外国客户无法可靠地找到对方.</li>
 <li>Am Broker 以短的入住时间、版本检查、节奏和阻塞功能补充一个经调整的房间清单。 列表中没有IP,连接代码,证书或私人声音. 认证和加密连接 。 仅限短生入场,一次性入场券,用于空间,角色和会话.</li>
-<li>发行后,通过调解员进行候选人交换原型. IPv6 财务报告和已审计财务报表 UDP- 之后的几分数 <a href="https://www.rfc-editor.org/rfc/rfc8445.html">ICE 程序</a> 测试 <a href="https://www.rfc-editor.org/rfc/rfc8489.html">STUN</a> 帮助确定外部任务。 限制 NAT 或被屏蔽 UDP 现有 KRVN- 使用接力路径。 <a href="https://www.rfc-editor.org/rfc/rfc8656.html">TURN</a> 这是一个标准化的备选办法。 KRVN 这不是TURN服务器。</li>
-<li>维持现有的星等结构,用于战斗和后相计算. 更改地址时检查新路径 。 对于行更改,保存游戏状态和确认输入,指定一个唯一会话编号并识别偏离状态. 语音聊天和电视观众分别限制.</li>
+<li>发行后,通过调解员进行候选人交换原型. IPv6 财务报告和已审计财务报表 UDP- 之后的几分数 <a href="https://www.rfc-editor.org/rfc/rfc8445.html">ICE 程序</a> 测试 <a href="https://www.rfc-editor.org/rfc/rfc8489.html">STUN</a> 帮助确定外部任务。 限制 NAT 或被屏蔽 UDP 现有 KRVN- 使用接力路径。 <a href="https://www.rfc-editor.org/rfc/rfc8656.html">TURN</a> 这是一个标准化的备选办法。 KRVN 不是一个 TURN- 仆人 - 仆人,你来干什么?</li>
+<li>维持现有的星等结构,用于战斗和后相计算. 更改地址时检查新路径 。 对于行更改,保存游戏状态和确认输入,指定一个唯一会话编号并识别偏离状态. 语音聊天; TV- 组成者分别限制。</li>
 </ul>
 <h2>释放前接受</h2>
-<p>使用独立连接和真实终端进行测试. 每项措施如下 IPv4, IPv6,家用路由器,手机与CGNAT, UDP- 锁上,WLAN的更改,关闭中介和主机终止封面。 分别测量连接时间,直接定额,数据量和耐用性. Im Relay- 模式嘉宾甚至不能通过信号传递任何直接IP. 过期邀请, 重复加入和被封杀的用户拒绝 。 换行后,所有剩下的客户都必须确认相同的分数.</p>
+<p>使用独立连接和真实终端进行测试. 每项措施如下 IPv4, IPv6,主路由器,移动电话 CGNAT, UDP- 锁上门了, WLAN- 换,关闭中介 并覆盖主机终止。 分别测量连接时间,直接定额,数据量和耐用性. Im Relay- 模式嘉宾甚至不能通过信号传递任何直接IP. 过期邀请, 重复加入和被封杀的用户拒绝 。 换行后,所有剩下的客户都必须确认相同的分数.</p>
 </article>
 <a href="../../developer.html?lang=zh-CN#d4">← 开发者指南</a></main></body></html>

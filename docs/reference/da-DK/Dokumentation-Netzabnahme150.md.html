@@ -1,19 +1,19 @@
 <!doctype html>
 <html lang="da-DK" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>E-POST CHAOS 1.5.0 · Netværk og sprog · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<title>E-POST CHAOS 1.5.0 · Netværks- og talemåling · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
 <script defer src="../../reference.js"></script></head><body>
 <header><a id="brand" dir="ltr" href="../../index.html?lang=da-DK">E-POST <b>CHAOS</b></a>
 <nav><a href="../../developer.html?lang=da-DK#d4">← Udviklerhåndbog</a><a href="../../index.html?lang=da-DK">Spilvejledning</a></nav>
 <select id="lang" aria-label="Sprog"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" selected>Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
-<main class="reference"><small>Dansk · Maskinoversættelse · <a href="../Dokumentation-Netzabnahme150.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.5.0 · Netværk og sprog</h1>
+<main class="reference"><small>Dansk · Maskinoversættelse · <a href="../Dokumentation-Netzabnahme150.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.5.0 · Netværks- og talemåling</h1>
 <p>Testen bruger smutback og midlertidige profiler. Han har ikke brug for offentlige tjenester. Spilklienten og den indfødte server kerne bruge protokol 13. Stands af ældre protokoller kan åbnes i Replay Studio. For et live spil, alle deltagere har brug for den samme version.</p>
 <h2>Målinger</h2>
 <ul>
 <li>Testen med spillet klient har 100 Kør tilstande på en gæst og to tilskuertilfælde. Alle otte aktive sæder og 24 Spektatorerne havde travlt, da værten blev afbrudt. Testen testede avancen, en gæsts overtagelse af det nuværende spil, genforbindelsen og placeringen af campus @-@ positionerne.</li>
-<li>I alle otte varianter af den store kamp, resulterede de efterfølgende korrigerede poster i de samme serialiserede billeder som de handlinger, der blev indført i tide for en til tolv flåter forsinkelse. Disse 96 Sammenligninger. Andre varer 108 Sammenligninger testede spring, bevægelser og skjolde i de fire - modes aften, tid kontrakt og skift duel. I de resterende fire @-@ modes forbliver inputbufferen aktiv. Beregningen af returnering finder sted på værten eller den dedikerede server. Spillet gør ikke en forudsigelse på gæsten PC.</li>
+<li>I alle otte varianter af den store kamp, resulterede de efterfølgende korrigerede poster i de samme serialiserede billeder som de handlinger, der blev indført i tide for en til tolv flåter forsinkelse. Disse 96 Sammenligninger. Andre varer 108 Sammenligninger testede spring, bevægelser og skjolde i de fire - modes aften, tid kontrakt og skift duel. I de resterende fire @-@ modes forbliver inputbufferen aktiv. Beregningen af returnering finder sted på værten eller den dedikerede server. Spillet ikke gøre en forudsigelse på gæsten -PC Af.</li>
 <li>Laboratoriet har også kontrolleret 600 Begivenhedsnumre, afskårne pakker og den hemmelige rolle i spionrunden. Gæst og tilskuer blev hver givet annoncen tilladt for deres sæde.</li>
 <li>Lydprøven sammenlignede ændrede emkoskopier med 1, 53, 113 og 319 Prøver forskudt og en uafhængig soundtrack. Desuden, den stigende støjniveau, kanal adfærd og muting af seere var 24 Jeg tjekkede.</li>
-<li>Det lokale Windows Stemmegenkendelse opdaget alle seks kommandoer genereret med Microsoft Hedda Desktop. Prøven fanger grammatikken og stien fra den digitale PCM til den evaluerede kommando. Den faktiske anerkendelseskvalitet i højrum og på forskellige mikrofoner forbliver åben.</li>
+<li>Det lokale Windows Stemmegenkendelse opdaget alle seks kommandoer genereret med Microsoft Hedda Desktop. Prøven fanger grammatikken og stien til digital PCM indtil den evaluerede kommando. Den faktiske anerkendelseskvalitet i højrum og på forskellige mikrofoner forbliver åben.</li>
 <li>I server management, navnene indlæst fra den indfødte kerne, binding til smutback, blev tilføjet til TLS- Deltag, stum, frakobling, stop og genstart tjekket. Den Relay- den anvendte test 31 parallel gæsteforbindelse.</li>
 </ul>
 <h2>Gentag</h2>
@@ -32,7 +32,7 @@ python Online/Verwaltungstest.py
 python3 Online/Servertest.py
 python3 Online/Relaytest.py
 </code></pre>
-<p>Til sprogprøven Labor/sprach150.cpp med C++20- Kompiler af KR- Værktøjskæde SDL3, ole32, oleaut32 og byggede Uuid. De seks argumenter er rå PCM @-@ filer med en angivelse hver i rækkefølge af Post klar, The Post venter, Post loyder, The Post quieter, The Post mute og Post undertekster. S16LE @-@ format 16 kHz, - En kanal.</p>
+<p>Til sprogprøven Labor/sprach150.cpp med C++20- Kompiler af KR- Værktøjskæde SDL3, ole32, oleaut32 og byggede Uuid. De seks argumenter er rå PCM- Filer med en angivelse hver i rækkefølge af Post klar, The Post venter, The Post louder, The Post quieter, The Post mute og Post undertitel. Format S16LE, 16 kHz, - En kanal.</p>
 <h2>Fuldstændig beskyttelse</h2>
 <p>Den separate prøve Labor/sicherung150.cpp bruger en nyoprettet testprofil og den virkelige EPostTatarus.dll. Spillet har to generationer med hver 100 Udførte organisationer, filer re - læse og tjenesten genstartet. De sammenlignede også sportsakterne, biografien og kopien før importen. Et ændret arkiv, manglende terminerende markør og konkurrerende fil adgang blev afvist. Med en sports fil blokeret for skrive adgang, blev det også kontrolleret, at de allerede læste profildata nulstilles i tilfælde af en fejl.</p>
 <h2>Anvendelsesområde</h2>

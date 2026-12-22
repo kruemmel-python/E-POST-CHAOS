@@ -1,19 +1,19 @@
 <!doctype html>
 <html lang="pl-PL" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>E-POST CHAOS 1.5.0 · Sieć i język · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<title>E-POST CHAOS 1.5.0 · Sieć i czat głosowy · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
 <script defer src="../../reference.js"></script></head><body>
 <header><a id="brand" dir="ltr" href="../../index.html?lang=pl-PL">E-POST <b>CHAOS</b></a>
 <nav><a href="../../developer.html?lang=pl-PL#d4">← Poradnik programisty</a><a href="../../index.html?lang=pl-PL">Instrukcja gry</a></nav>
 <select id="lang" aria-label="Język"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" selected>Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
-<main class="reference"><small>Polski · Tłumaczenie maszynowe · <a href="../Dokumentation-Netzabnahme150.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.5.0 · Sieć i język</h1>
+<main class="reference"><small>Polski · Tłumaczenie maszynowe · <a href="../Dokumentation-Netzabnahme150.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.5.0 · Sieć i czat głosowy</h1>
 <p>Test wykorzystuje lukę i profile tymczasowe. Nie potrzebuje usług publicznych. Klient gry i rodzimy protokół korzystania z rdzenia serwera 13. W studiu Replay można otworzyć stos starszych protokołów. Do gry na żywo, wszyscy uczestnicy potrzebują tej samej wersji.</p>
 <h2>Pomiary</h2>
 <ul>
 <li>Test z klientem gry ma 100 Uruchom tryby na jednym gościnie i dwóch instancjach widzów. Wszystkie osiem miejsc aktywnych oraz 24 Spektatorzy byli zajęci, gdy gospodarz został odłączony. Test testował postęp, przejmowanie bieżącej gry przez gościa, ponowne połączenie i przydział stanowisk kampusu.</li>
-<li>We wszystkich ośmiu wariantach wielkiej walki, poprawione następnie wpisy doprowadziły do tych samych serializowanych obrazów jak działania wprowadzone w czasie dla jednego do dwunastu kleszczy opóźnienia. Te 96 Porównywań. Inne 108 Porównania testowane skoki, ruchy i tarcze w czterech - tryby wieczorem, czas umowy i pojedynek zmiany. W pozostałych czterech trybach bufor wejściowy pozostaje aktywny. Obliczenie zwrotu odbywa się na serwerze hosta lub serwera dedykowanego. Gra nie robi prognozy na PC gości.</li>
+<li>We wszystkich ośmiu wariantach wielkiej walki, poprawione następnie wpisy doprowadziły do tych samych serializowanych obrazów jak działania wprowadzone w czasie dla jednego do dwunastu kleszczy opóźnienia. Te 96 Porównywań. Inne 108 Porównania testowane skoki, ruchy i tarcze w czterech - tryby wieczorem, czas umowy i pojedynek zmiany. W pozostałych czterech trybach bufor wejściowy pozostaje aktywny. Obliczenie zwrotu odbywa się na serwerze hosta lub serwera dedykowanego. Gra nie robi prognozy na gościa -PC Wyłączam.</li>
 <li>Laboratorium również sprawdzone 600 Numery zdarzeń, odciąć - pakiety i sekretna rola w szpiegowaniu. Każdy z gości i widzów otrzymał reklamę dozwoloną dla swojego miejsca.</li>
 <li>Test audio porównał przesunięte echokopie z 1, 53, 113 oraz 319 Próbki offsetowe i niezależna ścieżka dźwiękowa. Ponadto, rosnący poziom hałasu, zachowanie kanału i mutowanie widzów 24 - Tak.</li>
-<li>Lokalne Windows Rozpoznawanie głosu wykryło wszystkie sześć poleceń generowanych przez Microsoft Hedda Desktop. Próbka rejestruje gramatykę i ścieżkę od cyfrowego PCM do komendy ocenianej. Rzeczywista jakość rozpoznawania w głośnych pokojach i na różnych mikrofonach pozostaje otwarta.</li>
+<li>Lokalne Windows Rozpoznawanie głosu wykryło wszystkie sześć poleceń generowanych przez Microsoft Hedda Desktop. Próbka rejestruje gramatykę i ścieżkę cyfrową PCM do komendy. Rzeczywista jakość rozpoznawania w głośnych pokojach i na różnych mikrofonach pozostaje otwarta.</li>
 <li>W zarządzaniu serwerem, nazwy wczytane z rdzennego rdzenia, powiązanie do pętli, zostały dodane do TLS- Dołącz, wycisz, odłącz, zatrzymaj i uruchom ponownie sprawdzone. W Relay- zastosowany test 31 równoległe połączenia gości.</li>
 </ul>
 <h2>Powtórz</h2>
@@ -32,7 +32,7 @@ python Online/Verwaltungstest.py
 python3 Online/Servertest.py
 python3 Online/Relaytest.py
 </code></pre>
-<p>Na próbę językową Labor/sprach150.cpp z C++20- Kompilator KR- Łańcuch narzędzi, SDL3, ole32, oleaut32 i zbudował Uuid. Sześć argumentów to surowe pliki PCM z jednym wyrazem każdy w kolejności Beath Post gotowe, Betting Post czekając, Betting Post głośniej, BettlePost cichsze, Bettless Post wyciszenie i napisy Bettlement Post. format S16LE, 16 kHz, Kanał.</p>
+<p>Na próbę językową Labor/sprach150.cpp z C++20- Kompilator KR- Łańcuch narzędzi, SDL3, ole32, oleaut32 i zbudował Uuid. Sześć argumentów jest niepodważalnych PCM- Pliki z jednym wyrazem w kolejności : &amp;quot; Post gotowy &amp;quot;, &amp;quot; Post czeka &amp;quot;, &amp;quot; Post czeka &amp;quot;, &amp;quot; Post głośniejszy &amp;quot;, &amp;quot; Post cichszy &amp;quot;, &amp;quot; Post nieme &amp;quot; i &amp;quot; Post &amp;quot;. Format S16LE, 16 kHz, Kanał.</p>
 <h2>Całkowita ochrona</h2>
 <p>Oddzielna próbka Labor/sicherung150.cpp wykorzystuje nowo utworzony profil testowy i prawdziwy EPostTatarus.dll. Gra ma dwa pokolenia z każdym 100 Organizmy eksportowane, pliki re - przeczytaj i usługa ponownie uruchomiona. Porównali również akta sportowe, biografię i kopię sprzed importu. Zmodyfikowane archiwum, brakujący znacznik zakończenia i konkurujący dostęp do plików zostały odrzucone. Z pliku sportowego zablokowanego do zapisu dostępu, było również sprawdzone, że już odczytane dane profilu są resetowane w przypadku błędu.</p>
 <h2>Zakres stosowania</h2>

@@ -148,13 +148,13 @@
 <p>Abaixo do respectivo limite moral, empresas independentes recrutam temporariamente uma pessoa da força de trabalho ativa se houver liquidez suficiente. A mudança leva sete dias. Iniciativa e sobrecarga influenciam a escolha. RoboPost prefere liderar um projeto de pesquisa em andamento, que então pausa. O risco anterior de distração na moral sob 35 % é adicional. Proteção oferece cooperação ou aquisição na área <strong>Competição</strong>.</p>
 <p>A cada sete dias, um convite para concurso também é emitido sem uma oferta. No caso de uma oferta separada, o prazo de sete dias se aplica a partir da data da aplicação. Os rivais participantes pagam cada um 1.000 €. A estratégia de preços se adapta à situação de ordem e liquidez. A classificação leva em conta a qualidade, a rede de filiais e a forma diária. Quando o prêmio for concedido, o vencedor receberá o prêmio. Empresas adquiridas não oferecem mais contra sua própria empresa.</p>
 <h2>Relatório anual</h2>
-<p>Confirme a linha diária, semanal, mensal ou anual para o gráfico de barras. Os intervalos devem incluir 1, 7, 30 Ou 365 Dias da empresa, incluindo hoje. As despesas de reunião estão incluídas nas despesas. A exportação CSV escreve na pasta de perfil <strong>Bilanz170.csv</strong> com um máximo de 365 Valores diários e ponto e vírgula como separador. O dia atual contém reservas anteriores.</p>
+<p>Confirme a linha diária, semanal, mensal ou anual para o gráfico de barras. Os intervalos devem incluir 1, 7, 30 Ou 365 Dias da empresa, incluindo hoje. As despesas de reunião estão incluídas nas despesas. O CSV-Exportar escreve na pasta de perfil <strong>Bilanz170.csv</strong> com um máximo de 365 Valores diários e ponto e vírgula como separador. O dia atual contém reservas anteriores.</p>
 <h2>Servidor da própria empresa sob Windows</h2>
 <p>O <a href="Dokumentation-Vorstand160.md.html">Operação anterior do navegador</a> Com um jogo aberto, ele permanece disponível. Aberto para simulação independente PowerShell Na pasta de jogos descompactada e use sua própria pasta de dados.</p>
 <pre><code class="language-powershell">New-Item -ItemType Directory -Force H:/Firmenserver
 py -3 Online/Vorstand.py H:/Firmenserver --spiel ./EPostChaos.exe --tempo 10
 </code></pre>
-<p>Python De 3.10 Começa o Windows- Sexo sem janela de jogo. O núcleo da empresa é independente de jogadores registrados. <strong>Vorstand170</strong> é seu próprio perfil sob a pasta de dados especificada. A simulação está sendo executada com 1, 10, 60, 100 Ou 250 Atas da companhia por segundo real como a velocidade do alvo. A velocidade que pode ser alcançada depende do CPU e dos tempos de armazenamento. O endereço é local <strong>http://127.0.0.1:8160/</strong>. Para a rede privada <strong>--host</strong>, <strong>--cert</strong> e <strong>--key</strong> necessário. Só passe a respectiva chave de rolo. As chaves mudam sempre que o serviço começa.</p>
+<p>Python De 3.10 Começa o Windows-EXE Sem uma janela de jogo. O núcleo da empresa é independente de jogadores registrados. <strong>Vorstand170</strong> é seu próprio perfil sob a pasta de dados especificada. A simulação está sendo executada com 1, 10, 60, 100 Ou 250 Atas da companhia por segundo real como a velocidade do alvo. A velocidade possível depende de CPU e tempos de armazenamento. O endereço é local <strong>http://127.0.0.1:8160/</strong>. Para a rede privada <strong>--host</strong>, <strong>--cert</strong> e <strong>--key</strong> necessário. Só passe a respectiva chave de rolo. As chaves mudam sempre que o serviço começa.</p>
 <table>
 <thead>
 <tr>
@@ -207,7 +207,7 @@ py -3 Online/Vorstand.py H:/Firmenserver --spiel ./EPostChaos.exe --tempo 10
 <ul>
 <li><strong>Pítona Online/Vorstandtest.py</strong> Verifica direitos, fila, protocolo e relatório de papéis.</li>
 <li><strong>Labor/Fonds170.cpp</strong> pode ser combinado com C++20 como uma simulação independente ao longo de três anos.</li>
-<li><strong>Labor/Bilanz170.cpp</strong> Usado pelo KR Unidade de tradução com as mesmas bibliotecas do gerador manual. Só se corre em uma pasta vazia. O teste inclui o formato antigo, CSV, backup e proteção de leitura.</li>
+<li><strong>Labor/Bilanz170.cpp</strong> Usado pelo KR Unidade de tradução com as mesmas bibliotecas do gerador manual. Só se corre em uma pasta vazia. O teste deve incluir o formato antigo, CSV, proteção e proteção de leitura.</li>
 </ul>
 </article>
 <a href="../../developer.html?lang=pt-BR#d4">← Guia de desenvolvimento</a></main></body></html>

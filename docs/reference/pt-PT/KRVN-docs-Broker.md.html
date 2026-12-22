@@ -6,9 +6,9 @@
 <nav><a href="../../developer.html?lang=pt-PT#d4">← Guia de desenvolvimento</a><a href="../../index.html?lang=pt-PT">Manual do jogo</a></nav>
 <select id="lang" aria-label="Idioma"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" selected>Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
 <main class="reference"><small>Português (Portugal) · Tradução automática · <a href="../KRVN-docs-Broker.md.html" lang="de">Deutsch</a></small><article><h1>Próprio KRVN-Broker operação</h1>
-<p>O operador necessita do seu próprio endereço acessível e de um certificado válido com o endereço adequado DNS-Nomes ou IP apropriados no nome alternativo do assunto. O serviço funciona no contexto do usuário. A KR A aplicação e o núcleo da rede pertencem ao mesmo directório. Nenhuma chave privada pertence ao pacote de programas.</p>
+<p>O operador necessita do seu próprio endereço acessível e de um certificado válido com o endereço adequado DNS Nomes ou o nome adequado IP No nome alternativo do assunto. O serviço funciona no contexto do usuário. A KR A aplicação e o núcleo da rede pertencem ao mesmo directório. Nenhuma chave privada pertence ao pacote de programas.</p>
 <h2>Iniciar</h2>
-<p>Ligado Windows are <code>KrvnBroker.exe</code> e <code>KrvnBrokerCore.dll</code> Juntos. Para um ensaio local com um certificado de ensaio preparado para 127.0.0.1 e separadamente familiar AC:</p>
+<p>Ligado Windows are <code>KrvnBroker.exe</code> e <code>KrvnBrokerCore.dll</code> Juntos. Para um ensaio local com um certificado de ensaio preparado para 127.0.0.1 e separadamente familiar CA:</p>
 <pre><code class="language-powershell">.\KrvnBroker.exe -listen 127.0.0.1:47935 -cert .\cert.pem -key .\key.pem -limit 8 -ttl 2h
 </code></pre>
 <p>Ligado Linux estão incluídos <code>KrvnBroker</code> e <code>libkrvnbroker.so</code> Juntos. Este exemplo liga todos IPv4 interfaces. Requer o seu próprio certificado e um serviço autorizado pelo operador.</p>
@@ -33,7 +33,7 @@
 </tr>
 <tr>
 <td><code>-cert</code>, <code>-key</code></td>
-<td>Cadeia pública de certificados e chave privada correspondente em arquivos PEM separados</td>
+<td>Cadeia de certificados públicos e chave privada correspondente em separado PEM- Ficheiros</td>
 </tr>
 <tr>
 <td><code>-limit</code></td>
@@ -45,10 +45,10 @@
 </tr>
 </tbody>
 </table>
-<p>TCP e UDP Ser acessíveis na localização do operador, desde que ambos sejam utilizados. O software não cria regras de firewall. Para outro TCP- Número do porto aproximadamente 443 O operador deve fornecer um ponto de avaliação livre e autorizado. A mediação não é um serviço HTTP. Um proxy web comum não entende os quadros binários. Um puro TCP-Mode leva mais conexões de saída dos jogadores. Não garante que as redes restritivas permitam o protocolo.</p>
+<p>TCP e UDP Ser acessíveis na localização do operador, desde que ambos sejam utilizados. O software não cria regras de firewall. Para outro TCP- Número do porto aproximadamente 443 O operador deve fornecer um ponto de avaliação livre e autorizado. A mediação não é HTTP- Serviço. Um proxy web comum não entende os quadros binários. Um puro TCP-Mode leva mais conexões de saída dos jogadores. Não garante que as redes restritivas permitam o protocolo.</p>
 <h2>Funcionamento e actualização</h2>
 <ol>
-<li>Use sua própria conta com cadeia de certificados e direitos de leitura de chaves. Limitar o ficheiro da chave ao contexto operacional. Distribua apenas material público da CA para clientes de teste explicitamente configurados.</li>
+<li>Use sua própria conta com cadeia de certificados e direitos de leitura de chaves. Limitar o ficheiro da chave ao contexto operacional. Apenas distribuir o público CA- Material para clientes de teste explicitamente configurados.</li>
 <li>Verificar separadamente a acessibilidade de TCP e UDP através de conexões verdadeiramente independentes. Ativar Apenas Relay Antes de criar ou juntar-se, se o outro lado não for autorizado a experimentar candidatos. Os endereços que já foram revelados não podem ser retomados.</li>
 <li>Monitore o tempo de execução, memória e largura de banda do processo. Os limites fixos e as notícias estão em <a href="KRVN-docs-Transport.md.html">Transport.md</a>. A mensagem de stop conta o mediado TCP-Use bytes de ambas as direções sem externa TLS- e bytes de controlo.</li>
 <li>Informe os usuários antes da manutenção e aguarde o fim regular do jogo, se possível. Terminar o serviço de primeiro plano com Strg+C ou inferior Linux com SIGTERM. O núcleo fecha os ouvintes e as sessões, esperando os trabalhadores. Não há um estado persistente de espaço.</li>

@@ -19,6 +19,10 @@ def translate_article(src,language,lookup):
             result.append(raw)
             continue
         value=lookup[key]
+        if language=='tr-TR':
+            value=re.sub(r'Araştırma(?: Araştırma)+','Araştırma',value).replace('Araştırma ve araştırma ve araştırma','Araştırma ve')
+            value={'Kopf':'Başlık','erzeugt':'oluşturur'}.get(key,value)
+        value=re.sub(r'(\b\w{4,}\b)(?:\s+\1\b){2,}',r'\1',value)
         if "--" not in key:value=value.replace("--","– ")
         if key in ('Virtual Network','Language Analyzer','Developer Control Center','Combat Laboratory ·','i18Token','Visual Studio Code','PowerShell','ReportLab','CMake'):
             value=key

@@ -1,19 +1,19 @@
 <!doctype html>
 <html lang="cs-CZ" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>E-POST CHAOS 1.5.0 · Síť a jazyk · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<title>E-POST CHAOS 1.5.0 · Síťová síť a hlasový chat · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
 <script defer src="../../reference.js"></script></head><body>
 <header><a id="brand" dir="ltr" href="../../index.html?lang=cs-CZ">E-POST <b>CHAOS</b></a>
 <nav><a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a><a href="../../index.html?lang=cs-CZ">Návod ke hře</a></nav>
 <select id="lang" aria-label="Jazyk"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" selected>Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
-<main class="reference"><small>Čeština · Strojový překlad · <a href="../Dokumentation-Netzabnahme150.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.5.0 · Síť a jazyk</h1>
+<main class="reference"><small>Čeština · Strojový překlad · <a href="../Dokumentation-Netzabnahme150.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.5.0 · Síťová síť a hlasový chat</h1>
 <p>Test využívá smyčky a dočasné profily. Nepotřebuje veřejné služby. Herní klient a protokol o využití jádra nativního serveru 13. Ve studiu Replay lze otevřít stadia starších protokolů. Pro živou hru, všichni účastníci potřebují stejnou verzi.</p>
 <h2>Měření</h2>
 <ul>
 <li>Test s herní klient má 100 Spustit režimy na jednom hostu a dva divácké instance. všech osm aktivních sedadel a 24 Diváci byli zaneprázdněni, když byl hostitel odpojen. Test testoval pokrok, převzetí současné hry hostem, opětovné spojení a přidělení pozic kampusu.</li>
-<li>Ve všech osmi variantách velkého boje následně korigované položky vedly ke stejným serializovaným obrazům jako akce zadané včas pro zpoždění jednoho až dvanácti klíšťat. To byly 96 Srovnání. Ostatní 108 Srovnání testovaných skoků, pohybů a štítů ve čtyřech režimech večer, čas kontrakt a posun duel. Ve zbývajících čtyřech režimech zůstává vstupní buffer aktivní. Výpočet návratnosti se provádí na hostitelském nebo dedikovaném serveru. Hra nedělá předpověď na PC hosta.</li>
+<li>Ve všech osmi variantách velkého boje následně korigované položky vedly ke stejným serializovaným obrazům jako akce zadané včas pro zpoždění jednoho až dvanácti klíšťat. To byly 96 Srovnání. Ostatní 108 Srovnání testovaných skoků, pohybů a štítů ve čtyřech režimech večer, čas kontrakt a posun duel. Ve zbývajících čtyřech režimech zůstává vstupní buffer aktivní. Výpočet návratnosti se provádí na hostitelském nebo dedikovaném serveru. Hra nedělá předpověď na hosta -PC Vypnout.</li>
 <li>Laboratoř také zkontrolovala 600 Čísla událostí, odřízněte balíčky a tajnou roli v šmírování. Host a divák dostali každý inzerát povolen pro své místo.</li>
 <li>Audio test srovnával posunul echocopy s 1, 53, 113 a 319 Vzorky jsou kompenzovány a je to nezávislá soundtrack. Kromě toho, rostoucí úroveň hluku, chování kanálů a mutace diváků byly 24 - Zkontrolováno.</li>
-<li>Místní Windows Rozpoznávání hlasu odhalilo všech šest příkazů generovaných pomocí Microsoft Hedda Desktop. Vzorek zachycuje gramatiku a cestu z digitálního PCM k vyhodnocenému příkazu. Skutečná kvalita rozpoznávání v hlasitých pokojích a na různých mikrofonech zůstává otevřená.</li>
+<li>Místní Windows Rozpoznávání hlasu odhalilo všech šest příkazů generovaných pomocí Microsoft Hedda Desktop. Vzorek zachycuje gramatiku a cestu digitálního PCM až do vyhodnoceného příkazu. Skutečná kvalita rozpoznávání v hlasitých pokojích a na různých mikrofonech zůstává otevřená.</li>
 <li>V managementu serveru byla do souboru doplněna jména načtená z původního jádra, vazby na smyčku TLS- Připojte se, němý, odpojte se, zastavte a restartujte zkontrolováno. V Relay- použitá zkouška 31 paralelní spojení hostů.</li>
 </ul>
 <h2>Opakuji</h2>
@@ -32,7 +32,7 @@ python Online/Verwaltungstest.py
 python3 Online/Servertest.py
 python3 Online/Relaytest.py
 </code></pre>
-<p>Na jazykovou zkoušku Labor/sprach150.cpp s C++20- Kompiler KR- řetězy, SDL3, ole32, oleaut32 a postavil Uuid. Šest argumentů jsou surové PCM soubory s jedním výrok každý v pořadí na připraveném post, the post čekání, the &amp;apos; ll Post hlasitější, the &amp;apos; ll Post tišší, the &amp;apos; ll Post němý a &amp;apos; lt Post titulky. formát S16LE, 16 kHz, - Průplav.</p>
+<p>Na jazykovou zkoušku Labor/sprach150.cpp s C++20- Kompiler KR- řetězy, SDL3, ole32, oleaut32 a postavil Uuid. Šest argumentů je nepodstatných PCM- Soubory s jedním slovníkem každý v pořadí Rls, RP Post čeká RD, RS Post hlasitější RM, RS příspěvek tišší, RL příspěvek němý a RD Post titulky. Formát S16LE, 16 kHz, - Průplav.</p>
 <h2>Kompletní ochrana</h2>
 <p>Oddělený vzorek Labor/sicherung150.cpp používá nově vytvořený zkušební profil a skutečný EPostTatarus.dll. Hra má dvě generace s každým 100 Vyvezené organismy, soubory přečteny a služba znovu spuštěna. Porovnali také sportovní soubor, životopis a kopii před dovozem. Byl zamítnut upravený archiv, chybějící koncový marker a konkurenční přístup k souboru. Se sportovním souborem blokovaným pro zápis přístupů, bylo také kontrolováno, že již čtená data profilu jsou resetována v případě chyby.</p>
 <h2>Oblast působnosti</h2>

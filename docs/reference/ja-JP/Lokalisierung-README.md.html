@@ -7,13 +7,13 @@
 <select id="lang" aria-label="言語"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" selected>日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
 <main class="reference"><small>日本語 · 機械翻訳 · <a href="../Lokalisierung-README.md.html" lang="de">Deutsch</a></small><article><h1>i18Token でん E-POST CHAOS</h1>
 <h2>起源の場所</h2>
-<p>フォルダ i18Token プロジェクトのC++コアを含んだ i18Token 開発者のエンジンメイン。 供給される <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Lokalisierung/i18Token/LICENSE">ライセンスファイル</a> GNU AGPL v3 です。 オリジナルREADMEバッジはMITと呼ばれています。 付属のライセンステキストを変更せずに統合します。 別々のリリースの明確化は、権利者の責任です。</p>
+<p>フォルダ i18Token プロジェクトのC++コアを含んだ i18Token 開発者のエンジンメイン。 供給される <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Lokalisierung/i18Token/LICENSE">ライセンスファイル</a> は、 GNU AGPL v3. オリジナル README-バッジは異なる呼び出し MIT. 付属のライセンステキストを変更せずに統合します。 別々のリリースの明確化は、権利者の責任です。</p>
 <p>Am 20.12.2026 このページでは、アクティブなカタログへのアクセスをコピーします。 C++20-アトミックは、補う試験のためのクエリを読んで、プレースホルダのインデックスと試験の限られた再帰深さを読み、そしてエスケープシーケンスはパーセントとスペースのために補充しました。 元のエンジンのソースファイルは別々に残っています。</p>
 <h2>実行時間</h2>
-<p>です。 KR-プロジェクトを結合する core.hpp 翻訳ユニットを1回ずつ翻訳する。 ヘッダーにはエンジンの実装が含まれています。 追加のエンジン DLL は、このために必要とされていません。</p>
-<p>epci18n::load 関数の負荷 UTF-8-指定されたディレクトリからカテロゲ。 構文、ダブルキー、 UTF-8, 参照, サイクルと既存の言語識別子. 失敗した変更は、以前にアクティブなビューを取得します。 明示的に選ばれたカタログが不在または欠落した場合は、偽物が提示されます。 ドイツのドイツは、カタログファイルが欠落している場合、ソーステキストを介して直接動作します。</p>
-<p>個々の欠落したエントリの場合、ポルトガルからの最初のポルトガル語はブラジルに適用され、イギリス英語。 英国英語を予約として使用している他の非ドイツ語。 任意カタログヘッダー@metaフォールバック=xx-XXXは、注文を変更できます。 翻訳がない場合、ドイツ語のソーステキストを調べます。 機能 lookupToken ID が不明な場合は、ID を返し、空の文字列を返します。</p>
-<p>ドイツ語の文字列は、 16- FNV-1a によるデキサデシマル ID の数値 64 変更されていないことについて UTF-8-バイト。 資本化と空スペースも関連しています。 任意のラベルを、ID の後のブラケットで許可します。 出力キーのhello例</p>
+<p>です。 KR-プロジェクトを結合する core.hpp 翻訳ユニットを1回ずつ翻訳する。 ヘッダーにはエンジンの実装が含まれています。 追加のエンジン -DLL 必要ありません。</p>
+<p>機能 epci18n::load ロード UTF-8-指定されたディレクトリからカテロゲ。 構文、ダブルキー、 UTF-8, 参照, サイクルと既存の言語識別子. 失敗した変更は、以前にアクティブなビューを取得します。 明示的に選ばれたカタログが不在または欠落した場合は、偽物が提示されます。 ドイツのドイツは、カタログファイルが欠落している場合、ソーステキストを介して直接動作します。</p>
+<p>個々の欠落したエントリの場合、ポルトガルからの最初のポルトガル語はブラジルに適用され、イギリス英語。 英国英語を予約として使用している他の非ドイツ語。 任意カタログヘッダー@metaフォールバック=xx-XXXは、注文を変更できます。 翻訳がない場合、ドイツ語のソーステキストを調べます。 機能 lookupToken 期待する1 ID 未知の人に与えて ID 空の文字列を戻します。</p>
+<p>ドイツ語の文字列は、 16-デジデシマル ID の手段 FNV-1a 64 変更されていないことについて UTF-8-バイト。 資本化と空スペースも関連しています。 カタログ形式は、 ID ブラケットのラベル。 出力キーのhello例</p>
 <pre><code class="language-text">@meta locale=fr-FR
 a430d84680aabd0b: Bonjour
 </code></pre>

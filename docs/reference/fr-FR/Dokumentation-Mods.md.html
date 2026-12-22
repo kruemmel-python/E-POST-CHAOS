@@ -9,8 +9,8 @@
 <p>Ouvrir <strong>Gestion mod de l&#x27;entreprise</strong>. Avec <strong>Enter</strong> Vous jouez la campagne sélectionnée. Avec <strong>F6</strong> Les ordinateurs se battent partout. Et quand il s&#x27;agit de victoire Enter dans le chapitre suivant. En cas de défaite, vous répétez le tour. La présentation doit toujours continuer à naviguer. <strong>Esc</strong> et après <strong>Q</strong> Revenez à la liste depuis la pause.</p>
 <h2>Créez votre propre paquet</h2>
 <ol>
-<li>Copier <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Mods/Nachtschalter.epmod">Nachtschalter.epmod</a> depuis le dossier de jeu. Le dossier mod est soit à côté de l&#x27;EXE, soit dans <code>%APPDATA%\KR\EPostChaos\Mods</code>.</li>
-<li>Ouvrez la copie dans un éditeur de texte, comme KR Compiler IDE. Changer le titre, le nom de l&#x27;auteur et les valeurs souhaitées. Stockage UTF-8 sans BOM avec la fin <code>.epmod</code>. Une étape de compilation est omise.</li>
+<li>Copier <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Mods/Nachtschalter.epmod">Nachtschalter.epmod</a> depuis le dossier de jeu. Le dossier mod est soit à côté de la EXE ou en <code>%APPDATA%\KR\EPostChaos\Mods</code>.</li>
+<li>Ouvrez la copie dans un éditeur de texte, comme KR Compiler IDE. Changer le titre, le nom de l&#x27;auteur et les valeurs souhaitées. Stockage UTF-8 Sans BOM avec la fin <code>.epmod</code>. Une étape de compilation est omise.</li>
 <li>Pressions dans l&#x27;administration <strong>Tab</strong>. Un paquet invalide apparaît dans le numéro – Rejeté. Pour une première tentative, changez le dernier tour en <code>RUNDE 0 5 1 2 &quot;Rita räumt den Serverraum auf!&quot;</code>.</li>
 </ol>
 <h2>Structure et valeurs</h2>
@@ -18,7 +18,7 @@
 <table>
 <thead>
 <tr>
-<th>Chapitre premier</th>
+<th>Chapitre</th>
 <th>Informations de gauche à droite</th>
 </tr>
 </thead>
@@ -61,7 +61,7 @@
 <h2>Limites</h2>
 <p>L&#x27;administration lit jusqu&#x27;à 32 différents paquets, chacun avec un maximum de 8192 - Des octets. Les définitions combinent les règles intégrées du combat, des objets et des effets. Les paquets ne contiennent pas de commandes exécutables et aucun fichier externe. Ils s&#x27;appliquent uniquement aux jeux locaux. Les cartes d&#x27;identité, l&#x27;apprentissage de l&#x27;IA, les timbres et les concours en ligne restent distincts de ce qui précède.</p>
 <h2>Présentation 2 de Chaos Studio</h2>
-<p>Les <a href="Dokumentation-Studio120.md.html">Éditeur graphique</a> Exportations <code>EPC_MOD_2</code>. La première version de format reste lisible. Présentation 2 Permet de se déguiser 0–19, paysage 0–34 et, en outre, la valeur 4 pour la visite en chef. Après MUSIC, une ligne STUDIO suit avec 16 les champs entiers.</p>
+<p>Les <a href="Dokumentation-Studio120.md.html">Éditeur graphique</a> Exportations <code>EPC_MOD_2</code>. La première version de format reste lisible. Présentation 2 Permet de se déguiser 0–19, paysage 0–34 et dans RUNDE en outre, la valeur 4 pour la visite en chef. Après MUSIK Puis suit une ligne STUDIO avec 16 les champs entiers.</p>
 <table>
 <thead>
 <tr>
@@ -84,9 +84,9 @@
 </tr>
 </tbody>
 </table>
-<p>Chaque tour reçoit quatre numéros de plus après le dialogue. Les deux premiers sont les nombres chapitre dans la victoire et la défaite. Zéro utilise le comportement normal. Les valeurs positives comptent d&#x27;un seul et ne peuvent pointer que vers des chapitres plus récents. Le troisième nombre choisit la victoire, la victoire sans chute, la victoire avec cinq coups ou la victoire en une minute (en allemand)0–3). Le quatrième numéro sélectionne l&#x27;introduction ()0–3).</p>
+<p>Chacune des catégories suivantes RUNDE reçoit quatre numéros de plus après le dialogue. Les deux premiers sont les nombres chapitre dans la victoire et la défaite. Zéro utilise le comportement normal. Les valeurs positives comptent d&#x27;un seul et ne peuvent pointer que vers des chapitres plus récents. Le troisième nombre choisit la victoire, la victoire sans chute, la victoire avec cinq coups ou la victoire en une minute (en allemand)0–3). Le quatrième numéro sélectionne l&#x27;introduction ()0–3).</p>
 <h2>Version 3</h2>
-<p>Les <a href="Dokumentation-Studio130.md.html">Gestion par étape</a> Enregistrer avec le marqueur <code>EPC_MOD_3</code>. Rôle et opposants 63, L&#x27;outil jusqu&#x27;à 64, Le costume jusqu&#x27;à 24, Le paysage jusqu&#x27;à 49 et l&#x27;événement jusqu&#x27;à 249. Entre STUDIO et les chapitres <code>REGIE 130 Persönlichkeit Anzahl</code>. 130 indique la version requise des règles de l&#x27;objet. La personnalité est1 pour les véhicules automatiques ou 0 à 9. Ensuite, suivre 29 Lignes <code>TEIL Typ X Y Breite Gruppe</code>.</p>
+<p>Les <a href="Dokumentation-Studio130.md.html">Gestion par étape</a> Enregistrer avec le marqueur <code>EPC_MOD_3</code>. Rôle et opposants 63, L&#x27;outil jusqu&#x27;à 64, Le costume jusqu&#x27;à 24, Le paysage jusqu&#x27;à 49 et l&#x27;événement jusqu&#x27;à 249. Entre STUDIO et les chapitres sont <code>REGIE 130 Persönlichkeit Anzahl</code>. 130 indique la version requise des règles de l&#x27;objet. La personnalité est1 pour les véhicules automatiques ou 0 à 9. Ensuite, suivre 29 Lignes <code>TEIL Typ X Y Breite Gruppe</code>.</p>
 <p>Dans l&#x27;ordre 0 à 11 plate-forme, ascenseur, porte, camion, eau, lave, lumière, culbute de verre, déclencheur, interrupteur, adversaire et patron sont disponibles. X est entre 115 et 1100, Y entre 161 et 533, la largeur entre 42 et 326. Le bord droit peut être 1165 ne dépassant pas. Quatre groupes de 0 à 3 Connectez les interrupteurs et les portes. Des coordonnées dupliquées, des points de départ doubles, des versions d&#x27;objets inappropriées et des branches invalides empêchent l&#x27;importation. L&#x27;exportation valide avant de remplacer et crée une copie du fichier précédent.</p>
 </article>
 <a href="../../developer.html?lang=fr-FR#d4">← Guide de développement</a></main></body></html>

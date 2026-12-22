@@ -6,9 +6,9 @@
 <nav><a href="../../developer.html?lang=es-ES#d4">← Guía de desarrollo</a><a href="../../index.html?lang=es-ES">Manual del juego</a></nav>
 <select id="lang" aria-label="Idioma"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" selected>Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
 <main class="reference"><small>Español · Traducción automática · <a href="../KRVN-docs-Broker.md.html" lang="de">Deutsch</a></small><article><h1>Own KRVN-Broker operación</h1>
-<p>El operador necesita su propia dirección, acceso y un certificado válido con el correspondiente DNS-Nombres o IP correspondiente en el Nombre de Alternativa de Asunto. El servicio funciona en el contexto del usuario. El KR La aplicación y el núcleo de red pertenecen al mismo directorio. Ninguna clave privada pertenece al paquete del programa.</p>
+<p>El operador necesita su propia dirección, acceso y un certificado válido con el correspondiente DNS Nombres o los correspondientes IP En el nombre alternativo de sujeto. El servicio funciona en el contexto del usuario. El KR La aplicación y el núcleo de red pertenecen al mismo directorio. Ninguna clave privada pertenece al paquete del programa.</p>
 <h2>Comienzo</h2>
-<p>Encendida Windows son <code>KrvnBroker.exe</code> y <code>KrvnBrokerCore.dll</code> juntos. Para una prueba local con un certificado de prueba preparado para 127.0.0.1 y por separado conocido CA:</p>
+<p>Encendida Windows son <code>KrvnBroker.exe</code> y <code>KrvnBrokerCore.dll</code> juntos. Para una prueba local con un certificado de prueba preparado para 127.0.0.1 y por separado familiar CA:</p>
 <pre><code class="language-powershell">.\KrvnBroker.exe -listen 127.0.0.1:47935 -cert .\cert.pem -key .\key.pem -limit 8 -ttl 2h
 </code></pre>
 <p>Encendida Linux incluidos <code>KrvnBroker</code> y <code>libkrvnbroker.so</code> juntos. Este ejemplo une a todos IPv4 interfaces. Requiere su propio certificado y un servicio autorizado por el operador.</p>
@@ -33,7 +33,7 @@
 </tr>
 <tr>
 <td><code>-cert</code>, <code>-key</code></td>
-<td>Cadena de certificado público y llave privada en archivos PEM separados</td>
+<td>Cadena de certificado público y llave privada en juego en separado PEM- Archivos</td>
 </tr>
 <tr>
 <td><code>-limit</code></td>
@@ -45,10 +45,10 @@
 </tr>
 </tbody>
 </table>
-<p>TCP y UDP ser accesible en la ubicación del operador, siempre que ambos se utilicen. El software no crea reglas de cortafuegos. Por otro TCP- Número de puerto aproximadamente 443 el operador debe proporcionar un punto final libre y permitido. La mediación no es un servicio HTTP. Un proxy web ordinario no entiende los marcos binarios. Un puro TCP-Mode toma más conexiones salientes de los jugadores. No garantiza que las redes restrictivas permitan el protocolo.</p>
+<p>TCP y UDP ser accesible en la ubicación del operador, siempre que ambos se utilicen. El software no crea reglas de cortafuegos. Por otro TCP- Número de puerto aproximadamente 443 el operador debe proporcionar un punto final libre y permitido. La mediación no es HTTP- Servicio. Un proxy web ordinario no entiende los marcos binarios. Un puro TCP-Mode toma más conexiones salientes de los jugadores. No garantiza que las redes restrictivas permitan el protocolo.</p>
 <h2>Operación y actualización</h2>
 <ol>
-<li>Utilice su propia cuenta con cadena de certificados y derechos de lectura clave. Limite el archivo clave al contexto operacional. Sólo distribuya material público de CA para clientes de prueba configurados explícitamente.</li>
+<li>Utilice su propia cuenta con cadena de certificados y derechos de lectura clave. Limite el archivo clave al contexto operacional. Sólo distribuye público CA- Material para clientes de prueba configurados explícitamente.</li>
 <li>Compruebe por separado la accesibilidad TCP y UDP a través de conexiones verdaderamente independientes. Activar sólo Relay antes de crear o unirse, si el otro lado no está permitido experimentar candidatos. No se pueden recuperar las direcciones que ya se han revelado.</li>
 <li>Monitor de tiempo de ejecución, memoria y ancho de banda del proceso. Los límites fijos y las noticias están en <a href="KRVN-docs-Transport.md.html">Transport.md</a>. El mensaje de parada cuenta los mediados TCP-Use bytes de ambas direcciones sin externas TLS- y bytes de control.</li>
 <li>Informa a los usuarios antes del mantenimiento y espera al final regular de juego si es posible. Terminar el servicio de primer plano con Strg+C o debajo Linux con SIGTERM. El núcleo cierra los oyentes y las sesiones, esperando a los trabajadores. No existe un estado persistente de espacio.</li>

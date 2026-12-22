@@ -9,8 +9,8 @@
 <p>Otevřít <strong>Společnost Côtes mod management</strong>. S <strong>Enter</strong> Hrajete vybranou kampaň. S <strong>F6</strong> Počítače bojují na každém místě. A když dojde na vítězství Enter do další kapitoly. V případě porážky opakujete kolo. Prezentace musí vždy pokračovat v prohlížení. <strong>Esc</strong> a potom <strong>Q</strong> Zaveď mě zpátky na seznam z přestávky.</p>
 <h2>Vytvořte si vlastní balíček</h2>
 <ol>
-<li>Kopírovat <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Mods/Nachtschalter.epmod">Nachtschalter.epmod</a> ze složky hry. Složka Mod je buď vedle EXE nebo v <code>%APPDATA%\KR\EPostChaos\Mods</code>.</li>
-<li>Otevřete kopii v textovém editoru, jako je například KR Compiler IDE. Změnit název, autor název a požadované hodnoty. Skladování jako UTF-8 bez BOM s koncem <code>.epmod</code>. Jeden krok při sestavování je vynechán.</li>
+<li>Kopírovat <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Mods/Nachtschalter.epmod">Nachtschalter.epmod</a> ze složky hry. Složka mod je buď vedle složky EXE nebo <code>%APPDATA%\KR\EPostChaos\Mods</code>.</li>
+<li>Otevřete kopii v textovém editoru, jako je například KR Compiler IDE. Změnit název, autor název a požadované hodnoty. Skladování jako UTF-8 Bez BOM s koncem <code>.epmod</code>. Jeden krok při sestavování je vynechán.</li>
 <li>Tlak při podání <strong>Tab</strong>. Neplatný balíček se objeví v čísle zamítnuto. Pro první pokus, prostě změnit poslední kolo na <code>RUNDE 0 5 1 2 &quot;Rita räumt den Serverraum auf!&quot;</code>.</li>
 </ol>
 <h2>Struktura a hodnoty</h2>
@@ -18,7 +18,7 @@
 <table>
 <thead>
 <tr>
-<th>Oddíl 1</th>
+<th>Oddíl</th>
 <th>Informace zleva doprava</th>
 </tr>
 </thead>
@@ -45,7 +45,7 @@
 </tr>
 <tr>
 <td><code>MUSIK</code></td>
-<td>Dočasné 72–172 BPM a osm polotón hodnot 0 do 36. - Ta melodie je nulová.</td>
+<td>Dočasné 72–172 BPM a osm polotón hodnoty 0 do 36. - Ta melodie je nulová.</td>
 </tr>
 <tr>
 <td><code>RUNDE</code></td>
@@ -61,7 +61,7 @@
 <h2>Omezení</h2>
 <p>Podání je až 32 různé balení, každé s nejvýše  8192 Bytes. Definice kombinují postavené - v pravidlech boje, objektů a účinků. Balíčky neobsahují spustitelné příkazy a žádné externí soubory. Platí pouze pro místní hry. Průkazy totožnosti, AI učení, známky a on @-@ line soutěže zůstávají oddělené od tohoto.</p>
 <h2>Formát 2 z Chaos Studio</h2>
-<p>V <a href="Dokumentation-Studio120.md.html">grafický editor</a> Vyvezené <code>EPC_MOD_2</code>. První formátová verze zůstává čitelná. Formát 2 Umožňuje kostýmy 0–19, scenérie 0–34 a v kruhových krocích navíc hodnota 4 na hlavní návštěvu. Po hudbě následuje řádek STUDIO s 16 celá pole.</p>
+<p>V <a href="Dokumentation-Studio120.md.html">grafický editor</a> Vyvezené <code>EPC_MOD_2</code>. První formátová verze zůstává čitelná. Formát 2 Umožňuje kostýmy 0–19, scenérie 0–34 a v RUNDE kromě toho hodnota 4 na hlavní návštěvu. Po MUSIK Pak následuje řádek STUDIO s 16 celá pole.</p>
 <table>
 <thead>
 <tr>
@@ -84,9 +84,9 @@
 </tr>
 </tbody>
 </table>
-<p>Každé kolo obdrží po dialogu další čtyři čísla. První dvě jsou čísla kapitol ve vítězství a porážce. Nula používá normální chování. Pozitivní hodnoty se počítají od jedné a mohou poukazovat až na pozdější stávající kapitoly. Třetí číslo si vybere vítězství, vítězství bez pádu, vítězství s pěti hity nebo vítězství během jedné minuty ( v němčině )0–3). Čtvrté číslo vybere úvod ( )0–3).</p>
+<p>Každá z těchto vlastností  RUNDE po dialogu obdrží další čtyři čísla. První dvě jsou čísla kapitol ve vítězství a porážce. Nula používá normální chování. Pozitivní hodnoty se počítají od jedné a mohou poukazovat až na pozdější stávající kapitoly. Třetí číslo si vybere vítězství, vítězství bez pádu, vítězství s pěti hity nebo vítězství během jedné minuty ( v němčině )0–3). Čtvrté číslo vybere úvod ( )0–3).</p>
 <h2>Verze 3</h2>
-<p>V <a href="Dokumentation-Studio130.md.html">Vedení etap</a> uložit pomocí značky <code>EPC_MOD_3</code>. Role a soupeři dosahují 63, Nástroj až do 64, Kostým až do 24, Krajina až do 49 a událost do 249. Mezi studiem a kapitolami <code>REGIE 130 Persönlichkeit Anzahl</code>. 130 označuje požadovanou verzi pravidel objektu. Poruchy kůže a podkoží1 pro automatické nebo 0 do 9. Pak následujte až 29 Řádky <code>TEIL Typ X Y Breite Gruppe</code>.</p>
+<p>V <a href="Dokumentation-Studio130.md.html">Vedení etap</a> uložit pomocí značky <code>EPC_MOD_3</code>. Role a soupeři dosahují 63, Nástroj až do 64, Kostým až do 24, Krajina až do 49 a událost do 249. Mezi STUDIO a kapitoly jsou <code>REGIE 130 Persönlichkeit Anzahl</code>. 130 označuje požadovanou verzi pravidel objektu. Poruchy kůže a podkoží1 pro automatické nebo 0 do 9. Pak následujte až 29 Řádky <code>TEIL Typ X Y Breite Gruppe</code>.</p>
 <p>V pořadí podle 0 do 11 nástupiště, výtah, dveře, nákladní vůz, voda, láva, světlo, skleněné střepy, spouštěč, spínač, soupeř a šéf jsou k dispozici. X je mezi 115 a 1100, Y mezi 161 a 533, šířka mezi 42 a 326. Pravý okraj může být  1165 nejvýše. Čtyři skupiny pacientů 0 do 3 Připojte vypínače a dveře. Dvoustranné souřadnice, dvojité startovní body, nevhodná verze objektu a neplatné větve brání importu. Export platí před nahrazením a vytvoří kopii předchozího souboru.</p>
 </article>
 <a href="../../developer.html?lang=cs-CZ#d4">← Příručka pro vývojáře</a></main></body></html>

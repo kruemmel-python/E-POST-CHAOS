@@ -6,7 +6,7 @@
 <nav><a href="../../developer.html?lang=pt-BR#d4">← Guia de desenvolvimento</a><a href="../../index.html?lang=pt-BR">Manual do jogo</a></nav>
 <select id="lang" aria-label="Idioma"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" selected>Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
 <main class="reference"><small>Português (Brasil) · Tradução automática · <a href="../Dokumentation-Kampf-und-Zugaenglichkeit.md.html" lang="de">Deutsch</a></small><article><h1>Combate e acessibilidade · versão local 1.6.0</h1>
-<p>O ponto de partida foi KR- Fonte 4feb1c08 com doze estações de tutoriais. O arquivo de desenvolvedores associado tinha SHA-256 a25f80e8d1a41511798427984bad2e984df0297599732c8762a9340bc28f96cb. Todas as corridas usaram diretórios separados em H e perfis de teste. A versão pública permanece inalterada.</p>
+<p>O ponto de partida foi KR- Nível de fonte 4feb1c08 com doze estações de tutoriais. O arquivo de desenvolvedores associado tinha SHA-256 a25f80e8d1a41511798427984bad2e984df0297599732c8762a9340bc28f96cb. Todas as corridas usaram diretórios separados em H e perfis de teste. A versão pública permanece inalterada.</p>
 <h2>Combinando no centro do jogo</h2>
 <p>Os dados inalterados em Auftrag/Pruefstand foram tratados com pruefen.py E as opções --umfang referência, --altstand Na cópia fonte, o foco é nas fontes alteradas e --umfang Comparação verificada. Cada edição recebeu seu próprio diretório. Por exemplo, para o pós-teste na tensão do projeto, é suficiente</p>
 <pre><code class="language-powershell">$cc = &quot;$env:KR_HOME/toolchain/bin/g++.exe&quot;
@@ -99,7 +99,7 @@ python Auftrag/Pruefstand/pruefen.py . --compiler $cc --umfang vergleich --ausga
 <td>Sai 0, Três convidados, espectadores, idioma, anfitrião de sobra, quatro e oito lugares, 24 Os espectadores, juntando-se em jogos de corrida e TCP- Cancele</td>
 </tr>
 <tr>
-<td>Online/Serverbau.py e Online/Servertest.py --kern com Windows-Key e.. Linux-SO</td>
+<td>Online/Serverbau.py e Online/Servertest.py --kern com Windows-DLL e Linux-SO</td>
 <td>Regras idênticas do jogo e da contagem de fundos</td>
 <td>Ambos os servidores existiam, cada um deles 100 modos e arenas, 1.163 Imagens de rede, correção para 12 Passos, todas as oito variantes, TLS com 8 + 24 Compostos</td>
 </tr>
@@ -111,7 +111,7 @@ python Auftrag/Pruefstand/pruefen.py . --compiler $cc --umfang vergleich --ausga
 <tr>
 <td>Handbuch/Erstellen.ps1, manual.py e pruefen.py</td>
 <td>Cruze referências e figuras</td>
-<td>675 lados, 4.573 ligações internas, 100 Arquivos pessoais; 300 Registros; e 76 Instruções práticas. Einstieg.txt, kampf.txt, play.txt, illustrate.cpp, LEIA-ME e F1/F8-Hinweise Actualizado</td>
+<td>675 lados, 4.573 ligações internas, 100 Arquivos pessoais; 300 Registros; e 76 Instruções práticas. Einstieg.txt, kampf.txt, play.txt, illustrate.cpp, README e F1/F8-Hinweise Actualizado</td>
 </tr>
 </tbody>
 </table>

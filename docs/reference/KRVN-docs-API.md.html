@@ -6,14 +6,56 @@
 <nav><a href="../developer.html?lang=de-DE#d4">← Entwicklerhandbuch</a><a href="../index.html?lang=de-DE">Spielanleitung</a></nav>
 <select id="lang" aria-label="Sprache"><option value="de-DE" selected>Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" >日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
 <main class="reference"><small>Deutsch · Original</small><article><h1>KRVN 2.0 · Einbindung in ein zweites Projekt</h1>
-<p>Kopiere api/krvn.h und api/krvn.hpp in den Include-Pfad deines KR-Projekts. Verwende #include &quot;krvn.hpp&quot; aus dem C++20-Teil einer main.kr. Unter Linux vor dem Include KRVN_DYNAMIC definieren oder libkrvn.so verlinken. Lege KRVN.dll beziehungsweise libkrvn.so neben das Programm. Unter examples/main.kr.in steht ein vollständiger Aufrufer. Weder der Client noch der Broker importieren SDL oder Spielcode.</p>
+<p>Kopiere api/krvn.h und api/krvn.hpp in den Include-Pfad deines KR-Projekts. Verwende <code>#include &quot;krvn.hpp&quot;</code> aus dem C++20-Teil einer main.kr. Unter Linux vor dem Include KRVN_DYNAMIC definieren oder libkrvn.so verlinken. Lege KRVN.dll beziehungsweise libkrvn.so neben das Programm. Unter examples/main.kr.in steht ein vollständiger Aufrufer. Weder der Client noch der Broker importieren SDL oder Spielcode.</p>
 <h2>Lebenszyklus</h2>
-<p>Ein Besitzer pro Context, keine Kopien. Vor dem Start ca, limit und mode festlegen. create erhält die Brokeradresse mit TCP-Port, Anwendungskennung, Identität des Hosts, Relay-Richtlinie und ein optionales Passwort. Bei READY ist invite verfügbar. Beim Gast zuerst parse aufrufen und die Anwendungskennung, den Fingerabdruck sowie den Broker prüfen. Erst nach Bestätigung join aufrufen. Erfolgreicher Aufruf bedeutet angenommenen Auftrag. Erst CONNECTED gibt den Peer für I/O frei. Der Wrapper akzeptiert den Peer beim Abruf dieses Ereignisses. Verifiziere die Gegenstelle mit einem inneren authentifizierten Protokoll vor der Übermittlung privater Inhalte.</p>
-<p>poll liefert NONE, READY, CONNECTED, CLOSED, ERROR_EVENT, LISTED oder STOPPED. stats liefert Pfad und die anfängliche Zeitmessung des Transports in Millisekunden. Das ist keine kontinuierliche Latenzmessung. Nach einem Verbindungsfehler den Stream verwerfen. Vor einer neuen Sitzung stop aufrufen. stop und leave sind wiederholbar. Ein neuer Versuch benötigt einen gültigen Zugangsnachweis. DNS, TLS und Socketzugriffe laufen in Go-Workern. Der Destruktor verwirft den Handle. Worker beenden sich nach Abbruch asynchron.</p>
+<p>Ein Besitzer pro Context, keine Kopien. Vor dem Start <code>ca</code>, <code>limit</code> und <code>mode</code> festlegen. <code>create</code> erhält die Brokeradresse mit TCP-Port, Anwendungskennung, Identität des Hosts, Relay-Richtlinie und ein optionales Passwort. Bei <code>READY</code> ist <code>invite</code> verfügbar. Beim Gast zuerst <code>parse</code> aufrufen und die Anwendungskennung, den Fingerabdruck sowie den Broker prüfen. Erst nach Bestätigung <code>join</code> aufrufen. Erfolgreicher Aufruf bedeutet angenommenen Auftrag. Erst <code>CONNECTED</code> gibt den Peer für I/O frei. Der Wrapper akzeptiert den Peer beim Abruf dieses Ereignisses. Verifiziere die Gegenstelle mit einem inneren authentifizierten Protokoll vor der Übermittlung privater Inhalte.</p>
+<p><code>poll</code> liefert <code>NONE</code>, <code>READY</code>, <code>CONNECTED</code>, <code>CLOSED</code>, <code>ERROR_EVENT</code>, <code>LISTED</code> oder <code>STOPPED</code>. <code>stats</code> liefert Pfad und die anfängliche Zeitmessung des Transports in Millisekunden. Das ist keine kontinuierliche Latenzmessung. Nach einem Verbindungsfehler den Stream verwerfen. Vor einer neuen Sitzung <code>stop</code> aufrufen. <code>stop</code> und <code>leave</code> sind wiederholbar. Ein neuer Versuch benötigt einen gültigen Zugangsnachweis. DNS, TLS und Socketzugriffe laufen in Go-Workern. Der Destruktor verwirft den Handle. Worker beenden sich nach Abbruch asynchron.</p>
 <h2>C-ABI</h2>
-<p>krvn_v1 akzeptiert einen Zeiger auf krvn_request gemäß api/krvn.h. Der native Aufruf verwendet uint64_t für den monoton vergebenen Handle, vier uint32_t für Operation, Peer, Länge und Kapazität sowie den Zeiger auf den Aufruferpuffer. NEW schreibt den Handle. FREE entzieht ihn. Maximal 32 Kontexte pro Bibliothek, bis zu 31 Gegenstellen je Raum. Keine Zeiger bleiben nach dem Aufruf beim Client. Die API benötigt gültigen, während des Aufrufs exklusiv zugänglichen Speicher.</p>
-<p>CREATE erwartet acht nullterminierte UTF-8-Felder in der Reihenfolge Broker, App, Pin, Relay-Bit, Passwort, CA-Datei, Modus, Teilnehmerlimit. JOIN erwartet Einladung, Relay-Bit, Passwort, CA-Datei und Modus. Relay-Bit ist 0 oder 1 als Zeichen. PARSE nimmt ein Feld entgegen und antwortet mit Broker, Pin, App, Alias und Relay-Bit. INVITE gibt eine nullterminierte Einladung zurück. POLL und STATS verwenden Typ, Peer-ID, Pfad, Fehlerkategorie und Millisekunden. Zahlen sind Dezimaltext. Steuerpuffer höchstens 8192 Byte. Ausgaben überschreiben die Eingabe. ACCEPT oder OPEN aktiviert den einen bidirektionalen Stream des Peers. CLOSE oder DISCONNECT bricht diesen ab. Peer-IDs dürfen nur innerhalb ihrer Sitzung verwendet werden.</p>
-<p>READ und WRITE arbeiten mit beliebigen Bytes und erlauben Teilzugriffe. Rückgabe positiv für die Anzahl übertragener oder eingereihter Bytes, 0 für WOULD_BLOCK, −1 für EOF oder abwesenden Peer, −2 für ungültige Argumente, −3 für Kapazitätsgrenzen, −4 für falschen Zustand und −5 für einen nicht unterstützten Kanal. Wiederhole temporär blockierte Aufrufe im nächsten Tick. Die Anwendung setzt ihre eigene Gesamtfrist. TCP-Datagramme sind nicht verfügbar. UDP SEND und RECEIVE verwenden höchstens 1024 Anwendungsbytes. Ein zu kleiner Empfangspuffer verwirft das Datagramm.</p>
+<p>krvn_v1 akzeptiert einen Zeiger auf krvn_request gemäß api/krvn.h. Der native Aufruf verwendet uint64_t für den monoton vergebenen Handle, vier uint32_t für Operation, Peer, Länge und Kapazität sowie den Zeiger auf den Aufruferpuffer. <code>NEW</code> schreibt den Handle. <code>FREE</code> gibt den Handle frei. Maximal 32 Kontexte pro Bibliothek, bis zu 31 Gegenstellen je Raum. Keine Zeiger bleiben nach dem Aufruf beim Client. Die API benötigt gültigen, während des Aufrufs exklusiv zugänglichen Speicher.</p>
+<p><code>CREATE</code> erwartet acht nullterminierte UTF-8-Felder in der Reihenfolge Broker, App, Pin, Relay-Bit, Passwort, CA-Datei, Modus, Teilnehmerlimit. <code>JOIN</code> erwartet Einladung, Relay-Bit, Passwort, CA-Datei und Modus. Relay-Bit ist 0 oder 1 als Zeichen. <code>PARSE</code> nimmt ein Feld entgegen und antwortet mit Broker, Pin, App, Alias und Relay-Bit. <code>INVITE</code> gibt eine nullterminierte Einladung zurück. <code>POLL</code> und <code>STATS</code> verwenden Typ, Peer-ID, Pfad, Fehlerkategorie und Millisekunden. Zahlen sind Dezimaltext. Steuerpuffer höchstens 8192 Byte. Ausgaben überschreiben die Eingabe. <code>ACCEPT</code> oder <code>OPEN</code> aktiviert den einen bidirektionalen Stream des Peers. <code>CLOSE</code> oder <code>DISCONNECT</code> bricht diesen ab. Peer-IDs dürfen nur innerhalb ihrer Sitzung verwendet werden.</p>
+<p><code>READ</code> und <code>WRITE</code> erlauben Teilzugriffe. <code>WRITE</code> reiht pro Aufruf höchstens 32768 Bytes ein. Ein positiver Rückgabewert gibt die Anzahl gelesener oder eingereihter Bytes an. Sende beim nächsten Aufruf nur den Rest.</p>
+<table>
+<thead>
+<tr>
+<th>Rückgabe</th>
+<th>Konstante</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>KRVN_AGAIN</code></td>
+<td>Vorübergehend blockiert</td>
+</tr>
+<tr>
+<td>−1</td>
+<td><code>KRVN_EOF</code></td>
+<td>Verbindung geschlossen oder Gegenstelle unbekannt</td>
+</tr>
+<tr>
+<td>−2</td>
+<td><code>KRVN_INVALID</code></td>
+<td>Ungültige Argumente</td>
+</tr>
+<tr>
+<td>−3</td>
+<td><code>KRVN_LIMIT</code></td>
+<td>Kapazitätsgrenze erreicht</td>
+</tr>
+<tr>
+<td>−4</td>
+<td><code>KRVN_STATE</code></td>
+<td>Falscher Zustand</td>
+</tr>
+<tr>
+<td>−5</td>
+<td><code>KRVN_UNSUPPORTED</code></td>
+<td>Kanal nicht unterstützt</td>
+</tr>
+</tbody>
+</table>
+<p>Wiederhole temporär blockierte Aufrufe im nächsten Tick. Die Anwendung setzt ihre eigene Gesamtfrist. TCP-Datagramme sind nicht verfügbar. UDP <code>SEND</code> und <code>RECEIVE</code> verwenden höchstens 1024 Anwendungsbytes. Wenn das Datagramm größer als der nicht leere Empfangspuffer ist, verwirft <code>RECEIVE</code> es und liefert <code>KRVN_LIMIT</code>.</p>
 <p>Die ABI puffert pro Peer je Richtung bis zu 16 Streamblöcke à 32 KiB zuzüglich aktiver I/O und bis zu 12 Datagramme. Die Ereigniswarteschlange hat 128 Plätze pro Kontext. Überlauf beendet den betroffenen Kontext. Verbindungsaufbau und Dateizugriffe für eigene CA-Dateien laufen außerhalb der Spielschleife. Die C++-Umhüllung prüft die DLL nur im Anwendungs- und Systemverzeichnis.</p>
 <h2>Ergänzungen der Version 2.0</h2>
 <p>Alle Aufrufe erfolgen über dieselbe ABI. Das <a href="KRVN-docs-Verzeichnis.md.html">Verzeichnis</a> erklärt Ablauf und Grenzen. Die Eingaben sind durch Nullbytes abgeschlossene Zeichenketten.</p>
@@ -28,37 +70,37 @@
 <tbody>
 <tr>
 <td>19</td>
-<td>META</td>
-<td>Titel, Region, Modusnummer, Spielstärke, öffentlich, Zuschauer erlaubt, Host-Pin. Vor CREATE setzen.</td>
+<td><code>META</code></td>
+<td>Titel, Region, Modusnummer, Spielstärke, öffentlich, Zuschauer erlaubt, Host-Pin. Vor <code>CREATE</code> setzen.</td>
 </tr>
 <tr>
 <td>20</td>
-<td>BROWSE</td>
-<td>Broker, App, reserviertes Feld, CA-Datei, Zielstärke, Spielnummer oder −1. Ergebnis über Ereignis 6 (LISTED).</td>
+<td><code>BROWSE</code></td>
+<td>Broker, App, reserviertes Feld, CA-Datei, Zielstärke, Spielnummer oder −1. Ergebnis über Ereignis 6 (<code>LISTED</code>).</td>
 </tr>
 <tr>
 <td>21</td>
-<td>ROOM</td>
+<td><code>ROOM</code></td>
 <td>Index ab 0 im Peer-Feld. Liefert Code, Titel, Region, Modusnummer, Stärke, Teilnehmer, Limit, Passwort erforderlich, Relay erzwungen, Zuschauer erlaubt, nur Zuschauer.</td>
 </tr>
 <tr>
 <td>22</td>
-<td>SHORT</td>
+<td><code>SHORT</code></td>
 <td>Broker, App, Pin oder leeres Feld, Code, Relay-Bit, Passwort, CA-Datei, Transportmodus.</td>
 </tr>
 <tr>
 <td>23</td>
-<td>SUCCESSOR</td>
+<td><code>SUCCESSOR</code></td>
 <td>Liefert dem Host den vertraulichen Schlüssel für den Nachfolger.</td>
 </tr>
 <tr>
 <td>24</td>
-<td>RECLAIM</td>
-<td>Raumcode, Nachfolgeschlüssel. Zwischen META und CREATE setzen.</td>
+<td><code>RECLAIM</code></td>
+<td>Raumcode, Nachfolgeschlüssel. Zwischen <code>META</code> und <code>CREATE</code> setzen.</td>
 </tr>
 <tr>
 <td>25</td>
-<td>UPDATE</td>
+<td><code>UPDATE</code></td>
 <td>Modusnummer im Peer-Feld und ein Feld für die Kennzeichnung „nur Zuschauer“.</td>
 </tr>
 </tbody>

@@ -10,7 +10,7 @@
 <h2>Create your own package</h2>
 <ol>
 <li>Copy <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Mods/Nachtschalter.epmod">Nachtschalter.epmod</a> from the game folder. The mod folder is either next to the EXE or in <code>%APPDATA%\KR\EPostChaos\Mods</code>.</li>
-<li>Open the copy in a text editor, such as the KR Compiler IDE. Change the title, the author&#x27;s name and the desired values. Storage as UTF-8 without BOM with the ending <code>.epmod</code>. One compilation step is omitted.</li>
+<li>Open the copy in a text editor, such as the KR Compiler IDE. Change the title, the author&#x27;s name and the desired values. Storage as UTF-8 Without BOM with the ending <code>.epmod</code>. One compilation step is omitted.</li>
 <li>Pressures in administration <strong>Tab</strong>. An invalid package appears in the number “Rejected”. For a first attempt, just change the last round to <code>RUNDE 0 5 1 2 &quot;Rita räumt den Serverraum auf!&quot;</code>.</li>
 </ol>
 <h2>Structure and values</h2>
@@ -18,7 +18,7 @@
 <table>
 <thead>
 <tr>
-<th>Section 1</th>
+<th>Section</th>
 <th>Information from left to right</th>
 </tr>
 </thead>
@@ -61,7 +61,7 @@
 <h2>Limitations</h2>
 <p>The administration reads up to 32 different packages, each with a maximum of 8192 Bytes. The definitions combine the built-in rules of combat, objects and effects. Packages do not contain executable commands and no external files. They apply only to local games. ID cards, AI learning, stamps and online competitions remain separate from this.</p>
 <h2>Format 2 from Chaos Studio</h2>
-<p>The <a href="Dokumentation-Studio120.md.html">graphical editor</a> Exported <code>EPC_MOD_2</code>. The first format version remains readable. Format 2 Allows for costume 0–19, scenery 0–34 and in round additionally the value 4 for the chief visit. After MUSIC, a line STUDIO follows with 16 integer fields.</p>
+<p>The <a href="Dokumentation-Studio120.md.html">graphical editor</a> Exported <code>EPC_MOD_2</code>. The first format version remains readable. Format 2 Allows for costume 0–19, scenery 0–34 and in RUNDE in addition, the value 4 for the chief visit. After MUSIK Then follows a line STUDIO with 16 integer fields.</p>
 <table>
 <thead>
 <tr>
@@ -84,9 +84,9 @@
 </tr>
 </tbody>
 </table>
-<p>Each round receives four more numbers after the dialogue. The first two are the chapter numbers in victory and defeat. Zero uses the normal behaviour. Positive values count from one and may only point to later, existing chapters. The third number chooses victory, victory without fall, victory with five hits or victory within one minute (in German)0–3). The fourth number selects the introduction ()0–3).</p>
+<p>Each of the following RUNDE receives four more numbers after the dialogue. The first two are the chapter numbers in victory and defeat. Zero uses the normal behaviour. Positive values count from one and may only point to later, existing chapters. The third number chooses victory, victory without fall, victory with five hits or victory within one minute (in German)0–3). The fourth number selects the introduction ()0–3).</p>
 <h2>Version 3</h2>
-<p>The <a href="Dokumentation-Studio130.md.html">Stage management</a> save with the marker <code>EPC_MOD_3</code>. Role and opponents reach to 63, The tool up to 64, The costume until 24, The scenery until 49 and the event until 249. Between STUDIO and the chapters <code>REGIE 130 Persönlichkeit Anzahl</code>. 130 denotes the required version of the object rules. The personality is −1 for automatic or 0 to 9. Then follow up to 29 Lines <code>TEIL Typ X Y Breite Gruppe</code>.</p>
+<p>The <a href="Dokumentation-Studio130.md.html">Stage management</a> save with the marker <code>EPC_MOD_3</code>. Role and opponents reach to 63, The tool up to 64, The costume until 24, The scenery until 49 and the event until 249. Between STUDIO and the chapters are <code>REGIE 130 Persönlichkeit Anzahl</code>. 130 denotes the required version of the object rules. The personality is −1 for automatic or 0 to 9. Then follow up to 29 Lines <code>TEIL Typ X Y Breite Gruppe</code>.</p>
 <p>In the order of 0 to 11 platform, elevator, door, truck, water, lava, light, glass cullet, trigger, switch, opponent and boss are available. X is between 115 and 1100, Y between 161 and 533, the width between 42 and 326. The right edge may be 1165 not exceeding. Four groups of 0 to 3 Connect switches and doors. Duplicate coordinates, double starting points, unsuitable object versions and invalid branches prevent the import. The export validates before replacing and creates a copy of the previous file.</p>
 </article>
 <a href="../../developer.html?lang=en-GB#d4">← Developer guide</a></main></body></html>

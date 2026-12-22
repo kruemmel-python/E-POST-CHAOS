@@ -8,10 +8,10 @@
 <main class="reference"><small>Čeština · Strojový překlad · <a href="../KRVN-docs-UDP.md.html" lang="de">Deutsch</a></small><article><h1>KRVN 2.0 · UDP- cesty</h1>
 <h2>Dedikace a důvěra</h2>
 <p>Kontrolní spojení musí být  TLS ocenění tři nezávislí na pár a soud 32- Klíče od bytu. V Broker Znám všechny tři. Pouze jeden účastník obdrží své individuální tajemství makléře. Oba jsou uvedeny společné přímé klíče. Po každé změně musí být vydány nové klíče. Klíč nesmí být nikdy použit pro druhé sezení. V UDP- Bydlení chrání před třetími osobami. Pro koncové - až - koncové ochrany proti Broker aplikace musí mít svůj vlastní ověřený kanál, jako je přišpendlená hraTLS použití.</p>
-<p>Testováno Go 1.27.0 n Windows amd64. Nainstalovaný Go- Standardní knihovna ( BSD - )3- Doložka nabízí s crypto/tls jsou  TLS- vrstva pro QUIC, ale ne kompletní QUIC transport. V testované paměti modulu nebyl kdispozici žádný quic - go. Tato implementace využívá pouze standardní knihovny, bez nové služby VPN, ovladačů nebo stahování balíčků. Je to vlastní datový protokol, bez QUIC nebo STUN- Žádost o kompatibilitu.</p>
+<p>Testováno Go 1.27.0 n Windows amd64. Nainstalovaný Go- Standardní knihovna ( )BSD-3- Doložka nabízí s crypto/tls jsou  TLS vrstva pro QUIC, ale ne kompletní QUIC Doprava. V testované paměti modulu nebyl kdispozici žádný quic - go. Tato implementace používá pouze standardní knihovny, bez nových VPN Servis, ovladač nebo stažení balíku. Jedná se o samostatný datový protokol, bez QUIC- nebo STUN- Žádost o kompatibilitu.</p>
 <h2>Stavební a vazbový</h2>
-<p>Všechny balíčky používají maximum 1.200 Bytes UDP- užitečné zatížení včetně 53 - Snaha o byte protokol. IP - a UDP- Přidávají se hlavičky. Hranice nezaručuje svobodu roztříštěnosti. To je UDP- Březen broker pochází z TLS- Řídicí kanál. Každý pár bude mít jen jeden UDP- Socket použitý na stránku pro registraci, ověření a odesílání. DNS a identifikace rodiny IP je před rozhodovacím časem.</p>
-<p>HKDF - SHA -256 Derivace používá prázdnou sůl, příslušný klíč pro relaci a UTF-8- Text krvn/udp/v1/ následován nahoru nebo dolů pro broker odkaz a hostitel nebo host pro přímý odeslání směr. První 32 Byte přináší AES -256 Klíče, další 16 Obdivte veřejný identifikátor přidělení. Standardní GCM s náhodným 96- Bit - Nonce ( šifra ).NewGCMWithRandomNonce) chrání každý balíček. Výstup končí nejpozději po každém klíči 2^31 Balíčky. Nový pár potřebuje nové klíče.</p>
+<p>Všechny balíčky používají maximum 1.200 Bytes UDP- užitečné zatížení včetně 53 - Snaha o byte protokol. IP- a UDP- Přidávají se hlavičky. Hranice nezaručuje svobodu roztříštěnosti. To je UDP- Březen broker pochází z TLS- Řídicí kanál. Každý pár bude mít jen jeden UDP- Socket použitý na stránku pro registraci, ověření a odesílání. DNS a určení IP Rodina je před rozhodnutím.</p>
+<p>V HKDF-SHA-256 Derivace používá prázdnou sůl, příslušný klíč pro relaci a UTF-8- Text krvn/udp/v1/ následován nahoru nebo dolů pro broker odkaz a hostitel nebo host pro přímý odeslání směr. První 32 Byte přináší AES-256 Klíče, další 16 Obdivte veřejný identifikátor přidělení. StandardníGCM s náhodným 96- Bit - Nonce ( šifra ).NewGCMWithRandomNonce) chrání každý balíček. Výstup končí nejpozději po každém klíči 2^31 Balíčky. Nový pár potřebuje nové klíče.</p>
 <table>
 <thead>
 <tr>
@@ -42,11 +42,11 @@
 </tr>
 <tr>
 <td>Nejnovější 16 Bytes</td>
-<td>GCM - den</td>
+<td>GCM Datum</td>
 </tr>
 </tbody>
 </table>
-<p>Bytes 0–24 jsou další ověřené údaje. Pouze po platném dni příjemce aktualizuje 512 Balíček - široká opakovaná okna na směr, session a typ. TCP- V těchto baleních se neobjevuje rámování. Každá z těchto vlastností  UDP- Datagram obsahuje přesně jeden snímek.</p>
+<p>bytes 0–24 jsou další ověřené údaje. Pouze po platném dni příjemce aktualizuje 512 Balíček - široká opakovaná okna na směr, session a typ. TCP- V těchto baleních se neobjevuje rámování. Každá z těchto vlastností  UDP- Datagram obsahuje přesně jeden snímek.</p>
 <table>
 <thead>
 <tr>
@@ -65,7 +65,7 @@
 </tr>
 <tr>
 <td>4 READY</td>
-<td>Pouze po potvrzení obou adres. Prázdný, pokud jen Relay, jinak povolená kandidátka v binární podobě netip.AddrPort ( IP následováno Little - Endian - Port ).</td>
+<td>Pouze po potvrzení obou adres. Prázdný, pokud jen Relay, jinak povolená kandidátka v binární podobě netip.AddrPort (IP následováno Little - Endian - Port.</td>
 </tr>
 <tr>
 <td>5/6 RELAY PROBE/OK, 7/8 DIRECT PROBE/OK</td>
@@ -77,7 +77,7 @@
 </tr>
 <tr>
 <td>10 RECEIPT</td>
-<td>Potvrzený index segmentu a další pozice čtení jako dva velké - endian64- bitové hodnoty.</td>
+<td>Potvrzený index segmentu a další pozice čtení jako dva velké - endian64-Bit- hodnoty.</td>
 </tr>
 <tr>
 <td>11 MESSAGE</td>
@@ -89,16 +89,16 @@
 </tr>
 <tr>
 <td>14/15 FINISH/FINISHED</td>
-<td>Index za posledním segmentem jako 64- Trochu - Velká - Endianská hodnota.</td>
+<td>Index za posledním segmentem jako 64-Bit- Velká - endská hodnota.</td>
 </tr>
 </tbody>
 </table>
 <p>Kdyby jen Relay Je tu Broker žádná adresa partnera a klient nehodnotí kandidáta. V Broker přijímá jako cíl pouze registrovaný protějšek. V případě <a href="KRVN-docs-Verzeichnis.md.html">Změna UDP- Přidělení</a> Nová ověřená výzva potvrzuje zdrojový port. Při ztrátě ovládacího kanálu je nutné nové nastavení připojení. V Relay Proces omezený na 1.024 Páry a za sekundu 30.000 Balení nebo 21 MB na vysílač a 250.000 Fig. 175 Totální MB. Omezení příjmu kontrolní vrstvy platí dodatečně.</p>
 <h2>Chování spojení</h2>
-<p>Potřesení rukou se snaží o maximum 1.870 m v intervalech 100 ms zvolenou cestu. Ne více než 20 Přímé kontroly na stránku jsou povoleny. Automatický režim kontroluje paralelní Relay- Ulice. Potvrzená přímá cesta má přednost. Pokud není potvrzení úspěšné Relay- Test UDP-Relay zvoleno. Ovládací vrstva vyrovná oba hlasy a může být použita v automatickém režimu, pokud selže TCP použití. V 1.200 Byte kontrola detekuje mnoho MTU problémů, ale nedetekuje přesné cesty MTU. V případě poruchy v probíhajícím přenosu je nutné nové nastavení spoje. Mezi cestami neexistuje transparentní přepínání ani průběžná optimalizace nákladů.</p>
+<p>Potřesení rukou se snaží o maximum 1.870 m v intervalech 100 ms zvolenou cestu. Ne více než 20 Přímé kontroly na stránku jsou povoleny. Automatický režim kontroluje paralelní Relay- Ulice. Potvrzená přímá cesta má přednost. Pokud není potvrzení úspěšné Relay- Test UDP-Relay zvoleno. Ovládací vrstva vyrovná oba hlasy a může být použita v automatickém režimu, pokud selže TCP použití. V 1.200- Byte testování rozpoznává mnoho MTU- Problémy, ale neurčuje přesnou cestu -MTU. V případě poruchy v probíhajícím přenosu je nutné nové nastavení spoje. Mezi cestami neexistuje transparentní přepínání ani průběžná optimalizace nákladů.</p>
 <p>Index segmentu označuje konstantní posloupnost bytů. Jeho délka je ověřená délka datagramu minus velikost hlavy. Opakování používají stejný index a nová čísla balení. Ve frontě musí být uvedeny  256 Segmenty v směru. Je dodána pouze kompletní předvolba. Segmenty mimo přijímací okno neobdrží potvrzení. Jsou přenášeny, když není místo. Vysílač zablokuje, když je okno vyčerpané až do potvrzení nebo termínu. Index končí před 2^60. Oddělené výherní fronty datagramu se vypustí 32 čekání na zprávy další vstupy.</p>
-<p>Ovládání přetížením se spustí na  16 Roste exponenciálně, additivně po prvním timeout. V případě ztráty je okno nápadné maximálně jednou za interval ztráty 80 Procento, nejméně šest segmentů. Vysílač omezuje výstup na 24 segmenty na průchod s RTT - závislé převodovky. Odhadovaný RTT používá pouze segmenty, které nejsou znovu odeslány. Filtr váží nové hodnoty RTT s 1/8 a absolutní odchylky s 1/4. Časovač používá RTT plus pět odchylek, které jsou omezeny na 45 ms do 2 s. Po 20 s bez potvrzení pro čekací segmenty, nebo 40 s bez přerušení spojení. Po 15 Přestávka přenosu, je vyslán keepive.</p>
-<p>CloseWrite čeká na všechny segmentové potvrzení a potvrzený konec. To čekání omezuje termín pro psaní. Uzavření spojení okamžitě ukončí a může se vyřadit z provozu až do data. Přijímající EOF vyžaduje, aby byla celá ohlášená předpona přečtena. Neúplně obdržený konec vede k timeout místo předstíraného úspěšného EOF.</p>
+<p>Ovládání přetížením se spustí na  16 Roste exponenciálně, additivně po prvním timeout. V případě ztráty je okno nápadné maximálně jednou za interval ztráty 80 Procento, nejméně šest segmentů. Vysílač omezuje výstup na 24 segmenty na průchod s RTT- závislé hodiny. V RTT Odhadované pouze segmenty, které nejsou znovu odeslány. Filtr je nový RTT- hodnoty s 1/8 a absolutní odchylky s 1/4. Časovač se používá RTT plus pět odchylek, omezeno na 45 ms do 2 s. Po 20 s bez potvrzení pro čekací segmenty, nebo 40 s bez přerušení spojení. Po 15 Přestávka přenosu, je vyslán keepive.</p>
+<p>CloseWrite čeká na všechny segmentové potvrzení a potvrzený konec. To čekání omezuje termín pro psaní. Uzavření spojení okamžitě ukončí a může se vyřadit z provozu až do data. Recepce -EOF předpokládá, že celá ohlášená předpona byla přečtena. Neúplně obdržený konec vede k timeout místo předstíraného úspěchu EOF.</p>
 <h2>Místní testy</h2>
 <p>V adresáři balíku s izolovaným Go- a zápisník.</p>
 <pre><code class="language-powershell">go test -timeout 8m -parallel 4 -json -count=1 ./udp

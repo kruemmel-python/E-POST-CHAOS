@@ -6,9 +6,9 @@
 <nav><a href="../../developer.html?lang=ja-JP#d4">← 開発者ガイド</a><a href="../../index.html?lang=ja-JP">ゲームガイド</a></nav>
 <select id="lang" aria-label="言語"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" selected>日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
 <main class="reference"><small>日本語 · 機械翻訳 · <a href="../KRVN-docs-Broker.md.html" lang="de">Deutsch</a></small><article><h1>オーナー KRVN-Broker オペレーション</h1>
-<p>オペレーターは、そのアドレスを、アクセス可能なアドレスと適切な証明書が必要です。 DNS- 名称または、被験者名における適切なIP 本サービスは、ユーザのコンテキストで動作します。 とりあえず KR アプリケーションとネットワークコアは同じディレクトリに所属しています。 秘密鍵はプログラムパッケージに所属しません。</p>
+<p>オペレーターは、そのアドレスを、アクセス可能なアドレスと適切な証明書が必要です。 DNS お名前、またはご指定の住所 IP 代替名で。 本サービスは、ユーザのコンテキストで動作します。 とりあえず KR アプリケーションとネットワークコアは同じディレクトリに所属しています。 秘密鍵はプログラムパッケージに所属しません。</p>
 <h2>スタート</h2>
-<p>オンリー Windows は、 <code>KrvnBroker.exe</code> とりあえず <code>KrvnBrokerCore.dll</code> 一緒に。 準備されたテスト証明書が付いているローカル テストのため 127.0.0.1 と別々に馴染みのあるCA:</p>
+<p>オンリー Windows は、 <code>KrvnBroker.exe</code> とりあえず <code>KrvnBrokerCore.dll</code> 一緒に。 準備されたテスト証明書が付いているローカル テストのため 127.0.0.1 別々に精通し、 CA:</p>
 <pre><code class="language-powershell">.\KrvnBroker.exe -listen 127.0.0.1:47935 -cert .\cert.pem -key .\key.pem -limit 8 -ttl 2h
 </code></pre>
 <p>オンリー Linux 含まれるもの <code>KrvnBroker</code> とりあえず <code>libkrvnbroker.so</code> 一緒に。 この例は全員をバインドする IPv4 インターフェイス。 本人の証明書と、事業者が認めたサービスが必要です。</p>
@@ -33,7 +33,7 @@
 </tr>
 <tr>
 <td><code>-cert</code>, <code>-key</code></td>
-<td>公開証明書チェーンと別々のPEMファイルでプライベートキーをマッチング</td>
+<td>公開証明書チェーンと秘密鍵を別々にマッチング PEM- ファイル</td>
 </tr>
 <tr>
 <td><code>-limit</code></td>
@@ -45,13 +45,13 @@
 </tr>
 </tbody>
 </table>
-<p>TCP とりあえず UDP オペレータの場所でアクセス可能で、両方が使用されます。 ファイアウォールルールは作成しません。 別のもの TCP ・港番周辺 443 オペレータは、許可されたエンドポイントを自由に提供しなければなりません。 メディケーションはHTTPサービスではありません。 通常のWebプロキシはバイナリフレームを理解していません。 純粋に TCP-Mode は、プレイヤーの接続をさらに引き継ぎます。 制限ネットワークがプロトコルを許可するという保証はしていません。</p>
+<p>TCP とりあえず UDP オペレータの場所でアクセス可能で、両方が使用されます。 ファイアウォールルールは作成しません。 別のもの TCP ・港番周辺 443 オペレータは、許可されたエンドポイントを自由に提供しなければなりません。 メディケーションは行いません HTTP-サービス。 通常のWebプロキシはバイナリフレームを理解していません。 純粋に TCP-Mode は、プレイヤーの接続をさらに引き継ぎます。 制限ネットワークがプロトコルを許可するという保証はしていません。</p>
 <h2>運用・更新</h2>
 <ol>
-<li>証明書チェーンとキー読み取り権限で自分のアカウントを使用します。 重要なファイルを操作コンテキストに制限します。 パブリックなCA素材を明示的に設定したテストクライアントにのみ配布します。</li>
+<li>証明書チェーンとキー読み取り権限で自分のアカウントを使用します。 重要なファイルを操作コンテキストに制限します。 公益者のみの配布 CA- 明示的に設定されたテスト クライアントに材料。</li>
 <li>別途アクセス性をチェック TCP とりあえず UDP 本当に独立した接続を介して。 アクティベートのみ Relay 作成または参加する前に、他の側面が候補者を経験できないかどうか。 既に明らかにしたアドレスは、取り戻すことができません。</li>
 <li>プロセスのランタイム、メモリ、帯域幅を監視します。 固定境界とニュースは、 <a href="KRVN-docs-Transport.md.html">Transport.md</a>. 停止メッセージは、メディアをカウントします TCP-外部の無い方向のバイトを使用する TLS- バイトを制御します。</li>
-<li>メンテナンス前のユーザーをオンにして、プレイの定期的な終了を待ちます。 フォアグラウンドサービスを終了 Strg+C以下 Linux サイダーム コアは、リスナーとセッションを閉じ、労働者を待っています。 空間の永続状態はありません。</li>
+<li>メンテナンス前のユーザーをオンにして、プレイの定期的な終了を待ちます。 フォアグラウンドサービスを終了 Strg+C以下 Linux とりあえず SIGTERM. コアは、リスナーとセッションを閉じ、労働者を待っています。 空間の永続状態はありません。</li>
 <li>アップデートでは、スターターとネットワークコアを一緒に交換します。 読書証明書 Broker スタート 更新後、ホスト名確認とフルテストの招待状を確認します。 ロールバックは、以前のプログラムバージョンをコアと共に起動します。 再起動後、新客室と招待状が必要です。</li>
 </ol>
 <p>ローカル関数テストはインターネットフィールドテストを置き換えません。 アクセスデータや招待状を発行しないでください。 公共の運営 DNS- 譲渡、証明書の用語、外部のエンドポイント自体。</p>

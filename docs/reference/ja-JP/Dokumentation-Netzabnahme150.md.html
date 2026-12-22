@@ -1,19 +1,19 @@
 <!doctype html>
 <html lang="ja-JP" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>E-POST CHAOS 1.5.0 · ・ネットワークと言語 · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
+<title>E-POST CHAOS 1.5.0 · ・ネットワークと音声チャット · E-POST CHAOS</title><link rel="stylesheet" href="../../style.css">
 <script defer src="../../reference.js"></script></head><body>
 <header><a id="brand" dir="ltr" href="../../index.html?lang=ja-JP">E-POST <b>CHAOS</b></a>
 <nav><a href="../../developer.html?lang=ja-JP#d4">← 開発者ガイド</a><a href="../../index.html?lang=ja-JP">ゲームガイド</a></nav>
 <select id="lang" aria-label="言語"><option value="de-DE" >Deutsch</option><option value="en-GB" >English (UK)</option><option value="en-US" >English (US)</option><option value="fr-FR" >Français</option><option value="es-ES" >Español</option><option value="it-IT" >Italiano</option><option value="pt-PT" >Português (Portugal)</option><option value="pt-BR" >Português (Brasil)</option><option value="nl-NL" >Nederlands</option><option value="pl-PL" >Polski</option><option value="cs-CZ" >Čeština</option><option value="tr-TR" >Türkçe</option><option value="uk-UA" >Українська</option><option value="ru-RU" >Русский</option><option value="sv-SE" >Svenska</option><option value="da-DK" >Dansk</option><option value="ja-JP" selected>日本語</option><option value="zh-CN" >简体中文</option><option value="ko-KR" >한국어</option><option value="ar-SA" >العربية</option></select></header>
-<main class="reference"><small>日本語 · 機械翻訳 · <a href="../Dokumentation-Netzabnahme150.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.5.0 · ・ネットワークと言語</h1>
+<main class="reference"><small>日本語 · 機械翻訳 · <a href="../Dokumentation-Netzabnahme150.md.html" lang="de">Deutsch</a></small><article><h1>E-POST CHAOS 1.5.0 · ・ネットワークと音声チャット</h1>
 <p>ループバックと一時的なプロファイルを使用するテスト。 公共サービスを必要としません。 ゲームクライアントとネイティブサーバーコア使用プロトコル 13. Replay Studio では、古いプロトコルのスタンドが開きます。 ライブゲームでは、全ての参加者が同じバージョンが必要です。</p>
 <h2>測定値</h2>
 <ul>
 <li>ゲームクライアントとのテストは、 100 1 人のゲストと 2 つのスペクターインスタンスでモードを実行します。 全8席のアクティブ席と、 24 ホストが切断されたときに分光器が忙しかった。 試験は、ゲストによる現在のゲームを追い越し、再接続とキャンパスの位置の割り当てをテストしました。</li>
-<li>ビッグ・ファイトの8つの変種で、その後の修正されたエントリは、1〜12個のダニの遅延時間に入力したアクションと同じシリアル化された画像で結果しました。 こんな感じでした。 96 比較。 詳しくはこちら 108 比較は、4モードの夕方、時間契約およびシフトのデュルでジャンプ、動き、シールドをテストしました。 残りの4モードでは、入力バッファがアクティブのままです。 ホストまたは専用サーバーで返された計算が行われます。 ゲームの予報は、ゲストPCでは行いません。</li>
+<li>ビッグ・ファイトの8つの変種で、その後の修正されたエントリは、1〜12個のダニの遅延時間に入力したアクションと同じシリアル化された画像で結果しました。 こんな感じでした。 96 比較。 詳しくはこちら 108 比較は、4モードの夕方、時間契約およびシフトのデュルでジャンプ、動き、シールドをテストしました。 残りの4モードでは、入力バッファがアクティブのままです。 ホストまたは専用サーバーで返された計算が行われます。 ゲームの予報はゲストにしません。PC オフ。</li>
 <li>実験室はまた点検しました 600 イベント番号、カットオフパッケージ、スパイラウンドの秘密の役割。 ゲストと観客は、各席に広告が許可されたと認められた。</li>
 <li>音声テストは、シフトしたechocopiesと比較しました 1, 53, 113 とりあえず 319 オフセットと独立したサウンドトラックをサンプル化。 また、ノイズレベルの増加、チャンネルの動作や視聴者のミュート化が進んでいました。 24 チェック。</li>
-<li>現地の Windows 音声認識は、Microsoft Hedda Desktopで生成された6つのコマンドをすべて検出しました。 サンプルは、文法と、評価されたコマンドにデジタルPCMからパスをキャプチャします。 大型客室と異なるマイクの実際の認識品質は、開放されています。</li>
+<li>現地の Windows 音声認識は、Microsoft Hedda Desktopで生成された6つのコマンドをすべて検出しました。 サンプルは、文法とデジタルのパスをキャプチャします PCM 評価されるコマンドまで。 大型客室と異なるマイクの実際の認識品質は、開放されています。</li>
 <li>サーバ管理では、ネイティブコアから読み込まれた名前、バインディングからループバックまで、 TLS- 接続、ミュート、切断、停止、およびチェックを再起動します。 とりあえず Relay-使用されるテスト 31 並列ゲスト接続。</li>
 </ul>
 <h2>繰り返します</h2>
@@ -32,7 +32,7 @@ python Online/Verwaltungstest.py
 python3 Online/Servertest.py
 python3 Online/Relaytest.py
 </code></pre>
-<p>語学学習者向け Labor/sprach150.cpp と に と と の C++20-コンピラーの KR-ツールチェーン、 SDL3, ole32, oleaut32 ユイドを造る。 6つの引数は、「投稿の準備」、「投稿待機」、「投稿ラウダー」、「投稿サイザー」、「投稿ミュート」の各タグの1つのタランスを持つ生のPCMファイルです。 S16LE のフォーマット, 16 kHz, 運河.</p>
+<p>語学学習者向け Labor/sprach150.cpp と に と と の C++20-コンピラーの KR-ツールチェーン、 SDL3, ole32, oleaut32 ユイドを造る。 6つの引数は生です PCM- 「投稿準備」、「投稿待機」、「投稿オーダ」、「投稿サイザー」、「投稿ミュート」、および「投稿サブタイトル」の各1つのターナンスを持つファイル。 フォーマット S16LE, 16 kHz, 運河.</p>
 <h2>完全な保護</h2>
 <p>別のサンプル Labor/sicherung150.cpp 新しく作成されたテストプロファイルと実際の使用 EPostTatarus.dll. それぞれの世代に2世代の世代が集まっています。 100 エクスポートされた組織、再読み込みファイル、およびサービスが再起動されます。 インポート前に行われたスポーツファイル、伝記、コピーも比較。 修正されたアーカイブ、未定のマーカーと競合するファイルアクセスを拒否しました。 書き込みアクセスをブロックするスポーツファイルでは、エラーが発生した場合に既に読み込まれたプロファイルデータをリセットしているか確認しました。</p>
 <h2>適用範囲</h2>

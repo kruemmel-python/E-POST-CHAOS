@@ -9,8 +9,8 @@
 <p>Öppet Öppet <strong>Företagets mod management</strong>. Med <strong>Enter</strong> Du spelar den valda kampanjen. Med <strong>F6</strong> Datorer slåss på alla ställen. Och när det gäller seger Enter in i nästa kapitel. I händelse av ett nederlag upprepar du rundan. Presentationen måste alltid fortsätta att bläddra. <strong>Esc</strong> och därefter <strong>Q</strong> leda tillbaka till listan från pausen.</p>
 <h2>Skapa ditt eget paket</h2>
 <ol>
-<li>Kopiera <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Mods/Nachtschalter.epmod">Nachtschalter.epmod</a> från spelet mappen. Mod-mappen är antingen bredvid EXE eller i <code>%APPDATA%\KR\EPostChaos\Mods</code>.</li>
-<li>Öppna kopian i en textredigerare, till exempel KR Compiler IDE. Ändra titeln, författarens namn och önskade värden. Lagring som UTF-8 utan BOM med slutet <code>.epmod</code>. Ett sammanställningssteg utelämnas.</li>
+<li>Kopiera <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Mods/Nachtschalter.epmod">Nachtschalter.epmod</a> från spelet mappen. mod mappen är antingen bredvid EXE eller in <code>%APPDATA%\KR\EPostChaos\Mods</code>.</li>
+<li>Öppna kopian i en textredigerare, till exempel KR Compiler IDE. Ändra titeln, författarens namn och önskade värden. Lagring som UTF-8 Utan utan utan BOM med slutet <code>.epmod</code>. Ett sammanställningssteg utelämnas.</li>
 <li>Tryck i administration <strong>Tab</strong>. Ett ogiltigt paket visas i numret &quot;Rubrikerat&quot;. För ett första försök, ändra bara den sista omgången till <code>RUNDE 0 5 1 2 &quot;Rita räumt den Serverraum auf!&quot;</code>.</li>
 </ol>
 <h2>Struktur och värderingar</h2>
@@ -18,7 +18,7 @@
 <table>
 <thead>
 <tr>
-<th>Avsnitt 1</th>
+<th>Avsnitt</th>
 <th>Information från vänster till höger</th>
 </tr>
 </thead>
@@ -45,7 +45,7 @@
 </tr>
 <tr>
 <td><code>MUSIK</code></td>
-<td>Tillfälliga 72–172 BPM och åtta halvtonvärden 0 till 36. Zero pausar melodien.</td>
+<td>Tillfälliga 72–172 BPM och åtta halvtons värden 0 till 36. Zero pausar melodien.</td>
 </tr>
 <tr>
 <td><code>RUNDE</code></td>
@@ -61,7 +61,7 @@
 <h2>Begränsningar</h2>
 <p>Administrationen läser upp till 32 olika paket, var och en med högst 8192 Bytes. Definitionerna kombinerar de inbyggda reglerna för strid, objekt och effekter. Paket innehåller inte körbara kommandon och inga externa filer. De gäller endast för lokala spel. ID-kort, AI-lärande, frimärken och online-tävlingar förblir separata från detta.</p>
 <h2>Format 2 Från Chaos Studio</h2>
-<p>Den som <a href="Dokumentation-Studio120.md.html">Grafisk Redaktör</a> Exporterad <code>EPC_MOD_2</code>. Den första formatversionen är fortfarande läsbar. Format 2 Tillåter kostym 0–19, landskap 0–34 och i runda ytterligare värdet 4 för chefsbesöket. Efter Musik följer en linje STUDIO med 16 integerfält.</p>
+<p>Den som <a href="Dokumentation-Studio120.md.html">Grafisk Redaktör</a> Exporterad <code>EPC_MOD_2</code>. Den första formatversionen är fortfarande läsbar. Format 2 Tillåter kostym 0–19, landskap 0–34 och in RUNDE Dessutom värdet 4 för chefsbesöket. Efter MUSIK Sedan följer en linje STUDIO med 16 integerfält.</p>
 <table>
 <thead>
 <tr>
@@ -84,9 +84,9 @@
 </tr>
 </tbody>
 </table>
-<p>Varje runda får ytterligare fyra siffror efter dialogen. De två första är kapitlets siffror i seger och nederlag. Zero använder det normala beteendet. Positiva värden räknas från en och får endast peka till senare, befintliga kapitel. Det tredje numret väljer seger, seger utan fall, seger med fem träffar eller seger inom en minut (på tyska)0–3). Det fjärde numret väljer introduktionen ()0–3).</p>
+<p>Var och en av följande RUNDE får ytterligare fyra siffror efter dialogen. De två första är kapitlets siffror i seger och nederlag. Zero använder det normala beteendet. Positiva värden räknas från en och får endast peka till senare, befintliga kapitel. Det tredje numret väljer seger, seger utan fall, seger med fem träffar eller seger inom en minut (på tyska)0–3). Det fjärde numret väljer introduktionen ()0–3).</p>
 <h2>Version 3</h2>
-<p>Den som <a href="Dokumentation-Studio130.md.html">Stage Management</a> Spara med markören <code>EPC_MOD_3</code>. Roll och motståndare når till 63, Verktyget upp till 64, Kostymen tills dess 24, Landskapet tills dess 49 och händelsen till 249. Mellan STUDIO och kapitlen <code>REGIE 130 Persönlichkeit Anzahl</code>. 130 betecknar den nödvändiga versionen av objektreglerna. Personligheten är −1 för automatisk eller 0 till 9. Följ upp till 29 Lines <code>TEIL Typ X Y Breite Gruppe</code>.</p>
+<p>Den som <a href="Dokumentation-Studio130.md.html">Stage Management</a> Spara med markören <code>EPC_MOD_3</code>. Roll och motståndare når till 63, Verktyget upp till 64, Kostymen tills dess 24, Landskapet tills dess 49 och händelsen till 249. Mellan STUDIO och kapitlen är <code>REGIE 130 Persönlichkeit Anzahl</code>. 130 betecknar den nödvändiga versionen av objektreglerna. Personligheten är −1 för automatisk eller 0 till 9. Följ upp till 29 Lines <code>TEIL Typ X Y Breite Gruppe</code>.</p>
 <p>i order av 0 till 11 plattform, hiss, dörr, lastbil, vatten, lava, ljus, glas kulla, utlösare, switch, motståndare och chef finns tillgängliga. X är mellan 115 och 1100, Y mellan 161 och 533, bredden mellan 42 och 326. Rätt kant kan vara 1165 inte överstiger. Fyra grupper av 0 till 3 Ansluta switchar och dörrar. Duplicera koordinater, dubbla startpunkter, olämpliga objektversioner och ogiltiga grenar förhindrar importen. Exporten validerar innan den ersätter och skapar en kopia av den tidigare filen.</p>
 </article>
 <a href="../../developer.html?lang=sv-SE#d4">← Utvecklarhandbok</a></main></body></html>

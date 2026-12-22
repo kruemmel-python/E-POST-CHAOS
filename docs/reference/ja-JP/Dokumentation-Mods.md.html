@@ -9,8 +9,8 @@
 <p>営業部 <strong>会社の商品管理</strong>. とりあえず <strong>Enter</strong> 選択したキャンペーンを再生します。 とりあえず <strong>F6</strong> コンピュータは、あらゆる場所で戦う。 勝ると、 Enter 次の章に。 敗北の場合、ラウンドを繰り返す。 常に発表を続けなければならない。 <strong>Esc</strong> と後方 <strong>Q</strong> リストに戻る ブレイクから.</p>
 <h2>独自のパッケージを作成する</h2>
 <ol>
-<li>コピー <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Mods/Nachtschalter.epmod">Nachtschalter.epmod</a> ゲームフォルダから。 mod フォルダーは EXE の横または内部の横にある <code>%APPDATA%\KR\EPostChaos\Mods</code>.</li>
-<li>テキストエディタでコピーを開く KR Compiler IDE. タイトル、著者の名前、および目的値を変更します。 貯蔵として UTF-8 終了時にBOMなしで <code>.epmod</code>. コンパイルステップは省略されます。</li>
+<li>コピー <a href="https://github.com/kruemmel-python/E-POST-CHAOS/blob/main/Mods/Nachtschalter.epmod">Nachtschalter.epmod</a> ゲームフォルダから。 mod フォルダーは、次のどちらかです。 EXE または <code>%APPDATA%\KR\EPostChaos\Mods</code>.</li>
+<li>テキストエディタでコピーを開く KR Compiler IDE. タイトル、著者の名前、および目的値を変更します。 貯蔵として UTF-8 なし BOM 終了時 <code>.epmod</code>. コンパイルステップは省略されます。</li>
 <li>管理の圧力 <strong>Tab</strong>. 無効なパッケージは「拒否」番号に表示されます。 初めての試みでは、最後のラウンドを最後まで変更するだけで、 <code>RUNDE 0 5 1 2 &quot;Rita räumt den Serverraum auf!&quot;</code>.</li>
 </ol>
 <h2>構造と価値観</h2>
@@ -18,7 +18,7 @@
 <table>
 <thead>
 <tr>
-<th>セクション1</th>
+<th>セクション</th>
 <th>左から右へ</th>
 </tr>
 </thead>
@@ -45,7 +45,7 @@
 </tr>
 <tr>
 <td><code>MUSIK</code></td>
-<td>スタッフ 72–172 BPM と 8 個のハーフトーン値 0 に へ へ へ 36. ゼロはメロディーを一時停止します。</td>
+<td>スタッフ 72–172 BPM と 8 つのハーフトーン値の 0 に へ へ へ 36. ゼロはメロディーを一時停止します。</td>
 </tr>
 <tr>
 <td><code>RUNDE</code></td>
@@ -61,7 +61,7 @@
 <h2>制限事項</h2>
 <p>管理は、最大読み込まれます 32 それぞれに最大でパッケージ 8192 バイト。 定義は、戦闘、オブジェクト、エフェクトの組み込みルールを組み合わせます。 パッケージには実行可能なコマンドと外部ファイルが含まれていません。 ローカルゲームのみに応募します。 IDカード、AI学習、スタンプ、オンライン競技は、これとは別々に残ります。</p>
 <h2>フォーマット 2 チャオススタジオ</h2>
-<p>とりあえず <a href="Dokumentation-Studio120.md.html">グラフィカルエディタ</a> 輸出入 <code>EPC_MOD_2</code>. 最初に読みやすい形式バージョンです。 フォーマット 2 衣装の許可 0–19, 風景 0–34 と、さらに値が丸まる 4 訪問の途中で MUSICの後には、スタジオが次のラインでフォローします。 16 整数フィールド。</p>
+<p>とりあえず <a href="Dokumentation-Studio120.md.html">グラフィカルエディタ</a> 輸出入 <code>EPC_MOD_2</code>. 最初に読みやすい形式バージョンです。 フォーマット 2 衣装の許可 0–19, 風景 0–34 と で RUNDE 加えて、値 4 訪問の途中で アフター MUSIK 行を続けてください。 STUDIO とりあえず 16 整数フィールド。</p>
 <table>
 <thead>
 <tr>
@@ -84,9 +84,9 @@
 </tr>
 </tbody>
 </table>
-<p>対話後、各ラウンドは4つの数字が受けられます。 優勝と敗北の第2章は、勝利の章番号です。 ゼロは通常の動作を使用します。 正当な値が1つからカウントされ、その時点から後へしかポイントを付けることができない。 第3位は、勝敗、勝敗、勝ち勝敗、勝負を1分以内に5回(ドイツ)で選択します。0–3). 4 番目の数字は、導入を選択 ()0–3).</p>
+<p>以下各号 RUNDE 対話後4つの数字が受けられます。 優勝と敗北の第2章は、勝利の章番号です。 ゼロは通常の動作を使用します。 正当な値が1つからカウントされ、その時点から後へしかポイントを付けることができない。 第3位は、勝敗、勝敗、勝ち勝敗、勝負を1分以内に5回(ドイツ)で選択します。0–3). 4 番目の数字は、導入を選択 ()0–3).</p>
 <h2>コンテンツ 3</h2>
-<p>とりあえず <a href="Dokumentation-Studio130.md.html">ステージ管理</a> マーカーで保存 <code>EPC_MOD_3</code>. 役割と相手が到達する 63, ツールまで 64, 衣装まで 24, 風景まで 49 イベントまで 249. スタジオとチャプターの間 <code>REGIE 130 Persönlichkeit Anzahl</code>. 130 オブジェクトルールの必須バージョンを記述します。 性格は・・・1 自動のためか 0 に へ へ へ 9. それから まで続く 29 ライン <code>TEIL Typ X Y Breite Gruppe</code>.</p>
+<p>とりあえず <a href="Dokumentation-Studio130.md.html">ステージ管理</a> マーカーで保存 <code>EPC_MOD_3</code>. 役割と相手が到達する 63, ツールまで 64, 衣装まで 24, 風景まで 49 イベントまで 249. 間 間 間 STUDIO チャプターは <code>REGIE 130 Persönlichkeit Anzahl</code>. 130 オブジェクトルールの必須バージョンを記述します。 性格は・・・1 自動のためか 0 に へ へ へ 9. それから まで続く 29 ライン <code>TEIL Typ X Y Breite Gruppe</code>.</p>
 <p>注文で 0 に へ へ へ 11 プラットホーム、エレベーター、ドア、トラック、水、ラバ、ライト、ガラス カルレット、制動機、スイッチ、相手および上司は利用できます。 Xは 115 とりあえず 1100, Y 間 161 とりあえず 533, のの間の幅 42 とりあえず 326. 正しいエッジは、次のことができます。 1165 超過しない。 4つのグループ 0 に へ へ へ 3 スイッチとドアを接続します。 座標、ダブルスタートポイント、不適切なオブジェクトバージョン、および無効なブランチを重複してインポートを防ぎます。 エクスポートは、以前のファイルのコピーを交換して作成する前に検証します。</p>
 </article>
 <a href="../../developer.html?lang=ja-JP#d4">← 開発者ガイド</a></main></body></html>
