@@ -1,0 +1,26 @@
+[Unit]
+Description=KR Virtual Network 2.0
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=krvn
+WorkingDirectory=/opt/krvn
+LoadCredential=chain:/etc/krvn/fullchain.pem
+LoadCredential=key:/etc/krvn/privkey.pem
+ExecStart=/opt/krvn/KrvnBroker -listen :47935 -cert %d/chain -key %d/key -limit 32 -ttl 24h
+Restart=on-failure
+RestartSec=8
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

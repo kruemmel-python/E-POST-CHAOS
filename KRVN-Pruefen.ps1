@@ -45,7 +45,7 @@ try {
  Assert-Exit L01
 }finally{Pop-Location}
 & ./Bauen.ps1 -KR $KR -KrvnBin "$run/bin" -Test -TestsDir "$run/game" -ServerBin $ServerBin
-$game="$PSScriptRoot/EPostChaos-2.0.0/EPostChaos.exe"
+$game="$PSScriptRoot/EPostChaos-2.1.0/EPostChaos.exe"
 & ./Netztest.ps1 -Exe $game -TestsDir "$run/Netz"
 & $Python Online/Relaytest.py --spiel $game --openssl $OpenSSL
 Assert-Exit Legacy
@@ -58,4 +58,12 @@ foreach($mix in $false,$true){
   Assert-Exit $variant
  }
 }
+foreach($variant in @(@('-Public','-Mixed'),@('-Public','-TV'),@('-Public','-Show','1'),@('-Public','-Show','2'))){
+ & $ps -NoProfile -File krvn_adapter/Test.ps1 -Game $game -Broker "$run/bin/KrvnBroker.exe" -OpenSSL $OpenSSL -Work "$run/scenarios" @variant
+ Assert-Exit Public
+}
+& $ps -NoProfile -File krvn_adapter/Migration.ps1 -Game $game -Broker "$run/bin/KrvnBroker.exe" -OpenSSL $OpenSSL -Work "$run/scenarios"
+Assert-Exit Migration
+& $Python Online/Welttest.py
+Assert-Exit Weltrangliste
 Write-Output "KRVN tests completed in $run"

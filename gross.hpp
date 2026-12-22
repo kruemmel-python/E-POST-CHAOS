@@ -79,6 +79,8 @@ void begin(const int rolesIn[8],const bool humans[8],int kind=Classic,int map=0,
     if(!sideMask(0)||!sideMask(1))state.team[7]=1-state.team[0];
     relocate();state.lock=0;
 }
+// Positive values favour blocking, negative ones favour pressure.
+int standInGuard[8]{};
 Keys ai(int i){
     auto& a=state.seats[i];int best=9999,j=i;
     for(int h=0;h<8;h++)if(i!=h&&state.seats[h].hp&&(!sided()||state.team[i]!=state.team[h])){
@@ -94,7 +96,7 @@ Keys ai(int i){
     k.move=edge?sign((state.floors[0][0]+state.floors[0][1])/2-a.x):abs(dx)>36?sign(dx):0;
     k.jump=(edge||dy< -74)&&a.vy>=0&&a.jumps>0;
     k.hit=best<103;k.special=best<(uprising()&&i==0?218:162)&&a.charge>=50;
-    k.guard=!edge&&!a.broken&&!a.release&&best<90&&(state.clock+i*31)%89<11;
+    k.guard=!edge&&!a.broken&&!a.release&&best<90&&(state.clock+i*31)%89<11+standInGuard[i];
     k.heavy=best<78&&(state.clock+i*23)%74<29;
     if(!edge&&best<=throwRange&&state.seats[j].shield&&!a.cd&&!a.stun){
         k.guard=k.hit=true;k.heavy=k.special=false;k.move=sign(dx);

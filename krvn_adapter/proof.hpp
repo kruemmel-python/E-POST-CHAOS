@@ -1,6 +1,10 @@
 #pragma once
+#include "migration.hpp"
 namespace online::internet {
 int proof(string job,std::ofstream& out){
+    if(env("EPOST_KRVN_MIGRATION")=="1")return migration(job,out);
+    bool directoryTest=env("EPOST_KRVN_PUBLIC")=="1";
+    if(directoryTest)publicRooms::hubAddress=env("EPOST_KRVN_BROKER");
     bool tvTest=env("EPOST_KRVN_TV")=="1";
     bool master=job=="KRHost",auditor=job=="KRViewer"||(tvTest&&job!="KRHost");
     bool cancel=env("EPOST_KRVN_CANCEL")=="1";
@@ -17,7 +21,21 @@ int proof(string job,std::ofstream& out){
             phrase="local-proof";broker=env("EPOST_KRVN_BROKER");
             out<<"CANCEL HOST"<<std::endl;
         }
-        if(!startHost(false,"",true))return 1;
+        if(directoryTest){
+            alias="Klaus";
+            publicRooms::create(true);
+            if(!active)return 61;
+        }else if(!startHost(false,"",true))return 1;
+    }else if(directoryTest){
+        publicRooms::refresh();
+        while(publicRooms::pending){publicRooms::pump();SDL_Delay(10);}
+        if(publicRooms::rows.size()!=1){out<<"directory "<<message<<std::endl;return 62;}
+        auto row=publicRooms::rows.front();
+        if(!row.locked||row.title!="Klaus"||!row.spectate||row.relayOnly==mixed)return 63;
+        watchOnly=auditor;
+        publicRooms::enter(row.code,row.relayOnly);
+        if(!active)return 64;
+        out<<"LISTED JOIN"<<std::endl;
     }else{
         string s;std::ifstream("private.tmp")>>s;
         if(!inspect(s))return 2;
@@ -41,9 +59,11 @@ int proof(string job,std::ofstream& out){
         online::poll();now=SDL_GetTicks();
         if(state==Off&&!retryAt){out<<"connection lost "<<message<<std::endl;return 4;}
         if(master&&ready&&!shared){
+            if(!directoryTest){
             string value=net.invite();
             if(value.empty())return 5;
             std::ofstream("private.tmp")<<value;
+            }
             shared=true;out<<"READY"<<std::endl;
         }
         if(!master&&state!=Guest)continue;
@@ -54,14 +74,29 @@ int proof(string job,std::ofstream& out){
         }
         Keys local[4]{},guest{};
         if(tvTest){
+            int eventKind=env("EPOST_KRVN_SHOW")=="1"?1:env("EPOST_KRVN_SHOW")=="2"?2:0;
             // Real spectators, real room, production menu actions. No gameplay inputs on clients.
             if(master&&!phase&&people()==3&&observerCount()==3){
                 for(auto& peer:peers)if(peer.id>0)out<<"path "<<net.stats(peer.peerId).path<<std::endl;
-                online::key(SDLK_F7);
-                if(!tv::running||scene!=Round)return 31;
+                online::key(eventKind==1?SDLK_7:eventKind==2?SDLK_8:SDLK_F7);
+                if(!tv::running||tv::show!=eventKind||scene!=(eventKind==2?Lobby:Round))return 31;
                 phase=1;
             }
-            if(tv::running&&scene==Round&&audienceEnabled&&!panel){
+            if(eventKind==2){
+                if(tv::running&&tv::show==2){
+                    if(!master&&phase==0){tv::key(job=="KRViewer"?SDLK_7:SDLK_9);phase=1;}
+                    if(tv::shift.round==1&&tv::stats.votes[0]==1&&tv::stats.votes[2]==2)phase=2;
+                    if(!result&&tv::shift.round>=2){
+                        if(phase!=2||tv::shift.decision!=3||tv::shift.output<=0)return 35;
+                        out<<"RESULT "<<tv::shift.round<<" "<<tv::shift.budget<<" "<<tv::shift.staff<<" "
+                           <<tv::shift.morale<<" "<<tv::shift.stock<<" "<<tv::shift.machines<<" "<<tv::shift.output<<std::endl;
+                        result=true;
+                    }
+                    if(result&&(!master||people()==0))return 0;
+                }
+                advance(local,guest);if(master&&phase)hub::broadcast::marathon::advance();continue;
+            }
+            if(tv::running&&scene==Round&&audienceEnabled&&!panel&&tv::show==eventKind){
                 if(!audienceOn())tv::key(SDLK_C);
                 if(now>=next){
                     sendAudio(voice::encode(tone));next=now+50;

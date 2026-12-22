@@ -36,7 +36,7 @@ function Copy-GameLanguages([string]$Target) {
 }
 Copy-GameLanguages $build
 if(!$KrvnBin){
-    $KrvnBin=Join-Path $env:TEMP 'KRVN-1.0/bin'
+    $KrvnBin=Join-Path $env:TEMP 'KRVN-2.0/bin'
     & "$PSScriptRoot/KRVN/scripts/Build.ps1" -KR $KR -Out $KrvnBin -ClientOnly
 }
 Copy-Item -LiteralPath (Join-Path $KrvnBin 'KRVN.dll') -Destination $build -Force
@@ -49,7 +49,7 @@ if ($Test) {
         if ($process.ExitCode -ne 0) { throw "Test fehlgeschlagen ($($process.ExitCode))" }
     } finally { Remove-Item Env:EPOST_TEST }
 }
-$release = New-Item -ItemType Directory -Force -Path (Join-Path $PSScriptRoot 'EPostChaos-2.0.0')
+$release = New-Item -ItemType Directory -Force -Path (Join-Path $PSScriptRoot 'EPostChaos-2.1.0')
 Copy-GameLanguages $release.FullName
 New-Item -ItemType Directory -Force "$($release.FullName)/docs" | Out-Null
 Copy-Item "$PSScriptRoot/krvn_adapter/README.md" "$($release.FullName)/docs/Internetraum.md"
@@ -76,7 +76,7 @@ foreach ($file in @('KRVN.dll','libiconv-2.dll','EPostTLS.dll','EPostTatarus.dll
 }
 
 Compress-Archive -LiteralPath "$PSScriptRoot/Tatarus" -DestinationPath "$($release.FullName)/TATARUS-Quellen.zip" -Force
-foreach($relative in 'Online/Sprachen.py','Online/Sprachtest.py','docs/TV200.md','docs/Donnerstag200.md','docs/Sprachen180.md','docs/Mittwoch170.md','docs/Stadt170.md','docs/Kampf170.md','docs/Wirtschaft170.md','docs/Control170.md','Online/Vorstand.py','Online/Vorstandtest.py','docs/Bau160.md','docs/Vorstand160.md','docs/Wirtschaft160.md','docs/Personal160.md','docs/Konzern160.md','Installieren.ps1','Online/Relay.py','Online/Relaytest.py','docs/Mehrspieler.md','docs/Modi100.md','docs/Figuren100.md','docs/images/schichtplan.png','docs/images/headset.png','Mods/Nachtschalter.epmod','docs/Mods.md','docs/Modi110.md','docs/Figuren110.md','Online/Verzeichnis.py','Online/Server.py','Online/Saison.py','docs/Modi120.md','docs/Figuren120.md','docs/Studio120.md','docs/images/modi140-montag.png','docs/images/modi140-kaffee.png','docs/images/modi140-dark-ralf.png','docs/Modi140.md','docs/Figuren140.md','docs/images/figuren140.png','docs/images/drbug140.png','docs/images/merge140.png','docs/Netzabnahme140.md','docs/Leben140.md','docs/images/leben140.png','docs/Modi130.md','docs/Figuren130.md','docs/Studio130.md','docs/images/modi130-arbeitstag.png','docs/images/modi130-kuendigungsroyale.png','docs/images/modi130-pokal64.png','docs/images/modi130-projekt-nachtschicht.png','assets/Buero0.pcm','assets/Buero1.pcm','assets/Buero2.pcm','assets/Buero3.pcm','assets/Buero4.pcm','assets/Buero-Lizenzen.md','assets/Orchester.epc','assets/Orchester.json','Setup.ps1','Online/Servertest.py','Online/Serverbau.py','Online/Serverkern.cpp','Online/Serververwaltung.py','Musikimport.ps1','docs/Leben150.md','docs/Control151.md','docs/Modi150.md','docs/Figuren150.md','docs/Netzabnahme150.md'){
+foreach($relative in 'Online/Sprachen.py','Online/Sprachtest.py','docs/Online210.html','docs/DauerWM210.md','docs/Freitag210.md','docs/TV200.md','docs/Donnerstag200.md','docs/Sprachen180.md','docs/Mittwoch170.md','docs/Stadt170.md','docs/Kampf170.md','docs/Wirtschaft170.md','docs/Control170.md','Online/Vorstand.py','Online/Vorstandtest.py','docs/Bau160.md','docs/Vorstand160.md','docs/Wirtschaft160.md','docs/Personal160.md','docs/Konzern160.md','Installieren.ps1','Online/Relay.py','Online/Relaytest.py','docs/Mehrspieler.md','docs/Modi100.md','docs/Figuren100.md','docs/images/schichtplan.png','docs/images/headset.png','Mods/Nachtschalter.epmod','docs/Mods.md','docs/Modi110.md','docs/Figuren110.md','Online/Verzeichnis.py','Online/Server.py','Online/Saison.py','docs/Modi120.md','docs/Figuren120.md','docs/Studio120.md','docs/images/modi140-montag.png','docs/images/modi140-kaffee.png','docs/images/modi140-dark-ralf.png','docs/Modi140.md','docs/Figuren140.md','docs/images/figuren140.png','docs/images/drbug140.png','docs/images/merge140.png','docs/Netzabnahme140.md','docs/Leben140.md','docs/images/leben140.png','docs/Modi130.md','docs/Figuren130.md','docs/Studio130.md','docs/images/modi130-arbeitstag.png','docs/images/modi130-kuendigungsroyale.png','docs/images/modi130-pokal64.png','docs/images/modi130-projekt-nachtschicht.png','assets/Buero0.pcm','assets/Buero1.pcm','assets/Buero2.pcm','assets/Buero3.pcm','assets/Buero4.pcm','assets/Buero-Lizenzen.md','assets/Orchester.epc','assets/Orchester.json','Setup.ps1','Online/Servertest.py','Online/Serverbau.py','Online/Serverkern.cpp','Online/Serververwaltung.py','Musikimport.ps1','docs/Leben150.md','docs/Control151.md','docs/Modi150.md','docs/Figuren150.md','docs/Netzabnahme150.md'){
     $target=Join-Path $release.FullName $relative
     New-Item -ItemType Directory -Force -Path (Split-Path -Parent $target) | Out-Null
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $relative) -Destination $target

@@ -1,6 +1,6 @@
 # Öffentliche Räume ohne feste Spieler-IP
 
-**Entwurf für eine Folgeversion.** Version 2.0.0 verwendet für private Interneträume den [KRVN-Broker](../KRVN/docs/Broker.md). Der [experimentelle Branch](https://github.com/kruemmel-python/E-POST-CHAOS/tree/f952f23/krvn_adapter) tauscht pro Gast zwei kurzlebige Codes über einen privaten Kanal aus. Diese Codes enthalten Adressdaten und gehören nicht in öffentliche Raumlisten.
+**Ursprünglicher Entwurf vor 2.1.0.** Den Stand der Umsetzung und die Grenzen erklären [KRVN 2.0](../KRVN/docs/Verzeichnis.md) und die [Spielintegration](../krvn_adapter/README.md). Version 2.0.0 verwendet für private Interneträume den [KRVN-Broker](../KRVN/docs/Broker.md). Der [experimentelle Branch](https://github.com/kruemmel-python/E-POST-CHAOS/tree/f952f23/krvn_adapter) tauscht pro Gast zwei kurzlebige Codes über einen privaten Kanal aus. Diese Codes enthalten Adressdaten und gehören nicht in öffentliche Raumlisten.
 
 ## Was Spieler sehen
 

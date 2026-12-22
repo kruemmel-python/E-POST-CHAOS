@@ -1,4 +1,52 @@
+OK  KRVN 2 DNS IPv4 IPv6
+OK  KRVN 2 Adresse ablehnen 8
+OK  KRVN 2 Adresse ablehnen 12
+OK  KRVN 2 Adresse ablehnen 13
+OK  KRVN 2 Adresse ablehnen 3
+OK  KRVN 2 Adresse ablehnen 15
+OK  KRVN 2 Adresse ablehnen 7
+OK  KRVN 2 Adresse ablehnen 3
+OK  KRVN 2 Adresse ablehnen 7
+OK  KRVN 2 Adresse ablehnen 15
+OK  KRVN 2 Adresse ablehnen 12
+OK  KRVN 2 Adresse ablehnen 9
+OK  KRVN 2 Adresse ablehnen 8
+OK  KRVN 2 Auswahlliste speichern
+OK  KRVN 2 Prioritaet und Deduplizierung
+OK  KRVN 2 Verzeichnis begrenzt
 OK  Schichtplan.png
+OK  F5 Netzwerk
+OK  Raumverzeichnis standardmaessig privat
+OK  Fehlender Vermittler erklaert
+OK  Verzeichnis de-DE
+OK  Raumsuche210.png
+OK  Verzeichnis en-GB
+OK  Verzeichnis en-US
+OK  Verzeichnis fr-FR
+OK  Verzeichnis es-ES
+OK  Verzeichnis it-IT
+OK  Verzeichnis pt-PT
+OK  Verzeichnis pt-BR
+OK  Verzeichnis nl-NL
+OK  Verzeichnis pl-PL
+OK  Verzeichnis cs-CZ
+OK  Verzeichnis tr-TR
+OK  Verzeichnis uk-UA
+OK  Verzeichnis ru-RU
+OK  Verzeichnis sv-SE
+OK  Verzeichnis da-DK
+OK  Verzeichnis ja-JP
+OK  Verzeichnis zh-CN
+OK  Verzeichnis ko-KR
+OK  Verzeichnis ar-SA
+OK  Raumsuche210-AR.png
+OK  F1 Vermittlerhilfe
+OK  Onlinehilfe210.png
+OK  Hilfe verlassen
+OK  Direktverbindung freiwillig
+OK  Zuschauer bleiben im Relay
+OK  Raumliste schliessen
+OK  Online verlassen
 OK  Klick auf Info
 OK  Info.png
 OK  Klick auf Forschung

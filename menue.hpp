@@ -11,6 +11,7 @@ void info(string s){notice=s;until=t+2;}
 #include "konfiguration.hpp"
 #include "tasten.hpp"
 namespace hub::broadcast::marathon {void host();}
+#include "vermittlung210.hpp"
 #include "netz.hpp"
 #include "personal.hpp"
 #include "halle.hpp"

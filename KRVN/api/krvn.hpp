@@ -11,7 +11,8 @@
 #include <unistd.h>
 #endif
 namespace krvn {
-enum {NONE,READY,CONNECTED,CLOSED,ERROR_EVENT,STOPPED};
+enum {NONE,READY,CONNECTED,CLOSED,ERROR_EVENT,STOPPED,LISTED};
+struct Room {std::string code,title,region;int game,rating,players,limit;bool locked,relayOnly,spectate,spectatorOnly;};
 struct Event {int type=0;uint32_t peer=0;std::string path,error;int rtt=0;};
 struct Invitation {std::string broker,pin,app,code;bool relayOnly=false;};
 class Context {
@@ -67,7 +68,31 @@ public:
  Context(const Context&)=delete;Context& operator=(const Context&)=delete;
  ~Context(){if(id)io(KRVN_FREE,0);}
  bool valid()const{return id!=0;}
+ std::string title,region,reclaimCode,reclaimKey;
+ int game=0,rating=1000;
+ bool listed=false,spectate=false;
+ bool browse(std::string broker,std::string app,std::string pin,int strength=1000,int filter=-1){
+  return !rpc(KRVN_BROWSE,0,{broker,app,pin,ca,std::to_string(strength),std::to_string(filter)}).empty();
+ }
+ std::vector<Room> rooms(){
+  std::vector<Room> result;
+  auto number=[](const std::string& s){int x=0;std::from_chars(s.data(),s.data()+s.size(),x);return x;};
+  for(unsigned i=0;i<256;i++){
+   auto v=rpc(KRVN_ROOM,i);if(v.size()!=11)break;
+   result.push_back({v[0],v[1],v[2],number(v[3]),number(v[4]),number(v[5]),number(v[6]),v[7]=="1",v[8]=="1",v[9]=="1",v[10]=="1"});
+  }
+  return result;
+ }
+ bool update(int currentGame,bool spectatorOnly){return !rpc(KRVN_UPDATE,uint32_t(currentGame),{spectatorOnly?"1":"0"}).empty();}
+ std::string migrationKey(){auto v=rpc(KRVN_SUCCESSOR,0);return v.empty()?std::string{}:v[0];}
+ bool joinCode(std::string broker,std::string app,std::string pin,std::string code,bool relayOnly=true,std::string password=""){
+  return !rpc(KRVN_SHORT,0,{broker,app,pin,code,relayOnly?"1":"0",password,ca,mode}).empty();
+ }
  bool create(std::string broker,std::string app,std::string pin,bool relayOnly,std::string password){
+  if(!title.empty()){
+   if(rpc(KRVN_META,0,{title,region,std::to_string(game),std::to_string(rating),listed?"1":"0",spectate?"1":"0",pin}).empty())return false;
+   if(!reclaimCode.empty()&&rpc(KRVN_RECLAIM,0,{reclaimCode,reclaimKey}).empty())return false;
+  }
   return !rpc(KRVN_CREATE,0,{broker,app,pin,relayOnly?"1":"0",password,ca,mode,std::to_string(limit)}).empty();
  }
  bool join(std::string invitation,bool relayOnly,std::string password){

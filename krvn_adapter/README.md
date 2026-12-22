@@ -1,6 +1,32 @@
-# Internetraum in E-POST CHAOS 1.9.0
+# Interneträume in E-POST CHAOS 2.1.0
 
-## Spielen
+## Öffentliche Suche und privater Kurzcode mit KRVN 2.0
+
+**Online spielen → P** öffnet die Suche. Alle Teilnehmer wählen denselben erreichbaren KRVN-2.0-Vermittler. **B** speichert eine kopierte Adresse mit Port, **Tab** wechselt zwischen gespeicherten Diensten. Ein Betreiber kann Dienstadressen in `KRVN-Broker.txt` neben dem Spiel bereitstellen, eine je Zeile. Prüfe den Betreiber vor dem Beitritt. Bei Kurzcodes liefert dessen TLS-Dienst den Fingerabdruck des Hosts.
+
+| Taste | Funktion |
+|---|---|
+| D, dann N oder P | Profilnamen oder Passwort aus der Zwischenablage einstellen |
+| H / K | Öffentlich unter dem Profilnamen hosten oder privaten Raum für Kurzcode eröffnen |
+| C im Hostfenster | Zehnstelligen Code kopieren und vertraulich weitergeben |
+| V im Browser | Mit kopiertem Code beitreten |
+| F6 / Q | Aktualisieren oder einem passenden offenen Raum beitreten. Die Sortierung nutzt eine Schätzung aus lokal aufgezeichneten Kämpfen |
+| ↑ ↓ und Enter | Einen Raum gezielt auswählen und beitreten |
+| F / N | Ausgewählten Profilnamen als Favorit markieren oder entfernen, nach markierten Namen filtern. Namen sind nicht verifiziert |
+| Z | Als Zuschauer suchen. Das geht auch bei laufendem Kampf |
+| R | Relay-Vorgabe ändern. Direktverbindungen machen Adressen für die Gegenstelle sichtbar. Zuschauer treten stets über den Vermittler bei |
+| W im Online-Hauptfenster | Weltrangliste öffnen |
+| F7 / 7 / 8 als Host | TV-Marathon, WM oder gemeinsame Firma für Zuschauer starten |
+
+### Ausfall und Ersatzhost
+
+Ein Gast kann sich in der Leitstelle mit **D → Y** als Ersatzhost melden. Bei mehreren Freiwilligen erhält nur der ausgewählte Nachfolger das Übernahmeticket. Stirbt der Host-Prozess, versuchen die Gäste zunächst eine Wiederverbindung. Der gewählte Nachfolger übernimmt danach beim gleichen Broker mit dem bisherigen Kurzcode und neuem Hostzertifikat. Die anderen Gäste kennen den erwarteten Fingerabdruck bereits aus der Sitzung. Die Übernahme setzt einen laufenden Broker und ein gültiges Ticket voraus. Bewusstes Schließen beendet den Raum.
+
+Während eines Kampfs übernimmt die KI den verwaisten Platz. Wenn der Host ein geladenes TATARUS-Profil hat und der Wettbewerbsmodus deaktiviert ist, erhält der Ersatz die zum Wechselzeitpunkt erfasste Vorsicht und Initiative der Figur. Für die Kampfberechnung bleiben diese Werte konstant. Es werden keine Profile an Gäste verschickt.
+
+`./krvn_adapter/Migration.ps1 -Game <Spielpfad> -Broker <Brokerpfad>` startet einen lokalen Test mit vier Prozessen, einem später hinzukommenden Zuschauer und einem abrupten Hostausfall. Er prüft die Übernahme des Raums, die TATARUS-Werte am Ersatzplatz sowie die Rückkehr des weiteren Spielers und des Zuschauers.
+
+## Klassischer privater Raum mit vollständiger Einladung
 
 1. Der Betreiber stellt den Broker mit TLS-Zertifikat bereit. Kopiere seine Adresse einschließlich Port, etwa `spiel.example.org:47935` als reines Formatbeispiel. Es gibt keinen voreingestellten öffentlichen Broker.
 2. Öffne im Spiel **Online spielen**. Für ein optionales Passwort zuerst das Passwort kopieren und in der Leitstelle mit D und P setzen. Danach die Adresse erneut kopieren. Das Passwort separat an die Freunde weitergeben.
@@ -8,7 +34,7 @@
 4. Kopiere die vollständige Einladung mit **C** und übermittle sie vertraulich. Wer die Einladung manipulieren kann, kann auch ihren Host-Fingerabdruck austauschen.
 5. Als Gast zuerst gegebenenfalls das Passwort einstellen. Die ganze Einladung kopieren, unter **Online spielen** mit **Strg+V** einfügen, Broker und Richtlinie prüfen. **Z** wählt den Zuschauerplatz. **Enter** verbindet. Der Kurzcode allein genügt im Spiel nicht.
 
-Bei einem privaten Zertifikat die vertrauenswürdig empfangene CA-Datei per `EPOST_KRVN_CA` als PEM-Pfad im Prozess vorgeben. `EPOST_KRVN_MODE=tcp` erzwingt die TCP-Referenz. Ohne Vorgabe gilt `auto`. LAN-Verbindungen und Alt-Einladungen bleiben separat verfügbar. Eine KRVN-Sitzung schaltet nie automatisch ins LAN oder auf einen Ersatzhost um.
+Bei einem privaten Zertifikat die vertrauenswürdig empfangene CA-Datei per `EPOST_KRVN_CA` als PEM-Pfad im Prozess vorgeben. `EPOST_KRVN_MODE=tcp` erzwingt die TCP-Referenz. Ohne Vorgabe gilt `auto`. LAN-Verbindungen und Alt-Einladungen bleiben separat verfügbar. Ein klassischer privater Raum schaltet nie automatisch ins LAN oder auf einen Ersatzhost um.
 
 ## Datenfluss und Schutz
 

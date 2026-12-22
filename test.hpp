@@ -13,8 +13,49 @@ int testGame(){
     SDL_SetRenderDrawBlendMode(r,SDL_BLENDMODE_BLEND);
     int errors=0;
     auto check=[&](bool ok,string name){out<<(ok?"OK  ":"FEHLER  ")<<name<<std::endl;if(!ok)errors++;};
+    {
+        using namespace vermittlung;
+        check(gueltig("[::1]:47935")&&gueltig("127.0.0.1:47935")&&gueltig("server.example:443"),"KRVN 2 DNS IPv4 IPv6");
+        for(string invalid:{"[::]:443","0.0.0.0:5000","[ff02::1]:123","*:3","bad..example:77","x:65536","x:0","a\nb:443","https://foo:443","foo:443?auth","KRVN1.xyz","x:01:443"})
+            check(!gueltig(invalid),"KRVN 2 Adresse ablehnen "+std::to_string(invalid.size()));
+        Verzeichnis d;
+        d.file=std::filesystem::current_path()/"Vermittler-Test210.txt";
+        check(d.prefer("a.example:123")&&d.prefer("[::1]:443")&&d.prefer("[::1]:443")&&!d.prefer("a.example:0"),"KRVN 2 Auswahlliste speichern");
+        Verzeichnis e;e.read(d.file);
+        check(e.hosts==vector<string>{"[::1]:443","a.example:123"},"KRVN 2 Prioritaet und Deduplizierung");
+        for(int i=1;i<=30;++i)e.add("x.example:"+std::to_string(i));
+        check(e.hosts.size()==16,"KRVN 2 Verzeichnis begrenzt");
+    }
     auto snap=[&](const char* path){render();SDL_RenderPresent(r);check(SDL_SavePNG(surface,path),path);};
     snap("Schichtplan.png");
+    {
+        auto saved=vermittlung::directory();
+        vermittlung::directory()={};
+        auto name=online::alias;
+        auto initial=language::localeIndex();
+        command(SDLK_F5);check(online::panel,"F5 Netzwerk");
+        command(SDLK_P);
+        check(online::publicRooms::visible&&online::internet::relayOnly,"Raumverzeichnis standardmaessig privat");
+        command(SDLK_Q);
+        check(!online::publicRooms::pending&&!online::message.empty()&&online::state==online::Off,"Fehlender Vermittler erklaert");
+        for(int i=0;i<20;++i){
+            bool ok=language::setLocale(i);
+            check(ok&&(i==0||language::translate("Öffentliche Räume")!="Öffentliche Räume"),string("Verzeichnis ")+language::localeCodes[i]);
+            if(i==0)snap("Raumsuche210.png");
+            else if(i==19)snap("Raumsuche210-AR.png");
+            else {render();SDL_RenderPresent(r);}
+        }
+        language::setLocale(initial);
+        command(SDLK_F1);check(online::publicRooms::guide,"F1 Vermittlerhilfe");snap("Onlinehilfe210.png");
+        command(SDLK_ESCAPE);check(!online::publicRooms::guide&&online::publicRooms::visible,"Hilfe verlassen");
+        command(SDLK_R);check(!online::internet::relayOnly,"Direktverbindung freiwillig");
+        command(SDLK_Z);command(SDLK_R);
+        check(online::watchOnly&&online::internet::relayOnly,"Zuschauer bleiben im Relay");
+        command(SDLK_Z);command(SDLK_ESCAPE);
+        check(!online::publicRooms::visible&&online::panel,"Raumliste schliessen");
+        command(SDLK_ESCAPE);check(!online::panel,"Online verlassen");
+        online::alias=name;vermittlung::directory()=saved;
+    }
     click(104,156,SDL_BUTTON_LEFT);check(biography,"Klick auf Info");snap("Info.png");
     click(640,629,SDL_BUTTON_LEFT);check(biography&&research,"Klick auf Forschung");snap("Forschung.png");
     command(SDLK_LEFT);check(biography&&!research,"Zurueck zum Developer");

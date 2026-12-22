@@ -30,20 +30,23 @@ func run() error {
 	if e != nil {
 		return e
 	}
-	l, e := net.Listen("tcp", *addr)
+	s := &transport.Server{TLS: &tls.Config{Certificates: []tls.Certificate{pair}}, TTL: *ttl, Limit: *limit}
+	var l net.Listener
+	if *udpAddr == "" {
+		l, s.UDP, e = transport.ListenPair("tcp", *addr)
+	} else {
+		l, e = net.Listen("tcp", *addr)
+		if e == nil && *udpAddr != "off" {
+			s.UDP, e = udp.Listen(*udpAddr)
+		}
+	}
+	if l != nil {
+		defer l.Close()
+	}
 	if e != nil {
 		return e
 	}
-	defer l.Close()
-	s := &transport.Server{TLS: &tls.Config{Certificates: []tls.Certificate{pair}}, TTL: *ttl, Limit: *limit}
-	if *udpAddr == "" {
-		*udpAddr = l.Addr().String()
-	}
-	if *udpAddr != "off" {
-		s.UDP, e = udp.Listen(*udpAddr)
-		if e != nil {
-			return e
-		}
+	if s.UDP != nil {
 		defer s.UDP.Close()
 		*udpAddr = s.UDP.Addr().String()
 	}

@@ -32,6 +32,10 @@ type peer struct {
 	cancel           context.CancelFunc
 }
 type session struct {
+	listing             *transport.Listing
+	rooms               []transport.Listing
+	key, reclaim, proof string
+
 	sync.Mutex
 	phase  C.int32_t
 	ctx    context.Context
@@ -39,6 +43,7 @@ type session struct {
 	events [][]string
 	peers  map[uint32]*peer
 	invite string
+	client *transport.Client
 	dead   bool
 }
 
@@ -63,7 +68,13 @@ func (s *session) stop() {
 	}
 	s.transition(4)
 	s.ctx = nil
+	s.client = nil
 	s.invite = ""
+	s.listing = nil
+	s.rooms = nil
+	s.key = ""
+	s.reclaim = ""
+	s.proof = ""
 	s.peers = nil
 	s.events = nil
 }
@@ -93,7 +104,9 @@ func (s *session) open(ctx context.Context, c transport.Config) {
 	}
 	defer cl.Close()
 	s.transition(2)
+	s.client = cl
 	s.invite = cl.Invite
+	s.key = cl.Successor
 	s.event("1", 0, "", "", 0)
 	s.Unlock()
 	for {
@@ -220,7 +233,7 @@ func fields(b []byte, cap C.uint32_t, n int) []string {
 
 //export krvn_v1
 func krvn_v1(r *C.krvn_request) C.int32_t {
-	if r == nil || r.op < C.KRVN_NEW || r.op > C.KRVN_LEAVE || r.length > r.capacity || r.capacity > 1<<20 || (r.capacity > 0 && r.buffer == nil) {
+	if r == nil || r.op < C.KRVN_NEW || r.op > C.KRVN_UPDATE || r.length > r.capacity || r.capacity > 1<<20 || (r.capacity > 0 && r.buffer == nil) {
 		return -2
 	}
 	op, id := int(r.op), uint32(r.peer)
@@ -277,9 +290,86 @@ func krvn_v1(r *C.krvn_request) C.int32_t {
 			flag = "1"
 		}
 		return out(a.Broker, a.Pin, a.App, a.Code, flag)
-	case C.KRVN_CREATE, C.KRVN_JOIN:
+	case C.KRVN_META:
+		v := fields(src, r.capacity, 7)
+		if v == nil || s.phase != 0 {
+			return -2
+		}
+		game, eg := strconv.Atoi(v[2])
+		rating, er := strconv.Atoi(v[3])
+		d := &transport.Listing{Title: v[0], Region: v[1], Game: game, Rating: rating, Listed: v[4] == "1", Spectate: v[5] == "1", Pin: v[6]}
+		if eg != nil || er != nil || !d.Valid() {
+			return -2
+		}
+		s.listing = d
+		return out("1")
+	case C.KRVN_UPDATE:
+		v := fields(src, r.capacity, 1)
+		if v == nil || s.client == nil || !s.client.Update(int(id), v[0] == "1") {
+			return -2
+		}
+		return out("1")
+	case C.KRVN_RECLAIM:
+		v := fields(src, r.capacity, 2)
+		if v == nil || s.phase != 0 || s.listing == nil {
+			return -2
+		}
+		s.reclaim, s.proof = v[0], v[1]
+		return out("1")
+	case C.KRVN_SUCCESSOR:
+		return out(s.key)
+	case C.KRVN_BROWSE:
+		v := fields(src, r.capacity, 6)
+		if v == nil || s.phase != 0 {
+			return -2
+		}
+		rating, er := strconv.Atoi(v[4])
+		game, eg := strconv.Atoi(v[5])
+		if eg != nil || er != nil {
+			return -2
+		}
+		if s.cancel != nil {
+			s.cancel()
+		}
+		s.events = nil
+		s.rooms = nil
+		s.ctx, s.cancel = context.WithCancel(context.Background())
+		go func(ctx context.Context) {
+			rows, e := transport.Browse(ctx, transport.Config{Broker: v[0], App: v[1], CA: v[3]}, rating, game)
+			s.Lock()
+			defer s.Unlock()
+			if s.ctx != ctx {
+				return
+			}
+			if e != nil {
+				s.event("4", 0, "", "directory", 0)
+				return
+			}
+			s.rooms = rows
+			s.event("6", 0, "", "", 0)
+		}(s.ctx)
+		return out("1")
+	case C.KRVN_ROOM:
+		if int(id) >= len(s.rooms) {
+			return 0
+		}
+		d := s.rooms[id]
+		flag := func(b bool) string {
+			if b {
+				return "1"
+			}
+			return "0"
+		}
+		return out(d.Code, d.Title, d.Region, strconv.Itoa(d.Game), strconv.Itoa(d.Rating), strconv.Itoa(d.Players), strconv.Itoa(d.Limit), flag(d.Locked), flag(d.RelayOnly), flag(d.Spectate), flag(d.SpectatorOnly))
+	case C.KRVN_CREATE, C.KRVN_SHORT, C.KRVN_JOIN:
 		var cfg transport.Config
-		if op == C.KRVN_CREATE {
+		if op == C.KRVN_SHORT {
+			v := fields(src, r.capacity, 8)
+			if v == nil {
+				return -2
+			}
+			cfg = transport.Config{Broker: v[0], App: v[1], Pin: v[2], Short: strings.ToUpper(strings.TrimSpace(v[3])), RelayOnly: v[4] != "0", Password: v[5], CA: v[6], Mode: v[7]}
+		} else if op == C.KRVN_CREATE {
 			v := fields(src, r.capacity, 8)
 			if v == nil {
 				return -2
@@ -288,7 +378,10 @@ func krvn_v1(r *C.krvn_request) C.int32_t {
 			if e != nil || limit < 2 || limit > 32 {
 				return -2
 			}
-			cfg = transport.Config{Broker: v[0], App: v[1], Pin: v[2], RelayOnly: v[3] == "1", Password: v[4], CA: v[5], Mode: v[6], Limit: limit}
+			cfg = transport.Config{Broker: v[0], App: v[1], Pin: v[2], RelayOnly: v[3] == "1", Password: v[4], CA: v[5], Mode: v[6], Limit: limit, Directory: s.listing, Reclaim: s.reclaim, Successor: s.proof}
+			s.listing = nil
+			s.reclaim = ""
+			s.proof = ""
 		} else {
 			v := fields(src, r.capacity, 5)
 			if v == nil {
@@ -302,6 +395,9 @@ func krvn_v1(r *C.krvn_request) C.int32_t {
 		}
 		if !s.transition(1) {
 			return -4
+		}
+		if s.cancel != nil {
+			s.cancel()
 		}
 		s.events = nil
 		s.peers = map[uint32]*peer{}

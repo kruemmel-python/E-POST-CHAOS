@@ -13,6 +13,7 @@ struct Status {
 int serial=0,localTip=0,localVote=0;
 bool priorAudience=false;
 Uint64 updateAt=0;
+#include "netzfirma210.hpp"
 bool allowed(){return !inRoom()||(host()&&running);}
 void forget(int id){if(audience(id))seats[id]={};}
 int choice(){
@@ -39,15 +40,17 @@ void stop(){
         channel=RoomVoice;voice::stop();
         if(viewer&&state==Guest)server.write(string("T")+char(RoomVoice));
     }
-    running=false;stats={};localTip=localVote=0;
+    running=false;show=0;stats={};localTip=localVote=0;
     std::fill_n(seats,endpointCount,Ballot{});
 }
-void open(){
+void open(int kind=0){
     if(!host()||scene!=Lobby||large||gross::active()||running||people()!=observerCount()||hostDriver){
         info("TV   /   "+language::translate("Zuschauen")+"   •   Z");return;
     }
     panel=false;priorAudience=audienceEnabled;audienceEnabled=true;
+    show=kind;cycle=1;match=0;champion=-1;localVote=localTip=0;
     running=true;next(0);
+    if(show==2){seedShift();deadline=SDL_GetTicks()+15000;return;}
     hub::broadcast::marathon::host();
     if(scene==Lobby){stop();panel=true;}
 }
@@ -77,19 +80,40 @@ string packet(){
     Writer w;w.byte('t');w.number(stats.epoch);w.byte(stats.base);w.byte(stats.betting);
     for(int n:stats.votes)w.byte(n);
     for(int n:stats.tips)w.byte(n);
-    w.word(stats.cheers);return w.data;
+    w.word(stats.cheers);
+    if(show==1){w.byte(1);w.number(cycle);w.byte(match);w.byte(champion+1);}
+    if(show==2){w.byte(2);shift.write(w);}
+    return w.data;
 }
 bool receive(const string& body){
     if(body=="t"){stop();return true;}
     Reader r{body};Status value{};
     if(r.byte()!='t')return false;
     value.epoch=r.number();value.base=r.byte(arenaCount-1);value.betting=r.byte(1);
-    for(auto& v:value.votes)v=r.byte(24);
+    for(auto& v:value.votes)v=r.byte(25);
     for(auto& v:value.tips)v=r.byte(24);
     value.cheers=r.word();
-    if(!r.done()||value.epoch<=0||value.votes[0]+value.votes[1]+value.votes[2]>24||value.tips[0]+value.tips[1]>24)return false;
+    int kind=0,edition=1,index=0,champ=-1;
+    Shift incoming;
+    if(r.off<body.size()){
+        kind=r.byte(2,1);
+        if(kind==1){edition=r.number();index=r.byte(180);champ=r.byte(100)-1;if(edition<1)return false;}
+        if(kind==2){incoming.read(r);if(!incoming.valid())return false;}
+    }
+    if(!r.done()||value.epoch<=0||value.votes[0]+value.votes[1]+value.votes[2]>25||value.tips[0]+value.tips[1]>24)return false;
     if(stats.epoch!=value.epoch)localTip=localVote=0;
+    show=kind;cycle=edition;match=index;champion=champ;
+    if(show==2)shift=incoming;
     running=true;stats=value;return true;
+}
+void shiftTick(){
+    if(!running||show!=2||!host())return;
+    Uint64 now=SDL_GetTicks();
+    if(now>=deadline){
+        shift.apply(choice());deadline=now+15000;localVote=0;next(0);
+    }
+    shift.remaining=int((deadline-now+999)/1000);
+    if(!people())for(int i=0;i<3;i++)stats.votes[i]=seats[0].arena==i+1;
 }
 void sync(){
     if(!running||!host())return;
@@ -107,6 +131,18 @@ bool key(SDL_Keycode k){
         if(viewer)server.write(string("T")+char(channel));
         return true;
     }
+    if(show==2){
+        if(k==SDLK_ESCAPE){
+            if(host())stop();
+            panel=true;return true;
+        }
+        if(k>=SDLK_7&&k<=SDLK_9){
+            localVote=int(k-SDLK_7)+1;
+            if(host())seats[0].arena=localVote;
+            else{Writer w;w.byte('t');w.number(stats.epoch);w.byte(localVote);server.write(w.data);}
+        }
+        return true;
+    }
     if(!viewer)return false;
     int action=k>=SDLK_7&&k<=SDLK_9?int(k-SDLK_7)+1:k==SDLK_1?4:k==SDLK_2?5:k==SDLK_J?6:0;
     if(!action)return false;
@@ -116,6 +152,12 @@ bool key(SDL_Keycode k){
 }
 void draw(){
     if(!running||panel)return;
+    if(show==2){drawShift();return;}
+    if(show==1){
+        box(390,94,760,32,ink,205);
+        label(language::translate("Dauer-WM")+"  "+to_string(cycle)+"    /    "+to_string(match+1)+" / 181"+
+            (champion>=0?"    •    "+language::translate("Sieg")+"   "+roles[champion].name:""),770,110,18,gold,1,0,742,false);
+    }
     if(viewer){
         box(80,94,300,32,ink,205);
         label("TV   /   "+language::translate(scene==Replay?"Wiederholung":"KI-Marathon"),230,110,17,gold,1,0,285,false);

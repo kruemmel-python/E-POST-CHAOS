@@ -240,7 +240,7 @@ void draw(){
     box(981,628,259,31,0x176354);
     label(language::english?"N / LB   Wednesday":"N / LB   Mittwoch",1110,643,18,milk,1);
     label(language::english?"F1 / RS   Game hub and search":"F1 / RS   Spielzentrale & Suche",793,643,18,gold,1,0,350);
-    label("E-POST   /   2.0.0",1167,690,18,mint,1);
+    label("E-POST   /   2.1.0",1167,690,18,mint,1);
     if(device){
         box(0,0,1280,720,ink,205);
         bool en=language::english;

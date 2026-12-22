@@ -37,6 +37,8 @@ type socket interface {
 }
 type Conn struct {
 	closing, finAck bool
+	refresh         time.Time
+	newestReady     uint64
 	finishTime      time.Time
 	sync.Mutex
 	socket                                   socket
@@ -56,11 +58,15 @@ type Conn struct {
 	early                                    bool
 }
 
-func (c *Conn) Stats() Stats         { c.Lock(); defer c.Unlock(); return c.stats }
-func (c *Conn) Path() string         { return c.stats.Path }
-func (c *Conn) LocalAddr() net.Addr  { return c.socket.LocalAddr() }
-func (c *Conn) RemoteAddr() net.Addr { return net.UDPAddrFromAddrPort(c.remote) }
-func (c *Conn) signal()              { close(c.changed); c.changed = make(chan struct{}) }
+func (c *Conn) Stats() Stats        { c.Lock(); defer c.Unlock(); return c.stats }
+func (c *Conn) Path() string        { return c.stats.Path }
+func (c *Conn) LocalAddr() net.Addr { return c.socket.LocalAddr() }
+func (c *Conn) RemoteAddr() net.Addr {
+	c.Lock()
+	defer c.Unlock()
+	return net.UDPAddrFromAddrPort(c.remote)
+}
+func (c *Conn) signal() { close(c.changed); c.changed = make(chan struct{}) }
 func (c *Conn) kick() {
 	select {
 	case c.wake <- struct{}{}:
@@ -354,11 +360,34 @@ func (c *Conn) reader() {
 			c.Unlock()
 			return
 		}
-		if a != c.remote || n > maxPacket {
+		if n < overhead || n > maxPacket {
 			continue
 		}
 		c.Lock()
-		c.handle(c.rx.unpack(buf[:n]))
+		if a == c.broker {
+			t, b := c.down.unpack(buf[:n])
+			switch t {
+			case challenge:
+				if len(b) == 32 {
+					c.socket.WriteToUDPAddrPort(c.up.pack(proof, b), c.broker)
+				}
+			case ready:
+				if c.stats.Path == "direct" && c.down.rx[ready].top > c.newestReady && be.Uint64(buf[17:25]) == c.down.rx[ready].top {
+					c.newestReady = c.down.rx[ready].top
+					var candidate netip.AddrPort
+					if candidate.UnmarshalBinary(b) == nil && candidate.IsValid() && candidate.Port() != 0 && !candidate.Addr().IsMulticast() && !candidate.Addr().IsUnspecified() && candidate.Addr().BitLen() == c.broker.Addr().BitLen() {
+						c.remote = candidate
+						c.emit(ping, make([]byte, 8))
+					}
+				}
+			default:
+				if c.remote == c.broker {
+					c.handle(t, b)
+				}
+			}
+		} else if a == c.remote {
+			c.handle(c.rx.unpack(buf[:n]))
+		}
 		c.Unlock()
 	}
 }
@@ -384,6 +413,14 @@ func (c *Conn) flush(now time.Time) {
 	if now.Sub(c.lastRx) > 40*time.Second || len(c.send) > 0 && now.Sub(c.lastAck) > 20*time.Second {
 		c.stop(os.ErrDeadlineExceeded)
 		return
+	}
+	// Revalidate the external mapping on silence or unacknowledged writes.
+	if (now.Sub(c.lastRx) > 5*time.Second || len(c.send) > 0 && now.Sub(c.lastAck) > time.Second) && now.After(c.refresh) {
+		c.refresh = now.Add(time.Second)
+		c.socket.WriteToUDPAddrPort(c.up.pack(hello, make([]byte, maxBody)), c.broker)
+		if c.remote == c.broker {
+			c.emit(ping, make([]byte, 8))
+		}
 	}
 	if now.Sub(c.last) > 15*time.Second {
 		c.emit(ping, make([]byte, 8))
@@ -484,6 +521,7 @@ func connect(ctx context.Context, address string, key [32]byte, host bool, mode 
 	known := false
 	choose := func(isDirect bool, rtt time.Duration) (*Conn, error) {
 		c.stats.Decision = time.Since(start)
+		c.newestReady = c.down.rx[ready].top
 		if isDirect {
 			c.stats.Path = "direct"
 			c.remote = direct

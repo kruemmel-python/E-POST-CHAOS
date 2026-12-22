@@ -113,6 +113,8 @@ type frame struct {
 	Peer                  uint32
 	Session               string
 	Expiry                int64
+	Directory             *Listing `json:",omitempty"`
+	Successor             string   `json:",omitempty"`
 }
 
 func writeFrame(w io.Writer, f frame) error {

@@ -89,7 +89,7 @@ void officeKey(SDL_Keycode k){
     if(k==SDLK_TAB||k==SDLK_LEFT||k==SDLK_RIGHT){member=(member+(k==SDLK_LEFT?3:1))%4;confirmList=false;return;}
     if(k!=SDLK_U)confirmList=false;
     message.clear();
-    if(internet::active&&(k==SDLK_Y||k==SDLK_P||k==SDLK_U)){message="Privater Internetraum";return;}
+    if(internet::active&&((k==SDLK_Y&&!internet::v2)||k==SDLK_P||k==SDLK_U)){message="Privater Internetraum";return;}
     if(k==SDLK_N){
         auto name=clipboard();
         if(!publicName(name)){message="Kurzen Namen kopieren, höchstens 24 UTF-8-Bytes.";return;}
@@ -131,7 +131,7 @@ void officeKey(SDL_Keycode k){
         standby=!standby;standbyPin=pin;
         if(!standby)transport::changeRoom(0);
         if(!server.write("Y"+standbyPin)){lostLink();return;}
-        message=standby?"Ersatzhost bereit. Deine IP wird im Raum geteilt.":"Reserve aufgehoben";return;
+        message=standby?(internet::v2?"Bereit":"Ersatzhost bereit. Deine IP wird im Raum geteilt."):"Reserve aufgehoben";return;
     }
     if(viewer&&(k==SDLK_S||k==SDLK_MINUS||k==SDLK_PLUS||k==SDLK_EQUALS)){
         auto& ch=voice::players[server.id==4?5:4];
@@ -157,7 +157,7 @@ void officeKey(SDL_Keycode k){
     if(k==SDLK_Y){
         successorEnabled=!successorEnabled;successorCode.clear();nextHost=-1;
         if(!successorEnabled)for(auto& x:peers)x.backupPin.clear();
-        message=successorEnabled?"Ersatzhost muss mit Y zustimmen. Nur für direkte Verbindungen.":"Hostwechsel aus";return;
+        message=successorEnabled?(internet::v2?"KRVN   /   Y":"Ersatzhost muss mit Y zustimmen. Nur für direkte Verbindungen."):"Hostwechsel aus";return;
     }
     if(k==SDLK_A){audienceEnabled=!audienceEnabled;return;}
     if(k==SDLK_X){afkEnabled=!afkEnabled;return;}
@@ -178,7 +178,7 @@ void drawOffice(){
     int me=myVoiceId();
     auto& card=badge[member];
     const string names[]={"N   Profilname","P   Passwort","R   Vermittlung","U   Öffentlich listen","G   Gruppe","T   Festes Team","C   Sprachkanal","A   Tribünenchat","Y   Hostwechsel","X   AFK-Hilfe","F   Firmenfunk","B   Online-Pokal"};
-    string swap=host()?on(successorEnabled):standby?"Bereit":successorEnabled?"IP freigeben":"Aus";
+    string swap=host()?on(successorEnabled):standby?"Bereit":successorEnabled?(internet::v2?"KRVN":"IP freigeben"):"Aus";
     const string values[]={alias,on(state==Guest?passwordProtected:!phrase.empty()),registry.empty()?"Lokal":registry,on(publishOutside),
         card.group?to_string(card.group):"Keine",assignedSquad[member]<0?"Auto":assignedSquad[member]?"B":"A",viewer&&!audienceOn()?"Stumm":routes[channel],on(audienceEnabled),swap,on(afkEnabled),"Ansage "+to_string(bulletin+1),opt.rule==Cup?"Aktiv":"Wählen"};
     for(int i=0;i<12;i++){

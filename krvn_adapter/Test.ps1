@@ -6,11 +6,17 @@ param(
  [switch]$Cancel,
  [switch]$Stress,
  [switch]$TV,
+ [switch]$Public,
+ [ValidateRange(0,2)][int]$Show=0,
  [switch]$Mixed
 )
 $ErrorActionPreference='Stop'
 $folder=(New-Item -ItemType Directory -Force "$Work/run-$([guid]::NewGuid().ToString('N'))").FullName
 $env:TMP=$env:TEMP=$env:APPDATA=$env:LOCALAPPDATA=$folder
+if($Public -and $Cancel){throw "Cancel uses private invitations"}
+if($Show){$TV=$true}
+$env:EPOST_KRVN_PUBLIC=if($Public){'1'}else{'0'}
+$env:EPOST_KRVN_SHOW="$Show"
 $env:EPOST_KRVN_TV=if($TV){'1'}else{'0'}
 $env:EPOST_KRVN_CANCEL=if($Cancel){'1'}else{'0'}
 $env:EPOST_KRVN_STRESS=if($Stress){'1'}else{'0'}
@@ -52,8 +58,13 @@ try{
     $report=Get-Content "$folder/Netz-KRHost.txt" -Raw
     if($Mixed -and ($report -notmatch 'path direct' -or $report -notmatch 'path relay')){throw 'missing direct/relay'}
     if(!$Mixed -and ([regex]::Matches($report,'path tcp')).Count -ne 3){throw 'missing tcp'}
-    $name=if($TV){'TV200'}elseif($Stress){'G03'}elseif($Cancel){'G02'}else{'G01'}
-    @{test=$name;mixed=[bool]$Mixed;seconds=$clock.Elapsed.TotalSeconds;state=$states[0];status='PASS'}|ConvertTo-Json|Set-Content "$folder/result.json"
+    if($Public){
+        foreach($guest in 'KRA','KRB','KRViewer'){
+            if(!(Select-String -Path "$folder/Netz-$guest.txt" -Pattern '^LISTED JOIN')){throw "Room discovery failed for $guest"}
+        }
+    }
+    $name=if($Show -eq 1){'WM210'}elseif($Show -eq 2){'Firma210'}elseif($TV){'TV200'}elseif($Stress){'G03'}elseif($Cancel){'G02'}else{'G01'}
+    @{test=$name;public=[bool]$Public;mixed=[bool]$Mixed;seconds=$clock.Elapsed.TotalSeconds;state=$states[0];status='PASS'}|ConvertTo-Json|Set-Content "$folder/result.json"
     Get-Content "$folder/result.json"
 }finally{
     foreach($proc in @($players.Values)+@($server)){if($proc -and !$proc.HasExited){$proc.Kill();$proc.WaitForExit()}}

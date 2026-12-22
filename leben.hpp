@@ -122,6 +122,7 @@ void run(Path folder,Path library){
 void close(){
     endTrial();
     talent::organism=nullptr;
+    talent::standIn=nullptr;
     if(service.joinable()){
         {std::lock_guard lock(guard);ending=true;}
         changed.notify_one();service.join();
@@ -134,6 +135,15 @@ void open(const Path& profile){
     auto base=SDL_GetBasePath();
     if(profile.empty()||!base)return;
     service=std::jthread(run,profile/"TATARUS-150",Path(reinterpret_cast<const char8_t*>(base))/"EPostTatarus.dll");
+    talent::standIn=[](int role)->talent::Appraisal{
+        if(!online::host()||!online::internet::v2||competitive||trialMode||testBench||
+           role<0||role>=capacity||view.state<0||!view.values[role].steps)return {};
+        const auto& m=view.values[role];
+        // As in LivingArena, fresh organisms without a social history still
+        // bring their own current threat, safety and forecast to the seat.
+        return {float(std::clamp(m.caution+.16*m.threat+.12*(1-m.forecast),0.,1.)),
+                float(std::clamp(m.initiative+.19*m.forecast+.11*m.safety,0.,1.))};
+    };
     talent::organism=[](int role)->talent::Appraisal{
         if(competitive||(rule==Story&&::run.shift.sixth)||role<0||role>=capacity||view.state<0||online::inRoom()||testBench||scene!=Round)return {};
         auto& m=view.values[role];

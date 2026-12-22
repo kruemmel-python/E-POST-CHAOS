@@ -1,4 +1,11 @@
 #pragma once
+namespace online::tv {
+void seedShift(){
+    const auto& d=hub::firm::data;
+    shift={};shift.budget=clamp(d.budget,0,100000000);shift.staff=clamp(d.staff,1,100);
+    shift.morale=clamp(d.morale,0,100);shift.stock=clamp(d.stock,0,100);shift.machines=clamp(d.machines,1,100);
+}
+}
 namespace hub::broadcast::marathon {
 namespace fs=std::filesystem;
 enum Series {Short,Full,All,Sport,Storyline,League,World,City,Personal,SeriesCount};
@@ -320,6 +327,7 @@ void launch(){
     }
     if(left==right)left=(left+1)%100;
     if(net){
+        if(series==World)online::tv::match=id;
         venue=(venue+max(0,online::tv::choice()-1))%arenaCount;
         online::tv::next((st.pos+1)%arenaCount);
     }
@@ -388,6 +396,11 @@ void endEntry(int reason){
         st.skip-=reason==1;st.fault-=reason==2;status="Noch einmal?";endHost();return;
     }
     ++st.pos;
+    if(net&&series==World&&st.pos==total()&&st.champ>=0){
+        online::tv::champion=st.champ;
+        auto& cycle=online::tv::cycle;cycle=cycle==99999999?1:cycle+1;
+        st={};launch();return;
+    }
     if(st.pos==total()&&st.champ>=0&&!saveFile.empty()){
         remember();tableOpen=true;
     }
@@ -395,6 +408,7 @@ void endEntry(int reason){
     launch();
 }
 void advance(){
+    online::tv::shiftTick();
     if(!on||paused)return;
     if(net&&!online::tv::allowed()){cleanup();endHost();return;}
     ++ticks;auto [kind,id,sub]=entry;
@@ -437,9 +451,16 @@ void advance(){
     }
     if(ticks>max(60*300,limit+60*90)&&doneAt<0)endEntry(2);
 }
+bool resumeCup=false;
 void host(){
     if(on||!online::tv::allowed())return;
-    series=Full;st={};jobs=program(Full,st);jobs.resize(RuleCount);net=true;launch();
+    if(resumeCup&&online::tv::show==1&&series==World&&st.pos<181){
+        resumeCup=false;net=true;launch();return;
+    }
+    resumeCup=false;
+    series=online::tv::show==1?World:Full;st={};jobs=program(series,st);
+    if(series==Full)jobs.resize(RuleCount);
+    net=true;launch();
 }
 bool key(SDL_Keycode k){
     const bool back=k==SDLK_ESCAPE||k==SDLK_BACKSPACE;

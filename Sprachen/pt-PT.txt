@@ -1683,6 +1683,7 @@ d0e8f80f9fd1a67d: 11   /   CARTÃO DE CARIMBOS
 4f31bdb34891a995: 11 Lutadores
 1406b6e4486fdb58: 12   /   VERSÃO 1.8.0
 6aca35c858ec5059: 12   /   VERSÃO 2.0.0
+622e92c854104b12: 12   /   VERSÃO 2.1.0
 15c31b8a434d1e9c: 12   /   CENTRAL
 94eba1e982bfc4fe: 12   A Mão Invisível   •   29   Célula A1   •   36   Exceção desconhecida
 36fe6199799fab0a: 12 / 12    •    Klaus contra Torsten    /    Uma vida por figura
@@ -1825,6 +1826,7 @@ f11fbc45c8fc4926: 2Escolher com Tab E então você verá os outros personagens n
 7cb8da5a0e449813: 2.X escreve MeinStudio.epmod Na pasta Mods do seu perfil, copie suas próprias variantes sob um nome diferente.
 938652756c89a4b1: 2Mudar números com menos e mais.\nAcção desligada. F1 Abre a ajuda.
 92b708c402c6c8a5: 2.0.0
+8a1b65c3fdeac35e: 2.1.0
 6d2e31c824a8ca04: 2.500 Conquistas
 44ad868f0c9c8d16: 2.500 € até ao limite da conta
 1c85477322a06621: 20   /   NOVAS MODELOS DOS JOGOS
@@ -2804,6 +2806,7 @@ fb3cf93f35107bca: Salta perto da bola.
 bc5044eb4ceef3c2: Distância de estimativa
 a0cd6aca23f6be72: Distância de encontro
 222275e99c4c908f: Verificar a distância ou a borda
+2c4077ca6adace09: Votar
 953eaaf3dedb1b1a: Votação
 fb54351b1751bdd6: Secção das Votações
 11274cd1a3bf14ec: crash.log
@@ -2893,6 +2896,7 @@ bc4a5800b9863bd7: Copiar endereço
 e82e5e1ae398c983: Verificar o endereço e usar
 c4314f34eacc46a9: Verificar o endereço e usar Enter Confirmação
 954158dff19b4767: Armazenamento de endereços
+1d31855a71ffd1a6: Endereço e porta
 ce3b5ce03868012f: Mudar endereço
 558bd35af9026413: Endereço de tomada
 35d8b94715f9376d: Endereços para escolher o endereço da rede comum ou VPN.
@@ -2959,6 +2963,7 @@ a34f10eaeef5817c: Activado
 50bf0866d85a0fcc: Activar oito interruptores.
 1dc9fed23f514880: Activar os interruptores e expor o sabotador!
 391d6dacac43b0aa: Atividade potencial sobre
+f602e3f149e6a6ce: Atualizar
 4acf65b16baf94fb: Alarme de Pilar Vermelho
 b899312003a184fe: Alarme no campo direito
 351410c2e3c5aee1: Alarme no campo direito • 1
@@ -3020,6 +3025,7 @@ a8db18e559cff175: A embalar todas as placas de identificação
 baf9245cedea2e0a: Todos os modos
 edea69a0d3dc9633: Todas as plataformas laterais estão caindo.
 e65d60941672d168: Todos os pares
+685491a44564914b: Todas as salas
 5aa485bbb8b6a45f: Todos os modos
 36fd4a1632ffc63d: Todos os esportes
 08d3c5d04421464a: Corrigiste todas as perturbações, o Torsten pode ir para casa.
@@ -3045,6 +3051,7 @@ f016fcf95930996f: Todos ficam
 eac8afefa7156cbf: Todos precisam de uma versão
 18a859f396b6dd78: Todos precisam de uma versão 1.8.0Lugar vago P2 no plano de turno em "Off" ou "Computer".
 8e338c3a22a36a45: Todos precisam de uma versão 2.0.0Lugar vago P2 no plano de turno em "Off" ou "Computer".
+38aea061a46daf6a: Todos precisam de uma versão 2.1.0Lugar vago P2 no plano de turno em "Off" ou "Computer".
 440e8e278afaa2bb: Todos os três parceiros, no máximo dois arquivos
 eef2b97ea050fbcb: Todos os três parceiros, pelo menos três arquivos
 4de6dea99d7889ea: Todos recebidos
@@ -3073,6 +3080,7 @@ feaac942ed558988: Todos conhecem os seus doppelgängers e partilham cada mudanç
 51d54f4fd5bd8ddb: Todos usam versão
 dfd2dc6cf0d07b59: Todos usam versão 1.8.0A máquina precisa de um endereço IPv4 acessível\ne porto TCP 47931A conexão está diretamente conectada ao TLS 1.3 Utilização protegida\numa rede local de confiança ou para jogos através da Internet\nNão existe servidor central, nem contas\nE não é uma libertação automática de routers, e o código é para esta sala.
 94b038dce9ffc2b6: Todos usam versão 2.0.0A máquina precisa de um endereço IPv4 acessível\ne porto TCP 47931A conexão está diretamente conectada ao TLS 1.3 Utilização protegida\numa rede local de confiança ou para jogos através da Internet\nNão existe servidor central, nem contas\nE não é uma libertação automática de routers, e o código é para esta sala.
+a0a3c984838e1a9b: Todos usam versão 2.1.0A máquina precisa de um endereço IPv4 acessível\ne porto TCP 47931A conexão está diretamente conectada ao TLS 1.3 Utilização protegida\numa rede local de confiança ou para jogos através da Internet\nNão existe servidor central, nem contas\nE não é uma libertação automática de routers, e o código é para esta sala.
 7c2aa4ad7bf4ef67: Colete todas as quatro cartas
 412eff98158bc12d: A cada quatro segundos o golo muda.
 e7b064109dec6f53: Todos os quatro observam a reserva, e os orçamentos são válidos até meia-noite.
@@ -3849,6 +3857,7 @@ f838a397fd751e05: Exemplo com quatro lugares e performances de 9, 9, 6 e 0As med
 7e59ffc034627f03: Exemplos • Golpe carregado\s
 4d7e9079ca0fb1b5: Assistência
 531903707142d047: Adesão
+156e841597dde21e: Entrar como espetador
 58b1b14742399858: Juntando-se a lugares livres de IA permitidos na luta
 502661d7176efcdc: Adesão à galeria. R regula a prontidão, Q e E a votação
 c7cde97d3434e0cc: Carregando
@@ -4122,6 +4131,7 @@ cff52a7a049e599d: Por favor, mantenham-se calmos.
 1f90b85dd93e34d1: Por favor, voltem imediatamente.
 651ba720ed348efb: Por favor, ligue mais tarde.
 3c8c01aae8488f09: Retire primeiro os agrafos.
+bd8142a62b63784c: Aguarda …
 b82156f16cd101c3: Por favor, ativem mais lugares!
 3c58899b727eeddd: Por favor, aplique a borda da sua secretária.
 e69958bea33ad1b2: Por favor, coloque a chave num lugar livre.
@@ -5237,6 +5247,7 @@ a019200f29a704ad: Engajamento de dados • 3
 a019190f29a6f8c8: Engajamento de dados • 4
 a0191a0f29a6fa7b: Engajamento de dados • 5
 50836db92ccc3f2c: Data
+e65e629f6ff7f859: Mundial contínuo
 963d5cffa825e580: Ordem permanente
 fb41b886e2698e40: Iniciar operação contínua
 f37aef8ac71dc9d4: Turno sem fim
@@ -5969,6 +5980,7 @@ fbb462f4a9a7ccdb: A produção está a aumentar 7Destino expresso   Curva da ven
 441ca66dabfde9a4: O relógio de pulso anuncia.
 9c296a5e0c3d9f37: As penas das secretárias
 c210b9762ad0f4e3: Bloquear a rampa
+6402536e5ab1e752: A pesquisa usa o nível do teu perfil.
 3d9bb31217fa7f2c: A rebelião ganha a semana de quatro dias. Segunda-feira faz uma contradição.
 a72aab87c8499d89: A conta, por favor.
 1f6a56c8c3680e3a: A equipe editorial relata sobre a operação em curso.
@@ -6729,6 +6741,7 @@ fda1a9745b47fac5: E-POST CHAOS
 f24fbbb4d3b028ea: E-POST CHAOS / Servidor de jogos
 fdcc2d0b9bab6593: E-POST CHAOS   /   1.8.0
 2702d5dcc734f4ae: E-POST CHAOS   /   2.0.0
+2ec578dccb590935: E-POST CHAOS   /   2.1.0
 579e8eecc1c7bf9b: E-POST CHAOS   /   Relógio Fora ou Nocaute!
 c8fd2ac87e5d1d34: E-POST CHAOS / Gestão de servidores
 786dfe9ae085d59b: E-POST CHAOS / Conselho de Administração
@@ -6737,8 +6750,10 @@ e9d766295d255a45: E-POST CHAOS TV
 8794ff5d8e34d9ae: E-POST CHAOS TV  /  Acompanhamento de uma reunião
 a6d41f96283b03d2: E-POST CHAOS | Manual do jogo 1.8.0
 f5a104af21d79527: E-POST CHAOS | MANUAL DO JOGO 2.0.0
+ec9841af1c9e87a0: E-POST CHAOS | MANUAL DO JOGO 2.1.0
 b0f1b42692967390: E-POST CHAOS – Pós-trabalho ou escalada!\nWindows x64 · Versão 1.8.0
 ba9d68420e3d8801: E-POST CHAOS – Pós-trabalho ou escalada!\nWindows x64 · Versão 2.0.0
+b20145420960a93a: E-POST CHAOS – Pós-trabalho ou escalada!\nWindows x64 · Versão 2.1.0
 8282438dca9125f9: E-POST VIVE
 4bf3b97219e7ba3a: Liga E-POST
 dc44857ce4af9c88: NOTÍCIAS E-POST
@@ -8193,6 +8208,7 @@ c783f90be051851c: Quase todos se foram.
 fc851471066c7fca: Fadiga\s\s\s
 130d5c4b67f2061a: Favoritos
 51ba0e21a040948e: Favoritos\s
+c53fecc28b912106: Favorito removido
 adbdf7afdd5c1bc5: Favoritos armazenados
 20a4e5234e835ff9: Favoritos
 4c9c3211b24b3d50: Favoritos salvos. Primeiro, remova um item.
@@ -8786,6 +8802,7 @@ fb19c2604b8df241: Isenção · Acessos
 25e9324313961141: Amigo
 01518bfa47ff202c: Amigos
 35836c657d866e02: Amigos e rivais
+8f1eff220989f81b: Seguir amigos
 f46806ba1ae29f1e: Amizade
 978464661758a212: Sexta-feira
 9c5000a9ec4074d8: Sexta-feira 15:59
@@ -9404,6 +9421,7 @@ caa97786f799f05d: Antidoto   ROAS · PRIMAVERA
 fb8015022bc5a6da: Antidoto   CÉLULAS · NORMAS
 aab506d978b6d972: Frequência de item, eventos, gravidade e música.
 4c877957f899155d: Colectores de artigos
+c2b11995aceda20c: Outro jogador
 17e36bd033bdcd52: Objetos
 125bab18292e19be: Carregar os itens mais rápido
 a1224adde07b3640: Tráfego em curso
@@ -9454,6 +9472,7 @@ c18834315f7b52bd: Documento secreto
 f846389bdd8c4c03: Piso secreto 11
 3fd533b8b481be80: Cláusula secreta
 41d4c6159f801b50: Tentativas secretas
+e650519c6c795f06: Sala secreta
 3a89082e3eec7f19: Finales secretas da KR-IDE
 986717a48b93a36d: Nível de confidencialidade
 5884973fabc5376a: Laboratório secreto
@@ -9503,6 +9522,7 @@ f50fd894d8d18775: Juntos na rede
 4c1c6a30788dd4d7: Juntos, seis pessoas são resgatadas.
 6159e4dde1635c3f: Juntos, seis pessoas são resgatadas.  /  Pega à esquerda, larga à direita
 7bfd858812481f98: Assinatura conjunta
+7f2261826622363d: Empresa partilhada
 0beb6c1da18a283f: Gestão conjunta
 2232570d68c4bc4f: A gestão conjunta requer informação on-line/board.py. está disponível em
 9767bd8e3d663da2: A gestão conjunta requer informação on-line/board.py. está disponível em\ndocs/Board160.md.
@@ -10679,12 +10699,15 @@ ee0107796006471b: CONTOSPERPENSOS
 35ccb873b966083f: GRUPO   /   611
 18b8b0e4dcac84ed: GRUPO 1.8.0
 976790f4cac03f2c: GRUPO 2.0.0
+a00333f4cf9c4473: GRUPO 2.1.0
 7e1e521df2bbacf3: DURAÇÃO EM CAUSA
 1f14f9d7b52595f7: CENTRO DO CENTRO
 9b2bf3955f0601d1: CENTRO DO CENTRO   /   1.8.0
 439dd29bbf4ca550: CENTRO DO CENTRO   /   2.0.0
+4ca6159bc484d957: CENTRO DO CENTRO   /   2.1.0
 1bfbd077bdac46b3: CENTRO DO CENTRO 1.8.0\nNa gestão da empresa ou no modo observador, B abre a sede corporativa.\nAs novas áreas estão fora do lado 611Mais em docs/ Group160.md.
 7bfd799f8943191c: CENTRO DO CENTRO 2.0.0\nNa gestão da empresa ou no modo observador, B abre a sede corporativa.\nAs novas áreas estão fora do lado 611Mais em docs/ Group160.md.
+8746619a3d9357ed: CENTRO DO CENTRO 2.1.0\nNa gestão da empresa ou no modo observador, B abre a sede corporativa.\nAs novas áreas estão fora do lado 611Mais em docs/ Group160.md.
 76eb1df505464cf7: CASA DE CONCERTO
 ae1befb61b029e7b: COPTY
 fe0e52d845627a85: COPTY    /    BLOQUEIO
@@ -11028,11 +11051,13 @@ f3804d21f71ead12: Sem respostas   •   Botão de volta corrigido, excluído
 f2d6927988f22669: Sem ligação
 7bf7f44a64807eed: Nenhuma ligação com a máquina.
 a72ec6b292384b3d: Sem forças livres
+94eeccc4c4f3fcda: Sem vagas
 37fbef7c18dd290a: Nenhum .epmod válido na pasta Mods
 e2b9894d4ffe97bf: Nenhum recurso de ditado local do Windows disponível
 ce1722f7cec19b6e: Não há novas fotos de fora
 32b0f03353b29639: Nenhuma versão mais nova
 862ed7d945e29980: Sem aviso aberto.
+ce79db9cd37e8536: Sem salas compatíveis
 a1aa7dfcafc7c5dc: Não é necessário nenhum segundo botão. Partilhar um botão especial e final. A chave é o nível.
 3c26a59b6e0e3a2b: Sem alterações
 e96d332a8bfef163: Chega de horas extras!
@@ -11325,8 +11350,10 @@ bf7ebaa88bc02164: Código curto\s\s
 ea33ef7348f9a9a2: Código curto da área de transferência
 109a0c0ed065f227: O código curto não foi encontrado na área de transferência.
 0eeb733e404d38ce: Código curto duplo. Selecione o endereço diretamente.
+cb4e09a0d95f3295: Colar código
 bae0a03593f7b655: Utilização de códigos curtos
 85400273a4a89f03: Falta o código curto
+6c63bcd203756ca1: Copiar código
 3d6bd44fdc572256: Quebras de interruptor curtas
 ae87ea333d317ef5: Copiar nomes curtos, no máximo
 374c58726bf50c33: Copiar nomes curtos, no máximo 24 UTF...8- Bytes.
@@ -12180,10 +12207,12 @@ efe282e864101878: COM LEITE
 118ee0b84b96a672: QUARTA-FEIRA
 ca7d0fc028267290: QUARTA-FEIRA   /   1.8.0
 d428c3dba3cd8701: QUARTA-FEIRA   /   2.0.0
+cb8ca0db9ef0a83a: QUARTA-FEIRA   /   2.1.0
 4ddb064c10ce4672: QUARTA-FEIRA   /   676  >
 565fc5fab9cd6e11: QUARTA-FEIRA   /   NOVO EM 1.8.0
 0e8c984c7b314cf0: QUARTA-FEIRA   /   VERSÃO 1.8.0
 c624c83a67fac361: QUARTA-FEIRA   /   VERSÃO 2.0.0
+bd89253a631ebe1a: QUARTA-FEIRA   /   VERSÃO 2.1.0
 09167907b5ad4eb5: MO
 a28fda53612a36e4: OBRAS DE MOBIL
 4e3b7f7c466c335a: MOD INSPECTOR
@@ -12263,6 +12292,7 @@ d645883eef83d0f1: Mercado
 5037bd0b5387c23c: Mercado
 1f78af5f1c5ee245: Mercado
 d8f4699d353abbd1: Mercado.
+d69a4ce84b396e8b: Máquinas
 b97df83b244e7a28: Máquinas para desligar
 975352b7ba36bcc0: As máquinas pararam!
 e59fec85035eea93: Revolta das máquinas
@@ -12840,6 +12870,7 @@ a3a84be54ce8e3c5: NOVO EM 1.5.0   /   TERÇA-FEIRA
 990d3d224761ef5f: NOVO EM 1.5.2   /   BÜRO-OLIPÍADE E FIRM-MORAL
 0e18e0f3f02fdd4b: NOVO EM 1.5.3\n1 Leva à ronda local, 2 a campanha e 3 para a cópia de teste da Rita.\nNo loop de segunda-feira conta a soma de ambas as corridas.\nNo derby, significa +1 Acertos e +2 A pontuação inclui\nO passo final de cada seção. Encontrar os novos objetivos mestre\nVocê pode verificar os arquivos de pessoal. Para jogos online, todas as versões são necessárias 1.8.0.
 496af1ea3bc84894: NOVO EM 1.5.3\n1 Leva à ronda local, 2 a campanha e 3 para a cópia de teste da Rita.\nNo loop de segunda-feira conta a soma de ambas as corridas.\nNo derby, significa +1 Acertos e +2 A pontuação inclui\nO passo final de cada seção. Encontrar os novos objetivos mestre\nVocê pode verificar os arquivos de pessoal. Para jogos online, todas as versões são necessárias 2.0.0.
+c79925f27f16c055: NOVO EM 1.5.3\n1 Leva à ronda local, 2 a campanha e 3 para a cópia de teste da Rita.\nNo loop de segunda-feira conta a soma de ambas as corridas.\nNo derby, significa +1 Acertos e +2 A pontuação inclui\nO passo final de cada seção. Encontrar os novos objetivos mestre\nVocê pode verificar os arquivos de pessoal. Para jogos online, todas as versões são necessárias 2.1.0.
 2603e1d1c1c5c44c: NOVAS TÉCNICAS DE AMOSTRA
 da8a008dd1c436d1: NOVAS MODELOS
 75276004f628a633: NOVAS CAMADAS
@@ -12983,6 +13014,7 @@ f2af341620583b0a: Agulha
 ef49aec68fd1dc66: Nome do nome
 cede3cdae96ce163: Inserir nome
 2c52215a1312a35f: Nome apenas ativo para esta sessão.
+3bc268a21795d05d: Nomes não verificados.
 106b0d88edf6868c: Nome. O comando reset descarta o teste anterior.
 e8b744c5b6819ac7: Cor do nome
 6d3f701af9bf7012: Placa de identificação e feitiço
@@ -13033,6 +13065,7 @@ ed4d60e0a59a447a: Salários líquidos
 dc3c074b60db7711: Rede
 e29d030b46d7b0fc: A rede não pôde ser iniciada.
 fbdaa135568c7cf6: Iniciando a rede
+5ed5f5312bd7b141: Diagnóstico de rede
 3741f319c32ac02b: Novo
 42442eec881def2f: Iniciando de novo
 97281db6dde1f80f: Recém- compilada
@@ -13243,6 +13276,7 @@ e5f221101b9d8092: Só à noite, o duelo de turnos e durante a visita principal.
 658d2428902a2b75: Apenas local   •
 a7841bdc907fac47: Apenas local   •\s\s\s
 4cc85e0d9aed0506: Apenas com privilégios de administrador
+5133c761fe4e8592: Ligação direta só com autorização. O outro jogador verá o teu IP.
 70676c340d676bb5: Apenas com um perfil local intacto
 c82f837c731d5098: Apenas oito chaves de segurança para o computador principal.
 f1113f208283c938: Só resta um traço!
@@ -13269,6 +13303,7 @@ c628a0cca655914b: Use os pontos fortes de seu personagem e sobreviva à competi�
 812fdd0ad55f1dbe: Próxima arena
 f0067a679fee2364: Sugerir a próxima arena
 445817dc57400319: Próxima ocorrência
+dfd21cd2955c0e18: Próxima decisão
 230c4e469005af67: Próxima moralidade em
 b2b51a09e5c80ea3: Próxima rodada
 257b90bdb173f32a: Próxima rodada   /
@@ -14316,6 +14351,7 @@ c850941d110d6a71: Privado. Só por convite ou código.
 0074a7330b16db3a: Usar código privado
 9c235191083f2d4b: Copie o código da temporada privada para a área de transferência.
 0b90c6f15d5f1628: Sala online privada
+d439684244c49f77: Código curto privado
 40e9678f305c8ca2: Conta privada
 a9277a4f2d42c0e6: Conta privada\s
 4ef876943addc8ef: Vida privada
@@ -14877,14 +14913,20 @@ c10b36f1ae12bcf2: Entrar na sala
 8d7c0751f1dcb7d0: Verifique o endereço e use- o
 299bf571656266bc: Verifique o endereço e use- o Enter Confirmação.
 d45b83eec66ec0e1: Compartilhe IPv4 e código com seus convidados.
+40c28cc7bee1c533: Sala inacessível
 e745089455566327: Espaço de fechamento
 5ead52ce81c76890: Espaço visível
 45635ef1f7d7ac58: Espaço visível   /   Verificando o código
+e77e03d8f69a22b2: Procurar sala
+8edd4ce74e24e6fc: Publicar sala
+00785ed441c18e93: Escolher sala
 351c3897d4894f99: Espaço, barra de espaço, fala com uma pessoa.
 64faf9fa1be03cc8: Espaço, Equipe e Voto
 b278e27054c52246: A arquibancada tem o seu próprio canal de voz.
 956bc58529d038a3: Digite o código de espaço e com
 3cb0ca64662844f5: Não foi possível gerar o código de espaço.
+5101b06286814913: Carregar salas
+39b7c6cef769ba59: Nome da sala
 b2592a0546aa6fb6: Sai da faixa vermelha, afasta-te assim que o chefe marcar uma posição.
 94fddd66779097b6: Recortes
 9bfc89548d1236b8: Alcance
@@ -15343,6 +15385,7 @@ aeba9b688f49dc38: VOLTAR
 5910094ba3f01fde: VOLTAR
 d990488e7f7d0c79: RÜDIGER RÜCKLÄUFER
 6e16fbabb6809787: Quartos
+cf72b0c6c1cd0480: Salas de amigos
 91a54fc71c81b791: salas,
 15faac21a1a40925: Vozes espaciais em jogo
 f4b9e83cf6b8ab44: Tanques de remoção
@@ -16757,6 +16800,7 @@ fdda151d1502033f: Servidor de jogos
 2eb82b3062ff38b1: Não foi possível gravar o estado do jogo
 a74ed315c187cd8a: Início do jogo na Operação Saindo.
 2607e77b5b50b114: Início do jogo na Operação Saindo. Tab Chegarás ao sexto livro.
+9862ca618356c89a: Nível
 421b29403a6b10ea: Pesquisa de jogos
 e02ca10952c349de: Pesquisa e favoritos
 657f0e0225f99238: Reproduzindo
@@ -18855,6 +18899,8 @@ d3d0e06c22dda69e: Extensão, tambor de cabo, botão de nó
 b0a37e65f9a3c210: Evite ir ao chefe com apenas uma discussão.
 4d6e961122eec79f: Notificação
 f323ee640447ee16: Nota, interrogatório, aviso de recepção
+4c3cc3307c485922: Guardar servidor
+fb5987d3391edbe4: Mudar de servidor
 3124cc2167df08f4: Serviços de mediação
 f7c3f99f636904a2: Mediação por pessoa eleita
 51ce4b2e960ee105: Intermediação não possível
@@ -19168,6 +19214,7 @@ ad9ebdf8190a2aa9: WIND >>>
 be54b32518950f2a: VINDAS
 4f8e424df6492a38: VINDAS   /   VERSÃO 1.8.0
 fa18455f9714d1b9: WINDOWS   /   2.0.0
+f17c225f9237f2f2: WINDOWS   /   2.1.0
 3cae6066c226d007: ATUALIZAR WINDOWS
 4ef240478f46f5e8: Janelas x64
 a3fb1b85f9b206d3: WINDPARK
@@ -19404,6 +19451,7 @@ dfd40db42983ca82: Mundo em mudança
 6742f7931b927bca: Mapa mundial
 4d202aa6bd8d9850: Mercado mundial
 c26975ebb8e83519: Campeonato mundial
+1bab6926540ea616: Classificação mundial
 3eb15759909677d0: E- mail de espaço
 17d21b1fd08ca2d0: Turno espacial
 4c9e8d924c9ab9fb: Excursão mundial
@@ -20268,6 +20316,7 @@ aa65173835577d47: Dois, três ou quatro juntos.
 7c8b812e5843a4cf: Primeira vez em pausa ou tempo
 5e4f7669908e212c: Primeira vez em pausa ou tempo 0 Escolha.
 f61776f4fe223267: Primeiro passe no exame
+265d1ef498afd98b: Copia primeiro o endereço do servidor com a porta.
 8e39364d64d7e551: Primeiro, deixe o host atribuir um grupo.
 855199fc2ce132ef: Escolha primeiro um endereço IPv4
 36519acd436d6a4d: Comprar primeiro na área de carreira
@@ -22050,6 +22099,8 @@ f26bcb1b1f939ac0: ABRE!
 8af49f98ae2ec48b: OILSPUR!
 61b19335753af5b0: Lista pública
 fe982c5d011e478a: Publicidade pública activa
+c6046bdd6abe7d2a: Salas públicas
+b1b81b939f99c7f5: Sala pública
 e49807df6b06edd5: Abertura
 b98fa7fd12ad0f88: Abra terça-feira ou digite ADMIN no menu principal.
 01d045792ad2d1f8: Abra a empresa e escolha o passeio da empresa. C leva através da porta selecionada.

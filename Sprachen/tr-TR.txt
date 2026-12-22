@@ -1683,6 +1683,7 @@ d0e8f80f9fd1a67d: 11   /   DAMGA KARTI
 4f31bdb34891a995: 11 Dövüşçüler
 1406b6e4486fdb58: 12   /   VER 1.8.0
 6aca35c858ec5059: 12   /   VER 2.0.0
+622e92c854104b12: 12   /   VER 2.1.0
 15c31b8a434d1e9c: 12   /   MERKEZ
 94eba1e982bfc4fe: 12   Görünmez El   •   29   Hücre A1   •   36   Bilinmeyen istisna
 36fe6199799fab0a: 12 / 12    •    Klaus Torsten'e karşı    /    Bir yaşam rakam başına
@@ -1825,6 +1826,7 @@ f11fbc45c8fc4926: 2Select with Select with Tab Ve sonra hedefteki diğer karakte
 7cb8da5a0e449813: 2.X yazıyor MeinStudio.epmod Profilinizin Mods klasöründe, kendi varyantlarınızı farklı bir isim altında kopyalayın.
 938652756c89a4b1: 2eksiler ve artılarla sayılar değiştirin.\nEylem dışarı. F1 Yardımı açın.
 92b708c402c6c8a5: 2.0.0
+8a1b65c3fdeac35e: 2.1.0
 6d2e31c824a8ca04: 2.500 Başarımlar
 44ad868f0c9c8d16: 2.500 Hesap limitine kadar €
 1c85477322a06621: 20   /   [FONT OF THE NEW MODIES OF THE OYUNLAR OF THE OYUN
@@ -2804,6 +2806,7 @@ fb3cf93f35107bca: Topa yakın atlayın.
 bc5044eb4ceef3c2: Uzaklaşma
 a0cd6aca23f6be72: Uzaklığı bulmak
 222275e99c4c908f: Uzaklığı veya kenar
+2c4077ca6adace09: Oy ver
 953eaaf3dedb1b1a: Voting Voting
 fb54351b1751bdd6: Voting Chamber
 11274cd1a3bf14ec: Kaza.log
@@ -2893,6 +2896,7 @@ bc4a5800b9863bd7: Adresi kopyala
 e82e5e1ae398c983: Adresi kontrol edin ve kullanarak
 c4314f34eacc46a9: Adresi kontrol edin ve kullanarak Enter Onaylama
 954158dff19b4767: Adres depolama
+1d31855a71ffd1a6: Adres ve bağlantı noktası
 ce3b5ce03868012f: Değişen adres
 558bd35af9026413: Adrese
 35d8b94715f9376d: Ortak ağ veya VPN adresini seçmek için adresler.
@@ -2959,6 +2963,7 @@ a34f10eaeef5817c: Aktif aktif
 50bf0866d85a0fcc: Sekiz anahtara bak. diğerlerini izleyin.
 1dc9fed23f514880: Anahtarları etkinleştirin ve sabotajı açığa çıkarın!
 391d6dacac43b0aa: Bir potansiyel üzerinde -
+f602e3f149e6a6ce: Yenile
 4acf65b16baf94fb: Red Pillar Alarm Alarmı
 b899312003a184fe: Sağ alanda alarm
 351410c2e3c5aee1: Sağ alanda alarm • 1
@@ -3020,6 +3025,7 @@ a8db18e559cff175: Tüm kimlik kartlarını Ambalajlayın
 baf9245cedea2e0a: Tüm modlar
 edea69a0d3dc9633: Tüm yan platformları düşüyor
 e65d60941672d168: Bütün çift çift
+685491a44564914b: Tüm odalar
 5aa485bbb8b6a45f: Tüm oyun modları
 36fd4a1632ffc63d: Tüm spor spor spor bütün spor
 08d3c5d04421464a: Tüm rahatsızlıklar, Torsten eve gidebilir.
@@ -3045,6 +3051,7 @@ f016fcf95930996f: Herkes alır
 eac8afefa7156cbf: Herkesin bir versiyonuna ihtiyacı var
 18a859f396b6dd78: Herkesin bir versiyonuna ihtiyacı var 1.8.0Place vazot koltukları P2 "Off" veya "Bilgisayar" üzerine geçiş planında.
 8e338c3a22a36a45: Herkesin bir versiyonuna ihtiyacı var 2.0.0Place vazot koltukları P2 "Off" veya "Bilgisayar" üzerine geçiş planında.
+38aea061a46daf6a: Herkesin bir versiyonuna ihtiyacı var 2.1.0Place vazot koltukları P2 "Off" veya "Bilgisayar" üzerine geçiş planında.
 440e8e278afaa2bb: Tüm üç ortak, maksimum iki arşiv
 eef2b97ea050fbcb: Tüm üç ortak, en az üç arşiv
 4de6dea99d7889ea: Tüm alınan herkes alındı
@@ -3073,6 +3080,7 @@ feaac942ed558988: Herkes doppelgängers ile tanışır ve gelecekte her değişi
 51d54f4fd5bd8ddb: Tüm kullanım versiyonu
 dfd2dc6cf0d07b59: Tüm kullanım versiyonu 1.8.0Ev sahibinin erişilebilir bir IPv4 adresi gerekiyor\nve TCP port 47931Bağlantı doğrudan TLS ile bağlantılıdır 1.3 Korumalı kullanım\nGüvenilir bir yerel ağ veya internet üzerinden oyunlar için\nMerkezi bir sunucu yok, hesap yok\nVe otomatik bir yönlendirici salıverme değil ve kod bu oda için.
 94b038dce9ffc2b6: Tüm kullanım versiyonu 2.0.0Ev sahibinin erişilebilir bir IPv4 adresi gerekiyor\nve TCP port 47931Bağlantı doğrudan TLS ile bağlantılıdır 1.3 Korumalı kullanım\nGüvenilir bir yerel ağ veya internet üzerinden oyunlar için\nMerkezi bir sunucu yok, hesap yok\nVe otomatik bir yönlendirici salıverme değil ve kod bu oda için.
+a0a3c984838e1a9b: Tüm kullanım versiyonu 2.1.0Ev sahibinin erişilebilir bir IPv4 adresi gerekiyor\nve TCP port 47931Bağlantı doğrudan TLS ile bağlantılıdır 1.3 Korumalı kullanım\nGüvenilir bir yerel ağ veya internet üzerinden oyunlar için\nMerkezi bir sunucu yok, hesap yok\nVe otomatik bir yönlendirici salıverme değil ve kod bu oda için.
 7c2aa4ad7bf4ef67: Tüm dört kart toplamak
 412eff98158bc12d: Her dört saniyede amaç değişir.
 e7b064109dec6f53: Tüm dört rezervuar gözlemliyor ve bütçeler gece yarısına kadar geçerlidir.
@@ -3849,6 +3857,7 @@ f838a397fd751e05: Örnek dört yer ve performansları ile 9, 9, 6 ve 0madalyalar
 7e59ffc034627f03: Örnekler Örnekler • Güçlü vuruş\s
 4d7e9079ca0fb1b5: Yardım Yardım
 531903707142d047: Accession
+156e841597dde21e: İzleyici olarak katıl
 58b1b14742399858: Özgür AI yerlerine katılmak, Savaşa İzin Verilir
 502661d7176efcdc: galeriye erişim. R hazırlığını, Q ve E'yi düzenler
 c7cde97d3434e0cc: Yükleniyor Yükleniyor Yükleniyor
@@ -4122,6 +4131,7 @@ cff52a7a049e599d: Lütfen sakin kal lütfen
 1f90b85dd93e34d1: Lütfen hemen geri gel. yazıcı Prokura'ya sahiptir.
 651ba720ed348efb: Lütfen daha sonra ara lütfen
 3c8c01aae8488f09: Önce zımbaları çıkarın lütfen.
+bd8142a62b63784c: Lütfen bekle …
 b82156f16cd101c3: Lütfen daha fazla koltuk etkinleştirin!
 3c58899b727eeddd: Lütfen masa kenarını uygulayın.
 e69958bea33ad1b2: Lütfen önce ücretsiz bir koltukta anahtarı yerleştirin.
@@ -5237,6 +5247,7 @@ a019200f29a704ad: Data jam • 3
 a019190f29a6f8c8: Data jam • 4
 a0191a0f29a6fa7b: Data jam • 5
 50836db92ccc3f2c: Tarih Tarihi
+e65e629f6ff7f859: Sürekli şampiyona
 963d5cffa825e580: Ayaklanma düzeni
 fb41b886e2698e40: Sürekli işlem başlatmak
 f37aef8ac71dc9d4: Bitmeyen mesai
@@ -5969,6 +5980,7 @@ fbb462f4a9a7ccdb: Üretim giderek artıyor 7Express destinasyon   Fan eğrisi.
 441ca66dabfde9a4: Şerhi saati duyuruyor.
 9c296a5e0c3d9f37: Masalar tüyler
 c210b9762ad0f4e3: rampayı kilitle
+6402536e5ab1e752: Arama profilindeki düzeyi kullanır.
 3d9bb31217fa7f2c: İsyan dört günlük haftayı kazanır. Pazartesi bir çelişki yapar.
 a72aab87c8499d89: Fatura, lütfen
 1f6a56c8c3680e3a: Editör ekibi devam eden operasyonda rapor eder.
@@ -6729,6 +6741,7 @@ fda1a9745b47fac5: E-POST CHAOS
 f24fbbb4d3b028ea: E-POST CHAOS / Oyun Server
 fdcc2d0b9bab6593: E-POST CHAOS   /   1.8.0
 2702d5dcc734f4ae: E-POST CHAOS   /   2.0.0
+2ec578dccb590935: E-POST CHAOS   /   2.1.0
 579e8eecc1c7bf9b: E-POST CHAOS   /   Paydos mu, kavga mı?
 c8fd2ac87e5d1d34: E-POST CHAOS / Server yönetimi
 786dfe9ae085d59b: E-POST CHAOS / Yönetim Kurulu
@@ -6737,8 +6750,10 @@ e9d766295d255a45: E-POST CHAOS TV
 8794ff5d8e34d9ae: E-POST CHAOS TV TV TV  /  Bir toplantıya katılmak
 a6d41f96283b03d2: E-POST CHAOS | Oyun kılavuzu 1.8.0
 f5a104af21d79527: E-POST CHAOS | OYUN KILAVUZU 2.0.0
+ec9841af1c9e87a0: E-POST CHAOS | OYUN KILAVUZU 2.1.0
 b0f1b42692967390: E-POST CHAOS - Daha sonra iş veya escalation!\nWindows x64 · Version 1.8.0
 ba9d68420e3d8801: E-POST CHAOS - Daha sonra iş veya escalation!\nWindows x64 · Version 2.0.0
+b20145420960a93a: E-POST CHAOS - Daha sonra iş veya escalation!\nWindows x64 · Version 2.1.0
 8282438dca9125f9: E-POST LIVE
 4bf3b97219e7ba3a: E-POST League
 dc44857ce4af9c88: E-POST HABERLER
@@ -8193,6 +8208,7 @@ c783f90be051851c: Hemen hemen hepsi gitti.
 fc851471066c7fca: Şükrü\s\s\s
 130d5c4b67f2061a: Favoriler Favoriler
 51ba0e21a040948e: Favoriler Favoriler\s
+c53fecc28b912106: Favori kaldırıldı
 adbdf7afdd5c1bc5: Favoriler depolanır
 20a4e5234e835ff9: Favoriler Favoriler
 4c9c3211b24b3d50: En sevdiklerini kurtarın. İlk olarak bir giriş çıkar.
@@ -8786,6 +8802,7 @@ fb19c2604b8df241: Exemption · Hits
 25e9324313961141: Arkadaş Dostu
 01518bfa47ff202c: Arkadaşlar
 35836c657d866e02: Arkadaşlar ve rakipler
+8f1eff220989f81b: Arkadaşları takip et
 f46806ba1ae29f1e: Arkadaşlık Dostluk
 978464661758a212: Cuma Cuma
 9c5000a9ec4074d8: Cuma Cuma 15:59
@@ -9404,6 +9421,7 @@ caa97786f799f05d: Antidote   ROWS · SPRING
 fb8015022bc5a6da: Antidote   CELLS · STANDARD
 aab506d978b6d972: Fiyat frekansı, olaylar, yerçekimi ve müzik.
 4c877957f899155d: Madde koleksiyoncuları
+c2b11995aceda20c: Karşı taraf
 17e36bd033bdcd52: Eşyalar
 125bab18292e19be: Yükleme öğeleri daha hızlı
 a1224adde07b3640: Gelen trafik
@@ -9454,6 +9472,7 @@ c18834315f7b52bd: Gizli Belge
 f846389bdd8c4c03: Gizli zemin 11
 3fd533b8b481be80: Gizli Madde
 41d4c6159f801b50: Gizli girişimler
+e650519c6c795f06: Gizli oda
 3a89082e3eec7f19: KR-IDE'nin Gizli Finalleri
 986717a48b93a36d: Gizlilik Düzeyi
 5884973fabc5376a: Gizli Laboratuar
@@ -9503,6 +9522,7 @@ f50fd894d8d18775: Ağda Birlikte
 4c1c6a30788dd4d7: Birlikte altı kişi kurtarılıyor
 6159e4dde1635c3f: Birlikte altı kişi kurtarılıyor  /  Sağdan yukarı çık, sağdan aşağı in
 7bfd858812481f98: Birlikte oturum açma
+7f2261826622363d: Ortak şirket
 0beb6c1da18a283f: Ortak yönetim
 2232570d68c4bc4f: Ortak yönetim online /board gerektirir.py. bilgi mevcuttur
 9767bd8e3d663da2: Ortak yönetim online /board gerektirir.py. bilgi mevcuttur\nDocs/Board160.md.
@@ -10679,12 +10699,15 @@ ee0107796006471b: CONTOSPERPENS
 35ccb873b966083f: HOLDING   /   611
 18b8b0e4dcac84ed: HOLDING 1.8.0
 976790f4cac03f2c: HOLDING 2.0.0
+a00333f4cf9c4473: HOLDING 2.1.0
 7e1e521df2bbacf3: CONCERN RUUSES
 1f14f9d7b52595f7: CENTRE CENTRE
 9b2bf3955f0601d1: CENTRE CENTRE   /   1.8.0
 439dd29bbf4ca550: CENTRE CENTRE   /   2.0.0
+4ca6159bc484d957: CENTRE CENTRE   /   2.1.0
 1bfbd077bdac46b3: CENTRE CENTRE 1.8.0\nŞirket yönetimi veya gözlemci modunda, B kurumsal merkezi açar.\nYeni alanlar yan yana. 611Docs/ Group160.md'da daha fazla.
 7bfd799f8943191c: CENTRE CENTRE 2.0.0\nŞirket yönetimi veya gözlemci modunda, B kurumsal merkezi açar.\nYeni alanlar yan yana. 611Docs/ Group160.md'da daha fazla.
+8746619a3d9357ed: CENTRE CENTRE 2.1.0\nŞirket yönetimi veya gözlemci modunda, B kurumsal merkezi açar.\nYeni alanlar yan yana. 611Docs/ Group160.md'da daha fazla.
 76eb1df505464cf7: CONCERT ATI
 ae1befb61b029e7b: COPY
 fe0e52d845627a85: COPY    /    BLOK
@@ -11028,11 +11051,13 @@ f3804d21f71ead12: No hit   •   Doğrulanmış arka düğme, silinmiş
 f2d6927988f22669: Hiçbir bağlantı yok
 7bf7f44a64807eed: Ev sahibine bağlantı yok.
 a72ec6b292384b3d: Ücretsiz kuvvetler yok
+94eeccc4c4f3fcda: Boş yer yok
 37fbef7c18dd290a: Mods klasöründe geçerli .epmod yok
 e2b9894d4ffe97bf: Mevcut yerel Windows dictation özelliği mevcut değil
 ce1722f7cec19b6e: Dışarıdan yeni çekim yok
 32b0f03353b29639: Yeni sürüm yok
 862ed7d945e29980: Açık uyarı yok.
+ce79db9cd37e8536: Uygun oda yok
 a1aa7dfcafc7c5dc: İkinci düğmeye gerek yok. Özel ve son bir düğmeyi paylaş. anahtar seviyedir.
 3c26a59b6e0e3a2b: Değişiklik yok
 e96d332a8bfef163: Artık fazla zaman yok!
@@ -11325,8 +11350,10 @@ bf7ebaa88bc02164: Kısa kod\s\s
 ea33ef7348f9a9a2: Videoboard'dan kısa kod
 109a0c0ed065f227: Kısa kod, kliplerden bulamadı.
 0eeb733e404d38ce: Kısa kod çift. Doğrudan adres seçin.
+cb4e09a0d95f3295: Kodu yapıştır
 bae0a03593f7b655: Kısa kodların kullanımı
 85400273a4a89f03: Kısa kod eksik
+6c63bcd203756ca1: Kodu kopyala
 3d6bd44fdc572256: Kısa geçiş molaları
 ae87ea333d317ef5: Kısa isimler, çoğu zaman
 374c58726bf50c33: Kısa isimler, çoğu zaman 24 UTF-8-Bytes.
@@ -12180,10 +12207,12 @@ efe282e864101878: MILK
 118ee0b84b96a672: ÇARŞAMBA
 ca7d0fc028267290: ÇARŞAMBA   /   1.8.0
 d428c3dba3cd8701: ÇARŞAMBA   /   2.0.0
+cb8ca0db9ef0a83a: ÇARŞAMBA   /   2.1.0
 4ddb064c10ce4672: ÇARŞAMBA   /   676  >
 565fc5fab9cd6e11: ÇARŞAMBA   /   YENİ IN NEW IN IN IN NEW IN IN IN NEW IN IN NEW IN IN IN NEW IN IN IN IN 1.8.0
 0e8c984c7b314cf0: ÇARŞAMBA   /   SÜRÜM 1.8.0
 c624c83a67fac361: ÇARŞAMBA   /   SÜRÜM 2.0.0
+bd89253a631ebe1a: ÇARŞAMBA   /   SÜRÜM 2.1.0
 09167907b5ad4eb5: MO MO MO
 a28fda53612a36e4: MOBIL ÇALIŞMAS
 4e3b7f7c466c335a: MOD INSPECTOR
@@ -12263,6 +12292,7 @@ d645883eef83d0f1: Market Market
 5037bd0b5387c23c: Market Market
 1f78af5f1c5ee245: Market Market
 d8f4699d353abbd1: Market.
+d69a4ce84b396e8b: Makineler
 b97df83b244e7a28: Makineleri kapatarak
 975352b7ba36bcc0: Makineler durdu!
 e59fec85035eea93: Makinelerin isyanı
@@ -12840,6 +12870,7 @@ a3a84be54ce8e3c5: YENİ IN NEW IN IN IN NEW IN IN IN NEW IN IN NEW IN IN IN NEW 
 990d3d224761ef5f: YENİ IN NEW IN IN IN NEW IN IN IN NEW IN IN NEW IN IN IN NEW IN IN IN IN 1.5.2   /   BÜRO-OLYMPIADE AND FIRM-MORAL
 0e18e0f3f02fdd4b: YENİ IN NEW IN IN IN NEW IN IN IN NEW IN IN NEW IN IN IN NEW IN IN IN IN 1.5.3\n1 Yerel tura doğru ilerler, 2 Kampanya ve kampanya 3 Rita'nın test kopyası için.\nPazartesi döngüsü her iki işlemin toplamını saymaktadır.\nDerby'de, +1 Hits and +2 Puanın içerdiği puan\nHer bölümün son adımı. Yeni master hedeflerini bulmak\nPersonel dosyalarını kontrol edebilirsiniz. Online oyunlar için tüm versiyonları gereklidir. 1.8.0.
 496af1ea3bc84894: YENİ IN NEW IN IN IN NEW IN IN IN NEW IN IN NEW IN IN IN NEW IN IN IN IN 1.5.3\n1 Yerel tura doğru ilerler, 2 Kampanya ve kampanya 3 Rita'nın test kopyası için.\nPazartesi döngüsü her iki işlemin toplamını saymaktadır.\nDerby'de, +1 Hits and +2 Puanın içerdiği puan\nHer bölümün son adımı. Yeni master hedeflerini bulmak\nPersonel dosyalarını kontrol edebilirsiniz. Online oyunlar için tüm versiyonları gereklidir. 2.0.0.
+c79925f27f16c055: YENİ IN NEW IN IN IN NEW IN IN IN NEW IN IN NEW IN IN IN NEW IN IN IN IN 1.5.3\n1 Yerel tura doğru ilerler, 2 Kampanya ve kampanya 3 Rita'nın test kopyası için.\nPazartesi döngüsü her iki işlemin toplamını saymaktadır.\nDerby'de, +1 Hits and +2 Puanın içerdiği puan\nHer bölümün son adımı. Yeni master hedeflerini bulmak\nPersonel dosyalarını kontrol edebilirsiniz. Online oyunlar için tüm versiyonları gereklidir. 2.1.0.
 2603e1d1c1c5c44c: YENİ SAMPLE TEKNİKLERİ
 da8a008dd1c436d1: YENİ MODIES
 75276004f628a633: YENİ KATMANLAR
@@ -12983,6 +13014,7 @@ f2af341620583b0a: Needle bar
 ef49aec68fd1dc66: Adı
 cede3cdae96ce163: İsim Adı
 2c52215a1312a35f: Bu oturum için sadece aktif olarak isim.
+3bc268a21795d05d: Adlar doğrulanmadı.
 106b0d88edf6868c: Ad. komut önceki testin ikinci kartlarını sıfırlayın.
 e8b744c5b6819ac7: Name color Name Color
 6d3f701af9bf7012: Name Piece and spell
@@ -13033,6 +13065,7 @@ ed4d60e0a59a447a: Net ücretleri
 dc3c074b60db7711: Ağ Ağı
 e29d030b46d7b0fc: Ağ başlamadı.
 fbdaa135568c7cf6: Ağamaya başlayın
+5ed5f5312bd7b141: Ağ tanılama
 3741f319c32ac02b: Yeni Yeni
 42442eec881def2f: Başlangıç
 97281db6dde1f80f: Yeni bir şekilde derlendi
@@ -13243,6 +13276,7 @@ e5f221101b9d8092: Sadece akşam, düello ve baş ziyaret sırasında. koşmak de
 658d2428902a2b75: Sadece yerel sadece yerel   •
 a7841bdc907fac47: Sadece yerel sadece yerel   •\s\s\s
 4cc85e0d9aed0506: Sadece yönetici ayrıcalıkları ile
+5133c761fe4e8592: Doğrudan bağlantı için onay gerekir. Karşı taraf IP adresini görür.
 70676c340d676bb5: Sadece sağlam bir yerel profille
 c82f837c731d5098: Sadece sekiz güvenlik ana bilgisayara kilitlenir.
 f1113f208283c938: Tek diş kaldı!
@@ -13269,6 +13303,7 @@ c628a0cca655914b: Karakterinizin güçlülerini kullanın ve rekabetin hayatta k
 812fdd0ad55f1dbe: Sonraki Arena
 f0067a679fee2364: Sonraki Arena Propose
 445817dc57400319: Sonraki maç
+dfd21cd2955c0e18: Sonraki karar
 230c4e469005af67: Sonraki ahlak
 b2b51a09e5c80ea3: Sonraki tur
 257b90bdb173f32a: Sonraki tur   /
@@ -14316,6 +14351,7 @@ c850941d110d6a71: Özel. Sadece davet veya kodla.
 0074a7330b16db3a: Özel kod kullanın
 9c235191083f2d4b: Özel sezon kodu panboard'a kopyalayın.
 0b90c6f15d5f1628: Özel çevrimiçi oda
+d439684244c49f77: Özel kısa kod
 40e9678f305c8ca2: Özel hesap
 a9277a4f2d42c0e6: Özel hesap\s
 4ef876943addc8ef: Özel yaşam hayat
@@ -14877,14 +14913,20 @@ c10b36f1ae12bcf2: Odaya katıl
 8d7c0751f1dcb7d0: Adresi kontrol edin ve kullanın
 299bf571656266bc: Adresi kontrol edin ve kullanın Enter Onay.
 d45b83eec66ec0e1: IPv4 ve misafirlerinizle kod paylaşın.
+40c28cc7bee1c533: Odaya ulaşılamıyor
 e745089455566327: Kapanış uzay
 5ead52ce81c76890: Uzay görünür
 45635ef1f7d7ac58: Uzay görünür   /   kodu kontrol edin
+e77e03d8f69a22b2: Oda ara
+8edd4ce74e24e6fc: Odayı yayınla
+00785ed441c18e93: Oda seç
 351c3897d4894f99: Uzay, uzay bar, bir kişiye konuşur.
 64faf9fa1be03cc8: Uzay, Takım ve Oy
 b278e27054c52246: Büyük bir anlayış kendi ses kanalına sahiptir.
 956bc58529d038a3: Uzay kodu girin ve ile
 3cb0ca64662844f5: Uzay kodu oluşturulamadı.
+5101b06286814913: Odaları yükle
+39b7c6cef769ba59: Oda adı
 b2592a0546aa6fb6: Kırmızı striptizden dışarı çık! patron bir pozisyon işaret ettiği sürece geri dön.
 94fddd66779097b6: Cut-outs
 9bfc89548d1236b8: Reach Reach Reach
@@ -15343,6 +15385,7 @@ aeba9b688f49dc38: RETURN
 5910094ba3f01fde: RETURN
 d990488e7f7d0c79: RÜDIGER RÜCKLÄUFER
 6e16fbabb6809787: Odalar Odalar Odalar
+cf72b0c6c1cd0480: Arkadaş odaları
 91a54fc71c81b791: Odalar, odalar,
 15faac21a1a40925: Spatial Voices in Play
 f4b9e83cf6b8ab44: Yok tankları
@@ -16757,6 +16800,7 @@ fdda151d1502033f: Game Server
 2eb82b3062ff38b1: Oyun statüsü kurtarılamaz
 a74ed315c187cd8a: Oyundan Ayrılma Harekâtına başlayın.
 2607e77b5b50b114: Oyundan Ayrılma Harekâtına başlayın. Tab Altıncı kitaba ulaşacaksın.
+9862ca618356c89a: Beceri düzeyi
 421b29403a6b10ea: Oyun arama
 e02ca10952c349de: Oyun arama ve favoriler
 657f0e0225f99238: Egzersiz oynamak
@@ -18855,6 +18899,8 @@ d3d0e06c22dda69e: Dahili : Tel davul, düğüm knob
 b0a37e65f9a3c210: Patrona sadece bir argümanla gitmeyin.
 4d6e961122eec79f: Bildirim Bildirim
 f323ee640447ee16: Not, sorgulanma, makbulunma kabul
+4c3cc3307c485922: Sunucuyu kaydet
+fb5987d3391edbe4: Sunucu değiştir
 3124cc2167df08f4: Mediasyon hizmetleri
 f7c3f99f636904a2: Seçilmiş kişi tarafından Mediation
 51ce4b2e960ee105: Uygun olmayan bir yol değil
@@ -19168,6 +19214,7 @@ ad9ebdf8190a2aa9: BÖLÜM
 be54b32518950f2a: BÖLÜMLER
 4f8e424df6492a38: BÖLÜMLER   /   VER 1.8.0
 fa18455f9714d1b9: WINDOWS   /   2.0.0
+f17c225f9237f2f2: WINDOWS   /   2.1.0
 3cae6066c226d007: WINDOWS UPDATE
 4ef240478f46f5e8: Windows x64
 a3fb1b85f9b206d3: BPARK
@@ -19404,6 +19451,7 @@ dfd40db42983ca82: Değişen dünya
 6742f7931b927bca: Dünya Haritası
 4d202aa6bd8d9850: Dünya pazarı
 c26975ebb8e83519: Dünya şampiyonası
+1bab6926540ea616: Dünya sıralaması
 3eb15759909677d0: Uzay postası
 17d21b1fd08ca2d0: Uzay vardiyası
 4c9e8d924c9ab9fb: Dünya tur
@@ -20268,6 +20316,7 @@ aa65173835577d47: İki, üç veya dört birlikte yakın.
 7c8b812e5843a4cf: İlk önce duraklama veya tempoya geri dön
 5e4f7669908e212c: İlk önce duraklama veya tempoya geri dön 0 Seçim.
 f61776f4fe223267: İlk önce sınavı geç
+265d1ef498afd98b: Önce sunucu adresini bağlantı noktasıyla kopyala.
 8e39364d64d7e551: İlk olarak, ev sahibi bir grup atamasına izin verin.
 855199fc2ce132ef: İlk önce bir IPv4 adresi seçin
 36519acd436d6a4d: İlk olarak kariyer alanında satın alın
@@ -22050,6 +22099,8 @@ f26bcb1b1f939ac0: AÇIK!
 8af49f98ae2ec48b: OILSPUR!
 61b19335753af5b0: Publicly list
 fe982c5d011e478a: Kamu Reklamları Aktif Aktif Reklam
+c6046bdd6abe7d2a: Herkese açık odalar
+b1b81b939f99c7f5: Açık oda
 e49807df6b06edd5: Açılış Açılış Açılış Açılış
 b98fa7fd12ad0f88: Açık Salı veya tip ADMIN ana menüde.
 01d045792ad2d1f8: Şirket açın ve şirket turunu seçin. C seçilmiş kapıdan geçer.

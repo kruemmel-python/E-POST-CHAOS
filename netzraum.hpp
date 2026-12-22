@@ -219,6 +219,10 @@ bool receiveRoster(const string& packet){
     return true;
 }
 bool sessionAck(Link& x){
+    if(x.id>0&&!audience(x.id)){
+        if(x.id<4)talent::reserve[x.id]={};
+        gross::standInGuard[indexOf(x.id)]=0;
+    }
     x.session.resize(16);x.future.resize(16);
     if(BCryptGenRandom(nullptr,(PUCHAR)x.future.data(),16,BCRYPT_USE_SYSTEM_PREFERRED_RNG)!=0)return false;
     if(BCryptGenRandom(nullptr,(PUCHAR)x.session.data(),16,BCRYPT_USE_SYSTEM_PREFERRED_RNG)!=0)return false;
@@ -235,7 +239,9 @@ bool admit(Link& x,const string& body){
             for(auto& peer:peers)if(peer.id==i)return false;
             if(!audience(i)){
                 if(tv::running)return false;
-                if(!large){
+                if(internet::v2&&!large&&scene==Lobby){
+                    if(i>=4||mode[i]==remote||i==hostDriver)return false;
+                }else if(!large){
                     if(i>=4||c.round!=desk::sheet.id||scene==Lobby||slot[i]!=c.role||(p[i].mode&&p[i].mode!=3)||mode[i]==remote)return false;
                     if(playback>=0&&finalFrame.actors[i].mode)finalFrame.actors[i].mode=remote;
                     if(p[i].mode)p[i].mode=remote;

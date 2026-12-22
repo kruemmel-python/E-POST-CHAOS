@@ -1,4 +1,4 @@
-# KRVN 1.0 · UDP-Pfade
+# KRVN 2.0 · UDP-Pfade
 
 ## Einsatz und Vertrauen
 
@@ -35,7 +35,7 @@ Bytes 0–24 sind zusätzliche authentifizierte Daten. Erst nach gültigem Tag a
 | 12/13 PING/PONG | 8 Byte zur Erhaltung der Verbindung. |
 | 14/15 FINISH/FINISHED | Index hinter dem letzten Segment als 64-Bit-Big-Endian-Wert. |
 
-Bei Nur Relay gibt der Broker keine Adresse an den Partner aus und der Client wertet keinen Kandidaten aus. Der Broker akzeptiert als Ziel ausschließlich den registrierten Gegenpart. Neue Adressen erfordern einen Neuaufbau über den Kontrollkanal. Es gibt keine automatische NAT-Umschreibung. Der Relay-Prozess begrenzt auf 1.024 Paare und je Sekunde 30.000 Pakete bzw. 21 MB pro Sender und 250.000 bzw. 175 MB insgesamt. Die Aufnahmebeschränkungen der Kontrollschicht gelten zusätzlich.
+Bei Nur Relay gibt der Broker keine Adresse an den Partner aus und der Client wertet keinen Kandidaten aus. Der Broker akzeptiert als Ziel ausschließlich den registrierten Gegenpart. Bei [Änderung der UDP-Zuordnung](Verzeichnis.md) bestätigt eine neue authentisierte Challenge den Quellport. Beim Verlust des Kontrollkanals ist ein neuer Verbindungsaufbau nötig. Der Relay-Prozess begrenzt auf 1.024 Paare und je Sekunde 30.000 Pakete bzw. 21 MB pro Sender und 250.000 bzw. 175 MB insgesamt. Die Aufnahmebeschränkungen der Kontrollschicht gelten zusätzlich.
 
 ## Verbindungsverhalten
 

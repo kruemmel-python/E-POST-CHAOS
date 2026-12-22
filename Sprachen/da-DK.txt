@@ -1683,6 +1683,7 @@ d0e8f80f9fd1a67d: 11   /   STEMPELPAS
 4f31bdb34891a995: 11 Kæmpere
 1406b6e4486fdb58: 12   /   UDGAVE 1.8.0
 6aca35c858ec5059: 12   /   UDGAVE 2.0.0
+622e92c854104b12: 12   /   UDGAVE 2.1.0
 15c31b8a434d1e9c: 12   /   CENTRAL
 94eba1e982bfc4fe: 12   Den usynlige hånd   •   29   Celle A1   •   36   Ukendt undtagelse
 36fe6199799fab0a: 12 / 12    •    Klaus mod Torsten    /    Et liv pr. figur
@@ -1825,6 +1826,7 @@ f11fbc45c8fc4926: 2Vælg med Tab Og så ser du de andre tegn på destinationen.\
 7cb8da5a0e449813: 2. X skriver MeinStudio.epmod I Mods @@-@@ mappen på din profil kopieres dine egne varianter under et andet navn.
 938652756c89a4b1: 2Skift tal med minusser og plusser.\n- Værsgo. F1 Åbn hjælpen.
 92b708c402c6c8a5: 2.0.0
+8a1b65c3fdeac35e: 2.1.0
 6d2e31c824a8ca04: 2.500 Bedrifter
 44ad868f0c9c8d16: 2.500 € op til kontogrænsen
 1c85477322a06621: 20   /   NYE MOTORER AF FORSØG
@@ -2804,6 +2806,7 @@ fb3cf93f35107bca: Spring tæt på bolden.
 bc5044eb4ceef3c2: Estimating distance
 a0cd6aca23f6be72: Finde afstand
 222275e99c4c908f: Kontrollér afstand eller kant
+2c4077ca6adace09: Stem
 953eaaf3dedb1b1a: Afstemning
 fb54351b1751bdd6: Afstemningssalen
 11274cd1a3bf14ec: nedbrud.
@@ -2893,6 +2896,7 @@ bc4a5800b9863bd7: Kopiér adressen
 e82e5e1ae398c983: Kontrol af adresse og brug
 c4314f34eacc46a9: Kontrol af adresse og brug Enter Bekræftelse
 954158dff19b4767: Adresseopbevaring
+1d31855a71ffd1a6: Adresse og port
 ce3b5ce03868012f: Ændr adresse
 558bd35af9026413: Tag adresse
 35d8b94715f9376d: Adresser til at vælge adressen på det fælles netværk eller VPN.
@@ -2959,6 +2963,7 @@ a34f10eaeef5817c: Aktiveret
 50bf0866d85a0fcc: Aktiver otte kontakter.
 1dc9fed23f514880: Aktiver kontakten og blotlægge sabotøren!
 391d6dacac43b0aa: Aktivitet et potentiale over −
+f602e3f149e6a6ce: Opdater
 4acf65b16baf94fb: Alarm for rød søjle
 b899312003a184fe: Alarm i det rigtige felt
 351410c2e3c5aee1: Alarm i det rigtige felt • 1
@@ -3020,6 +3025,7 @@ a8db18e559cff175: Pakke alle id @@-@@ kort
 baf9245cedea2e0a: Alle tilstande
 edea69a0d3dc9633: Alle sideplatforme falder
 e65d60941672d168: Alle par
+685491a44564914b: Alle rum
 5aa485bbb8b6a45f: Alle spiltilstande
 36fd4a1632ffc63d: Alle sportsgrene
 08d3c5d04421464a: - Torsten kan tage hjem.
@@ -3045,6 +3051,7 @@ f016fcf95930996f: Alle får
 eac8afefa7156cbf: Alle har brug for en version
 18a859f396b6dd78: Alle har brug for en version 1.8.0Placer ledige pladser P2 i vagtplanen om &quot; Off eller Computer &quot;.
 8e338c3a22a36a45: Alle har brug for en version 2.0.0Placer ledige pladser P2 i vagtplanen om &quot; Off eller Computer &quot;.
+38aea061a46daf6a: Alle har brug for en version 2.1.0Placer ledige pladser P2 i vagtplanen om &quot; Off eller Computer &quot;.
 440e8e278afaa2bb: Alle tre partnere, højst to arkiver
 eef2b97ea050fbcb: Alle tre partnere, mindst tre arkiver
 4de6dea99d7889ea: Alle modtagne
@@ -3073,6 +3080,7 @@ feaac942ed558988: Alle møder deres dobbeltgængere og deler hver vagt i fremtid
 51d54f4fd5bd8ddb: Alle brugsversioner
 dfd2dc6cf0d07b59: Alle brugsversioner 1.8.0Værten har brug for en tilgængelig IPv4 @@-@@ adresse\nog TCP @@-@@ port 47931Forbindelsen er direkte forbundet til TLS 1.3 Beskyttet anvendelse\net betroet lokalt netværk eller til spil over internettet\nDer er ingen central server, ingen konti\nOg det er ikke en automatisk router frigivelse, og koden er for dette rum.
 94b038dce9ffc2b6: Alle brugsversioner 2.0.0Værten har brug for en tilgængelig IPv4 @@-@@ adresse\nog TCP @@-@@ port 47931Forbindelsen er direkte forbundet til TLS 1.3 Beskyttet anvendelse\net betroet lokalt netværk eller til spil over internettet\nDer er ingen central server, ingen konti\nOg det er ikke en automatisk router frigivelse, og koden er for dette rum.
+a0a3c984838e1a9b: Alle brugsversioner 2.1.0Værten har brug for en tilgængelig IPv4 @@-@@ adresse\nog TCP @@-@@ port 47931Forbindelsen er direkte forbundet til TLS 1.3 Beskyttet anvendelse\net betroet lokalt netværk eller til spil over internettet\nDer er ingen central server, ingen konti\nOg det er ikke en automatisk router frigivelse, og koden er for dette rum.
 7c2aa4ad7bf4ef67: Saml alle fire kort
 412eff98158bc12d: Hvert fjerde sekund ændrer målet sig.
 e7b064109dec6f53: Alle fire overholder reserven, og budgetterne gælder indtil midnat.
@@ -3849,6 +3857,7 @@ f838a397fd751e05: Eksempel med fire steder og forestillinger af 9, 9, 6 og 0Meda
 7e59ffc034627f03: Eksempler • Opladet slag\s
 4d7e9079ca0fb1b5: Støtte
 531903707142d047: Tiltrædelse
+156e841597dde21e: Deltag som tilskuer
 58b1b14742399858: Tilslutning gratis AI steder tilladt i kamp
 502661d7176efcdc: EU @@-@@ Kommissionen har i sin meddelelse af 30. juni 1996 om &quot; EU &apos; s fremtid &quot; ( 1 ) udarbejdet en rapport om de fremskridt, der er gjort med hensyn til at skabe et europæisk område for sikkerhed og sundhed på arbejdspladsen.
 c7cde97d3434e0cc: Indlæsning
@@ -4122,6 +4131,7 @@ cff52a7a049e599d: Vær rolig.
 1f90b85dd93e34d1: - Printeren har Prokura.
 651ba720ed348efb: Ring senere
 3c8c01aae8488f09: Fjern hæfteklammerne først.
+bd8142a62b63784c: Vent …
 b82156f16cd101c3: Vær sød at aktivere flere pladser!
 3c58899b727eeddd: Brug venligst skrivebordskanten.
 e69958bea33ad1b2: Placer venligst først nøglen på et gratis sæde.
@@ -5237,6 +5247,7 @@ a019200f29a704ad: Datamarine • 3
 a019190f29a6f8c8: Datamarine • 4
 a0191a0f29a6fa7b: Datamarine • 5
 50836db92ccc3f2c: Dato
+e65e629f6ff7f859: Løbende VM
 963d5cffa825e580: Stående ordre
 fb41b886e2698e40: Start kontinuerlig drift
 f37aef8ac71dc9d4: Evighedsvagten
@@ -5969,6 +5980,7 @@ fbb462f4a9a7ccdb: Produktionen stiger 7Ekspres destination   Ventilator kurve.
 441ca66dabfde9a4: Pulsur annoncerer.
 9c296a5e0c3d9f37: Desksfjer
 c210b9762ad0f4e3: Låsning af rampen
+6402536e5ab1e752: Søgningen bruger niveauet fra din profil.
 3d9bb31217fa7f2c: Oprøret vinder fire @@-@@ dags ugen. Mandag gør en modsætning.
 a72aab87c8499d89: Lovforslaget, tak.
 1f6a56c8c3680e3a: Redaktionen rapporterer om den igangværende operation.
@@ -6729,6 +6741,7 @@ fda1a9745b47fac5: E-POST CHAOS
 f24fbbb4d3b028ea: E - POST CHAOS / spilserver
 fdcc2d0b9bab6593: E-POST CHAOS   /   1.8.0
 2702d5dcc734f4ae: E-POST CHAOS   /   2.0.0
+2ec578dccb590935: E-POST CHAOS   /   2.1.0
 579e8eecc1c7bf9b: E-POST CHAOS   /   Fyraften eller fuldt kaos!
 c8fd2ac87e5d1d34: E - POST CHAOS / Server management
 786dfe9ae085d59b: E - POST CHAOS / direktion
@@ -6737,8 +6750,10 @@ e9d766295d255a45: E-POST CHAOS TV
 8794ff5d8e34d9ae: E-POST CHAOS TV  /  Ledsagende møde
 a6d41f96283b03d2: E-POST CHAOS | Spilvejledning 1.8.0
 f5a104af21d79527: E-POST CHAOS | SPILVEJLEDNING 2.0.0
+ec9841af1c9e87a0: E-POST CHAOS | SPILVEJLEDNING 2.1.0
 b0f1b42692967390: E-POST CHAOS The After - arbejde eller eskalering!\nWindows x64 · Version 1.8.0
 ba9d68420e3d8801: E-POST CHAOS The After - arbejde eller eskalering!\nWindows x64 · Version 2.0.0
+b20145420960a93a: E-POST CHAOS The After - arbejde eller eskalering!\nWindows x64 · Version 2.1.0
 8282438dca9125f9: E - POST LIVE
 4bf3b97219e7ba3a: E - POST League
 dc44857ce4af9c88: E - PORTNYT
@@ -8193,6 +8208,7 @@ c783f90be051851c: Næsten alle er væk.
 fc851471066c7fca: Træthed\s\s\s
 130d5c4b67f2061a: Favoritter
 51ba0e21a040948e: Favoritter\s
+c53fecc28b912106: Favorit fjernet
 adbdf7afdd5c1bc5: Oplagrede favoritter
 20a4e5234e835ff9: Favoritter
 4c9c3211b24b3d50: Gemte favoritter. Først fjerne en indgang.
@@ -8786,6 +8802,7 @@ fb19c2604b8df241: Fritagelse · Skifter
 25e9324313961141: Ven
 01518bfa47ff202c: Venner
 35836c657d866e02: Venner og rivaler
+8f1eff220989f81b: Følg venner
 f46806ba1ae29f1e: Venskab
 978464661758a212: Fredag
 9c5000a9ec4074d8: Fredag 15:59
@@ -9404,6 +9421,7 @@ caa97786f799f05d: Antistofrespons   RÆKKE
 fb8015022bc5a6da: Antistofrespons   CELLS · STANDARD
 aab506d978b6d972: Varens frekvens, begivenheder, tyngdekraft og musik.
 4c877957f899155d: Artikel samlere
+c2b11995aceda20c: Modpart
 17e36bd033bdcd52: Genstande
 125bab18292e19be: Indlæser elementer hurtigere
 a1224adde07b3640: Indgående trafik
@@ -9454,6 +9472,7 @@ c18834315f7b52bd: Hemmeligt dokument
 f846389bdd8c4c03: Hemmelig etage 11
 3fd533b8b481be80: Hemmelig klausul
 41d4c6159f801b50: Hemmelige forsøg
+e650519c6c795f06: Hemmeligt rum
 3a89082e3eec7f19: Hemmelige finaler af KR - IDE
 986717a48b93a36d: Fortrolighed
 5884973fabc5376a: Hemmeligt laboratorium
@@ -9503,6 +9522,7 @@ f50fd894d8d18775: Sammen i netværket
 4c1c6a30788dd4d7: Sammen er seks mennesker reddet
 6159e4dde1635c3f: Sammen er seks mennesker reddet  /  Saml op til venstre, fald til højre
 7bfd858812481f98: Underskrift sammen
+7f2261826622363d: Fælles firma
 0beb6c1da18a283f: Fælles forvaltning
 2232570d68c4bc4f: Fælles ledelse kræver online / bord.
 9767bd8e3d663da2: Fælles ledelse kræver online / bord.\ndocs / Board160. md.
@@ -10679,12 +10699,15 @@ ee0107796006471b: KONTOSPERPENS
 35ccb873b966083f: KONCERN   /   611
 18b8b0e4dcac84ed: KONCERN 1.8.0
 976790f4cac03f2c: KONCERN 2.0.0
+a00333f4cf9c4473: KONCERN 2.1.0
 7e1e521df2bbacf3: DE KOMPETENTE RUSER
 1f14f9d7b52595f7: CENTRE CENTRE
 9b2bf3955f0601d1: CENTRE CENTRE   /   1.8.0
 439dd29bbf4ca550: CENTRE CENTRE   /   2.0.0
+4ca6159bc484d957: CENTRE CENTRE   /   2.1.0
 1bfbd077bdac46b3: CENTRE CENTRE 1.8.0\nI virksomhedsledelse eller i observatørtilstand åbner B hovedkvarteret.\nDe nye områder er ved siden af hinanden. 611Mere på docs / Group160. md.
 7bfd799f8943191c: CENTRE CENTRE 2.0.0\nI virksomhedsledelse eller i observatørtilstand åbner B hovedkvarteret.\nDe nye områder er ved siden af hinanden. 611Mere på docs / Group160. md.
+8746619a3d9357ed: CENTRE CENTRE 2.1.0\nI virksomhedsledelse eller i observatørtilstand åbner B hovedkvarteret.\nDe nye områder er ved siden af hinanden. 611Mere på docs / Group160. md.
 76eb1df505464cf7: DEN KORT HUS
 ae1befb61b029e7b: KOPI
 fe0e52d845627a85: KOPI    /    BLOKERING
@@ -11028,11 +11051,13 @@ f3804d21f71ead12: Ingen hits   •   Korrigeret tilbage knap, slettet
 f2d6927988f22669: Ingen forbindelse
 7bf7f44a64807eed: Ingen forbindelse til værten.
 a72ec6b292384b3d: Ingen frie kræfter
+94eeccc4c4f3fcda: Ingen ledige pladser
 37fbef7c18dd290a: Ingen gyldig. epmod i Mods mappen
 e2b9894d4ffe97bf: Ingen lokal Windows @@-@@ diktation funktion tilgængelig
 ce1722f7cec19b6e: Ingen nye skud udefra
 32b0f03353b29639: Ingen nyere version
 862ed7d945e29980: Ingen åben advarsel.
+ce79db9cd37e8536: Ingen passende rum
 a1aa7dfcafc7c5dc: Der er ikke brug for en anden knap. Speciel og endelig del en knap. Nøglen er niveauet.
 3c26a59b6e0e3a2b: Ingen ændring
 e96d332a8bfef163: Ikke mere overarbejde!
@@ -11325,8 +11350,10 @@ bf7ebaa88bc02164: Kort kode\s\s
 ea33ef7348f9a9a2: Kort kode fra udklipsholderen
 109a0c0ed065f227: Kort kode ikke fundet fra udklipsholderen.
 0eeb733e404d38ce: Kort kode dobbelt. Vælg adresse direkte.
+cb4e09a0d95f3295: Indsæt kode
 bae0a03593f7b655: Anvendelse af korte koder
 85400273a4a89f03: Kort kode mangler
+6c63bcd203756ca1: Kopiér kode
 3d6bd44fdc572256: Korte afbrydere
 ae87ea333d317ef5: Kopiér korte navne, højst
 374c58726bf50c33: Kopiér korte navne, højst 24 UTF -8- Bytes.
@@ -12180,10 +12207,12 @@ efe282e864101878: MED MÆLK
 118ee0b84b96a672: ONSDAG
 ca7d0fc028267290: ONSDAG   /   1.8.0
 d428c3dba3cd8701: ONSDAG   /   2.0.0
+cb8ca0db9ef0a83a: ONSDAG   /   2.1.0
 4ddb064c10ce4672: ONSDAG   /   676  >
 565fc5fab9cd6e11: ONSDAG   /   NYT I 1.8.0
 0e8c984c7b314cf0: ONSDAG   /   VERSION 1.8.0
 c624c83a67fac361: ONSDAG   /   VERSION 2.0.0
+bd89253a631ebe1a: ONSDAG   /   VERSION 2.1.0
 09167907b5ad4eb5: MO
 a28fda53612a36e4: MOBIL ARBEJDE
 4e3b7f7c466c335a: MOD INSPEKTOR
@@ -12263,6 +12292,7 @@ d645883eef83d0f1: Markedet
 5037bd0b5387c23c: Markedet
 1f78af5f1c5ee245: Markedssted
 d8f4699d353abbd1: - Det er et motel.
+d69a4ce84b396e8b: Maskiner
 b97df83b244e7a28: Afbrydermaskiner
 975352b7ba36bcc0: Maskinerne er stoppet!
 e59fec85035eea93: Maskinernes oprør
@@ -12840,6 +12870,7 @@ a3a84be54ce8e3c5: NYT I 1.5.0   /   ENDELIG TIRSDAG
 990d3d224761ef5f: NYT I 1.5.2   /   BÜRO - OLYMPIADE OG FIRM - MORAL
 0e18e0f3f02fdd4b: NYT I 1.5.3\n1 fører til lokalområdet, 2 kampagnen og 3 til Rita &apos; s testkopi.\nI mandagsløjfen tæller summen af begge kørsler.\nI derby, betyder det +1 Hits og +2 Scoren omfatter\nDet sidste trin i hvert afsnit. At finde de nye mastermål\nDu kan tjekke personalefilerne. Til online spil kræves alle versioner 1.8.0.
 496af1ea3bc84894: NYT I 1.5.3\n1 fører til lokalområdet, 2 kampagnen og 3 til Rita &apos; s testkopi.\nI mandagsløjfen tæller summen af begge kørsler.\nI derby, betyder det +1 Hits og +2 Scoren omfatter\nDet sidste trin i hvert afsnit. At finde de nye mastermål\nDu kan tjekke personalefilerne. Til online spil kræves alle versioner 2.0.0.
+c79925f27f16c055: NYT I 1.5.3\n1 fører til lokalområdet, 2 kampagnen og 3 til Rita &apos; s testkopi.\nI mandagsløjfen tæller summen af begge kørsler.\nI derby, betyder det +1 Hits og +2 Scoren omfatter\nDet sidste trin i hvert afsnit. At finde de nye mastermål\nDu kan tjekke personalefilerne. Til online spil kræves alle versioner 2.1.0.
 2603e1d1c1c5c44c: NYE STIKPRØVEKTRIKTERIER
 da8a008dd1c436d1: NYE MODIER
 75276004f628a633: NYE LAG
@@ -12983,6 +13014,7 @@ f2af341620583b0a: Nålestok
 ef49aec68fd1dc66: Navn
 cede3cdae96ce163: Indsæt navn
 2c52215a1312a35f: Navn kun aktiv for denne session.
+3bc268a21795d05d: Navne er ikke bekræftet.
 106b0d88edf6868c: Navn. Kommandoen nulstiller den tidligere test.
 e8b744c5b6819ac7: Navn farve
 6d3f701af9bf7012: Navneskilt og stave
@@ -13033,6 +13065,7 @@ ed4d60e0a59a447a: Nettolønninger
 dc3c074b60db7711: Netværk
 e29d030b46d7b0fc: Netværket kunne ikke startes.
 fbdaa135568c7cf6: Start af netværket
+5ed5f5312bd7b141: Netværksdiagnose
 3741f319c32ac02b: Ny
 42442eec881def2f: Start på en frisk
 97281db6dde1f80f: Nyligt kompileret
@@ -13243,6 +13276,7 @@ e5f221101b9d8092: Kun om aftenen, skift duel og under hovedbesøget. Den løbend
 658d2428902a2b75: Kun lokalt   •
 a7841bdc907fac47: Kun lokalt   •\s\s\s
 4cc85e0d9aed0506: Kun med administratorrettigheder
+5133c761fe4e8592: Direkte forbindelse kræver samtykke. Modparten ser din IP-adresse.
 70676c340d676bb5: Kun med en intakt lokal profil
 c82f837c731d5098: Kun otte sikkerhedskontakter til hovedcomputeren.
 f1113f208283c938: Kun én streg tilbage!
@@ -13269,6 +13303,7 @@ c628a0cca655914b: Brug din karakter Buds styrker og overleve konkurrencen.
 812fdd0ad55f1dbe: Næste arena
 f0067a679fee2364: Næste Arena forslag
 445817dc57400319: Næste match
+dfd21cd2955c0e18: Næste beslutning
 230c4e469005af67: Næste moral i
 b2b51a09e5c80ea3: Næste runde
 257b90bdb173f32a: Næste runde   /
@@ -14316,6 +14351,7 @@ c850941d110d6a71: Kun efter invitation eller kode.
 0074a7330b16db3a: Brug privat kode
 9c235191083f2d4b: Kopiér privat sæsonkode ind i udklipsholderen.
 0b90c6f15d5f1628: Privat onlinerum
+d439684244c49f77: Privat kortkode
 40e9678f305c8ca2: Private konti
 a9277a4f2d42c0e6: Private konti\s
 4ef876943addc8ef: Privat liv
@@ -14877,14 +14913,20 @@ c10b36f1ae12bcf2: Gå ind i rum
 8d7c0751f1dcb7d0: Kontroller adressen og brug den
 299bf571656266bc: Kontroller adressen og brug den Enter bekræftelse.
 d45b83eec66ec0e1: Del IPv4 og kode med dine gæster.
+40c28cc7bee1c533: Rummet kan ikke nås
 e745089455566327: Lukkeplads
 5ead52ce81c76890: Pladssynlig
 45635ef1f7d7ac58: Pladssynlig   /   Kontrol af koden
+e77e03d8f69a22b2: Find rum
+8edd4ce74e24e6fc: Offentliggør rum
+00785ed441c18e93: Vælg rum
 351c3897d4894f99: Rummet, rumlinjen, taler med en person.
 64faf9fa1be03cc8: RUMÆNIEN, LADSTED
 b278e27054c52246: Bedstestanden har sin egen stemmekanal.
 956bc58529d038a3: Indtast rumkode og med
 3cb0ca64662844f5: Rumkode kunne ikke genereres.
+5101b06286814913: Indlæs rum
+39b7c6cef769ba59: Rumnavn
 b2592a0546aa6fb6: Kom ud af den røde stribe! Vend til side, så snart chefen markerer en position.
 94fddd66779097b6: Klip - outs
 9bfc89548d1236b8: Ræk
@@ -15343,6 +15385,7 @@ aeba9b688f49dc38: TILBAGETRÆKNING
 5910094ba3f01fde: TILBAGETRÆKNING
 d990488e7f7d0c79: RÜDIGER RÜCKLÄUFER
 6e16fbabb6809787: Værelser
+cf72b0c6c1cd0480: Venners rum
 91a54fc71c81b791: værelser
 15faac21a1a40925: Rumlige stemmer i spil
 f4b9e83cf6b8ab44: Flyttetanke
@@ -16757,6 +16800,7 @@ fdda151d1502033f: Spilserver
 2eb82b3062ff38b1: Spilstatus kunne ikke gemmes
 a74ed315c187cd8a: Start spillet om operation forlader.
 2607e77b5b50b114: Start spillet om operation forlader. Tab Du vil nå den sjette bog.
+9862ca618356c89a: Spilniveau
 421b29403a6b10ea: Spilsøgning
 e02ca10952c349de: Spilsøgning og favoritter
 657f0e0225f99238: Afspilning
@@ -18855,6 +18899,8 @@ d3d0e06c22dda69e: Forlængelse, kabeltromle, knude knob
 b0a37e65f9a3c210: Undgå at gå til chefen med kun et argument.
 4d6e961122eec79f: Meddelelse
 f323ee640447ee16: Note, afhøring, kvittering for modtagelse
+4c3cc3307c485922: Gem server
+fb5987d3391edbe4: Skift server
 3124cc2167df08f4: Mediation services
 f7c3f99f636904a2: Mægling efter valgt person
 51ce4b2e960ee105: Intermediering er ikke mulig
@@ -19168,6 +19214,7 @@ ad9ebdf8190a2aa9: WIND ER EN DEL AF EN
 be54b32518950f2a: VINDOMME
 4f8e424df6492a38: VINDOMME   /   UDGAVE 1.8.0
 fa18455f9714d1b9: WINDOWS   /   2.0.0
+f17c225f9237f2f2: WINDOWS   /   2.1.0
 3cae6066c226d007: WINDOWS OPDATERING
 4ef240478f46f5e8: Windows x64
 a3fb1b85f9b206d3: WINDPARK
@@ -19404,6 +19451,7 @@ dfd40db42983ca82: Ændrede verden
 6742f7931b927bca: Verdenskort
 4d202aa6bd8d9850: Verdensmarkedet
 c26975ebb8e83519: Verdensmesterskab
+1bab6926540ea616: Verdensrangliste
 3eb15759909677d0: Rummail
 17d21b1fd08ca2d0: Rumvagt
 4c9e8d924c9ab9fb: Verdensturné
@@ -20268,6 +20316,7 @@ aa65173835577d47: To, tre eller fire tæt på hinanden.
 7c8b812e5843a4cf: Første gang du tænder pause eller tempo
 5e4f7669908e212c: Første gang du tænder pause eller tempo 0 Valg.
 f61776f4fe223267: Første bestået eksamen
+265d1ef498afd98b: Kopiér først en serveradresse med port.
 8e39364d64d7e551: Først skal værten tildele en gruppe.
 855199fc2ce132ef: Vælg en IPv4- adresse først
 36519acd436d6a4d: Køb først i karriereområdet
@@ -22050,6 +22099,8 @@ f26bcb1b1f939ac0: ÅBN!
 8af49f98ae2ec48b: OILSPUR!
 61b19335753af5b0: Offentliggjort liste
 fe982c5d011e478a: Offentlig reklame
+c6046bdd6abe7d2a: Offentlige rum
+b1b81b939f99c7f5: Offentligt rum
 e49807df6b06edd5: Åbning
 b98fa7fd12ad0f88: Åbn tirsdag eller skriv ADMIN i hovedmenuen.
 01d045792ad2d1f8: Åbn virksomheden og vælg firmarundvisningen. C fører gennem den valgte dør.

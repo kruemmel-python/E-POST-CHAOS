@@ -21,10 +21,12 @@ type Server struct {
 	TTL     time.Duration
 	mu      sync.Mutex
 	rooms   map[string]*room
+	claims  map[string]succession
 	tickets map[string]chan net.Conn
 	active  map[net.Conn]bool
 	sources map[string]*source
 	kdf     chan struct{}
+	waiting chan struct{}
 	wg      sync.WaitGroup
 	Total   atomic.Uint64
 	bytes   quota
@@ -47,10 +49,12 @@ func (q *quota) allow(n, max int) bool {
 }
 
 type source struct {
-	open              int
-	dial, join, bytes quota
+	open                      int
+	dial, join, browse, bytes quota
 }
 type room struct {
+	listing          *Listing
+	successor        string
 	code, token, app string
 	limit            int
 	next             uint32
@@ -102,10 +106,12 @@ func (s *Server) Serve(ctx context.Context, l net.Listener) error {
 		return ErrProtocol
 	}
 	s.rooms = map[string]*room{}
+	s.claims = map[string]succession{}
 	s.tickets = map[string]chan net.Conn{}
 	s.active = map[net.Conn]bool{}
 	s.sources = map[string]*source{}
 	s.kdf = make(chan struct{}, 2)
+	s.waiting = make(chan struct{}, 16)
 	tc := s.TLS.Clone()
 	tc.MinVersion = tls.VersionTLS13
 	stop := context.AfterFunc(ctx, func() { l.Close() })
@@ -178,6 +184,10 @@ func (s *Server) Serve(ctx context.Context, l net.Listener) error {
 				}
 				return
 			}
+			if f.Type == "browse" {
+				s.directory(t, f, src)
+				return
+			}
 			s.control(t, f, src)
 		}()
 	}
@@ -192,9 +202,18 @@ type attached struct {
 func (a *attached) Close() error { a.once.Do(func() { close(a.closed) }); return nil }
 func (s *Server) derive(p string, salt []byte) ([]byte, error) {
 	select {
-	case s.kdf <- struct{}{}:
-		defer func() { <-s.kdf }()
+	case s.waiting <- struct{}{}:
 	default:
+		return nil, ErrBusy
+	}
+	timer := time.NewTimer(4 * time.Second)
+	defer timer.Stop()
+	select {
+	case s.kdf <- struct{}{}:
+		<-s.waiting
+		defer func() { <-s.kdf }()
+	case <-timer.C:
+		<-s.waiting
 		return nil, ErrBusy
 	}
 	return pbkdf2.Key(sha256.New, p, salt, 600000, 32)
@@ -214,6 +233,12 @@ func (s *Server) register(m *member, f frame) string {
 			return "denied"
 		}
 		r := &room{code: alias(), token: randomToken(), app: f.App, limit: min(f.Limit, s.Limit), expiry: time.Now().Add(s.TTL), next: 1, members: map[uint32]*member{1: m}}
+		if f.Directory != nil {
+			if !f.Directory.Valid() || !id(f.Directory.Pin, 128) {
+				return "denied"
+			}
+			r.listing = f.Directory
+		}
 		if f.Password != "" {
 			salt := randomKey()
 			r.salt = salt[:]
@@ -230,19 +255,20 @@ func (s *Server) register(m *member, f frame) string {
 		if len(s.rooms) >= 256 {
 			return "busy"
 		}
-		for s.rooms[r.code] != nil {
-			r.code = alias()
+		if !s.assign(r, f) {
+			return "denied"
 		}
 		s.rooms[r.code] = r
 		return ""
 	}
-	if f.Type != "join" || !validAlias(f.Code) || !validToken(f.Token) {
+	short := f.Type == "short"
+	if !validAlias(f.Code) || (!short && (f.Type != "join" || !validToken(f.Token))) {
 		return "denied"
 	}
 	s.mu.Lock()
 	r := s.rooms[f.Code]
 	s.mu.Unlock()
-	if r == nil || r.app != f.App || subtle.ConstantTimeCompare([]byte(f.Token), []byte(r.token)) != 1 {
+	if r == nil || r.app != f.App || short && r.listing == nil || !short && subtle.ConstantTimeCompare([]byte(f.Token), []byte(r.token)) != 1 {
 		return "denied"
 	}
 	if len(r.hash) > 0 {
@@ -286,6 +312,10 @@ func (s *Server) control(c net.Conn, f frame, src *source) {
 		defer s.mu.Unlock()
 		if m.id == 1 {
 			delete(s.rooms, r.code)
+			s.prune()
+			if r.successor != "" && len(s.claims) < 2048 {
+				s.claims[r.code] = succession{r.app, r.successor, time.Now().Add(90 * time.Second)}
+			}
 			for id, g := range r.members {
 				if id != 1 {
 					kill(g)
@@ -296,7 +326,17 @@ func (s *Server) control(c net.Conn, f frame, src *source) {
 			r.members[1].send(frame{Type: "left", Peer: m.id})
 		}
 	}()
-	if writeFrame(c, frame{Type: "ready", Peer: m.id, Code: r.code, Token: r.token, Expiry: r.expiry.Unix()}) != nil {
+	reply := frame{Type: "ready", Peer: m.id, Code: r.code, Token: r.token, Expiry: r.expiry.Unix()}
+	if m.id == 1 {
+		reply.Successor = r.successor
+	}
+	if f.Type == "short" {
+		reply.Session = r.listing.Pin
+		s.mu.Lock()
+		reply.Policy = r.members[1].policy
+		s.mu.Unlock()
+	}
+	if writeFrame(c, reply) != nil {
 		return
 	}
 	c.SetDeadline(time.Time{})
@@ -335,6 +375,14 @@ func (s *Server) control(c net.Conn, f frame, src *source) {
 			return
 		}
 		switch msg.Type {
+		case "update":
+			if m.id != 1 || r.listing == nil || msg.Limit < 0 || msg.Limit > 9999 {
+				return
+			}
+			s.mu.Lock()
+			r.listing.Game = msg.Limit
+			r.listing.SpectatorOnly = msg.Policy
+			s.mu.Unlock()
 		case "ping":
 			if !m.send(frame{Type: "pong"}) {
 				return

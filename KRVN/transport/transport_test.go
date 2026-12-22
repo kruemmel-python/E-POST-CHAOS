@@ -10,7 +10,7 @@ import (
 	"encoding/pem"
 	"fmt"
 	"io"
-	"krvn/udp"
+
 	"math/big"
 	"net"
 	"os"
@@ -26,7 +26,7 @@ func identity(t *testing.T) (*tls.Config, string) {
 	if e != nil {
 		t.Fatal(e)
 	}
-	tmpl := &x509.Certificate{SerialNumber: big.NewInt(15), NotBefore: time.Now().Add(-time.Minute), NotAfter: time.Now().Add(2 * time.Hour), IPAddresses: []net.IP{net.IPv4(127, 0, 0, 1)}, KeyUsage: x509.KeyUsageDigitalSignature}
+	tmpl := &x509.Certificate{SerialNumber: big.NewInt(15), NotBefore: time.Now().Add(-time.Minute), NotAfter: time.Now().Add(2 * time.Hour), IPAddresses: []net.IP{net.IPv4(127, 0, 0, 1), net.IPv6loopback}, KeyUsage: x509.KeyUsageDigitalSignature}
 	der, e := x509.CreateCertificate(rand.Reader, tmpl, tmpl, pub, key)
 	if e != nil {
 		t.Fatal(e)
@@ -39,16 +39,16 @@ func identity(t *testing.T) (*tls.Config, string) {
 }
 func server(t *testing.T, tc *tls.Config, ca string, useUDP bool, ttl time.Duration) (Config, *Server, func()) {
 	t.Helper()
-	l, e := net.Listen("tcp4", "127.0.0.1:0")
-	if e != nil {
-		t.Fatal(e)
-	}
+	var l net.Listener
+	var e error
 	s := &Server{TLS: tc, TTL: ttl}
 	if useUDP {
-		s.UDP, e = udp.Listen(l.Addr().String())
-		if e != nil {
-			t.Fatal(e)
-		}
+		l, s.UDP, e = ListenPair("tcp4", "127.0.0.1:0")
+	} else {
+		l, e = net.Listen("tcp4", "127.0.0.1:0")
+	}
+	if e != nil {
+		t.Fatal(e)
 	}
 	ctx, stop := context.WithCancel(t.Context())
 	done := make(chan error, 1)

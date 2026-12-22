@@ -257,6 +257,7 @@ Keys readControls(int m){
         action(0),action(1),action(2),action(4),action(3)};
 }
 #include "tvprogramm.hpp"
+#include "dauerwm210.hpp"
 #include "test.hpp"
 #include "netzcampus.hpp"
 #include "netztest.hpp"
@@ -308,6 +309,7 @@ int play(){
         hub::resize();portal::enter();
         if(!smoke&&finder::user.use)finder::open();
     }
+    if(!smoke&&!endurance::duration)online::station::begin();
     FrameClock clock;
     if(!clock.open())info("Bildausgabe prüfen");
     if(smoke){
@@ -348,6 +350,7 @@ int play(){
         if(scene!=Pause)t+=elapsed;
         lag+=elapsed*modi::rate()*hub::cinema::speed();
         online::poll();
+        online::station::tick();
         online::syncTour();
         if(scene!=Lobby)biography=false;
         if(scene!=Lobby&&scene!=Pause)bindings::visible=false;

@@ -4,7 +4,7 @@
 struct Standby {
     int seat=0,hidden=0,mask=0,left=0,right=1,challenge=0;
     bool running=false,big=false,enabled=false;
-    string token,image;
+    string token,image,reclaim;bool published=false;
     Claim slots[endpointCount]{};
     modi::Bracket cup{};
     Options options{};
@@ -30,9 +30,10 @@ string successorInfo(Link& recipient){
         in_addr source{};source.s_addr=x.ip;
         char ip[INET_ADDRSTRLEN]{};
         if(!inet_ntop(AF_INET,&source,ip,sizeof(ip)))break;
-        w.byte(nextHost);w.text(ip);w.text(x.backupPin);w.text(successorCode);
+        w.byte(nextHost);w.text(internet::v2?"KRVN":ip);w.text(x.backupPin);w.text(internet::v2?internet::roomCode:successorCode);
         w.data+=recipient.future;
         if(nextHost==recipient.id){
+            if(internet::v2){w.text(internet::claim);w.byte(internet::net.listed);}
             w.byte(opt.lives);w.word(opt.seconds);w.byte(opt.difficulty);w.byte(opt.gravity);w.byte(opt.frequency);w.byte(opt.chaos);
             w.byte(clamp(run.shift.hidden,0,3));w.byte(run.shift.activeSeats&15);
             for(auto i:run.shift.seats)w.byte(clamp(i,0,3));
@@ -52,13 +53,20 @@ string ticketBytes(Reader& in){
 }
 bool receiveSuccessor(const string& packet){
     Reader in{packet};in.byte();int id=in.byte(9);
-    if(internet::active&&id)return false;
+    if(internet::active&&!internet::v2&&id)return false;
     if(!id){backup=Standby{};nextHost=-1;successorIP.clear();successorPin.clear();successorCode.clear();return in.done();}
     string ip=in.text(),pin=in.text(),key=in.text();
-    if(audience(id)||!validAddress(ip)||!fingerprintOK(pin)||key.size()!=8||key.find_first_not_of("0123456789")!=string::npos)return false;
+    if(audience(id)||!fingerprintOK(pin))return false;
+    if(internet::v2){
+        if(ip!="KRVN"||key!=internet::roomCode)return false;
+    }else if(!validAddress(ip)||key.size()!=8||key.find_first_not_of("0123456789")!=string::npos)return false;
     Standby fresh{};
     fresh.token=ticketBytes(in);
     if(id==server.id){
+        if(internet::v2){
+            fresh.reclaim=in.text();fresh.published=in.byte(1);
+            if(fresh.reclaim.size()!=43||fresh.reclaim.find_first_not_of("0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_")!=string::npos)return false;
+        }
         auto& o=fresh.options;
         o.lives=in.byte(9);o.seconds=in.word();o.difficulty=in.byte(14);o.gravity=in.byte(4);o.frequency=in.byte(4);o.chaos=in.byte(1);
         if(o.seconds>10800)return false;
@@ -119,18 +127,27 @@ bool restoreMatch(const Standby& b){
         auto& c=claims[i];c=b.slots[i];c.until=now+20000;c.mode=3;c.group=b.group[i];c.round=desk::sheet.id;
         c.role=audience(i)?0:i<4?slot[i]:fleetRole[indexOf(i)];
     }
-    if(b.running)waitForGuests=now+3500;
+    if(b.running){
+        standInFor(0);
+        for(int i=1;i<10;i++)if(i!=b.seat&&!b.slots[i].key.empty())standInFor(i);
+        waitForGuests=now+3500;
+    }
     return true;
 }
 void activateTransfer(){
     auto job=transfer;transfer={};auto saved=migrating;migrating=Standby{};
     bool recover=saved.running||saved.enabled;
     if(job.promote){
-        if(!startHost(job.ip.starts_with("127."),job.pin)){
+        if(internet::v2){
+            loadAlias();internet::net.title=alias;internet::net.listed=saved.published;
+            internet::net.game=job.rules.rule;internet::net.spectate=true;
+            internet::claim=saved.reclaim;
+        }
+        if(!startHost(job.ip.starts_with("127."),job.pin,internet::v2)){
             if(transport::changeRoom)transport::changeRoom(0);
             message="Hostwechsel fehlgeschlagen. Port prüfen.";panel=true;return;
         }
-        code=job.key;opt=job.rules;mode[0]=1;slot[0]=job.role;
+        code=internet::v2?"KRVN":job.key;opt=job.rules;mode[0]=1;slot[0]=job.role;
         for(int i=1;i<4;i++)mode[i]=3;
         if(recover&&!restoreMatch(saved)){
             scene=Lobby;leave("Letzter Kampfstand ungültig. Raum geschlossen.");panel=true;return;
@@ -140,7 +157,7 @@ void activateTransfer(){
         address=job.ip;expectedPin=job.pin;watchOnly=job.watch;code=job.key;
         restoreRole=job.watch||recover?-1:job.role;
         if(recover){resumeKey=saved.token;reconnects=1;}
-        if(!join(recover)){restoreRole=-1;message="Ersatzhost nicht erreichbar.";panel=true;}
+        if(!join(recover,internet::v2)){restoreRole=-1;message="Ersatzhost nicht erreichbar.";panel=true;}
     }
 }
 

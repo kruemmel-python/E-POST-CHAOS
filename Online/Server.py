@@ -136,6 +136,10 @@ class Room:
         if args.turnier:
             args.modus = 9
         self.ladder = Ledger(args.rangliste, args.saison) if args.rangliste else None
+        if getattr(args, "welt", None):
+            if not self.ladder:
+                raise ValueError("--welt benötigt --rangliste")
+            self.ladder.federate(args.welt)
         self.entrants = {}
         self.last_pos = 0
         self.world_shown = False
@@ -575,6 +579,7 @@ def options():
     p.add_argument("--zuschauer", type=int, choices=range(25), default=24)
     p.add_argument("--moderation", type=Path)
     p.add_argument("--rangliste", type=Path)
+    p.add_argument("--welt", type=Path, action="append", help="Weitere betreute Saisondatei für die Weltrangliste")
     p.add_argument("--saison", default=time.strftime("%Y-%m"))
     p.add_argument("--modus", type=int, default=0)
     p.add_argument("--arena", type=int, default=0)

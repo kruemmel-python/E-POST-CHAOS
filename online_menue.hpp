@@ -75,6 +75,7 @@ void activate(){
     join();
 }
 string krText(const string& s){return language::translate(s);}
+#include "krvn_adapter/browser.hpp"
 string connectionLabel(const Link& x){
     auto s=internet::net.stats(x.peerId);
     return (x.id<0?"TLS":("P"+to_string(x.id+1)))+string("   ")+s.path+"   "+to_string(s.rtt)+" ms";
@@ -82,7 +83,7 @@ string connectionLabel(const Link& x){
 bool krKey(SDL_Keycode k){
     using namespace internet;
     if(active&&host()&&(k==SDLK_C||k==SDLK_K)){
-        auto value=net.invite();
+        auto value=v2?roomCode:net.invite();
         if(value.empty())info("Verbindung wird aufgebaut …");
         else if(SDL_SetClipboardText(value.c_str()))info("Einladung kopiert");
         return true;
@@ -118,8 +119,16 @@ bool krKey(SDL_Keycode k){
 void key(SDL_Keycode k){
     if(retryAt||transfer.due){if(k==SDLK_ESCAPE||k==SDLK_F5){leave();panel=false;}return;}
     if(k==SDLK_V&&(SDL_GetModState()&SDL_KMOD_CTRL)&&pane!=Pane::Connection)return;
+    if(world::active){world::key(k);return;}
+    if(publicRooms::visible){publicRooms::key(k);return;}
+    if(pane==Pane::Connection&&state==Off&&!internet::review){
+        if(k==SDLK_P){publicRooms::open();return;}
+        if(k==SDLK_W){world::open();return;}
+    }
     if(pane==Pane::Connection&&krKey(k))return;
-    if(pane==Pane::Connection&&host()&&k==SDLK_F7){tv::open();return;}
+    if(pane==Pane::Connection&&host()&&(k==SDLK_F7||k==SDLK_7||k==SDLK_8)){
+        tv::open(k==SDLK_7?1:k==SDLK_8?2:0);return;
+    }
     if(k==SDLK_D){if(pane==Pane::Office)closeExtras();else office();return;}
     if(pane!=Pane::Connection){extrasKey(k);return;}
     if(k==SDLK_SPACE||k==SDLK_L){extras();return;}
@@ -174,6 +183,11 @@ void key(SDL_Keycode k){
 void mouse(float x,float y){
     if(y<95&&x>1030){key(SDLK_ESCAPE);return;}
     if(retryAt||transfer.due)return;
+    if(world::active)return;
+    if(publicRooms::visible){publicRooms::click(x,y);return;}
+    if(pane==Pane::Connection&&state==Off&&!internet::review&&x>=113&&x<587&&y>=428&&y<520){
+        key(y<476?SDLK_P:SDLK_W);return;
+    }
     if(internet::review){
         if(y>=360&&y<420)key(SDLK_R);
         if(y>=420&&y<461)key(SDLK_Z);
@@ -186,7 +200,7 @@ void mouse(float x,float y){
     if(pane!=Pane::Connection){extrasMouse(x,y);return;}
     if(y>=620&&y<661&&x>=80&&x<1200){
         if(state==Off)key(x<453?SDLK_L:x<827?SDLK_Z:SDLK_F);
-        else if(inRoom())key(x<640?SDLK_L:host()?SDLK_F7:SDLK_F);
+        else if(inRoom())key(host()?(x<360?SDLK_L:x<640?SDLK_F7:x<920?SDLK_7:SDLK_8):(x<640?SDLK_L:SDLK_F));
         return;
     }
     if(host()&&y>=171&&y<265){key(x>791?SDLK_RIGHT:x>570?SDLK_K:SDLK_C);return;}
@@ -219,6 +233,8 @@ void draw(){
     label("ESC   Zurück",1146,52,19,milk,1);
     stripe(550,28,226,44,pane==Pane::Office?gold:0x353b5d);
     label("D   Leitstelle",668,49,19,pane==Pane::Office?ink:milk,1);
+    if(world::active){world::draw();return;}
+    if(publicRooms::visible){publicRooms::draw();return;}
     if(pane==Pane::League){drawLeague();return;}
     if(pane==Pane::Office){drawOffice();return;}
     if(pane==Pane::Directory){drawDirectory();return;}
@@ -245,7 +261,11 @@ void draw(){
         label("H   Auf diesem PC hosten",350,314,22,focus==0?ink:milk,1);
         stripe(152,369,387,58,0x444966);
         label("I   "+krText("Internetraum erstellen"),350,397,21,milk,1,0,364,false);
-        label("Strg + V   Einladung einfügen",350,465,18,pale,1);
+        label("Strg + V   Einladung einfügen",350,257,16,pale,1);
+        stripe(152,431,387,44,red);
+        label("P   "+krText("Öffentliche Räume"),350,453,20,milk,1,0,350,false);
+        stripe(152,479,387,42,ink);
+        label("W   "+krText("Weltrangliste"),350,500,18,gold,1,0,350,false);
         label("B   Beitreten",915,209,27,gold,1);
         for(int i=1;i<=2;i++){
             int y=248+(i-1)*90;
@@ -260,8 +280,8 @@ void draw(){
     }else{
         box(149,171,982,368,0x303451);
         if(internet::active){
-            label(host()?"C   "+krText("Einladung kopieren"):krText("Privater Internetraum"),640,198,23,gold,1,0,906,false);
-            label(internet::broker,640,243,21,pale,1,0,917,false);
+            label(host()?"C   "+krText(internet::v2?"Kurzcode kopieren":"Einladung kopieren"):(internet::v2?krText("Netzwerkdiagnose"):krText("Privater Internetraum")),640,198,23,gold,1,0,906,false);
+            label(internet::broker+(host()&&internet::v2?"   /   "+internet::roomCode:""),640,243,21,pale,1,0,917,false);
             if(!internet::ready||(!host()&&!server.secure))label("Verbindung wird aufgebaut …",640,304,23,milk,1);
             else if(host()){
                 vector<string> links;
@@ -305,8 +325,12 @@ void draw(){
         optionTile(1,3,620,watchOnly?"Z    Zuschauen":"Z    Mitspielen",watchOnly);
         optionTile(2,3,620,"F    Adresse speichern");
     }else if(inRoom()){
-        optionTile(0,2,620,"L    Raum, Team & Abstimmung",true);
-        if(host())optionTile(1,2,620,"F7    TV  /  KI-Marathon");
+        optionTile(0,host()?4:2,620,"L    Raum, Team & Abstimmung",true);
+        if(host()){
+            optionTile(1,4,620,"F7    TV  /  KI-Marathon");
+            optionTile(2,4,620,"7    "+krText("Weltmeisterschaft"));
+            optionTile(3,4,620,"8    "+krText("Gemeinsame Firma"));
+        }
         if(!host()&&!internet::active)optionTile(1,2,620,"F    Adresse speichern");
     }
     bool feedback=inRoom()&&t<until&&!notice.empty();

@@ -1,4 +1,4 @@
-# KRVN 1.0 · Räume und Vermittlung
+# KRVN 2.0 · Räume und Vermittlung
 
 ## Vertrauensgrenzen
 
@@ -22,7 +22,7 @@ Präfix `KRVN1.`, anschließend ungepolstertes Base64url nach RFC 4648, zusammen
 | Expiry | UTC Unixzeit in ganzen Sekunden, maximal 24 Stunden Gültigkeit. Clients tolerieren eine Minute Vorlauf bei der Prüfung der Obergrenze |
 | RelayOnly | Boolesche Raumrichtlinie. Ein Gast kann sie zusätzlich lokal aktivieren |
 
-Die Kurzkennung ist nur ein Alias. Es gibt keinen Beitritt über Code ohne Zugangsnachweis und vollständige Vertrauensdaten. Das Passwort ist nie Teil der Einladung. Nach dem Parsen müssen Anwendungen den Betreiber selbst prüfen und vor dem Verbindungsaufbau bestätigen. `Open` ist der ausdrückliche Auftrag zum Verbinden. `Parse` öffnet keine Sockets.
+Im privaten Modus 1.0 ist die Kurzkennung nur ein Alias. Bei explizit mit Metadaten eingerichteten [Räumen der Version 2.0](Verzeichnis.md) ist der Kurzcode zusammen mit dem konfigurierten Broker und gegebenenfalls dem Passwort ein Zugangsnachweis. Das Passwort ist nie Teil der Einladung. Nach dem Parsen müssen Anwendungen den Betreiber selbst prüfen und vor dem Verbindungsaufbau bestätigen. `Open` ist der ausdrückliche Auftrag zum Verbinden. `Parse` öffnet keine Sockets.
 
 ## TLS-Kontrollprotokoll
 
@@ -46,7 +46,7 @@ Prozessweit höchstens 256 Räume und 1024 TCP-Verbindungen. Je Quell-IP 128 off
 
 TCP-Puffer haben je Richtung 32 KiB. Schreibzugriffe laufen nach zehn Sekunden ab. Jede Richtung darf pro Einsekundenfenster bis zu 16 MiB übertragen. Die Obergrenzen pro Quell-IP und Raum betragen jeweils 128 MiB, global 512 MiB. Sind Budgets ausgeschöpft, wartet das betroffene Paar mit maximal einem 32-KiB-Lesepuffer je Richtung auf die nächste gemeinsame Freigabe. Bleibt diese zehn Sekunden lang aus, wird die Verbindung getrennt. Dies sind Schutzgrenzen und keine Zusicherung einer Datenrate.
 
-Passwörter sind höchstens 128 UTF-8-Bytes lang. Der Broker hält nur im Arbeitsspeicher den abgeleiteten Prüfwert mit frischem 32-Byte-Salz. Profil v1 verwendet PBKDF2-HMAC-SHA-256 mit 600000 Iterationen und 32 Byte Ergebnis. Höchstens zwei Berechnungen laufen gleichzeitig. Bei Überlast folgt busy. Es gibt keinen exportierbaren Passwortprüfwert im Clientprotokoll.
+Passwörter sind höchstens 128 UTF-8-Bytes lang. Der Broker hält nur im Arbeitsspeicher den abgeleiteten Prüfwert mit frischem 32-Byte-Salz. Profil v1 verwendet PBKDF2-HMAC-SHA-256 mit 600000 Iterationen und 32 Byte Ergebnis. Höchstens zwei Berechnungen laufen gleichzeitig. Bis zu 16 weitere Prüfungen warten höchstens vier Sekunden. Bei Überlast folgt busy. Es gibt keinen exportierbaren Passwortprüfwert im Clientprotokoll.
 
 ## Reproduktion
 

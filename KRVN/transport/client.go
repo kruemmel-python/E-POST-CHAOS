@@ -14,6 +14,8 @@ import (
 )
 
 type Config struct {
+	Directory                                    *Listing
+	Short, Reclaim, Successor                    string
 	Broker, CA, App, Pin, Password, Invite, Mode string
 	Limit, UDPPort                               int
 	RelayOnly                                    bool
@@ -26,6 +28,7 @@ type Event struct {
 	RTT  time.Duration
 }
 type Client struct {
+	Successor             string
 	Invite                string
 	ID                    uint32
 	Events                chan Event
@@ -78,22 +81,13 @@ func Open(ctx context.Context, f Config) (*Client, error) {
 	if f.UDPPort == 0 {
 		f.UDPPort = port
 	}
-	if port == 0 || !modeOK(f.Mode) || f.Mode == "direct" && f.RelayOnly || !id(f.App, 64) || !id(f.Pin, 128) || f.Limit < 2 || f.Limit > 32 || f.UDPPort < 1 || f.UDPPort > 65535 || len(f.Password) > 128 || !utf8.ValidString(f.Password) {
+	if port == 0 || !modeOK(f.Mode) || f.Mode == "direct" && f.RelayOnly || !id(f.App, 64) || (f.Short == "" || f.Pin != "") && !id(f.Pin, 128) || f.Limit < 2 || f.Limit > 32 || f.UDPPort < 1 || f.UDPPort > 65535 || len(f.Password) > 128 || !utf8.ValidString(f.Password) {
 		return nil, ErrProtocol
 	}
-	host, _, _ := net.SplitHostPort(f.Broker)
-	tc := &tls.Config{MinVersion: tls.VersionTLS13, ServerName: host}
-	if f.CA != "" {
-		b, e := os.ReadFile(f.CA)
-		if e != nil {
-			return nil, e
-		}
-		tc.RootCAs = x509.NewCertPool()
-		if !tc.RootCAs.AppendCertsFromPEM(b) {
-			return nil, ErrDenied
-		}
+	c, e := configured(f)
+	if e != nil {
+		return nil, e
 	}
-	c := &Client{Events: make(chan Event, 128), out: make(chan frame, 128), tc: tc, broker: f.Broker, udpAddr: net.JoinHostPort(host, strconv.Itoa(f.UDPPort)), mode: f.Mode, private: f.RelayOnly, done: make(chan struct{}), peers: map[uint32]*slot{}}
 	dur, finish := context.WithTimeout(ctx, 8*time.Second)
 	defer finish()
 	t, e := c.dial(dur)
@@ -114,7 +108,17 @@ func Open(ctx context.Context, f Config) (*Client, error) {
 	if f.Invite != "" {
 		typ = "join"
 	}
-	if e = writeFrame(t, frame{Type: typ, App: f.App, Mode: f.Mode, Policy: f.RelayOnly, Code: invite.Code, Token: invite.Token, Password: f.Password, Limit: f.Limit}); e != nil {
+	if f.Short != "" {
+		if !validAlias(f.Short) || f.Invite != "" {
+			return nil, ErrInvite
+		}
+		typ = "short"
+		invite.Code = f.Short
+	}
+	if typ == "create" && f.Directory != nil {
+		invite.Code = f.Reclaim
+	}
+	if e = writeFrame(t, frame{Directory: f.Directory, Successor: f.Successor, Type: typ, App: f.App, Mode: f.Mode, Policy: f.RelayOnly, Code: invite.Code, Token: invite.Token, Password: f.Password, Limit: f.Limit}); e != nil {
 		return nil, e
 	}
 	res, e := readFrame(t)
@@ -138,11 +142,21 @@ func Open(ctx context.Context, f Config) (*Client, error) {
 		return nil, ErrProtocol
 	}
 	c.ID = res.Peer
+	c.Successor = res.Successor
 	c.conn = t
 	t.SetDeadline(time.Time{})
 	if c.ID == 1 {
 		v := Invitation{f.Broker, f.UDPPort, f.App, f.Pin, res.Code, res.Token, res.Expiry, f.RelayOnly}
 		c.Invite = v.FormatInvite()
+		if _, e = Parse(c.Invite); e != nil {
+			return nil, e
+		}
+	} else if typ == "short" {
+		if invite.Code != res.Code || (f.Pin != "" && res.Session != f.Pin) {
+			return nil, ErrDenied
+		}
+		c.private = c.private || res.Policy
+		c.Invite = Invitation{f.Broker, f.UDPPort, f.App, res.Session, res.Code, res.Token, res.Expiry, c.private}.FormatInvite()
 		if _, e = Parse(c.Invite); e != nil {
 			return nil, e
 		}
@@ -153,6 +167,17 @@ func Open(ctx context.Context, f Config) (*Client, error) {
 	success = true
 	go c.run()
 	return c, nil
+}
+func (c *Client) Update(game int, spectators bool) bool {
+	if c.ID != 1 || c.Successor == "" || game < 0 || game > 9999 || c.ctx.Err() != nil {
+		return false
+	}
+	select {
+	case c.out <- frame{Type: "update", Limit: game, Policy: spectators}:
+		return true
+	default:
+		return false
+	}
 }
 func (c *Client) send(f frame) {
 	select {
@@ -346,4 +371,21 @@ func (c *Client) Drop(peer uint32) {
 		peer = c.ID
 	}
 	c.send(frame{Type: "drop", Peer: peer})
+}
+
+func configured(f Config) (*Client, error) {
+	host, _, _ := net.SplitHostPort(f.Broker)
+	tc := &tls.Config{MinVersion: tls.VersionTLS13, ServerName: host}
+	if f.CA != "" {
+		b, e := os.ReadFile(f.CA)
+		if e != nil {
+			return nil, e
+		}
+		tc.RootCAs = x509.NewCertPool()
+		if !tc.RootCAs.AppendCertsFromPEM(b) {
+			return nil, ErrDenied
+		}
+	}
+	c := &Client{Events: make(chan Event, 128), out: make(chan frame, 128), tc: tc, broker: f.Broker, udpAddr: net.JoinHostPort(host, strconv.Itoa(f.UDPPort)), mode: f.Mode, private: f.RelayOnly, done: make(chan struct{}), peers: map[uint32]*slot{}}
+	return c, nil
 }

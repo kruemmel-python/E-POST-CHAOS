@@ -4,8 +4,58 @@
 
 <p align="center">
   <strong>Plattformkampf für vier Personen · Großkampf für bis zu acht PCs</strong><br>
-  Windows x64 · Linux x64 mit Wine · 2.0.0 · 20 Sprachvarianten · Lokal &amp; online
+  Windows x64 · Linux x64 mit Wine · 2.1.0 · 20 Sprachvarianten · Lokal &amp; online
 </p>
+
+## 2.1.0 · Freitag – Jetzt eskaliert die ganze Welt!
+
+Mit **KR Virtual Network 2.0** findet ihr Mitspieler über eine gemeinsame Raumliste. Ihr könnt euch zum Kampf verabreden, bei der Dauer-WM zusehen oder gemeinsam entscheiden, ob die nächste Investition in Personal, Maschinen oder Kaffee fließt.
+
+### Downloads für 2.1.0
+
+| Download | Größe in Byte |
+|---|---:|
+| [Spiel für Windows x64 · alle 20 Handbücher](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.1.0/EPostChaos-2.1.0-Windows-x64.zip) | 1.108.015.305 |
+| [Spiel für Linux x64 mit Wine · experimentell](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.1.0/EPostChaos-2.1.0-Linux-x64-Wine.tar.gz) | 101.733.923 |
+| [Developer-ZIP · bereinigtes KR-Projekt](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.1.0/EPostChaos-2.1.0-Developer.zip) | 85.376.082 |
+| [KRVN 2.0 · Server für Windows x64](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.1.0/KRVN-2.0-Windows-x64.zip) | 11.488.867 |
+| [KRVN 2.0 · nativer Server für Linux x64](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.1.0/KRVN-2.0-Linux-x64.zip) | 12.724.420 |
+| [Prüfberichte und Aufnahmen](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.1.0/EPostChaos-2.1.0-Pruefberichte.zip) | 355.591 |
+| [SHA-256-Prüfsummen](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.1.0/SHA256SUMS.txt) | 582 |
+
+**Windows** · Entpacke die ZIP vollständig und starte **EPostChaos.exe**. Das Kampftutorial hilft dir bei der Tastenbelegung.
+
+**Linux** · Installiere Wine mit 64-Bit-Unterstützung. Öffne im entpackten Spielordner ein Terminal und starte das Spiel mit `bash Start.sh`. Der [Linux-Client](Linux/README.md) verwendet die Windows-EXE. Der KRVN-Server läuft nativ.
+
+**Handbuch** · Das [bebilderte Grundhandbuch 2.0.0](Spielanleitung.pdf) wird durch die [Online-Anleitung 2.1.0](docs/Freitag210.md) ergänzt. Die Offline-Tastenhilfe liegt in beiden Spielpaketen unter docs/Online210.html in 20 Sprachvarianten.
+
+[Release 2.1.0](https://github.com/kruemmel-python/E-POST-CHAOS/releases/tag/v2.1.0) · [Prüfbericht](docs/Abnahme210.md) · [Sprachen](docs/Sprachen180.md)
+
+### Online spielen
+
+| Öffentliche Räume | Gemeinsame Firmenschicht |
+|---|---|
+| ![Raumsuche mit Schnellspiel und Favoriten](docs/images/Raumsuche210.png) | ![Abstimmung über Kaffee, Personal und Maschinen](docs/images/Firma210.png) |
+
+**F5 → P** öffnet die Raumsuche. **F1** zeigt die Bedienung. Alle Spieler wählen denselben Vermittler. Wenn der Betreiber keine Adressliste mitgeliefert hat, kopiere seinen DNS-Namen samt Port und drücke **B**. Es ist kein öffentlicher Standardserver voreingestellt. Nur wer einen Vermittler betreibt, braucht eines der beiden Serverpakete.
+
+| Funktion | Bedienung |
+|---|---|
+| Schnellspiel nach Profilstärke | Q |
+| Raum veröffentlichen oder privat öffnen | H / K |
+| Kurzcode als Host kopieren, als Gast einfügen | C / V |
+| Gespeicherte Namen und Zuschauer | F / N / Z |
+| Direktverbindung ausdrücklich zulassen | R |
+| TV, Dauer-WM, gemeinsame Firmenschicht als Host | F7 / 7 / 8 |
+| Letzte empfangene Weltrangliste | F5 → W |
+
+Direktverbindungen geben den Gegenstellen IP-Adressen preis. Die Vorgabe ist Relay. Anzeigenamen können mehrfach vorkommen. Für die Saisonwertung braucht es einen eingerichteten Saisonserver.
+
+[Spielanleitung für 2.1](docs/Freitag210.md) · [Dauerbetrieb](docs/DauerWM210.md) · [Netzwerk und Hostwechsel](krvn_adapter/README.md) · [Vermittler bereitstellen](KRVN/docs/Betrieb210.md) · [Protokoll](KRVN/docs/Verzeichnis.md)
+
+### Was wurde geprüft?
+
+Der Build aus dem Entwicklerpaket, die frische Windows-Installation und das [Linux-Spiel unter Wine](Linux/Testbericht.txt) bestanden jeweils 1.079 integrierte Prüfungen. Die Netzwerktests liefen lokal. Sie umfassten Direktverbindungen, Relay, Wiederbeitritt, Hostwechsel und einen späten Zuschauerbeitritt. Tests über unabhängige Internetanschlüsse stehen aus.
 
 ## 2.0.0 · Donnerstag – Die Firma schläft nie!
 
@@ -18,31 +68,6 @@ In der Firmenstadt findest du Investitionen, E-POST TIMES und das autonome Train
 | KI-Marathon | Team-WM |
 |---|---|
 | ![Programmauswahl](docs/images/KI-Marathon200.png) | ![Mannschaftswertung](docs/images/Team-WM200.png) |
-
-### Downloads für 2.0.0
-
-| Download | Größe in Byte |
-|---|---:|
-| [Windows x64 · Spiel mit allen 20 Handbüchern](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.0.0/EPostChaos-2.0.0-Windows-x64.zip) | 1.113.339.737 |
-| [Linux x64 · Spiel mit Wine, experimentell · deutsches Handbuch](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.0.0/EPostChaos-2.0.0-Linux-x64-Wine.tar.gz) | 100.414.176 |
-| [Developer-ZIP · bereinigtes KR-Projekt](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.0.0/EPostChaos-2.0.0-Developer.zip) | 85.260.337 |
-| [Alle 20 Handbücher · PDF und Text](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.0.0/EPostChaos-2.0.0-Handbuecher.zip) | 1.058.552.335 |
-| [Prüfberichte zum Spiel](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.0.0/EPostChaos-2.0.0-Pruefberichte.zip) | 4.700.188 |
-| [Deutsches Handbuch · 710 Seiten](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.0.0/Spielanleitung.pdf) | 66.158.479 |
-| [Deutsches Handbuch · Text](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.0.0/Spielanleitung.txt) | 187.398 |
-| [Linux x64 · nativer KRVN-Broker und Beispielclient](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.0.0/KRVN-1.0-Linux-x64.zip) | 12.665.639 |
-| [Windows x64 · KRVN-Broker und Beispielclient](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.0.0/KRVN-1.0-Windows-x64.zip) | 11.438.403 |
-| [KRVN · Quellcode](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.0.0/KRVN-1.0-Source.zip) | 55.518 |
-| [KRVN · Prüfberichte](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.0.0/KRVN-1.0-Pruefbericht.zip) | 111.723 |
-| [SHA-256-Prüfsummen](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.0.0/SHA256SUMS.txt) | 1.029 |
-
-**Windows** · Entpacke die ZIP vollständig und starte **EPostChaos.exe**. Im Kampftutorial kannst du zuerst Tastatur und Controller anpassen.
-
-**Linux** · Installiere Wine mit 64-Bit-Unterstützung, entpacke das Spiel und starte im entpackten Ordner `bash Start.sh`. Das [Linux-Paket](Linux/README.md) enthält die deutsche Anleitung. Die anderen Sprachen stehen im Handbuchpaket bereit. Der native Linux-Broker ist ein separater Server.
-
-[Release 2.0.0](https://github.com/kruemmel-python/E-POST-CHAOS/releases/tag/v2.0.0) · [Sprachen](docs/Sprachen180.md) · [Private Interneträume](krvn_adapter/README.md) · [Entwurf für öffentliche P2P-Räume](docs/P2P-Konzept.md)
-
-Die Windows-Installation, der Build aus dem Entwicklerpaket und die [Wine-Ausgabe](Linux/Testbericht.txt) bestanden jeweils 1.031 integrierte Prüfungen. Im beschleunigten Komplettprogramm liefen 699 von 699 Sendungen durch. Bei Stationen mit eigenem Menü zeigt die KI den Einstieg. Der Wine-Test lief in Ubuntu 24.04 unter WSL mit Wine 9.0 und einem separaten Profil. Die isoliert entpackte Wine-Laufzeit benötigte die zlib1.dll aus dem Ubuntu-Paket im Wine-Systemverzeichnis. Tests auf einem eigenständigen Linux-Desktop, mit echten Headsets und über getrennte Internetanschlüsse stehen aus.
 
 ## Private Interneträume mit KR Virtual Network
 
@@ -67,7 +92,7 @@ Spielt über einen eigenen [KRVN-Broker](KRVN/README.md) zusammen oder erkundet 
 
 ![Firmenstadt mit Kameraregie](docs/images/stadt170.png)
 
-[100 Figuren](docs/Figuren150.md) · [100 Spielmodi](docs/Modi150.md) · [Neurozentrum](docs/Leben150.md) · [Spielnetz](docs/Mehrspieler.md) · [Anleitung 2.0.0](Spielanleitung.pdf) · [Prüfbericht](docs/Abnahme200.md)
+[100 Figuren](docs/Figuren150.md) · [100 Spielmodi](docs/Modi150.md) · [Neurozentrum](docs/Leben150.md) · [Spielnetz](docs/Mehrspieler.md) · [Anleitung 2.0.0](Spielanleitung.pdf) · [Online-Ergänzung 2.1](docs/Freitag210.md) · [Prüfbericht](docs/Abnahme210.md)
 
 Kaffee-Klaus setzt zum Koffein-Sprint an. Kerstins Brief trifft dich ein zweites Mal auf dem Rückweg. Und während du noch überlegst, wer den Papierstau behebt, wechselt das Förderband die Richtung.
 
@@ -339,11 +364,11 @@ Bei Solo-Einsätzen, Firmenpokal und reinen Computerpartien schauen die Gäste z
 
 ## Handbuch und Entwicklung
 
-**[Developer-ZIP 2.0.0 herunterladen](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.0.0/EPostChaos-2.0.0-Developer.zip)** · [Dateigrößen und Prüfsummen](#downloads-für-200)
+**[Developer-ZIP 2.1.0 herunterladen](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.1.0/EPostChaos-2.1.0-Developer.zip)** · [Dateigrößen und Prüfsummen](#downloads-für-210)
 
 Das bereinigte Quellpaket enthält das KR-Projekt, TATARUS, die Serverquellen, die Musikbank und den Handbuchgenerator. Entpacke die ZIP und öffne `EPostChaos/EPostChaos.krproject` in der KR Compiler IDE. Die beiliegende `README.md` erklärt die Voraussetzungen und den ersten Build.
 
-SHA-256 der Developer-ZIP · `e1a68ec8657779df4ee60000b97dfa7e925a5c1cc8d5d6f5dadcb1db6f6d5f8a`
+SHA-256 der Developer-ZIP · `fb1e6cfa05846afa493b49e0f5786944f3ca04cfb238282d39aee72b4f85a3fb`
 
 - **[Bebildertes Handbuch](Spielanleitung.pdf)** · 710 Seiten mit [KI-Marathon](Spielanleitung.pdf#page=705), [Mittwoch](Spielanleitung.pdf#page=676), [Kampftutorial](Spielanleitung.pdf#page=643), [Wegweiser](Spielanleitung.pdf#page=355), [Sportarten](Spielanleitung.pdf#page=356), [100 Personalakten](Spielanleitung.pdf#page=436) und Registern für alle Modi, Arenen und Campusorte. Im Spiel öffnest du es mit <kbd>F8</kbd>. Eine [Textfassung](Spielanleitung.txt) liegt ebenfalls bei.
 - **[Projekt bauen und testen](docs/Entwicklung.md)** · KR Compiler IDE, C++20, Rust, Go und SDL3. Der Leitfaden beschreibt den Windows-Build, die Tests und die Erzeugung des Handbuchs.

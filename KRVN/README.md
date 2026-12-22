@@ -1,6 +1,6 @@
-# KR Virtual Network 1.0
+# KR Virtual Network 2.0
 
-KRVN verbindet Anwendungen in privaten Sternnetzen über ausgehende Verbindungen zu einem selbst betriebenen Broker. Peer 1 ist der Host. Die übrigen IDs gelten im aktuellen Raum. Es entstehen keine Windows-Netzadapter oder Routen.
+KRVN verbindet Anwendungen über ausgehende Verbindungen zu einem selbst betriebenen Broker. Version 2.0 ergänzt die private Einladung um [öffentliche Räume, Kurzcode und Hostwechsel](docs/Verzeichnis.md). Peer 1 ist der Host. Die übrigen IDs gelten im aktuellen Raum. Es entstehen keine Windows-Netzadapter oder Routen.
 
 ## Eigenständig bauen
 

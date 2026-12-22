@@ -2,9 +2,9 @@
 param([switch]$Pruefen,[string]$Sprache=(Get-UICulture).Name)
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Windows.Forms
-$ziel=Join-Path $env:LOCALAPPDATA 'Programs\EPostChaos\2.0.0'
+$ziel=Join-Path $env:LOCALAPPDATA 'Programs\EPostChaos\2.1.0'
 if($Pruefen){Write-Output $ziel;return}
-$caption='E-POST CHAOS 2.0.0'
+$caption='E-POST CHAOS 2.1.0'
 $installer=Join-Path $PSScriptRoot 'Installieren.ps1'
 $data=& $installer -Sprachdaten -Sprache $Sprache
 $msg=$data.Messages

@@ -117,6 +117,9 @@ type member struct {
 	token            [32]byte
 	verified, direct bool
 	rate             quota
+	pending          netip.AddrPort
+	challengeToken   [32]byte
+	expires          time.Time
 }
 type quota struct {
 	epoch          time.Time
@@ -198,11 +201,18 @@ func (r *Relay) Remove(key [32]byte) {
 func (r *Relay) loop() {
 	defer close(r.done)
 	var buf [maxPacket + 1]byte
+	var diagnostics quota
 	for {
 		n, addr, e := r.socket.ReadFromUDPAddrPort(buf[:])
 		if e != nil {
 			if errors.Is(e, net.ErrClosed) {
 				return
+			}
+			continue
+		}
+		if n == 20 && diagnostics.allow(time.Now(), 44, 32) {
+			if answer := binding(buf[:n], addr); answer != nil {
+				r.socket.WriteToUDPAddrPort(answer, addr)
 			}
 			continue
 		}
@@ -227,6 +237,24 @@ func (r *Relay) handle(addr netip.AddrPort, p []byte) {
 		return
 	}
 	if m.addr.IsValid() && m.addr != addr {
+		// Keep the existing route until the new address proves reachability.
+		if !m.verified || (p[16] != hello && p[16] != proof) {
+			return
+		}
+		t, b := m.in.unpack(p)
+		if t == hello && len(p) == maxPacket {
+			m.pending = addr
+			m.expires = now.Add(3 * time.Second)
+			rand.Read(m.challengeToken[:])
+			r.socket.WriteToUDPAddrPort(m.out.pack(challenge, m.challengeToken[:]), addr)
+			return
+		}
+		if t != proof || m.pending != addr || !now.Before(m.expires) || subtle.ConstantTimeCompare(b, m.challengeToken[:]) != 1 {
+			return
+		}
+		m.addr = addr
+		m.pending = netip.AddrPort{}
+		r.announce(m)
 		return
 	}
 	t, b := m.in.unpack(p)
@@ -252,6 +280,9 @@ func (r *Relay) handle(addr netip.AddrPort, p []byte) {
 		}
 		return
 	}
+	r.announce(m)
+}
+func (r *Relay) announce(m *member) {
 	if m.verified && m.peer.verified {
 		for _, a := range []*member{m, m.peer} {
 			var candidate []byte

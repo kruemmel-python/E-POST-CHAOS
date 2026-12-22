@@ -71,8 +71,46 @@ class Ledger:
                 current[3] += 3
         self.save()
 
+    def federate(self, regions):
+        # Only administrator-provided, authenticated season files. The host
+        # refreshes snapshots on change, without ever creating a missing file.
+        paths = {Path(p).resolve() for p in regions}
+        if self.path.resolve() in paths or len(paths) != len(regions) or len(paths) > 12:
+            raise ValueError("Region doppelt oder zu viele Regionen.")
+        self.regions = {}
+        for path in sorted(paths):
+            if not path.is_file():
+                raise FileNotFoundError(path)
+            stamp = path.stat().st_mtime_ns
+            self.regions[path] = stamp, Ledger(path, self.season)
+        self.refresh_at = 0
+
+    def combined(self):
+        import time
+        sources = []
+        current = time.monotonic()
+        if current >= getattr(self, "refresh_at", 0):
+            for path, (stamp, last) in getattr(self, "regions", {}).items():
+                try:
+                    changed = path.stat().st_mtime_ns
+                    if changed != stamp:
+                        self.regions[path] = changed, Ledger(path, self.season)
+                except (ValueError, OSError):
+                    # An interrupted regional transfer cannot displace a valid snapshot.
+                    continue
+            self.refresh_at = current + 5
+        sources.extend(ledger for _, ledger in getattr(self, "regions", {}).values())
+        rows = {}
+        for ledger in [*sources, self]:
+            for identity, (nick, games, wins, points) in ledger.data.get(self.season, {}).items():
+                row = rows.setdefault(identity, [nick, 0, 0, 0])
+                row[0] = nick
+                for index, value in enumerate((games, wins, points), 1):
+                    row[index] = min(100000000, row[index] + value)
+        return rows
+
     def packet(self):
-        rows = self.data.get(self.season, {})
+        rows = self.combined() if getattr(self, "regions", {}) else self.data.get(self.season, {})
         best = sorted(rows.values(), key=lambda row: (-row[3], -row[2], row[1], row[0]))[:8]
         return b"O" + small(self.season.encode()) + bytes([len(best)]) + b"".join(
             small(nick.encode()) + struct.pack("<iii", games, wins, points)

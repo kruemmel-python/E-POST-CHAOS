@@ -1,7 +1,7 @@
 #pragma once
 #include <shellapi.h>
 bool biography=false,research=false;
-constexpr auto gameVersion="2.0.0";
+constexpr auto gameVersion="2.1.0";
 std::filesystem::path manualPath(){
     wchar_t file[32768]{};
     auto n=GetModuleFileNameW(nullptr,file,32768);

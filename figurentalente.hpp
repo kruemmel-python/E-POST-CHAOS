@@ -2,6 +2,10 @@
 namespace talent {
 struct Appraisal {float caution=0,initiative=0;};
 Appraisal (*organism)(int role)=nullptr;
+// Only the authoritative host samples a replacement's values, once per vacant
+// seat. During resimulation the same immutable traits are used.
+Appraisal (*standIn)(int role)=nullptr;
+struct Reserve { int role=-1,round=-1;Appraisal values{}; } reserve[4];
 constexpr const char* profiles[]={"Draufgänger","Vorsichtiger Taktiker","Konterspezialist","Fallensteller","Gegenstandssammler",
     "Teamspieler","Opportunistischer Abstauber","Rettungsspezialist","Chaotischer Unberechenbarer","Strategischer Analyst"};
 int temper(int k);

@@ -1683,6 +1683,7 @@ d0e8f80f9fd1a67d: 11   /   STEMPELKAART
 4f31bdb34891a995: 11 Vechters
 1406b6e4486fdb58: 12   /   VERSIE 1.8.0
 6aca35c858ec5059: 12   /   VERSIE 2.0.0
+622e92c854104b12: 12   /   VERSIE 2.1.0
 15c31b8a434d1e9c: 12   /   CENTRALE
 94eba1e982bfc4fe: 12   De onzichtbare hand   •   29   Cel A1   •   36   Onbekende uitzondering
 36fe6199799fab0a: 12 / 12    •    Klaus tegen Torsten    /    Eén leven per figuur
@@ -1825,6 +1826,7 @@ f11fbc45c8fc4926: 2Kies met Tab En dan zie je de andere personages op de bestemm
 7cb8da5a0e449813: 2.X schrijft MeinStudio.epmod In de Mods map van uw profiel kopieer u uw eigen varianten onder een andere naam.
 938652756c89a4b1: 2Verander getallen met minen en plusen.\nActie uit. F1 Open de hulp.
 92b708c402c6c8a5: 2.0.0
+8a1b65c3fdeac35e: 2.1.0
 6d2e31c824a8ca04: 2.500 Prestaties
 44ad868f0c9c8d16: 2.500 € tot het maximum van de rekening
 1c85477322a06621: 20   /   NIEUWE MODIES VAN DE SPELLEN
@@ -2804,6 +2806,7 @@ fb3cf93f35107bca: Spring dicht bij de bal.
 bc5044eb4ceef3c2: Schatting van afstand
 a0cd6aca23f6be72: Afstand vinden
 222275e99c4c908f: Controleer afstand of rand
+2c4077ca6adace09: Stemmen
 953eaaf3dedb1b1a: Stemming
 fb54351b1751bdd6: Stemming in de stemkamer
 11274cd1a3bf14ec: crash.log
@@ -2893,6 +2896,7 @@ bc4a5800b9863bd7: Adres kopiëren
 e82e5e1ae398c983: Controleren van het adres en gebruik
 c4314f34eacc46a9: Controleren van het adres en gebruik Enter Bevestiging
 954158dff19b4767: Adresopslag
+1d31855a71ffd1a6: Adres en poort
 ce3b5ce03868012f: Adres wijzigen
 558bd35af9026413: Adres innemen
 35d8b94715f9376d: Adressen om het adres van het gemeenschappelijke netwerk of VPN te kiezen.
@@ -2959,6 +2963,7 @@ a34f10eaeef5817c: Geactiveerd
 50bf0866d85a0fcc: Activeer acht schakelaars.
 1dc9fed23f514880: Activeer de schakelaars en ontmasker de saboteur!
 391d6dacac43b0aa: Activiteit a potentie
+f602e3f149e6a6ce: Vernieuwen
 4acf65b16baf94fb: Alarmering van de rode pijler
 b899312003a184fe: Alarm in het rechterveld
 351410c2e3c5aee1: Alarm in het rechterveld • 1
@@ -3020,6 +3025,7 @@ a8db18e559cff175: Alle ID-kaarten inpakken
 baf9245cedea2e0a: Alle modi
 edea69a0d3dc9633: Alle zijplatforms vallen.
 e65d60941672d168: Alle paren
+685491a44564914b: Alle kamers
 5aa485bbb8b6a45f: Alle speltypen
 36fd4a1632ffc63d: Alle sporten
 08d3c5d04421464a: Alle storingen opgelost, Torsten kan naar huis.
@@ -3045,6 +3051,7 @@ f016fcf95930996f: Iedereen krijgt
 eac8afefa7156cbf: Iedereen heeft een versie nodig
 18a859f396b6dd78: Iedereen heeft een versie nodig 1.8.0Plaats lege stoelen P2 in het ploegenplan op "Off" of "Computer."
 8e338c3a22a36a45: Iedereen heeft een versie nodig 2.0.0Plaats lege stoelen P2 in het ploegenplan op "Off" of "Computer."
+38aea061a46daf6a: Iedereen heeft een versie nodig 2.1.0Plaats lege stoelen P2 in het ploegenplan op "Off" of "Computer."
 440e8e278afaa2bb: Alle drie partners, maximaal twee archieven
 eef2b97ea050fbcb: Alle drie partners, ten minste drie archieven
 4de6dea99d7889ea: Alle ontvangen
@@ -3073,6 +3080,7 @@ feaac942ed558988: Iedereen ontmoet zijn dubbelgangers en deelt elke ploeg in de 
 51d54f4fd5bd8ddb: Allen versie gebruiken
 dfd2dc6cf0d07b59: Allen versie gebruiken 1.8.0De host heeft een toegankelijk IPv4-adres nodig\nen TCP-haven 47931De verbinding is direct verbonden met TLS 1.3 Beschermd gebruik\neen vertrouwd lokaal netwerk of voor games via internet\nEr is geen centrale server, geen accounts\nEn het is geen automatische router release, en de code is voor deze kamer.
 94b038dce9ffc2b6: Allen versie gebruiken 2.0.0De host heeft een toegankelijk IPv4-adres nodig\nen TCP-haven 47931De verbinding is direct verbonden met TLS 1.3 Beschermd gebruik\neen vertrouwd lokaal netwerk of voor games via internet\nEr is geen centrale server, geen accounts\nEn het is geen automatische router release, en de code is voor deze kamer.
+a0a3c984838e1a9b: Allen versie gebruiken 2.1.0De host heeft een toegankelijk IPv4-adres nodig\nen TCP-haven 47931De verbinding is direct verbonden met TLS 1.3 Beschermd gebruik\neen vertrouwd lokaal netwerk of voor games via internet\nEr is geen centrale server, geen accounts\nEn het is geen automatische router release, en de code is voor deze kamer.
 7c2aa4ad7bf4ef67: Verzamel alle vier de kaarten
 412eff98158bc12d: Elke vier seconden verandert het doel.
 e7b064109dec6f53: Alle vier de reserve in acht nemen, en de budgetten zijn geldig tot middernacht.
@@ -3849,6 +3857,7 @@ f838a397fd751e05: Voorbeeld met vier plaatsen en uitvoeringen van 9, 9, 6 en 0De
 7e59ffc034627f03: Voorbeelden • Opgeladen slag\s
 4d7e9079ca0fb1b5: Bijstand
 531903707142d047: Toetreding
+156e841597dde21e: Meekijken
 58b1b14742399858: Aansluiten bij gratis AI plaatsen toegestaan in de strijd
 502661d7176efcdc: Toetreding tot de tribune. R regelt bereidheid, Q en E de stemming
 c7cde97d3434e0cc: Laden
@@ -4122,6 +4131,7 @@ cff52a7a049e599d: Blijf alsjeblieft kalm.
 1f90b85dd93e34d1: Kom onmiddellijk terug, de printer heeft Prokura.
 651ba720ed348efb: Bel me later.
 3c8c01aae8488f09: Eerst de nietjes verwijderen.
+bd8142a62b63784c: Even geduld …
 b82156f16cd101c3: Activeer alstublieft meer stoelen!
 3c58899b727eeddd: Breng uw bureaurand aan.
 e69958bea33ad1b2: Plaats eerst de sleutel op een vrije stoel.
@@ -5237,6 +5247,7 @@ a019200f29a704ad: Gegevensjam • 3
 a019190f29a6f8c8: Gegevensjam • 4
 a0191a0f29a6fa7b: Gegevensjam • 5
 50836db92ccc3f2c: Datum
+e65e629f6ff7f859: Doorlopend WK
 963d5cffa825e580: Permanente volgorde
 fb41b886e2698e40: Continu bedrijf starten
 f37aef8ac71dc9d4: Eindeloze dienst
@@ -5969,6 +5980,7 @@ fbb462f4a9a7ccdb: De productie neemt toe 7Express-bestemming   Ventilatorcurve.
 441ca66dabfde9a4: De hartslagklok kondigt aan.
 9c296a5e0c3d9f37: De bureaubladen veren
 c210b9762ad0f4e3: De oprit vergrendelen
+6402536e5ab1e752: Zoeken gebruikt het niveau van je profiel.
 3d9bb31217fa7f2c: De opstand wint de vierdaagse week.
 a72aab87c8499d89: De rekening, alstublieft.
 1f6a56c8c3680e3a: Het redactieteam rapporteert over de lopende operatie.
@@ -6729,6 +6741,7 @@ fda1a9745b47fac5: E-POST CHAOS
 f24fbbb4d3b028ea: E-POST CHAOS / Spelserver
 fdcc2d0b9bab6593: E-POST CHAOS   /   1.8.0
 2702d5dcc734f4ae: E-POST CHAOS   /   2.0.0
+2ec578dccb590935: E-POST CHAOS   /   2.1.0
 579e8eecc1c7bf9b: E-POST CHAOS   /   Klok uit of knock-out!
 c8fd2ac87e5d1d34: E-POST CHAOS / Serverbeheer
 786dfe9ae085d59b: E-POST CHAOS / Bestuursraad
@@ -6737,8 +6750,10 @@ e9d766295d255a45: E-POST CHAOS TV
 8794ff5d8e34d9ae: E-POST CHAOS TV  /  Bij een vergadering
 a6d41f96283b03d2: E-POST CHAOS | Spelhandleiding 1.8.0
 f5a104af21d79527: E-POST CHAOS | SPELHANDLEIDING 2.0.0
+ec9841af1c9e87a0: E-POST CHAOS | SPELHANDLEIDING 2.1.0
 b0f1b42692967390: E-POST CHAOS . After-work of escalatie!\nWindows x64 · versie 1.8.0
 ba9d68420e3d8801: E-POST CHAOS . After-work of escalatie!\nWindows x64 · versie 2.0.0
+b20145420960a93a: E-POST CHAOS . After-work of escalatie!\nWindows x64 · versie 2.1.0
 8282438dca9125f9: E-POST LEVEND
 4bf3b97219e7ba3a: E-POST League
 dc44857ce4af9c88: E-POST NIEUWS
@@ -8193,6 +8208,7 @@ c783f90be051851c: Bijna allemaal zijn ze weg.
 fc851471066c7fca: Vermoeidheid\s\s\s
 130d5c4b67f2061a: Favorieten
 51ba0e21a040948e: Favorieten\s
+c53fecc28b912106: Favoriet verwijderd
 adbdf7afdd5c1bc5: Favorieten opgeslagen
 20a4e5234e835ff9: Favorieten
 4c9c3211b24b3d50: Opgeslagen favorieten. Verwijder eerst een item.
@@ -8786,6 +8802,7 @@ fb19c2604b8df241: Vrijstelling · Hits
 25e9324313961141: Vriend
 01518bfa47ff202c: Vrienden
 35836c657d866e02: Vrienden en rivalen
+8f1eff220989f81b: Vrienden volgen
 f46806ba1ae29f1e: Vriendschap
 978464661758a212: Vrijdag
 9c5000a9ec4074d8: Vrijdag 15:59
@@ -9404,6 +9421,7 @@ caa97786f799f05d: Antidotum   ROWS · VOORUITGANG
 fb8015022bc5a6da: Antidotum   CELLEN · STANDAARD
 aab506d978b6d972: Itemfrequentie, gebeurtenissen, zwaartekracht en muziek.
 4c877957f899155d: Artikelverzamelaars
+c2b11995aceda20c: Andere speler
 17e36bd033bdcd52: Voorwerpen
 125bab18292e19be: Items sneller laden
 a1224adde07b3640: Aankomend verkeer
@@ -9454,6 +9472,7 @@ c18834315f7b52bd: Geheim document
 f846389bdd8c4c03: Geheime verdieping 11
 3fd533b8b481be80: Geheime clausule
 41d4c6159f801b50: Geheime pogingen
+e650519c6c795f06: Geheime kamer
 3a89082e3eec7f19: Geheime finale van KR-IDE
 986717a48b93a36d: Niveau van vertrouwelijkheid
 5884973fabc5376a: Geheim laboratorium
@@ -9503,6 +9522,7 @@ f50fd894d8d18775: Samen in het netwerk
 4c1c6a30788dd4d7: Samen worden zes mensen gered.
 6159e4dde1635c3f: Samen worden zes mensen gered.  /  Neem links op, laat rechts vallen.
 7bfd858812481f98: Tekent samen
+7f2261826622363d: Gedeeld bedrijf
 0beb6c1da18a283f: Gezamenlijk beheer
 2232570d68c4bc4f: Gezamenlijk beheer vereist online/board.py. informatie is beschikbaar in
 9767bd8e3d663da2: Gezamenlijk beheer vereist online/board.py. informatie is beschikbaar in\ndocs/Board160.md.
@@ -10679,12 +10699,15 @@ ee0107796006471b: CONTOSPERPENS
 35ccb873b966083f: CONCERN   /   611
 18b8b0e4dcac84ed: CONCERN 1.8.0
 976790f4cac03f2c: CONCERN 2.0.0
+a00333f4cf9c4473: CONCERN 2.1.0
 7e1e521df2bbacf3: CONCERN RUSES
 1f14f9d7b52595f7: CENTRUMCENTRUM
 9b2bf3955f0601d1: CENTRUMCENTRUM   /   1.8.0
 439dd29bbf4ca550: CENTRUMCENTRUM   /   2.0.0
+4ca6159bc484d957: CENTRUMCENTRUM   /   2.1.0
 1bfbd077bdac46b3: CENTRUMCENTRUM 1.8.0\nIn bedrijfsmanagement of in de waarnemingsmodus opent B het hoofdkantoor.\nDe nieuwe gebieden zijn van de zijkant 611Meer op docs/Group160.md.
 7bfd799f8943191c: CENTRUMCENTRUM 2.0.0\nIn bedrijfsmanagement of in de waarnemingsmodus opent B het hoofdkantoor.\nDe nieuwe gebieden zijn van de zijkant 611Meer op docs/Group160.md.
+8746619a3d9357ed: CENTRUMCENTRUM 2.1.0\nIn bedrijfsmanagement of in de waarnemingsmodus opent B het hoofdkantoor.\nDe nieuwe gebieden zijn van de zijkant 611Meer op docs/Group160.md.
 76eb1df505464cf7: HUIS VAN DE CONCERT
 ae1befb61b029e7b: KOPIE
 fe0e52d845627a85: KOPIE    /    BLOK
@@ -11028,11 +11051,13 @@ f3804d21f71ead12: Geen hits   •   Gecorrigeerde achterknop, verwijderd
 f2d6927988f22669: Geen verbinding
 7bf7f44a64807eed: Geen verbinding met de gastheer.
 a72ec6b292384b3d: Geen vrije krachten
+94eeccc4c4f3fcda: Geen vrije plaatsen
 37fbef7c18dd290a: Geen geldige .epmod in de map Mods
 e2b9894d4ffe97bf: Geen lokale Windows diction-functie beschikbaar
 ce1722f7cec19b6e: Geen nieuwe foto's van buiten
 32b0f03353b29639: Geen nieuwere versie
 862ed7d945e29980: Geen open waarschuwing.
+ce79db9cd37e8536: Geen passende kamers
 a1aa7dfcafc7c5dc: Er is geen tweede knop nodig. Speciale en laatste deel een knop. De sleutel is het niveau.
 3c26a59b6e0e3a2b: Geen wijziging
 e96d332a8bfef163: Geen overuren meer!
@@ -11325,8 +11350,10 @@ bf7ebaa88bc02164: Korte code\s\s
 ea33ef7348f9a9a2: Korte code van klembord
 109a0c0ed065f227: Korte code niet gevonden van het klembord.
 0eeb733e404d38ce: Korte code dubbel. Selecteer adres direct.
+cb4e09a0d95f3295: Code plakken
 bae0a03593f7b655: Gebruik van korte codes
 85400273a4a89f03: Korte code ontbreekt
+6c63bcd203756ca1: Code kopiëren
 3d6bd44fdc572256: Korte schakelaar breekt
 ae87ea333d317ef5: Korte namen kopiëren, maximaal
 374c58726bf50c33: Korte namen kopiëren, maximaal 24 UTF...8- Bytes.
@@ -12180,10 +12207,12 @@ efe282e864101878: MET MELK
 118ee0b84b96a672: WOENSDAG
 ca7d0fc028267290: WOENSDAG   /   1.8.0
 d428c3dba3cd8701: WOENSDAG   /   2.0.0
+cb8ca0db9ef0a83a: WOENSDAG   /   2.1.0
 4ddb064c10ce4672: WOENSDAG   /   676  >
 565fc5fab9cd6e11: WOENSDAG   /   NIEUW IN 1.8.0
 0e8c984c7b314cf0: WOENSDAG   /   VERSIE 1.8.0
 c624c83a67fac361: WOENSDAG   /   VERSIE 2.0.0
+bd89253a631ebe1a: WOENSDAG   /   VERSIE 2.1.0
 09167907b5ad4eb5: MO
 a28fda53612a36e4: MOBILWERKEN
 4e3b7f7c466c335a: MOD INSPECTOR
@@ -12263,6 +12292,7 @@ d645883eef83d0f1: Markt
 5037bd0b5387c23c: Markt
 1f78af5f1c5ee245: Markt
 d8f4699d353abbd1: Marktplaats.
+d69a4ce84b396e8b: Machines
 b97df83b244e7a28: Uitschakelen van machines
 975352b7ba36bcc0: Machines gestopt!
 e59fec85035eea93: Machineopstand
@@ -12840,6 +12870,7 @@ a3a84be54ce8e3c5: NIEUW IN 1.5.0   /   EINDDAG DINSDAG
 990d3d224761ef5f: NIEUW IN 1.5.2   /   BÜRO-OLYMPIADE EN FIRM-MORAAL
 0e18e0f3f02fdd4b: NIEUW IN 1.5.3\n1 Leidt naar de lokale ronde, 2 de campagne en 3 voor Rita's test exemplaar.\nIn de maandaglus telt de som van beide runs.\nIn de Derby betekent het +1 Hits en +2 De score omvat\nDe laatste stap van elk deel. Het vinden van de nieuwe masterdoelen\nU kunt de personeelsdossiers controleren. Voor online games zijn alle versies vereist 1.8.0.
 496af1ea3bc84894: NIEUW IN 1.5.3\n1 Leidt naar de lokale ronde, 2 de campagne en 3 voor Rita's test exemplaar.\nIn de maandaglus telt de som van beide runs.\nIn de Derby betekent het +1 Hits en +2 De score omvat\nDe laatste stap van elk deel. Het vinden van de nieuwe masterdoelen\nU kunt de personeelsdossiers controleren. Voor online games zijn alle versies vereist 2.0.0.
+c79925f27f16c055: NIEUW IN 1.5.3\n1 Leidt naar de lokale ronde, 2 de campagne en 3 voor Rita's test exemplaar.\nIn de maandaglus telt de som van beide runs.\nIn de Derby betekent het +1 Hits en +2 De score omvat\nDe laatste stap van elk deel. Het vinden van de nieuwe masterdoelen\nU kunt de personeelsdossiers controleren. Voor online games zijn alle versies vereist 2.1.0.
 2603e1d1c1c5c44c: NIEUWE MONSTERSTECHNIEKEN
 da8a008dd1c436d1: NIEUWE MODIES
 75276004f628a633: NIEUWE LAGEN
@@ -12983,6 +13014,7 @@ f2af341620583b0a: Naaldstick
 ef49aec68fd1dc66: Naam
 cede3cdae96ce163: Naam invoegen
 2c52215a1312a35f: Naam alleen actief voor deze sessie.
+3bc268a21795d05d: Namen zijn niet geverifieerd.
 106b0d88edf6868c: Naam. De opdracht reset wordt afgewezen de vorige test.
 e8b744c5b6819ac7: Naamkleur
 6d3f701af9bf7012: Naamplaat en spreuk
@@ -13033,6 +13065,7 @@ ed4d60e0a59a447a: Nettolonen
 dc3c074b60db7711: Netwerk
 e29d030b46d7b0fc: Het netwerk kon niet worden gestart.
 fbdaa135568c7cf6: Het netwerk starten
+5ed5f5312bd7b141: Netwerkdiagnose
 3741f319c32ac02b: Nieuw
 42442eec881def2f: Hernieuwd starten
 97281db6dde1f80f: Nieuw samengesteld
@@ -13243,6 +13276,7 @@ e5f221101b9d8092: Alleen 's avonds, ploegen duel en tijdens het hoofdbezoek. De 
 658d2428902a2b75: Alleen lokaal   •
 a7841bdc907fac47: Alleen lokaal   •\s\s\s
 4cc85e0d9aed0506: Alleen met beheerdersrechten
+5133c761fe4e8592: Direct verbinden vereist toestemming. De ander ziet dan je IP.
 70676c340d676bb5: Alleen met een intact lokaal profiel
 c82f837c731d5098: Slechts acht veiligheidsschakelaars naar de hoofdcomputer.
 f1113f208283c938: Nog maar één streepje!
@@ -13269,6 +13303,7 @@ c628a0cca655914b: Gebruik je karakter .. sterkten en overleef de concurrentie.
 812fdd0ad55f1dbe: Volgende arena
 f0067a679fee2364: Volgende arena voorstellen
 445817dc57400319: Volgende wedstrijd
+dfd21cd2955c0e18: Volgende beslissing
 230c4e469005af67: Volgende moraal in
 b2b51a09e5c80ea3: Volgende ronde
 257b90bdb173f32a: Volgende ronde   /
@@ -14316,6 +14351,7 @@ c850941d110d6a71: Alleen op uitnodiging of code.
 0074a7330b16db3a: Privé-code gebruiken
 9c235191083f2d4b: Kopieer privé seizoenscode in het klembord.
 0b90c6f15d5f1628: Privé online kamer
+d439684244c49f77: Privécode
 40e9678f305c8ca2: Particuliere rekening
 a9277a4f2d42c0e6: Particuliere rekening\s
 4ef876943addc8ef: Privéleven
@@ -14877,14 +14913,20 @@ c10b36f1ae12bcf2: Kamer betreden
 8d7c0751f1dcb7d0: Controleer het adres en gebruik het
 299bf571656266bc: Controleer het adres en gebruik het Enter bevestiging.
 d45b83eec66ec0e1: Deel IPv4 en code met uw gasten.
+40c28cc7bee1c533: Kamer onbereikbaar
 e745089455566327: Afsluitruimte
 5ead52ce81c76890: Spatie zichtbaar
 45635ef1f7d7ac58: Spatie zichtbaar   /   Controle van de code
+e77e03d8f69a22b2: Kamer zoeken
+8edd4ce74e24e6fc: Kamer publiceren
+00785ed441c18e93: Kamer kiezen
 351c3897d4894f99: Ruimte, spatiebalk, spreekt met een persoon.
 64faf9fa1be03cc8: Spatie, team & stemmen
 b278e27054c52246: De tribune heeft zijn eigen stemkanaal.
 956bc58529d038a3: Voer de spatiecode in en met
 3cb0ca64662844f5: Ruimtecode kon niet worden gegenereerd.
+5101b06286814913: Kamers laden
+39b7c6cef769ba59: Kamernaam
 b2592a0546aa6fb6: Ga uit de rode streep en ga opzij zodra de baas een positie heeft.
 94fddd66779097b6: Uitsparingen
 9bfc89548d1236b8: Bereiken
@@ -15343,6 +15385,7 @@ aeba9b688f49dc38: TERUGKEER
 5910094ba3f01fde: TERUGKEER
 d990488e7f7d0c79: RÜDIGER RÜCKLÄUFER
 6e16fbabb6809787: Kamers
+cf72b0c6c1cd0480: Kamers van vrienden
 91a54fc71c81b791: kamers,
 15faac21a1a40925: Ruimtelijke stemmen in de play
 f4b9e83cf6b8ab44: Verwijderingstanks
@@ -16757,6 +16800,7 @@ fdda151d1502033f: Spelserver
 2eb82b3062ff38b1: Spelstatus kon niet worden opgeslagen
 a74ed315c187cd8a: Begin van het spel bij Operatie Vertrekken.
 2607e77b5b50b114: Begin van het spel bij Operatie Vertrekken. Tab Je zult het zesde boek bereiken.
+9862ca618356c89a: Speelsterkte
 421b29403a6b10ea: Spel zoeken
 e02ca10952c349de: Zoeken en favorieten
 657f0e0225f99238: Afspelen
@@ -18855,6 +18899,8 @@ d3d0e06c22dda69e: Uitbreiding, kabeltrommel, knoopknop
 b0a37e65f9a3c210: Vermijd dat je naar de baas gaat met maar één argument.
 4d6e961122eec79f: Kennisgeving
 f323ee640447ee16: Opmerking, ondervraging, ontvangstbevestiging
+4c3cc3307c485922: Server opslaan
+fb5987d3391edbe4: Andere server
 3124cc2167df08f4: Bemiddelingsdiensten
 f7c3f99f636904a2: Bemiddeling door gekozen persoon
 51ce4b2e960ee105: Bemiddeling is niet haalbaar
@@ -19168,6 +19214,7 @@ ad9ebdf8190a2aa9: WIND >>>
 be54b32518950f2a: WIJNEN
 4f8e424df6492a38: WIJNEN   /   VERSIE 1.8.0
 fa18455f9714d1b9: WINDOWS   /   2.0.0
+f17c225f9237f2f2: WINDOWS   /   2.1.0
 3cae6066c226d007: WINDOWS-UPDATE
 4ef240478f46f5e8: Windows x64
 a3fb1b85f9b206d3: WINDPARK
@@ -19404,6 +19451,7 @@ dfd40db42983ca82: Wereld veranderen
 6742f7931b927bca: Wereldkaart
 4d202aa6bd8d9850: Wereldmarkt
 c26975ebb8e83519: Wereldkampioenschap
+1bab6926540ea616: Wereldranglijst
 3eb15759909677d0: Space-mail
 17d21b1fd08ca2d0: Ruimtedienst
 4c9e8d924c9ab9fb: Wereldtournee
@@ -20268,6 +20316,7 @@ aa65173835577d47: Twee, drie of vier dicht bij elkaar.
 7c8b812e5843a4cf: Eerste pauze of tempo inschakelen
 5e4f7669908e212c: Eerste pauze of tempo inschakelen 0 Keuze.
 f61776f4fe223267: Eerst slagen voor het examen
+265d1ef498afd98b: Kopieer eerst een serveradres met poort.
 8e39364d64d7e551: Laat eerst de gastheer een groep toewijzen.
 855199fc2ce132ef: Kies eerst een IPv4-adres
 36519acd436d6a4d: Koop eerst in de carrièrezone
@@ -22050,6 +22099,8 @@ f26bcb1b1f939ac0: OPEN!
 8af49f98ae2ec48b: OLYSPUR!
 61b19335753af5b0: Publieke lijst
 fe982c5d011e478a: Publieke advertentie actief
+c6046bdd6abe7d2a: Openbare kamers
+b1b81b939f99c7f5: Openbare kamer
 e49807df6b06edd5: Opening
 b98fa7fd12ad0f88: Open dinsdag of type ADMIN in het hoofdmenu.
 01d045792ad2d1f8: Open het bedrijf en kies de rondleiding. C leidt door de geselecteerde deur.

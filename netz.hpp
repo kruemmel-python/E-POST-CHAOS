@@ -183,6 +183,7 @@ namespace tv { bool running=false; }
 #include "netzteam.hpp"
 #include "netzrunde.hpp"
 #include "netzraum.hpp"
+#include "weltrang.hpp"
 #include "netztv.hpp"
 void broadcastAudio(int from,const string& body){
     // Only the host assigns a sender. No echo and no backlog behind game traffic.
@@ -196,11 +197,23 @@ void sendAudio(const string& body){
     if(host())broadcastAudio(0,body);
     else if(state==Guest){if(!server.speak(body))server.audioLost++;}
 }
+void standInFor(int id){
+    if(!internet::v2||!talent::standIn||audience(id)||id<0||id>=10)return;
+    int i=indexOf(id);
+    if(gross::active()){
+        auto traits=talent::standIn(gross::state.seats[i].k);
+        gross::standInGuard[i]=clamp(int(9*(traits.caution-traits.initiative)),-9,9);
+    }else if(i<4&&(scene==Round||scene==Pause)){
+        talent::reserve[i]={p[i].k,desk::sheet.id,talent::standIn(p[i].k)};
+        rollback::valid=0;
+    }
+}
 void dropPeer(Link& x){
     if(x.id>0){
         int i=x.id;
         tv::forget(i);
-        if(!x.session.empty()&&(scene!=Lobby||i>=4||large))
+        standInFor(i);
+        if(!x.session.empty()&&(scene!=Lobby||i>=4||large||internet::v2))
             claims[i]={x.session,SDL_GetTicks()+20000,desk::sheet.id,x.oldMode,i<4?slot[i]:extended(i)?fleetRole[indexOf(i)]:0,badge[i].group,x.channel};
         if(x.player()&&badge[i].afk&&mode[i]==remote&&p[i].mode==3)p[i].mode=remote;
         if(nextHost==i)successorCode.clear();
@@ -243,6 +256,8 @@ void leave(string reason="",bool preserve=false){
         film.clear();fx.clear();shots.clear();
     }
     closeFd(listener);server.reset();for(auto& x:peers)dropPeer(x);
+    for(auto& bot:talent::reserve)bot={};
+    std::fill_n(gross::standInGuard,8,0);
     internet::end(preserve);
     if(transport::endRoom)transport::endRoom();
     clearOffice();resetSession();
@@ -302,7 +317,7 @@ bool startHost(bool loopback=false,string promotedPin="",bool virtualRoom=false)
         if(!transport::makeStream||!internet::begin(true,roomPin,phrase)){
             leave("KRVN nicht verfügbar. Broker und Zertifikat prüfen.");return false;
         }
-        code="KRVN";combatAuthority=true;state=Hosting;successorEnabled=false;
+        code="KRVN";combatAuthority=true;state=Hosting;successorEnabled=internet::v2;
         closeFd(directory);listed=publicJoin=publishOutside=false;
         message="Verbindung wird aufgebaut …";return true;
     }
@@ -313,11 +328,16 @@ bool join(bool again=false,bool virtualRoom=false){
     if(state!=Off||scene!=Lobby||!init())return false;
     sockaddr_in a{};a.sin_family=AF_INET;a.sin_port=htons(port);
     if(virtualRoom){
+        if(internet::v2){
+            if(!internet::shortValid(internet::roomCode)||internet::broker.empty())return false;
+            address=internet::broker;code="KRVN";publicJoin=false;
+        }else{
         auto parsed=internet::net.parse(internet::ticket);
         if(parsed.pin.size()!=64||parsed.app!="EPOST14")return false;
         expectedPin=parsed.pin;
         for(auto& c:expectedPin)if(c>='a'&&c<='f')c-=32;
         address=parsed.broker;code="KRVN";publicJoin=false;
+        }
     }else if(inet_pton(AF_INET,address.c_str(),&a.sin_addr)!=1||(!publicJoin&&(code.size()!=8||code.find_first_not_of("0123456789")!=string::npos))){
         message="IPv4 und achtstelligen Raumcode prüfen.";return false;
     }
@@ -357,7 +377,7 @@ bool hostMessage(Link& x,const string& body){
         x.channel=route;x.useTeam=route==TeamVoice;return true;
     }
     if(!audience(x.id)&&!body.empty()&&body[0]=='Y'){
-        if(internet::active)return false;
+        if(internet::active&&!internet::v2)return false;
         auto pin=body.substr(1);
         if(!pin.empty()&&!fingerprintOK(pin))return false;
         x.backupPin=pin;return true;
@@ -458,7 +478,7 @@ bool clientMessage(const string& body){
     if(body[0]=='D')return receiveDetails(body);
     if(body[0]=='J')return receiveLarge(body);
     if(body[0]=='Z')return receiveWorld(body);
-    if(body[0]=='O')return receiveTable(body);
+    if(body[0]=='O'){if(!receiveTable(body))return false;world::record();return true;}
     if(body.size()==2&&body[0]=='i'&&rankedServer&&(body[1]=='0'||body[1]=='1')){
         message=body[1]=='1'?"Saisonprofil aktiv. Privaten Code aufbewahren.":"Saisoncode bereits belegt oder ungültig.";return true;
     }
@@ -488,20 +508,20 @@ void lostLink(){
     string savedPassword=internet::active?phrase:string{};
     bool open=publicJoin,restricted=teamOnly,wasViewer=viewer||watchOnly;
     int count=reconnects,path=channel;
-    if(state==Guest&&!internet::active)queueTransfer();
+    if(state==Guest&&(!internet::active||internet::v2))queueTransfer();
     bool switchable=transfer.pending&&!serverEnded;
     int attempts=switchable?2:5;
     retry=retry&&!serverEnded&&count<attempts&&identity.size()==64&&credential.size()==16&&
-          (scene!=Lobby||large||count>0||switchable||wasViewer);
+          (scene!=Lobby||large||count>0||switchable||wasViewer||internet::v2);
     server.reset();
     leave(state==Guest?"Verbindung beendet.":"Code, Version oder freie Plätze prüfen.",retry||switchable);panel=true;
     if(retry){
-        if(!internet::ticket.empty())phrase=savedPassword;
+        if(internet::v2||!internet::ticket.empty())phrase=savedPassword;
         resumeKey=credential;expectedPin=identity;code=privateCode;publicJoin=open;teamOnly=restricted;
         channel=path;watchOnly=wasViewer;
         reconnects=count+1;
         Uint64 backoff=350*reconnects;
-        if(!internet::ticket.empty()){
+        if(internet::v2||!internet::ticket.empty()){
             ULONG noise=0;
             BCryptGenRandom(nullptr,(PUCHAR)&noise,sizeof noise,BCRYPT_USE_SYSTEM_PREFERRED_RNG);
             backoff=(250u<<count)+noise%251;
@@ -509,6 +529,7 @@ void lostLink(){
         retryAt=SDL_GetTicks()+backoff;
         message="Verbindung unterbrochen. Neuer Versuch "+to_string(reconnects)+" / "+to_string(attempts)+"    •    Esc abbrechen";
     }else if(switchable){
+        if(internet::v2)phrase=savedPassword;
         transfer.due=SDL_GetTicks()+(transfer.promote?200:1800);
         message="Host ausgefallen. Ersatzhost wird vorbereitet. Esc bricht ab.";
     }
@@ -526,13 +547,27 @@ void poll(){
     if(retryAt){
         if(SDL_GetTicks()<retryAt)return;
         retryAt=0;
-        if(!join(true,!internet::ticket.empty())){lostLink();return;}
+        if(!join(true,internet::v2||!internet::ticket.empty())){lostLink();return;}
     }
     if(internet::active){
         for(int i=0;i<64;i++){
             auto event=internet::net.poll();
             if(event.type==krvn::NONE)break;
-            if(event.type==krvn::READY)internet::ready=true;
+            if(event.type==krvn::READY){
+                if(internet::v2){
+                    auto inv=internet::net.parse(internet::net.invite());
+                    for(auto& c:inv.pin)if(c>='a'&&c<='f')c-=32;
+                    if(!fingerprintOK(inv.pin)||!internet::shortValid(inv.code)||inv.app!="EPOST14"||
+                        (host()?inv.pin!=roomPin:(inv.code!=internet::roomCode||(!expectedPin.empty()&&inv.pin!=expectedPin)))){
+                        if(reconnects)lostLink();else leave("TLS oder Hostidentität ungültig. Version und Einladung prüfen.");
+                        panel=true;return;
+                    }
+                    if(host())internet::claim=internet::net.migrationKey();
+                    else expectedPin=inv.pin;
+                    internet::roomCode=inv.code;
+                }
+                internet::ready=true;
+            }
             if(event.type==krvn::CONNECTED&&event.peer){
                 if(host()){
                     auto x=std::find_if(std::begin(peers),std::end(peers),[](auto& a){return !a.valid();});
@@ -554,13 +589,34 @@ void poll(){
             }
         }
         if((!internet::ready||(state==Connecting&&!server.valid()))&&SDL_GetTicks()-internet::since>20000){
-            leave("Host nicht erreichbar. Adresse und Port prüfen.");panel=true;return;
+            if(reconnects)lostLink();else leave("Host nicht erreichbar. Adresse und Port prüfen.");panel=true;return;
         }
         if(!internet::ready||(state==Connecting&&!server.valid()))return;
     }else receiveListings();
     if(host()){
+        if(internet::v2&&internet::net.listed){
+            // Publish playing availability, independently of remaining spectator places.
+            static int announced=-1;
+            static Uint64 sent=0;
+            bool free=false;
+            auto now=SDL_GetTicks();
+            if(!tv::running&&((scene==Lobby&&!gross::active())||(lateEntry&&(gross::active()||
+               (scene==Round&&!solo(opt.rule)&&opt.rule!=Cup))))){
+                for(int j=1;j<(large?8:4);j++){
+                    int id=wireId(j);
+                    if(claims[id].until>now||j==hostIndex||(!large&&mode[j]!=0&&mode[j]!=3))continue;
+                    if(gross::active()&&(!gross::state.seats[j].hp||gross::winnerMask()))continue;
+                    if(!large&&scene!=Lobby&&(p[j].mode!=3||!p[j].hp))continue;
+                    if(std::none_of(std::begin(peers),std::end(peers),[&](auto& x){return x.id==id;})){free=true;break;}
+                }
+            }
+            int change=int(opt.rule)*2+int(!free);
+            if((announced!=change||sent<internet::since)&&now-sent>=500&&internet::net.update(opt.rule,!free)){
+                sent=now;announced=change;
+            }
+        }
         sendListing();syncWorld();
-        if(scene==Lobby&&!large){for(int i=1;i<4;i++)claims[i]={};}
+        if(scene==Lobby&&!large){if(!internet::v2)for(int i=1;i<4;i++)claims[i]={};}
         else for(int i=1;i<4;i++)members.prepared[i]=false;
         for(int i=0;!internet::active&&i<12;i++){
             sockaddr_in source{};int length=sizeof(source);

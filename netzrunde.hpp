@@ -184,6 +184,7 @@ void stopLarge(){
 }
 void startLarge(){
     if(!host()||scene!=Lobby||gross::active())return;
+    std::fill_n(gross::standInGuard,8,0);
     if(!large){large=true;if(!gross::supports(opt.rule))opt.rule=Classic;for(int j=0;j<4;j++)fleetTeam[j]=assignedSquad[j];syncFleet();message="Acht Plätze geöffnet. Gäste einladen, dann erneut 8 drücken.";return;}
     syncFleet();gross::begin(fleetRole,fleetLive,opt.rule,opt.stage,opt.lives,opt.seconds,fleetTeam);panel=false;newMatchAt=SDL_GetTicks();
     for(auto& x:peers)x.lastActivity=newMatchAt;
