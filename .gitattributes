@@ -3,3 +3,12 @@
 Labor/Alt100/*.txt text eol=crlf
 Labor/Alt110/*.txt text eol=crlf
 Labor/Ergebnisse120/*.csv text eol=lf
+*.hpp linguist-language=C++
+KRVN/api/krvn.h linguist-language=C
+Lokalisierung/i18Token/i18n_engine.h linguist-language=C++
+*.rs linguist-language=Rust
+KR_BUILD/** linguist-generated=true
+docs/Online210.html linguist-generated=true
+docs/kr-languages.svg linguist-generated=true text eol=lf
+tools/kr-language-analyzer/** text eol=lf
+.github/workflows/kr-languages.yml text eol=lf

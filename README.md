@@ -379,6 +379,36 @@ SHA-256 der Developer-ZIP · `fb1e6cfa05846afa493b49e0f5786944f3ca04cfb238282d39
 
 Unter <kbd>F7</kbd> → **Forschung** stellt Ralf [TATARUS](https://github.com/KR-Research-Labs/TATARUS-Research), [KR Mycelia Memory](https://github.com/kruemmel-python/KR-Mycelia-Memory), AURELIS und [Sub Quanten Gravitation](https://github.com/kruemmel-python/sub-quanten-gravitation) vor.
 
+<!-- KR:BEGIN -->
+## KR Language Analyzer
+
+![Quellcode nach Dateisprache](docs/kr-languages.svg)
+
+| Dateisprache | Dateien | Bytes | Anteil | Zeilen | Funktionen |
+|---|---:|---:|---:|---:|---:|
+| C++ | 374 | 4249832 | 87,1748 % | 87865 | 3171 |
+| Python | 62 | 393773 | 8,0773 % | 6920 | 258 |
+| PowerShell | 42 | 124742 | 2,5588 % | 2248 | 18 |
+| Go | 19 | 95824 | 1,9656 % | 4024 | 130 |
+| KR | 3 | 5039 | 0,1034 % | 148 | 10 |
+| Shell | 5 | 3599 | 0,0738 % | 91 | 0 |
+| Rust | 1 | 968 | 0,0199 % | 29 | 4 |
+| C | 1 | 659 | 0,0135 % | 16 | 0 |
+| Java | 1 | 635 | 0,0130 % | 15 | 1 |
+
+**Sprachen innerhalb von KR** · Aufteilung der bereits gezählten KR-Dateien und Vorlagen in Bytes.
+
+| Datei | C++ | Rust | Python | Go | Zwischenraum und Kommentare |
+|---|---:|---:|---:|---:|---:|
+| [KRVN/broker/main.kr.in](KRVN/broker/main.kr.in) | 1084 | 83 | 55 | 0 | 5 |
+| [KRVN/examples/main.kr.in](KRVN/examples/main.kr.in) | 3072 | 83 | 55 | 0 | 5 |
+| [main.kr](main.kr) | 399 | 123 | 0 | 0 | 75 |
+
+Die Statistik zählt Quellcode aus dem Git-Index. Generierte Dateien bleiben separat. Funktionszahlen sind syntaktische Näherungen. GitHub Linguist verwendet eigene Regeln.
+
+[Messmethode und lokaler Start](tools/kr-language-analyzer/) · [Einzelwerte in GitHub Actions](https://github.com/kruemmel-python/E-POST-CHAOS/actions/workflows/kr-languages.yml)
+<!-- KR:END -->
+
 ## Lizenzhinweise
 
 Für den Spielcode ist in diesem Projekt keine eigene Lizenz angegeben. Für den TLS-Baustein gilt die [OpenSSL-Lizenz](OpenSSL-Lizenz.txt). SDL3 lädt [GNU libiconv](libiconv-Lizenz.txt) aus dem Spielordner. Die [Lizenz von SDL3](SDL3-Lizenz.txt) liegt dem Windows-Paket bei.
