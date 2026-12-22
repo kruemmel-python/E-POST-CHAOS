@@ -1,8 +1,9 @@
-E-POST CHAOS   /   1.9.0
+E-POST CHAOS   /   2.0.0
+705   KI-Marathon   /   710   Firmenrundgang
 699   Internetraum erstellen   /   702   Aktionen im Rundgang   /   703   Der Tresor   /   704   Sprache und Anleitung
 
 E-POST CHAOS – Feierabend oder Eskalation!
-Windows x64 · Version 1.9.0
+Windows x64 · Version 2.0.0
 
 SCHNELL FINDEN   /   F8 öffnet die bebilderte Ausgabe
 Suche in dieser Datei mit Strg + F nach Namen, Spielmodus oder Ort.
@@ -55,7 +56,7 @@ Tab oder Back überspringt eine Station. R wiederholt sie. Esc oder Start
 pausiert. In der Pause wiederholt X die Station und Q oder B beendet
 den Kurs. Dein Fortschritt in Erster Arbeitstag bleibt erhalten.
 
-KONZERNZENTRALE 1.9.0
+KONZERNZENTRALE 2.0.0
 In der Firmenleitung oder im Beobachtermodus öffnet B die Konzernzentrale.
 Die neuen Bereiche stehen ab Seite 611. Mehr unter docs/Konzern160.md.
 
@@ -64,7 +65,7 @@ NEU IN 1.5.3
 In der Montagsschleife zählt die Summe beider Läufe.
 Im Derby bedeutet +1 Treffer und +2 Torfahrt. Die Wertung umfasst
 den letzten Schritt jedes Abschnitts. Die neuen Meisterziele findest
-du bei den Personalakten. Für Online-Partien benötigen alle Version 1.9.0.
+du bei den Personalakten. Für Online-Partien benötigen alle Version 2.0.0.
 
 NEU IN 1.5.2   /   BÜRO-OLYMPIADE UND FIRMENMORAL
 
@@ -211,7 +212,7 @@ direkt zurück. KI-Partien sammeln keine Stempel.
 F5   ONLINE MIT BIS ZU ACHT SPIELPLÄTZEN UND 24 ZUSCHAUERN
 
 LAN   /   EPOST14    •    KRVN   >   699
-Alle verwenden Version 1.9.0. Der Host braucht eine erreichbare IPv4-Adresse
+Alle verwenden Version 2.0.0. Der Host braucht eine erreichbare IPv4-Adresse
 und TCP-Port 47931. Die Verbindung ist direkt mit TLS 1.3 geschützt. Verwende
 ein vertrauenswürdiges lokales Netz oder für Spiele über das Internet ein
 gemeinsames privates VPN. Es gibt keinen zentralen Server, keine Konten
@@ -3102,7 +3103,7 @@ Weitere Hinweise stehen auf Seite 163.
 610   Dachgarten   /   Gemüse ernten
 Die Ernte bringt bis zu drei Punkte Moral und zwei Vorratseinheiten. Beide
 Werte sind auf 100 begrenzt.
-KONZERNZENTRALE   /   1.9.0
+KONZERNZENTRALE   /   2.0.0
 612   Finanzen
 613   Investieren
 614   Aufträge
@@ -3607,7 +3608,7 @@ Korrigieren und öffnen
 Rücktaste löscht ein Zeichen. Entf leert das Feld. Auf der Bildschirmtastatur löscht der linke Stick ein Zeichen. Mit B schließt du die Tastatur. Enter oder A öffnet das Ziel.
 Beim Zurückkehren bleibt deine Suche erhalten. Mit Esc oder B verlässt du die Spielzentrale.
 
-MITTWOCH   /   VERSION 1.9.0
+MITTWOCH   /   VERSION 2.0.0
 
 676   Der Mittwoch
 Hauptmenü • N oder LB • Auch mit der Maus
@@ -3846,3 +3847,97 @@ Sprache wechseln
 Handbuch öffnen
 Mit F8 öffnest du die passende Anleitung. Fehlt diese Ausgabe, öffnet das Spiel die deutsche Fassung.
 In einer Onlinepartie darf jeder seine eigene Sprache wählen. Namen, Chatbeiträge und Einladungscodes bleiben unverändert.
+
+705
+KI-Marathon
+E-POST TV   /   M
+↑ ↓
+Auswahl
+Enter
+Fortsetzen
+F6
+Neustart
+N
+Überspringen
+Esc
+Abbrechen
+Übersprungene Spiele zählen nicht als abgeschlossen.
+
+706
+Zuschauerraum
+KRVN
+I / C
+Einladung
+Z
+Zuschauer
+F7
+Start
+1 / 2
+Tipp
+7 / 8 / 9
+Arena
+J
+Jubel
+C
+Sprachchat
+R
+Wiederholung
+Nur der Host startet die Sendung. Gäste wählen den Zuschauerplatz.
+
+707
+Training
+TATARUS
+Tab   9
+Training
+← →
+Mitarbeiter
+Enter
+Fokus
+D
+Regie
+Tab   8
+Zeitung
+← →
+Archiv
+Ab 18 Uhr wählen die Mitarbeiter ihr Training selbst.
+
+708
+Investitionen
+2.0.0
+Tab   7
+Investitionen
+↑ ↓
+Auswahl
+Enter × 2
+Kaufen
+X × 2
+Verkaufen
+Bestätige die Auswahl ein zweites Mal. Prüfe zuvor das Budget.
+
+709
+Karriere
+KR CONTROL CENTER   /   F3
+Tab   6
+Karriere
+← →
+Mitarbeiter
+↑ ↓
+Auswahl
+F5
+Speichern
+F6
+CSV + JSON
+Speichere zuerst eine Vergleichsbasis. Exportiere danach beide Stände.
+
+710
+Firmenrundgang
+2.0.0
+68
+Parkbank
+Enter
+Tauben füttern
+75
+Eisbahn
+Enter
+Eis glätten
+Die Bewegung endet mit dem Balken oder beim Raumwechsel.

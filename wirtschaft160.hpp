@@ -15,8 +15,8 @@ struct State {
 } state;
 bool valid(const State& s){
     auto range=[](int v,int top){return v>=0&&v<=top;};
-    if(!range(s.strategy,7)||!range(s.reserve,10000000)||!range(s.limit,50000000)
-       ||!range(s.spent,50000000)||!range(s.approval,50000000)||!range(s.goal,100)
+    if(!range(s.strategy,7)||!range(s.reserve,10000000)||!range(s.limit,110000000)
+       ||!range(s.spent,110000000)||!range(s.approval,110000000)||!range(s.goal,100)
        ||!range(s.job,6)||!range(s.project,8)||!range(s.blend,7)||!range(s.days,10000000)
        ||!range(s.assets,16383)||!range(s.science,255)||!range(s.sites,2047)
        ||!range(s.debt,500000)||!range(s.arrears,100000000)||!range(s.rep,100)
@@ -62,7 +62,12 @@ int production(int n){
     if(data.stock)bonus+=state.blend==3?10:state.blend==4?-5:0;
     return n*(100+bonus)/100;
 }
-int refill(){return (100-data.stock)*(2+state.blend)/(1+2*own(1));}
+int market(int item){
+    // Published daily price index. Day zero is the reference period.
+    return !data.elapsedDays?100:85+int(scramble(data.elapsedDays*23u+item*773u)%31);
+}
+int electricity(){return (data.machines*3+data.staff)*market(0)/(100*(1+tech(6)));}
+int refill(){return (100-data.stock)*(2+state.blend)*market(1)/(100*(1+2*own(1)));}
 int siteCost(int i){return 90000*(i+1)*(i+1);}
 int quote(int i){return state.rival[i].cash?150000*(i+1)+state.price[i]:50000;}
 bool poached(int k){
@@ -214,8 +219,9 @@ void act(int p,int i,int delta){
     if(p==6){
         int* entry[]={&s.strategy,&s.reserve,&s.limit,&s.approval,&s.goal,&s.autoFix,&s.autoBuy,&s.autoBuild};
         int steps[]={1,5000,10000,5000,5,1,1,1};
-        int top[]={7,10000000,50000000,50000000,100,1,1,1};
+        int top[]={7,10000000,110000000,110000000,100,1,1,1};
         int& v=*entry[i];
+        if((i==2||i==3)&&((v>=1000000&&delta>0)||(v>1000000&&delta<0)))steps[i]=1000000;
         v=i>=5?1-v:std::clamp(v+steps[i]*delta,0,top[i]);
     }
     if(p==7){
@@ -405,7 +411,7 @@ void tick(int goods,bool started=false){
             s.project=0;++s.discoveries;
         }
     }
-    post(3,-(data.machines*3+data.staff)/(1+tech(6)));
+    post(3,-electricity());
     post(5,-5*s.insurance);
     int income=own(11)*850+own(12)*5500,upkeep=0;
     for(int i=0;i<14;i++)if(own(i))upkeep+=price[i]/10000+1;

@@ -45,7 +45,7 @@ try {
  Assert-Exit L01
 }finally{Pop-Location}
 & ./Bauen.ps1 -KR $KR -KrvnBin "$run/bin" -Test -TestsDir "$run/game" -ServerBin $ServerBin
-$game="$PSScriptRoot/EPostChaos-1.9.0/EPostChaos.exe"
+$game="$PSScriptRoot/EPostChaos-2.0.0/EPostChaos.exe"
 & ./Netztest.ps1 -Exe $game -TestsDir "$run/Netz"
 & $Python Online/Relaytest.py --spiel $game --openssl $OpenSSL
 Assert-Exit Legacy

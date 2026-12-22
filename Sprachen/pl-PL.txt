@@ -1534,6 +1534,7 @@ e04295be2f3c7581: 1   Fundusz\s\s\s
 c88a806c59e850d9: 1   Ekonomiczny     2   Normalny     3   Wszystkie
 bc52ea88581a1e9d: 1 / 1    •    Zaprojektowane dla
 54e5aae4ab5d8c4a: 1 / 1    •    Dostępne
+600843fccbe28f93: 1 / 2
 bee3029cc1a5fbb6: 1 / 2   Przewidywanie     •     Enter   Żyj na żywo     •     F6   Gra ciągła     •     Tab   Tabela 1     •     H   Najważniejsze
 03081ea74ab5b0d3: 1 Szef pokonany
 0aa279a77ba62d30: 1 ŻYCIE
@@ -1681,7 +1682,7 @@ d0e8f80f9fd1a67d: 11   /   KARNET NA PIECZĄTKI
 7e9c36c3a5c0257e: 11 / 12    •    G i D    /    L i prawo    /    Y i prawo
 4f31bdb34891a995: 11 Postacie
 1406b6e4486fdb58: 12   /   WERSJA 1.8.0
-1bc959e44c93efdf: 12   /   WERSJA 1.9.0
+6aca35c858ec5059: 12   /   WERSJA 2.0.0
 15c31b8a434d1e9c: 12   /   CENTRALA
 94eba1e982bfc4fe: 12   Niewidzialna ręka   •   29   Komórka A1   •   36   Nieznany wyjątek
 36fe6199799fab0a: 12 / 12    •    Klaus przeciwko Torsten    /    Jedno życie na postać
@@ -1823,6 +1824,7 @@ d27cb981087963df: 2Przenieś zaznaczoną część WASDSzerokość zmiany Q i E.\
 f11fbc45c8fc4926: 2Wybierz z Tab A potem zobaczysz inne znaki w miejscu przeznaczenia.\nP oznacza gracza, Z widz.
 7cb8da5a0e449813: 2. X pisze MeinStudio.epmod W folderze Mods swojego profilu kopiuj własne warianty pod inną nazwą.
 938652756c89a4b1: 2Zmień numery z minusami i plusami.\nAkcja. F1 Otwórz pomoc.
+92b708c402c6c8a5: 2.0.0
 6d2e31c824a8ca04: 2.500 Osiągnięcia
 44ad868f0c9c8d16: 2.500 EUR do limitu na koncie
 1c85477322a06621: 20   /   NOWE MODIE GIER
@@ -2483,6 +2485,7 @@ ddd84263fe94dfd8: 675   Szukaj i wyświetlaj
 bc2cb3e0e8d358e7: 677   Miasto i kamera
 71d44f94a5f7197a: 678   Wkraczanie do budynku
 23eb524db6d00078: 679   Przyjaciele i rywale
+07f58407b4b7bb03: 68
 dc0b01129baeac49: 680   Twoja kariera
 ad7b50333578c5fd: 681   Po pracy
 eeb3eb48038e8975: 682   E - ŻYCIE POSTA
@@ -2504,7 +2507,9 @@ c353bd6227eb11b5: 695   Trzy style walki
 9e6ec69f5b6fa830: 698   Monitor programistów
 ce09243051dbbfa7: 7    Tribune 1 Blokowanie
 21246f47fd5be493: 7   Siódmy podpis
+d882823929f34209: 7 / 8 / 9
 a289c33fdc4d985e: 73 Punkty  /  Co pół sekundy w suchym miejscu jest punkt
+07f20307b4b4a9f9: 75
 bbd55cdf00742f2c: 750 ms okno pomiarowe   •   RAM pokazuje zestaw roboczy gry.
 1b5eda9a9c0619b6: 750 Pobieranie próbek przez MS   •   RAM pokazuje zestaw do gry.
 906682752125c2eb: 8    Tribune 2 Blokowanie
@@ -2556,6 +2561,7 @@ b8194f2782e5f6f8: A dodaje lub wyłącza dodatkową.
 32c5145481da32e6: A lub kliknij
 946d251bc6cf1fa7: A startuje. Informacje odnoszą się do pozycji klawiszy Xbox.
 b5a6da9696398f7d: A i D
+da32041a86cc08b5: OD 18:00 PRACOWNICY SAMI WYBIERAJĄ TRENING.
 d5320df2fe869423: ZDERZANIE!
 0faf656824bc1aff: CŁA
 8d457e344aa5b4bb: CŁA  →
@@ -2568,6 +2574,7 @@ d5320df2fe869423: ZDERZANIE!
 c12418c9e7a0a33b: FLOW
 84224f70c9787d0f: STRESZCZENIE
 5007467d6348e8ae: BADANIE ZAMKNIĘCIA
+e0f59a4a3b4fa7d1: PEŁNA ESKALACJA
 25f12d989d67c47e: POPRAWA
 bac7b86b9125d6d6: GŁOSOWE MORZE
 44bed5b14585b822: ZMIANA DYSTRYBUCJI
@@ -2736,6 +2743,7 @@ e5a9dd4c07bb23c1: PRAKTYKANT    /    Urządzenia standardowe
 09084407b5a0b74a: Brak
 f9c30319a017a91e: Brak\s
 bd16e041270faea6: Od 06:00 wyszukiwarka pokazuje godzinę otwarcia. Nie dostaniesz już pieniędzy. Wróć następnej nocy.
+0ab35496162485f5: Od 18:00 pracownicy sami wybierają trening.
 5b1a303ef1246d9c: Brak 20
 5b1d363ef126ada5: Brak 30
 dfc5fe185c3bd26c: Brak 4 Zaufanie
@@ -2786,6 +2794,7 @@ a5ddf021871f1090: Z dala od biura
 f2e0ea889ee9abcd: Z dala od obozu
 9c40fe098f25c429: Sprawdź nadawcę
 32f5524cb9ebc421: Nieznany nadawca
+c8221eacbe093551: Pełna eskalacja
 83c23f0f9495e635: Podziękowania na rzece
 3762b0d954bea403: Zasługi w deszczu
 0c5a7a662451c384: Zamknięcie
@@ -3035,7 +3044,7 @@ f016fcf95930996f: Każdy dostaje
 9a29f0ffecd06755: Każdy dostaje 25 %% stres
 eac8afefa7156cbf: Każdy potrzebuje wersji
 18a859f396b6dd78: Każdy potrzebuje wersji 1.8.0Miejsce wolnych miejsc P2 w planie zmiany na Residence Off lub Residence Computer.
-b63db007ee1b4b93: Każdy potrzebuje wersji 1.9.0Miejsce wolnych miejsc P2 w planie zmiany na Residence Off lub Residence Computer.
+8e338c3a22a36a45: Każdy potrzebuje wersji 2.0.0Miejsce wolnych miejsc P2 w planie zmiany na Residence Off lub Residence Computer.
 440e8e278afaa2bb: Wszyscy trzej partnerzy, maksymalnie dwa archiwa
 eef2b97ea050fbcb: Wszyscy trzej partnerzy, co najmniej trzy archiwa
 4de6dea99d7889ea: Wszystkie otrzymane
@@ -3063,7 +3072,7 @@ feaac942ed558988: Każdy spotyka się ze swoimi sobowtórami i dzieli każdą zm
 984a830e18aa3991: Wszystkie poufne arkusze kalendarzowe wiszą w tym samym szybie.
 51d54f4fd5bd8ddb: Wersja wszystkich zastosowań
 dfd2dc6cf0d07b59: Wersja wszystkich zastosowań 1.8.0Host potrzebuje dostępnego adresu IPv4\noraz port TCP 47931Połączenie jest bezpośrednio podłączone do TLS 1.3 Chronione stosowanie\nzaufanej sieci lokalnej lub gier przez Internet\nNie ma centralnego serwera, nie ma kont\nI nie jest to automatyczne wydanie routera, a kod jest dla tego pokoju.
-66ef6987a6247724: Wersja wszystkich zastosowań 1.9.0Host potrzebuje dostępnego adresu IPv4\noraz port TCP 47931Połączenie jest bezpośrednio podłączone do TLS 1.3 Chronione stosowanie\nzaufanej sieci lokalnej lub gier przez Internet\nNie ma centralnego serwera, nie ma kont\nI nie jest to automatyczne wydanie routera, a kod jest dla tego pokoju.
+94b038dce9ffc2b6: Wersja wszystkich zastosowań 2.0.0Host potrzebuje dostępnego adresu IPv4\noraz port TCP 47931Połączenie jest bezpośrednio podłączone do TLS 1.3 Chronione stosowanie\nzaufanej sieci lokalnej lub gier przez Internet\nNie ma centralnego serwera, nie ma kont\nI nie jest to automatyczne wydanie routera, a kod jest dla tego pokoju.
 7c2aa4ad7bf4ef67: Zbierz wszystkie cztery karty
 412eff98158bc12d: Co cztery sekundy cel się zmienia.
 e7b064109dec6f53: Wszystkie cztery przestrzegają rezerwy, a budżet jest ważny do północy.
@@ -3404,6 +3413,8 @@ a9726d42a2f4c130: Z serii
 0040b0b5d1795a88: Rozszerzenie\s
 328ff8cfdd224688: Rozszerzenie\s\s\s
 c5e1838722a4f5ed: Rozszerzenie 3 €
+3c08f84a500a44a9: Centrum szkoleniowe
+eaef155cdcf25e99: Wytrzymałość
 669e74cb0306e07d: Wyjście
 5b7addf0d6913ee6: Niesprawność systemu klimatyzacji
 d8223d8d61984541: Wycieczka odwołana!
@@ -3549,6 +3560,7 @@ bd3e3dd4f53253aa: GOTOWI NA ZMIANĘ?
 9583b310cb879ec1: BERND BETRIEBSBLIND
 e581a3c5f9f0089f: SKARGA
 85ba19bb6f47725a: NAJLEPSZE SERIA
+a63322f1bd3a6968: SPRAWDŹ BUDŻET PRZED DRUGIM POTWIERDZENIEM.
 f9ce5ac6e5ebbfb2: LEKARZ ZAKŁADOWY
 d01c3f9668901f4f: LEKARZ ZAKŁADOWY    /    Urządzenia standardowe
 8564ea2b1e23cb64: OPERACYJNE POSIEDZENIA POWIETRZNE
@@ -3937,6 +3949,7 @@ c06f53f9112c0db5: Najlepsi przyjaciele
 0c7221c004b20be9: Określa reakcję, blokowanie i siłę szefa.
 fbb338ae9deaeaab: Najlepszy czas
 df0330f65fb0f959: Najlepszy czas\s\s\s
+3d7e14c1efaff328: Sprawdź budżet przed drugim potwierdzeniem.
 c06455822e6fcaf3: Potwierdź wybór dwukrotnie. Skopiuj folder Eksportuj ze wszystkimi załączonymi plikami w bezpiecznym miejscu.
 ea5f0aad3070dc3d: Potwierdź
 68b2b20b58b8f387: Potwierdź osobę rita, przeciwnik torsten i arenę
@@ -3978,13 +3991,16 @@ e38c78ed88944ee4: Wycieczka operacyjna
 0c688798da814d2a: Identyfikacja operacyjna • 4
 0c688898da814edd: Identyfikacja operacyjna • 5
 508d60f9696416c9: Urządzenie operacyjne
+d3dacfd1ab61f127: Przedszkole firmowe
 eacf206af759ce57: Olimpiada firmowa
 1daea677bdd82df4: Badanie operacyjne
 43fcdb3d6b6a8df6: Rada pracowników
 83064810bb750d56: Rada pracowników\s\s\s\s
+26bb647074c99751: Rada premium – Nawet opór wymaga organizacji.
 bee5d9a4d2a5797f: Rada pracowników pod przykrywką
 cb9b229e7d55e5fd: Tajna Rada Pracy. Odpowiednie zasady można znaleźć na stronie
 450aab49f36e6940: Rada zakładowa, która ma być zaangażowana
+d097ea0bdd86bbed: Rada pracowników dla rady pracowników
 260b74b574b1ef60: Rada pracowników kontra zarząd
 7d644be79ec5a5ac: Rada Robotnicza odwraca
 34055214701062c5: Weekend zaczyna się w środę.
@@ -4463,6 +4479,7 @@ b56360b624bec680: Autobus w deszczu
 fdcbc151aea810e4: Naprawa autobusu\s\s\s
 5eb18364bb768ee6: Bushof
 5e310c2a8a749dd8: Dworzec autobusowy.
+dc23258880e1f4e6: Linia autobusowa
 af495fb9f803b4f7: Kup pierwszy pod Karierą
 eeeea7adc131a244: Bytes
 f0a204ca8932a4d6: bajty bez
@@ -4544,6 +4561,7 @@ f062590dd48d4faf: Biuro Katedry - Bitwa - Royale.
 19e1125cfd948560: Krzesła biurowe w kurczącym się kręgu
 dbde32e2b7c8ee44: Wał biurowy
 113f1f484b5e9202: Żarty biurowe
+af63fe4c86022652: C
 7e31f852745c09e9: C   Wkraczanie do departamentu    /    F6   Gra SI    /    X   Alternatywna alternatywa    /    F9   Centrum sterowania
 745625af1b27845c: C   Kopiuj zaproszenie    /    K   Przekazuj zaproszenie    /    →   Zmiana adresu
 7c50909ecfc1c479: C   Techniki klasyczne
@@ -4612,6 +4630,7 @@ cd242ec3c10673dd: COPY YOPASTE
 34359464159f03ff: Udział procesora w całkowitej mocy
 1dc2d0ba9ee3be86: Pojedynek CPU
 0b423919aa0d4e1f: CS
+04641d86b4691490: CSV + JSON
 fa41953b648559e6: Eksportowanie CSV
 0c656b5c3188474c: CSV zapisane w profilu
 1753663ba9d2459f: CTRL + Z
@@ -4819,6 +4838,7 @@ ab8b4cbbb1fa71fa: Bieżący
 5971911da214f1cf: Bieżąca kopia testu
 1c812b34d6ce825a: Katastrofa currywurst
 88f6f683146f9e11: Deszcz kiełbasek curry
+af63f94c86021dd3: D
 994b85c8058fdd7d: D   Automatyczna kamera
 d048ab8182b934f4: D   Miasto przedsiębiorstwa
 2dd25e7039d02d34: D   Miasto firmy
@@ -4906,6 +4926,7 @@ c583778ac697a280: DETLEF DATENSCHUTZ
 6a210b9d8deb57c7: MONITOR ROZWOJU
 08fe3707b5984cae: DI
 1741fbbf9003b689: NAJLEPSZY WYKAZ
+295b614b2aefb463: RUCH KOŃCZY SIĘ PO OPRÓŻNIENIU PASKA LUB ZMIANIE POMIESZCZENIA.
 f200ebf907752882: TRZECIE DZIAŁANIE
 ae5ae0f6079cec30: PIERWSZA RUNDA
 7aef121bce350c0b: PIERWSZA TIMELINA
@@ -5068,6 +5089,7 @@ e637d6cfabd6f92d: Kabel cię odciągnie.
 3dfce0e52c23aa84: Evict magazyn
 74a069a5cabedce0: Światło wciąż świeci
 352e54d28ef6ef0e: Pole magnetyczne ciągnie się w kierunku środka, ale trzyma się go na krawędzi, a ostatni pasek regularnie wzrasta, gdy energia jest przeskakiwany.
+59d742823a45a650: Zebranie bez końca
 615c087b0309ee4c: Megafon odpycha przeciwników, stos papieru pali się w obu kierunkach.
 e59bc189f1cb2b86: Menu podnosi morale o dwa punkty.
 332551608ae5ac6d: Menu podnosi morale o dwa punkty. 42 Kawy są aktywowane\nPrędkość światła.
@@ -5119,6 +5141,7 @@ eb2ab4e63c26d193: Kontynuowanie aktualizacji
 60a9ef36de509a72: Aktualizacja trwa od trzech dni.
 e32f75969050ad56: Aktualizacja trwa od trzech dni. 99 Mysz jest już na emeryturze.
 23db4be6eb26e3a0: Wniosek o urlop
+baba7b4b658e8843: Wi-Fi na urlopie
 92dab00c1a04e926: Woda wznosi się
 1ea279079cab6bf1: Narzędzie zmienia wygląd. Ustawiasz technologię w następnym obszarze.
 6246102d25bb733a: Profil Windows udostępnia pliki lokalnych miejsc, a pliki gości pozostają prywatne.
@@ -5402,6 +5425,7 @@ f876d6210c8c5fec: Drukarka zjada wczesną zmianę.
 bb7df7c0bebdc051: Drukarka jeszcze nie
 cef4565e1084fb9f: Drukarka jeszcze nie 100 Klik.
 d304786602ca84d8: Drukarka po prawej stronie głównego menu odpowiada na kliknięcia. Aktualizacja trasy otwiera inną lokalizację.
+78658c3d47585992: Drukarka zostaje szefem
 6acd2780ab6a4862: Deweloper dostaje prawa do pisania.
 3aff70fdabe16578: Deweloper jest skończony.
 e3a614181ce532ec: Eksport obejmuje wyniki i szkolenie AI. Bezpieczne pliki do powtórzenia, przyciski, opcje urządzenia i mods oddzielnie.
@@ -5468,6 +5492,7 @@ a19f05ded369bcb4: Centralny web breaks
 d9d440aef11d4fab: Środa
 977d50476b7b2e49: Poniedziałek zaczyna się
 21f273db8837296b: Poniedziałek horroru
+f89a5ba2864d0d8e: Poniedziałek odwołany
 603e320985b9e5e2: Poniedziałkowy wirus rozprzestrzenia się dotykiem.
 78a94f17c5530a06: Mop przenosi cię pod kątem, łapanie przeciwników na następnej platformie.
 ae693d05e8b3b57a: Jutro jest tutaj!
@@ -5484,6 +5509,7 @@ f3cdcca04d2196ea: Tytan akt personalnych wysyła ostrzeżenia, a każdy kto blok
 68349e4ddfc313e4: Praktykant odkrywa Excel.
 2a80b7d70f52e9b0: Stażysta odkrywa Excel. Kapelusze off
 28cef3367a0ca397: Stażysta odkrywa Excel. Spanidee
+7d6fa1eef4d2014c: Stażysta zostaje prezesem
 50644c87ab945f69: Proszę dać mu cztery premie, więcej niż trzeba.
 532b5fab3a707d4d: Krążek jest szybki. Użyj krótkiej drogi do bliższej bramy.
 896576d4b18aeae7: Krążek jest szybki. Użyj krótkiej odległości do najbliższego celu. Atak z krążka nie uruchamia strzału.
@@ -5730,6 +5756,7 @@ ddf79eea9274ceb0: Ostrzeżenia przed siłami roboczymi
 1f92d7994f70e120: - Personel przejmuje kontrolę. 300 Od teraz zarządza kasą na przerwy.
 6558a663645953c6: Rita wprowadza płatny dzień sprzątania.
 c290924c4ee17dce: Zaświadczenie jest w drodze.
+a9af2ac44ad894c3: Ruch kończy się po opróżnieniu paska lub zmianie pomieszczenia.
 0d91d1919ba470d8: Weź fasolę i całość.
 166ae9387c787eba: Weź fasolę i całość. 60 Uderzenie może przenieść go na napastnika.
 b5c794763d651d7a: Gleby zamarzają
@@ -6046,6 +6073,7 @@ f0963af7ad930e94: Zegar chce coś powiedzieć.
 9f3c1637abe6a1a0: Wyszukaj pomija pokoje z hasłem. Po zalogowaniu się ręcznie, porównać wszystkie z nich. 64 Znak odcisku palca oddzielnie z gospodarzem.
 9848a5cf99f82934: Ralf potrzebuje nowego punktu wejścia.
 9455d8d25df1556c: Klucze
+c803ecd87cfc0fa8: Gołębie przejmują zarząd
 1b0e8c404d49ccf8: Spotkanie zespołu nasila się.
 d006bee985bd9582: Kopia testowa pozostaje niedostępna, co chroni firmę prowadzącą podczas eksperymentów.
 687b2e495e7b2130: Kopia testowa pozostaje niewłączona. Brak adresów i treści rozmowy.
@@ -6300,6 +6328,7 @@ f64f000efeb580d8: Spory
 6818217d83a09dfa: Niebezpieczeństwo
 8b12dae8aa30b45e: Dyscypliny
 9af6eb56b257acde: Dyscypliny   •
+c39c16d65329b0cd: Dywidenda
 3b3ea038c5d3bb06: Podział
 7f25667826c70192: Podział\s
 0379fc73608ab971: Gotowe
@@ -6427,6 +6456,7 @@ bcc0001557dfc22f: Arkusze drukowane
 33cea9406947940f: Drukarki
 2781bcde46bbb4fe: Drukarki   /
 88c23edb28cb78ca: Drukarki   /\s\s\s
+08f3579402a318d7: Wynajem drukarek – Jedno zacięcie papieru na zmianę gwarantowane.
 cc0fc6fd7c74d99c: Rozpoznał wniosek o urlop jako papier smarowy.
 b7df03e517025a86: Drukarka szara
 fce50978db8d6b18: Drukarka otwarta w laboratorium!
@@ -6698,7 +6728,7 @@ fda1a9745b47fac5: E-POST CHAOS
 87bbfa20633206ee: E-POST CHAOS    /\s\s\s\s
 f24fbbb4d3b028ea: E - POST CHAOS / Serwer gier
 fdcc2d0b9bab6593: E-POST CHAOS   /   1.8.0
-f5300a0b96ce86cc: E-POST CHAOS   /   1.9.0
+2702d5dcc734f4ae: E-POST CHAOS   /   2.0.0
 579e8eecc1c7bf9b: E-POST CHAOS   /   Fajrant czy awantura!
 c8fd2ac87e5d1d34: E - Zarządzanie POST CHAOS / Serwerem
 786dfe9ae085d59b: E - POST CHAOS / Zarząd
@@ -6706,9 +6736,9 @@ c8fd2ac87e5d1d34: E - Zarządzanie POST CHAOS / Serwerem
 e9d766295d255a45: E-POST CHAOS TV
 8794ff5d8e34d9ae: E-POST CHAOS Telewizja  /  Posiedzenie towarzyszące
 a6d41f96283b03d2: E-POST CHAOS | Instrukcja gry 1.8.0
-af6fc2962d170919: E-POST CHAOS | INSTRUKCJA GRY 1.9.0
+f5a104af21d79527: E-POST CHAOS | INSTRUKCJA GRY 2.0.0
 b0f1b42692967390: E-POST CHAOS Po - praca lub eskalacja!\nWindows x64 · Wersja 1.8.0
-b9f9f72697cea797: E-POST CHAOS Po - praca lub eskalacja!\nWindows x64 · Wersja 1.9.0
+ba9d68420e3d8801: E-POST CHAOS Po - praca lub eskalacja!\nWindows x64 · Wersja 2.0.0
 8282438dca9125f9: E - ŻYCIE POSTA
 4bf3b97219e7ba3a: E - Liga POST
 dc44857ce4af9c88: E - WIADOMOŚCI POCZTOWE
@@ -6717,6 +6747,7 @@ dc44857ce4af9c88: E - WIADOMOŚCI POCZTOWE
 f0f19cda627cd891: E - POST TV
 eba3b16d29566321: E - POST TV     •
 c3b4e074a1a15b23: E - POST TV     •\s\s\s\s\s
+fb0b94463bc7959b: E-POST TV   /   M
 b78241694dd04652: E - POST • Zarząd
 ed00ba224f9db703: E - transportery
 ace93beaec65d2be: E - transporter · Usługi prowadzenia pojazdów
@@ -6754,6 +6785,7 @@ db1a72b50d8b6df2: JEDNA KLAWIATURA DLA DWOJGA
 2acc6b207d285189: ZNAJDOWANIE POKOJU
 756208e85b46fcd2: BUFERY POWODU
 77a525a05dd11752: W TYM :
+bc0bc1d9fd8a35e0: ZAPROSZENIE
 c23f7a7a7103cc8a: LIST
 8f009049dd017c0a: USTAWIENIA
 629edbf7e9f6f87a: USTAWIENIA   /   O
@@ -7191,6 +7223,7 @@ b2147661dd33853c: Jednostki do tego, przygotujcie się na pełny bar.
 731908551b76addc: Jednostki. Ekspresowe przeznaczenie
 1688f6d4325c66c0: Niektóre odkrycia zależą od pory dnia, inne od twojej kariery.
 0999daeb388a3726: Umowa w piątek
+b52652bd6d1ca0e0: Zaproszenie
 1208805359d785b9: Wklejanie zaproszenia
 794e478627b04bb5: Kopiuj zaproszenie
 dee9733b28b2d216: Zaproszenie skopiowane
@@ -7205,6 +7238,7 @@ ee9ce7b14e42e2d1: Raz z rzędu
 29ad69844f96e16d: Proszę, wróć chociaż raz.
 94115e316639559c: Proszę się nie ruszać. W duchu też.
 26b0183027badf94: Proszę głęboko odbić kartę.
+34b66554bff613ea: Przychody
 c63ff39cb1627698: Ustawianie
 beaa2b00b1ac5ca7: Koszty instalacji
 f80c4af770cf652d: Koszty instalacji 100 Euro
@@ -7373,6 +7407,7 @@ f1118762b0f75a88: Enter Wymiana przed pierwszą gry
 0f152e0b0c5be9fd: Enter Przełącz między automatycznym i ręcznym ostrością i wybierz parowanie po lewej i prawej stronie. Esc odrzucają niekompletny dzień meczu.
 9006f285a7ef6b99: Enter A potem, pokaż spotkanie. F6 Spacja przełącza się do trybu automatycznego, a jeśli jest zawiązana, to jest 10 sekund ekstra.
 825b1030de8efb3c: Enter Do przechowywania
+341c5397bf057663: Enter × 2
 e2d86cd13c0f9c1b: Enter Przejmuje wybór i zmienia tryb z osoby lub areny. F6 Zacznij od komputerów.
 bbe9d06c5f2fe134: Rysuj
 0a9d5dfc31846633: Rysuj    Usuwanie
@@ -7912,6 +7947,7 @@ e46b02ae7fe0cabd: F6 Zmienia się między prostym, 10 razy, 60 razy i 100 razy s
 48c1654eb29e7cbc: F6 Zostaw wszystkie osiem cyfr komputerowi. Esc A potem wracasz do gry, dla ośmiu aktywnych osób, użyj siatki.
 09051107b59e2aca: F7
 845267dbe8eff6d6: F7    /    SPIELINFOG
+aceba8c46e089342: F7    TV  /  Maraton SI
 42fa9624c84a333a: F7   /   Programista E-POST CHAOS i kompilator KR IDE.
 e4a03205e9d977ae: F7   INFORMACJE
 6faa785d1ff646f2: F7   INFO I BADANIA NAUKOWE   /   F8   INSTRUKCJA
@@ -7965,6 +8001,7 @@ e8201eff18fcd1a8: FAJRANT CZY AWANTURA!
 91c18f87658d4b22: - ŚWIEŻE.
 e40a05728553f26f: - Zaczęło się.
 4cb9ee8986e97498: ROZLICZANIE PANELI
+27bb0c9161feb2f6: PO PRACY
 dd7c85197dcf15d3: - NIE, NIE, NIE.
 3163f899c7a4c3a1: OGIEŃ - PRZYCZYNA
 35a1c0dbbb3f5395: PRZYCZYNY
@@ -8013,6 +8050,7 @@ d9fc010fa01c9317: FUNKCJA FIRM   /\s\s\s
 eb618abf94f5ad54: FIRM FOOTBALL
 e22971122a50143e: FIRM MUSE
 4102704a94b527c9: PUCHAR FIRMY
+52c8713c2a2282f6: ZWIEDZANIE FIRMY
 a0138448a5cd4238: FIRMENSTADT
 8ebae2f33415d99d: RIBOURES OGRANICZENIA
 2acf9b12e09d2848: FIRMOWE SZALEŃSTWO
@@ -8057,6 +8095,7 @@ ffc16a9fd99ba037: ŚWIEŻA WITZERLANDIA!
 42705198bd333851: ŚWIEŻE!
 6d625c1898bcffb4: - NIE!
 4c5bc4b37b973a61: OZNACZENIE!
+5f318a02dde92f20: FRUSTRACJA
 f2dfbe42fb7f6af5: WCZEŚNIEJ
 e8c99f03efa4257b: WCZEŚNIEJ    /    POPRAWA
 a7e70d1d1815bf8d: POPRZEDNIO · STAGE
@@ -8206,6 +8245,7 @@ b7eb32e195a3bb5d: Fajrant royale
 61ae5443b92b53db: Po - pracy royales. Możesz znaleźć związane z nimi zasady na stronie
 7327137d507d07f8: Po - hoursExpress
 612aa0284dc59b38: Wieczorny pub
+e21483e8a549c576: Po pracy
 8caf2eeff0a758a0: Sprint do wyjścia
 f9dc9f00005bb4c1: Po - prace przechowywania
 00def37c09839755: Bramy wieczorne
@@ -8237,6 +8277,7 @@ dfbfcf04dc73d63d: Zdalny nadzór
 0be6005d9878f5d2: Skarga o oddalenie
 60837a512b5da10c: Długodystansowe dojazdy
 b6d3c86460a40b2b: Telewizja
+603631cdc40f6e41: Stacja telewizyjna
 b586187e47fc584a: Telewizja Wieża
 6f34029451ca31ec: Telewizor Tower.
 d8e06824a41ccc0c: Zdalne przekierowanie
@@ -8580,6 +8621,7 @@ c818e0a487273a49: Puchar firmy
 7d082ee7caa30a16: Zwiedzanie firmy
 3a19c5514a990cfa: Twoje zdjęcie określa postać w korytarzu.
 699a0804827b3128: Siedziba główna
+d23df962b6c0988a: Stadion firmowy
 aac06c500fc88cf8: Miasto firmy
 ff84cb064001efa9: Firma zajmuje się sytuacją w firmie.
 f661cd004a85865d: Galeria Firm
@@ -8763,6 +8805,7 @@ e5cfd30145617c7a: Wygaśnięcie rozwiązania
 19afd066612499aa: Fryzura
 0b012170434b3eeb: Fryzura, broda, okulary i akcesoria.
 7b53a7b6aefcfd41: Laboratorium mrozu
+a7f096e1f4b85d60: Frustracja
 fef32117d9b55d3b: Wczesne wzloty i upadki
 5b4eb81315ecd613: Wczesne ptactwo
 94ab4696056d1801: Wczesna obsługa
@@ -10069,6 +10112,7 @@ e8b463faa186df72: I   Własna muzyka z    /   Z   Przypadek
 13487fe470a2c5c7: I   Zamknięcie mapy budynku     •     Enter   Działania w terenie
 d0c1ae7dbbfa6e86: I   Nowy kod w półskładowaniu    /    K   Użyj kodu prywatnego    /    Tylko na zaufanych serwerach
 e89d4be695775b36: I   Operacja Fajrant
+05da9babe41e26c8: I / C
 6488fb61c4fc63fb: Uruchomiłem następny obiekt, R ponownie uruchamia.
 dc5507be6a84ec9d: Przeładuję projekt. Sprawdź zmianę z
 02c0f8f5ae26e5a2: Przeładuję projekt. Sprawdź zmianę z F6Otwierasz inne projekty w ramach administracji firmy i mod.
@@ -10107,6 +10151,7 @@ e8e504521af8322e: INWENCJA
 503cce4b3ea4c1f8: DOCHODY ŚMIERCI!
 e390dfceb8072c8c: INWENTURY INSANITY
 cd860dcbf6d51183: INWESTYCJE
+6b98a90b81a6f412: INWESTYCJE
 09241907b5b8e8f1: IO
 b8675304bfc19082: Udostępnij IP jako zastępczy host
 693c1205771d9043: Uwolnienie IP
@@ -10364,6 +10409,7 @@ beef7ca29c19c3d5: Niewypłacalność
 60aad149b0a70ced: Instalacja instalacji
 0aa14478a8173ea4: Zainstaluj FFmpeg i otwórz PowerShell w folderze gier. Użyj własnych plików WAV, OGG lub MP3.
 7ea6d22064bb4c02: Niewystarczające fundusze
+f6e320fec348219b: Oddział zagraniczny
 dda35fb6d0af882d: Poczta krajowa
 bb87ef7609dc9bfb: Utwórz pokój online
 25eaa8c98bbc9e31: Przerwane
@@ -10586,6 +10632,8 @@ c49ca17aef6455c2: AI i pamięć
 d4bf107c91f663e5: Plik AI uszkodzony. Plik pozostaje.
 57f6e315445e4286: Świat danych dotyczących ptasiej grypy
 bc5cb79097aafaf6: Pojedynek AI
+536ce5cff49af40e: MARATON SI
+ec4bbd8fe074a4ee: Maraton SI
 94d06d8fb81e8ac4: OSOBOŚĆ W ZAKRESIE AI
 231be59a3ffb74cf: Gra SI
 ca3042ab76c572e5: Sezon AI
@@ -10617,6 +10665,7 @@ c987e6402fb63226: COLLEGEN GESCHAFFT!
 52fe46c031d959dc: KOMBOREWICJENCI
 df6c3594b453e8e7: KOMBINEZONY!
 e965be76508afc45: KOMPLETT - OCENA!
+676094991375ce1a: PEŁNY PROGRAM
 0200fdbab6770c54: KOMPLETTRETOURS!
 294088efc153ced6: CONFETTIKANONE XXL!
 dab287befe9af996: KONKURENCJA
@@ -10629,13 +10678,13 @@ ee0107796006471b: KONTOSPERPENS
 19a4a57a6a8be1c2: KONCERN
 35ccb873b966083f: KONCERN   /   611
 18b8b0e4dcac84ed: KONCERN 1.8.0
-10f66de4d8891386: KONCERN 1.9.0
+976790f4cac03f2c: KONCERN 2.0.0
 7e1e521df2bbacf3: ZAINTERESOWANE RUUSY
 1f14f9d7b52595f7: CENTRUM CENTRUM
 9b2bf3955f0601d1: CENTRUM CENTRUM   /   1.8.0
-91b65095597058ca: CENTRUM CENTRUM   /   1.9.0
+439dd29bbf4ca550: CENTRUM CENTRUM   /   2.0.0
 1bfbd077bdac46b3: CENTRUM CENTRUM 1.8.0\nW zarządzaniu firmą lub w trybie obserwatora B otwiera centralę firmy.\nNowe obszary są poza strefą 611Więcej na dokach / Group160. MD.
-63758d1be654c67a: CENTRUM CENTRUM 1.9.0\nW zarządzaniu firmą lub w trybie obserwatora B otwiera centralę firmy.\nNowe obszary są poza strefą 611Więcej na dokach / Group160. MD.
+7bfd799f8943191c: CENTRUM CENTRUM 2.0.0\nW zarządzaniu firmą lub w trybie obserwatora B otwiera centralę firmy.\nNowe obszary są poza strefą 611Więcej na dokach / Group160. MD.
 76eb1df505464cf7: DOM ZAINTERESOWANY
 ae1befb61b029e7b: COPY
 fe0e52d845627a85: COPY    /    BLOK
@@ -10660,6 +10709,7 @@ ba53ea6a1170bf33: KRCOPILER    /    GODMOD
 329b50b42aa796ad: KRCOPILER IDE
 00064743872df93f: KRCOPILER IDE    /    INSPEKTOR MOD
 cb349f5e171e2d55: KRCOPILER IDE    /    REBUDYCJA REALITY
+be5d70f80028f322: KR CONTROL CENTER   /   F3
 ee780f201eb3ca21: KR Combat Laboratory
 f3d0bcad0678368d: Kompilator KR
 75b0136949b9ae0d: KR Kompilator IDE
@@ -10668,6 +10718,7 @@ f3d0bcad0678368d: Kompilator KR
 1a9eefc06aefdd48: KR Developer Control Center
 33ed6629dbc10d40: KR IDE
 3c578e097db50e0f: Uruchomienie KR IDE
+58759445aa9e2867: Kawa KR 9000 – Teraz o 300%% więcej chaosu!
 f68d073bd326ea01: Studio lokalizacji KR
 b10b21c7a35aaf8e: KRMASTER
 e30fbb0155294634: KR MASTER ×
@@ -10690,6 +10741,7 @@ de666f8d7b899e82: POWODY
 99e61c575d56c954: KREUZ
 a452ec4396c5e666: KREUZ    /    BLOK
 e6f0f4ce372f6572: KREUZ · BLOCK
+3baafcdf3ec9ce3c: KRVN
 fcff748efbbde9ed: KRVN   /   699  >
 fd5c2bcfe2f94cfb: KRVN niedostępne. Sprawdź pośrednika i certyfikat.
 447bc0a1fb28cc1f: SERWIS KLIENTA
@@ -10756,6 +10808,7 @@ ceefff0ae0d9618f: Kawa z dachu
 924a5ea04d7def62: Kawa liczy się jako czas pracy.
 9200dfb362bd3745: Mistrz parzenia kawy
 600d7a3c28bb65af: Efekt kawy
+044c684e757e39f4: Inflacja kawowa
 771ed04166fcf5a7: Kartel kawowy
 3392b2583c9951f8: Katastrofa kofeinowa
 15fbaa7497449353: Kolossus kawy
@@ -10821,6 +10874,7 @@ d26d1e5418866705: Kampania VII
 cb13f3acbcb12396: Kampania VII • Rozdział 5, 10, 15 i dalej aż do 60
 0de242297fb542b0: Znowu gra w kampanii.
 22d3af025b5276e5: Kampania, Kampus i Centrum Kontroli
+3673f574b912d4f9: Kampanie
 3b62e4885745863b: Projektowanie i dzielenie się kampanią
 9869e6dfb54da7be: Walka
 246f1db39f3e5734: Walka z życiem
@@ -10959,6 +11013,7 @@ d87f74cc86e2abba: Nie ma nagrody na tej zmianie.
 335d11791032073e: Nie ma wypuszczenia w oszałamiającym stylu, tylko po trafieniu wszystkich trzech prasów.
 12d1432b3b3d5c76: Nie przechowywano żadnego spotkania
 8b952376da7be6f9: Brak skutków
+bb0c2b75b8b263cc: Brak wpisów
 34b898f88ac02e75: Brak dodatkowych danych
 e57ed390bfc5cb8d: Brak błędów *
 6025b9afdd00cd13: Brak dostaw
@@ -11125,6 +11180,7 @@ c1c161fabc190b13: Koleżeńskie kombo
 18be281c645ac7ea: Kompilacja odwołana!
 8e2fffdd496bc966: Kompletna ewakuacja
 4e2d6a4135ee948e: Kompletny plan gry
+aecc0cd6be23963a: Pełny program
 0052ea0236545c6f: Import w całości - bezpieczeństwo usług
 02b79d18f1561d16: Komponowanie
 edd5a250d10f5111: Umowa
@@ -11174,6 +11230,7 @@ e7d24bcc142f1913: Ruiny korporacyjne
 dc0aaec19e530084: Koncert
 2e8e38cff74d67b7: Sala koncertowa
 69122261388708fb: Koncert.
+432ca1ae34b28a72: Koordynacja
 7f45fbde42555761: Głowa
 9712a85a5d9d074c: Prace głowy lub wieczorne
 992a2eaab6ee9b7b: Kopiuj
@@ -12103,6 +12160,7 @@ aa14fb4e44c4b02d: MEGA - KUVERT
 728ac6b8425a7c88: MEHMET MOTOR
 220a56b75d3fd453: GRA WIELOOSOBOWA
 560e4929d45f53f7: MOJA STAL KONKURENCYJNA
+e989af3f8c0517c7: MÓJ PROGRAM
 df4a431ff6d24f0e: MASTERY
 c9289db7c12f5150: MEISTER + POKAL
 58e573989fe56e50: SZKOŁA MISTRZÓW
@@ -12121,11 +12179,11 @@ efe282e864101878: Z MLEKEM
 96137445f9bf9484: PRZEDSIĘBIORSTWA
 118ee0b84b96a672: ŚRODA
 ca7d0fc028267290: ŚRODA   /   1.8.0
-d38552c02d5ea697: ŚRODA   /   1.9.0
+d428c3dba3cd8701: ŚRODA   /   2.0.0
 4ddb064c10ce4672: ŚRODA   /   676  >
 565fc5fab9cd6e11: ŚRODA   /   NOWY WSTRZYKIWACZ 1.8.0
 0e8c984c7b314cf0: ŚRODA   /   WERSJA 1.8.0
-17955b4c806a5a77: ŚRODA   /   WERSJA 1.9.0
+c624c83a67fac361: ŚRODA   /   WERSJA 2.0.0
 09167907b5ad4eb5: MO
 a28fda53612a36e4: PRACA MOBILNA
 4e3b7f7c466c335a: INSPEKTOR MOD
@@ -12243,6 +12301,7 @@ b07910426cf8820a: Większość przy stole przynosi jeden punkt na sekundę. 50.
 861944b5d1dadd22: Tryby wieloosobowego : Wprowadzenie, Express Check, Kariera, Stała zmiana
 9ba057d16d9c7e86: Moje biuro
 8c691db7f055d7e0: Twoje zdjęcie jest przy biurku.
+91bee4d3cae714c7: Mój program
 d053f20ed74c03c6: Szukaj bezpieczników i zostaw mi myszki!
 9763f98e3a0b8ab7: MeinStudio.epmod
 6ba336994e732970: MyStudio. Epmod przechowywane
@@ -12547,6 +12606,7 @@ ba08883a2e4fa346: Pracownicy miesiąca   /\s\s\s
 0ee9bb0c03021cd0: Pracownicy zostali z powodzeniem zdigitalizowani.
 b708533ec490ecac: Pliki personelu
 bf18cf0d6061a7a8: Identyfikator
+a8e4c61c7bbd45ce: Stołówka pracownicza
 141b80566ff10fa4: Co - określenie
 f1638098afff87bf: Graj
 43f78752f43afeff: Gracze w strefie kontroli zatrzymać zegar.
@@ -12709,6 +12769,7 @@ a9e3ece61fb70431: Krzyż myszy
 67dbf34c3ec54afc: Mill B
 5a2d37adad99d4f3: Monachium
 09485067e94f44bb: Rolka z monet
+af64034c86022ed1: N
 aadb6cd76d838dad: N    Wznów
 d96bfbf7338788cb: N    Zapisz po nazwie
 1b14eb6a7ae4cc14: N    Wybierz nowy start
@@ -12778,7 +12839,7 @@ a3a84be54ce8e3c5: NOWY WSTRZYKIWACZ 1.5.0   /   W KOŃCU WTOREK
 5d47fabd48b34f9b: NOWY WSTRZYKIWACZ 1.5.1   /   CENTRUM DEWELOPERSKIE KR
 990d3d224761ef5f: NOWY WSTRZYKIWACZ 1.5.2   /   BÜRO - OLYMPIADE I FIRM - MORAL
 0e18e0f3f02fdd4b: NOWY WSTRZYKIWACZ 1.5.3\n1 Prowadzi do lokalnej rundy, 2 kampanii oraz 3 dla Rity Ritas Temples.\nW poniedziałkowej pętli liczy się suma obu operacji.\nW derby oznacza +1 Gole i +2 Wynik obejmuje\nOstatni krok każdej sekcji. Znalezienie nowych celów\nMożesz sprawdzić pliki osobowe. Do gier online, wszystkie wersje są wymagane 1.8.0.
-7b280ceb103df54a: NOWY WSTRZYKIWACZ 1.5.3\n1 Prowadzi do lokalnej rundy, 2 kampanii oraz 3 dla Rity Ritas Temples.\nW poniedziałkowej pętli liczy się suma obu operacji.\nW derby oznacza +1 Gole i +2 Wynik obejmuje\nOstatni krok każdej sekcji. Znalezienie nowych celów\nMożesz sprawdzić pliki osobowe. Do gier online, wszystkie wersje są wymagane 1.9.0.
+496af1ea3bc84894: NOWY WSTRZYKIWACZ 1.5.3\n1 Prowadzi do lokalnej rundy, 2 kampanii oraz 3 dla Rity Ritas Temples.\nW poniedziałkowej pętli liczy się suma obu operacji.\nW derby oznacza +1 Gole i +2 Wynik obejmuje\nOstatni krok każdej sekcji. Znalezienie nowych celów\nMożesz sprawdzić pliki osobowe. Do gier online, wszystkie wersje są wymagane 2.0.0.
 2603e1d1c1c5c44c: NOWE TECHNIKI PRÓBEK
 da8a008dd1c436d1: NOWE MODIE
 75276004f628a633: NOWE WARSTWY
@@ -12802,6 +12863,7 @@ a81de50e6ab99871: NORM    /    SKOK
 0d0bc1c2ea718acf: SCREEN NAGŁYCH
 6fb485c5b5dd1b24: NULL
 082301e88e6c9093: TYLKO KOMPUTER
+de63913574d93e8d: TYLKO GOSPODARZ ROZPOCZYNA TRANSMISJĘ. GOŚCIE WYBIERAJĄ MIEJSCE WIDZA.
 709a7d44dd0fb18d: TYLKO LOKALNE
 ef27afc68fb4f7b3: Po
 0f9ada1c218b207d: Po 18 Oglądaj tylko z dodatkiem.
@@ -13163,6 +13225,7 @@ f2a37f06301d4af9: Tylko na zaufanych serwerach
 a5d2c9652e0288ed: Naciśnij tylko wtedy, gdy wyświetlacz J jest identyczny.
 67dccca27ba7d353: Naciśnij tylko wtedy, gdy wyświetlacz J jest identyczny. Esc Odpada.
 4e36693ed5ae8e0f: Ratowanie Espresso
+9c47c8b7169eb70d: Tylko gospodarz rozpoczyna transmisję. Goście wybierają miejsce widza.
 b1278312798b23a9: Tylko host ocenia rundy online. Nie ma rezerwacji na PC gości.
 3d27f6758b1cacfe: Uzdrawianie tylko na zewnątrz
 7d28501144ac380d: Słuchać tylko uznanych sekcji na wybranym słuchawkach.
@@ -13202,6 +13265,7 @@ de5fb6ef413b7a91: Użyj pierwszego powrotu do wyrównania, i nie używać udaru 
 b0b08a38b2bff5a4: Użyj własnego kodu dla każdego operatora.
 38479e500b6897c4: Użyj własnego kodu dla każdego operatora. Don &apos; t give it away. Oglądaj i wygrane AI wygrali wygrane punkty sezonu.
 c628a0cca655914b: Użyj swojego charakteru zwiększa mocne strony i przetrwać konkurencję.
+4f13e8221996c21b: ZA CHWILĘ
 812fdd0ad55f1dbe: Następna arena
 f0067a679fee2364: Następny Propozycja Arena
 445817dc57400319: Następny mecz
@@ -13210,6 +13274,7 @@ b2b51a09e5c80ea3: Następna runda
 257b90bdb173f32a: Następna runda   /
 ac09c2330940a82e: Następna runda   /\s\s\s
 8d25688ecadbf5d1: Następna strona
+efa9505bcb0f2d9b: Za chwilę
 ee8c870f789605e6: Następna fala
 61ab90140bf56fd1: To twoja kolej w przyszłym tygodniu.
 ffae1618020c822e: Następny ćwiczenie
@@ -14233,6 +14298,7 @@ bd9a23209fbc42a6: Praktykanci
 ccd60af7d5caaced: Poziom cen
 7731fdd94e49aa35: Poziom cen\s\s
 06f348e888869aae: Premiera
+eb62a97e04eb4e7d: Ekspres premium
 8642948ac334e994: Ciśnienie
 580c1bc9b2e91cdc: Ciśnienie\s
 28fbdd748000ae5e: Naciśnij Special w Go i kieruj się w kierunku sceny.
@@ -14361,6 +14427,7 @@ dd1a4719388705a9: Od wtorku.
 649d5a6481c652fd: Walizka prezentacyjna
 789682c295dd3052: Wyląduj swój specjalny po zablokowaniu w tej samej rundzie
 1cd9c5b54543f024: Obecność
+565d899c65288744: Precyzja
 d8d9906287b5f71d: Zmiana dla snajperów
 4cff182b2a1e3145: Precyzja rzutu
 6fc77bbc670d17c3: Precyzja rzutu  /  Cel 70 %%  /  do 90 Punkty na lot
@@ -14693,6 +14760,7 @@ e01c342c8cb0485e: ROLL
 09496007b5d87dd3: RT
 76b9527c34819317: RTT max
 ada10ed030a8caa9: CISZA W BIURZE
+4abb9ec4dcc1b53b: GALERIA SŁAW
 76b3cfdd41a5791d: RUNDA
 e3c25033a524e5f5: - CROSS - LAUGHERS
 37fdefe048ec6069: WIADOMOŚĆ GRUPOWA
@@ -14754,6 +14822,7 @@ ff439df93da80c5c: Ralf liczy w ostatniej chwili!
 af1f244358d67847: Ralf zaczyna debuggera.
 1bb64deea93cd248: Ralf zaczyna debugger.
 167e0c5934429287: Ralf rozpoczyna test na starą symulację obrony.
+a498d13c1c66f982: Ralf aktualizuje kompilator
 78f3ff9769451ee6: Ralf zaczyna aktualizację.
 2fb6d53a8de839d8: Ralf i zespół
 5560eae953874d1f: Ralf i zespół   •   Fale
@@ -14827,6 +14896,7 @@ a4440840b760e6e5: Reagowanie w LOS
 f871ea41ca41f957: Reaguj
 1199a88f5ec8782c: Czy Klaus nie odpowiada? Sprawdź wybraną klawiaturę powyżej.
 7d202b496cf4f633: Czy Klaus nie odpowiada? Sprawdź wybraną klawiaturę powyżej. Esc Q lub B prowadzi od przerwy do planu zmiany.
+13093b6bbf4d10d2: Refleks
 7a50d0b16d6b7fb0: Realny zwrot
 3a962ec02eb9ea49: Bunt
 eb8aadfc76509ca7: Planowanie buntu
@@ -15231,6 +15301,7 @@ e18439aa52a0e971: Emerytura
 0cd8d21fce713a1b: Planowanie przejścia na emeryturę   •   Od kierownictwa zespołu
 c0a800b65b555147: Zaburzenia snu
 bcfd5ed59660be45: Strefa odpoczynku
+f2c362e8da74503b: Galeria sław
 9fbbc819fe7e66aa: Biegnij
 2d2f408af21afb4a: Biegnij\s\s\s\s
 12e922e1e80e1661: Uruchom eksperyment
@@ -15443,6 +15514,7 @@ ce98f75e42aedf4f: FUNKCJA SEGMENTACJI
 4175a8ed4ecd850d: PODSTAWY
 3bacf63b88eb56a8: SEKRETARIAT
 bd8065b4cf33ceb5: SEKRETARIAT    /    Urządzenia standardowe
+a1634d6325ab337a: PEWNOŚĆ SIEBIE
 9bd9a0bcb9e7bcac: WYSYŁANIE STUDY
 e57f56fe80c9db84: POŁOWÓW SERVER
 584fa9f24225ef76: SERVERBROWS
@@ -15476,6 +15548,7 @@ ac8923badc116abe: SUN
 94c2f3712dc7fe4b: SOUNDTRACK
 8926f752b2eb2e88: KOLUMNA
 c59680e487c17fab: SPAM!
+d945f8cab5675b35: NAJPIERW ZAPISZ PUNKT ODNIESIENIA, POTEM WYEKSPORTUJ OBA STANY.
 a514521487de57e3: SPERRZONES
 e484c1d6ae6c4141: SPERRZONES    /    POPRAWA
 35ce8c8a4d678dc3: SPERRZONE · POPRAWA
@@ -16125,6 +16198,7 @@ a610fe78c9fc6273: Druga skrajnia
 40c283cea26e3b24: / Granie przez siebie
 849886310af5cb75: Ujawnienie informacji o sobie
 f7a4a6d83e0ca94f: Samonapędzane
+5118fd281586a33a: Pewność siebie
 fc63e31ac7c956ed: Wybór
 c6daa01820711d8f: Wybór połączenia
 23f03cb5f4a3d713: Wybierz w lobby
@@ -16384,6 +16458,7 @@ c7801e79043cc488: Oszczędność cel i obawy z sześciu ostatnich wspomnień.
 b91129668d4a3168: Łańcuch transportowy
 e24130f1123560a0: Prędkość
 5b173f960d45e8a2: Sprawdzanie pamięci
+6ffe5b185add3d95: Najpierw zapisz punkt odniesienia, potem wyeksportuj oba stany.
 6456f667fcf8750a: Błędy pamięci
 83aef424fdaf20cd: Błędy pamięci • 1
 83aef124fdaf1bb4: Błędy pamięci • 2
@@ -17502,6 +17577,10 @@ bb13a1ff15b45d89: Telewizja   /   ODZYSKANIE
 a15ebcfc355c5f26: Tab    Arena +
 15d953037ac0451c: Tab   /   Ralf Fixes kombinacje klawiszy
 007588716ac7b111: Tab   /   Dalsze techniki i szkolenie w zakresie ptasiej grypy
+7bf66c99edf0eef6: Tab   6
+7bf66d99edf0f0a9: Tab   7
+7bf67699edf0fff4: Tab   8
+7bf67799edf101a7: Tab   9
 754052a93e28d3ce: Tab   Wszystkie
 5fdf2333fb20bdbd: Tab   Sekcja     /     ↑ ↓   Wybierz     /     ← →   Wartość     /     Enter   Egzekucje
 e70c261ca3c56e79: Tab   Sekcja     ← →   Zmiany     ↑ ↓   Wartość pomiaru
@@ -18618,6 +18697,7 @@ fcce0ff40c60d375: ZWIĄZEK WYKONANY!
 129f70fb7eb640e2: KOLEGY OSOBOWE
 fec61f48d3f2f610: DOM UNII
 53a1ea4cee78b697: OBSZAR NEGOCJACJI
+2324ac4f02845f3a: SPRZEDAJ
 be2f09006dc2eb7c: ZANIECHANA KONSTRUKCJA ALTBUDOWA
 6dd6ec8ea1558e41: - NIE, NIE.
 4b89398e457bd7f5: PRZEWIDZIANE!
@@ -18752,6 +18832,7 @@ e10b172c6a923c52: Runda negocjacji
 0fc02aa6638c2833: Land your special after lading a poncz in the same round
 a68ac75dcf4340dd: Zapobiegać niekończącej się nocnej zmianie!
 0ed22ce5aef8c663: Przesłuchanie
+b24ca0796c0ca77a: Sprzedaj
 a4402f131e8e47fc: Ruch, aby odrzut nie zatrzymał.
 2a0ccd377ec5b5e0: Redukcja
 a01ccfb859b7a123: Skróć podejście środkowe, a wczesna zmiana kierunku da więcej miejsca na spowolnienie.
@@ -19066,6 +19147,7 @@ efa9ec4ddb716229: INNE KASTY
 25179d333b6c618c: BŁYSZA\s
 6ded2d22a7612fca: WKŁAD ŚWIATOWY
 777f6aa346866610: RYNEK ŚWIATOWY
+186834578daf27d9: MISTRZOSTWA ŚWIATA
 9073bdb11dae1dd0: KOSMICZNA ZMIANA
 c60471de92adb069: GDY COŚ SIĘ ZACINA
 a446e4e7f6d69e91: KTO GRA?
@@ -19085,7 +19167,7 @@ bff8ba0237bf3c33: WITAMY WTOREK
 ad9ebdf8190a2aa9: WIDENCJA ZAKŁADÓW
 be54b32518950f2a: WINDOWS
 4f8e424df6492a38: WINDOWS   /   WERSJA 1.8.0
-5903654dfbddf9bf: WINDOWS   /   1.9.0
+fa18455f9714d1b9: WINDOWS   /   2.0.0
 3cae6066c226d007: AKTUALIZACJA SYSTEMU WINDOWS
 4ef240478f46f5e8: Windows x64
 a3fb1b85f9b206d3: WINDPARK
@@ -19321,6 +19403,7 @@ a0454ffad1afd7fa: Morszczuk • 5
 dfd40db42983ca82: Zmieniający się świat
 6742f7931b927bca: Mapa świata
 4d202aa6bd8d9850: Rynek światowy
+c26975ebb8e83519: Mistrzostwa świata
 3eb15759909677d0: Poczta kosmiczna
 17d21b1fd08ca2d0: Kosmiczna zmiana
 4c9e8d924c9ab9fb: Światowa wycieczka
@@ -19867,6 +19950,7 @@ d7bfc5648dfee9b0: X zapisuje pod modami / MeinStudio.epmod W katalogu gier danyc
 7b4c30e28f487ee9: X zmienia zadania w recepcji i sukcesy w archiwum.
 9c62b2f2b19bd5c9: X zmienia zadania w recepcji i sukcesy w archiwum. Tab Przychodzisz bezpośrednio do symulacji biura.
 1a3dd4ae71a4a564: X pokazuje księgowość zmiany. Opony dzielą tytuł.
+9ac02621476dcaad: X × 2
 6786c25db19a21db: X otwiera akta personalne.
 095d5c07b5e92011: XL
 2ad0eb797ce31ef4: XP przynosi poziom,
@@ -19885,6 +19969,7 @@ ec18ef1b383dc8f2: YVONNE
 a6f2645578b2d2bc: Rok
 0d8b595e22ba26e3: Twój soundtrack na każdą arenę
 4226bf28e23535e4: Twój zespół, twój budżet, twoi fani
+af64174c860250cd: Z
 5c56c6f419056207: Z    Granie obok
 6761d6dc3b857f77: Z    Oglądanie
 aa7566aa238c2ad1: TAK!
@@ -19988,6 +20073,7 @@ a16a793a66f835c1: POWRÓT NA ARENĘ
 eae7061087a29a9b: PRZEDMIOT
 3808a7f54b950b8f: PRZEDMIOT   /   F5
 c92a2316794d17ef: NADZÓR
+22f727eb03fb8814: POKÓJ WIDZÓW
 2d34a382e4ab6bff: NADZÓR I OSOBY
 b82be3439c1a783b: WPROWADZENIE RYZYKA WŁASNEGO
 306034a212693793: OSTATECZNEGO ZWOLNIENIA!
@@ -20134,6 +20220,7 @@ b77e9173f3ce33a0: Cele
 daec32907bc58c39: Cele muszą być później niż źródło. Usuń aktywne połączenie. Rozdział nr 0 jest przeznaczony do normalnej pracy.
 3f7197e8fce1bbfa: Cele i przewodniczący
 9a44b60747619a4a: Cele.
+4f8842ba02bbaaca: Celność
 daad4e94e94817b4: Przestrzeń docelowa.
 e5cce7ebfd8f5f1e: Strzelanie do celu
 59df57bee02a62ba: Strzelanie do celu  /  do 10 Punkty na strzał
@@ -20257,6 +20344,7 @@ a7ca4ffc5ec7e809: Musisz sam grać o akta osobiste.
 018cc34cd918eb9b: Przeglądarki
 8fe0a0e44e4fe86e: Widzowie mogą tam być.
 4d891a66ad84f558: Siedzenie wiskozowe
+d61208a4846679d4: Pokój widzów
 0d58edf613acea8a: Dodaj -
 8c94b79c51ff8563: Dodatek do nabycia
 1dfef2aaf4124309: Kontrakt również został wycofany.
@@ -22015,6 +22103,7 @@ a7d54406f684875c: × zespół    •
 8a418c4ee96e87f0: × prędkość
 7cde8f74abe95c40: × prędkość    •
 b5a6edb81dd73c4c: NADZÓR!
+85631154cefdcc13: POMINIĘTE GRY NIE LICZĄ SIĘ JAKO UKOŃCZONE.
 f80a08d31fd2c2a1: SUPERSON!
 6022c3dd40d8cbaa: Ćwicz zdalne ataki na zegarków. AI szacuje przybycie pocisku z prędkości i kierunku.
 260e2896f7f0e16b: Praktyka
@@ -22047,6 +22136,7 @@ fadba1755c361be4: Poczta naddźwiękowa
 2b17bd66513dfc68: Streszczenie
 71c0778121852d75: Pomiń
 86c5887f153b1fe9: Pominięte
+a3b5928d9322f113: Pominięte gry nie liczą się jako ukończone.
 a694c777291f2b70: Ocalałe
 ed2e076260aacb2a: Ocalałe 100 Dni codziennych awarii bez dżemu płatności.
 c780d6e8c62f7f1b: Przetrwać zamieszki maszyny
@@ -22341,6 +22431,7 @@ d6c5613b07685c8d: ←    Twórca
 d112de31e7d5d305: ← Konserwacja
 ef041f9a1e125b37: ← Konserwacja\s\s\s
 f71953f8c2500602: ← Po lewej stronie
+eaf17bbcfd9f525d: ← →
 1bf5f51cba117748: ← →   Widok       ↑ ↓   Arkusze       Enter   Eksportowanie CSV
 83c0916b84dfabd2: ← →   Sekcja        ↑ ↓   Wybór        ENTER   Otwórz        F6   Gra SI
 1406b10dce8cde7a: ← →   Przeprowadzka    /    Tab   Zmiana gry    /    F6   Autopilot
@@ -22378,6 +22469,7 @@ f37dc862938f3453: ← → Zmiana
 cbfdd416c27703f1: ↑    Głośno
 dd167d728395c78e: ↑  Grupa A     Miejsca 1 – 32  ↓
 389a511cc20cf719: ↑  Grupa B     Miejsca 33 – 64  ↓
+0877b193ba2b71e1: ↑ ↓
 1d4316ca5195b637: ↑ ↓   Działanie    Enter   Potwierdzenie    ← →   Tabela 1    Esc   Anuluj pojedynek lub Serię
 bc36c665fde4bc0c: ↑ ↓   Wybierz     /     ENTER   Przejęcie     /     ESC   Wstecz
 e3f02969f5cf633a: ↑ ↓   Wybierz     /     Tab   Re - test     /     Enter   Egzekucje

@@ -1,6 +1,6 @@
 ﻿# Optional im entpackten Paket. Keine Administratorrechte erforderlich.
 param(
-    [string]$Ziel = (Join-Path $env:LOCALAPPDATA 'Programs\EPostChaos\1.9.0'),
+    [string]$Ziel = (Join-Path $env:LOCALAPPDATA 'Programs\EPostChaos\2.0.0'),
     [switch]$OhneVerknuepfung,
     [switch]$Entfernen,
     [string]$Sprache = (Get-UICulture).Name,
@@ -17,7 +17,7 @@ if($Sprache -notin $names){
 }
 $msg=$locales.$Sprache
 if($Sprachdaten){return [pscustomobject]@{Locale=$Sprache;Messages=$msg}}
-$files=@('KRVN.dll','docs/Internetraum.md','docs/Broker.md','Sprachen/Setup.json','Lokalisierung/i18Token/LICENSE','docs/Sprachen180.md','docs/Mittwoch170.md','docs/Stadt170.md','docs/Kampf170.md','docs/Wirtschaft170.md','docs/Control170.md',
+$files=@('KRVN.dll','docs/Internetraum.md','docs/Broker.md','Sprachen/Setup.json','Lokalisierung/i18Token/LICENSE','docs/TV200.md','docs/Donnerstag200.md','docs/Sprachen180.md','docs/Mittwoch170.md','docs/Stadt170.md','docs/Kampf170.md','docs/Wirtschaft170.md','docs/Control170.md',
     'assets/Buero0.pcm','assets/Buero1.pcm','assets/Buero2.pcm','assets/Buero3.pcm','assets/Buero4.pcm','assets/Buero-Lizenzen.md',
     'docs/Bau160.md','docs/Vorstand160.md','docs/Wirtschaft160.md','docs/Personal160.md','docs/Konzern160.md','Online/Vorstand.py','Online/Vorstandtest.py','Installieren.ps1','EPostChaos.exe','SDL3.dll','EPostTLS.dll','EPostTatarus.dll','TATARUS-Quellen.zip','libiconv-2.dll',
     'Spielanleitung.pdf','Spielanleitung.txt','OpenSSL-Lizenz.txt','SDL3-Lizenz.txt','libiconv-Lizenz.txt',
@@ -47,14 +47,14 @@ function Assert-EPostSetupPath([string]$ItemPath){
 }
 Assert-EPostSetupPath $manifest
 $programs=[Environment]::GetFolderPath('Programs')
-$link=if($programs){ Join-Path $programs 'E-POST CHAOS 1.9.0.lnk' }
+$link=if($programs){ Join-Path $programs 'E-POST CHAOS 2.0.0.lnk' }
 if(!$link -and !$Entfernen -and !$OhneVerknuepfung){
     Write-Warning $msg.NoMenu
 }
 if($Entfernen){
     if(-not (Test-Path -LiteralPath $manifest -PathType Leaf)){throw $msg.NoManifest}
     $installed=Get-Content -Raw -LiteralPath $manifest | ConvertFrom-Json
-    if($installed.Version -ne '1.9.0'){throw $msg.WrongVersion}
+    if($installed.Version -ne '2.0.0'){throw $msg.WrongVersion}
     $root=(Resolve-Path -LiteralPath $Ziel).Path
     if(($root -ne (Resolve-Path -LiteralPath $PSScriptRoot).Path)){throw $msg.RunInFolder}
     foreach($relative in $files){
@@ -80,7 +80,7 @@ $created=@{}
 $previous=$null
 if(Test-Path -LiteralPath $manifest){
     $previous=Get-Content -Raw -LiteralPath $manifest | ConvertFrom-Json
-    if($previous.Version -ne '1.9.0' -or !$previous.Files -or !$previous.Files.PSObject.Properties.Count){throw $msg.Existing}
+    if($previous.Version -ne '2.0.0' -or !$previous.Files -or !$previous.Files.PSObject.Properties.Count){throw $msg.Existing}
     foreach($item in $previous.Files.PSObject.Properties){$created[$item.Name]=$item.Value}
 }
 foreach($relative in $files){
@@ -110,5 +110,5 @@ if($link -and -not $OhneVerknuepfung -and -not (Test-Path -LiteralPath $link)){
     $shortcut.Save()
     $shortcutHash=(Get-FileHash -LiteralPath $link).Hash
 }
-@{Version='1.9.0';Files=$created;Link=$shortcutHash} | ConvertTo-Json | Set-Content -Encoding utf8 -LiteralPath $manifest
-Write-Output "E-POST CHAOS 1.9.0 • $($msg.Installed) $Ziel"
+@{Version='2.0.0';Files=$created;Link=$shortcutHash} | ConvertTo-Json | Set-Content -Encoding utf8 -LiteralPath $manifest
+Write-Output "E-POST CHAOS 2.0.0 • $($msg.Installed) $Ziel"

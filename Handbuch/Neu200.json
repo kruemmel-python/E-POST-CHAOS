@@ -1,0 +1,178 @@
+[
+ [
+  "KI-Marathon",
+  "E-POST TV   /   M",
+  "tv200",
+  [
+   [
+    "↑ ↓",
+    "Auswahl"
+   ],
+   [
+    "Enter",
+    "Fortsetzen"
+   ],
+   [
+    "F6",
+    "Neustart"
+   ],
+   [
+    "N",
+    "Überspringen"
+   ],
+   [
+    "Esc",
+    "Abbrechen"
+   ]
+  ],
+  "Übersprungene Spiele zählen nicht als abgeschlossen."
+ ],
+ [
+  "Zuschauerraum",
+  "KRVN",
+  "create190",
+  [
+   [
+    "I / C",
+    "Einladung"
+   ],
+   [
+    "Z",
+    "Zuschauer"
+   ],
+   [
+    "F7",
+    "Start"
+   ],
+   [
+    "1 / 2",
+    "Tipp"
+   ],
+   [
+    "7 / 8 / 9",
+    "Arena"
+   ],
+   [
+    "J",
+    "Jubel"
+   ],
+   [
+    "C",
+    "Sprachchat"
+   ],
+   [
+    "R",
+    "Wiederholung"
+   ]
+  ],
+  "Nur der Host startet die Sendung. Gäste wählen den Zuschauerplatz."
+ ],
+ [
+  "Training",
+  "TATARUS",
+  "training200",
+  [
+   [
+    "Tab   9",
+    "Training"
+   ],
+   [
+    "← →",
+    "Mitarbeiter"
+   ],
+   [
+    "Enter",
+    "Fokus"
+   ],
+   [
+    "D",
+    "Regie"
+   ],
+   [
+    "Tab   8",
+    "Zeitung"
+   ],
+   [
+    "← →",
+    "Archiv"
+   ]
+  ],
+  "Ab 18 Uhr wählen die Mitarbeiter ihr Training selbst."
+ ],
+ [
+  "Investitionen",
+  "2.0.0",
+  "invest200",
+  [
+   [
+    "Tab   7",
+    "Investitionen"
+   ],
+   [
+    "↑ ↓",
+    "Auswahl"
+   ],
+   [
+    "Enter × 2",
+    "Kaufen"
+   ],
+   [
+    "X × 2",
+    "Verkaufen"
+   ]
+  ],
+  "Bestätige die Auswahl ein zweites Mal. Prüfe zuvor das Budget."
+ ],
+ [
+  "Karriere",
+  "KR CONTROL CENTER   /   F3",
+  "monitor200",
+  [
+   [
+    "Tab   6",
+    "Karriere"
+   ],
+   [
+    "← →",
+    "Mitarbeiter"
+   ],
+   [
+    "↑ ↓",
+    "Auswahl"
+   ],
+   [
+    "F5",
+    "Speichern"
+   ],
+   [
+    "F6",
+    "CSV + JSON"
+   ]
+  ],
+  "Speichere zuerst eine Vergleichsbasis. Exportiere danach beide Stände."
+ ],
+ [
+  "Firmenrundgang",
+  "2.0.0",
+  "ice200",
+  [
+   [
+    "68",
+    "Parkbank"
+   ],
+   [
+    "Enter",
+    "Tauben füttern"
+   ],
+   [
+    "75",
+    "Eisbahn"
+   ],
+   [
+    "Enter",
+    "Eis glätten"
+   ]
+  ],
+  "Die Bewegung endet mit dem Balken oder beim Raumwechsel."
+ ]
+]

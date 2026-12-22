@@ -5,11 +5,13 @@ param(
  [string]$Work='H:/KRVN_Work/game',
  [switch]$Cancel,
  [switch]$Stress,
+ [switch]$TV,
  [switch]$Mixed
 )
 $ErrorActionPreference='Stop'
 $folder=(New-Item -ItemType Directory -Force "$Work/run-$([guid]::NewGuid().ToString('N'))").FullName
 $env:TMP=$env:TEMP=$env:APPDATA=$env:LOCALAPPDATA=$folder
+$env:EPOST_KRVN_TV=if($TV){'1'}else{'0'}
 $env:EPOST_KRVN_CANCEL=if($Cancel){'1'}else{'0'}
 $env:EPOST_KRVN_STRESS=if($Stress){'1'}else{'0'}
 $env:EPOST_KRVN_CA="$folder/cert.pem"
@@ -50,11 +52,12 @@ try{
     $report=Get-Content "$folder/Netz-KRHost.txt" -Raw
     if($Mixed -and ($report -notmatch 'path direct' -or $report -notmatch 'path relay')){throw 'missing direct/relay'}
     if(!$Mixed -and ([regex]::Matches($report,'path tcp')).Count -ne 3){throw 'missing tcp'}
-    $name=if($Stress){'G03'}elseif($Cancel){'G02'}else{'G01'}
+    $name=if($TV){'TV200'}elseif($Stress){'G03'}elseif($Cancel){'G02'}else{'G01'}
     @{test=$name;mixed=[bool]$Mixed;seconds=$clock.Elapsed.TotalSeconds;state=$states[0];status='PASS'}|ConvertTo-Json|Set-Content "$folder/result.json"
     Get-Content "$folder/result.json"
 }finally{
     foreach($proc in @($players.Values)+@($server)){if($proc -and !$proc.HasExited){$proc.Kill();$proc.WaitForExit()}}
     foreach($f in 'key.pem','private.tmp','cert.pem'){if(Test-Path "$folder/$f"){Remove-Item -LiteralPath "$folder/$f"}}
+    Remove-Item Env:EPOST_KRVN_TV -ErrorAction SilentlyContinue
     Remove-Item Env:EPOST_NET_TEST -ErrorAction SilentlyContinue
 }

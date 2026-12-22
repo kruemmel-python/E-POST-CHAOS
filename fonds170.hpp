@@ -182,7 +182,7 @@ void tick(int goods){
     int upkeep=0;
     for(int i=0;i<10;i++)if(owns(i))upkeep+=maintenance(i);
     if(upkeep)economy::post(4,-upkeep);
-    if(owns(3))economy::post(3,(data.machines*3+data.staff)/(1+economy::tech(6)));
+    if(owns(3))economy::post(3,economy::electricity());
     int income=owns(2)*(goods/5)+owns(6)*(goods/3)+goods*(owns(7)+2*owns(8)+5*owns(9));
     if(income)economy::post(8,income);
     if(s.active&&!people::absent(s.team)&&!economy::poached(s.team)){

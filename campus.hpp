@@ -18,7 +18,7 @@ constexpr int decor[]={48,42,31,44,41,34,32,34,19,41,24,38,45,43,49,33,39,26,52,
     45, 41, 24, 24, 52, 41, 42, 54, 38, 45,
     41, 49, 51, 45, 42, 41, 49, 41, 52, 34};
 const string research[]={"KR IDE","Compiler","Multicore","TATARUS","AURELIS","MYCELIA","Robotik","Hardware","Automatisierung","KR-Architekt","Developer Mode"};
-const string secrets[]={"404 Sprünge","Git Merge Apocalypse","Berufserfahrung","Unkündbar","Lichtgeschwindigkeit","Geisterstunde","Freitag 15:59","Abmahnung","Buchhaltung","Unbehandelte Ausnahme","Chat-Bert tröstet","Geheime Etage 11","Hacker-Legende","Vorschau 1.9.0","Paketbote","Dienstwagen","Leerer Akku","Chefvisite","Beste Freunde","Hausverbot","Stammgast","Krach im Labor","Spindschlüssel","Nachtschichtzulage","Retro-Konsole","Drucker in Rente","Fehler 404","Doppelte Buchführung","Kaffeegott","Hundert Schichten","Trefferquote","Bühnenarbeiter",
+const string secrets[]={"404 Sprünge","Git Merge Apocalypse","Berufserfahrung","Unkündbar","Lichtgeschwindigkeit","Geisterstunde","Freitag 15:59","Abmahnung","Buchhaltung","Unbehandelte Ausnahme","Chat-Bert tröstet","Geheime Etage 11","Hacker-Legende","Vorschau 2.0.0","Paketbote","Dienstwagen","Leerer Akku","Chefvisite","Beste Freunde","Hausverbot","Stammgast","Krach im Labor","Spindschlüssel","Nachtschichtzulage","Retro-Konsole","Drucker in Rente","Fehler 404","Doppelte Buchführung","Kaffeegott","Hundert Schichten","Trefferquote","Bühnenarbeiter",
     "Besucherausweis","Fließbandarbeit","Tagesgericht","Ersatzuniform","Luft holen","Goldener Füller","Unbefristet","Streikrecht","Parkticket","Hubschrauberpilot","Kabelsalat","Geheimhaltungsstufe","Zweite Maus","Rohrpost","Wichtelgeschenk","Rückenschule","Zollfrei","Altlasten","Automatisiert","Zeitreise",
     "Doppio","Eigene vier Wände","Großeinkauf","Stammtisch","Krankschreibung","Versuchsperson","Kreditwürdig","Fahrschein","Sonnenbrand","Staubschicht",
     "Andere Seite","Lichtblick","Pilzgeflecht","Warnungsfrei","Servomotor","Alle Kerne","Rückwärtsgang","Bahnsteigkante","Auf Sendung","Grüner Daumen",
@@ -66,6 +66,7 @@ int explored(){int n=0;for(int i=0;i<100;i+=20)n+=std::popcount(unsigned(flags(i
 #include "stadt.hpp"
 bool visited(int j){return flags(j)&(1<<(j%20));}
 namespace board {bool persist();extern bool protectedFile;}
+namespace stadt::zeitung {bool transit();}
 namespace stadt {void reset();void persist();void meet(int,int,bool);extern int previousRoom[100];extern bool travelled;}
 void save(){if(firm::testing||board::protectedFile)return;if(!online::inRoom())saveDiary();if(dirty&&!online::inRoom()){dirty=!firm::store()||!board::persist();if(!dirty)stadt::persist();if(dirty)note="Campus konnte nicht gespeichert werden";}}
 void find(int n){
@@ -95,7 +96,7 @@ void room(int j,bool transit=false){
     if(!online::inRoom()){flags(j)|=1<<(j%20);dirty=true;}
     if(explored()==100)find(245);
     note=names[j];focus=-1;travel=0;
-    if(j==12&&data.minutes/60==3){find(13);note="1.9.0   /   Der Build von morgen läuft schon.";}
+    if(j==12&&data.minutes/60==3){find(13);note="2.0.0   /   Der Build von morgen läuft schon.";}
     if(!online::inRoom()&&j==parcel){data.packages++;data.errands++;parcel=-1;find(14);note="Zugestellt!   "+firm::drawCard(data.packages+data.day);}
 }
 int job(int k){
@@ -156,11 +157,11 @@ void converse(int k,int stance){
     }
     dirty=true;save();
 }
-void performStation(){
+void performStation(bool tvVisit=false){
     if(online::inRoom()){note="Gemeinsame Tour   /   Stationen im lokalen Spiel";return;}
     int j=data.roomId;
     if(world.errand==j&&world.caller>=0){world.effect=1.6f;deliver();save();return;}
-    if(firm::testing&&(j==12||j==19||j==23||j==25||(j>=31&&j<=35)||j==38)){
+    if(firm::testing&&!tvVisit&&(j==12||j==19||j==23||j==25||(j>=31&&j<=35)||j==38)){
         note="Für den Bereich die Testkopie im Control Center verlassen.";return;
     }
     world.effect=1.6f;world.feedback=4;dirty=true;
@@ -212,7 +213,7 @@ void performStation(){
 
     save();
 }
-void interact(){
+void interact(bool tvVisit=false){
     const int j=data.roomId,k=actorId;
     const auto before=std::array<long long,12>{data.cash,data.stock,data.morale,data.minutes,data.faults,data.output,data.experiments,data.dirt,data.vehicle,data.house,data.injury[k],data.cityUses[j]};
     const bool wasWalking=autoWalk;
@@ -220,7 +221,7 @@ void interact(){
     world.feedback=5;
     world.animationRoom=-1;
     const bool station=!online::inRoom()&&!(world.errand==j&&world.caller>=0);
-    performStation();
+    performStation(tvVisit);
     if(panel!=36)return;
     auto tr=[](const string& text){return language::translate(text);};
 
@@ -268,8 +269,12 @@ void elapse(){
         if(panel==36&&j==actorId){e.room=data.roomId;e.u=x;e.v=y;e.moving=world.wasWalking?.85f:.03f;continue;}
         e.need=clamp(e.need+(e.room==2?-8:1),0,100);
         int previous=e.room;int target=schedule(j);e.moving=target==e.room?.02f:.71f;
-        if(e.room%10!=target%10)e.room+=target%10>e.room%10?1:-1;
-        else if(e.room!=target)e.room+=target>e.room?10:-10;
+        int distance=abs(e.room/10-target/10)+abs(e.room%10-target%10);
+        int hops=distance>=4&&stadt::zeitung::transit()?2:1;
+        while(hops--&&e.room!=target){
+            if(e.room%10!=target%10)e.room+=target%10>e.room%10?1:-1;
+            else e.room+=target>e.room?10:-10;
+        }
         if(e.room!=previous){e.u=previous<e.room?117:1150;e.v=357+(j%3)*78;}
         reactAtDesk(j);
     }

@@ -1,11 +1,12 @@
 #pragma once
 namespace online::internet {
 int proof(string job,std::ofstream& out){
-    bool master=job=="KRHost",auditor=job=="KRViewer";
+    bool tvTest=env("EPOST_KRVN_TV")=="1";
+    bool master=job=="KRHost",auditor=job=="KRViewer"||(tvTest&&job!="KRHost");
     bool cancel=env("EPOST_KRVN_CANCEL")=="1";
     bool stress=env("EPOST_KRVN_STRESS")=="1";
     bool mixed=env("EPOST_KRVN_MIXED")=="1";
-    relayOnly=!mixed||job=="KRB"||auditor;
+    relayOnly=!mixed||job=="KRB"||job=="KRViewer";
     phrase="local-proof";
     if(master){
         mode[0]=1;mode[1]=0;mode[2]=0;mode[3]=0;
@@ -52,6 +53,47 @@ int proof(string job,std::ofstream& out){
             out<<"TLS "<<transport::protection(server.tls)<<" path "<<net.stats(server.peerId).path<<" seat "<<previous<<std::endl;
         }
         Keys local[4]{},guest{};
+        if(tvTest){
+            // Real spectators, real room, production menu actions. No gameplay inputs on clients.
+            if(master&&!phase&&people()==3&&observerCount()==3){
+                for(auto& peer:peers)if(peer.id>0)out<<"path "<<net.stats(peer.peerId).path<<std::endl;
+                online::key(SDLK_F7);
+                if(!tv::running||scene!=Round)return 31;
+                phase=1;
+            }
+            if(tv::running&&scene==Round&&audienceEnabled&&!panel){
+                if(!audienceOn())tv::key(SDLK_C);
+                if(now>=next){
+                    sendAudio(voice::encode(tone));next=now+50;
+                    if(master){
+                        for(auto& peer:peers)if(audience(peer.id)&&voice::players[peer.id].output)heard=true;
+                    }else if(voice::players[0].output)heard=true;
+                }
+                if(!master&&phase==0){
+                    tv::key(job=="KRViewer"?SDLK_7:SDLK_9);
+                    tv::key(SDLK_1);tv::key(SDLK_J);phase=1;
+                }
+                if(tv::stats.votes[0]==1&&tv::stats.votes[2]==2&&tv::stats.tips[0]==3&&tv::stats.cheers==3&&heard){
+                    if(master&&tv::choice()!=3)return 32;
+                    if(phase==1){out<<"TV VOTES TIPS REACTIONS VOICE OK"<<std::endl;phase=2;}
+                }
+            }
+            if(scene==Result&&!result){
+                if(phase!=2)return 33;
+                out<<"RESULT "<<frame<<" "<<winner<<" "<<stage<<" "<<rule<<std::endl;
+                result=true;
+                if(master)next=now+400;
+            }
+            if(master&&result&&scene==Result&&now>=next){
+                hub::broadcast::marathon::key(SDLK_R);if(scene!=Replay)return 34;
+            }
+            if(scene==Replay&&result){
+                if(!master)return 0;
+                if(people()==0)return 0;
+            }
+            if(master&&result&&people()==0)return 0;
+            advance(local,guest);if(master&&phase)hub::broadcast::marathon::advance();continue;
+        }
         if(master&&phase==0&&people()==3&&observerCount()==1){
             advertise();officeKey(SDLK_Y);
             if(beacon!=INVALID_SOCKET||listener!=INVALID_SOCKET||listed||publishOutside||successorEnabled||!invitation().empty())return 21;

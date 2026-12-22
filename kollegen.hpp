@@ -19,6 +19,7 @@ struct Workday {
 } world;
 int publicDesk(int j){return j<40?j:(j/10)*10+(j+3)%10;}
 int job(int);
+namespace stadt::zeitung {int target(int);}
 void planShift(int k){
     auto& e=employees[k];auto& role=world.crew[k];auto& m=leben::view.values[k];
     auto q=data.temperament[k];
@@ -38,6 +39,7 @@ void planShift(int k){
     if(k==3&&holiday){choose(DutyRest,90,1);return;}
     if(k==5&&data.dirt>0){choose(DutyClean,data.roomId,1);return;}
     if(k==1&&data.faults>0){choose(DutyFix,1,1);return;}
+    if(int site=stadt::zeitung::target(k);site>=0){if(role.aim!=site||role.task!=DutyRest)choose(DutyRest,site,60);return;}
     if(cityPlan[k].hour==h){choose(DutyVisit,cityPlan[k].target,1);return;}
     if(role.next>world.shift&&data.minutes%60!=0)return;
     const unsigned roll=scramble(781u*k+data.elapsedDays*1951u+data.minutes/10);

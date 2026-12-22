@@ -37,6 +37,21 @@ static void edition190(){
     hub::campus::room(29);hub::firm::data.minutes=359;
     hub::firm::key(SDLK_RETURN);screen("safe190");
     hub::firm::data.minutes=368;hub::firm::key(SDLK_RETURN);screen("closed190");
+    namespace ca=hub::campus;
+    ca::room(74);ca::x=630;ca::y=480;hub::firm::key(SDLK_RETURN);
+    ca::world.resultTime=4.2f;screen("ice200");
+    hub::firm::testing=false;
+    ca::resetDay();
+    leben::open(std::filesystem::current_path()/"Musterprofil200");
+    for(int i=0;i<600&&!leben::view.values[79].steps;++i){SDL_Delay(20);ca::senses(.02f);}
+    hub::open(56);
+    for(int i=0;i<1500&&!ca::control::ready();++i){SDL_Delay(20);hub::update(.02f);}
+    if(!ca::control::ready())std::exit(21);
+    ca::control::monitor170::shown=true;ca::control::monitor170::tab=5;
+    screen("monitor200");ca::control::closeConsole();leben::close();
+    hub::panel=0;hub::firm::testing=false;
+    ca::stadt::zeitung::open(6);screen("invest200");ca::stadt::setTab(8);screen("training200");
+    ca::stadt::visible=false;portal::visible=false;hub::open(29);hub::broadcast::marathon::key(SDLK_M);screen("tv200");
 }
 int main(){
     SDL_Init(0);t=.64f;

@@ -127,7 +127,7 @@ void apply(){
 void init(bool retry=true){
     if(home.empty())return;
     auto marker=home/"Lauf.txt";std::ifstream previous(marker);string token;
-    if(retry&&previous>>token&&token=="EPC110")std::ofstream(home/"Absturz.log",std::ios::app)<<"1.9.0   Letzter Lauf ohne regulären Abschluss\n";
+    if(retry&&previous>>token&&token=="EPC110")std::ofstream(home/"Absturz.log",std::ios::app)<<"2.0.0   Letzter Lauf ohne regulären Abschluss\n";
     previous.close();std::ofstream(marker)<<"EPC110";
     std::ifstream in(home/"Technik.txt");string key;bool flags[display::Total]{};
     bool english=false;

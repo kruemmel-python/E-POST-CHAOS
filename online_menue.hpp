@@ -119,6 +119,7 @@ void key(SDL_Keycode k){
     if(retryAt||transfer.due){if(k==SDLK_ESCAPE||k==SDLK_F5){leave();panel=false;}return;}
     if(k==SDLK_V&&(SDL_GetModState()&SDL_KMOD_CTRL)&&pane!=Pane::Connection)return;
     if(pane==Pane::Connection&&krKey(k))return;
+    if(pane==Pane::Connection&&host()&&k==SDLK_F7){tv::open();return;}
     if(k==SDLK_D){if(pane==Pane::Office)closeExtras();else office();return;}
     if(pane!=Pane::Connection){extrasKey(k);return;}
     if(k==SDLK_SPACE||k==SDLK_L){extras();return;}
@@ -185,7 +186,7 @@ void mouse(float x,float y){
     if(pane!=Pane::Connection){extrasMouse(x,y);return;}
     if(y>=620&&y<661&&x>=80&&x<1200){
         if(state==Off)key(x<453?SDLK_L:x<827?SDLK_Z:SDLK_F);
-        else if(inRoom())key(host()||x<640?SDLK_L:SDLK_F);
+        else if(inRoom())key(x<640?SDLK_L:host()?SDLK_F7:SDLK_F);
         return;
     }
     if(host()&&y>=171&&y<265){key(x>791?SDLK_RIGHT:x>570?SDLK_K:SDLK_C);return;}
@@ -304,7 +305,8 @@ void draw(){
         optionTile(1,3,620,watchOnly?"Z    Zuschauen":"Z    Mitspielen",watchOnly);
         optionTile(2,3,620,"F    Adresse speichern");
     }else if(inRoom()){
-        optionTile(0,host()?1:2,620,"L    Raum, Team & Abstimmung",true);
+        optionTile(0,2,620,"L    Raum, Team & Abstimmung",true);
+        if(host())optionTile(1,2,620,"F7    TV  /  KI-Marathon");
         if(!host()&&!internet::active)optionTile(1,2,620,"F    Adresse speichern");
     }
     bool feedback=inRoom()&&t<until&&!notice.empty();

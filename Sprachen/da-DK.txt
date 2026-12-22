@@ -1534,6 +1534,7 @@ e04295be2f3c7581: 1   Fond\s\s\s
 c88a806c59e850d9: 1   Økonomisk     2   Normal     3   Alle
 bc52ea88581a1e9d: 1 / 1    •    Konstrueret til
 54e5aae4ab5d8c4a: 1 / 1    •    Tilgængelig
+600843fccbe28f93: 1 / 2
 bee3029cc1a5fbb6: 1 / 2   Forudsigelse     •     Enter   Levende     •     F6   Kontinuerlig spil     •     Tab   Tabel 1     •     H   Højdepunkter
 03081ea74ab5b0d3: 1 Den øverstbefalende Besejrede
 0aa279a77ba62d30: 1 LIV
@@ -1681,7 +1682,7 @@ d0e8f80f9fd1a67d: 11   /   STEMPELPAS
 7e9c36c3a5c0257e: 11 / 12    •    G og D    /    L og højre    /    Y og højre
 4f31bdb34891a995: 11 Kæmpere
 1406b6e4486fdb58: 12   /   UDGAVE 1.8.0
-1bc959e44c93efdf: 12   /   UDGAVE 1.9.0
+6aca35c858ec5059: 12   /   UDGAVE 2.0.0
 15c31b8a434d1e9c: 12   /   CENTRAL
 94eba1e982bfc4fe: 12   Den usynlige hånd   •   29   Celle A1   •   36   Ukendt undtagelse
 36fe6199799fab0a: 12 / 12    •    Klaus mod Torsten    /    Et liv pr. figur
@@ -1823,6 +1824,7 @@ d27cb981087963df: 2Flyt den markerede del med WASDQ og E skifter bredde.\nbegge 
 f11fbc45c8fc4926: 2Vælg med Tab Og så ser du de andre tegn på destinationen.\nP @@-@@ markør, Z @@-@@ tilskuer.
 7cb8da5a0e449813: 2. X skriver MeinStudio.epmod I Mods @@-@@ mappen på din profil kopieres dine egne varianter under et andet navn.
 938652756c89a4b1: 2Skift tal med minusser og plusser.\n- Værsgo. F1 Åbn hjælpen.
+92b708c402c6c8a5: 2.0.0
 6d2e31c824a8ca04: 2.500 Bedrifter
 44ad868f0c9c8d16: 2.500 € op til kontogrænsen
 1c85477322a06621: 20   /   NYE MOTORER AF FORSØG
@@ -2483,6 +2485,7 @@ ddd84263fe94dfd8: 675   Søg og hits
 bc2cb3e0e8d358e7: 677   By og kamera
 71d44f94a5f7197a: 678   Indtastning af en bygning
 23eb524db6d00078: 679   Venner og rivaler
+07f58407b4b7bb03: 68
 dc0b01129baeac49: 680   Din karriere
 ad7b50333578c5fd: 681   Efter arbejde
 eeb3eb48038e8975: 682   E - POST LIVE
@@ -2504,7 +2507,9 @@ c353bd6227eb11b5: 695   Tre kampstilarter
 9e6ec69f5b6fa830: 698   Udvikler skærm
 ce09243051dbbfa7: 7    Tribune 1 Låsning
 21246f47fd5be493: 7   Den syvende underskrift
+d882823929f34209: 7 / 8 / 9
 a289c33fdc4d985e: 73 Point  /  Hvert halve sekund i tørringen er der et punkt
+07f20307b4b4a9f9: 75
 bbd55cdf00742f2c: 750 ms målevindue   •   RAM viser spillets arbejdssæt.
 1b5eda9a9c0619b6: 750 MS @@-@@ prøveudtagning   •   RAM viser spillets arbejdssæt.
 906682752125c2eb: 8    Tribune 2 Låsning
@@ -2556,6 +2561,7 @@ b8194f2782e5f6f8: En sætter en ekstra på eller off.
 32c5145481da32e6: A eller klik
 946d251bc6cf1fa7: A starter. Oplysningerne refererer til Xbox nøglepositionerne.
 b5a6da9696398f7d: A og D
+da32041a86cc08b5: FRA KL. 18 VÆLGER MEDARBEJDERNE SELV TRÆNING.
 d5320df2fe869423: AFGANG!
 0faf656824bc1aff: TOLD
 8d457e344aa5b4bb: TOLD  →
@@ -2568,6 +2574,7 @@ d5320df2fe869423: AFGANG!
 c12418c9e7a0a33b: FLOW
 84224f70c9787d0f: INDHOLD
 5007467d6348e8ae: TÆTNINGSPRØVNING
+e0f59a4a3b4fa7d1: FULD ESKALERING
 25f12d989d67c47e: REPLACERING
 bac7b86b9125d6d6: AFSTEMNING AF SØEN
 44bed5b14585b822: ÆNDRINGER I FORDELINGEN
@@ -2736,6 +2743,7 @@ e5a9dd4c07bb23c1: LÆRLING    /    Standard udstyr
 09084407b5a0b74a: Fravær
 f9c30319a017a91e: Fravær\s
 bd16e041270faea6: Fra 06:00 viser søgningen åbningstiden. Så får du ingen penge. Kom igen næste nat.
+0ab35496162485f5: Fra kl. 18 vælger medarbejderne selv træning.
 5b1a303ef1246d9c: Fravær 20
 5b1d363ef126ada5: Fravær 30
 dfc5fe185c3bd26c: Fravær 4 Tillid
@@ -2786,6 +2794,7 @@ a5ddf021871f1090: Væk fra kontoret
 f2e0ea889ee9abcd: Væk fra lejren
 9c40fe098f25c429: Tjek afsenderen
 32f5524cb9ebc421: Ukendt afsender
+c8221eacbe093551: Fuld eskalering
 83c23f0f9495e635: Medvirkende ved floden
 3762b0d954bea403: Medvirkende i regnen
 0c5a7a662451c384: Lukning
@@ -3035,7 +3044,7 @@ f016fcf95930996f: Alle får
 9a29f0ffecd06755: Alle får 25 %% stress
 eac8afefa7156cbf: Alle har brug for en version
 18a859f396b6dd78: Alle har brug for en version 1.8.0Placer ledige pladser P2 i vagtplanen om &quot; Off eller Computer &quot;.
-b63db007ee1b4b93: Alle har brug for en version 1.9.0Placer ledige pladser P2 i vagtplanen om &quot; Off eller Computer &quot;.
+8e338c3a22a36a45: Alle har brug for en version 2.0.0Placer ledige pladser P2 i vagtplanen om &quot; Off eller Computer &quot;.
 440e8e278afaa2bb: Alle tre partnere, højst to arkiver
 eef2b97ea050fbcb: Alle tre partnere, mindst tre arkiver
 4de6dea99d7889ea: Alle modtagne
@@ -3063,7 +3072,7 @@ feaac942ed558988: Alle møder deres dobbeltgængere og deler hver vagt i fremtid
 984a830e18aa3991: Alle fortrolige kalendere hænger i samme skakt.
 51d54f4fd5bd8ddb: Alle brugsversioner
 dfd2dc6cf0d07b59: Alle brugsversioner 1.8.0Værten har brug for en tilgængelig IPv4 @@-@@ adresse\nog TCP @@-@@ port 47931Forbindelsen er direkte forbundet til TLS 1.3 Beskyttet anvendelse\net betroet lokalt netværk eller til spil over internettet\nDer er ingen central server, ingen konti\nOg det er ikke en automatisk router frigivelse, og koden er for dette rum.
-66ef6987a6247724: Alle brugsversioner 1.9.0Værten har brug for en tilgængelig IPv4 @@-@@ adresse\nog TCP @@-@@ port 47931Forbindelsen er direkte forbundet til TLS 1.3 Beskyttet anvendelse\net betroet lokalt netværk eller til spil over internettet\nDer er ingen central server, ingen konti\nOg det er ikke en automatisk router frigivelse, og koden er for dette rum.
+94b038dce9ffc2b6: Alle brugsversioner 2.0.0Værten har brug for en tilgængelig IPv4 @@-@@ adresse\nog TCP @@-@@ port 47931Forbindelsen er direkte forbundet til TLS 1.3 Beskyttet anvendelse\net betroet lokalt netværk eller til spil over internettet\nDer er ingen central server, ingen konti\nOg det er ikke en automatisk router frigivelse, og koden er for dette rum.
 7c2aa4ad7bf4ef67: Saml alle fire kort
 412eff98158bc12d: Hvert fjerde sekund ændrer målet sig.
 e7b064109dec6f53: Alle fire overholder reserven, og budgetterne gælder indtil midnat.
@@ -3404,6 +3413,8 @@ a9726d42a2f4c130: Fra serien
 0040b0b5d1795a88: Udvidelse\s
 328ff8cfdd224688: Udvidelse\s\s\s
 c5e1838722a4f5ed: Udvidelse 3 €
+3c08f84a500a44a9: Uddannelsescenter
+eaef155cdcf25e99: Udholdenhed
 669e74cb0306e07d: Afslut
 5b7addf0d6913ee6: Luftkonditioneringssystemsvigt
 d8223d8d61984541: Udflugt aflyst!
@@ -3549,6 +3560,7 @@ bd3e3dd4f53253aa: KLAR TIL VAGTEN?
 9583b310cb879ec1: BERND BETRIEBSBLIND
 e581a3c5f9f0089f: KLAGE
 85ba19bb6f47725a: BEDSTE SERIER
+a63322f1bd3a6968: TJEK BUDGETTET, FØR DU BEKRÆFTER IGEN.
 f9ce5ac6e5ebbfb2: VIRKSOMHEDSLÆGE
 d01c3f9668901f4f: VIRKSOMHEDSLÆGE    /    Standard udstyr
 8564ea2b1e23cb64: DRIFTSLUFTFARTØJER
@@ -3937,6 +3949,7 @@ c06f53f9112c0db5: Bedste venner
 0c7221c004b20be9: Bestemmer bossens reaktion, blokering og styrke.
 fbb338ae9deaeaab: Bedste tid
 df0330f65fb0f959: Bedste tid\s\s\s
+3d7e14c1efaff328: Tjek budgettet, før du bekræfter igen.
 c06455822e6fcaf3: Bekræft valget to gange. Kopiér Eksportmappen med alle filer inkluderet til et sikkert sted.
 ea5f0aad3070dc3d: Bekræft med
 68b2b20b58b8f387: Bekræft person rita, modstander torsten og arena
@@ -3978,13 +3991,16 @@ e38c78ed88944ee4: Operationel udflugt
 0c688798da814d2a: Operationel identifikation • 4
 0c688898da814edd: Operationel identifikation • 5
 508d60f9696416c9: Operationelt ophæng
+d3dacfd1ab61f127: Firmabørnehave
 eacf206af759ce57: Firma-OL
 1daea677bdd82df4: Operationel prøvning
 43fcdb3d6b6a8df6: Medarbejderråd
 83064810bb750d56: Medarbejderråd\s\s\s\s
+26bb647074c99751: Samarbejdsudvalg Premium – Selv modstand kræver organisering.
 bee5d9a4d2a5797f: Medarbejderrådet på hemmelig mission
 cb9b229e7d55e5fd: Works Council Undercover. De tilknyttede regler kan findes på side
 450aab49f36e6940: Samarbejdsråd, der skal inddrages
+d097ea0bdd86bbed: Et samarbejdsudvalg for samarbejdsudvalget
 260b74b574b1ef60: Medarbejderrådet mod ledelsen
 7d644be79ec5a5ac: Works Council slår tilbage
 34055214701062c5: Weekenden starter på onsdag.
@@ -4463,6 +4479,7 @@ b56360b624bec680: Bus i regnen
 fdcbc151aea810e4: Reparation af bussen\s\s\s
 5eb18364bb768ee6: Buskfisk
 5e310c2a8a749dd8: Busstation.
+dc23258880e1f4e6: Buslinje
 af495fb9f803b4f7: Køb først under KarriereName
 eeeea7adc131a244: Bytes
 f0a204ca8932a4d6: Bytes uden
@@ -4544,6 +4561,7 @@ f062590dd48d4faf: Kontorformand - Battle - Royale.
 19e1125cfd948560: Kontorstole i den krympende cirkel
 dbde32e2b7c8ee44: Kontorskakt
 113f1f484b5e9202: Kontorjokes
+af63fe4c86022652: C
 7e31f852745c09e9: C   Indtastning af afdelingen    /    F6   AI-kamp    /    X   Alternativ alternativ    /    F9   Kontrolcenter
 745625af1b27845c: C   Kopiér en invitation    /    K   Relæinvitation    /    →   Ændr adresse
 7c50909ecfc1c479: C   Klassiske teknikker
@@ -4612,6 +4630,7 @@ cd242ec3c10673dd: COPY @@-@@ KASTE
 34359464159f03ff: CPU &apos; s andel af den samlede effekt
 1dc2d0ba9ee3be86: CPU duel
 0b423919aa0d4e1f: CS
+04641d86b4691490: CSV + JSON
 fa41953b648559e6: Eksporterer CSV
 0c656b5c3188474c: CSV gemt i profil
 1753663ba9d2459f: CTRL + Z
@@ -4819,6 +4838,7 @@ ab8b4cbbb1fa71fa: Løbende måned
 5971911da214f1cf: Nuværende prøvningskopi
 1c812b34d6ce825a: Currywurst @@-@@ katastrofen
 88f6f683146f9e11: Karrypølseregn
+af63f94c86021dd3: D
 994b85c8058fdd7d: D   Autokamera
 d048ab8182b934f4: D   Selskabsby
 2dd25e7039d02d34: D   Virksomhed
@@ -4906,6 +4926,7 @@ c583778ac697a280: DETLEF DATENSCHUTZ
 6a210b9d8deb57c7: DEN ENKELTE MONITOR
 08fe3707b5984cae: DI
 1741fbbf9003b689: DEN BEDSTE LISTE
+295b614b2aefb463: BEVÆGELSEN STOPPER, NÅR BJÆLKEN ER TOM, ELLER DU SKIFTER RUM.
 f200ebf907752882: TREDJE AKTION
 ae5ae0f6079cec30: FØRSTE RUNDE
 7aef121bce350c0b: FØRSTE TIMELING
@@ -5068,6 +5089,7 @@ e637d6cfabd6f92d: Kablet trækker dig tilbage
 3dfce0e52c23aa84: Evict lageret
 74a069a5cabedce0: Lysene lyser stadig
 352e54d28ef6ef0e: Magnetfeltet trækker mod midten, men holder imod det i kanten, og den endelige strimmel stiger regelmæssigt, når energien er oversvømmet.
+59d742823a45a650: Det endeløse møde
 615c087b0309ee4c: Megafonen skubber modstanderne væk.
 e59bc189f1cb2b86: Menuen hæver moralen med to punkter.
 332551608ae5ac6d: Menuen hæver moralen med to punkter. 42 Kaffeer er aktiveret\nLyshastighed.
@@ -5119,6 +5141,7 @@ eb2ab4e63c26d193: Fortsat opdatering
 60a9ef36de509a72: Opdateringen har været op i tre dage
 e32f75969050ad56: Opdateringen har været op i tre dage 99 Musen er allerede pensioneret.
 23db4be6eb26e3a0: Ansøgningen om tjenestefrihed
+baba7b4b658e8843: Wi-fi holder ferie
 92dab00c1a04e926: Vandet stiger
 1ea279079cab6bf1: Værktøjet ændrer udseendet. Du sætter den faktiske specielle teknologi i det næste område.
 6246102d25bb733a: Windows @@-@@ profil deler filen med lokale steder, og filerne af gæsterne forbliver private.
@@ -5402,6 +5425,7 @@ f876d6210c8c5fec: Printeren spiser det tidlige skift.
 bb7df7c0bebdc051: Printeren har endnu ikke
 cef4565e1084fb9f: Printeren har endnu ikke 100 Klikker.
 d304786602ca84d8: Printeren til højre for hovedmenuen reagerer på klik. En opdatering på tour åbner en anden placering.
+78658c3d47585992: Printeren bliver chef
 6acd2780ab6a4862: Udvikleren får skriverettigheder.
 3aff70fdabe16578: Udvikleren er færdig.
 e3a614181ce532ec: Eksportøren indeholder scorer og AI uddannelse. Sikker genafspille filer, knapper, enhedsindstillinger og mods separat.
@@ -5468,6 +5492,7 @@ a19f05ded369bcb4: Den centrale web pauser
 d9d440aef11d4fab: Onsdag
 977d50476b7b2e49: Mandag begynder
 21f273db8837296b: Mandag for Horror
+f89a5ba2864d0d8e: Mandag er aflyst
 603e320985b9e5e2: Mandagsvirussen spredes ved berøring.
 78a94f17c5530a06: Moppen bærer dig op i en vinkel, fange modstandere på den næste platform.
 ae693d05e8b3b57a: I morgen er her!
@@ -5484,6 +5509,7 @@ f3cdcca04d2196ea: Personaleaktørernes titaner sender advarsler, og alle, der bl
 68349e4ddfc313e4: Eleven opdager Excel.
 2a80b7d70f52e9b0: Praktikanten opdager Excel.
 28cef3367a0ca397: Praktikanten opdager Excel.
+7d6fa1eef4d2014c: Praktikanten bliver direktør
 50644c87ab945f69: Han får fire bonusser, en mere end nødvendigt.
 532b5fab3a707d4d: Pucken er hurtig. Brug en kort sti til den nærmere gate.
 896576d4b18aeae7: Pucken er hurtig. Brug en kort afstand til det nærmeste mål. Et angreb fra pucken udløser ikke et skud.
@@ -5730,6 +5756,7 @@ ddf79eea9274ceb0: Arbejdsstyrken advarer
 1f92d7994f70e120: Personalet overtager. PLUS 300 Leverer break cash @@-@@ registret fra nu af.
 6558a663645953c6: Rita introducerer den betalte rengøringsdag.
 c290924c4ee17dce: Attesten er på vej.
+a9af2ac44ad894c3: Bevægelsen stopper, når bjælken er tom, eller du skifter rum.
 0d91d1919ba470d8: Tag bønnen og i alt
 166ae9387c787eba: Tag bønnen og i alt 60 Et hit kan overføre det til angriberen.
 b5c794763d651d7a: Jorden fryser
@@ -6046,6 +6073,7 @@ f0963af7ad930e94: Uret vil have indflydelse.
 9f3c1637abe6a1a0: Søg springer værelser med en adgangskode. Når du logger ind manuelt, sammenligne dem alle. 64 Underskrift af fingeraftrykket separat med værten.
 9848a5cf99f82934: - Ralf skal bruge et nyt sted.
 9455d8d25df1556c: Nøglerne
+c803ecd87cfc0fa8: Duerne overtager ledelsen
 1b0e8c404d49ccf8: Holdets møde eskalerer.
 d006bee985bd9582: Testen bliver offline, hvilket beskytter det kørende firma, mens du eksperimenterer.
 687b2e495e7b2130: Testkopien forbliver offline. Ingen adresser eller samtalekomponent.
@@ -6300,6 +6328,7 @@ f64f000efeb580d8: Tvister
 6818217d83a09dfa: Nødhjælp
 8b12dae8aa30b45e: Disciplin
 9af6eb56b257acde: Disciplin   •
+c39c16d65329b0cd: Udbytte
 3b3ea038c5d3bb06: Afdeling
 7f25667826c70192: Afdeling\s
 0379fc73608ab971: Færdig
@@ -6427,6 +6456,7 @@ bcc0001557dfc22f: Trykte ark
 33cea9406947940f: Printere
 2781bcde46bbb4fe: Printere   /
 88c23edb28cb78ca: Printere   /\s\s\s
+08f3579402a318d7: Printerleasing – Ét papirstop pr. vagt garanteret.
 cc0fc6fd7c74d99c: Han genkendte anmodningen om orlov som fedtpapir.
 b7df03e517025a86: Grå printer
 fce50978db8d6b18: Printeren er låst op i laboratoriet!
@@ -6698,7 +6728,7 @@ fda1a9745b47fac5: E-POST CHAOS
 87bbfa20633206ee: E-POST CHAOS    /\s\s\s\s
 f24fbbb4d3b028ea: E - POST CHAOS / spilserver
 fdcc2d0b9bab6593: E-POST CHAOS   /   1.8.0
-f5300a0b96ce86cc: E-POST CHAOS   /   1.9.0
+2702d5dcc734f4ae: E-POST CHAOS   /   2.0.0
 579e8eecc1c7bf9b: E-POST CHAOS   /   Fyraften eller fuldt kaos!
 c8fd2ac87e5d1d34: E - POST CHAOS / Server management
 786dfe9ae085d59b: E - POST CHAOS / direktion
@@ -6706,9 +6736,9 @@ c8fd2ac87e5d1d34: E - POST CHAOS / Server management
 e9d766295d255a45: E-POST CHAOS TV
 8794ff5d8e34d9ae: E-POST CHAOS TV  /  Ledsagende møde
 a6d41f96283b03d2: E-POST CHAOS | Spilvejledning 1.8.0
-af6fc2962d170919: E-POST CHAOS | SPILVEJLEDNING 1.9.0
+f5a104af21d79527: E-POST CHAOS | SPILVEJLEDNING 2.0.0
 b0f1b42692967390: E-POST CHAOS The After - arbejde eller eskalering!\nWindows x64 · Version 1.8.0
-b9f9f72697cea797: E-POST CHAOS The After - arbejde eller eskalering!\nWindows x64 · Version 1.9.0
+ba9d68420e3d8801: E-POST CHAOS The After - arbejde eller eskalering!\nWindows x64 · Version 2.0.0
 8282438dca9125f9: E - POST LIVE
 4bf3b97219e7ba3a: E - POST League
 dc44857ce4af9c88: E - PORTNYT
@@ -6717,6 +6747,7 @@ dc44857ce4af9c88: E - PORTNYT
 f0f19cda627cd891: E - POST TV
 eba3b16d29566321: E - POST TV     •
 c3b4e074a1a15b23: E - POST TV     •\s\s\s\s\s
+fb0b94463bc7959b: E-POST TV   /   M
 b78241694dd04652: E - POST • Bestyrelsen
 ed00ba224f9db703: E - Transportører
 ace93beaec65d2be: E - Transportvirksomhed · Kørsel
@@ -6754,6 +6785,7 @@ db1a72b50d8b6df2: ÉT TASTATUR TIL TO
 2acc6b207d285189: FIND ET VÆRELSE
 756208e85b46fcd2: BEFOLKNINGER
 77a525a05dd11752: INKLUDERET
+bc0bc1d9fd8a35e0: INVITATION
 c23f7a7a7103cc8a: BREV
 8f009049dd017c0a: INDSTILLINGER
 629edbf7e9f6f87a: INDSTILLINGER   /   O
@@ -7191,6 +7223,7 @@ b2147661dd33853c: - Gør klar til fuld bar.
 731908551b76addc: Enheder. Express destination
 1688f6d4325c66c0: Nogle opdagelser afhænger af tidspunktet på dagen, andre af din karriere.
 0999daeb388a3726: Aftale fredag
+b52652bd6d1ca0e0: Invitation
 1208805359d785b9: Indsæt invitationen
 794e478627b04bb5: Kopiér invitation
 dee9733b28b2d216: Invitation kopieret
@@ -7205,6 +7238,7 @@ ee9ce7b14e42e2d1: En gang i træk
 29ad69844f96e16d: Gå tilbage for en gangs skyld.
 94115e316639559c: Stå lige stille. Også indeni.
 26b0183027badf94: Stempl nu dybt ud.
+34b66554bff613ea: Indtægter
 c63ff39cb1627698: Opsætning
 beaa2b00b1ac5ca7: Installation
 f80c4af770cf652d: Installation 100 EUR
@@ -7373,6 +7407,7 @@ f1118762b0f75a88: Enter Børs før første spil
 0f152e0b0c5be9fd: Enter Skift mellem automatisk og manuelt fokus, og vælg parring til venstre og højre. Esc afviser den ufuldstændige kampdag.
 9006f285a7ef6b99: Enter Og så, vis et møde. F6 Rumlinjen skifter til automatisk tilstand, og hvis den er bundet, er der ti sekunder ekstra.
 825b1030de8efb3c: Enter Til oplagring
+341c5397bf057663: Enter × 2
 e2d86cd13c0f9c1b: Enter Overtager udvælgelsen og ændringer fra tilstand til person eller arena. F6 Begynd med computere.
 bbe9d06c5f2fe134: Tegn
 0a9d5dfc31846633: Tegn    Fjernelse
@@ -7912,6 +7947,7 @@ e46b02ae7fe0cabd: F6 Det ændrer sig mellem en simpel, ti gange, tres gange og h
 48c1654eb29e7cbc: F6 Overlad alle otte tal til computeren. Esc Og så kommer du tilbage til spillet. For otte aktive mennesker, bruge spillet net.
 09051107b59e2aca: F7
 845267dbe8eff6d6: F7    /    SPIELINFOG
+aceba8c46e089342: F7    TV  /  AI-maraton
 42fa9624c84a333a: F7   /   Udvikler af E-POST CHAOS og KR compiler IDE.
 e4a03205e9d977ae: F7   INFO
 6faa785d1ff646f2: F7   INFO OG FORSKNING   /   F8   HÅNDBOG
@@ -7965,6 +8001,7 @@ e8201eff18fcd1a8: FYRAFTEN ELLER FULDT KAOS!
 91c18f87658d4b22: FRAGT.
 e40a05728553f26f: EXE startede.
 4cb9ee8986e97498: CLEARING PANEL
+27bb0c9161feb2f6: EFTER ARBEJDE
 dd7c85197dcf15d3: FØDESTED!
 3163f899c7a4c3a1: FIRE - ÅRSAGSSAMMENHÆNG
 35a1c0dbbb3f5395: CAUSE @@-@@ LITENTOR
@@ -8013,6 +8050,7 @@ d9fc010fa01c9317: FIRMFUNKTION   /\s\s\s
 eb618abf94f5ad54: FIRM FOOTBALL
 e22971122a50143e: FIRM MUSE
 4102704a94b527c9: FIRMAPOKALEN
+52c8713c2a2282f6: RUNDVISNING I FIRMAET
 a0138448a5cd4238: FIRMENSTADT
 8ebae2f33415d99d: BRANDRIBOURE
 2acf9b12e09d2848: FIRMAVANVID
@@ -8057,6 +8095,7 @@ ffc16a9fd99ba037: FRISKE WITZERLAND!
 42705198bd333851: FRESH!
 6d625c1898bcffb4: DØDSBESTANDET!
 4c5bc4b37b973a61: BESTEMMELSE!
+5f318a02dde92f20: FRUSTRATION
 f2dfbe42fb7f6af5: TIDLIGERE
 e8c99f03efa4257b: TIDLIGERE    /    REPLACERING
 a7e70d1d1815bf8d: EARLIER · FAGE
@@ -8206,6 +8245,7 @@ b7eb32e195a3bb5d: Fyraften royale
 61ae5443b92b53db: Efter - arbejde royales. Du kan finde de tilhørende regler på side
 7327137d507d07f8: Efter - timersExpress
 612aa0284dc59b38: Aftenpub
+e21483e8a549c576: Efter arbejde
 8caf2eeff0a758a0: Fyraftenssprint
 f9dc9f00005bb4c1: Efter - arbejder opbevaring
 00def37c09839755: Aften porte
@@ -8237,6 +8277,7 @@ dfbfcf04dc73d63d: Fjernovervågning
 0be6005d9878f5d2: Afstandsanklager
 60837a512b5da10c: Langdistancependlere
 b6d3c86460a40b2b: Fjernsyn
+603631cdc40f6e41: TV-kanal
 b586187e47fc584a: Tv @@-@@ tårn
 6f34029451ca31ec: Tv @@-@@ tårnet.
 d8e06824a41ccc0c: Fjernbetjening
@@ -8580,6 +8621,7 @@ c818e0a487273a49: Firmapokalen
 7d082ee7caa30a16: Rundvisning i firmaet
 3a19c5514a990cfa: Firmaens foto bestemmer karakteren i gangen.
 699a0804827b3128: Hovedkvarter
+d23df962b6c0988a: Firmastadion
 aac06c500fc88cf8: Virksomhed
 ff84cb064001efa9: Firmaet timer situationen i firmaet.
 f661cd004a85865d: Firmagalleri
@@ -8763,6 +8805,7 @@ e5cfd30145617c7a: Opsigelse
 19afd066612499aa: Frisure
 0b012170434b3eeb: Frisure, skæg, briller og tilbehør.
 7b53a7b6aefcfd41: Frostlaboratorium
+a7f096e1f4b85d60: Frustration
 fef32117d9b55d3b: Tidlige risici
 5b4eb81315ecd613: Tidlig birding
 94ab4696056d1801: Tidlig service
@@ -10069,6 +10112,7 @@ e8b463faa186df72: I   Egen musik fra    /   Z   Tilfældighed
 13487fe470a2c5c7: I   Lukning af bygningskortet     •     Enter   Foranstaltninger på stedet
 d0c1ae7dbbfa6e86: I   Ny kode i mellemlager    /    K   Brug privat kode    /    Kun på betroede servere
 e89d4be695775b36: I   Operation Fyraften
+05da9babe41e26c8: I / C
 6488fb61c4fc63fb: Jeg aktiverer det næste objekt, R genstarter.
 dc5507be6a84ec9d: Jeg genindlæser projektet.
 02c0f8f5ae26e5a2: Jeg genindlæser projektet. F6Du åbner andre projekter under firma og mod administration.
@@ -10107,6 +10151,7 @@ e8e504521af8322e: INVENTION
 503cce4b3ea4c1f8: INDFØRELSE AF DØDSDYR!
 e390dfceb8072c8c: INVENTURINSONITET
 cd860dcbf6d51183: INVESTERINGER
+6b98a90b81a6f412: INVESTERINGER
 09241907b5b8e8f1: IO
 b8675304bfc19082: Del IP som en erstatningsvært
 693c1205771d9043: Udgivelses- IPComment
@@ -10364,6 +10409,7 @@ beef7ca29c19c3d5: Insolvent
 60aad149b0a70ced: Montering af anlægget
 0aa14478a8173ea4: Installer FFmpeg og åbne PowerShell i spilmappen. Brug dine egne WAV, OGG eller MP3 @@-@@ filer.
 7ea6d22064bb4c02: Utilstrækkelige midler
+f6e320fec348219b: International afdeling
 dda35fb6d0af882d: Indenlandsk post
 bb87ef7609dc9bfb: Opret onlinerum
 25eaa8c98bbc9e31: Afbrydt
@@ -10586,6 +10632,8 @@ c49ca17aef6455c2: AI og hukommelse
 d4bf107c91f663e5: AI @@-@@ fil ødelagt. Filen forbliver.
 57f6e315445e4286: AI data verden
 bc5cb79097aafaf6: AI duel
+536ce5cff49af40e: AI-MARATON
+ec4bbd8fe074a4ee: AI-maraton
 94d06d8fb81e8ac4: AL @@-@@ PERSONLIGHED
 231be59a3ffb74cf: AI-kamp
 ca3042ab76c572e5: AI sæson
@@ -10617,6 +10665,7 @@ c987e6402fb63226: COLLEGEN GESCHAFFT!
 52fe46c031d959dc: COBBOBREAKERS
 df6c3594b453e8e7: KOMBOBRECTORS!
 e965be76508afc45: COMPETT - EVAKUERING!
+676094991375ce1a: HELE PROGRAMMET
 0200fdbab6770c54: COMPLETTRETOURS!
 294088efc153ced6: CONFETTIKANONE XXL!
 dab287befe9af996: KONCURRENCY
@@ -10629,13 +10678,13 @@ ee0107796006471b: KONTOSPERPENS
 19a4a57a6a8be1c2: KONCERN
 35ccb873b966083f: KONCERN   /   611
 18b8b0e4dcac84ed: KONCERN 1.8.0
-10f66de4d8891386: KONCERN 1.9.0
+976790f4cac03f2c: KONCERN 2.0.0
 7e1e521df2bbacf3: DE KOMPETENTE RUSER
 1f14f9d7b52595f7: CENTRE CENTRE
 9b2bf3955f0601d1: CENTRE CENTRE   /   1.8.0
-91b65095597058ca: CENTRE CENTRE   /   1.9.0
+439dd29bbf4ca550: CENTRE CENTRE   /   2.0.0
 1bfbd077bdac46b3: CENTRE CENTRE 1.8.0\nI virksomhedsledelse eller i observatørtilstand åbner B hovedkvarteret.\nDe nye områder er ved siden af hinanden. 611Mere på docs / Group160. md.
-63758d1be654c67a: CENTRE CENTRE 1.9.0\nI virksomhedsledelse eller i observatørtilstand åbner B hovedkvarteret.\nDe nye områder er ved siden af hinanden. 611Mere på docs / Group160. md.
+7bfd799f8943191c: CENTRE CENTRE 2.0.0\nI virksomhedsledelse eller i observatørtilstand åbner B hovedkvarteret.\nDe nye områder er ved siden af hinanden. 611Mere på docs / Group160. md.
 76eb1df505464cf7: DEN KORT HUS
 ae1befb61b029e7b: KOPI
 fe0e52d845627a85: KOPI    /    BLOKERING
@@ -10660,6 +10709,7 @@ ba53ea6a1170bf33: KR COPILER    /    GODMODE
 329b50b42aa796ad: KR KOMPLER IDE
 00064743872df93f: KR KOMPLER IDE    /    MOD INSPEKTOR
 cb349f5e171e2d55: KR KOMPLER IDE    /    REALITETSREBYGNING
+be5d70f80028f322: KR CONTROL CENTER   /   F3
 ee780f201eb3ca21: KR Combat Laboratory
 f3d0bcad0678368d: KR Compiler
 75b0136949b9ae0d: KR Compiler IDE
@@ -10668,6 +10718,7 @@ f3d0bcad0678368d: KR Compiler
 1a9eefc06aefdd48: KR Developer Control Center
 33ed6629dbc10d40: KR IDE
 3c578e097db50e0f: Start KR IDE
+58759445aa9e2867: KR Kaffe 9000 – Nu med 300 %% mere kaos!
 f68d073bd326ea01: KR’s lokaliseringsstudie
 b10b21c7a35aaf8e: KR MASTER
 e30fbb0155294634: KR MASTER ×
@@ -10690,6 +10741,7 @@ de666f8d7b899e82: POWER TRAIN
 99e61c575d56c954: KROEUZ
 a452ec4396c5e666: KROEUZ    /    BLOKERING
 e6f0f4ce372f6572: KREUZ · BLOCK
+3baafcdf3ec9ce3c: KRVN
 fcff748efbbde9ed: KRVN   /   699  >
 fd5c2bcfe2f94cfb: KRVN er ikke tilgængeligt. Tjek formidleren og certifikatet.
 447bc0a1fb28cc1f: KUNDETJENESTE
@@ -10756,6 +10808,7 @@ ceefff0ae0d9618f: Kaffe fra taget
 924a5ea04d7def62: Kaffe tæller som arbejdstid.
 9200dfb362bd3745: Kaffebrygmester
 600d7a3c28bb65af: Kaffeeffekten
+044c684e757e39f4: Kaffeinflation
 771ed04166fcf5a7: Kaffekartellet
 3392b2583c9951f8: Koffein Catastrophe
 15fbaa7497449353: Kaffecolossus
@@ -10821,6 +10874,7 @@ d26d1e5418866705: Kampagne VII
 cb13f3acbcb12396: Kampagne VII • Kapitel 5, 10, 15 og videre indtil 60
 0de242297fb542b0: Spille kampagnen igen
 22d3af025b5276e5: Kampagne, Campus og kontrolcenter
+3673f574b912d4f9: Kampagner
 3b62e4885745863b: Udarbejdelse og deling af kampagner
 9869e6dfb54da7be: Kamp
 246f1db39f3e5734: Slås med livet
@@ -10959,6 +11013,7 @@ d87f74cc86e2abba: Ingen pris i dette skift.
 335d11791032073e: Ingen udgivelse i fantastisk. Kun efter at have ramt alle tre presse.
 12d1432b3b3d5c76: Intet møde gemt
 8b952376da7be6f9: Ingen virkninger
+bb0c2b75b8b263cc: Ingen poster
 34b898f88ac02e75: Ingen ekstras indsamlet
 e57ed390bfc5cb8d: Ingen fejl *
 6025b9afdd00cd13: Ingen leverancer
@@ -11125,6 +11180,7 @@ c1c161fabc190b13: Kollegakombo
 18be281c645ac7ea: Kompilering annulleret!
 8e2fffdd496bc966: Fuldstændig evakuering
 4e2d6a4135ee948e: Komplet spilplan
+aecc0cd6be23963a: Hele programmet
 0052ea0236545c6f: Import fuld - servicesikkerhed
 02b79d18f1561d16: Sammensætning
 edd5a250d10f5111: Aftale
@@ -11174,6 +11230,7 @@ e7d24bcc142f1913: Forretningsruiner
 dc0aaec19e530084: Koncert
 2e8e38cff74d67b7: Koncertsal
 69122261388708fb: Koncerthuset.
+432ca1ae34b28a72: Koordination
 7f45fbde42555761: Ansvarlig
 9712a85a5d9d074c: Hoved- eller aftenarbejde
 992a2eaab6ee9b7b: Kopiér
@@ -12103,6 +12160,7 @@ aa14fb4e44c4b02d: MEGA - KUVERT
 728ac6b8425a7c88: MEHMET MOTOR
 220a56b75d3fd453: FLERE SPILLERE
 560e4929d45f53f7: MY KONKURRENCE STÅL
+e989af3f8c0517c7: MIT PROGRAM
 df4a431ff6d24f0e: MASTRE
 c9289db7c12f5150: MEISTER + POKAL
 58e573989fe56e50: MESTERSKOLEN
@@ -12121,11 +12179,11 @@ efe282e864101878: MED MÆLK
 96137445f9bf9484: VIRKSOMHEDER
 118ee0b84b96a672: ONSDAG
 ca7d0fc028267290: ONSDAG   /   1.8.0
-d38552c02d5ea697: ONSDAG   /   1.9.0
+d428c3dba3cd8701: ONSDAG   /   2.0.0
 4ddb064c10ce4672: ONSDAG   /   676  >
 565fc5fab9cd6e11: ONSDAG   /   NYT I 1.8.0
 0e8c984c7b314cf0: ONSDAG   /   VERSION 1.8.0
-17955b4c806a5a77: ONSDAG   /   VERSION 1.9.0
+c624c83a67fac361: ONSDAG   /   VERSION 2.0.0
 09167907b5ad4eb5: MO
 a28fda53612a36e4: MOBIL ARBEJDE
 4e3b7f7c466c335a: MOD INSPEKTOR
@@ -12243,6 +12301,7 @@ b07910426cf8820a: Flertallet ved bordet bringer et point i sekundet. 50.
 861944b5d1dadd22: Multiplayer @@-@@ tilstande : Introduktion, Express Check, Karriere, Permanent Shift
 9ba057d16d9c7e86: Mit kontor
 8c691db7f055d7e0: Dit ID @@-@@ billede er ved dit skrivebord.
+91bee4d3cae714c7: Mit program
 d053f20ed74c03c6: Mit digitale jeg er inficeret.
 9763f98e3a0b8ab7: MeinStudio.epmod
 6ba336994e732970: MyStudio. epmod gemt
@@ -12547,6 +12606,7 @@ ba08883a2e4fa346: Lønmodtagere i måneden   /\s\s\s
 0ee9bb0c03021cd0: Medarbejderne blev digitaliseret med succes.
 b708533ec490ecac: Personalefiler
 bf18cf0d6061a7a8: Medarbejderkort
+a8e4c61c7bbd45ce: Personalekantine
 141b80566ff10fa4: Fælles afgørelse
 f1638098afff87bf: Spil
 43f78752f43afeff: Spillere i kontrolzonen stoppe dit ur.
@@ -12709,6 +12769,7 @@ a9e3ece61fb70431: Muskekrydstweather forecast
 67dbf34c3ec54afc: Mill B
 5a2d37adad99d4f3: München
 09485067e94f44bb: Møntsvalse
+af64034c86022ed1: N
 aadb6cd76d838dad: N    Fortsæt
 d96bfbf7338788cb: N    Gem ved navn
 1b14eb6a7ae4cc14: N    Vælg en ny start
@@ -12778,7 +12839,7 @@ a3a84be54ce8e3c5: NYT I 1.5.0   /   ENDELIG TIRSDAG
 5d47fabd48b34f9b: NYT I 1.5.1   /   KR UDVIKLERCENTRAL
 990d3d224761ef5f: NYT I 1.5.2   /   BÜRO - OLYMPIADE OG FIRM - MORAL
 0e18e0f3f02fdd4b: NYT I 1.5.3\n1 fører til lokalområdet, 2 kampagnen og 3 til Rita &apos; s testkopi.\nI mandagsløjfen tæller summen af begge kørsler.\nI derby, betyder det +1 Hits og +2 Scoren omfatter\nDet sidste trin i hvert afsnit. At finde de nye mastermål\nDu kan tjekke personalefilerne. Til online spil kræves alle versioner 1.8.0.
-7b280ceb103df54a: NYT I 1.5.3\n1 fører til lokalområdet, 2 kampagnen og 3 til Rita &apos; s testkopi.\nI mandagsløjfen tæller summen af begge kørsler.\nI derby, betyder det +1 Hits og +2 Scoren omfatter\nDet sidste trin i hvert afsnit. At finde de nye mastermål\nDu kan tjekke personalefilerne. Til online spil kræves alle versioner 1.9.0.
+496af1ea3bc84894: NYT I 1.5.3\n1 fører til lokalområdet, 2 kampagnen og 3 til Rita &apos; s testkopi.\nI mandagsløjfen tæller summen af begge kørsler.\nI derby, betyder det +1 Hits og +2 Scoren omfatter\nDet sidste trin i hvert afsnit. At finde de nye mastermål\nDu kan tjekke personalefilerne. Til online spil kræves alle versioner 2.0.0.
 2603e1d1c1c5c44c: NYE STIKPRØVEKTRIKTERIER
 da8a008dd1c436d1: NYE MODIER
 75276004f628a633: NYE LAG
@@ -12802,6 +12863,7 @@ a81de50e6ab99871: NORM    /    HOP
 0d0bc1c2ea718acf: NØDSITUATION
 6fb485c5b5dd1b24: NULCONSTELLATION NAME ( OPTIONAL )
 082301e88e6c9093: KUN COMPUTER
+de63913574d93e8d: KUN VÆRTEN STARTER UDSENDELSEN. GÆSTER VÆLGER EN TILSKUERPLADS.
 709a7d44dd0fb18d: KUN LOKAL
 ef27afc68fb4f7b3: Efter
 0f9ada1c218b207d: Efter 18 Watch med supplement kun.
@@ -13163,6 +13225,7 @@ f2a37f06301d4af9: Kun på betroede servere
 a5d2c9652e0288ed: Tryk kun på når skærmen J er identisk.
 67dccca27ba7d353: Tryk kun på når skærmen J er identisk. Esc Bryder af.
 4e36693ed5ae8e0f: Redde espresso
+9c47c8b7169eb70d: Kun værten starter udsendelsen. Gæster vælger en tilskuerplads.
 b1278312798b23a9: Kun værten vurderer online runder. Der er ingen reservation på gæste pc &apos; er.
 3d27f6758b1cacfe: Heler kun udendørs
 7d28501144ac380d: Lyt kun til de anerkendte afsnit på det valgte headset.
@@ -13202,6 +13265,7 @@ de5fb6ef413b7a91: Brug den første tilbagevenden til at tilpasse, og don &apos; 
 b0b08a38b2bff5a4: Brug din egen kode for hver operatør.
 38479e500b6897c4: Brug din egen kode for hver operatør. Don &apos; t give det væk. Watch og AI vinder vundet i sæsonen point.
 c628a0cca655914b: Brug din karakter Buds styrker og overleve konkurrencen.
+4f13e8221996c21b: NÆSTE UDSENDELSE
 812fdd0ad55f1dbe: Næste arena
 f0067a679fee2364: Næste Arena forslag
 445817dc57400319: Næste match
@@ -13210,6 +13274,7 @@ b2b51a09e5c80ea3: Næste runde
 257b90bdb173f32a: Næste runde   /
 ac09c2330940a82e: Næste runde   /\s\s\s
 8d25688ecadbf5d1: Næste side
+efa9505bcb0f2d9b: Næste udsendelse
 ee8c870f789605e6: Næste bølge
 61ab90140bf56fd1: Det er din tur næste uge.
 ffae1618020c822e: Næste øvelse
@@ -14233,6 +14298,7 @@ bd9a23209fbc42a6: Praktikant
 ccd60af7d5caaced: Prisniveau
 7731fdd94e49aa35: Prisniveau\s\s
 06f348e888869aae: Premiere
+eb62a97e04eb4e7d: Premiumkaffemaskine
 8642948ac334e994: Tryk
 580c1bc9b2e91cdc: Tryk\s
 28fbdd748000ae5e: Tryk på Special på GO og styre mod scenen.
@@ -14361,6 +14427,7 @@ dd1a4719388705a9: - Siden tirsdag.
 649d5a6481c652fd: Præsentationskuffert
 789682c295dd3052: Land din særlige efter blokering i samme runde
 1cd9c5b54543f024: Tilstedeværelse
+565d899c65288744: Præcision
 d8d9906287b5f71d: Præcisionsvagt
 4cff182b2a1e3145: Præcisionskaste
 6fc77bbc670d17c3: Præcisionskaste  /  Formål 70 %%  /  op til 90 Point pr. flyvning
@@ -14693,6 +14760,7 @@ e01c342c8cb0485e: ROLL
 09496007b5d87dd3: RT
 76b9527c34819317: RTT max
 ada10ed030a8caa9: RO PÅ KONTORET
+4abb9ec4dcc1b53b: ÆRESGALLERI
 76b3cfdd41a5791d: RUNDE
 e3c25033a524e5f5: KROSSER - GRINER
 37fdefe048ec6069: FÆLLESMAIL
@@ -14754,6 +14822,7 @@ ff439df93da80c5c: Ralf tæller i sidste øjeblik!
 af1f244358d67847: Ralf starter debugger.
 1bb64deea93cd248: Ralf starter debugger. Dr. Bug venligst beder om kodeordet.
 167e0c5934429287: Ralf starter testforløbet af en gammel forsvarsimulation.
+a498d13c1c66f982: Ralf opdaterer compileren
 78f3ff9769451ee6: Ralf starter en opdatering.
 2fb6d53a8de839d8: Ralf og team
 5560eae953874d1f: Ralf og team   •   Bølger
@@ -14827,6 +14896,7 @@ a4440840b760e6e5: Reagerer på LOS
 f871ea41ca41f957: Reager
 1199a88f5ec8782c: Reagerer Klaus ikke? Tjek det valgte tastatur ovenfor.
 7d202b496cf4f633: Reagerer Klaus ikke? Tjek det valgte tastatur ovenfor. Esc Q eller B fører fra pausen til skiftplanen.
+13093b6bbf4d10d2: Reaktion
 7a50d0b16d6b7fb0: Reelt afkast
 3a962ec02eb9ea49: Rebellion
 eb8aadfc76509ca7: Planlægning af oprøret
@@ -15231,6 +15301,7 @@ e18439aa52a0e971: Pensionering
 0cd8d21fce713a1b: Planlægning af pensionering   •   fra Team Leadership
 c0a800b65b555147: Søvnforstyrrelser
 bcfd5ed59660be45: Genopretning
+f2c362e8da74503b: Æresgalleri
 9fbbc819fe7e66aa: Kør
 2d2f408af21afb4a: Kør\s\s\s\s
 12e922e1e80e1661: Kør eksperiment
@@ -15443,6 +15514,7 @@ ce98f75e42aedf4f: SEGMENTATION FAULT
 4175a8ed4ecd850d: SIDETID
 3bacf63b88eb56a8: SEKRETARIAT
 bd8065b4cf33ceb5: SEKRETARIAT    /    Standard udstyr
+a1634d6325ab337a: SELVTILLID
 9bd9a0bcb9e7bcac: SENDER STUDY
 e57f56fe80c9db84: SERVATACOMPES
 584fa9f24225ef76: SERVERBROWS
@@ -15476,6 +15548,7 @@ ac8923badc116abe: SUN
 94c2f3712dc7fe4b: SOUNDSTRAKKCONSTELLATION NAME ( OPTIONAL )
 8926f752b2eb2e88: COLUMN
 c59680e487c17fab: SPAM!
+d945f8cab5675b35: GEM FØRST EN REFERENCE. EKSPORTÉR DEREFTER BEGGE TILSTANDE.
 a514521487de57e3: SPERRZONER
 e484c1d6ae6c4141: SPERRZONER    /    REPLACERING
 35ce8c8a4d678dc3: SPERRZONE · TILBAGEBETALING
@@ -16125,6 +16198,7 @@ a610fe78c9fc6273: Andet mål
 40c283cea26e3b24: Du spiller selv
 849886310af5cb75: Self - offentliggørelse
 f7a4a6d83e0ca94f: Selvkørende
+5118fd281586a33a: Selvtillid
 fc63e31ac7c956ed: Valg
 c6daa01820711d8f: Valg af forbindelse
 23f03cb5f4a3d713: Vælg i lobbyen
@@ -16384,6 +16458,7 @@ c7801e79043cc488: Besparelser mål og bekymringer med de seks sidste minder.
 b91129668d4a3168: Transportkæde
 e24130f1123560a0: Hastighed
 5b173f960d45e8a2: Kontrol af hukommelse
+6ffe5b185add3d95: Gem først en reference. Eksportér derefter begge tilstande.
 6456f667fcf8750a: Hukommelsesfejl
 83aef424fdaf20cd: Hukommelsesfejl • 1
 83aef124fdaf1bb4: Hukommelsesfejl • 2
@@ -17502,6 +17577,10 @@ bb13a1ff15b45d89: TV   /   TILBAGETRÆKNING
 a15ebcfc355c5f26: Tab    Arena +
 15d953037ac0451c: Tab   /   Ralf @@-@@ tastekombinationer
 007588716ac7b111: Tab   /   Yderligere teknikker og AI @@-@@ uddannelse
+7bf66c99edf0eef6: Tab   6
+7bf66d99edf0f0a9: Tab   7
+7bf67699edf0fff4: Tab   8
+7bf67799edf101a7: Tab   9
 754052a93e28d3ce: Tab   Alle
 5fdf2333fb20bdbd: Tab   Område     /     ↑ ↓   Vælg     /     ← →   Værdi     /     Enter   Henrettelser
 e70c261ca3c56e79: Tab   Område     ← →   Ændringer     ↑ ↓   Måleværdi
@@ -18618,6 +18697,7 @@ fcce0ff40c60d375: - TILSLUTNING AFDÆKKET!
 129f70fb7eb640e2: PERSONALE
 fec61f48d3f2f610: EU @@-@@ HUSPERIODE
 53a1ea4cee78b697: FORHANDLINGSOMRÅDE
+2324ac4f02845f3a: SÆLG
 be2f09006dc2eb7c: OPTAGELSE AF LEDSAGERI
 6dd6ec8ea1558e41: - JEG ER IKKE BANGE.
 4b89398e457bd7f5: - HVAD?
@@ -18752,6 +18832,7 @@ e10b172c6a923c52: Forhandlingsrunde
 0fc02aa6638c2833: Land din specialitet efter landing et slag i samme runde
 a68ac75dcf4340dd: Forhindre det endeløse natteskift!
 0ed22ce5aef8c663: Forhør
+b24ca0796c0ca77a: Sælg
 a4402f131e8e47fc: Trafik, så rekylen ikke stopper dig.
 2a0ccd377ec5b5e0: Nedsættelse
 a01ccfb859b7a123: Sænk den midterste tilgang, og en tidlig ændring af retning vil give dig mere plads til at sætte farten ned.
@@ -19066,6 +19147,7 @@ efa9ec4ddb716229: ANDRE ÅRSAGER
 25179d333b6c618c: SVERIGE\s
 6ded2d22a7612fca: VERDENSPARD
 777f6aa346866610: VERDENSMARKEDET
+186834578daf27d9: VERDENSMESTERSKAB
 9073bdb11dae1dd0: RUMVAGT
 c60471de92adb069: HVIS DET DRILLER
 a446e4e7f6d69e91: HVEM ER MED?
@@ -19085,7 +19167,7 @@ bff8ba0237bf3c33: VELKOMMEN PÅ TIRSDAG
 ad9ebdf8190a2aa9: WIND ER EN DEL AF EN
 be54b32518950f2a: VINDOMME
 4f8e424df6492a38: VINDOMME   /   UDGAVE 1.8.0
-5903654dfbddf9bf: WINDOWS   /   1.9.0
+fa18455f9714d1b9: WINDOWS   /   2.0.0
 3cae6066c226d007: WINDOWS OPDATERING
 4ef240478f46f5e8: Windows x64
 a3fb1b85f9b206d3: WINDPARK
@@ -19321,6 +19403,7 @@ a0454ffad1afd7fa: Sæder • 5
 dfd40db42983ca82: Ændrede verden
 6742f7931b927bca: Verdenskort
 4d202aa6bd8d9850: Verdensmarkedet
+c26975ebb8e83519: Verdensmesterskab
 3eb15759909677d0: Rummail
 17d21b1fd08ca2d0: Rumvagt
 4c9e8d924c9ab9fb: Verdensturné
@@ -19867,6 +19950,7 @@ d7bfc5648dfee9b0: X gemmer under mods / MeinStudio.epmod I spilmappen med bruger
 7b4c30e28f487ee9: X ændrer opgaverne i receptionen og succeserne i arkivet.
 9c62b2f2b19bd5c9: X ændrer opgaverne i receptionen og succeserne i arkivet. Tab Du kommer direkte til kontorsimulationen.
 1a3dd4ae71a4a564: X viser skiftregnskabet.
+9ac02621476dcaad: X × 2
 6786c25db19a21db: X åbner personalefilerne.
 095d5c07b5e92011: XL
 2ad0eb797ce31ef4: XP bringer et niveau,
@@ -19885,6 +19969,7 @@ ec18ef1b383dc8f2: YVONNE
 a6f2645578b2d2bc: År
 0d8b595e22ba26e3: Din soundtrack for hver arena
 4226bf28e23535e4: Dit hold, dit budget, dine fans
+af64174c860250cd: Z
 5c56c6f419056207: Z    Spil side om side
 6761d6dc3b857f77: Z    WatchingCity in Italy
 aa7566aa238c2ad1: JA!
@@ -19988,6 +20073,7 @@ a16a793a66f835c1: TILBAGE PÅ SCENEN
 eae7061087a29a9b: SUBJEKTIV
 3808a7f54b950b8f: SUBJEKTIV   /   F5
 c92a2316794d17ef: OVERVÅGNING
+22f727eb03fb8814: TILSKUERRUM
 2d34a382e4ab6bff: TILSYNSMÆSSIGE OG PERSONER
 b82be3439c1a783b: ARTIKEL 416, STK. 1, LITRA A ), I FORORDNING ( EU ) NR. 575 / 2013.
 306034a212693793: ENDELIGT UDPEGET!
@@ -20134,6 +20220,7 @@ b77e9173f3ce33a0: Mål
 daec32907bc58c39: Mål skal være senere end kilden. Fjern den aktive forbindelse. Kapitel nummer nul er til normal drift.
 3f7197e8fce1bbfa: Målsætninger og stole
 9a44b60747619a4a: Mål.
+4f8842ba02bbaaca: Træfsikkerhed
 daad4e94e94817b4: Målrum.
 e5cce7ebfd8f5f1e: Målskydning
 59df57bee02a62ba: Målskydning  /  op til 10 Point pr. skud
@@ -20257,6 +20344,7 @@ a7ca4ffc5ec7e809: Du skal selv spille for de personlige filer.
 018cc34cd918eb9b: Viewers
 8fe0a0e44e4fe86e: Spektatorer kan være der.
 4d891a66ad84f558: Spektatorsæde
+d61208a4846679d4: Tilskuerrum
 0d58edf613acea8a: Tilføj - til
 8c94b79c51ff8563: Tillæg til erhvervelsen
 1dfef2aaf4124309: Kontrakten blev også udliciteret.
@@ -22015,6 +22103,7 @@ a7d54406f684875c: × team    •
 8a418c4ee96e87f0: × hastighed
 7cde8f74abe95c40: × hastighed    •
 b5a6edb81dd73c4c: OVERVÅGNINGEN!
+85631154cefdcc13: OVERSPRUNGNE SPIL TÆLLER IKKE SOM GENNEMFØRT.
 f80a08d31fd2c2a1: SUPERSON!
 6022c3dd40d8cbaa: Praksis fjernangreb mod tidtagere. AI anslår ankomsten af et projektil fra hastighed og retning.
 260e2896f7f0e16b: Praksis
@@ -22047,6 +22136,7 @@ fadba1755c361be4: Supersonisk post
 2b17bd66513dfc68: Oversigt
 71c0778121852d75: Skip
 86c5887f153b1fe9: Sprunget over
+a3b5928d9322f113: Oversprungne spil tæller ikke som gennemført.
 a694c777291f2b70: Efterladte
 ed2e076260aacb2a: Efterladte 100 Dagsopdelinger uden betalingsmarmelade.
 c780d6e8c62f7f1b: Overlev maskinoptøjer
@@ -22341,6 +22431,7 @@ d6c5613b07685c8d: ←    Udvikler
 d112de31e7d5d305: ‡ Vedligeholdelse
 ef041f9a1e125b37: ‡ Vedligeholdelse\s\s\s
 f71953f8c2500602: ‡ Til venstre
+eaf17bbcfd9f525d: ← →
 1bf5f51cba117748: ← →   Vis       ↑ ↓   Ark       Enter   Eksporterer CSV
 83c0916b84dfabd2: ← →   Område        ↑ ↓   Valg        ENTER   Åbn        F6   AI-kamp
 1406b10dce8cde7a: ← →   Flytning    /    Tab   Ændring af spillet    /    F6   AutopilotCity in New York USA
@@ -22378,6 +22469,7 @@ f37dc862938f3453: → Ændring
 cbfdd416c27703f1: ↑    Højt
 dd167d728395c78e: ↑  Gruppe A     Steder 1 – 32  ↓
 389a511cc20cf719: ↑  Gruppe B     Steder 33 – 64  ↓
+0877b193ba2b71e1: ↑ ↓
 1d4316ca5195b637: ↑ ↓   Handling    Enter   Bekræftelse    ← →   Tabel 1    Esc   Annullér duel eller serie
 bc36c665fde4bc0c: ↑ ↓   Vælg     /     ENTER   Overtagelse     /     ESC   Tilbage
 e3f02969f5cf633a: ↑ ↓   Vælg     /     Tab   Re @@-@@ test     /     Enter   Henrettelser

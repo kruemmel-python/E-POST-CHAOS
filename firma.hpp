@@ -105,6 +105,7 @@ void click(float u,float v,int b){
     if(panel>=36){campus::click(u,v,b);return;}
     if(panel==32){editor::click(u,v,b);return;}
     if(panel>=29){
+        if(panel==29&&broadcast::marathon::click(u,v))return;
         if(panel==29&&v<560){key(u<640?SDLK_1:SDLK_2);return;}
         if(panel==30&&v<560){key(u<640?SDLK_LEFT:SDLK_RIGHT);return;}
         if(panel==35&&v<560){selection=clamp(int((u-64)/286),0,3)+(v>340?4:0);key(b==SDL_BUTTON_RIGHT?SDLK_LEFT:SDLK_RIGHT);return;}
@@ -151,7 +152,7 @@ void draw(){
         if(side){
             stripe(63,103,1145,469,0x0d2534);
             label("KR COMPILER IDE    /    MOD INSPECTOR",640,146,29,0x6affcd,1);
-            label("1.9.0    •    WINDOWS x64    •    KR + C++20 + RUST",640,192,19,pale,1);
+            label("2.0.0    •    WINDOWS x64    •    KR + C++20 + RUST",640,192,19,pale,1);
             if(!mods::packs.empty()){
                 auto& pack=mods::packs[selection];
                 label(pack.name,640,255,36,gold);

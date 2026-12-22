@@ -41,10 +41,9 @@ void feed(float u){
         pigeon(56+68*i+dir*27*walk,-4+i*10,dir,sin(6*tau*f),nod,i==1?0xe2dfd3:0x9caec9);
     }
 }
-void draw(int j){
-    float elapsed=world.resultDuration-world.resultTime;
-    float phase=actorCalm()?.29f:elapsed/world.resultDuration;
-    float u=std::fmod(phase*(world.resultDuration<3?1:3),1.f);
+void render(int j,int actorId,float x,float y,float size,float duration,float elapsed){
+    float phase=actorCalm()?.29f:elapsed/duration;
+    float u=std::fmod(phase*(duration<3?1:3),1.f);
     float angle=tau*u,s=sin(angle),c=cos(angle),reach=(1-c)*.5f;
     float move=0,hop=0,gait=0;
     int dir=x>1020?-1:1;
@@ -67,7 +66,7 @@ void draw(int j){
         case 92:case 96:hand={32+12*s,-44-22*c};break;
     }
     auto old=tr;
-    auto local=[&]{tr={old.x+x,old.y+y,1.12f,float(dir)};};
+    auto local=[&]{tr={old.x+x,old.y+y,size,float(dir)};};
     local();
     if(j==74){
         oval(63,5,113,16,0x629fce);
@@ -82,7 +81,7 @@ void draw(int j){
         star(blade-12,7,4+2*s,milk,4);
     }
     tr=old;
-    actor(actorId,x+dir*move*1.12f,y-hop*1.12f,1.12f,dir,gait,.12f,0,false,false,false,0,0,0,&hand);
+    actor(actorId,x+dir*move*size,y-hop*size,size,dir,gait,.12f,0,false,false,false,0,0,0,&hand);
     local();
     float a=hand.x+move,b=hand.y-hop;
     auto rod=[&](float X,float Y,C color){
@@ -256,4 +255,5 @@ void draw(int j){
     }
     tr=old;
 }
+void draw(int j){render(j,actorId,x,y,1.12f,world.resultDuration,world.resultDuration-world.resultTime);}
 }

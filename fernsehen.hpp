@@ -1,6 +1,10 @@
 #pragma once
 namespace campus {string finishSport(int);namespace stadt {string finishDuel(int,int,int);}}
+namespace campus::stadt::zeitung {void match(int,int);}
 namespace broadcast {
+namespace marathon {
+extern bool on;void trophy(int,float,float);bool key(SDL_Keycode);bool click(float,float);bool draw();void overlay();void advance();void host();bool selfTest();
+}
 using firm::data;
 int a=0,b=1,pick=-1,returnTo=0,oldRole[4],oldMode[4],lastMatch=-1;
 bool continuous=false,oldCPU=false,played=false,half=false,classic=false;
@@ -81,6 +85,7 @@ void leave(){
     note=report;
 }
 bool key(SDL_Keycode k){
+    if(marathon::key(k))return true;
     if(!active())return false;
     if(k==SDLK_ESCAPE||k==SDLK_BACKSPACE){leave();return true;}
     if(live()){
@@ -107,6 +112,7 @@ void tick(){
         played=true;at=t;lastMatch=desk::sheet.id;
         if(live()){
             int diff=run.stats[0].hits-run.stats[1].hits;
+            if(winner==0||winner==1)campus::stadt::zeitung::match(winner?b:a,winner?a:b);
             settle(winner,diff);startFilm();
         }else if(returnTo==45){report=campus::stadt::finishDuel(a,b,winner);}
         else if(returnTo==53){report=campus::finishSport(winner);}
@@ -117,6 +123,7 @@ void tick(){
 }
 void overlay(){
     if(!active())return;
+    if(returnTo==201){marathon::overlay();return;}
     if(scene==Result){stripe(178,621,924,72,ink);label(report,640,641,22,gold,1,0,878);label(live()?"Enter   Nächste Begegnung     /     R   Wiederholung     /     Esc   Ende":"Enter   Zurück",640,673,18,milk,1);return;}
     if(!live())return;
     stripe(16,87,278,37,red);
@@ -127,6 +134,7 @@ void overlay(){
     stripe(354,566,570,38,ink);label(s,640,585,19,gold,1);
 }
 void draw(){
+    if(panel==29&&marathon::draw())return;
     auto& d=data;fixture();
     string s="Saison "+to_string(d.seasonNo)+"   /   "+(d.match>=regular()?"Pokal "+to_string(d.match-regular()+1)+" von 7":"Liga "+to_string(d.match%8+1)+"   •   Spiel "+to_string(d.match/8+1)+"/"+to_string(regular()/8));
     label(s,812,60,21,pale,1,0,407);
@@ -142,6 +150,7 @@ void draw(){
         }
         disc(640,290,51,51,ink);poster("VS",640,288,49,gold);
         label("Richtig getippt   "+to_string(d.tips)+" / "+to_string(d.votes)+"     •     Highlights   "+to_string(studio::tape.cuts.size()),640,548,19,pale,1);
+        stripe(418,564,444,34,gold);label("M    /    "+language::translate("KI-Marathon"),640,581,21,ink,1);
         label("1 / 2   Tipp     •     Enter   Live     •     F6   Dauersendung     •     Tab   Tabelle     •     H   Highlights",640,618,21,gold,1,0,1164);
     }else{
         int div=firm::side;

@@ -9,7 +9,9 @@ string status;
 string tr(string de,string en){return language::english?en:de;}
 struct Bond {int helps=0,rows=0,last=0,room=0;};
 struct Event {int day,minute,type,id,a,b,room,value;};
+#include "zeitung200.hpp"
 struct Journal {
+    zeitung::Ledger extras;
     Bond pairs[4950]{};
     int pending=-1,a=0,b=1,site=0,due=0;
     int first[100]{},rank[100]{},work[100]{},trained[100]{},paid[100]{};
@@ -23,6 +25,7 @@ Bond& pairFor(int a,int b){
     return journal.pairs[a*(199-a)/2+b-a-1];
 }
 bool enabled(){return !firm::testing&&!firm::bad&&!online::inRoom()&&!board::protectedFile&&!damaged;}
+#include "stadtleben200.hpp"
 int relation(int a,int b){
     if(a==b)return 0;
     auto& q=pairFor(a,b);return clamp(q.helps*2-q.rows*3,-16,16);
@@ -59,14 +62,14 @@ bool read(){
     if(std::filesystem::file_size(file,ec)>1500000||ec)return false;
     std::ifstream in(file);
     string magic;auto& j=journal;int n=0;
-    if(!(in>>magic>>j.pending>>j.a>>j.b>>j.site>>j.due>>j.best>>j.previous>>j.total>>n)||(magic!="EPC_CITY_1"&&magic!="EPC_CITY_2")||
+    if(!(in>>magic>>j.pending>>j.a>>j.b>>j.site>>j.due>>j.best>>j.previous>>j.total>>n)||(magic!="EPC_CITY_1"&&magic!="EPC_CITY_2"&&magic!="EPC_CITY_3"&&magic!="EPC_CITY_4")||
         j.pending< -1||j.pending>=100||unsigned(j.a)>=100||unsigned(j.b)>=100||j.a==j.b||unsigned(j.site)>=100||
         unsigned(j.due)>10000001||j.best<0||j.previous<0||j.total<0||unsigned(n)>1536)return false;
     for(int i=0;i<100;i++){
         if(!(in>>j.first[i]>>j.rank[i]>>j.work[i]>>j.trained[i]>>j.paid[i])||
            unsigned(j.rank[i])>10||j.work[i]<0||unsigned(j.first[i])>10000001||unsigned(j.trained[i])>10000001||unsigned(j.paid[i])>10000001)return false;
     }
-    if(magic=="EPC_CITY_2")for(int i=0;i<100;i++){
+    if(magic!="EPC_CITY_1")for(int i=0;i<100;i++){
         if(!(in>>j.successor[i]>>j.rested[i]>>j.wins[i]>>j.losses[i]>>j.contract[i])||
             unsigned(j.successor[i])>100||j.successor[i]==i+1||unsigned(j.rested[i])>10000001||
             unsigned(j.wins[i])>1000000||unsigned(j.losses[i])>1000000||unsigned(j.contract[i])>10000001)return false;
@@ -81,6 +84,7 @@ bool read(){
             unsigned(e.b)>=100||unsigned(e.room)>=100||e.value<0)return false;
         j.log.push_back(e);
     }
+    if((magic=="EPC_CITY_3"||magic=="EPC_CITY_4")&&!zeitung::read(in,j.extras,magic=="EPC_CITY_4"))return false;
     return !(in>>magic);
 }
 void reset(){
@@ -94,11 +98,12 @@ void persist(){
     auto f=saveFile.parent_path()/"Stadt170.txt",tmp=f;tmp+=".neu";
     auto& j=journal;
     std::ofstream out(tmp);
-    out<<"EPC_CITY_2 "<<j.pending<<" "<<j.a<<" "<<j.b<<" "<<j.site<<" "<<j.due<<" "<<j.best<<" "<<j.previous<<" "<<j.total<<" "<<j.log.size()<<"\n";
+    out<<"EPC_CITY_4 "<<j.pending<<" "<<j.a<<" "<<j.b<<" "<<j.site<<" "<<j.due<<" "<<j.best<<" "<<j.previous<<" "<<j.total<<" "<<j.log.size()<<"\n";
     for(int i=0;i<100;i++)out<<j.first[i]<<" "<<j.rank[i]<<" "<<j.work[i]<<" "<<j.trained[i]<<" "<<j.paid[i]<<"\n";
     for(int i=0;i<100;i++)out<<j.successor[i]<<" "<<j.rested[i]<<" "<<j.wins[i]<<" "<<j.losses[i]<<" "<<j.contract[i]<<"\n";
     for(auto& q:j.pairs)out<<q.helps<<" "<<q.rows<<" "<<q.last<<" "<<q.room<<"\n";
     for(auto e:j.log)out<<e.day<<" "<<e.minute<<" "<<e.type<<" "<<e.id<<" "<<e.a<<" "<<e.b<<" "<<e.room<<" "<<e.value<<"\n";
+    zeitung::write(out,j.extras);
     out.close();
     if(out&&MoveFileExW(tmp.c_str(),f.c_str(),MOVEFILE_REPLACE_EXISTING|MOVEFILE_WRITE_THROUGH))changed=false;
     else note=tr("Chronik nicht gespeichert","Journal could not be saved");
@@ -169,9 +174,11 @@ void tick(){
         }
         int output=max(0,data.output-j.previous);
         log(output>j.best?7:6,0,people::state.best<0?0:people::state.best,0,1,output);
+        zeitung::daily(output);
         j.best=max(j.best,output);j.previous=data.output;
     }
     for(int i=0;i<100;i++){
+        if(data.minutes==1110)zeitung::finish(i);
         auto& p=people::state.staff[i];
         if(!p.fired&&j.successor[i]){j.successor[i]=0;changed=true;}
         if(!data.minutes&&p.fired&&j.successor[i]){
@@ -220,6 +227,7 @@ float confirmUntil=0;
 void zoom(float delta){scale=clamp(scale+delta*.14f,.7f,3.8f);}
 void show(){
     if(!enabled()){note=tr("Nur mit intaktem lokalen Profil","Requires healthy local profile");return;}
+    zeitung::track=false;zeitung::pending=-1;zeitung::edition=0;
     panel=45;visible=true;leisure=inside=false;confirmation=-1;tab=page=filter=0;selection=clamp(selection,0,99);
     peer=(selection+1)%100;place=employees[selection].room;
     panX=panY=0;scale=1;follow=true;paused=false;status.clear();
@@ -246,7 +254,7 @@ void career(int k,int a){
     }else{status=tr("Voraussetzungen oder Tageslimit prüfen","Check requirements or daily limit");return;}
     dirty=changed=true;status=tr("Personalakte aktualisiert","Staff file updated");
 }
-void setTab(int n){confirmation=-1;leisure=inside=false;tab=(n+6)%6;page=filter=0;status.clear();}
+void setTab(int n){confirmation=-1;leisure=inside=false;zeitung::pending=-1;tab=(n+9)%9;page=filter=0;status.clear();}
 int successor(int a){
     int best=-1,value=-1;
     for(int i=0;i<100;i++){
@@ -319,6 +327,7 @@ void rival(bool bots){
     int site=pairFor(selection,peer).room;
     save();broadcast::duel(45,selection,peer,bots,site,LivingArena);
 }
+namespace zeitung {bool input(SDL_Keycode,int,int);void focusPerson();}
 void key(SDL_Keycode k){
     int h=(k==SDLK_RIGHT)-(k==SDLK_LEFT),v=(k==SDLK_DOWN)-(k==SDLK_UP);
     status.clear();
@@ -335,7 +344,9 @@ void key(SDL_Keycode k){
     if(k==SDLK_SPACE||(tab==0&&k==SDLK_RETURN)){
         visit(selection,k==SDLK_SPACE?employees[selection].room:place);return;
     }
+    if(zeitung::input(k,h,v))return;
     if(!tab){
+        if(h||v||k==SDLK_D)zeitung::track=false;
         if(k==SDLK_D)inside=false;
         if(k==SDLK_D){follow=!follow;panX=panY=0;if(!viewOptions.calm())scale=follow?1.7f:1.f;}
         if(k==SDLK_EQUALS||k==SDLK_KP_PLUS||k==SDLK_PLUS)zoom(1);
@@ -359,7 +370,7 @@ void key(SDL_Keycode k){
     }
     if(k==SDLK_PAGEUP||k==SDLK_PAGEDOWN){
         selection=(selection+(k==SDLK_PAGEUP?99:1))%100;
-        place=employees[selection].room;peer=(selection+1)%100;
+        place=employees[selection].room;peer=(selection+1)%100;zeitung::track=true;
         follow=false;panX=panY=0;
     }
     if(tab==2&&k==SDLK_RETURN)(leisure?daily:career)(cursor+1,selection);
@@ -370,9 +381,10 @@ void key(SDL_Keycode k){
 }
 float px(int i){return 435+panX+44*scale*((i%10-i/10)-(scale>1.1f?place%10-place/10:0));}
 float py(int i){return 354+panY+21*scale*((i%10+i/10)-(scale>1.1f?place%10+place/10:9));}
+float cityX[100]{},cityY[100]{};
 void click(float u,float v,int b){
     if(v<75&&u>1040){key(SDLK_ESCAPE);return;}
-    if(v>=78&&v<125){setTab(clamp(int(u/213),0,5));return;}
+    if(v>=78&&v<125){setTab(clamp(int(u/142),0,8));return;}
     if(v>=650){SDL_Keycode btn[]={SDLK_PAGEUP,SDLK_PAGEDOWN,SDLK_P,SDLK_F6,SDLK_SPACE,SDLK_TAB};key(btn[clamp(int(u/213),0,5)]);return;}
     if(!tab){
         if(v>590){key(SDLK_I);return;}
@@ -380,10 +392,23 @@ void click(float u,float v,int b){
         if(u>=880){
             key(v<440?SDLK_D:v<510?(u<1070?SDLK_MINUS:SDLK_PLUS):SDLK_RETURN);return;
         }
+        for(int i=0;i<100;i++){
+            if(abs(cityX[i]-u)<6*scale&&abs(cityY[i]-6*scale-v)<9*scale){
+                selection=i;zeitung::focusPerson();return;
+            }
+        }
+        zeitung::track=false;
         float best=1e6f;int found=0;
         for(int i=0;i<100;i++){float cost=abs(px(i)-u)+2*abs(py(i)-v-9*scale);if(cost<best){best=cost;found=i;}}
         if(best<53*scale){follow=false;place=found;panX=panY=0;if(b==SDL_BUTTON_RIGHT)key(SDLK_RETURN);}
     }
+    if(tab==6&&v>=179&&(v<554||(v<595&&u<640))){
+        int n=v>=554?16:(u>=646?8:0)+int((v-179)/47);
+        if(zeitung::chosen!=n)zeitung::pending=-1;
+        zeitung::chosen=n;key(b==SDL_BUTTON_RIGHT?SDLK_X:SDLK_RETURN);return;
+    }
+    if(tab==7&&v>130)key(u<640?SDLK_LEFT:SDLK_RIGHT);
+    if(tab==8&&v>130)key(SDLK_RETURN);
     if(tab==2&&u>=615&&v>=130&&v<184){key(SDLK_R);return;}
     if(tab==1&&v>590){key(u<640?SDLK_RETURN:SDLK_F);return;}
     if(tab==1&&u>=25&&u<825&&v>=145&&v<585){
@@ -406,7 +431,9 @@ int mood(int i){
     if(data.morale>72||m.initiative>.7)return 1;
     return 0;
 }
+#include "zeitungsbild200.hpp"
 void city(){
+    if(zeitung::track)place=employees[selection].room;
     bool night=data.minutes<360||data.minutes>=1200;
     box(0,125,880,466,night?0x11283a:0x295970);
     SDL_Rect clip{0,125,880,466},old{};bool restore=SDL_RenderClipEnabled(r);SDL_GetRenderClipRect(r,&old);SDL_SetRenderClipRect(r,&clip);
@@ -461,9 +488,24 @@ void city(){
             x+=pending*(px(previousRoom[i])-px(id));
             y+=pending*(py(previousRoom[i])-py(id));
         }
+        cityX[i]=x;cityY[i]=y;
         if(x<0||x>875||y<125||y>590)continue;
+        float z=scale;
+        if(travelled&&previousRoom[i]!=id&&(i==selection||i%12==1)){
+            bool bus=zeitung::transit()&&abs(previousRoom[i]-id)>1;
+            bool van=world.crew[i].task==DutyWork;
+            C paint=bus?gold:van?red:0x42c8ee;int seats=bus?5:van?2:4;
+            int width=seats*5+4;
+            box(x-width*z,y-10*z,width*z,10*z,paint);
+            for(int w=0;w<seats;++w)box(x-(width-2-5*w)*z,y-8*z,4*z,4*z,milk);
+            for(float q:{3.f,float(width-3)})oval(x-q*z,y,2*z,2*z,ink);
+        }
         if(i==selection||scale>1.6f)actor(i,x,y,.13f*scale,1,viewOptions.calm()?0:employees[i].moving*sin(t*12+i),0,0,false,false,false,0,0,mood(i));
         else oval(x,y,3,3,accents[i%4]);
+        if((data.weather==1||data.weather==3)&&previousRoom[i]!=id&&(i==selection||z>1.6f)){
+            line(x+3*z,y-5*z,x+3*z,y-17*z,z,ink);
+            oval(x+3*z,y-16*z,8*z,3*z,accents[i%4]);
+        }
     }
     if(data.weather&&!viewOptions.calm())for(int i=0;i<64;i++){
         float x=float(i*179%874),y=125+fmod(i*53+t*(data.weather==2?35:140),465.f);
@@ -473,7 +515,9 @@ void city(){
     box(884,131,384,461,navy);
     txt(names[place],1075,163,26,gold,350);
     txt(to_string(pop[place])+tr(" vor Ort"," on site"),1075,198,18,mint,350);
-    actor(selection,1070,306,.95f,1,0,0,0,false,false,false,0,0,mood(selection));
+    if(zeitung::session(selection))zeitung::portrait(selection,959,309);
+    else actor(selection,1070,306,.95f,1,0,0,0,false,false,false,0,0,mood(selection));
+    broadcast::marathon::trophy(selection,1200,259);
     txt(roles[selection].name,1075,331,21,milk,358);
     txt(names[employees[selection].room],1075,361,18,pale,355);
     button(900,385,350,48,follow?tr("D   Regie aktiv","D   Auto camera"):tr("D   Regie starten","D   Start director"),follow);
@@ -606,9 +650,9 @@ void draw(){
     txt(tr("FIRMENSTADT","COMPANY TOWN"),201,39,31,gold,382);
     txt(timeText()+"   /   "+weatherNames[data.weather]+"   /   "+to_string(speed)+"×",690,39,21,milk,560);
     button(1050,13,215,53,tr("Esc   Zurück","Esc   Back"));
-    string tabs[]={tr("Stadt","Town"),tr("Beziehungen","Relations"),tr("Karriere","Career"),tr("E-POST LIVE","E-POST LIVE"),tr("Chronik","History"),tr("Messwerte","Monitor")};
-    for(int i=0;i<6;i++)button(4+i*213,78,207,47,tabs[i],i==tab);
-    switch(tab){case 0:city();break;case 1:network();break;case 2:fileView();break;case 3:case 4:newsView();break;default:monitor();}
+    string tabs[]={tr("Stadt","Town"),tr("Beziehungen","Relations"),tr("Karriere","Career"),tr("E-POST LIVE","E-POST LIVE"),tr("Chronik","History"),tr("Messwerte","Monitor"),"Investitionen","E-POST TIMES","Training"};
+    for(int i=0;i<9;i++)button(4+i*142,78,137,47,tabs[i],i==tab);
+    switch(tab){case 0:city();break;case 1:network();break;case 2:fileView();break;case 3:case 4:newsView();break;case 6:zeitung::investments();break;case 7:zeitung::newspaper();break;case 8:zeitung::coaching();break;default:monitor();}
     txt(status.empty()?caption:status,640,618,20,gold,1210);
     string footer[]={tr("‹   Person","‹   Staff"),tr("Person   ›","Staff   ›"),paused?tr("P   Weiter","P   Resume"):tr("P   Pause","P   Pause"),tr("F6   Tempo","F6   Speed"),tr("Leertaste   Spielen","Space   Play"),tr("Tab   Weiter","Tab   Next")};
     for(int i=0;i<6;i++)button(4+i*213,650,207,58,footer[i],i==2&&paused);

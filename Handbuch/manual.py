@@ -33,7 +33,7 @@ for font,name in zip('TBHIMR',['impact','segoeuib','seguibl','segoeuiz','consola
  fm.registerFont(TTFont(font,'C:/Windows/Fonts/'+name+'.ttf'))
 W,H=480,679
 c=canvas.Canvas(str(out),pagesize=(W,H),pageCompression=1,lang=args.locale)
-c.setTitle(local('E-POST CHAOS | Spielanleitung 1.9.0'))
+c.setTitle(local('E-POST CHAOS | Spielanleitung 2.0.0'))
 c.setAuthor('Ralf Krümmel')
 c.setSubject(local('Feierabend oder Eskalation! • Windows x64'))
 c.setViewerPreference('DisplayDocTitle','true')
@@ -63,12 +63,13 @@ def txt(s,x,y,size=12,f='B',q=K,w=None,align='l',raw=False):
   if chunks and chunks[-1][0]==glyph:chunks[-1][1]+=ch
   else:chunks.append([glyph,ch])
  wide=sum(fm.stringWidth(v,k,size) for k,v in chunks)
+ explicit_width=w is not None
  if not w and args.locale!='de-DE':
   w=min(W-x,x)*2 if align=='c' else x if align=='r' else W-x
  if w and wide>w:
   if wide>w*1.14:print(n,'shrink',s,round(w/wide,2))
   size*=w/wide;wide=w
- if rtl and w and align=='l':x+=w-wide
+ if rtl and explicit_width and w and align=='l':x+=w-wide
  x-={'l':0,'r':wide,'c':wide/2}[align]
  fill(q)
  for k,v in chunks:
@@ -144,13 +145,13 @@ def page(ch,title,tag='',dark=False):
   txt('AUFBAUKURS   /   658  >',454,13,10,'H',D,None,'r');link(658,282,8,178,24)
  elif n in (33,35,36,39) or n>643:
   txt('KAMPFTUTORIAL   /   643  >',454,13,10,'H',D,None,'r');link(643,282,8,178,24)
- elif n!=225:txt('E-POST CHAOS   /   1.9.0',454,13,10.5,'M',ink,None,'r')
+ elif n!=225:txt('E-POST CHAOS   /   2.0.0',454,13,10.5,'M',ink,None,'r')
  txt(title.upper(),25,43,38,'T',ink,428)
  if tag:txt(tag,27,84,11.2,'I',G if dark else D,428)
  box(24,640,432,1.3,ink)
  txt('INHALT',26,651,10,'H',ink);link(2,20,643,70,30)
  if n>2:txt('<  ZURÜCK',130,651,10,'B',ink);link(n-1,116,643,90,30)
- if n<704:txt('WEITER  >',266,651,10,'B',ink);link(n+1,254,643,90,30)
+ if n<710:txt('WEITER  >',266,651,10,'B',ink);link(n+1,254,643,90,30)
  sl(396,642,52,37,Y);txt('%02d'%n,425,648,19,'T',K,None,'c')
 def word(s,x,y,z,q):
  for off,col in ((-5,K),(0,q)):
@@ -159,7 +160,7 @@ def word(s,x,y,z,q):
   c.setFont('T',z);c.drawString(x,y+off,s)
 page('','Spielanleitung')
 box(0,0,480,679,Y);rays(244,357,'#FFB91B');dots(5,9,'#DC8512');dots(369,517,'#CD7416')
-sl(24,18,202,26,K);txt('WINDOWS   /   VERSION 1.9.0',128,25,11,'H',Y,None,'c')
+sl(24,18,202,26,K);txt('WINDOWS   /   VERSION 2.0.0',128,25,11,'H',Y,None,'c')
 sl(246,18,201,26,K);txt('SUCHEN & REGISTER   >',351,25,11,'H',P,None,'c')
 c.saveState();c.translate(21,H-142);c.rotate(3)
 z=423/fm.stringWidth('E-POST CHAOS','T',1)
@@ -177,8 +178,8 @@ for i,(num,name) in enumerate([(3,'Schnellstart'),(4,'Plätze & Figuren'),(5,'Ka
  x=25+(i//15)*219;y=113+(i%15)*29
  jump(name,num,x,y,207)
 
-jump('Firma',52,26,555,105);jump('Studio',74,141,555,94);jump('Nacht',116,242,555,99);jump('Konzern',611,351,555,104)
-jump('Grundkurs',643,26,588,88);jump('Aufbaukurs',658,116,588,88);jump('Mittwoch',676,206,588,88);jump('Register',355,296,588,78);jump('1.9.0',699,376,588,80)
+jump('Firma',52,26,555,105);jump('Studio',74,141,555,94);jump('Nacht',116,242,555,84);jump('Konzern',611,333,555,61)
+jump('Grundkurs',643,26,588,88);jump('Aufbaukurs',658,116,588,88);jump('Mittwoch',676,206,588,88);jump('Register',355,296,588,78);jump('KRVN',699,376,588,80);jump('2.0.0',705,397,555,58)
 page('01   /   Schichtbeginn','Die erste Runde','In unter einer Minute vom Desktop ans Förderband.')
 shot('hud',y=115)
 row(1,379,'Alles auspacken','Entpacke das gesamte Archiv in einen Ordner. Lass alle DLLs dort liegen und starte EPostChaos.exe.')
@@ -347,7 +348,7 @@ txt('3   /   Speichern',231,517,16,'H')
 body('1–5 wählen den Platz. L lädt, N benennt um. Enter speichert. Überschreiben und Löschen mit Entf brauchen dein OK.',231,544,216,11.6,'R',K,5)
 page('07   /   Online','Einen Raum eröffnen','F5   /   Der Host leitet die Runde. Bis zu 24 Zuschauer können dabei sein.')
 shot('host',y=114)
-row(1,370,'Plätze freimachen','Alle brauchen Version 1.9.0. Stelle freie Plätze ab P2 im Schichtplan auf „Aus“ oder „Computer“.')
+row(1,370,'Plätze freimachen','Alle brauchen Version 2.0.0. Stelle freie Plätze ab P2 im Schichtplan auf „Aus“ oder „Computer“.')
 row(2,432,'F5 drücken, dann H','Der Host muss im gemeinsamen Netz über IPv4 und TCP-Port 47931 erreichbar sein. Ein privates Relay ist optional.')
 row(3,494,'Zugangsdaten privat teilen','Wähle die IPv4 mit Pfeil rechts. C kopiert die Einladung. Teile sie privat über einen vertrauten Kanal. Esc führt zurück.')
 note('TLS 1.3 schützt den Raum. Nutzt LAN oder VPN. Die Einladung öffnet keine Routerports. Die Abbildung zeigt eine Beispieladresse.',560,70,'NETZWERK')
@@ -484,7 +485,7 @@ feature('Deine Figur','Extras   /   Figureneditor. Der Kampfstil legt die spiele
  ('Weitere Werkzeuge','Spezial und Schlag feuern Code. Mit Richtung bremst der Task-Manager das Ziel. Spezial und Ladeschlag lösen den Bluescreen aus.')],
  'Tab zeigt Ralfs Kombinationen. Ein anderes Werkzeug ändert die Optik. Kostüme schaltest du mit Runden und K. o. frei.')
 for start in (11,16):
- page('12   /   Version 1.9.0','Verstärkung '+('I' if start==11 else 'II'),'Jede Rolle bringt ein eigenes Spezial und ein eigenes Finale mit.')
+ page('12   /   Version 2.0.0','Verstärkung '+('I' if start==11 else 'II'),'Jede Rolle bringt ein eigenes Spezial und ein eigenes Finale mit.')
  for j,(name,job,move,end) in enumerate([
   ('Horst','Hausmeister','Rohrbruch','Land unter'),('Dagmar','Datenschutz','DSGVO-Tornado','Löschfrist'),('Bernd','Betriebsrat','Zwangspause','Streik'),('Karin','Kantine','Currywurst-Regen','Großküche'),('Pascal','Praktikum','Fehlerhafte Kopie','Kopierschwarm'),
   ('Siggi','Werkschutz','Zutritt verweigert','Sperrzone'),('Bodo','Buchhaltung','Kostenexplosion','Kassensturz'),('Petra','Personal','Abmahnungswelle','Kündigungswelle'),('Fred','Transport','Expresszustellung','Eilfracht'),('Kevin','Digitalisierung','Automatisierung','KI-Übernahme')][start-11:start-6]):
@@ -492,7 +493,7 @@ for start in (11,16):
   box(25,y,430,97,K if j%2==0 else B);image('f'+str(start+j),37,y+1,100)
   txt(name.upper(),153,y+12,23,'T',Y);txt(job,433,y+19,12,'H',G,153,'r')
   txt('Spezial   /   '+move,153,y+46,12,'B',P);txt('Finale    /   '+end,153,y+68,12,'B',P)
-page('12   /   Version 1.9.0','Zwölf Schauplätze','F3 für eigene Bühnen. Mit T testest du deinen Entwurf und mit Esc kehrst du zurück.')
+page('12   /   Version 2.0.0','Zwölf Schauplätze','F3 für eigene Bühnen. Mit T testest du deinen Entwurf und mit Esc kehrst du zurück.')
 for i,name in enumerate(['Großraumbüro','Kantine','Parkplatz','Dachterrasse','Personalabteilung','Aufzug','Förderbandzentrum','Weihnachtsfeier','Homeoffice','TATARUS-Labor','Serverfarm','Geschäftsführung']):
  x=26+146*(i%3);y=113+i//3*106
  shot('arena'+str(i+7),x,y,134);txt(name,x+67,y+80,10.6,'B',K,137,'c')
@@ -1284,14 +1285,14 @@ games=[s.strip('|').split('|') for s in (root/'docs/Personal160.md').read_text('
 assert len(games)==10
 for name,instructions,bonus in games:
  chapters.append([name.strip(),instructions.strip(),'Mit Enter selbst starten oder mit F6 die CPU übernehmen lassen. Fünf Treffer in 35 Sekunden bringen den Bonus. Drei Fehler beenden die Runde.','Gewinn bei Erfolg   /   '+bonus.strip()])
-page('Konzern 1.9.0','Die Konzernzentrale','B in der Firmenleitung oder im Beobachtermodus öffnet die Zentrale.')
-plain.append('KONZERNZENTRALE   /   1.9.0')
+page('Konzern 2.0.0','Die Konzernzentrale','B in der Firmenleitung oder im Beobachtermodus öffnet die Zentrale.')
+plain.append('KONZERNZENTRALE   /   2.0.0')
 for i,(title,first,second,tip) in enumerate(chapters):
  entry(title,612+i,25+(i//16)*219,105+(i%16)*33,211,'',30)
  plain.append(str(612+i)+'   '+title)
 image('f10',332,602,28)
 for i,(title,first,second,tip) in enumerate(chapters):
- page('Konzern 1.9.0',title,'Q und E wechseln die Seite. Esc führt zurück. Für die Übersicht unten auf Konzern klicken.')
+ page('Konzern 2.0.0',title,'Q und E wechseln die Seite. Esc führt zurück. Für die Übersicht unten auf Konzern klicken.')
  shot('konzern'+(str(i) if i<20 else 'Welt' if i==20 else 'spiel'+str(i-21)))
  row(1,362,'So geht es',first,4)
  row(2,456,'Am Zug',second,4)
@@ -1384,9 +1385,9 @@ for title,keyname,tag,h1,s1,h2,s2,tip in more:
  plain.extend(['',str(n)+'   '+title,tag,h1,s1,h2,s2,tip])
 assert n==675,n
 days=[line.split('|') for line in (root/'Handbuch/mittwoch170.txt').read_text('utf-8-sig').splitlines() if line]
-plain.extend(['','MITTWOCH   /   VERSION 1.9.0'])
+plain.extend(['','MITTWOCH   /   VERSION 2.0.0'])
 for i,(title,keyname,tag,h1,s1,h2,s2,tip) in enumerate(days):
- page('Mittwoch   /   1.9.0',title,tag)
+ page('Mittwoch   /   2.0.0',title,tag)
  shot(keyname,y=111)
  row(1,367,h1,s1,4)
  row(2,458,h2,s2,4)
@@ -1400,7 +1401,7 @@ edition=json.loads((root/'Handbuch/Neu190.json').read_text('utf8'))
 assert len(edition)==42
 for i,key in enumerate(['create190','join190','voice110','action190','closed190','lang190']):
  title,tag,h1,s1,h2,s2,tip=edition[i*7:i*7+7]
- page('1.9.0',title,tag)
+ page('2.0.0',title,tag)
  if i==4:
   shot('safe190',27,108,426,120,(0,0,1280,361))
   shot('closed190',27,234,426,100,(0,0,1280,300))
@@ -1415,11 +1416,30 @@ for i,key in enumerate(['create190','join190','voice110','action190','closed190'
  note(tip,549,78)
  plain.extend(['',str(n),title,tag,h1,s1,h2,s2,tip])
 assert n==704,n
+for i,(title,tag,key,controls,tip) in enumerate(json.loads((root/'Handbuch/Neu200.json').read_text('utf8'))):
+ page('2.0.0',title,tag)
+ shot(key,y=105)
+ for j in range(6):
+  xx=26+72*j
+  box(xx,349,69,16,Y if i==j else K)
+  txt(str(705+j),xx+34,351,10,'B',K if i==j else P,62,'c')
+  link(705+j,xx,349,69,16)
+ plain.extend(['',str(n),title,tag])
+ for m,(keycap,label) in enumerate(controls):
+  xx=26+216*(m%2);yy=381+40*(m//2)
+  box(xx,yy,207,33,K)
+  box(xx,yy,66,33,Y)
+  txt(keycap,xx+33,yy+11,11,'B',K,60,'c')
+  txt(label,xx+137,yy+10,12,'B',P,130,'c')
+  plain.extend([keycap,label])
+ note(tip,549,78)
+ plain.append(tip)
+assert n==710,n
 
 prefix=(root/'Handbuch/Einstieg.txt').read_text('utf8').split('\nPRAXISHANDBUCH UND REGISTER\n',1)[0].rstrip()
 prefix='\n\n'.join(('LAN   /   EPOST14    •    KRVN   >   699\n' if p.startswith('Alle verwenden Version') else '')+local(p) for p in prefix.split('\n\n'))
 plain=[local(v) for v in plain]
-prefix='E-POST CHAOS   /   1.9.0\n699   '+local(edition[0])+'   /   702   '+local(edition[21])+'   /   703   '+local(edition[28])+'   /   704   '+local(edition[35])+'\n\n'+prefix
+prefix='E-POST CHAOS   /   2.0.0\n705   '+local('KI-Marathon')+'   /   710   '+local('Firmenrundgang')+'\n699   '+local(edition[0])+'   /   702   '+local(edition[21])+'   /   703   '+local(edition[28])+'   /   704   '+local(edition[35])+'\n\n'+prefix
 if args.extract:
  (root/'Handbuch/segmente.json').write_text(json.dumps(list(local.used),ensure_ascii=False,indent=1)+'\n','utf8')
  print(len(local.used),'unique segments')

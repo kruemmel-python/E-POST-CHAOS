@@ -1534,6 +1534,7 @@ e04295be2f3c7581: 1   Fon Fonu\s\s\s
 c88a806c59e850d9: 1   Ekonomik ekonomik     2   Normal Normal     3   Bütün Bütün
 bc52ea88581a1e9d: 1 / 1    •    Tasarı için Tasarlanmış
 54e5aae4ab5d8c4a: 1 / 1    •    Mevcut kullanılabilir kullanılabilir
+600843fccbe28f93: 1 / 2
 bee3029cc1a5fbb6: 1 / 2   Prediction     •     Enter   Canlı canlı     •     F6   Sürekli oyun     •     Tab   Masa 1     •     H   Yüksek ışıklar
 03081ea74ab5b0d3: 1 Şef Tanıma Edildi
 0aa279a77ba62d30: 1 YAŞAM
@@ -1681,7 +1682,7 @@ d0e8f80f9fd1a67d: 11   /   DAMGA KARTI
 7e9c36c3a5c0257e: 11 / 12    •    G ve D    /    L ve sağ    /    Y ve sağ
 4f31bdb34891a995: 11 Dövüşçüler
 1406b6e4486fdb58: 12   /   VER 1.8.0
-1bc959e44c93efdf: 12   /   VER 1.9.0
+6aca35c858ec5059: 12   /   VER 2.0.0
 15c31b8a434d1e9c: 12   /   MERKEZ
 94eba1e982bfc4fe: 12   Görünmez El   •   29   Hücre A1   •   36   Bilinmeyen istisna
 36fe6199799fab0a: 12 / 12    •    Klaus Torsten'e karşı    /    Bir yaşam rakam başına
@@ -1823,6 +1824,7 @@ d27cb981087963df: 2Anahtarlı kısmı ile hareket edin WASDS ve E değişim geni
 f11fbc45c8fc4926: 2Select with Select with Tab Ve sonra hedefteki diğer karakterleri göreceksiniz.\nP mark player, Z seyirci.
 7cb8da5a0e449813: 2.X yazıyor MeinStudio.epmod Profilinizin Mods klasöründe, kendi varyantlarınızı farklı bir isim altında kopyalayın.
 938652756c89a4b1: 2eksiler ve artılarla sayılar değiştirin.\nEylem dışarı. F1 Yardımı açın.
+92b708c402c6c8a5: 2.0.0
 6d2e31c824a8ca04: 2.500 Başarımlar
 44ad868f0c9c8d16: 2.500 Hesap limitine kadar €
 1c85477322a06621: 20   /   [FONT OF THE NEW MODIES OF THE OYUNLAR OF THE OYUN
@@ -2483,6 +2485,7 @@ ddd84263fe94dfd8: 675   Arama ve vuruş
 bc2cb3e0e8d358e7: 677   Şehir ve Kamera
 71d44f94a5f7197a: 678   Bir bina girin
 23eb524db6d00078: 679   Arkadaşlar ve rakipler
+07f58407b4b7bb03: 68
 dc0b01129baeac49: 680   Kariyeriniz
 ad7b50333578c5fd: 681   İş işten sonra çalıştıktan sonra
 eeb3eb48038e8975: 682   E-POST LIVE
@@ -2504,7 +2507,9 @@ c353bd6227eb11b5: 695   Üç savaş stili
 9e6ec69f5b6fa830: 698   Geliştirici Monitor
 ce09243051dbbfa7: 7    Tribune 1 Locking
 21246f47fd5be493: 7   yedinci imza
+d882823929f34209: 7 / 8 / 9
 a289c33fdc4d985e: 73 Puan  /  Kurundaki her yarı ikinci bir nokta var bir nokta
+07f20307b4b4a9f9: 75
 bbd55cdf00742f2c: 750 Pencereleri ölçmek   •   RAM, oyunun çalışma setini gösterir.
 1b5eda9a9c0619b6: 750 MS örnekleme   •   RAM, oyun çalışmasını gösterir.
 906682752125c2eb: 8    Tribune 2 Locking
@@ -2556,6 +2561,7 @@ b8194f2782e5f6f8: Bir ekstra veya dışarı çıkar.
 32c5145481da32e6: A veya Click
 946d251bc6cf1fa7: Bir başlangıç. Bilgi Xbox anahtar pozisyonlarına atıfta bulunur.
 b5a6da9696398f7d: A ve D
+da32041a86cc08b5: SAAT 18.00’DEN ITIBAREN ÇALIŞANLAR ANTRENMANI KENDILERI SEÇER.
 d5320df2fe869423: DEPARTURE!
 0faf656824bc1aff: DUTIES
 8d457e344aa5b4bb: DUTIES  →
@@ -2568,6 +2574,7 @@ d5320df2fe869423: DEPARTURE!
 c12418c9e7a0a33b: FLOW
 84224f70c9787d0f: SUMMARY
 5007467d6348e8ae: CLOSURE TEST
+e0f59a4a3b4fa7d1: TAM KAOS
 25f12d989d67c47e: REPLACEMENT
 bac7b86b9125d6d6: BÜYÜ
 44bed5b14585b822: DISTRIBUTION
@@ -2736,6 +2743,7 @@ e5a9dd4c07bb23c1: ÇIRAK    /    Standart ekipman
 09084407b5a0b74a: Absence
 f9c30319a017a91e: Absence\s
 bd16e041270faea6: 06:00 itibarıyla arama ekranı açılış saatini gösterir. Artık para alamazsın. Ertesi gece tekrar gel.
+0ab35496162485f5: Saat 18.00’den itibaren çalışanlar antrenmanı kendileri seçer.
 5b1a303ef1246d9c: Absence 20
 5b1d363ef126ada5: Absence 30
 dfc5fe185c3bd26c: Absence 4 Güven Güven
@@ -2786,6 +2794,7 @@ a5ddf021871f1090: Ofisten uzak durun
 f2e0ea889ee9abcd: Kamptan uzak durun
 9c40fe098f25c429: Takipçiyi kontrol edin
 32f5524cb9ebc421: Bilinmeyen konsignor
+c8221eacbe093551: Tam kaos
 83c23f0f9495e635: Nehirde Kredi
 3762b0d954bea403: Rain'de Kredi
 0c5a7a662451c384: Closure
@@ -3035,7 +3044,7 @@ f016fcf95930996f: Herkes alır
 9a29f0ffecd06755: Herkes alır 25 %% stresi
 eac8afefa7156cbf: Herkesin bir versiyonuna ihtiyacı var
 18a859f396b6dd78: Herkesin bir versiyonuna ihtiyacı var 1.8.0Place vazot koltukları P2 "Off" veya "Bilgisayar" üzerine geçiş planında.
-b63db007ee1b4b93: Herkesin bir versiyonuna ihtiyacı var 1.9.0Place vazot koltukları P2 "Off" veya "Bilgisayar" üzerine geçiş planında.
+8e338c3a22a36a45: Herkesin bir versiyonuna ihtiyacı var 2.0.0Place vazot koltukları P2 "Off" veya "Bilgisayar" üzerine geçiş planında.
 440e8e278afaa2bb: Tüm üç ortak, maksimum iki arşiv
 eef2b97ea050fbcb: Tüm üç ortak, en az üç arşiv
 4de6dea99d7889ea: Tüm alınan herkes alındı
@@ -3063,7 +3072,7 @@ feaac942ed558988: Herkes doppelgängers ile tanışır ve gelecekte her değişi
 984a830e18aa3991: Tüm gizli takvim çarşafları aynı milde asılıdır.
 51d54f4fd5bd8ddb: Tüm kullanım versiyonu
 dfd2dc6cf0d07b59: Tüm kullanım versiyonu 1.8.0Ev sahibinin erişilebilir bir IPv4 adresi gerekiyor\nve TCP port 47931Bağlantı doğrudan TLS ile bağlantılıdır 1.3 Korumalı kullanım\nGüvenilir bir yerel ağ veya internet üzerinden oyunlar için\nMerkezi bir sunucu yok, hesap yok\nVe otomatik bir yönlendirici salıverme değil ve kod bu oda için.
-66ef6987a6247724: Tüm kullanım versiyonu 1.9.0Ev sahibinin erişilebilir bir IPv4 adresi gerekiyor\nve TCP port 47931Bağlantı doğrudan TLS ile bağlantılıdır 1.3 Korumalı kullanım\nGüvenilir bir yerel ağ veya internet üzerinden oyunlar için\nMerkezi bir sunucu yok, hesap yok\nVe otomatik bir yönlendirici salıverme değil ve kod bu oda için.
+94b038dce9ffc2b6: Tüm kullanım versiyonu 2.0.0Ev sahibinin erişilebilir bir IPv4 adresi gerekiyor\nve TCP port 47931Bağlantı doğrudan TLS ile bağlantılıdır 1.3 Korumalı kullanım\nGüvenilir bir yerel ağ veya internet üzerinden oyunlar için\nMerkezi bir sunucu yok, hesap yok\nVe otomatik bir yönlendirici salıverme değil ve kod bu oda için.
 7c2aa4ad7bf4ef67: Tüm dört kart toplamak
 412eff98158bc12d: Her dört saniyede amaç değişir.
 e7b064109dec6f53: Tüm dört rezervuar gözlemliyor ve bütçeler gece yarısına kadar geçerlidir.
@@ -3404,6 +3413,8 @@ a9726d42a2f4c130: Seriden
 0040b0b5d1795a88: Dahili Dahili\s
 328ff8cfdd224688: Dahili Dahili\s\s\s
 c5e1838722a4f5ed: Dahili Dahili 3 €
+3c08f84a500a44a9: Eğitim merkezi
+eaef155cdcf25e99: Dayanıklılık
 669e74cb0306e07d: Çıkış Çıkış Çıkış
 5b7addf0d6913ee6: Klima sistemi başarısızlık
 d8223d8d61984541: Excursion iptal edildi!
@@ -3549,6 +3560,7 @@ bd3e3dd4f53253aa: VARDİYAYA HAZIR MISIN?
 9583b310cb879ec1: BERND BETRIEBSBLIND
 e581a3c5f9f0089f: COMPLAINT
 85ba19bb6f47725a: BEST SERIES
+a63322f1bd3a6968: İKINCI KEZ ONAYLAMADAN ÖNCE BÜTÇEYI KONTROL ET.
 f9ce5ac6e5ebbfb2: İŞYERİ HEKİMİ
 d01c3f9668901f4f: İŞYERİ HEKİMİ    /    Standart ekipman
 8564ea2b1e23cb64: OPERATIONAL HAVA
@@ -3937,6 +3949,7 @@ c06f53f9112c0db5: En İyi Arkadaşlar
 0c7221c004b20be9: Rejim, patronun reaksiyonunu ve gücünü belirler.
 fbb338ae9deaeaab: En İyi Zaman
 df0330f65fb0f959: En İyi Zaman\s\s\s
+3d7e14c1efaff328: İkinci kez onaylamadan önce bütçeyi kontrol et.
 c06455822e6fcaf3: Seçeneği iki kez onaylayın. Tüm dosyalarla ihracat klasörü güvenli bir yere dahil edildi.
 ea5f0aad3070dc3d: Onayla Onaylandı
 68b2b20b58b8f387: Kişiyi onaylayın, rakibi torsten ve arena
@@ -3978,13 +3991,16 @@ e38c78ed88944ee4: Operasyonel gezi
 0c688798da814d2a: Operasyonel kimlik • 4
 0c688898da814edd: Operasyonel kimlik • 5
 508d60f9696416c9: Operasyonel fikstür
+d3dacfd1ab61f127: Şirket kreşi
 eacf206af759ce57: Şirket olimpiyatları
 1daea677bdd82df4: Operasyonel test
 43fcdb3d6b6a8df6: Çalışan kurulu
 83064810bb750d56: Çalışan kurulu\s\s\s\s
+26bb647074c99751: Premium işçi kurulu – Direniş de örgütlenmeli.
 bee5d9a4d2a5797f: Çalışan kurulu gizli görevde
 cb9b229e7d55e5fd: Works Council Undercover. İlişkili kurallar sayfada bulunabilir
 450aab49f36e6940: Çalışma Konseyi dahil olmak üzere
+d097ea0bdd86bbed: İşçi konseyi için işçi konseyi
 260b74b574b1ef60: Çalışan kurulu yönetime karşı
 7d644be79ec5a5ac: Works Council geri dönüyor
 34055214701062c5: Çarşamba günü Çarşamba günü başlıyor.
@@ -4463,6 +4479,7 @@ b56360b624bec680: Yağmurda Bular
 fdcbc151aea810e4: Otobüslerin onarımı\s\s\s
 5eb18364bb768ee6: Bushof
 5e310c2a8a749dd8: Bus istasyonu.
+dc23258880e1f4e6: Otobüs hattı
 af495fb9f803b4f7: Kariyerin ilk altında Satın Al
 eeeea7adc131a244: Bytes
 f0a204ca8932a4d6: Bytes without without
@@ -4544,6 +4561,7 @@ f062590dd48d4faf: Office Chair-Battle-Royale.
 19e1125cfd948560: Tesis sandalyeleri küçülen çember
 dbde32e2b7c8ee44: Office mil
 113f1f484b5e9202: Office fıkraları
+af63fe4c86022652: C
 7e31f852745c09e9: C   Bölüme girin    /    F6   Yapay zekâ maçı    /    X   Alternatif alternatif    /    F9   Kontrol merkezi
 745625af1b27845c: C   Davetli bir daveti kopyalayın    /    K   Relay davet    /    →   Değişen adres
 7c50909ecfc1c479: C   Klasik teknikler
@@ -4612,6 +4630,7 @@ cd242ec3c10673dd: COPY & PASTE
 34359464159f03ff: CPU toplam güç paylaşımı
 1dc2d0ba9ee3be86: CPU duel
 0b423919aa0d4e1f: CS CS
+04641d86b4691490: CSV + JSON
 fa41953b648559e6: İhracat
 0c656b5c3188474c: CSV, profilde kaydedilen
 1753663ba9d2459f: CTRL + Z
@@ -4819,6 +4838,7 @@ ab8b4cbbb1fa71fa: Şimdiki akım
 5971911da214f1cf: Şimdiki test kopya
 1c812b34d6ce825a: Currywurst felaket
 88f6f683146f9e11: Körili sosis yağmuru
+af63f94c86021dd3: D
 994b85c8058fdd7d: D   Auto kamera
 d048ab8182b934f4: D   Şirket şehri
 2dd25e7039d02d34: D   Company Town
@@ -4906,6 +4926,7 @@ c583778ac697a280: DETLEF DATENSCHUTZ
 6a210b9d8deb57c7: DEVELOPER MONITOR
 08fe3707b5984cae: DI
 1741fbbf9003b689: EN İYİ LIST
+295b614b2aefb463: ÇUBUK BOŞALDIĞINDA VEYA ODA DEĞIŞTIĞINDE HAREKET BITER.
 f200ebf907752882: ÂYET-I İMRAN HAKKI IÇIN
 ae5ae0f6079cec30: İLK TUR
 7aef121bce350c0b: ÖNCEKI İÇERIK
@@ -5068,6 +5089,7 @@ e637d6cfabd6f92d: kablo seni geri çekiyor
 3dfce0e52c23aa84: Depoyu kapat
 74a069a5cabedce0: Işıklar hala ışıltılı
 352e54d28ef6ef0e: Manyetik alan merkeze doğru çekilir, ancak kenarda buna karşı tutar ve son şerit enerji yükselirken düzenli olarak yükselir.
+59d742823a45a650: Bitmeyen toplantı
 615c087b0309ee4c: megaphone rakiplerini uzaklaştırır. Her iki yönde kağıt yangınlarının yığınını.
 e59bc189f1cb2b86: Menü iki puanla ahlakileşiyor.
 332551608ae5ac6d: Menü iki puanla ahlakileşiyor. 42 Kahveler aktiftir\nIşık hızı.
@@ -5119,6 +5141,7 @@ eb2ab4e63c26d193: Güncellemeyi Süreklileştirmek
 60a9ef36de509a72: Güncelleme üç gün boyunca yukarı çıktı
 e32f75969050ad56: Güncelleme üç gün boyunca yukarı çıktı 99 fare zaten emekli oldu.
 23db4be6eb26e3a0: Ayrı uygulama
+baba7b4b658e8843: Wi-Fi tatilde
 92dab00c1a04e926: Su yükselir
 1ea279079cab6bf1: Araç görünümü değiştirir. Bir sonraki alanda gerçek özel teknolojiyi ayarlarsınız.
 6246102d25bb733a: Windows profili yerel yerlerin dosyasını paylaşıyor ve misafirler dosyaları özel kalıyor.
@@ -5402,6 +5425,7 @@ f876d6210c8c5fec: yazıcı erken değişimi yiyor.
 bb7df7c0bebdc051: yazıcı henüz henüz sahip değil
 cef4565e1084fb9f: yazıcı henüz henüz sahip değil 100 Clicks.
 d304786602ca84d8: Ana menünün sağdaki yazıcı tıklamalara cevap verir. Turda bir güncelleme başka bir yere açılır.
+78658c3d47585992: Yazıcı patron oluyor
 6acd2780ab6a4862: Geliştirici hakları yazıyor.
 3aff70fdabe16578: Geliştirici bitti.
 e3a614181ce532ec: İhracat puanlar ve AI eğitimi içerir. Güvenli replay dosyaları, düğmeler, cihaz seçenekleri ve modlar ayrı ayrı.
@@ -5468,6 +5492,7 @@ a19f05ded369bcb4: Merkezi web molaları kırıyor
 d9d440aef11d4fab: Çarşamba Çarşamba
 977d50476b7b2e49: Pazartesi başlar
 21f273db8837296b: Pazartesi Korku
+f89a5ba2864d0d8e: Pazartesi iptal edildi
 603e320985b9e5e2: Pazartesi virüsü dokunuşla yayılıyor. uzak durun!
 78a94f17c5530a06: mop sizi bir açıdan taşır, bir sonraki platformda rakipleri yakalamak.
 ae693d05e8b3b57a: Yarın burada!
@@ -5484,6 +5509,7 @@ f3cdcca04d2196ea: Personel dosyalarının titanı uyarı gönderir ve zamanında
 68349e4ddfc313e4: Trene Excel keşfeder.
 2a80b7d70f52e9b0: Intern Excel keşfeder. Hats off
 28cef3367a0ca397: Intern Excel. Sparidee
+7d6fa1eef4d2014c: Stajyer genel müdür oldu
 50644c87ab945f69: İncelemer gelir. Ona dört bonus verin, bir tane daha gerekli. Bu onu karıştırır.
 532b5fab3a707d4d: Puck hızla. Yakın kapı için kısa bir yol kullanın.
 896576d4b18aeae7: Puck hızla. Yakın hedefe kısa bir mesafe kullanın. puck'tan bir saldırı bir atış tetiklemez.
@@ -5730,6 +5756,7 @@ ddf79eea9274ceb0: İşgücü Savaşları
 1f92d7994f70e120: Personel devralır. PLUS 300 Şimdiden gelen mola nakit kayıtlarını yönetin.
 6558a663645953c6: Rita ücretli temizlik gününü tanıtıyor.
 c290924c4ee17dce: Belge yolda.
+a9af2ac44ad894c3: Çubuk boşaldığında veya oda değiştiğinde hareket biter.
 0d91d1919ba470d8: Bean'ı alın ve toplam
 166ae9387c787eba: Bean'ı alın ve toplam 60 Bir hit onu saldırgana transfer edebilir.
 b5c794763d651d7a: Topraklar donduruyor
@@ -6046,6 +6073,7 @@ f0963af7ad930e94: Saat bir söz söylemek istiyor.
 9f3c1637abe6a1a0: Arama, odalarda bir şifre ile atlar. Elle giriş yaptığınızda, hepsini karşılaştırın. 64 Parmak izi ayrı ayrı ev sahibi ile imzalayın.
 9848a5cf99f82934: Masanın kendisini yiyor. Ralf yeni bir giriş noktası gerekiyor.
 9455d8d25df1556c: Anahtarlar
+c803ecd87cfc0fa8: Güvercinler yönetimi devralıyor
 1b0e8c404d49ccf8: Takım toplantısı tırmanıyor.
 d006bee985bd9582: Test kopyası çevrimdışı kalır, bu da deney yaparken çalışan şirketi korur.
 687b2e495e7b2130: Test kopyası çevrimdışı kalır. adres veya konuşma içeriği yoktur.
@@ -6300,6 +6328,7 @@ f64f000efeb580d8: Anlaşmazlıklar
 6818217d83a09dfa: Distress
 8b12dae8aa30b45e: Disiplinler
 9af6eb56b257acde: Disiplinler   •
+c39c16d65329b0cd: Temettü
 3b3ea038c5d3bb06: Bölüm Bölüm Bölüm
 7f25667826c70192: Bölüm Bölüm Bölüm\s
 0379fc73608ab971: Done
@@ -6427,6 +6456,7 @@ bcc0001557dfc22f: Bask yaprak
 33cea9406947940f: Yazıcılar
 2781bcde46bbb4fe: Yazıcılar   /
 88c23edb28cb78ca: Yazıcılar   /\s\s\s
+08f3579402a318d7: Yazıcı kiralama – Her vardiyada bir kâğıt sıkışması garantili.
 cc0fc6fd7c74d99c: O, terk taleplerini yağ kağıdı olarak tanıdı.
 b7df03e517025a86: Grey yazıcı
 fce50978db8d6b18: Yazıcı laboratuvarda açıldı!
@@ -6698,7 +6728,7 @@ fda1a9745b47fac5: E-POST CHAOS
 87bbfa20633206ee: E-POST CHAOS    /\s\s\s\s
 f24fbbb4d3b028ea: E-POST CHAOS / Oyun Server
 fdcc2d0b9bab6593: E-POST CHAOS   /   1.8.0
-f5300a0b96ce86cc: E-POST CHAOS   /   1.9.0
+2702d5dcc734f4ae: E-POST CHAOS   /   2.0.0
 579e8eecc1c7bf9b: E-POST CHAOS   /   Paydos mu, kavga mı?
 c8fd2ac87e5d1d34: E-POST CHAOS / Server yönetimi
 786dfe9ae085d59b: E-POST CHAOS / Yönetim Kurulu
@@ -6706,9 +6736,9 @@ c8fd2ac87e5d1d34: E-POST CHAOS / Server yönetimi
 e9d766295d255a45: E-POST CHAOS TV
 8794ff5d8e34d9ae: E-POST CHAOS TV TV TV  /  Bir toplantıya katılmak
 a6d41f96283b03d2: E-POST CHAOS | Oyun kılavuzu 1.8.0
-af6fc2962d170919: E-POST CHAOS | OYUN KILAVUZU 1.9.0
+f5a104af21d79527: E-POST CHAOS | OYUN KILAVUZU 2.0.0
 b0f1b42692967390: E-POST CHAOS - Daha sonra iş veya escalation!\nWindows x64 · Version 1.8.0
-b9f9f72697cea797: E-POST CHAOS - Daha sonra iş veya escalation!\nWindows x64 · Version 1.9.0
+ba9d68420e3d8801: E-POST CHAOS - Daha sonra iş veya escalation!\nWindows x64 · Version 2.0.0
 8282438dca9125f9: E-POST LIVE
 4bf3b97219e7ba3a: E-POST League
 dc44857ce4af9c88: E-POST HABERLER
@@ -6717,6 +6747,7 @@ dc44857ce4af9c88: E-POST HABERLER
 f0f19cda627cd891: E-POST TV
 eba3b16d29566321: E-POST TV     •
 c3b4e074a1a15b23: E-POST TV     •\s\s\s\s\s
+fb0b94463bc7959b: E-POST TV   /   M
 b78241694dd04652: E-POST • Yönetim Kurulu
 ed00ba224f9db703: E-transporters
 ace93beaec65d2be: E-transporter · Araba hizmeti
@@ -6754,6 +6785,7 @@ db1a72b50d8b6df2: İKİ KİŞİYE TEK KLAVYE
 2acc6b207d285189: BIR ODA BULMAK
 756208e85b46fcd2: GÖRÜŞÜN
 77a525a05dd11752: UYARI
+bc0bc1d9fd8a35e0: DAVET
 c23f7a7a7103cc8a: GERTER
 8f009049dd017c0a: AYARLAR
 629edbf7e9f6f87a: AYARLAR   /   O
@@ -7191,6 +7223,7 @@ b2147661dd33853c: Bunu yapmak için birimler. tam bar için özel hazır.
 731908551b76addc: Birimler. Express destinasyon
 1688f6d4325c66c0: Bazı keşifler günün zamanında, kariyerinizde diğerleri bağlıdır.
 0999daeb388a3726: Cuma günü Anlaşma
+b52652bd6d1ca0e0: Davet
 1208805359d785b9: Daveti yapıştır
 794e478627b04bb5: Daveti kopyala
 dee9733b28b2d216: Davet kopyaları
@@ -7205,6 +7238,7 @@ ee9ce7b14e42e2d1: Bir kez bir satırda
 29ad69844f96e16d: Lütfen bir kez geri dön.
 94115e316639559c: Kıpırdamayın. İçinizden bile.
 26b0183027badf94: Derin bir çıkış kartı basın.
+34b66554bff613ea: Gelir
 c63ff39cb1627698: Ayarla kurulum
 beaa2b00b1ac5ca7: Tesis maliyetleri maliyet maliyetleri
 f80c4af770cf652d: Tesis maliyetleri maliyet maliyetleri 100 Euro Euro
@@ -7373,6 +7407,7 @@ f1118762b0f75a88: Enter İlk oyundan önce değişim
 0f152e0b0c5be9fd: Enter Otomatik ve manuel odak arasında geçiş yapın ve sol ve sağ tarafta çiftleşmeyi seçin. Esc Eksik maç gününü reddediyor.
 9006f285a7ef6b99: Enter Ve sonra, bir toplantı gösterin. F6 Uzay barı otomatik moda kilitler ve bağlıysa, on saniye ekstra vardır.
 825b1030de8efb3c: Enter Depolama için
+341c5397bf057663: Enter × 2
 e2d86cd13c0f9c1b: Enter Kişiye veya arenaya modundaki seçim ve değişiklikler üzerine gidin. F6 Bilgisayarlarla başlayın.
 bbe9d06c5f2fe134: Çizim
 0a9d5dfc31846633: Çizim    Yok
@@ -7912,6 +7947,7 @@ e46b02ae7fe0cabd: F6 Basit, on kez, altmış kez ve şirketin saatinin hızını
 48c1654eb29e7cbc: F6 Bilgisayara sekiz rakam bırakın. Esc Ve sonra oyuna geri döndün. sekiz aktif insan için, oyunu net kullanın.
 09051107b59e2aca: F7
 845267dbe8eff6d6: F7    /    SPIELINFOG
+aceba8c46e089342: F7    TV  /  YZ maratonu
 42fa9624c84a333a: F7   /   Geliştirici of Developer E-POST CHAOS KR derr IDE.
 e4a03205e9d977ae: F7   BILGI
 6faa785d1ff646f2: F7   INFO AND IN   /   F8   KILAVUZ
@@ -7965,6 +8001,7 @@ e8201eff18fcd1a8: PAYDOS MU, KAVGA MI?
 91c18f87658d4b22: ÜCRETSİZ.EXE
 e40a05728553f26f: FEIERABEND.EXE başladı.
 4cb9ee8986e97498: CLEARING PANEL
+27bb0c9161feb2f6: İŞ ÇIKIŞI
 dd7c85197dcf15d3: FEATURE PRESENT!
 3163f899c7a4c3a1: FIRE-CAUSE
 35a1c0dbbb3f5395: CAUSE LISTENTOR
@@ -8013,6 +8050,7 @@ d9fc010fa01c9317: FIRM FUNCTION   /\s\s\s
 eb618abf94f5ad54: FRM FOOTBALL
 e22971122a50143e: FRM MUSE
 4102704a94b527c9: ŞIRKET KUPASI
+52c8713c2a2282f6: ŞIRKET TURU
 a0138448a5cd4238: FIRMENSTADT'NIN
 8ebae2f33415d99d: FIRMENT RIBOURES
 2acf9b12e09d2848: ŞIRKET ÇILGINLIĞI
@@ -8057,6 +8095,7 @@ ffc16a9fd99ba037: FRESH WITZERLAND!
 42705198bd333851: FRESH!
 6d625c1898bcffb4: DEADLESSED!
 4c5bc4b37b973a61: DETERMINATION!
+5f318a02dde92f20: HAYAL KIRIKLIĞI
 f2dfbe42fb7f6af5: EARLY
 e8c99f03efa4257b: EARLY    /    REPLACEMENT
 a7e70d1d1815bf8d: EARLIER · STAGE
@@ -8206,6 +8245,7 @@ b7eb32e195a3bb5d: Son kalan paydos eder
 61ae5443b92b53db: Daha sonra kraliyetler. Sayfadaki ilgili kuralları bulabilirsiniz
 7327137d507d07f8: After-hoursExpress
 612aa0284dc59b38: Barınmak bile
+e21483e8a549c576: İş çıkışı
 8caf2eeff0a758a0: Paydos deparı
 f9dc9f00005bb4c1: Daha sonra iş depolamaları
 00def37c09839755: Kapılar bile
@@ -8237,6 +8277,7 @@ dfbfcf04dc73d63d: Uzaktan gözetim
 0be6005d9878f5d2: Uzaktan şikayet
 60837a512b5da10c: Uzun mesafe koşuları
 b6d3c86460a40b2b: Televizyon Televizyon
+603631cdc40f6e41: TV kanalı
 b586187e47fc584a: Televizyon Tower
 6f34029451ca31ec: Televizyon Kulesi.
 d8e06824a41ccc0c: Uzak diversiyon
@@ -8580,6 +8621,7 @@ c818e0a487273a49: Şirket kupası
 7d082ee7caa30a16: Şirket turu
 3a19c5514a990cfa: Şirket turu. ID fotoğrafınız koridordaki karakteri belirler.
 699a0804827b3128: Genel Merkez Genel Merkezi
+d23df962b6c0988a: Şirket stadyumu
 aac06c500fc88cf8: Company Town
 ff84cb064001efa9: Şirket, şirkette durumu saatler.
 f661cd004a85865d: Company gallery
@@ -8763,6 +8805,7 @@ e5cfd30145617c7a: Tesih
 19afd066612499aa: Saç stili
 0b012170434b3eeb: Saç stili, sakal, gözlük ve aksesuarlar.
 7b53a7b6aefcfd41: Frost laboratuvarı
+a7f096e1f4b85d60: Hayal kırıklığı
 fef32117d9b55d3b: Erken üşürsücüler
 5b4eb81315ecd613: Erken kuş
 94ab4696056d1801: Erken hizmet
@@ -10069,6 +10112,7 @@ e8b463faa186df72: I   Kendi müzik kendi müzik    /   Z   Coincidence
 13487fe470a2c5c7: I   Bina haritasının kapatılması     •     Enter   Zemindeki Eylem
 d0c1ae7dbbfa6e86: I   Orta depolamada yeni kod    /    K   Özel kod kullanın    /    Sadece güvenilir sunucularda
 e89d4be695775b36: I   Paydos operasyonu
+05da9babe41e26c8: I / C
 6488fb61c4fc63fb: Bir sonraki nesneyi etkinleştiriyorum, R yeniden başlar.
 dc5507be6a84ec9d: Projeyi yeniden yükliyorum. Bir değişikliği kontrol et
 02c0f8f5ae26e5a2: Projeyi yeniden yükliyorum. Bir değişikliği kontrol et F6Şirket ve mod yönetimi altında başka projeler açıyorsunuz.
@@ -10107,6 +10151,7 @@ e8e504521af8322e: INVENTION
 503cce4b3ea4c1f8: DEATH'NIN TAHRIF EDILMESI!
 e390dfceb8072c8c: INSANITY INSANITY
 cd860dcbf6d51183: INVESTMENTS
+6b98a90b81a6f412: YATIRIMLAR
 09241907b5b8e8f1: IO
 b8675304bfc19082: Share IP as a yedek host
 693c1205771d9043: IP
@@ -10364,6 +10409,7 @@ beef7ca29c19c3d5: Insolvency
 60aad149b0a70ced: Kurulumların Yeri
 0aa14478a8173ea4: Oyun klasöründe FFmpeg ve açık PowerShell yükleyin. kendi WAV, OGG veya MP3 dosyalarını kullanın.
 7ea6d22064bb4c02: Yetersiz fonlarda
+f6e320fec348219b: Yurt dışı şubesi
 dda35fb6d0af882d: Yurtiçi posta
 bb87ef7609dc9bfb: Çevrimiçi oda oluştur
 25eaa8c98bbc9e31: Interrupted
@@ -10586,6 +10632,8 @@ c49ca17aef6455c2: AI ve hafıza
 d4bf107c91f663e5: AI bozulmuştu. Dosya kalır.
 57f6e315445e4286: AI data world
 bc5cb79097aafaf6: AI duel
+536ce5cff49af40e: YZ MARATONU
+ec4bbd8fe074a4ee: YZ maratonu
 94d06d8fb81e8ac4: AI PERSONELAL
 231be59a3ffb74cf: Yapay zekâ maçı
 ca3042ab76c572e5: AI Season
@@ -10617,6 +10665,7 @@ c987e6402fb63226: COLLEGEN GESCHAFFT!
 52fe46c031d959dc: COMBOBREAKERS
 df6c3594b453e8e7: COMBOBRECTORS!
 e965be76508afc45: AMAS-EVAKUATION!
+676094991375ce1a: TAM PROGRAM
 0200fdbab6770c54: ÂDEM!
 294088efc153ced6: CONFETTIKANONE XXL!
 dab287befe9af996: CONCURRENCY
@@ -10629,13 +10678,13 @@ ee0107796006471b: CONTOSPERPENS
 19a4a57a6a8be1c2: HOLDING
 35ccb873b966083f: HOLDING   /   611
 18b8b0e4dcac84ed: HOLDING 1.8.0
-10f66de4d8891386: HOLDING 1.9.0
+976790f4cac03f2c: HOLDING 2.0.0
 7e1e521df2bbacf3: CONCERN RUUSES
 1f14f9d7b52595f7: CENTRE CENTRE
 9b2bf3955f0601d1: CENTRE CENTRE   /   1.8.0
-91b65095597058ca: CENTRE CENTRE   /   1.9.0
+439dd29bbf4ca550: CENTRE CENTRE   /   2.0.0
 1bfbd077bdac46b3: CENTRE CENTRE 1.8.0\nŞirket yönetimi veya gözlemci modunda, B kurumsal merkezi açar.\nYeni alanlar yan yana. 611Docs/ Group160.md'da daha fazla.
-63758d1be654c67a: CENTRE CENTRE 1.9.0\nŞirket yönetimi veya gözlemci modunda, B kurumsal merkezi açar.\nYeni alanlar yan yana. 611Docs/ Group160.md'da daha fazla.
+7bfd799f8943191c: CENTRE CENTRE 2.0.0\nŞirket yönetimi veya gözlemci modunda, B kurumsal merkezi açar.\nYeni alanlar yan yana. 611Docs/ Group160.md'da daha fazla.
 76eb1df505464cf7: CONCERT ATI
 ae1befb61b029e7b: COPY
 fe0e52d845627a85: COPY    /    BLOK
@@ -10660,6 +10709,7 @@ ba53ea6a1170bf33: KR COPILER    /    ALLAH'A YEMIN EDERIM
 329b50b42aa796ad: KR COMPILER IDE
 00064743872df93f: KR COMPILER IDE    /    MOD INSPECTOR
 cb349f5e171e2d55: KR COMPILER IDE    /    GERÇEKTEN DE REBUILD
+be5d70f80028f322: KR CONTROL CENTER   /   F3
 ee780f201eb3ca21: KR Combat Laboratory
 f3d0bcad0678368d: KR Compiler
 75b0136949b9ae0d: KR Compiler IDE
@@ -10668,6 +10718,7 @@ f3d0bcad0678368d: KR Compiler
 1a9eefc06aefdd48: KR Developer Control Center
 33ed6629dbc10d40: KR IDE
 3c578e097db50e0f: KR IDE'ye Başlayın
+58759445aa9e2867: KR Kahve 9000 – Şimdi %%300 daha fazla kaos!
 f68d073bd326ea01: KR Yerelleştirme Stüdyosu
 b10b21c7a35aaf8e: KR MASTER
 e30fbb0155294634: KR MASTER ×
@@ -10690,6 +10741,7 @@ de666f8d7b899e82: GÜŞÜN
 99e61c575d56c954: KREUZ
 a452ec4396c5e666: KREUZ    /    BLOK
 e6f0f4ce372f6572: KREUZ · BLOCK
+3baafcdf3ec9ce3c: KRVN
 fcff748efbbde9ed: KRVN   /   699  >
 fd5c2bcfe2f94cfb: KRVN kullanılamıyor. Aracıyı ve sertifikayı kontrol et.
 447bc0a1fb28cc1f: MÜŞTERİ DESTEĞİ
@@ -10756,6 +10808,7 @@ ceefff0ae0d9618f: Kahve çatıdan
 924a5ea04d7def62: Kahve çalışma zamanı olarak sayılır.
 9200dfb362bd3745: Kahve ustası
 600d7a3c28bb65af: Kahve Etkisi
+044c684e757e39f4: Kahve enflasyonu
 771ed04166fcf5a7: Kahve karteli
 3392b2583c9951f8: Caffeine Catastrophe
 15fbaa7497449353: Kahve Colossus
@@ -10821,6 +10874,7 @@ d26d1e5418866705: Kampanya VII.
 cb13f3acbcb12396: Kampanya VII. • Bölüm 5, 10, 15 Ve daha da ileri 60
 0de242297fb542b0: Kampanyayı tekrar oynamak
 22d3af025b5276e5: Kampanya, Kampüs ve Kontrol Merkezi
+3673f574b912d4f9: Kampanyalar
 3b62e4885745863b: Tasarım ve paylaşım kampanyaları
 9869e6dfb54da7be: Dövüş
 246f1db39f3e5734: Yaşamla Mücadele Ederek
@@ -10959,6 +11013,7 @@ d87f74cc86e2abba: Bu değişimde ödül yok.
 335d11791032073e: Çarpıcı bir şekilde serbest bırakılmaz. Sadece üç basına vurmadan sonra.
 12d1432b3b3d5c76: Hiçbir toplantı depolanamadı
 8b952376da7be6f9: Hiçbir etkisi yok
+bb0c2b75b8b263cc: Kayıt yok
 34b898f88ac02e75: Hiçbir ekstra top toplandı
 e57ed390bfc5cb8d: Hata yok*
 6025b9afdd00cd13: teslimat yok
@@ -11125,6 +11180,7 @@ c1c161fabc190b13: Ekip kombosu
 18be281c645ac7ea: Derleme iptal edildi!
 8e2fffdd496bc966: Tamam tahliye
 4e2d6a4135ee948e: Tamam oyun planı
+aecc0cd6be23963a: Tam program
 0052ea0236545c6f: Tam hizmet güvenliğine sahip olmak
 02b79d18f1561d16: Boşluk
 edd5a250d10f5111: Anlaşma Anlaşması Anlaşma Anlaşması Anlaşma Anlaşması Anlaşma
@@ -11174,6 +11230,7 @@ e7d24bcc142f1913: Kurumsal kalıntıları
 dc0aaec19e530084: Konser Konser
 2e8e38cff74d67b7: Konser Salonu
 69122261388708fb: Konser Evi.
+432ca1ae34b28a72: Koordinasyon
 7f45fbde42555761: Head Head Head
 9712a85a5d9d074c: Baş veya akşam iş
 992a2eaab6ee9b7b: Kopya kopya
@@ -12103,6 +12160,7 @@ aa14fb4e44c4b02d: MEGA-KUVERT
 728ac6b8425a7c88: MEHMET MOTOR
 220a56b75d3fd453: ÇOK OYUNCULU
 560e4929d45f53f7: BENIM IÇIN
+e989af3f8c0517c7: PROGRAMIM
 df4a431ff6d24f0e: MASTERS
 c9289db7c12f5150: MEISTER + POKAL
 58e573989fe56e50: USTALIK OKULU
@@ -12121,11 +12179,11 @@ efe282e864101878: MILK
 96137445f9bf9484: İSPANIES
 118ee0b84b96a672: ÇARŞAMBA
 ca7d0fc028267290: ÇARŞAMBA   /   1.8.0
-d38552c02d5ea697: ÇARŞAMBA   /   1.9.0
+d428c3dba3cd8701: ÇARŞAMBA   /   2.0.0
 4ddb064c10ce4672: ÇARŞAMBA   /   676  >
 565fc5fab9cd6e11: ÇARŞAMBA   /   YENİ IN NEW IN IN IN NEW IN IN IN NEW IN IN NEW IN IN IN NEW IN IN IN IN 1.8.0
 0e8c984c7b314cf0: ÇARŞAMBA   /   SÜRÜM 1.8.0
-17955b4c806a5a77: ÇARŞAMBA   /   SÜRÜM 1.9.0
+c624c83a67fac361: ÇARŞAMBA   /   SÜRÜM 2.0.0
 09167907b5ad4eb5: MO MO MO
 a28fda53612a36e4: MOBIL ÇALIŞMAS
 4e3b7f7c466c335a: MOD INSPECTOR
@@ -12243,6 +12301,7 @@ b07910426cf8820a: Masadaki büyüklik ikinci bir noktaya getiriyor. 50.
 861944b5d1dadd22: Çok modlar: Giriş, Express Check, Kariyer, Kalıcı Shift
 9ba057d16d9c7e86: Ofisim
 8c691db7f055d7e0: Ofisim. ID fotoğrafınız masanızda.
+91bee4d3cae714c7: Programım
 d053f20ed74c03c6: Dijital özm enfekte. mols'a bakın ve beni farelerimi terk edin!
 9763f98e3a0b8ab7: MeinStudio.epmod
 6ba336994e732970: BenimStudio.epmod depolandı
@@ -12547,6 +12606,7 @@ ba08883a2e4fa346: Ayların Çalışanları   /\s\s\s
 0ee9bb0c03021cd0: Çalışanlar başarılı bir şekilde sayısallaşmıştı.
 b708533ec490ecac: Personel dosyaları
 bf18cf0d6061a7a8: Çalışan kartı
+a8e4c61c7bbd45ce: Personel yemekhanesi
 141b80566ff10fa4: Co-det
 f1638098afff87bf: Oyna
 43f78752f43afeff: Kontrol bölgesinde oyuncular saatinizi durdurur.
@@ -12709,6 +12769,7 @@ a9e3ece61fb70431: Mouse
 67dbf34c3ec54afc: Mill B
 5a2d37adad99d4f3: Münih Münih
 09485067e94f44bb: Coin roll
+af64034c86022ed1: N
 aadb6cd76d838dad: N    Devam et
 d96bfbf7338788cb: N    İsim: Save by name
 1b14eb6a7ae4cc14: N    Yeni bir başlangıç seçin
@@ -12778,7 +12839,7 @@ a3a84be54ce8e3c5: YENİ IN NEW IN IN IN NEW IN IN IN NEW IN IN NEW IN IN IN NEW 
 5d47fabd48b34f9b: YENİ IN NEW IN IN IN NEW IN IN IN NEW IN IN NEW IN IN IN NEW IN IN IN IN 1.5.1   /   KR GELIŞTIRICI KONTROL MERKEZI
 990d3d224761ef5f: YENİ IN NEW IN IN IN NEW IN IN IN NEW IN IN NEW IN IN IN NEW IN IN IN IN 1.5.2   /   BÜRO-OLYMPIADE AND FIRM-MORAL
 0e18e0f3f02fdd4b: YENİ IN NEW IN IN IN NEW IN IN IN NEW IN IN NEW IN IN IN NEW IN IN IN IN 1.5.3\n1 Yerel tura doğru ilerler, 2 Kampanya ve kampanya 3 Rita'nın test kopyası için.\nPazartesi döngüsü her iki işlemin toplamını saymaktadır.\nDerby'de, +1 Hits and +2 Puanın içerdiği puan\nHer bölümün son adımı. Yeni master hedeflerini bulmak\nPersonel dosyalarını kontrol edebilirsiniz. Online oyunlar için tüm versiyonları gereklidir. 1.8.0.
-7b280ceb103df54a: YENİ IN NEW IN IN IN NEW IN IN IN NEW IN IN NEW IN IN IN NEW IN IN IN IN 1.5.3\n1 Yerel tura doğru ilerler, 2 Kampanya ve kampanya 3 Rita'nın test kopyası için.\nPazartesi döngüsü her iki işlemin toplamını saymaktadır.\nDerby'de, +1 Hits and +2 Puanın içerdiği puan\nHer bölümün son adımı. Yeni master hedeflerini bulmak\nPersonel dosyalarını kontrol edebilirsiniz. Online oyunlar için tüm versiyonları gereklidir. 1.9.0.
+496af1ea3bc84894: YENİ IN NEW IN IN IN NEW IN IN IN NEW IN IN NEW IN IN IN NEW IN IN IN IN 1.5.3\n1 Yerel tura doğru ilerler, 2 Kampanya ve kampanya 3 Rita'nın test kopyası için.\nPazartesi döngüsü her iki işlemin toplamını saymaktadır.\nDerby'de, +1 Hits and +2 Puanın içerdiği puan\nHer bölümün son adımı. Yeni master hedeflerini bulmak\nPersonel dosyalarını kontrol edebilirsiniz. Online oyunlar için tüm versiyonları gereklidir. 2.0.0.
 2603e1d1c1c5c44c: YENİ SAMPLE TEKNİKLERİ
 da8a008dd1c436d1: YENİ MODIES
 75276004f628a633: YENİ KATMANLAR
@@ -12802,6 +12863,7 @@ a81de50e6ab99871: NORM NORM NORM    /    ZIPLAMA
 0d0bc1c2ea718acf: EMERGENCY SCREEN
 6fb485c5b5dd1b24: NULL
 082301e88e6c9093: YALNIZCA BILGISAYAR
+de63913574d93e8d: YAYINI SADECE EV SAHIBI BAŞLATIR. KONUKLAR IZLEYICI YERI SEÇER.
 709a7d44dd0fb18d: SADECE YO
 ef27afc68fb4f7b3: After After
 0f9ada1c218b207d: After After 18 Sadece ek ile izleyin.
@@ -13163,6 +13225,7 @@ f2a37f06301d4af9: Sadece güvenilir sunucularda
 a5d2c9652e0288ed: Sadece J'nin aynı olduğu zaman basın.
 67dccca27ba7d353: Sadece J'nin aynı olduğu zaman basın. Esc Dışarı çık.
 4e36693ed5ae8e0f: Espressoyu kurtarmak
+9c47c8b7169eb70d: Yayını sadece ev sahibi başlatır. Konuklar izleyici yeri seçer.
 b1278312798b23a9: Sadece ev sahibi online turları değerlendirir.Konuşma PC'leri hakkında rezervasyon yoktur.
 3d27f6758b1cacfe: Sadece açık havada şifa
 7d28501144ac380d: Sadece seçilmiş baş setinde tanınan bölümlere dinleyin.
@@ -13202,6 +13265,7 @@ de5fb6ef413b7a91: İlk dönüşü uyumlu olarak kullanın ve paketin kulübe yak
 b0b08a38b2bff5a4: Her operatör için kendi kodunızı kullanın. Bunu uzak etmeyin.
 38479e500b6897c4: Her operatör için kendi kodunızı kullanın. Bunu vermeyin. Watch ve AI kazanır sezon puanları kazanmayacaktır.
 c628a0cca655914b: Karakterinizin güçlülerini kullanın ve rekabetin hayatta kalır.
+4f13e8221996c21b: SIRADAKI YAYIN
 812fdd0ad55f1dbe: Sonraki Arena
 f0067a679fee2364: Sonraki Arena Propose
 445817dc57400319: Sonraki maç
@@ -13210,6 +13274,7 @@ b2b51a09e5c80ea3: Sonraki tur
 257b90bdb173f32a: Sonraki tur   /
 ac09c2330940a82e: Sonraki tur   /\s\s\s
 8d25688ecadbf5d1: Sonraki sayfa
+efa9505bcb0f2d9b: Sıradaki yayın
 ee8c870f789605e6: Sonraki dalga
 61ab90140bf56fd1: Önümüzdeki hafta dönüşünüz.
 ffae1618020c822e: Sonraki egzersiz
@@ -14233,6 +14298,7 @@ bd9a23209fbc42a6: Intern Intern Intern
 ccd60af7d5caaced: Fiyat seviyesi
 7731fdd94e49aa35: Fiyat seviyesi\s\s
 06f348e888869aae: Premiere
+eb62a97e04eb4e7d: Premium kahve makinesi
 8642948ac334e994: Baskı Basınç
 580c1bc9b2e91cdc: Baskı Basınç\s
 28fbdd748000ae5e: Basın Özel olarak GO'de ve sahneye doğru yönlendirin.
@@ -14361,6 +14427,7 @@ dd1a4719388705a9: Salı günün bu yana, son itileri güncelletir.
 649d5a6481c652fd: Sunum çantası
 789682c295dd3052: Aynı turda engellendikten sonra özel topraklar
 1cd9c5b54543f024: Presence
+565d899c65288744: Hassasiyet
 d8d9906287b5f71d: İsabet vardiyası
 4cff182b2a1e3145: Hassasiyet atışı
 6fc77bbc670d17c3: Hassasiyet atışı  /  Hedef Hedef Hedef Hedef Hedef Hedef 70 %%  /  yukarı 90 Uçuş başına Puanlar
@@ -14693,6 +14760,7 @@ e01c342c8cb0485e: ROLL
 09496007b5d87dd3: RT
 76b9527c34819317: RTT max
 ada10ed030a8caa9: OFİSTE SESSİZLİK
+4abb9ec4dcc1b53b: ŞÖHRETLER SALONU
 76b3cfdd41a5791d: TUR
 e3c25033a524e5f5: CROSS-LAUGHTERS
 37fdefe048ec6069: TOPLU E-POSTA
@@ -14754,6 +14822,7 @@ ff439df93da80c5c: Ralf son anda karşı karşıya!
 af1f244358d67847: Ralf debugger'i başlatır.
 1bb64deea93cd248: Ralf, debugger'i başlatır. Dr. Bug şifreyi nazik bir şekilde sorar.
 167e0c5934429287: Ralf eski bir savunma simülasyonunun testini başlatır.
+a498d13c1c66f982: Ralf derleyiciyi güncelliyor
 78f3ff9769451ee6: Ralf bir güncelleştirme başlatır.
 2fb6d53a8de839d8: Ralf ve takım
 5560eae953874d1f: Ralf ve takım   •   Dalgalar
@@ -14827,6 +14896,7 @@ a4440840b760e6e5: LOS'ta Tepki Vermek
 f871ea41ca41f957: Tepki ver
 1199a88f5ec8782c: Klaus yanıt vermiyor mu? Yukarıdaki seçilmiş klavyeyi kontrol edin.
 7d202b496cf4f633: Klaus yanıt vermiyor mu? Yukarıdaki seçilmiş klavyeyi kontrol edin. Esc veya duraklamaya başlayın. Q veya B, değişim planına yol açar.
+13093b6bbf4d10d2: Refleks
 7a50d0b16d6b7fb0: Gerçek geri dönüş
 3a962ec02eb9ea49: İsya İsya
 eb8aadfc76509ca7: isyan için planlama
@@ -15231,6 +15301,7 @@ e18439aa52a0e971: Emekli Emekli
 0cd8d21fce713a1b: Emekliliğe Planlamak   •   Takım Liderliği
 c0a800b65b555147: Uyku rahatsızlık
 bcfd5ed59660be45: Resting zone
+f2c362e8da74503b: Şöhretler salonu
 9fbbc819fe7e66aa: Run Run
 2d2f408af21afb4a: Run Run\s\s\s\s
 12e922e1e80e1661: Run Deney
@@ -15443,6 +15514,7 @@ ce98f75e42aedf4f: AMACI FAULT
 4175a8ed4ecd850d: SIDEWAYS
 3bacf63b88eb56a8: SEKRETERLİK
 bd8065b4cf33ceb5: SEKRETERLİK    /    Standart ekipman
+a1634d6325ab337a: ÖZGÜVEN
 9bd9a0bcb9e7bcac: SDYTU'YU GÖNDER
 e57f56fe80c9db84: SERVER CATACOMBES
 584fa9f24225ef76: SERVERBROWS'
@@ -15476,6 +15548,7 @@ ac8923badc116abe: SUNSUN
 94c2f3712dc7fe4b: SOUNDTRACK
 8926f752b2eb2e88: COLUMN
 c59680e487c17fab: SPAM!
+d945f8cab5675b35: ÖNCE REFERANS KAYDET. ARDINDAN IKI DURUMU DA DIŞA AKTAR.
 a514521487de57e3: SPERRZONES
 e484c1d6ae6c4141: SPERRZONES    /    REPLACEMENT
 35ce8c8a4d678dc3: SPERRZONE · REPLACE
@@ -16125,6 +16198,7 @@ a610fe78c9fc6273: İkinci ölçüm
 40c283cea26e3b24: Kendinle Oyna
 849886310af5cb75: Kendini kınayan
 f7a4a6d83e0ca94f: Kendi kendini kınadı
+5118fd281586a33a: Özgüven
 fc63e31ac7c956ed: Seçici Seçici
 c6daa01820711d8f: Bağlantının seçimi
 23f03cb5f4a3d713: Lobide Seç
@@ -16384,6 +16458,7 @@ c7801e79043cc488: Hedefleri kurtarmak ve altı son hatıra ile ilgili endişeler
 b91129668d4a3168: Ulaşım zinciri
 e24130f1123560a0: Hız Hız
 5b173f960d45e8a2: hafıza için kontrol etmek
+6ffe5b185add3d95: Önce referans kaydet. Ardından iki durumu da dışa aktar.
 6456f667fcf8750a: Hafıza hataları
 83aef424fdaf20cd: Hafıza hataları • 1
 83aef124fdaf1bb4: Hafıza hataları • 2
@@ -17502,6 +17577,10 @@ bb13a1ff15b45d89: TV TV TV   /   RECOVERY
 a15ebcfc355c5f26: Tab    Arena +
 15d953037ac0451c: Tab   /   Ralf'in anahtar kombinasyonları
 007588716ac7b111: Tab   /   Daha fazla teknik ve AI eğitimi
+7bf66c99edf0eef6: Tab   6
+7bf66d99edf0f0a9: Tab   7
+7bf67699edf0fff4: Tab   8
+7bf67799edf101a7: Tab   9
 754052a93e28d3ce: Tab   Bütün Bütün
 5fdf2333fb20bdbd: Tab   Bölüm     /     ↑ ↓   Seç     /     ← →   Değer Değer     /     Enter   Executions
 e70c261ca3c56e79: Tab   Bölüm     ← →   Değişiklikler Değişiklikler     ↑ ↓   ölçüm değeri
@@ -18618,6 +18697,7 @@ fcce0ff40c60d375: SÜŞÜN SEPARATED!
 129f70fb7eb640e2: PERSONAL COLLEGES
 fec61f48d3f2f610: UNION ATI
 53a1ea4cee78b697: NEGOTIATION AREA
+2324ac4f02845f3a: SAT
 be2f09006dc2eb7c: LOSSED ALTCONSTRUCTION
 6dd6ec8ea1558e41: ŞAM!
 4b89398e457bd7f5: PROVIDED!
@@ -18752,6 +18832,7 @@ e10b172c6a923c52: Pazarlık turu
 0fc02aa6638c2833: Land your private after iniş a yumruk in the same round
 a68ac75dcf4340dd: Sonsuz gece geçişi önlemek!
 0ed22ce5aef8c663: Tartışma
+b24ca0796c0ca77a: Sat
 a4402f131e8e47fc: Trafik böylece geri tepiş sizi durdurmuyor.
 2a0ccd377ec5b5e0: Azaltımı Azaltım
 a01ccfb859b7a123: Orta yaklaşımı kısa ve bir yön erken bir değişim sizi yavaşlayacak daha fazla yer verecektir.
@@ -19066,6 +19147,7 @@ efa9ec4ddb716229: OTHER CASTS
 25179d333b6c618c: SWELL\s
 6ded2d22a7612fca: DÜNYA CARD
 777f6aa346866610: DÜNYA PAZARI
+186834578daf27d9: DÜNYA ŞAMPIYONASI
 9073bdb11dae1dd0: UZAY VARDIYASI
 c60471de92adb069: SORUN GİDERME
 a446e4e7f6d69e91: KİMLER OYNUYOR?
@@ -19085,7 +19167,7 @@ bff8ba0237bf3c33: SALI GÜNÜ SAAT
 ad9ebdf8190a2aa9: BÖLÜM
 be54b32518950f2a: BÖLÜMLER
 4f8e424df6492a38: BÖLÜMLER   /   VER 1.8.0
-5903654dfbddf9bf: WINDOWS   /   1.9.0
+fa18455f9714d1b9: WINDOWS   /   2.0.0
 3cae6066c226d007: WINDOWS UPDATE
 4ef240478f46f5e8: Windows x64
 a3fb1b85f9b206d3: BPARK
@@ -19321,6 +19403,7 @@ a0454ffad1afd7fa: Seabeds • 5
 dfd40db42983ca82: Değişen dünya
 6742f7931b927bca: Dünya Haritası
 4d202aa6bd8d9850: Dünya pazarı
+c26975ebb8e83519: Dünya şampiyonası
 3eb15759909677d0: Uzay postası
 17d21b1fd08ca2d0: Uzay vardiyası
 4c9e8d924c9ab9fb: Dünya tur
@@ -19867,6 +19950,7 @@ d7bfc5648dfee9b0: X modlar altında tasarruf eder / MeinStudio.epmod Kullanıcı
 7b4c30e28f487ee9: X resepsiyondaki görevlere ve arşivdeki başarılara değişir.
 9c62b2f2b19bd5c9: X resepsiyondaki görevlere ve arşivdeki başarılara değişir. Tab Doğrudan ofis simülasyonuna geldiniz.
 1a3dd4ae71a4a564: X değişim muhasebesini gösterir. Tyings unvanı paylaşır.
+9ac02621476dcaad: X × 2
 6786c25db19a21db: X personel dosyalarını açar.
 095d5c07b5e92011: XL
 2ad0eb797ce31ef4: XP bir seviye getiriyor,
@@ -19885,6 +19969,7 @@ ec18ef1b383dc8f2: YVONNE
 a6f2645578b2d2bc: Yıl Yılı Yıl Yılı
 0d8b595e22ba26e3: Her biri için müziğiniz
 4226bf28e23535e4: Ekibiniz, bütçeniz, hayranlarınız
+af64174c860250cd: Z
 5c56c6f419056207: Z    Birlikte oynamak
 6761d6dc3b857f77: Z    Watching Watching
 aa7566aa238c2ad1: YEAH!
@@ -19988,6 +20073,7 @@ a16a793a66f835c1: SAHNEYE DÖN
 eae7061087a29a9b: SUBJECTIVE
 3808a7f54b950b8f: SUBJECTIVE   /   F5
 c92a2316794d17ef: SURVEILLANCE
+22f727eb03fb8814: İZLEYICI ODASI
 2d34a382e4ab6bff: VISIONS AND PERSONS
 b82be3439c1a783b: OWN RISK INTRODUCTION
 306034a212693793: DEFLEM REJECTED!
@@ -20134,6 +20220,7 @@ b77e9173f3ce33a0: Hedefler Hedef
 daec32907bc58c39: Hedefler daha sonra kaynaktan olmalıdır. Aktif bağlantıyı çıkarın. Bölüm numarası sıfır normal işlem içindir.
 3f7197e8fce1bbfa: Hedefler ve sandalyeler
 9a44b60747619a4a: Hedefler.
+4f8842ba02bbaaca: İsabet
 daad4e94e94817b4: Hedef uzayı.
 e5cce7ebfd8f5f1e: Hedef atış
 59df57bee02a62ba: Hedef atış  /  yukarı 10 Vurt başına puanlar
@@ -20257,6 +20344,7 @@ a7ca4ffc5ec7e809: İzle. Kişisel dosyalar için kendiniz oynamak zorundasınız
 018cc34cd918eb9b: Viewers
 8fe0a0e44e4fe86e: Spekatörler orada olabilir.
 4d891a66ad84f558: Spectator koltuğu
+d61208a4846679d4: İzleyici odası
 0d58edf613acea8a: Add-on
 8c94b79c51ff8563: Eklenme Tamamı
 1dfef2aaf4124309: Sözleşme de ihale edildi.
@@ -22015,6 +22103,7 @@ a7d54406f684875c: × takım    •
 8a418c4ee96e87f0: × hız
 7cde8f74abe95c40: × hız    •
 b5a6edb81dd73c4c: SURVEILLANCE!
+85631154cefdcc13: ATLANAN OYUNLAR TAMAMLANMIŞ SAYILMAZ.
 f80a08d31fd2c2a1: SENCE!
 6022c3dd40d8cbaa: Zamanlı işçilere karşı uzak saldırılar uygulayın. AI, bir projeilin hızlı ve yönten gelişini tahmin ediyor.
 260e2896f7f0e16b: Uygulama Uygulaması
@@ -22047,6 +22136,7 @@ fadba1755c361be4: Supersonik posta
 2b17bd66513dfc68: Özet Özet Özet Özet Özet Özet Özet
 71c0778121852d75: Skip Skip Skip Skip Skip Skip Skip Skip Skip Skip Skip Skip Skip Skip Skip Skip Skip Skip Skip
 86c5887f153b1fe9: Atlandı
+a3b5928d9322f113: Atlanan oyunlar tamamlanmış sayılmaz.
 a694c777291f2b70: Hayatta kalanlar
 ed2e076260aacb2a: Hayatta kalanlar 100 Günlük kesintiler ödeme jam olmadan.
 c780d6e8c62f7f1b: Makine isyanı hayatta kal
@@ -22341,6 +22431,7 @@ d6c5613b07685c8d: ←    Geliştirici
 d112de31e7d5d305: ← Bakım
 ef041f9a1e125b37: ← Bakım\s\s\s
 f71953f8c2500602: Sol tarafta
+eaf17bbcfd9f525d: ← →
 1bf5f51cba117748: ← →   View View       ↑ ↓   Dokümanlar       Enter   İhracat
 83c0916b84dfabd2: ← →   Bölüm        ↑ ↓   Seçim        ENTER   Aç        F6   Yapay zekâ maçı
 1406b10dce8cde7a: ← →   Hareketliliği Hareketliliği    /    Tab   Oyun değiştirmek    /    F6   Autopilot
@@ -22378,6 +22469,7 @@ f37dc862938f3453: ← → Change
 cbfdd416c27703f1: ↑    Loud
 dd167d728395c78e: ↑  Grup A Grubu A     Yerleri yer 1 – 32  ↓
 389a511cc20cf719: ↑  Grup B     Yerleri yer 33 – 64  ↓
+0877b193ba2b71e1: ↑ ↓
 1d4316ca5195b637: ↑ ↓   Eylem Eylem    Enter   Onaylama    ← →   Masa 1    Esc   Cancel Duel veya Series
 bc36c665fde4bc0c: ↑ ↓   Seç     /     ENTER   Takeover     /     ESC   Geri
 e3f02969f5cf633a: ↑ ↓   Seç     /     Tab   Re-test     /     Enter   Executions

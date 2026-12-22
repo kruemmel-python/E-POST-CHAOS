@@ -82,6 +82,7 @@ bool nearForWhisper(int speaker,int listener);
 bool campusMix(int from,int to,float& pan,float& attenuation,float& height,float& back,bool& hall);
 bool canTalk(){
     if(viewer)return audienceOn();
+    if(tv::running&&host())return audienceOn()&&observerCount()>0;
     if(teamOnly||channel==TeamVoice)return inTeamGame();
     if(channel==GroupVoice)return inRoom()&&badge[myVoiceId()].group>0;
     if(channel==RadioVoice)return host();
@@ -90,6 +91,7 @@ bool canTalk(){
 }
 bool audible(int from,int to){
     int a=pathFor(from),b=pathFor(to);
+    if(tv::running&&((from==0&&audience(to))||(to==0&&audience(from))))return audienceEnabled&&a==AudienceVoice&&b==AudienceVoice;
     if(audience(from)||audience(to))return audienceEnabled&&audience(from)&&audience(to)&&a==AudienceVoice&&b==AudienceVoice;
     if(from==0&&a==RadioVoice)return true;
     if(a==WhisperVoice)return (b==RoomVoice||b==WhisperVoice)&&nearForWhisper(from,to);

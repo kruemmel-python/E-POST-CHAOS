@@ -1534,6 +1534,7 @@ e04295be2f3c7581: 1   Fund\s\s\s
 c88a806c59e850d9: 1   Economical     2   Normal     3   All
 bc52ea88581a1e9d: 1 / 1    •    Designed for
 54e5aae4ab5d8c4a: 1 / 1    •    Available
+600843fccbe28f93: 1 / 2
 bee3029cc1a5fbb6: 1 / 2   Prediction     •     Enter   Live live     •     F6   Continuous play     •     Tab   Table 1     •     H   Highlights
 03081ea74ab5b0d3: 1 The Chief Defeated
 0aa279a77ba62d30: 1 LIFE
@@ -1681,7 +1682,7 @@ d0e8f80f9fd1a67d: 11   /   STEMPLE PASS
 7e9c36c3a5c0257e: 11 / 12    •    G and D    /    L and right    /    Y and right
 4f31bdb34891a995: 11 Fighters
 1406b6e4486fdb58: 12   /   VERSION 1.8.0
-1bc959e44c93efdf: 12   /   VERSION 1.9.0
+6aca35c858ec5059: 12   /   VERSION 2.0.0
 15c31b8a434d1e9c: 12   /   HQ
 94eba1e982bfc4fe: 12   The Invisible Hand   •   29   Cell A1   •   36   Unknown exception
 36fe6199799fab0a: 12 / 12    •    Klaus against Torsten    /    One life per figure
@@ -1823,6 +1824,7 @@ d27cb981087963df: 2Move the marked part with WASDQ and E change width.\nboth par
 f11fbc45c8fc4926: 2Choose with Tab And then you'll see the other characters at the destination.\nP marks player, Z spectator.
 7cb8da5a0e449813: 2.X writes MeinStudio.epmod In the Mods folder of your profile, copy your own variants under a different name.
 938652756c89a4b1: 2Change numbers with minuses and pluses.\nAction out. F1 Open the help.
+92b708c402c6c8a5: 2.0.0
 6d2e31c824a8ca04: 2.500 Achievements
 44ad868f0c9c8d16: 2.500 € up to the account limit
 1c85477322a06621: 20   /   NEW MODIES OF THE GAMES
@@ -2483,6 +2485,7 @@ ddd84263fe94dfd8: 675   Search and hits
 bc2cb3e0e8d358e7: 677   City and Camera
 71d44f94a5f7197a: 678   Entering a building
 23eb524db6d00078: 679   Friends and rivals
+07f58407b4b7bb03: 68
 dc0b01129baeac49: 680   Your career
 ad7b50333578c5fd: 681   After Work
 eeb3eb48038e8975: 682   E-POST LIVE
@@ -2504,7 +2507,9 @@ c353bd6227eb11b5: 695   Three Fighting Styles
 9e6ec69f5b6fa830: 698   Developer Monitor
 ce09243051dbbfa7: 7    Tribune 1 Locking
 21246f47fd5be493: 7   The seventh signature
+d882823929f34209: 7 / 8 / 9
 a289c33fdc4d985e: 73 Points  /  Every half second in the dry there is a point
+07f20307b4b4a9f9: 75
 bbd55cdf00742f2c: 750 ms measuring window   •   RAM shows the working set of the game.
 1b5eda9a9c0619b6: 750 MS sampling   •   RAM shows the game working set.
 906682752125c2eb: 8    Tribune 2 Locking
@@ -2556,6 +2561,7 @@ b8194f2782e5f6f8: A puts an extra on or off.
 32c5145481da32e6: A or Click
 946d251bc6cf1fa7: A starts. The information refers to the Xbox key positions.
 b5a6da9696398f7d: A and D
+da32041a86cc08b5: FROM 18:00 EMPLOYEES CHOOSE THEIR OWN TRAINING.
 d5320df2fe869423: DEPARTURE!
 0faf656824bc1aff: DUTIES
 8d457e344aa5b4bb: DUTIES  →
@@ -2568,6 +2574,7 @@ d5320df2fe869423: DEPARTURE!
 c12418c9e7a0a33b: FLOW
 84224f70c9787d0f: SUMMARY
 5007467d6348e8ae: CLOSURE TEST
+e0f59a4a3b4fa7d1: TOTAL ESCALATION
 25f12d989d67c47e: REPLACEMENT
 bac7b86b9125d6d6: VOTE SEA
 44bed5b14585b822: CHANGE OF DISTRIBUTION
@@ -2736,6 +2743,7 @@ e5a9dd4c07bb23c1: APPRENTICE    /    Standard equipment
 09084407b5a0b74a: From
 f9c30319a017a91e: From\s
 bd16e041270faea6: From 06:00, the search shows the opening hours. There’s no payout then. Come back the following night.
+0ab35496162485f5: From 18:00 employees choose their own training.
 5b1a303ef1246d9c: From 20
 5b1d363ef126ada5: From 30
 dfc5fe185c3bd26c: From 4 Trust
@@ -2786,6 +2794,7 @@ a5ddf021871f1090: Away from the office
 f2e0ea889ee9abcd: Away from the camp
 9c40fe098f25c429: Check the sender
 32f5524cb9ebc421: Unknown consignor
+c8221eacbe093551: Total escalation
 83c23f0f9495e635: Credits on the river
 3762b0d954bea403: Credits in the Rain
 0c5a7a662451c384: Closure
@@ -3035,7 +3044,7 @@ f016fcf95930996f: Everyone gets
 9a29f0ffecd06755: Everyone gets 25 %% stress
 eac8afefa7156cbf: Everyone needs a version
 18a859f396b6dd78: Everyone needs a version 1.8.0Place vacant seats P2 in the shift plan on "Off" or "Computer".
-b63db007ee1b4b93: Everyone needs a version 1.9.0Place vacant seats P2 in the shift plan on "Off" or "Computer".
+8e338c3a22a36a45: Everyone needs a version 2.0.0Place vacant seats P2 in the shift plan on "Off" or "Computer".
 440e8e278afaa2bb: All three partners, maximum two archives
 eef2b97ea050fbcb: All three partners, at least three archives
 4de6dea99d7889ea: All received
@@ -3063,7 +3072,7 @@ feaac942ed558988: Everyone meets their doppelgängers and shares each shift in t
 984a830e18aa3991: All confidential calendar sheets are hanging in the same shaft.
 51d54f4fd5bd8ddb: All use version
 dfd2dc6cf0d07b59: All use version 1.8.0The host needs an accessible IPv4 address\nand TCP port 47931The connection is directly connected to TLS 1.3 Protected use\na trusted local network or for games over the Internet\nThere is no central server, no accounts\nAnd it's not an automatic router release, and the code is for this room.
-66ef6987a6247724: All use version 1.9.0The host needs an accessible IPv4 address\nand TCP port 47931The connection is directly connected to TLS 1.3 Protected use\na trusted local network or for games over the Internet\nThere is no central server, no accounts\nAnd it's not an automatic router release, and the code is for this room.
+94b038dce9ffc2b6: All use version 2.0.0The host needs an accessible IPv4 address\nand TCP port 47931The connection is directly connected to TLS 1.3 Protected use\na trusted local network or for games over the Internet\nThere is no central server, no accounts\nAnd it's not an automatic router release, and the code is for this room.
 7c2aa4ad7bf4ef67: Collect all four cards
 412eff98158bc12d: Every four seconds the goal changes.
 e7b064109dec6f53: All four observe the reserve, and budgets are valid until midnight.
@@ -3404,6 +3413,8 @@ a9726d42a2f4c130: From the series
 0040b0b5d1795a88: Extension\s
 328ff8cfdd224688: Extension\s\s\s
 c5e1838722a4f5ed: Extension 3 €
+3c08f84a500a44a9: Training centre
+eaef155cdcf25e99: Stamina
 669e74cb0306e07d: Exit
 5b7addf0d6913ee6: Air conditioning system failure
 d8223d8d61984541: Excursion cancelled!
@@ -3549,6 +3560,7 @@ bd3e3dd4f53253aa: ALREADY FOR THE LAYER?
 9583b310cb879ec1: BERND BETRIEBSBLIND
 e581a3c5f9f0089f: COMPLAINT
 85ba19bb6f47725a: BEST SERIES
+a63322f1bd3a6968: CHECK YOUR BUDGET BEFORE CONFIRMING A SECOND TIME.
 f9ce5ac6e5ebbfb2: COMPANY DOCTOR
 d01c3f9668901f4f: COMPANY DOCTOR    /    Standard equipment
 8564ea2b1e23cb64: OPERATIONAL AIRWORK
@@ -3937,6 +3949,7 @@ c06f53f9112c0db5: Best friends
 0c7221c004b20be9: Determines reaction, blocking and strength of the boss.
 fbb338ae9deaeaab: Best time
 df0330f65fb0f959: Best time\s\s\s
+3d7e14c1efaff328: Check your budget before confirming a second time.
 c06455822e6fcaf3: Confirm the selection twice. Copy the Export folder with all the files included to a safe location.
 ea5f0aad3070dc3d: Confirm with
 68b2b20b58b8f387: Confirm person rita, opponent torsten and arena
@@ -3978,13 +3991,16 @@ e38c78ed88944ee4: Operational excursion
 0c688798da814d2a: Operational identification • 4
 0c688898da814edd: Operational identification • 5
 508d60f9696416c9: Operational fixture
+d3dacfd1ab61f127: Company nursery
 eacf206af759ce57: Company Games
 1daea677bdd82df4: Operational test
 43fcdb3d6b6a8df6: Works Council
 83064810bb750d56: Works Council\s\s\s\s
+26bb647074c99751: Premium Works Council – Even resistance needs organising.
 bee5d9a4d2a5797f: Works Council Undercover
 cb9b229e7d55e5fd: Works Council Undercover. The associated rules can be found on page
 450aab49f36e6940: Works Council to be involved
+d097ea0bdd86bbed: A works council for the works council
 260b74b574b1ef60: Works Council vs Management
 7d644be79ec5a5ac: Works Council strikes back
 34055214701062c5: Works council. The weekend starts on Wednesday.
@@ -4463,6 +4479,7 @@ b56360b624bec680: Bus in the Rain
 fdcbc151aea810e4: Repair of the bus\s\s\s
 5eb18364bb768ee6: Bushof
 5e310c2a8a749dd8: Bus station.
+dc23258880e1f4e6: Bus route
 af495fb9f803b4f7: Buy first under Career
 eeeea7adc131a244: Bytes
 f0a204ca8932a4d6: Bytes without
@@ -4544,6 +4561,7 @@ f062590dd48d4faf: Office Chair-Battle-Royale.
 19e1125cfd948560: Office chairs in the shrinking circle
 dbde32e2b7c8ee44: Office shaft
 113f1f484b5e9202: Office jokes
+af63fe4c86022652: C
 7e31f852745c09e9: C   Entering the Department    /    F6   CPU Match    /    X   Alternative alternative    /    F9   Control centre
 745625af1b27845c: C   Copy an invitation    /    K   Relay invitation    /    →   Changing address
 7c50909ecfc1c479: C   Classical techniques
@@ -4612,6 +4630,7 @@ cd242ec3c10673dd: COPY & PASTE
 34359464159f03ff: CPU share of total power
 1dc2d0ba9ee3be86: CPU duel
 0b423919aa0d4e1f: CS
+04641d86b4691490: CSV + JSON
 fa41953b648559e6: Exporting CSV
 0c656b5c3188474c: CSV saved in profile
 1753663ba9d2459f: CTRL + Z
@@ -4819,6 +4838,7 @@ ab8b4cbbb1fa71fa: Current
 5971911da214f1cf: Current test copy
 1c812b34d6ce825a: Currywurst disaster
 88f6f683146f9e11: Currywurst Shower
+af63f94c86021dd3: D
 994b85c8058fdd7d: D   Auto camera
 d048ab8182b934f4: D   Company town
 2dd25e7039d02d34: D   Company Town
@@ -4906,6 +4926,7 @@ c583778ac697a280: DETLEF DATENSCHUTZ
 6a210b9d8deb57c7: DEVELOPER MONITOR
 08fe3707b5984cae: DI
 1741fbbf9003b689: THE BEST LIST
+295b614b2aefb463: MOVEMENT STOPS WHEN THE BAR RUNS OUT OR YOU CHANGE ROOMS.
 f200ebf907752882: THE THIRD OPERATION
 ae5ae0f6079cec30: YOUR FIRST ROUND
 7aef121bce350c0b: THE FIRST TIMELINE
@@ -5068,6 +5089,7 @@ e637d6cfabd6f92d: The cable pulls you back
 3dfce0e52c23aa84: Evict the warehouse
 74a069a5cabedce0: The lights still glow
 352e54d28ef6ef0e: The magnetic field pulls towards the center, but holds against it at the edge, and the final strip rises regularly when the energy is surged.
+59d742823a45a650: The never-ending meeting
 615c087b0309ee4c: The megaphone pushes opponents away. The pile of paper fires in both directions.
 e59bc189f1cb2b86: The menu raises morale by two points.
 332551608ae5ac6d: The menu raises morale by two points. 42 Coffees are Activated\nSpeed of light.
@@ -5119,6 +5141,7 @@ eb2ab4e63c26d193: Continuing the update
 60a9ef36de509a72: The update has been up for three days
 e32f75969050ad56: The update has been up for three days 99 The mouse is already retired.
 23db4be6eb26e3a0: The leave application
+baba7b4b658e8843: Wi-Fi is on holiday
 92dab00c1a04e926: The water rises
 1ea279079cab6bf1: The tool changes the appearance. You set the actual special technology in the next area.
 6246102d25bb733a: The Windows profile shares the file of local places, and the files of guests remain private.
@@ -5402,6 +5425,7 @@ f876d6210c8c5fec: The printer eats the early shift.
 bb7df7c0bebdc051: The printer has not yet
 cef4565e1084fb9f: The printer has not yet 100 Clicks.
 d304786602ca84d8: The printer on the right of the main menu responds to clicks. An update on the tour opens another location.
+78658c3d47585992: The printer takes charge
 6acd2780ab6a4862: The developer gets writing rights.
 3aff70fdabe16578: The developer is through.
 e3a614181ce532ec: The export includes scores and AI training. Secure replay files, buttons, device options and mods separately.
@@ -5468,6 +5492,7 @@ a19f05ded369bcb4: The central web breaks
 d9d440aef11d4fab: Wednesday
 977d50476b7b2e49: Monday begins
 21f273db8837296b: The Monday of Horror
+f89a5ba2864d0d8e: Monday is cancelled
 603e320985b9e5e2: The Monday virus spreads by touch. Stay away!
 78a94f17c5530a06: The mop carries you up at an angle, catching opponents on the next platform.
 ae693d05e8b3b57a: Tomorrow is here!
@@ -5484,6 +5509,7 @@ f3cdcca04d2196ea: The titan of personnel files sends warnings, and anyone who bl
 68349e4ddfc313e4: The trainee discovers Excel.
 2a80b7d70f52e9b0: The intern discovers Excel. Hats off
 28cef3367a0ca397: The intern discovers Excel. Sparidee
+7d6fa1eef4d2014c: Intern becomes CEO
 50644c87ab945f69: The examiner comes. Give him four bonuses, one more than necessary. That confuses him.
 532b5fab3a707d4d: The puck is fast. Use a short path to the nearer gate.
 896576d4b18aeae7: The puck is fast. Use a short distance to the nearer goal. An attack off the puck does not trigger a shot.
@@ -5730,6 +5756,7 @@ ddf79eea9274ceb0: The Workforce Warns
 1f92d7994f70e120: The staff take over. PLUS 300 Manages the break cash register from now on.
 6558a663645953c6: Rita introduces the paid cleaning day.
 c290924c4ee17dce: The doctor’s note is on its way.
+a9af2ac44ad894c3: Movement stops when the bar runs out or you change rooms.
 0d91d1919ba470d8: Take the bean and total
 166ae9387c787eba: Take the bean and total 60 A hit can transfer it to the attacker.
 b5c794763d651d7a: The soils freeze
@@ -6046,6 +6073,7 @@ f0963af7ad930e94: The clock wants to have a say.
 9f3c1637abe6a1a0: Search skips rooms with a password. When you log in manually, compare all of them. 64 Sign of the fingerprint separately with the host.
 9848a5cf99f82934: The table eats itself. Ralf needs a new entry point.
 9455d8d25df1556c: The keys
+c803ecd87cfc0fa8: Pigeons take over management
 1b0e8c404d49ccf8: The team meeting escalates.
 d006bee985bd9582: The test copy stays offline, which protects the running company while you experiment.
 687b2e495e7b2130: The test copy remains offline. No addresses or conversation content.
@@ -6300,6 +6328,7 @@ f64f000efeb580d8: Disputes
 6818217d83a09dfa: Distress
 8b12dae8aa30b45e: Disciplines
 9af6eb56b257acde: Disciplines   •
+c39c16d65329b0cd: Dividend
 3b3ea038c5d3bb06: Division
 7f25667826c70192: Division\s
 0379fc73608ab971: Done
@@ -6427,6 +6456,7 @@ bcc0001557dfc22f: Printed sheets
 33cea9406947940f: Printers
 2781bcde46bbb4fe: Printers   /
 88c23edb28cb78ca: Printers   /\s\s\s
+08f3579402a318d7: Printer Leasing – One paper jam per shift guaranteed.
 cc0fc6fd7c74d99c: He recognized the leave requests as grease paper.
 b7df03e517025a86: Grey printer
 fce50978db8d6b18: Printer unlocked in the lab!
@@ -6698,7 +6728,7 @@ fda1a9745b47fac5: E-POST CHAOS
 87bbfa20633206ee: E-POST CHAOS    /\s\s\s\s
 f24fbbb4d3b028ea: E-POST CHAOS / Game Server
 fdcc2d0b9bab6593: E-POST CHAOS   /   1.8.0
-f5300a0b96ce86cc: E-POST CHAOS   /   1.9.0
+2702d5dcc734f4ae: E-POST CHAOS   /   2.0.0
 579e8eecc1c7bf9b: E-POST CHAOS   /   Clock Out or Knock Out!
 c8fd2ac87e5d1d34: E-POST CHAOS / Server management
 786dfe9ae085d59b: E-POST CHAOS / Board of Management
@@ -6706,9 +6736,9 @@ c8fd2ac87e5d1d34: E-POST CHAOS / Server management
 e9d766295d255a45: E-POST CHAOS TV
 8794ff5d8e34d9ae: E-POST CHAOS TV  /  Accompanying a meeting
 a6d41f96283b03d2: E-POST CHAOS | Player Guide 1.8.0
-af6fc2962d170919: E-POST CHAOS | PLAYER GUIDE 1.9.0
+f5a104af21d79527: E-POST CHAOS | PLAYER GUIDE 2.0.0
 b0f1b42692967390: E-POST CHAOS – After-work or escalation!\nWindows x64 · Version 1.8.0
-b9f9f72697cea797: E-POST CHAOS – After-work or escalation!\nWindows x64 · Version 1.9.0
+ba9d68420e3d8801: E-POST CHAOS – After-work or escalation!\nWindows x64 · Version 2.0.0
 8282438dca9125f9: E-POST LIVE
 4bf3b97219e7ba3a: E-POST League
 dc44857ce4af9c88: E-POST NEWS
@@ -6717,6 +6747,7 @@ dc44857ce4af9c88: E-POST NEWS
 f0f19cda627cd891: E-POST TV
 eba3b16d29566321: E-POST TV     •
 c3b4e074a1a15b23: E-POST TV     •\s\s\s\s\s
+fb0b94463bc7959b: E-POST TV   /   M
 b78241694dd04652: E-POST • Board of Management
 ed00ba224f9db703: E-transporters
 ace93beaec65d2be: E-transporter · Driving service
@@ -6754,6 +6785,7 @@ db1a72b50d8b6df2: A TASTATURE FOR TWO
 2acc6b207d285189: FINDING A ROOM
 756208e85b46fcd2: POWER BUFFERS
 77a525a05dd11752: INCLUDED
+bc0bc1d9fd8a35e0: INVITATION
 c23f7a7a7103cc8a: LETTER
 8f009049dd017c0a: SETTINGS
 629edbf7e9f6f87a: SETTINGS   /   O
@@ -7191,6 +7223,7 @@ b2147661dd33853c: Units to do that. Have special ready for the full bar.
 731908551b76addc: Units. Express destination
 1688f6d4325c66c0: Some discoveries depend on the time of day, others on your career.
 0999daeb388a3726: Agreement on Friday
+b52652bd6d1ca0e0: Invitation
 1208805359d785b9: Paste invitation
 794e478627b04bb5: Copy invitation
 dee9733b28b2d216: Invitation copied
@@ -7205,6 +7238,7 @@ ee9ce7b14e42e2d1: Once in a row
 29ad69844f96e16d: Please go back for once.
 94115e316639559c: Hold still. On the inside too.
 26b0183027badf94: Take a deep breath and clock out.
+34b66554bff613ea: Income
 c63ff39cb1627698: Setting up
 beaa2b00b1ac5ca7: Installation costs
 f80c4af770cf652d: Installation costs 100 Euro
@@ -7373,6 +7407,7 @@ f1118762b0f75a88: Enter Exchange before the first game
 0f152e0b0c5be9fd: Enter Switch between automatic and manual focus, and choose pairing on the left and right. Esc reject the incomplete match day.
 9006f285a7ef6b99: Enter And then, show a meeting. F6 The spacebar switches to the automatic mode, and if it is tied, there are ten seconds extra.
 825b1030de8efb3c: Enter For storage
+341c5397bf057663: Enter × 2
 e2d86cd13c0f9c1b: Enter Takes over the selection and changes from mode to person or arena. F6 Start with computers.
 bbe9d06c5f2fe134: Draw
 0a9d5dfc31846633: Draw    Removal
@@ -7912,6 +7947,7 @@ e46b02ae7fe0cabd: F6 It changes between a simple, ten times, sixty times and a h
 48c1654eb29e7cbc: F6 Leave all eight figures to the computer. Esc And then you get back to the game. For eight active people, use the game net.
 09051107b59e2aca: F7
 845267dbe8eff6d6: F7    /    SPIELINFOG
+aceba8c46e089342: F7    TV  /  AI marathon
 42fa9624c84a333a: F7   /   Developer of E-POST CHAOS and the KR compiler IDE.
 e4a03205e9d977ae: F7   INFO
 6faa785d1ff646f2: F7   INFO AND RESEARCH   /   F8   HANDBOOK
@@ -7965,6 +8001,7 @@ e8201eff18fcd1a8: CLOCK OUT OR KNOCK OUT!
 91c18f87658d4b22: FREEDING.EXE
 e40a05728553f26f: FEIERABEND.EXE started.
 4cb9ee8986e97498: CLEARING PANEL
+27bb0c9161feb2f6: AFTER-WORK ROUND
 dd7c85197dcf15d3: FEATURE PRESENT!
 3163f899c7a4c3a1: FIRE-CAUSE
 35a1c0dbbb3f5395: CAUSE LISTENTOR
@@ -8013,6 +8050,7 @@ d9fc010fa01c9317: FIRM FUNCTION   /\s\s\s
 eb618abf94f5ad54: FIRM FOOTBALL
 e22971122a50143e: FIRM MUSE
 4102704a94b527c9: COMPANY CUP
+52c8713c2a2282f6: OFFICE TOUR
 a0138448a5cd4238: FIRMENSTADT’
 8ebae2f33415d99d: FIRMENT RIBOURES
 2acf9b12e09d2848: FIRM WAYS
@@ -8057,6 +8095,7 @@ ffc16a9fd99ba037: FRESH WITZERLAND!
 42705198bd333851: FRESH!
 6d625c1898bcffb4: DEADLESSED!
 4c5bc4b37b973a61: DETERMINATION!
+5f318a02dde92f20: FRUSTRATION
 f2dfbe42fb7f6af5: EARLY
 e8c99f03efa4257b: EARLY    /    REPLACEMENT
 a7e70d1d1815bf8d: EARLIER · STAGE
@@ -8206,6 +8245,7 @@ b7eb32e195a3bb5d: Clock Out Royale
 61ae5443b92b53db: After-work royales. You can find the associated rules on page
 7327137d507d07f8: After-hoursExpress
 612aa0284dc59b38: Evening pub
+e21483e8a549c576: After-work round
 8caf2eeff0a758a0: After-work sprint
 f9dc9f00005bb4c1: After-works storage
 00def37c09839755: Evening gates
@@ -8237,6 +8277,7 @@ dfbfcf04dc73d63d: Remote supervision
 0be6005d9878f5d2: Distance complaint
 60837a512b5da10c: Long-distance commuters
 b6d3c86460a40b2b: Television
+603631cdc40f6e41: TV station
 b586187e47fc584a: Television Tower
 6f34029451ca31ec: Television Tower.
 d8e06824a41ccc0c: Remote diversion
@@ -8580,6 +8621,7 @@ c818e0a487273a49: Company Cup
 7d082ee7caa30a16: Office tour
 3a19c5514a990cfa: Company tour. Your ID photo determines the character in the hallway.
 699a0804827b3128: Headquarters
+d23df962b6c0988a: Company stadium
 aac06c500fc88cf8: Company Town
 ff84cb064001efa9: Company hours the situation in the company.
 f661cd004a85865d: Company gallery
@@ -8668,7 +8710,7 @@ a1a6abdefadbb854: Research Centre
 7a492faf8556936f: Progress
 d56f8a52867b48f5: Delete progress and restart
 991c5408caf670eb: Progress only available in this session.
-2c20a3b184afca19: Continuation
+2c20a3b184afca19: Resume
 9fc3568ec8629bda: Forward
 07bef2850db005d7: Portrait
 a2e7d3851bfe6510: Photo stored
@@ -8763,6 +8805,7 @@ e5cfd30145617c7a: Termination of termination
 19afd066612499aa: Hairstyle
 0b012170434b3eeb: Hairstyle, beard, glasses and accessories.
 7b53a7b6aefcfd41: Frost laboratory
+a7f096e1f4b85d60: Frustration
 fef32117d9b55d3b: Early risers
 5b4eb81315ecd613: Early birding
 94ab4696056d1801: Early service
@@ -10069,6 +10112,7 @@ e8b463faa186df72: I   Own music from    /   Z   Coincidence
 13487fe470a2c5c7: I   Closing of the building map     •     Enter   Action on the ground
 d0c1ae7dbbfa6e86: I   New code in intermediate storage    /    K   Use private code    /    Only on trusted servers
 e89d4be695775b36: I   Operation Clock Out
+05da9babe41e26c8: I / C
 6488fb61c4fc63fb: I activates the next object, R restarts.
 dc5507be6a84ec9d: I reload the project. Check a change with
 02c0f8f5ae26e5a2: I reload the project. Check a change with F6You open other projects under company and mod administration.
@@ -10107,6 +10151,7 @@ e8e504521af8322e: INVENTION
 503cce4b3ea4c1f8: INVENTURE OF DEATH!
 e390dfceb8072c8c: INVENTURE INSANITY
 cd860dcbf6d51183: INVEST
+6b98a90b81a6f412: INVESTMENTS
 09241907b5b8e8f1: IO
 b8675304bfc19082: Share IP as a replacement host
 693c1205771d9043: Release IP
@@ -10364,6 +10409,7 @@ beef7ca29c19c3d5: Insolvency
 60aad149b0a70ced: Installation of the installation
 0aa14478a8173ea4: Install FFmpeg and open PowerShell in the game folder. Use your own WAV, OGG or MP3 files.
 7ea6d22064bb4c02: Insufficient funds
+f6e320fec348219b: International branch
 dda35fb6d0af882d: Domestic mail
 bb87ef7609dc9bfb: Create online room
 25eaa8c98bbc9e31: Interrupted
@@ -10586,6 +10632,8 @@ c49ca17aef6455c2: AI and memory
 d4bf107c91f663e5: AI file corrupted. The file remains.
 57f6e315445e4286: AI data world
 bc5cb79097aafaf6: AI duel
+536ce5cff49af40e: AI MARATHON
+ec4bbd8fe074a4ee: AI marathon
 94d06d8fb81e8ac4: AI PERSONALITY
 231be59a3ffb74cf: CPU Match
 ca3042ab76c572e5: AI season
@@ -10617,6 +10665,7 @@ c987e6402fb63226: COLLEGEN GESCHAFFT!
 52fe46c031d959dc: COMBOBREAKERS
 df6c3594b453e8e7: COMBOBRECTORS!
 e965be76508afc45: COMPLETT-EVAKUATION!
+676094991375ce1a: FULL PROGRAMME
 0200fdbab6770c54: COMPLETTRETOURS!
 294088efc153ced6: CONFETTIKANONE XXL!
 dab287befe9af996: CONCURRENCY
@@ -10629,13 +10678,13 @@ ee0107796006471b: CONTOSPERPENS
 19a4a57a6a8be1c2: CORPORATION
 35ccb873b966083f: CORPORATION   /   611
 18b8b0e4dcac84ed: CORPORATION 1.8.0
-10f66de4d8891386: CORPORATION 1.9.0
+976790f4cac03f2c: CORPORATION 2.0.0
 7e1e521df2bbacf3: CONCERN RUUSES
 1f14f9d7b52595f7: CENTRE CENTRE
 9b2bf3955f0601d1: CENTRE CENTRE   /   1.8.0
-91b65095597058ca: CENTRE CENTRE   /   1.9.0
+439dd29bbf4ca550: CENTRE CENTRE   /   2.0.0
 1bfbd077bdac46b3: CENTRE CENTRE 1.8.0\nIn company management or in observer mode, B opens the corporate headquarters.\nThe new areas are off the side 611More at docs/ Group160.md.
-63758d1be654c67a: CENTRE CENTRE 1.9.0\nIn company management or in observer mode, B opens the corporate headquarters.\nThe new areas are off the side 611More at docs/ Group160.md.
+7bfd799f8943191c: CENTRE CENTRE 2.0.0\nIn company management or in observer mode, B opens the corporate headquarters.\nThe new areas are off the side 611More at docs/ Group160.md.
 76eb1df505464cf7: CONCERT HOUSE
 ae1befb61b029e7b: COPY
 fe0e52d845627a85: COPY    /    BLOCK
@@ -10660,6 +10709,7 @@ ba53ea6a1170bf33: KR COPILER    /    GODMODE
 329b50b42aa796ad: KR COMPILER IDE
 00064743872df93f: KR COMPILER IDE    /    MOD INSPECTOR
 cb349f5e171e2d55: KR COMPILER IDE    /    REALITY REBUILD
+be5d70f80028f322: KR CONTROL CENTER   /   F3
 ee780f201eb3ca21: KR Combat Laboratory
 f3d0bcad0678368d: KR Compiler
 75b0136949b9ae0d: KR Compiler IDE
@@ -10668,6 +10718,7 @@ f3d0bcad0678368d: KR Compiler
 1a9eefc06aefdd48: KR Developer Control Center
 33ed6629dbc10d40: KR IDE
 3c578e097db50e0f: Starting KR IDE
+58759445aa9e2867: KR Coffee 9000 – Now with 300%% more chaos!
 f68d073bd326ea01: KR Localisation Studio
 b10b21c7a35aaf8e: KR MASTER
 e30fbb0155294634: KR MASTER ×
@@ -10690,6 +10741,7 @@ de666f8d7b899e82: POWER TRAIN
 99e61c575d56c954: KREUZ
 a452ec4396c5e666: KREUZ    /    BLOCK
 e6f0f4ce372f6572: KREUZ · BLOCK
+3baafcdf3ec9ce3c: KRVN
 fcff748efbbde9ed: KRVN   /   699  >
 fd5c2bcfe2f94cfb: KRVN unavailable. Check the broker and certificate.
 447bc0a1fb28cc1f: CUSTOMER SUPPORT
@@ -10756,6 +10808,7 @@ ceefff0ae0d9618f: Coffee from the roof
 924a5ea04d7def62: Coffee counts as working time.
 9200dfb362bd3745: Coffee Brewmaster
 600d7a3c28bb65af: The Coffee Effect
+044c684e757e39f4: Coffee inflation
 771ed04166fcf5a7: Coffee Cartel
 3392b2583c9951f8: Caffeine Catastrophe
 15fbaa7497449353: Coffee colossus
@@ -10821,6 +10874,7 @@ d26d1e5418866705: Campaign VII
 cb13f3acbcb12396: Campaign VII • Chapter 5, 10, 15 and further until 60
 0de242297fb542b0: Playing the campaign again
 22d3af025b5276e5: Campaign, Campus and Control Center
+3673f574b912d4f9: Campaigns
 3b62e4885745863b: Designing and sharing campaigns
 9869e6dfb54da7be: Combat
 246f1db39f3e5734: Fighting with life
@@ -10959,6 +11013,7 @@ d87f74cc86e2abba: No award in this shift.
 335d11791032073e: No release in stunning. Only after hitting all three press.
 12d1432b3b3d5c76: No meeting stored
 8b952376da7be6f9: No effects
+bb0c2b75b8b263cc: No entries
 34b898f88ac02e75: No extras collected
 e57ed390bfc5cb8d: No errors*
 6025b9afdd00cd13: No deliveries
@@ -11125,6 +11180,7 @@ c1c161fabc190b13: Co-worker Combo
 18be281c645ac7ea: Compilation canceled!
 8e2fffdd496bc966: Complete evacuation
 4e2d6a4135ee948e: Complete game plan
+aecc0cd6be23963a: Full programme
 0052ea0236545c6f: Importing full-service security
 02b79d18f1561d16: Composing
 edd5a250d10f5111: Agreement
@@ -11174,6 +11230,7 @@ e7d24bcc142f1913: Corporate ruins
 dc0aaec19e530084: Concert
 2e8e38cff74d67b7: Concert Hall
 69122261388708fb: Concert House.
+432ca1ae34b28a72: Coordination
 7f45fbde42555761: Head
 9712a85a5d9d074c: Head or evening work
 992a2eaab6ee9b7b: Copy
@@ -12103,6 +12160,7 @@ aa14fb4e44c4b02d: MEGA-KUVERT
 728ac6b8425a7c88: MEHMET MOTOR
 220a56b75d3fd453: MULTI-PLAYS
 560e4929d45f53f7: MY COMPETITION STEEL
+e989af3f8c0517c7: MY PROGRAMME
 df4a431ff6d24f0e: MASTERS
 c9289db7c12f5150: MEISTER + POKAL
 58e573989fe56e50: MASTER SCHOOL
@@ -12121,11 +12179,11 @@ efe282e864101878: WITH MILK
 96137445f9bf9484: COMPANIES
 118ee0b84b96a672: WEDNESDAY
 ca7d0fc028267290: WEDNESDAY   /   1.8.0
-d38552c02d5ea697: WEDNESDAY   /   1.9.0
+d428c3dba3cd8701: WEDNESDAY   /   2.0.0
 4ddb064c10ce4672: WEDNESDAY   /   676  >
 565fc5fab9cd6e11: WEDNESDAY   /   NEW IN 1.8.0
 0e8c984c7b314cf0: WEDNESDAY   /   VERSION 1.8.0
-17955b4c806a5a77: WEDNESDAY   /   VERSION 1.9.0
+c624c83a67fac361: WEDNESDAY   /   VERSION 2.0.0
 09167907b5ad4eb5: MO
 a28fda53612a36e4: MOBIL WORKS
 4e3b7f7c466c335a: MOD INSPECTOR
@@ -12243,6 +12301,7 @@ b07910426cf8820a: Majority at the table brings one point per second. 50.
 861944b5d1dadd22: Multiplayer modes: Introduction, Express Check, Career, Permanent Shift
 9ba057d16d9c7e86: My office
 8c691db7f055d7e0: My office. Your ID photo is at your desk.
+91bee4d3cae714c7: My programme
 d053f20ed74c03c6: My digital self is infected. Look for the fuses and leave me my mice!
 9763f98e3a0b8ab7: MeinStudio.epmod
 6ba336994e732970: MyStudio.epmod stored
@@ -12547,6 +12606,7 @@ ba08883a2e4fa346: Employees of the Month   /\s\s\s
 0ee9bb0c03021cd0: Employees were successfully digitized.
 b708533ec490ecac: Staff files
 bf18cf0d6061a7a8: Employee ID
+a8e4c61c7bbd45ce: Staff restaurant
 141b80566ff10fa4: Co-determination
 f1638098afff87bf: Play
 43f78752f43afeff: Players in the control zone stop your clock.
@@ -12709,6 +12769,7 @@ a9e3ece61fb70431: Mouse cross
 67dbf34c3ec54afc: Mill B
 5a2d37adad99d4f3: Munich
 09485067e94f44bb: Coin roll
+af64034c86022ed1: N
 aadb6cd76d838dad: N    Continuation
 d96bfbf7338788cb: N    Save by name
 1b14eb6a7ae4cc14: N    Select a new start
@@ -12778,7 +12839,7 @@ a3a84be54ce8e3c5: NEW IN 1.5.0   /   FINALLY TUESDAY
 5d47fabd48b34f9b: NEW IN 1.5.1   /   KR DEVELOPER CONTROL CENTER
 990d3d224761ef5f: NEW IN 1.5.2   /   BÜRO-OLYMPIADE AND FIRM-MORAL
 0e18e0f3f02fdd4b: NEW IN 1.5.3\n1 Leads to the local round, 2 the campaign and 3 for Rita's test copy.\nIn the Monday loop counts the sum of both runs.\nIn the derby, it means +1 Hits and +2 The score includes\nThe final step of each section. Finding the new master goals\nYou can check the personnel files. For online games, all versions are required 1.8.0.
-7b280ceb103df54a: NEW IN 1.5.3\n1 Leads to the local round, 2 the campaign and 3 for Rita's test copy.\nIn the Monday loop counts the sum of both runs.\nIn the derby, it means +1 Hits and +2 The score includes\nThe final step of each section. Finding the new master goals\nYou can check the personnel files. For online games, all versions are required 1.9.0.
+496af1ea3bc84894: NEW IN 1.5.3\n1 Leads to the local round, 2 the campaign and 3 for Rita's test copy.\nIn the Monday loop counts the sum of both runs.\nIn the derby, it means +1 Hits and +2 The score includes\nThe final step of each section. Finding the new master goals\nYou can check the personnel files. For online games, all versions are required 2.0.0.
 2603e1d1c1c5c44c: NEW SAMPLE TECHNIQUES
 da8a008dd1c436d1: NEW MODIES
 75276004f628a633: NEW LAYERS
@@ -12802,6 +12863,7 @@ a81de50e6ab99871: NORM    /    JUMP
 0d0bc1c2ea718acf: EMERGENCY SCREEN
 6fb485c5b5dd1b24: NULL
 082301e88e6c9093: COMPUTER ONLY
+de63913574d93e8d: ONLY THE HOST STARTS THE SHOW. GUESTS CHOOSE A SPECTATOR SLOT.
 709a7d44dd0fb18d: ONLY LOCAL
 ef27afc68fb4f7b3: After
 0f9ada1c218b207d: After 18 Watch with supplement only.
@@ -13163,6 +13225,7 @@ f2a37f06301d4af9: Only on trusted servers
 a5d2c9652e0288ed: Press only when the display J is identical.
 67dccca27ba7d353: Press only when the display J is identical. Esc breaks off.
 4e36693ed5ae8e0f: Saving the Espresso
+9c47c8b7169eb70d: Only the host starts the show. Guests choose a spectator slot.
 b1278312798b23a9: Only the host evaluates online rounds. There is no booking on guest PCs.
 3d27f6758b1cacfe: Healing only the outdoors
 7d28501144ac380d: Listen only to the recognized sections on the selected headset.
@@ -13202,6 +13265,7 @@ de5fb6ef413b7a91: Use the first return to align, and don't use the stroke until 
 b0b08a38b2bff5a4: Use your own code for each operator. Don't give it away. Watch.
 38479e500b6897c4: Use your own code for each operator. Don't give it away. Watch and AI wins won't earn season points.
 c628a0cca655914b: Use your character’s strengths and survive the competition.
+4f13e8221996c21b: UP NEXT
 812fdd0ad55f1dbe: Next arena
 f0067a679fee2364: Next Arena Propose
 445817dc57400319: Next match
@@ -13210,6 +13274,7 @@ b2b51a09e5c80ea3: Next round
 257b90bdb173f32a: Next round   /
 ac09c2330940a82e: Next round   /\s\s\s
 8d25688ecadbf5d1: Next page
+efa9505bcb0f2d9b: Up next
 ee8c870f789605e6: Next wave
 61ab90140bf56fd1: It's your turn next week.
 ffae1618020c822e: Next exercise
@@ -13478,7 +13543,7 @@ a6b4e1127cc37c58: PAPIERSTAU will reset you, your position will drop to zero at 
 0e70444a2f0d8f47: PARALLEL OPERATION
 9653700df40aaa52: PARALLEL OPERATIONS
 70a1604d2228970d: PARALLEL FIRMS
-1e106aa7fc4b7a93: PARKBANK
+1e106aa7fc4b7a93: PARK BENCH
 4264274d0fb59bc9: PARTNERS RESERVING
 8b0e4a017489dfd7: PARTY
 ac032280ebbbdb45: PASCAL
@@ -13859,7 +13924,7 @@ f6ea25abcc304876: Paper swirl · hits 60 %% own stress
 3991820cb0dfea54: Parallel post
 d4ba30258cb1b856: Parallel world
 f74f4108fa4916b4: Parcel chases courier
-5848a88e5e46b573: Parking Bank
+5848a88e5e46b573: Park bench
 4a2bc6ea32262d07: Parking bench.
 a17718a032588d1c: Parking deck
 80a59a8841fb7fa0: Parking fees for the shift
@@ -14233,6 +14298,7 @@ bd9a23209fbc42a6: Intern
 ccd60af7d5caaced: Price level
 7731fdd94e49aa35: Price level\s\s
 06f348e888869aae: Premiere
+eb62a97e04eb4e7d: Premium coffee machine
 8642948ac334e994: Pressure
 580c1bc9b2e91cdc: Pressure\s
 28fbdd748000ae5e: Press Special at GO and steer towards the stage.
@@ -14361,6 +14427,7 @@ dd1a4719388705a9: Since Tuesday. Give the update the last push.
 649d5a6481c652fd: Presentation Case
 789682c295dd3052: Land your special after blocking in the same round
 1cd9c5b54543f024: Presence
+565d899c65288744: Precision
 d8d9906287b5f71d: Precision Shift
 4cff182b2a1e3145: Precision throw
 6fc77bbc670d17c3: Precision throw  /  Objective 70 %%  /  up to 90 Points per flight
@@ -14693,6 +14760,7 @@ e01c342c8cb0485e: ROLL
 09496007b5d87dd3: RT
 76b9527c34819317: RTT max
 ada10ed030a8caa9: REST IN THE BUILDING
+4abb9ec4dcc1b53b: HALL OF FAME
 76b3cfdd41a5791d: ROUND
 e3c25033a524e5f5: CROSS-LAUGHTERS
 37fdefe048ec6069: CIRCULAR EMAIL
@@ -14754,6 +14822,7 @@ ff439df93da80c5c: Ralf counters at the last moment!
 af1f244358d67847: Ralf starts the debugger.
 1bb64deea93cd248: Ralf starts the debugger. Dr. Bug kindly asks for the password.
 167e0c5934429287: Ralf starts the test run of an old defense simulation.
+a498d13c1c66f982: Ralf updates the compiler
 78f3ff9769451ee6: Ralf is starting an update.
 2fb6d53a8de839d8: Ralf and team
 5560eae953874d1f: Ralf and team   •   Waves
@@ -14827,6 +14896,7 @@ a4440840b760e6e5: Reacting at LOS
 f871ea41ca41f957: Reacting
 1199a88f5ec8782c: Does Klaus not respond? Check the selected keyboard above.
 7d202b496cf4f633: Does Klaus not respond? Check the selected keyboard above. Esc or start pauses. Q or B leads from the break to the shift plan.
+13093b6bbf4d10d2: Reflexes
 7a50d0b16d6b7fb0: Real return
 3a962ec02eb9ea49: Rebellion
 eb8aadfc76509ca7: Planning for rebellion
@@ -15231,6 +15301,7 @@ e18439aa52a0e971: Retirement
 0cd8d21fce713a1b: Planning for retirement   •   from Team Leadership
 c0a800b65b555147: Sleep disturbance
 bcfd5ed59660be45: Resting zone
+f2c362e8da74503b: Hall of fame
 9fbbc819fe7e66aa: Run
 2d2f408af21afb4a: Run\s\s\s\s
 12e922e1e80e1661: Run experiment
@@ -15443,6 +15514,7 @@ ce98f75e42aedf4f: SEGMENTATION FAULT
 4175a8ed4ecd850d: SIDEWAYS
 3bacf63b88eb56a8: SECRETARIAT
 bd8065b4cf33ceb5: SECRETARIAT    /    Standard equipment
+a1634d6325ab337a: CONFIDENCE
 9bd9a0bcb9e7bcac: SENDING STUDY
 e57f56fe80c9db84: SERVER CATACOMBES
 584fa9f24225ef76: SERVERBROWS’
@@ -15476,6 +15548,7 @@ ac8923badc116abe: SUN
 94c2f3712dc7fe4b: SOUNDTRACK
 8926f752b2eb2e88: COLUMN
 c59680e487c17fab: SPAM!
+d945f8cab5675b35: CAPTURE A REFERENCE FIRST. THEN EXPORT BOTH SNAPSHOTS.
 a514521487de57e3: SPERRZONES
 e484c1d6ae6c4141: SPERRZONES    /    REPLACEMENT
 35ce8c8a4d678dc3: SPERRZONE · REPLACE
@@ -16125,6 +16198,7 @@ a610fe78c9fc6273: Second gauge
 40c283cea26e3b24: Playing by Yourself
 849886310af5cb75: Self-disclosure
 f7a4a6d83e0ca94f: Self-propelled
+5118fd281586a33a: Confidence
 fc63e31ac7c956ed: Selection
 c6daa01820711d8f: Selection of the connection
 23f03cb5f4a3d713: Select in the lobby
@@ -16384,6 +16458,7 @@ c7801e79043cc488: Savings goal and concerns with the six last memories.
 b91129668d4a3168: Transport chain
 e24130f1123560a0: Speed
 5b173f960d45e8a2: Checking for memory
+6ffe5b185add3d95: Capture a reference first. Then export both snapshots.
 6456f667fcf8750a: Memory errors
 83aef424fdaf20cd: Memory errors • 1
 83aef124fdaf1bb4: Memory errors • 2
@@ -17502,6 +17577,10 @@ bb13a1ff15b45d89: TV   /   RECOVERY
 a15ebcfc355c5f26: Tab    Arena +
 15d953037ac0451c: Tab   /   Ralf's key combinations
 007588716ac7b111: Tab   /   Further techniques and AI training
+7bf66c99edf0eef6: Tab   6
+7bf66d99edf0f0a9: Tab   7
+7bf67699edf0fff4: Tab   8
+7bf67799edf101a7: Tab   9
 754052a93e28d3ce: Tab   All
 5fdf2333fb20bdbd: Tab   Section     /     ↑ ↓   Select     /     ← →   Value     /     Enter   Executions
 e70c261ca3c56e79: Tab   Section     ← →   Changes     ↑ ↓   Measurement value
@@ -17680,7 +17759,7 @@ bafe7d3e69ce54ed: Control Reference
 8530632e81e9313a: Keyboard mirror and quick access
 b68d7562586954cd: Crime scene
 9bb3631c3afb4eb7: Crime scene\s
-e51e12459f65fb8a: Feeding pigeons
+e51e12459f65fb8a: Feed pigeons
 611f2d11945b0ae4: Dive in the rack
 a79423ca64f7f4a2: Exchanges
 d66dc3a1fb40e641: Exchange partners
@@ -18618,6 +18697,7 @@ fcce0ff40c60d375: CONNECTION SEPARATED!
 129f70fb7eb640e2: PERSONAL COLLEGES
 fec61f48d3f2f610: UNION HOUSE
 53a1ea4cee78b697: NEGOTIATION AREA
+2324ac4f02845f3a: SELL
 be2f09006dc2eb7c: LOSSED ALTCONSTRUCTION
 6dd6ec8ea1558e41: SHARED!
 4b89398e457bd7f5: PROVIDED!
@@ -18752,6 +18832,7 @@ e10b172c6a923c52: Negotiating Round
 0fc02aa6638c2833: Land your special after landing a punch in the same round
 a68ac75dcf4340dd: Prevent the endless night shift!
 0ed22ce5aef8c663: Interrogation
+b24ca0796c0ca77a: Sell
 a4402f131e8e47fc: Traffic so that the recoil does not stop you.
 2a0ccd377ec5b5e0: Reduction
 a01ccfb859b7a123: Shorten the middle approach, and an early change of direction will give you more space to slow down.
@@ -19066,6 +19147,7 @@ efa9ec4ddb716229: OTHER CASTS
 25179d333b6c618c: SWELL\s
 6ded2d22a7612fca: WORLD CARD
 777f6aa346866610: WORLD MARKET
+186834578daf27d9: WORLD CHAMPIONSHIP
 9073bdb11dae1dd0: SPACE SHIFT
 c60471de92adb069: IF IT HAKT
 a446e4e7f6d69e91: WHO IS PLAYING WITH?
@@ -19079,13 +19161,13 @@ a446e4e7f6d69e91: WHO IS PLAYING WITH?
 5dded5ffca09e890: WERNER WARTUNGSVERTRAG
 031a49431dd88c29: THEREOF!
 3809b5289e9e44de: REPEAL
-cc3a80f7991ec772: RECOVERY
+cc3a80f7991ec772: REPLAY
 1f2f183fc8da255e: WELCOME
 bff8ba0237bf3c33: WELCOME ON TUESDAY
 ad9ebdf8190a2aa9: WIND >>>
 be54b32518950f2a: WINDOWS
 4f8e424df6492a38: WINDOWS   /   VERSION 1.8.0
-5903654dfbddf9bf: WINDOWS   /   1.9.0
+fa18455f9714d1b9: WINDOWS   /   2.0.0
 3cae6066c226d007: WINDOWS UPDATE
 4ef240478f46f5e8: Windows x64
 a3fb1b85f9b206d3: WINDPARK
@@ -19321,6 +19403,7 @@ a0454ffad1afd7fa: Seabeds • 5
 dfd40db42983ca82: Changing world
 6742f7931b927bca: World map
 4d202aa6bd8d9850: World Market
+c26975ebb8e83519: World championship
 3eb15759909677d0: Space mail
 17d21b1fd08ca2d0: Space Shift
 4c9e8d924c9ab9fb: World tour
@@ -19570,7 +19653,7 @@ cb4fc49d48bfab39: Land your special after landing a punch in the same round
 a32a698a3ee85df0: Repeat the attempt with the same starting value and only change the
 a28f436241d0e882: Repeat the trial with the same starting value and change only the person, and the two companies run separately from the personal inventory.
 0abeaf6a65407131: Retry
-0f99d7ca5d2b4b52: Repeat
+0f99d7ca5d2b4b52: Replay
 8d4a1fcfd54cfbf1: Re-introduction
 fa0adeca356ef166: Weighing certificate
 cd59080253fc9582: Vienna
@@ -19867,6 +19950,7 @@ d7bfc5648dfee9b0: X saves under mods / MeinStudio.epmod In the game directory of
 7b4c30e28f487ee9: X changes to the tasks at the reception and to the successes in the archive.
 9c62b2f2b19bd5c9: X changes to the tasks at the reception and to the successes in the archive. Tab You come directly to the office simulation.
 1a3dd4ae71a4a564: X shows the shift accounting. Tyings share the title.
+9ac02621476dcaad: X × 2
 6786c25db19a21db: X opens the personnel files.
 095d5c07b5e92011: XL
 2ad0eb797ce31ef4: XP brings a level,
@@ -19885,6 +19969,7 @@ ec18ef1b383dc8f2: YVONNE
 a6f2645578b2d2bc: Year
 0d8b595e22ba26e3: Your soundtrack for each arena
 4226bf28e23535e4: Your team, your budget, your fans
+af64174c860250cd: Z
 5c56c6f419056207: Z    Playing alongside
 6761d6dc3b857f77: Z    Watching
 aa7566aa238c2ad1: YEAH!
@@ -19985,9 +20070,10 @@ ab4d7302f3b072ac: CUSTOMS HALL
 842ebbbd57a01b47: BACK
 a16a793a66f835c1: BACK TO THE FEES
 032b3958a9a53d47: COOPERATION ON THE CAMPUS
-eae7061087a29a9b: SUBJECTIVE
+eae7061087a29a9b: SPECTATORS
 3808a7f54b950b8f: SUBJECTIVE   /   F5
 c92a2316794d17ef: SURVEILLANCE
+22f727eb03fb8814: VIEWING ROOM
 2d34a382e4ab6bff: SUPERVISIONS AND PERSONS
 b82be3439c1a783b: OWN RISK INTRODUCTION
 306034a212693793: DEFINITELY REJECTED!
@@ -20134,6 +20220,7 @@ b77e9173f3ce33a0: Objectives
 daec32907bc58c39: Targets must be later than the source. Remove the active connection. Chapter number zero is for normal operation.
 3f7197e8fce1bbfa: Objectives and chairs
 9a44b60747619a4a: Objectives.
+4f8842ba02bbaaca: Accuracy
 daad4e94e94817b4: Target space.
 e5cce7ebfd8f5f1e: Target shooting
 59df57bee02a62ba: Target shooting  /  up to 10 Points per shot
@@ -20254,9 +20341,10 @@ fa6ecdb7e8b6ae3c: Additional service  •  Wages and +1 Can be
 c9d56cea228bebf2: Additional damage
 018caf4cd918c99f: Watch
 a7ca4ffc5ec7e809: Watch. You have to play for the personal files yourself.
-018cc34cd918eb9b: Viewers
+018cc34cd918eb9b: Spectators
 8fe0a0e44e4fe86e: Spectators can be there.
 4d891a66ad84f558: Spectator seat
+d61208a4846679d4: Viewing room
 0d58edf613acea8a: Add-on
 8c94b79c51ff8563: Acquisition supplement
 1dfef2aaf4124309: The contract was also tendered out.
@@ -22015,6 +22103,7 @@ a7d54406f684875c: × team    •
 8a418c4ee96e87f0: × speed
 7cde8f74abe95c40: × speed    •
 b5a6edb81dd73c4c: SURVEILLANCE!
+85631154cefdcc13: SKIPPED GAMES DO NOT COUNT AS COMPLETED.
 f80a08d31fd2c2a1: SUPERSON!
 6022c3dd40d8cbaa: Practice remote attacks against timekeepers. AI estimates the arrival of a projectile from speed and direction.
 260e2896f7f0e16b: Practice
@@ -22047,6 +22136,7 @@ fadba1755c361be4: Supersonic mail
 2b17bd66513dfc68: Summary
 71c0778121852d75: Skip
 86c5887f153b1fe9: Skipped
+a3b5928d9322f113: Skipped games do not count as completed.
 a694c777291f2b70: Survivors
 ed2e076260aacb2a: Survivors 100 Days of daily breakdowns without payment jam.
 c780d6e8c62f7f1b: Survive the machine riot
@@ -22341,6 +22431,7 @@ d6c5613b07685c8d: ←    Developer
 d112de31e7d5d305: ← Maintenance
 ef041f9a1e125b37: ← Maintenance\s\s\s
 f71953f8c2500602: ← On the left
+eaf17bbcfd9f525d: ← →
 1bf5f51cba117748: ← →   View       ↑ ↓   Sheets       Enter   Exporting CSV
 83c0916b84dfabd2: ← →   Section        ↑ ↓   Select        ENTER   Open        F6   CPU Match
 1406b10dce8cde7a: ← →   Moving    /    Tab   Changing the game    /    F6   Autopilot
@@ -22378,6 +22469,7 @@ f37dc862938f3453: ← → Change
 cbfdd416c27703f1: ↑    Loud
 dd167d728395c78e: ↑  Group A     Places 1 – 32  ↓
 389a511cc20cf719: ↑  Group B     Places 33 – 64  ↓
+0877b193ba2b71e1: ↑ ↓
 1d4316ca5195b637: ↑ ↓   Action    Enter   Confirmation    ← →   Table 1    Esc   Cancel Duel or Series
 bc36c665fde4bc0c: ↑ ↓   Select     /     ENTER   Take Control     /     ESC   Back
 e3f02969f5cf633a: ↑ ↓   Select     /     Tab   Re-test     /     Enter   Executions

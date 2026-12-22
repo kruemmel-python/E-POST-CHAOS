@@ -141,6 +141,7 @@ void click(float x,float y,int button){
     if(panel==8&&y>=575&&y<650){key(SDLK_R);return;}
     if(panel==21){key(SDLK_RETURN);return;}
     if(panel==13){
+        if(studio::remaining)return;
         if(y>565&&studio::length())studio::index=clamp(int(studio::length()*x/1280),0,studio::length()-1);
         else key(SDLK_SPACE);
         return;
@@ -196,7 +197,7 @@ void draw(){
         stripe(125,52,1030,104,ink);poster("RALFS ENTWICKLERZIMMER",640,98,57,gold);
         box(120,186,264,237,ink);box(130,196,244,217,0x0b2433);
         label("KR   /   TATARUS",252,232,21,0x6dfbac);
-        label("Build 1.9.0",252,292,20,milk);
+        label("Build 2.0.0",252,292,20,milk);
         label("Keine Fehler*",252,363,20,0x6dfbac);
         label("*bis zum nächsten Update",640,559,18,pale,1);
         label("Enter   Als Ralf ins Labor      /      Esc   Zurück",640,655,24,milk,1);

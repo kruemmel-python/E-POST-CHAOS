@@ -24,7 +24,14 @@ int testGame(){
     command(SDLK_F1);snap("Spielhilfe.png");command(SDLK_ESCAPE);
     command(SDLK_RETURN);check(scene==Round,"Start");
     Keys keys[4]{};
-    for(int i=0;i<162;i++)tick(keys);
+    {
+        studio::Sequence captured;
+        for(int i=0;i<162;i++){
+            tick(keys);
+            if(frame>=0&&!(frame&1))captured.frames.push_back(online::makeView(-1,true));
+        }
+        check(studio::exportProof(std::move(captured)),"Mediathek AVI ab erstem Bild und Abbruch");
+    }
     command(SDLK_ESCAPE);int saved=frame;tick(keys);check(scene==Pause&&frame==saved,"Pause");
     command(SDLK_RETURN);
     keys[0].jump=true;tick(keys);tick(keys);keys[0]={};
@@ -603,6 +610,52 @@ int testGame(){
             tour::tick(.12f);
             check(!tour::setting::exercise::active(j),"Stationsende "+to_string(j));
         }
+    }
+    {
+        namespace tv=hub::broadcast::marathon;
+        namespace ca=hub::campus;
+        namespace mon=ca::control::monitor170;
+        check(tv::selfTest(),"TV Spielplan Paarungen WM und Wiederaufnahme");
+        check(online::tv::selfTest(),"TV Raum Stimmen Reaktionen und Paketgrenzen");
+        check(ca::stadt::zeitung::test(),"Firmenstadt Gedächtnis und Archiv");
+        auto oldSave=saveFile;saveFile.clear();
+        hub::firm::testing=false;scene=Lobby;hub::panel=0;
+        portal::enter();command(SDLK_4);
+        check(tv::menu&&hub::panel==29,"TV Start Taste 4");
+        tv::key(SDLK_ESCAPE);hub::panel=0;portal::enter();portal::point(1150,600,true);
+        check(tv::menu&&hub::panel==29,"TV Marathonmenü per Klick");snap("TV200.png");
+        tv::key(SDLK_F6);check(tv::on&&cpuShow,"TV KI-Start");
+        if(tv::on){
+            tv::key(SDLK_SPACE);int before=tv::ticks;tv::advance();
+            check(tv::paused&&before==tv::ticks,"TV Pause");
+            tv::key(SDLK_SPACE);
+            Keys neutral[4]{};
+            for(int i=0;i<18000&&tv::on&&tv::st.pos==0;i++){
+                tick(neutral);hub::broadcast::tick();tv::advance();
+            }
+            check(tv::st.pos==1&&!tv::st.fault&&!tv::st.skip,"TV echter Kampf bis zum Wechsel");
+            if(tv::on)tv::key(SDLK_ESCAPE);
+        }
+        check(!tv::on,"TV Ende");
+        tv::menu=false;
+        auto work=std::filesystem::current_path()/"Monitor200";
+        std::filesystem::create_directories(work);
+        saveFile=work/"Stempelpass.txt";
+        leben::open(work);
+        for(int i=0;i<600&&!leben::view.values[79].steps;++i){SDL_Delay(20);ca::senses(.02f);}
+        hub::open(56);
+        for(int i=0;i<1500&&!ca::control::ready();++i){SDL_Delay(20);hub::update(.02f);}
+        check(ca::control::ready(),"Monitor Testkopie bereit");
+        mon::shown=true;mon::tab=5;mon::item=0;
+        mon::key(SDLK_F5,0,0);
+        mon::key(SDLK_F6,0,0);
+        check(mon::reference.valid&&mon::noteLine.ends_with(".csv")&&std::filesystem::exists(work/mon::noteLine)&&std::filesystem::exists(std::filesystem::path(work/mon::noteLine).replace_extension(".json")),"Monitor CSV und JSON geschrieben");
+        auto sample=mon::take();
+        bool valid=true;
+        for(int i=0;i<castSize;++i)for(int j=0;j<6;++j)
+            valid&=mon::read(sample,5,j,i,0).value==ca::stadt::zeitung::metrics(i)[j];
+        check(valid,"Monitor 600 Karrierewerte");snap("Karriere200.png");
+        ca::control::closeConsole();leben::close();saveFile=oldSave;
     }
     clearText();SDL_DestroyRenderer(r);SDL_DestroySurface(surface);SDL_Quit();
     return errors?3:0;

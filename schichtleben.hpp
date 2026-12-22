@@ -61,6 +61,7 @@ void resetDay(){
 #include "dienstplan160.hpp"
 #include "spiele160.hpp"
 #include "vorstand160.hpp"
+namespace setting::exercise {void render(int,int,float,float,float,float,float);}
 #include "firma170.hpp"
 int moraleTarget(int exhausted,int resting){
     const auto& d=data;
@@ -122,6 +123,7 @@ void operations(){
         if(!d.morale){goods=0;find(97);report("Streik! Prüfe Lohn, Pausen und Kaffeepreis.");}
         if(d.weather==3)goods=goods*3/4;
         goods=goods?economy::production(goods):0;
+        if(stadt::enabled()&&stadt::zeitung::owns(9))goods+=goods/5;
         d.output=min(1000000000,d.output+goods);
         d.budget=clamp(d.budget+goods*3+d.coffeePrice*d.staff/5-d.staff*d.salary/2,0,1000000000);
         board::tick(goods);stadt::tick();

@@ -250,11 +250,14 @@ void walkers(){
         oval(u,v,37,9,ink,145);
         if(hot)oval(u,v,29,6,gold,190);
         bool works=world.crew[i].task==DutyWork&&world.crew[i].aim==j;
-        actor(i,u,v-(dance?abs(29*sin(sec*8+i)):0),.84f,u<x?1:-1,e.moving>.3?sin(sec*9+i):.18f*sin(sec*2+i),dance||(works&&sin(sec*3+i)>.75),0);
+        bool coaching=stadt::zeitung::session(i);
+        if(coaching)exercise::render(j,i,u,v,.84f,5.f,viewOptions.calm()?1.f:std::fmod(sec+.21f*i,5.f));
+        else if(world.crew[i].aim==j&&(world.crew[i].task==DutyClean||world.crew[i].task==DutyFix))exercise::render(world.crew[i].task==DutyClean?63:17,i,u,v,.84f,5.f,std::fmod(sec,5.f));
+        else actor(i,u,v-(dance?abs(29*sin(sec*8+i)):0),.84f,u<x?1:-1,e.moving>.3?sin(sec*9+i):.18f*sin(sec*2+i),dance||(works&&sin(sec*3+i)>.75),0);
         box(u-65,v+5,130,23,ink,232);box(u-65,v+5,4,23,tag);
         label(roles[i].name,u+2,v+16,15,tag,1,0,119);
         if(hot||visible.size()<=5){
-            box(u-62,v+28,124,20,shadow,228);label(duty(i),u,v+38,13,milk,1,0,119);
+            box(u-62,v+28,124,20,shadow,228);label(coaching?string(tasks[j]):duty(i),u,v+38,13,milk,1,0,119);
         }
     }
     bool training=exercise::active(j);

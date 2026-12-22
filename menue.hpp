@@ -10,6 +10,7 @@ float until=0;
 void info(string s){notice=s;until=t+2;}
 #include "konfiguration.hpp"
 #include "tasten.hpp"
+namespace hub::broadcast::marathon {void host();}
 #include "netz.hpp"
 #include "personal.hpp"
 #include "halle.hpp"
@@ -78,6 +79,8 @@ void choice(int d){
     slot[cursor]=(slot[cursor]+castSize+d)%castSize;tone(530,720,.055f);
 }
 void command(SDL_Keycode k){
+    if(online::tv::key(k))return;
+    if(hub::broadcast::marathon::key(k))return;
     if(wed::key(k)||combatlab::key(k))return;
     finder::resume();
     if(finder::shown){finder::key(k);return;}
@@ -238,6 +241,7 @@ void portal::dispatch(int n){
         case 18:command(SDLK_F8);enter();break;
         case 19:command(SDLK_F7);break;
         case 20:quit=true;break;
+        case 60:hub::open(29);hub::broadcast::marathon::key(SDLK_M);break;
         case 56:opt.rule=Classic;break;
         case 57:opt.rule=Story;startMatch();break;
         case 58:hub::open(56);hub::campus::control::ritaStart();break;
@@ -247,6 +251,7 @@ void portal::dispatch(int n){
 }
 void click(float x,float y,int button){
     SDL_RenderCoordinatesFromWindow(r,x,y,&x,&y);
+    if(hub::broadcast::marathon::on){if(y<90)command(SDLK_ESCAPE);else if(scene==Result)command(SDLK_RETURN);return;}
     if(wed::click(x,y,button)||combatlab::click(x,y,button))return;
     finder::resume();
     if(finder::shown){finder::click(x,y,button);return;}
@@ -482,7 +487,7 @@ void render(){
     if(scene==Round&&course::step>=0)trainingHint();
     if(help||scene==Pause||scene==Result)overlay();
     if(scene==Result&&!help){if(trainerRound==desk::sheet.id)trainer::draw();else label("F4  KI-Trainer",1164,653,16,gold,1);}
-    hub::broadcast::overlay();hub::toast();
+    hub::broadcast::overlay();hub::toast();online::tv::draw();
     if(online::panel)online::draw();
     else if(t<until&&page==0&&scene==Round){
         if(evTime<=205&&rule!=Chief&&course::step<0){

@@ -8,13 +8,13 @@ struct Sequence {
 } tape;
 int slotId=0,index=0,speed=2,remaining=0;
 float cx=640,cy=360,zoom=1,phase=0;
-bool playing=false,supercut=false,hide=false,photo=false,loaded=false;
+bool highlight=false,playing=false,supercut=false,hide=false,photo=false,loaded=false;
 const float rates[]={.25f,.5f,1,1.5f,2};
 string message;
 fs::path location(){return saveFile.parent_path()/("Film-"+to_string(slotId+1)+".epcr");}
 void record(){
     if(!portal::enabled||online::client()||scene!=Round||course::step>=0||testBench)return;
-    if(tape.id!=desk::sheet.id||loaded){tape={};loaded=false;tape.id=desk::sheet.id;}
+    if(tape.id!=desk::sheet.id||loaded){tape={};loaded=highlight=false;tape.id=desk::sheet.id;}
     if(frame<0||(frame&1)||tape.frames.size()>=54000)return;
     int n=int(tape.frames.size()),hits=0,falls=0;
     for(auto s:run.stats){hits+=s.hits;falls+=s.falls;}
@@ -26,9 +26,10 @@ void record(){
     tape.falls=falls;
     tape.frames.push_back(online::makeView(-1,true));
 }
-bool save(){
+bool save(fs::path path={}){
     if(saveFile.empty()||tape.frames.empty())return false;
-    auto path=location(),tmp=path;tmp+=".tmp";
+    if(path.empty())path=location();
+    auto tmp=path;tmp+=".tmp";
     std::ofstream out(tmp,std::ios::binary);
     out<<"EPC14 "<<tape.frames.size()<<" "<<tape.cuts.size()<<"\n";
     for(auto n:tape.cuts)out<<n<<"\n";
@@ -58,8 +59,9 @@ struct Restore {
         rule=r0;stage=s0;chapter=c0;winner=w0;limit=l0;autoNext=a0;online::replayPercent=rp;
     }
 };
-bool load(){
-    auto path=location();std::error_code ec;
+bool load(fs::path path={}){
+    if(path.empty())path=location();
+    std::error_code ec;
     if(fs::file_size(path,ec)>180000000||ec)return false;
     Restore guard;
     std::ifstream in(path,std::ios::binary);Sequence next;int n,h;string magic;
@@ -74,7 +76,13 @@ bool load(){
         next.frames.push_back(std::move(s));
     }
     if(in.peek()!=EOF)return false;
-    loaded=true;tape=std::move(next);index=0;phase=0;playing=supercut=false;return true;
+    loaded=true;highlight=false;tape=std::move(next);index=0;phase=0;playing=supercut=false;return true;
+}
+bool loadHighlight(const fs::path& path){
+    if(remaining||!load(path))return false;
+    highlight=true;hide=photo=false;message.clear();
+    zoom=1;cx=640;cy=360;
+    return true;
 }
 // AVI 1.0, single silent 24-bit DIB stream. No codec or external process required.
 struct Clip {
@@ -86,9 +94,15 @@ struct Clip {
     void word(int v){out.put(char(v));out.put(char(v>>8));}
     void d(int v){word(v);word(v>>16);}
     bool start(int n){
-        if(!n||saveFile.empty())return false;
+        if(n<=0||n>240||saveFile.empty()||out.is_open())return false;
         file=saveFile.parent_path()/("Clip-"+to_string(GetTickCount64())+".avi");
-        out.open(file,std::ios::binary);if(!out)return false;
+        std::error_code ec;
+        for(int i=1;fs::exists(file,ec);++i){
+            if(ec||i>1000)return false;
+            file=saveFile.parent_path()/("Clip-"+to_string(GetTickCount64())+"-"+to_string(i)+".avi");
+        }
+        if(ec)return false;
+        out.clear();out.open(file,std::ios::binary);if(!out)return false;
         total=n;failed=false;
         out<<"RIFF";d(224-8+n*(8+bytes)+8+16*n);out<<"AVI LIST";d(192);out<<"hdrlavih";d(56);
         for(int v:{33333,bytes*30,0,16,n,0,1,bytes,640,360,0,0,0,0})d(v);
@@ -98,8 +112,9 @@ struct Clip {
         out<<"strf";d(40);d(40);d(640);d(360);word(1);word(24);
         for(int v:{0,bytes,0,0,0,0})d(v);
         out<<"LIST";d(4+(8+bytes)*n);out<<"movi";
+        if(!out){close(true);return false;}
         remaining=n;
-        return bool(out);
+        return true;
     }
     void close(bool abort=false){
         if(!out.is_open())return;
@@ -150,7 +165,13 @@ void key(SDL_Keycode k){
         auto it=std::find_if(tape.cuts.begin(),tape.cuts.end(),[](int j){return j>index+61;});
         index=it==tape.cuts.end()?0:*it-60;playing=true;
     }
-    if(k==SDLK_V){playing=false;supercut=false;if(!clip.start(min(240,length()-index)))message="Export fehlgeschlagen";}
+    if(k==SDLK_V){
+        playing=false;supercut=false;
+        // A marathon highlight is already cut. Export the entire sequence even
+        // after auto-play reached the last frame. Keep normal studio trimming.
+        if(highlight||index>=length()-1)index=0;
+        if(!clip.start(min(240,length()-index)))message="Export fehlgeschlagen";
+    }
 }
 void update(float delta){
     if(remaining||!length()||!playing)return;
@@ -213,5 +234,36 @@ void draw(){
     label("Leertaste   Play / Pause      ← →   Schritt      ↑ ↓   Tempo      N   Szene      A   Highlights      H   HUD      ESC   Zurück",640,630,18,milk,1);
     label("Q / E   Zoom      J I U K   Kamera      R   Reset      P   Foto      V   AVI bis 8 s      TAB   Platz      S / L   Sichern / Laden",640,663,18,pale,1);
     label(remaining?"Export   "+to_string(remaining)+" Bilder übrig   /   Esc bricht ab":message.empty()?"F   Ordner öffnen   •   Keine Sprachaufzeichnung":message,640,697,18,gold,1);
+}
+// Called by the headless renderer with consecutive snapshots from a real match.
+bool exportProof(Sequence captured){
+    if(captured.frames.size()<3||remaining||scene!=Round)return false;
+    auto before=online::makeView(-1,true);
+    auto previous=std::move(tape);auto oldPath=saveFile;
+    std::error_code ec;
+    auto dir=fs::current_path()/"TV-Export-Test";
+    fs::create_directories(dir,ec);
+    saveFile=dir/"Profil.txt";
+    tape=std::move(captured);tape.cuts.push_back(1);
+    auto path=dir/"Marathon.epcr";
+    int count=length();
+    bool ok=!ec&&save(path)&&loadHighlight(path)&&length()==count;
+    if(ok){
+        index=count-1;
+        key(SDLK_V);
+        ok=remaining==count;
+        if(ok){draw();flush();ok=remaining==count-1;}
+        key(SDLK_ESCAPE);
+        ok=ok&&!remaining&&!fs::exists(clip.file,ec)&&!ec;
+    }
+    if(ok){
+        index=count-1;key(SDLK_V);
+        for(int i=0;i<count&&remaining;i++){draw();flush();}
+        ok=!clip.failed&&!remaining&&fs::file_size(clip.file,ec)==232u+size_t(count)*(Clip::bytes+24)&&!ec;
+    }
+    if(remaining)clip.close(true);
+    tape=std::move(previous);saveFile=oldPath;
+    loaded=highlight=playing=supercut=false;index=0;message.clear();reset();
+    return ok&&before==online::makeView(-1,true);
 }
 }

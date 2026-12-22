@@ -29,8 +29,8 @@ int main(){
     }
     command(SDLK_F5);check(mm::reference.valid,"reference");
     ++firm::data.budget;
-    for(int i=0;i<5;i++){
-        cc::click(120+i*240,107);
+    for(int i=0;i<6;i++){
+        cc::click(120+i*200,107);
         check(mm::tab==i,"page");
         for(int j=0;j<6;j++){
             cc::click(100+400*(j%3),252+(j/3)*120);check(mm::item==j,"metric");
@@ -43,7 +43,8 @@ int main(){
     command(SDLK_F6);
     std::ifstream input(work/mm::noteLine);int rows=0;string row;
     while(std::getline(input,row))rows++;
-    check(rows==30319,"export rows");
+    check(rows==30319+600,"export rows including careers");
+    check(std::filesystem::exists(std::filesystem::path(work/mm::noteLine).replace_extension(".json")),"JSON export");
     command(SDLK_ESCAPE);check(panel==56&&!mm::shown,"back to console");
     cc::click(728,35);check(mm::shown,"monitor click");
     cc::click(1110,39);command(SDLK_ESCAPE);

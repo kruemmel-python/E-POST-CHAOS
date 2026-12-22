@@ -234,6 +234,7 @@ bool admit(Link& x,const string& body){
             if(c.until<=now||c.key!=body.substr(1))continue;
             for(auto& peer:peers)if(peer.id==i)return false;
             if(!audience(i)){
+                if(tv::running)return false;
                 if(!large){
                     if(i>=4||c.round!=desk::sheet.id||scene==Lobby||slot[i]!=c.role||(p[i].mode&&p[i].mode!=3)||mode[i]==remote)return false;
                     if(playback>=0&&finalFrame.actors[i].mode)finalFrame.actors[i].mode=remote;
@@ -248,6 +249,7 @@ bool admit(Link& x,const string& body){
     }
     if(denied.size()>=5)return false;
     bool watch=body.starts_with("WATCH14-");
+    if(tv::running&&!watch)return false;
     bool ongoing=scene!=Lobby||gross::active();
     if(!watch&&ongoing&&(!lateEntry||(!gross::active()&&(scene!=Round||solo(opt.rule)||opt.rule==Cup))))return false;
     string suffix=phrase.empty()?"":"|"+phrase;

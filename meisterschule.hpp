@@ -9,6 +9,7 @@ const string skills[][3]={{"Debugger","Compiler","Multicore"},{"TATARUS","AURELI
 int freePoints(int k){auto a=data.skills[k];return data.experience[k]/300-a[0]-a[1]-a[2];}
 int target(int k){return (k+11+data.prestige[k]%34)%castSize;}
 void lifeKey(SDL_Keycode k,int h,int v,bool ok,bool tab){
+    if(panel==29&&broadcast::marathon::key(k))return;
     bool bots=k==SDLK_F6;
     if(panel==29||panel==30){
         if(tab){panel=panel==29?30:29;side=data.match%8;return;}

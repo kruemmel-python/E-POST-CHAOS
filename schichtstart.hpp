@@ -89,7 +89,7 @@ void point(float x,float y,bool press){
     }
     if(press){
         entered=t;
-        if(x>=610&&x<1240&&y>=575&&y<628){dispatch(56+int(x-610)/210);return;}
+        if(x>=610&&x<1240&&y>=575&&y<628){int item=int(x-610)/158;dispatch(item==3?60:56+item);return;}
         if(x>1070&&x<1240&&y>=268&&y<403){printer();if(++prints%10==0&&prints!=100)reveal("Drucker im Urlaub. Vertretung ebenfalls.");return;}
         if(x>=935&&x<1210&&y>=404&&y<=545){reveal("Ralf programmiert gerade den nächsten Bug.");return;}
         if(x>802&&x<1010&&y>=660){dispatch(21);return;}
@@ -128,6 +128,7 @@ void key(SDL_Keycode k){
         return;
     }
     secret=k==code[0];
+    if(k==SDLK_4){dispatch(60);return;}
     if(k>=SDLK_1&&k<=SDLK_3){dispatch(56+int(k-SDLK_1));return;}
     if(k==SDLK_UP||k==SDLK_W)pick=(pick+rows()-1)%rows();
     else if(k==SDLK_DOWN||k==SDLK_S)pick=(pick+1)%rows();
@@ -223,10 +224,10 @@ void draw(){
         label(!tab&&!i?"Kampftutorial":entries[tab][i-(!tab)],330,y+23,hot?27:23,milk,1,0,375);
         if(hot)label("›",535,y+20,40,milk);
     }
-    const string paths[]={"1   Feierabend","2   Kampagne","3   Rita testen"};
-    for(int j=0;j<3;j++){
-        box(610+j*210,575,204,53,ink);
-        label(paths[j],712+j*210,601,20,j==2?mint:gold,1,0,191);
+    const string paths[]={"1   Feierabend","2   Kampagne","3   Rita testen","4   "+language::translate("KI-Marathon")};
+    for(int j=0;j<4;j++){
+        box(610+j*158,575,154,53,j==3?gold:ink);
+        label(paths[j],687+j*158,601,19,j==3?ink:j==2?mint:gold,1,0,142);
     }
     label(selection()==tutorial?"Schritt für Schritt mit deiner Steuerung":tips[tab][pick-(!tab)],299,637,18,gold,1,0,506);
     box(0,659,1280,61,0x0b1021);box(0,659,1280,2,0x3e4563);
@@ -239,7 +240,7 @@ void draw(){
     box(981,628,259,31,0x176354);
     label(language::english?"N / LB   Wednesday":"N / LB   Mittwoch",1110,643,18,milk,1);
     label(language::english?"F1 / RS   Game hub and search":"F1 / RS   Spielzentrale & Suche",793,643,18,gold,1,0,350);
-    label("E-POST   /   1.9.0",1167,690,18,mint,1);
+    label("E-POST   /   2.0.0",1167,690,18,mint,1);
     if(device){
         box(0,0,1280,720,ink,205);
         bool en=language::english;

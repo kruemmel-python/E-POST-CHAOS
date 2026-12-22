@@ -179,9 +179,11 @@ int wireId(int index){return index>=4?index+2:index;}
 int indexOf(int id){return id>=6?id-2:id;}
 int myVoiceId(){return host()?0:viewer||server.id>=6?server.id:seat;}
 bool connected(int i){return inRoom()&&i>=0&&i<4&&(i==0||mode[i]==remote);}
+namespace tv { bool running=false; }
 #include "netzteam.hpp"
 #include "netzrunde.hpp"
 #include "netzraum.hpp"
+#include "netztv.hpp"
 void broadcastAudio(int from,const string& body){
     // Only the host assigns a sender. No echo and no backlog behind game traffic.
     string packet=body+char(from);
@@ -197,6 +199,7 @@ void sendAudio(const string& body){
 void dropPeer(Link& x){
     if(x.id>0){
         int i=x.id;
+        tv::forget(i);
         if(!x.session.empty()&&(scene!=Lobby||i>=4||large))
             claims[i]={x.session,SDL_GetTicks()+20000,desk::sheet.id,x.oldMode,i<4?slot[i]:extended(i)?fleetRole[indexOf(i)]:0,badge[i].group,x.channel};
         if(x.player()&&badge[i].afk&&mode[i]==remote&&p[i].mode==3)p[i].mode=remote;
@@ -225,6 +228,7 @@ void dropPeer(Link& x){
 }
 void cleanupTransfer(bool);
 void leave(string reason="",bool preserve=false){
+    tv::stop();
     rememberQuality();cleanupTransfer(preserve);clearClip();
     if(host())for(auto& peer:peers)if(peer.id>0)peer.write("!");
     if(!preserve){
@@ -367,7 +371,7 @@ bool hostMessage(Link& x,const string& body){
         }
         return true;
     }
-    if(audience(x.id))return body=="W";
+    if(audience(x.id))return body=="W"||tv::request(x.id,body);
     if(body.size()==2){
         int value=(unsigned char)body[1];
         if(body[0]=='q'&&value==8&&x.combat){
@@ -450,6 +454,7 @@ bool clientMessage(const string& body){
     }
     if(body=="!"){serverEnded=true;return false;}
     if(body.empty())return false;
+    if(body[0]=='t')return viewer&&tv::receive(body);
     if(body[0]=='D')return receiveDetails(body);
     if(body[0]=='J')return receiveLarge(body);
     if(body[0]=='Z')return receiveWorld(body);
@@ -468,7 +473,7 @@ bool clientMessage(const string& body){
     if(!body.empty()&&body[0]=='L')return receiveRoster(body);
     if(body.size()==2+voice::samples&&body[0]=='V'){
         int id=(unsigned char)body.back();
-        if(id>=endpointCount||id==myVoiceId()||(viewer!=audience(id)))return false;
+        if(id>=endpointCount||id==myVoiceId()||(viewer!=audience(id)&&!(viewer&&tv::running&&id==0)))return false;
         if(!viewer||audienceOn())listenTo(id,body.data()+1);
         return true;
     }
@@ -688,6 +693,7 @@ void advance(Keys* keys,Keys guestInput){
     }
     if(host()&&people())rollback::step(keys);else tick(keys);
     if(host()&&people()){
+        tv::sync();
         uint64_t now=SDL_GetTicks();
         if(scene!=Round&&scene!=Replay&&now-lastUpdate<75)return;
         lastUpdate=now;

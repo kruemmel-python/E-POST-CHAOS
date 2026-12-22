@@ -256,6 +256,7 @@ Keys readControls(int m){
     return {(a>10000||held(SDL_GAMEPAD_BUTTON_DPAD_RIGHT))-(a< -10000||held(SDL_GAMEPAD_BUTTON_DPAD_LEFT)),
         action(0),action(1),action(2),action(4),action(3)};
 }
+#include "tvprogramm.hpp"
 #include "test.hpp"
 #include "netzcampus.hpp"
 #include "netztest.hpp"
@@ -462,7 +463,7 @@ int play(){
             hub::previous();academy::local=!online::inRoom()&&!customSession;if(gross::active()&&!online::inRoom()){
                 Keys party[8]{};party[0]=guest;gross::tick(party);
             }else online::advance(keys,guest);
-            hub::mods::advance();hub::cinema::tickFX();if(!customSession)studio::record();hub::finish();hub::broadcast::tick();wed::advance();lag-=dt;
+            hub::mods::advance();hub::cinema::tickFX();if(!customSession)studio::record();hub::finish();hub::broadcast::tick();wed::advance();hub::broadcast::marathon::advance();lag-=dt;
         }
         course::flushStatus();flushBook();modi::update();hub::update(elapsed);updateCaptions();playMusic();hub::renderFrame(lag/dt);combatlab::draw();wed::overlay();hub::campus::control::studio180::inspectFrame();
         if(smoke){
