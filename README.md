@@ -13,13 +13,15 @@
 
 Mit **KR Virtual Network 2.0** findet ihr Mitspieler über eine gemeinsame Raumliste. Ihr könnt euch zum Kampf verabreden, bei der Dauer-WM zusehen oder gemeinsam entscheiden, ob die nächste Investition in Personal, Maschinen oder Kaffee fließt.
 
+**Aktualisierte Spielfiguren** · Die Figuren bewegen Knie und Füße beim Laufen jetzt abgestimmt auf den Schritt. Schatten unter den Schuhen machen den Kontakt zur Plattform deutlicher. Die Änderungen sind in den Paketen für Windows, Linux mit Wine und im KR-Quellcode enthalten.
+
 ### Downloads für 2.1.0
 
 | Download | Größe in Byte |
 |---|---:|
-| [Spiel für Windows x64 · alle 20 Handbücher](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.1.0/EPostChaos-2.1.0-Windows-x64.zip) | 1.108.015.305 |
-| [Spiel für Linux x64 mit Wine · experimentell](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.1.0/EPostChaos-2.1.0-Linux-x64-Wine.tar.gz) | 101.733.923 |
-| [Developer-ZIP · bereinigtes KR-Projekt](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.1.0/EPostChaos-2.1.0-Developer.zip) | 85.376.082 |
+| [Spiel für Windows x64 · alle 20 Handbücher](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.1.0/EPostChaos-2.1.0-Windows-x64.zip) | 1.099.311.621 |
+| [Spiel für Linux x64 mit Wine · experimentell](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.1.0/EPostChaos-2.1.0-Linux-x64-Wine.tar.gz) | 100.121.910 |
+| [Developer-ZIP · bereinigtes KR-Projekt](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.1.0/EPostChaos-2.1.0-Developer.zip) | 85.383.486 |
 | [KRVN 2.0 · Server für Windows x64](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.1.0/KRVN-2.0-Windows-x64.zip) | 11.488.867 |
 | [KRVN 2.0 · nativer Server für Linux x64](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.1.0/KRVN-2.0-Linux-x64.zip) | 12.724.420 |
 | [Prüfberichte und Aufnahmen](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.1.0/EPostChaos-2.1.0-Pruefberichte.zip) | 355.591 |
