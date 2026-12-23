@@ -413,144 +413,318 @@ void actor(int k,float x,float y,float size,int dir,float walk,float punch,float
             lift+=.12f*pulse+abs(lift)*build.lean*.065f;
         }
     }
-    for(int s:{-1,1}){
-        float foot=s*(10+walk*build.step),fy=-6-abs(lift)*4-max(0.f,s*walk)*build.step;
-        line(s*7,-26,foot,fy,14,ink);
-        line(s*7,-26,foot,fy,8,0x42466a);
-        disc(foot+2,fy,10,5,ink,1);box(foot-6,fy+2,17,2,milk);
+    // Grounded soft contact shadow under the feet so characters sit firmly on platforms.
+    oval(0,0,22.f+abs(walk)*3.f,4.5f,0x191124,78);
+    // Articulated 2-bone IK legs with opposing stride, constant bone lengths, and pitched boots.
+    const float swing=clamp(walk,-1.15f,1.15f);
+    const float strideAmt=min(1.f,abs(swing));
+    const C pantCol=k==devId?0x2e3148:mixCol(0x3a4060,f.shade,0.28f);
+    const C bootCol=mixCol(0x28233a,f.shade,0.18f);
+    const float stanceW=pose?12.5f:(abs(punch)>.25f?13.f:9.5f);
+    const float maxStep=min(13.5f,build.step*1.45f);
+    const float L1=12.4f,L2=12.2f;
+    // Draw the further/trailing leg first for clean depth layering.
+    int legOrder[2]={swing>=0.f?-1:1,swing>=0.f?1:-1};
+    for(int idx=0;idx<2;idx++){
+        int s=legOrder[idx];
+        float phaseLeg=s*swing; // >0 = forward leg, <0 = trailing push-off leg
+        float hipX=s*5.5f,hipY=-25.5f;
+        float idleFoot=s*stanceW+(s>0?punch*5.5f:-punch*2.5f);
+        float walkFoot=phaseLeg*maxStep;
+        float footX=idleFoot*(1.f-strideAmt)+walkFoot*strideAmt;
+        // Lifted slightly when swinging forward or pushing off, planted cleanly when neutral.
+        float stepLift=phaseLeg>0.f?phaseLeg*6.8f:(-phaseLeg)*2.8f;
+        float jumpTuck=clamp(abs(lift),0.f,1.f)*4.5f;
+        float footY=-4.5f-stepLift-jumpTuck;
+        // Exact 2-bone analytical IK so thigh & shin keep constant length and knee always bends forward (+x).
+        float dx=footX-hipX,dy=footY-hipY;
+        float dist=clamp(std::hypot(dx,dy),5.f,L1+L2-0.35f);
+        float cosA=clamp((L1*L1+dist*dist-L2*L2)/(2.f*L1*dist),-1.f,1.f);
+        float sinA=std::sqrt(max(0.f,1.f-cosA*cosA));
+        float ux=dx/dist,uy=dy/dist;
+        // Perpendicular pointing forward (+x when leg hangs straight down).
+        float px=uy,py=-ux;
+        float kneeX=hipX+(ux*cosA+px*sinA)*L1;
+        float kneeY=hipY+(uy*cosA+py*sinA)*L1;
+        bool back=(idx==0);
+        C legCol=back?shadeCol(pantCol,0.22f):pantCol;
+        limb(hipX,hipY,kneeX,kneeY,11.0f,9.6f,legCol,1.55f,!back);
+        limb(kneeX,kneeY,footX,footY-1.5f,9.2f,7.8f,legCol,1.45f,!back);
+        // Boot pitch angle: flat when planted, heel-up on push-off, slight toe-up on forward swing.
+        float shoeAng=phaseLeg<0.f?(-phaseLeg)*0.42f:-phaseLeg*0.18f;
+        float ca=cos(shoeAng),sa=sin(shoeAng);
+        auto bp=[&](float lx,float ly)->Point{return {footX+lx*ca-ly*sa,footY+lx*sa+ly*ca};};
+        C bCol=back?shadeCol(bootCol,0.22f):bootCol;
+        C bOut=lineInk(bCol);
+        poly(bOut,{bp(-6.8f,3.6f),bp(10.0f,3.6f),bp(11.0f,-.6f),bp(5.6f,-4.4f),bp(-6.0f,-4.0f)});
+        poly(bCol,{bp(-5.4f,1.4f),bp(9.0f,1.4f),bp(9.6f,-.6f),bp(4.8f,-3.1f),bp(-4.6f,-2.7f)});
+        poly(tintCol(f.color,0.22f),{bp(4.0f,1.2f),bp(8.6f,1.2f),bp(9.0f,-.3f),bp(5.6f,-1.5f)});
+        poly(milk,{bp(-5.4f,1.3f),bp(9.1f,1.3f),bp(9.1f,2.9f),bp(-5.4f,2.9f)});
+        {Point a=bp(-4.0f,-2.4f),b=bp(2.8f,-2.3f);line(a.x,a.y,b.x,b.y,1.4f,tintCol(f.color,0.38f));}
     }
     tr.y+=bob*size;
-    tr.x+=size*dir*(build.lean*(.4f+abs(walk)*.5f)+(hurt?-build.fall:0));
-    float bx=-23-punch*5,by=-31+walk*5-lift*10;
+    float dynamicLean=build.lean*(.45f+abs(walk)*.55f)+(punch*4.2f)+(pose?2.f:0.f)+(hurt?-build.fall:0.f);
+    tr.x+=size*dir*dynamicLean;
+    // Articulated back arm with elbow bend.
+    float bx=-24-punch*7,by=-31+walk*5-lift*10;
     if(k==devId){
         bx=-35-punch*4;by=pose?-50:-34-lift*5;
         if(raise>0){bx=-36-7*raise;by-=61*raise;}
     }
     if(k==devId){bx+=gesture*13;by-=gesture*(14+5*sin(phase*7));}
     if(k==1){bx+=gesture*17;by-=gesture*20;}
-    line(-12,-44,bx,by,14,ink);line(-12,-44,bx,by,9,f.shade);disc(bx,by,6,7,sc);
-    disc(0,-36,build.waist,19,f.shade,3);oval(2,-39,build.waist-2,15,f.color);
-    box(-16,-28,32,5,ink);box(0,-28,7,4,gold);
+    float bElbX=(-12.f+bx)*.5f-3.5f,bElbY=(-44.f+by)*.5f+4.f;
+    C backSleeve=shadeCol(f.shade,0.18f);
+    limb(-12,-44,bElbX,bElbY,10.5f,9.2f,backSleeve,1.55f,false);
+    limb(bElbX,bElbY,bx,by,9.f,7.8f,backSleeve,1.5f,false);
+    celDisc(bx,by,5.8f,6.2f,shadeCol(sc,0.1f),1.4f,tintCol(sc,0.45f),0.45f);
+    // Cel-shaded tapered torso with shoulder contour, waist cinch, and neck shadow.
+    C bodyBase=k==devId?0x343649:f.color;
+    C bodyShade=k==devId?0x232538:f.shade;
+    C bodyOut=lineInk(bodyBase);
+    float wTop=build.waist+1.2f,wBot=build.waist-3.2f;
+    poly(bodyOut,{{-wTop-1.6f,-47},{-wTop+4,-53},{wTop-4,-53},{wTop+1.8f,-47},{wBot+1.8f,-24},{-wBot-1.6f,-24}});
+    {
+        C topC=tintCol(bodyBase,0.22f),botC=shadeCol(bodyShade,0.24f);
+        auto p0=vert({-wTop,-47},topC),p1=vert({-wTop+4,-51.5f},tintCol(bodyBase,0.3f));
+        auto p2=vert({wTop-4,-51.5f},topC),p3=vert({wTop,-47},bodyBase);
+        auto p4=vert({wBot,-25.5f},botC),p5=vert({-wBot,-25.5f},shadeCol(botC,0.18f));
+        mesh.push_back(p0);mesh.push_back(p1);mesh.push_back(p2);
+        mesh.push_back(p0);mesh.push_back(p2);mesh.push_back(p3);
+        mesh.push_back(p0);mesh.push_back(p3);mesh.push_back(p4);
+        mesh.push_back(p0);mesh.push_back(p4);mesh.push_back(p5);
+    }
+    // Crisp side cel-shadow fold and soft rim highlight on torso.
+    poly(shadeCol(bodyShade,0.28f),{{-wTop+1,-47},{-wTop+6,-49},{-3,-34},{-wBot+1,-26},{-wBot+5,-26}},120);
+    line(-wTop+5,-49,wTop-6,-49,2.2f,tintCol(bodyBase,0.52f));
+    // Neck + ambient chin drop shadow.
+    box(-6.5f,-54.5f,13.f,5.5f,lineInk(sc));
+    box(-5.f,-54.f,10.f,4.5f,shadeCol(sc,0.22f));
+    // Tailored utility belt with metallic buckle highlight.
+    box(-wBot-1.f,-29.f,2*wBot+2.f,5.2f,lineInk(0x3a2c38));
+    box(-wBot,-28.f,2*wBot,3.4f,0x342838);
+    box(-1.f,-29.f,8.5f,5.2f,lineInk(gold));
+    box(0.f,-28.f,6.5f,3.4f,gold);
+    box(1.f,-27.4f,3.f,1.2f,milk);
     if(k==1||k==2||k==6||k==8){
-        box(-10,-50,5,22,milk);box(9,-50,5,22,milk);box(-16,-35,32,4,gold);
+        box(-10,-50,5,21,milk);box(9,-50,5,21,milk);
+        box(-wBot,-35.5f,2*wBot,4.2f,gold);box(-wBot,-35.5f,2*wBot,1.4f,0xfff3a8);
     } else if(k==3){
-        poly(milk,{{-9,-52},{14,-51},{5,-31}});poly(red,{{4,-49},{9,-35},{4,-30},{1,-36}});
-    } else {box(-12,-43,12,8,milk);box(-10,-41,8,3,red);}
-    if(k==devId){disc(0,-36,18,19,0x252739,3);oval(2,-39,16,15,0x343649);}
+        poly(milk,{{-9,-51.5f},{14,-50.5f},{5,-31}});poly(red,{{4,-49},{9,-35},{4,-30},{1,-36}});
+        line(4,-48,6,-36,1.2f,tintCol(red,0.4f));
+    } else {
+        box(-12,-43,12,8,lineInk(milk));box(-11,-42,10,6,milk);box(-10,-41,8,2.8f,red);
+    }
+    if(k==devId){
+        poly(bodyOut,{{-17,-47},{-12,-51},{13,-51},{17,-47},{15,-27},{-15,-27}});
+        gradOval(2,-39,14.5f,12.5f,0x454962,0x232538);
+        line(-11,-48,11,-48,1.8f,0x73799b);
+    }
     wardrobe::suit(k,look,f.color);
     if(outfit&1){
-        disc(0,-36,17,17,0x243761,2);line(-13,-31,10,-47,5,0x42ebdb);
+        gradOval(0,-36,16.5f,16.f,0x2e4c82,0x1d2d52);line(-13,-31,10,-47,5,0x42ebdb);
         box(-12,-27,25,4,0x42ebdb);
     }
     if(outfit&6){
-        box(-11,-43,23,13,ink);box(-10,-42,21,11,outfit&4?gold:milk);
+        box(-11,-43,23,13,lineInk(ink));box(-10,-42,21,11,outfit&4?gold:milk);
         for(int j=0;j<4;j++)box(-8+4*j,-39,2,5,ink);
     }
-    float reach=pose?8:punch*30;
+    // Articulated front arm with dynamic elbow bend and sleeve cuff.
+    float reach=pose?9:punch*30;
     float hx=24+reach+build.arm,hy=(pose?-56:-36)-punch*6-lift*9-walk*3;
     if(raise>0&&k==devId){hx=35+6*raise;hy=by;}
     if(k==0&&!look.weapon){hx-=gesture*15;hy-=gesture*5;}
     if(k==devId){hx+=gesture*9;hy-=gesture*(13-5*sin(phase*7));}
     if(grip){hx=grip->x+3;hy=grip->y-3;}
-    line(12,-44,hx,hy,16,ink);line(12,-44,hx,hy,11,f.color);
-    line(17,-44,hx,hy,5,f.shade);
+    float fElbX=(12.f+hx)*.48f-2.f,fElbY=(pose?-43.f:(-44.f+hy)*.5f+5.f);
+    limb(12,-44,fElbX,fElbY,11.5f,10.f,bodyBase,1.6f,true);
+    limb(fElbX,fElbY,hx,hy,9.6f,8.2f,bodyBase,1.55f,true);
+    // Subtle sleeve cuff accent at wrist.
+    oval(hx-2,hy+1,4.8f,4.5f,tintCol(bodyShade,0.12f));
     tr.y+=size*(hurt?-4:0);
+    // Flowing multi-strand chibi ponytail behind the head for ponytail characters.
+    C hairTip=mixCol(hair,tintCol(f.color,0.28f),0.45f);
     if(!look.head&&(k==2||k==5||k==7||k==9)){
-        disc(-23,-77,14,17,hair);disc(-29+sin(t*5+walk)*2,-85+sin(t*3)*2,8,10,hair);
-        line(-24,-83,-15,-69,5,gold);
+        float sway=sin(t*4.6f+walk*1.4f)*3.5f;
+        hairLock(-16,-78,-31+sway,-92,-38+sway*1.4f,-73,8.5f,hair,hairTip,1.6f);
+        hairLock(-17,-76,-34+sway,-83,-43+sway*1.6f,-61,7.f,shadeCol(hair,0.12f),hairTip,1.4f);
+        hairLock(-15,-81,-27+sway,-98,-29+sway,-87,5.2f,tintCol(hair,0.16f),hairTip,1.2f);
+        celDisc(-18,-78,5.2f,5.8f,gold,1.4f,milk,0.55f);
     }
     if(k==devId&&!look.head)developerHead(sc,hurt,look,clamp(-walk*6.f-punch*8.f+lift*6.f+(hurt?9.f:0.f),-13.f,13.f),punch,pose);
     else{
-    if(!look.head)disc(-2,-71,24,23,hair,2.5);
-    disc(-22,-64,6,7,sc);
-    disc(2,-68,build.head,21,sc,2.6f);
-    oval(8,-66,17,15,k>=4||look.skin?sc:k==1?0xd38856:k==2?0xffab68:0xffcb92);
+        // Back hair volume (slightly wider and layered, framing the nape & cheeks).
+        if(!look.head){
+            celDisc(-2.5f,-72.5f,25.5f,24.f,shadeCol(hair,0.16f),2.0f,tintCol(hair,0.34f),0.32f);
+            hairLock(-18,-62,-27,-58,-25,-50,4.5f,shadeCol(hair,0.2f),hair,1.2f);
+        }
+        // Contoured ear with inner shadow.
+        celDisc(-21.f,-64.5f,5.6f,6.6f,sc,1.6f);
+        oval(-21.5f,-64.5f,2.6f,3.6f,shadeCol(sc,0.28f));
+        // Anime/chibi contoured head (slightly fuller cheeks tapering toward a cute chin).
+        C faceBase=k>=4||look.skin?sc:k==1?0xd38856:k==2?0xffab68:0xffcb92;
+        C faceOut=lineInk(faceBase);
+        float hw=build.head+.5f;
+        poly(faceOut,{{-hw+1,-71},{-hw+3,-86},{2,-92},{hw-1,-85},{hw+2,-69},{hw-3,-55},{6,-48},{-11,-52},{-hw+2,-60}});
+        gradOval(2.5f,-69.5f,build.head-.4f,21.5f,tintCol(faceBase,0.22f),shadeCol(faceBase,0.16f));
+        // Warm subtle cheek blush for lively anime appeal.
+        oval(-9.5f,-61.5f,5.2f,2.7f,0xff7b88,92);
+        oval(17.5f,-62.f,4.6f,2.4f,0xff7b88,92);
+        // Subtle light shine along top forehead rim.
+        oval(3.f,-84.f,9.5f,2.4f,tintCol(faceBase,0.58f),110);
     }
+    // Bespoke layered hair & iconic headgear for core characters + anime bangs for all 100.
     if(!look.head){
-    if(k==4){
-        for(int j=0;j<5;j++)disc(-17+j*8,-85-(j%2)*4,8,8,ink,1);
-        disc(-20,-70,8,11,f.color);line(-20,-66,-12,-56,3,ink);disc(-9,-56,4,2,pale,1);
-    }
-    if(k==5||k==7){
-        disc(-10,-91,12,10,hair);
-        for(int j=0;j<4;j++)oval(-16+j*9,-84,9,6,hair);
-        line(-22,-81,-11,-94,4,k==5?gold:f.color);disc(-22,-58,3,4,gold,1);
-        if(k==5)poly(gold,{{-18,-87},{-36,-92},{-27,-77}});
-    }
-    if(k==6||k==9){
-        disc(-1,-86,23,12,k==6?red:f.shade);
-        box(k==6?-24:-34,-86,57,7,ink);box(k==6?-22:-32,-85,53,4,f.color);
-        if(k==6){oval(5,-54,16,7,ink);oval(6,-56,8,3,milk);}
-        else for(int j=0;j<3;j++)poly(hair,{{-16.f+j*9,-80},{-9.f+j*9,-74},{-3.f+j*9,-81}});
-    }
-    if(k==8){
-        oval(1,-87,23,8,hair);disc(-20,-74,8,12,red);
-        for(int j=0;j<4;j++)line(1,-89,7+j*4,-99+j,5,hair);
-        oval(7,-58,12,4,hair);
-    }
-    if(k==0){
-        for(int i=0;i<4;i++) poly(hair,{{-23.f+i*10,-81},{-29.f+i*10,-98.f-i%2*4},{-4.f+i*10,-84}});
-        poly(hair,{{-21,-73},{-15,-87},{17,-88},{-3,-82}});
-        oval(5,-54,11,6,hair);oval(7,-56,8,3,milk);
-    }
-    if(k==1){
-        oval(3,-56,19,11,ink);oval(7,-56,10,4,milk);
-        disc(-2,-84,24,15,gold,2.5f);box(-26,-86,50,6,0xf19623);
-        box(-5,-100,9,16,ink);box(-3,-99,5,15,0xffef76);
-        box(-28,-85,59,8,ink);box(-26,-83,55,4,gold);
-    }
-    if(k==2){
-        oval(-13,-80,10,13,hair);
-        disc(-2,-86,23,10,f.color); box(-24,-85,55,7,ink);box(-22,-84,51,4,f.color);
-        envelope(0,-90,10);disc(-23,-60,3,3,gold,1);
-    }
-    if(k==3){
-        poly(ink,{{-22,-70},{-25,-91},{-9,-87},{23,-99},{20,-83},{-13,-80}});
-        line(-10,-85,17,-92,2,pale);
-    }
-    }
-    wardrobe::hat(k,look,hair,sc,f.color);
-    if(k!=devId||look.head){
-    for(int j:{0,1}){
-        float ex=-4+j*19,ey=-69-(pose?2.f:0);
-        if(hurt){
-            line(ex-4,ey-4,ex+4,ey+4,3,ink);line(ex+4,ey-4,ex-4,ey+4,3,ink);
-        } else {
-            if(k==4||k==7)disc(ex,ey,7,7,milk);
-            else if(k==3) {box(ex-9,ey-7,18,14,ink);box(ex-7,ey-5,14,10,milk);}
-            else oval(ex,ey,7,6,milk);
-            if(!calm&&std::fmod(t+k*.51f,3.4f)<.085f)line(ex-6,ey,ex+6,ey,3,ink);
-            else{
-                float lookX=ex+2+glance*2,lookY=ey+gesture*(k==1?3:k%2);
-                oval(lookX,lookY,3,mood==-1?3:5,ink);oval(lookX+1,lookY-2,1.3,1.3,milk);
-                if(mood==-1)line(ex-6,ey-3,ex+6,ey-3,3,sc);
+        if(k==4){
+            for(int j=0;j<5;j++){
+                float rx=-18.f+j*8.5f;
+                hairLock(rx,-86,rx-5,-100-(j%2)*5,rx+7,-76,6.2f,hair,hairTip,1.3f);
             }
-            float tilt=pose||mood==1?-1.f:abs(punch)>.6f||mood==-2?3.4f:mood==-1?0.f:1.9f-gesture;
-            line(ex-7,ey-7+(j?tilt:-tilt),ex+6,ey-7+(j?-tilt:tilt),3,ink);
+            celDisc(-20,-70,8,11,f.color,1.8f,milk,0.4f);line(-20,-66,-12,-56,2.8f,lineInk(f.color));celDisc(-9,-56,4,2.3f,pale,1.2f);
+        }
+        if(k==5||k==7){
+            celDisc(-11,-92,11.5f,9.5f,hair,1.7f,tintCol(hair,0.45f),0.4f);
+            for(int j=0;j<4;j++){
+                float rx=-16.f+j*9.f;
+                hairLock(rx,-87,rx+4,-82,rx+9,-72,5.6f,hair,hairTip,1.3f);
+            }
+            line(-22,-81,-11,-94,4,k==5?gold:f.color);celDisc(-22,-58,3,4,gold,1.2f);
+            if(k==5)poly(gold,{{-18,-87},{-36,-92},{-27,-77}});
+        }
+        if(k==6||k==9){
+            celDisc(-1,-86.5f,23.f,11.5f,k==6?red:f.shade,1.8f,milk,0.3f);
+            box(k==6?-24:-34,-86.5f,57,6.5f,lineInk(f.color));box(k==6?-22:-32,-85.2f,53,3.8f,f.color);
+            box(k==6?-20:-30,-85.2f,48,1.3f,tintCol(f.color,0.48f));
+            if(k==6){oval(5,-54,15,6.8f,lineInk(ink));oval(6,-56,8,3,milk);}
+            else for(int j=0;j<3;j++)hairLock(-16.f+j*9,-81,-12.f+j*9,-74,-7.f+j*9,-68,4.6f,hair,hairTip,1.1f);
+        }
+        if(k==8){
+            gradOval(1,-87,23,8.5f,tintCol(hair,0.28f),shadeCol(hair,0.25f));
+            celDisc(-20,-74,7.5f,11.5f,red,1.6f);
+            for(int j=0;j<4;j++)hairLock(-3+j*3,-89,6+j*4,-103+j,14+j*4,-93+j,4.2f,hair,tintCol(hair,0.42f),1.2f);
+            oval(7,-58,11.5f,3.6f,shadeCol(hair,0.12f));
+        }
+        if(k==0){
+            // Klaus: expressive spiky anime locks with warm chestnut highlights.
+            hairLock(-18,-82,-32,-98,-26,-106,6.8f,hair,hairTip,1.5f);
+            hairLock(-10,-85,-16,-104,-2,-107,7.2f,tintCol(hair,0.14f),hairTip,1.5f);
+            hairLock(2,-86,10,-106,24,-101,6.8f,hair,hairTip,1.5f);
+            hairLock(12,-83,24,-96,29,-84,5.8f,shadeCol(hair,0.1f),hairTip,1.4f);
+            hairLock(-16,-84,-6,-76,6,-73,5.6f,tintCol(hair,0.18f),hair,1.2f);
+            hairLock(4,-86,14,-77,22,-71,5.0f,hair,hairTip,1.2f);
+            // Glossy anime hair halo highlight.
+            oval(1,-87,13,2.4f,tintCol(hair,0.62f),145);
+            // Styled beard / stubble.
+            gradOval(5.5f,-54.f,10.5f,5.6f,hair,shadeCol(hair,0.28f));oval(7,-56.2f,8,2.8f,milk);
+        }
+        if(k==1){
+            // Torsten: polished beard + detailed glossy safety hard hat.
+            gradOval(4,-55.5f,17.5f,10.5f,shadeCol(0x282538,0.1f),0x181628);oval(7,-56,9.5f,3.6f,milk);
+            celDisc(-2,-84.5f,24.5f,15.5f,gold,2.0f,0xfff7c2,0.52f);
+            box(-26,-86,50,5.8f,0xe58a1c);
+            box(-5,-100.5f,9.5f,16.5f,lineInk(gold));box(-3,-99.2f,5.5f,14.8f,0xfff08a);
+            box(-28,-85.2f,59,7.6f,lineInk(gold));box(-26,-83.6f,55,4.2f,gold);
+            box(-24,-83.6f,48,1.5f,0xfff8c7);
+        }
+        if(k==2){
+            hairLock(-17,-84,-24,-74,-22,-62,6.2f,hair,hairTip,1.4f);
+            hairLock(-9,-85,-2,-75,6,-71,5.6f,tintCol(hair,0.2f),hairTip,1.2f);
+            celDisc(-2,-86.5f,23.5f,10.2f,f.color,1.8f,milk,0.35f);
+            box(-24,-85.2f,55,6.8f,lineInk(f.color));box(-22,-84.f,51,3.8f,f.color);
+            box(-20,-84.f,45,1.4f,tintCol(f.color,0.55f));
+            envelope(0,-90.5f,10);celDisc(-23,-60,3,3,gold,1.2f);
+        }
+        if(k==3){
+            hairLock(-20,-74,-28,-94,-6,-98,7.4f,ink,tintCol(f.color,0.25f),1.4f);
+            hairLock(-6,-86,10,-102,26,-91,7.2f,ink,tintCol(f.color,0.25f),1.4f);
+            line(-10,-86,17,-92,2.2f,pale);
+        }
+        // Procedural anime front bangs & glossy halo for all remaining characters (11..99).
+        if(k>=11){
+            float leanBang=(k%3-1)*4.f;
+            hairLock(-17,-82,-12+leanBang,-74,-9+leanBang,-67,4.8f,hair,hairTip,1.2f);
+            hairLock(-6,-86,-1+leanBang,-78,4+leanBang,-72,5.0f,tintCol(hair,0.16f),hairTip,1.2f);
+            hairLock(6,-86,11+leanBang,-77,17+leanBang,-71,4.8f,hair,hairTip,1.2f);
+            oval(1,-87,11.5f,2.0f,tintCol(hair,0.56f),120);
         }
     }
-    if(k==3){line(-23,-72,-10,-70,3,ink);box(4,-71,4,3,ink);}
-    if(hurt) oval(6,-55,5,6,ink);
-    else if(abs(punch)>.86f&&!pose){oval(7,-55,5,4,ink);oval(7,-53,3,1,red);}
-    else if(pose){oval(6,-55,8,4,ink);line(1,-56,11,-56,3,milk);}
-    else if(mood==-1)oval(6,-55,4,4,ink);
-    else if(mood==-2){line(1,-54,5,-57,2,ink);line(5,-57,13,-56,2,ink);}
-    else if(mood==1){line(0,-57,7,-54,3,ink);line(7,-54,15,-58,3,ink);}
-    else if(k==2||k==3||k>=4) {line(1,-55,13,-57,3,ink);line(12,-56,15,-59,2,ink);}
-    if(!look.beard&&!look.head&&(k==0||k==1)) {oval(2,-60,7,3,hair);oval(13,-60,7,3,hair);}
+    wardrobe::hat(k,look,hair,sc,f.color);
+    // Expressive multi-layered anime eyes, brows, nose & mouths.
+    if(k!=devId||look.head){
+        C irisTop=mixCol(f.color,0x2b3655,0.25f);
+        C irisBot=tintCol(f.color,0.38f);
+        if(k==0)irisTop=0x4a2a24,irisBot=0xd17e45;
+        else if(k==1)irisTop=0x1e4a70,irisBot=0x5ec6f0;
+        for(int j:{0,1}){
+            float ex=-4.f+j*19.f,ey=-69.5f-(pose?1.8f:0.f);
+            if(hurt){
+                line(ex-5,ey-4.5f,ex+5,ey+4.5f,3.2f,lineInk(ink));line(ex+5,ey-4.5f,ex-5,ey+4.5f,3.2f,lineInk(ink));
+                line(ex-4,ey-3.5f,ex+4,ey+3.5f,1.6f,milk);
+            } else {
+                // Soft eyelid/sclera base.
+                if(k==3){
+                    box(ex-9,ey-7,18,14,lineInk(ink));box(ex-7,ey-5.5f,14,10.5f,milk);
+                } else {
+                    gradOval(ex,ey,7.6f,6.8f,0xe5e9f4,milk);
+                }
+                if(!calm&&std::fmod(t+k*.51f,3.4f)<.085f){
+                    line(ex-6.5f,ey+1,ex+6.5f,ey+1,2.6f,lineInk(ink));
+                    line(ex-6.f,ey-.5f,ex-8.5f,ey-2.5f,1.8f,lineInk(ink));
+                } else {
+                    float lookX=ex+1.6f+glance*1.8f,lookY=ey+.4f+gesture*(k==1?2.2f:k%2*.8f);
+                    // Gradient anime iris + dark pupil + double crisp specular highlights.
+                    gradOval(lookX,lookY,4.2f,mood==-1?3.6f:5.4f,irisTop,irisBot);
+                    oval(lookX,lookY,2.1f,mood==-1?1.8f:2.8f,0x161224);
+                    oval(lookX-1.4f,lookY-2.1f,1.7f,1.6f,milk);
+                    oval(lookX+1.4f,lookY+1.9f,0.9f,0.9f,milk,220);
+                    if(mood==-1)line(ex-6.5f,ey-3,ex+6.5f,ey-3,2.8f,sc);
+                }
+                // Bold tapered upper anime eyelash arch (with outer wing flick).
+                line(ex-7.2f,ey-5.f,ex+6.8f,ey-5.8f,2.6f,lineInk(hair));
+                line(ex+(j?6.8f:-7.2f),ey-5.4f,ex+(j?9.4f:-9.4f),ey-7.4f,2.0f,lineInk(hair));
+                // Expressive angled eyebrows.
+                float tilt=pose||mood==1?-1.2f:abs(punch)>.6f||mood==-2?3.6f:mood==-1?0.f:2.1f-gesture;
+                line(ex-7.2f,ey-8.5f+(j?tilt:-tilt),ex+6.2f,ey-8.5f+(j?-tilt:tilt),2.8f,lineInk(hair));
+            }
+        }
+        if(k==3){line(-23,-72,-10,-70,2.8f,lineInk(ink));box(4,-71,4,3,lineInk(ink));}
+        // Refined anime mouths.
+        if(hurt){
+            oval(6,-55,5.2f,5.8f,lineInk(red));oval(6,-54,3.4f,3.6f,0xc93b4b);oval(6,-52,2.4f,1.4f,0xff929e);
+        } else if(abs(punch)>.86f&&!pose){
+            poly(lineInk(ink),{{1,-58},{13,-58},{11,-52},{3,-52}});
+            box(2.5f,-57.5f,9.f,2.f,milk);oval(7,-53.5f,3.2f,1.4f,0xff6b7a);
+        } else if(pose){
+            poly(lineInk(ink),{{-1,-57},{14,-58},{12,-51.5f},{1,-52}});
+            line(1,-56.2f,12,-56.5f,2.4f,milk);oval(6.5f,-53,3.5f,1.2f,0xff7080);
+        } else if(mood==-1){
+            oval(6,-55,3.8f,3.8f,lineInk(ink));
+        } else if(mood==-2){
+            line(1,-54,5,-57,2.2f,lineInk(ink));line(5,-57,13,-56,2.2f,lineInk(ink));
+        } else if(mood==1){
+            line(0,-57,7,-53.5f,2.6f,lineInk(ink));line(7,-53.5f,15,-58,2.6f,lineInk(ink));
+        } else {
+            line(1,-55.2f,12.5f,-56.5f,2.4f,lineInk(ink));line(12,-56.2f,15.5f,-59.2f,2.0f,lineInk(ink));
+        }
+        if(!look.beard&&!look.head&&(k==0||k==1)){
+            hairLock(2,-60,-4,-59,-8,-56,2.6f,hair,shadeCol(hair,0.2f),0.9f);
+            hairLock(13,-60,18,-59,22,-56,2.6f,hair,shadeCol(hair,0.2f),0.9f);
+        }
     }
     wardrobe::extras(k,look,f.color);
+    // Expressive anime stress/hurt ticks & sleek sprint air streaks.
     if(hurt){
         float drift=sin(t*5+k);
-        oval(-26,-67+5*drift,3.8,5.6,0x6eedff);
-        line(-28,-83,-34,-88+4*drift,3,gold);line(-30,-76,-39,-78,3,gold);
-    }else if(k>=48&&abs(walk)>.6f){
+        gradOval(-27,-67+5*drift,3.6f,5.6f,0xaef6ff,0x49c9ff);
+        line(-28,-84,-36,-90+4*drift,2.6f,gold);line(-30,-77,-40,-79,2.6f,gold);
+        line(-25,-89,-31,-96+3*drift,2.4f,red);
+    } else if(k>=48&&abs(walk)>.6f){
         float u=std::fmod(t*3.f+.1f*k,1.f);
         oval(-24-11*u,-70+13*u,3,4,0x81dffa,int(220*(1-u)));
     }
     int gear=look.weapon?look.weapon-1:k;
     if(k==1&&gesture>.01f){
-        disc(bx+1,by,6,6,gold,2);line(bx+1,by,bx+1,by-4,2,ink);line(bx+1,by,bx+4,by+2,2,ink);
+        celDisc(bx+1,by,6,6,gold,1.6f,milk,0.5f);line(bx+1,by,bx+1,by-4,2,ink);line(bx+1,by,bx+4,by+2,2,ink);
     }
     if(gear==devId&&!grip){
         if(!away&&gesture>.01f)for(int j=0;j<14;j++){
@@ -561,11 +735,15 @@ void actor(int k,float x,float y,float size,int dir,float walk,float punch,float
         if(!away){
             pcMouse(bx-1,by-7,0xff426d,true);pcMouse(hx+5,hy-6,0x37ffe2,true);
         }
-        disc(bx+4,by+3,5,5,sc);
+        celDisc(bx+4,by+3,5,5,sc,1.4f);
     }else if(!grip)tool(gear,hx+4,hy-2,pose?.42f:.28f+punch*1.32f);
-    if(k!=devId)oval(7,-63,4,3,sc);
-    disc(hx-3,hy+3,6,6,sc);
-    line(hx-5,hy+2,hx-1,hy+2,1.5,ink);
+    // Crisp small anime nose shadow wedge.
+    if(k!=devId){
+        poly(shadeCol(sc,0.28f),{{6.2f,-63.2f},{9.2f,-61.2f},{6.0f,-60.8f}});
+    }
+    // Sculpted front fist / hand with highlight.
+    celDisc(hx-2.5f,hy+2.5f,6.2f,6.0f,sc,1.5f,tintCol(sc,0.5f),0.45f);
+    line(hx-5,hy+1.5f,hx-1,hy+1.5f,1.4f,lineInk(sc));
     tr=old;
 }
 #else

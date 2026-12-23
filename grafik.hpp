@@ -72,6 +72,93 @@ void star(float x,float y,float size,C c,int n=10,float angle=0){
             {x+size*cos(m),y+size*sin(m)},{x+size*cos(b)*.5f,y+size*sin(b)*.5f}});
     }
 }
+// Color blending & cel-shading helpers (used by the upgraded character rig).
+inline C mixCol(C a,C b,float t){
+    t=clamp(t,0.f,1.f);
+    int r1=int(a>>16&255),g1=int(a>>8&255),b1=int(a&255);
+    int r2=int(b>>16&255),g2=int(b>>8&255),b2=int(b&255);
+    return (unsigned(r1+(r2-r1)*t)<<16)|(unsigned(g1+(g2-g1)*t)<<8)|unsigned(b1+(b2-b1)*t);
+}
+inline C shadeCol(C c,float amt=0.32f,C shadow=0x261a38){return mixCol(c,shadow,amt);}
+inline C tintCol(C c,float amt=0.30f,C light=0xfff6e8){return mixCol(c,light,amt);}
+inline C lineInk(C c){return shadeCol(c,0.72f,0x1f142b);}
+// Vertical gradient oval (lit top -> shaded bottom) for smooth anime/chibi shading.
+void gradOval(float x,float y,float w,float h,C topC,C botC,int alpha=255){
+    int n=clamp(int((w+h)*tr.s*0.58f),12,48);
+    C midC=mixCol(topC,botC,0.52f);
+    auto center=vert({x,y},midC,alpha);
+    auto ptCol=[&](float sy){return mixCol(topC,botC,clamp((sy+1.f)*.5f,0.f,1.f));};
+    auto last=vert({x+w,y},ptCol(0.f),alpha);
+    float da=tau/n;
+    for(int j=1;j<=n;j++){
+        float a=j*da,ca=cos(a),sa=sin(a);
+        auto v=vert({x+w*ca,y+h*sa},ptCol(sa),alpha);
+        mesh.push_back(center);mesh.push_back(last);mesh.push_back(v);last=v;
+    }
+}
+void celDisc(float x,float y,float w,float h,C base,float edge=1.7f,C rimCol=0,float rimAlpha=0){
+    C out=lineInk(base);
+    oval(x,y,w+edge,h+edge,out);
+    gradOval(x,y,w,h,tintCol(base,0.22f),shadeCol(base,0.26f));
+    if(rimAlpha>0){
+        oval(x-w*.16f,y-h*.22f,w*.56f,h*.36f,rimCol,int(clamp(rimAlpha,0.f,1.f)*255.f));
+    }
+}
+// Articulated rounded limb segment (capsule) with outline, cel-shade, and optional highlight.
+void limb(float x,float y,float X,float Y,float w0,float w1,C base,float edge=1.7f,bool highlight=true){
+    float len=std::hypot(X-x,Y-y);
+    if(len<0.01f)return;
+    float nx=(Y-y)/len,ny=(x-X)/len;
+    C out=lineInk(base),hi=tintCol(base,0.26f),lo=shadeCol(base,0.34f);
+    float e0=w0*.5f+edge,e1=w1*.5f+edge;
+    poly(out,{{x+nx*e0,y+ny*e0},{X+nx*e1,Y+ny*e1},{X-nx*e1,Y-ny*e1},{x-nx*e0,y-ny*e0}});
+    oval(x,y,e0,e0,out);oval(X,Y,e1,e1,out);
+    float r0=w0*.5f,r1=w1*.5f;
+    auto v0=vert({x+nx*r0,y+ny*r0},hi),v1=vert({X+nx*r1,Y+ny*r1},hi);
+    auto v2=vert({X-nx*r1,Y-ny*r1},lo),v3=vert({x-nx*r0,y-ny*r0},lo);
+    mesh.push_back(v0);mesh.push_back(v1);mesh.push_back(v2);
+    mesh.push_back(v0);mesh.push_back(v2);mesh.push_back(v3);
+    gradOval(x,y,r0,r0,hi,lo);gradOval(X,Y,r1,r1,hi,lo);
+    if(highlight){
+        float hw0=r0*.38f,hw1=r1*.32f;
+        poly(tintCol(base,0.52f),{{x+nx*r0*.68f,y+ny*r0*.68f},{X+nx*r1*.68f,Y+ny*r1*.68f},
+            {X+nx*(r1*.68f-hw1),Y+ny*(r1*.68f-hw1)},{x+nx*(r0*.68f-hw0),y+ny*(r0*.68f-hw0)}},145);
+    }
+}
+// Curved tapered hair lock from root (x0,y0) through curve bias (cx,cy) to sharp tip (x1,y1).
+void hairLock(float x0,float y0,float cx,float cy,float x1,float y1,float width,C base,C tip,float edge=1.4f,int segs=6){
+    C out=shadeCol(base,0.72f,0x1c1229);
+    auto eval=[&](float u)->Point{
+        float v=1.f-u;
+        return {v*v*x0+2*v*u*cx+u*u*x1,v*v*y0+2*v*u*cy+u*u*y1};
+    };
+    for(int pass=0;pass<2;pass++){
+        float pad=pass==0?edge:0.f;
+        Point prev=eval(0.f);
+        float pw=width*(1.f)+pad;
+        for(int j=1;j<=segs;j++){
+            float u=float(j)/segs,pu=float(j-1)/segs;
+            Point cur=eval(u);
+            float w=width*(1.f-u*u)+pad*(1.f-u*.75f);
+            float dx=cur.x-prev.x,dy=cur.y-prev.y,len=std::hypot(dx,dy);
+            if(len<0.01f)continue;
+            float nx=-dy/len,ny=dx/len;
+            if(pass==0){
+                poly(out,{{prev.x+nx*pw,prev.y+ny*pw},{cur.x+nx*w,cur.y+ny*w},
+                    {cur.x-nx*w,cur.y-ny*w},{prev.x-nx*pw,prev.y-ny*pw}});
+            }else{
+                C c0=mixCol(base,tip,pu),c1=mixCol(base,tip,u);
+                auto a=vert({prev.x+nx*pw,prev.y+ny*pw},tintCol(c0,0.2f));
+                auto b=vert({cur.x+nx*w,cur.y+ny*w},tintCol(c1,0.18f));
+                auto c=vert({cur.x-nx*w,cur.y-ny*w},shadeCol(c1,0.28f));
+                auto d=vert({prev.x-nx*pw,prev.y-ny*pw},shadeCol(c0,0.28f));
+                mesh.push_back(a);mesh.push_back(b);mesh.push_back(c);
+                mesh.push_back(a);mesh.push_back(c);mesh.push_back(d);
+            }
+            prev=cur;pw=w;
+        }
+    }
+}
 // Rasterize local Windows fonts once. Tint the resulting masks in SDL.
 struct Glyph { SDL_Texture* tex; int w,h; };
 std::unordered_map<string,Glyph> cache;
