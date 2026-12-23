@@ -88,8 +88,13 @@ int roomProof(const string& job,std::ostream& out){
                 }
                 if(checked&&signal("TribuneA-Ton")&&signal("TribuneB-Ton")&&members.prepared[1]&&members.votes[1]==arenaCount-1&&members.rtt[1]){
                     if(slot[1]!=castSize-1||!startAllowed()||!listed)return 53;
-                    online::show();online::mouse(450,638);
+                    online::show();online::mouse(210,638); // First tile, before F7 / TV
                     if(pane!=Pane::Roster)return 75;
+                    int previous=slot[0];
+                    online::mouse(320,249);
+                    if(slot[0]!=(previous+1)%castSize||slot[1]!=castSize-1)return 110;
+                    online::key(SDLK_Z);
+                    if(slot[0]!=previous)return 111;
                     online::mouse(980,540);if(opt.stage!=arenaCount-1)return 54;
                     if(!roomPicture("Raum.png"))return 76;
                     extrasKey(SDLK_ESCAPE);online::key(SDLK_ESCAPE);if(panel)return 77;
@@ -144,7 +149,13 @@ int roomProof(const string& job,std::ostream& out){
             }
             if(guest&&!sent&&signal("Bereit")){
                 if(seat!=1)return 58;
-                selectRole(castSize-1);extras();extrasKey(SDLK_Q);extrasKey(SDLK_R);
+                selectRole(0);extras();
+                online::mouse(390,249);
+                if(slot[seat]!=castSize-1)return 112;
+                online::key(SDLK_X);
+                if(slot[seat]!=0)return 113;
+                online::key(SDLK_Z);
+                extrasKey(SDLK_Q);extrasKey(SDLK_R);
                 extrasKey(SDLK_DOWN);
                 if(voice::players[0].gain!=90)return 59;
                 extrasKey(SDLK_S);

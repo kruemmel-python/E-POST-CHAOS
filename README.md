@@ -13,15 +13,17 @@
 
 Mit **KR Virtual Network 2.0** findet ihr Mitspieler über eine gemeinsame Raumliste. Ihr könnt euch zum Kampf verabreden, bei der Dauer-WM zusehen oder gemeinsam entscheiden, ob die nächste Investition in Personal, Maschinen oder Kaffee fließt.
 
+**Figur im Multiplayer wählen** · Öffne vor dem Kampf **Raum & Team**. Mit **Z** und **X** blätterst du durch die Figuren. Du kannst auch direkt auf die Pfeile neben deiner eigenen Figur klicken. Host und Gäste wählen unabhängig voneinander. Als Gast meldest du dich nach einem Wechsel mit **R** erneut bereit.
+
 **Aktualisierte Spielfiguren** · Die Figuren bewegen Knie und Füße beim Laufen jetzt abgestimmt auf den Schritt. Schatten unter den Schuhen machen den Kontakt zur Plattform deutlicher. Die Änderungen sind in den Paketen für Windows, Linux mit Wine und im KR-Quellcode enthalten.
 
 ### Downloads für 2.1.0
 
 | Download | Größe in Byte |
 |---|---:|
-| [Spiel für Windows x64 · alle 20 Handbücher](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.1.0/EPostChaos-2.1.0-Windows-x64.zip) | 1.099.311.621 |
-| [Spiel für Linux x64 mit Wine · experimentell](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.1.0/EPostChaos-2.1.0-Linux-x64-Wine.tar.gz) | 100.121.910 |
-| [Developer-ZIP · bereinigtes KR-Projekt](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.1.0/EPostChaos-2.1.0-Developer.zip) | 85.383.486 |
+| [Spiel für Windows x64 · alle 20 Handbücher](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.1.0/EPostChaos-2.1.0-Windows-x64.zip) | 1.099.312.363 |
+| [Spiel für Linux x64 mit Wine · experimentell](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.1.0/EPostChaos-2.1.0-Linux-x64-Wine.tar.gz) | 100.122.844 |
+| [Developer-ZIP · bereinigtes KR-Projekt](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.1.0/EPostChaos-2.1.0-Developer.zip) | 85.382.576 |
 | [KRVN 2.0 · Server für Windows x64](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.1.0/KRVN-2.0-Windows-x64.zip) | 11.488.867 |
 | [KRVN 2.0 · nativer Server für Linux x64](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.1.0/KRVN-2.0-Linux-x64.zip) | 12.724.420 |
 | [Prüfberichte und Aufnahmen](https://github.com/kruemmel-python/E-POST-CHAOS/releases/download/v2.1.0/EPostChaos-2.1.0-Pruefberichte.zip) | 355.591 |
@@ -390,11 +392,11 @@ Unter <kbd>F7</kbd> → **Forschung** stellt Ralf [TATARUS](https://github.com/K
 
 | Dateisprache | Dateien | Bytes | Anteil | Zeilen | Funktionen |
 |---|---:|---:|---:|---:|---:|
-| C++ | 374 | 4265509 | 86,6552 % | 88130 | 3179 |
-| Python | 70 | 425342 | 8,6410 % | 7438 | 281 |
-| PowerShell | 42 | 124816 | 2,5357 % | 2249 | 18 |
-| Go | 19 | 95824 | 1,9467 % | 4024 | 130 |
-| KR | 3 | 5039 | 0,1024 % | 148 | 10 |
+| C++ | 374 | 4267024 | 86,6593 % | 88168 | 3180 |
+| Python | 70 | 425342 | 8,6383 % | 7438 | 281 |
+| PowerShell | 42 | 124816 | 2,5349 % | 2249 | 18 |
+| Go | 19 | 95824 | 1,9461 % | 4024 | 130 |
+| KR | 3 | 5039 | 0,1023 % | 148 | 10 |
 | Shell | 5 | 3599 | 0,0731 % | 91 | 0 |
 | Rust | 1 | 968 | 0,0197 % | 29 | 4 |
 | C | 1 | 659 | 0,0134 % | 16 | 0 |

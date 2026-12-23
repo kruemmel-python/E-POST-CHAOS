@@ -89,6 +89,10 @@ void manage(int target){
     }
     message="Der Platz ist nicht online.";
 }
+bool canPickInRoster(){
+    return scene==Lobby&&inRoom()&&!viewer&&!large&&!gross::active()&&
+        (host()||(state==Guest&&server.player()&&seat>0&&seat<4));
+}
 void rosterKey(SDL_Keycode k){
     bool voting=scene==Lobby&&!viewer&&!gross::active()&&myVoiceId()<4;
     int me=myVoiceId();
@@ -98,6 +102,15 @@ void rosterKey(SDL_Keycode k){
     if(k==SDLK_M){localReport();return;}
     if(host()&&(k==SDLK_B||k==SDLK_7||k==SDLK_8)){manage(k==SDLK_B?member:k==SDLK_7?4:5);return;}
     if(viewer)return;
+    if((k==SDLK_Z||k==SDLK_X)&&canPickInRoster()){
+        int next=(slot[me]+castSize+(k==SDLK_Z?-1:1))%castSize;
+        if(host())slot[0]=next;
+        else{
+            selectRole(next);
+            members.prepared[me]=false;
+        }
+        return;
+    }
     if(k==SDLK_UP||k==SDLK_DOWN){
         if(!connected(member)||member==me){message="Zum Regeln einen anderen verbundenen Platz wählen";return;}
         voice::players[member].adjust(k==SDLK_UP?10:-10);message.clear();return;
@@ -196,6 +209,13 @@ void drawRoster(){
         string audio=viewer||!here?"—":!voice::enabled?"Chat aus":me?(talking?"Du sendest":"Du"):voiceIn.silenced?"Stumm":
             string(talking?"Spricht   ":"Stimme   ")+to_string(voiceIn.gain)+" %";
         label(audio,x+133,y+223,18,talking?0x45efcb:milk,1);
+        if(me&&canPickInRoster()){
+            for(int offset:{8,214}){
+                box(x+offset,y+42,44,44,ink);
+                label(offset==8?"←":"→",x+offset+22,y+64,29,gold,1);
+            }
+            label("Z / X    "+language::translate("Figur wählen"),x+133,y+251,17,gold,1,0,248,false);
+        }
         if(here&&!viewer&&!me){
             box(x+28,y+249,210,6,ink);
             if(!voiceIn.silenced)box(x+28,y+249,2.1f*voiceIn.gain,6,talking?0x45efcb:pale);
@@ -230,7 +250,14 @@ void extrasMouse(float x,float y){
         }
         if(y>=606&&y<647)directoryKey(col3==0?SDLK_F:col3==1?(inBook?SDLK_DELETE:SDLK_N):SDLK_RETURN);
     }else{
-        if(y>=181&&y<465){member=col4;confirmKick=-1;return;}
+        if(y>=181&&y<465){
+            int dx=int(x)-83-280*col4;
+            if(canPickInRoster()&&col4==myVoiceId()&&y>=227&&y<271&&
+               ((dx>=8&&dx<52)||(dx>=214&&dx<258))){
+                rosterKey(dx<52?SDLK_Z:SDLK_X);return;
+            }
+            member=col4;confirmKick=-1;return;
+        }
         if(y>=524&&y<565&&(!viewer&&(host()||col4!=3))){
             const SDL_Keycode pick[]={SDLK_Q,SDLK_TAB,SDLK_R,SDLK_RETURN};rosterKey(pick[col4]);
         }
