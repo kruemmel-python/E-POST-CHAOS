@@ -1,30 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="344" font-family="monospace" font-size="15">
 <rect width="100%" height="100%" fill="#14182b" rx="10"/>
 <text x="16" y="32" fill="white">C++</text>
-<rect x="142" y="16" width="381.0954" height="18" fill="#52e5cf"/>
-<text x="700" y="32" text-anchor="end" fill="#52e5cf">86,6126 %</text>
+<rect x="142" y="16" width="381.2830" height="18" fill="#52e5cf"/>
+<text x="700" y="32" text-anchor="end" fill="#52e5cf">86,6552 %</text>
 <text x="16" y="68" fill="white">Python</text>
-<rect x="142" y="52" width="38.1417" height="18" fill="#52e5cf"/>
-<text x="700" y="68" text-anchor="end" fill="#52e5cf">8,6686 %</text>
+<rect x="142" y="52" width="38.0202" height="18" fill="#52e5cf"/>
+<text x="700" y="68" text-anchor="end" fill="#52e5cf">8,6410 %</text>
 <text x="16" y="104" fill="white">PowerShell</text>
-<rect x="142" y="88" width="11.1926" height="18" fill="#52e5cf"/>
-<text x="700" y="104" text-anchor="end" fill="#52e5cf">2,5438 %</text>
+<rect x="142" y="88" width="11.1570" height="18" fill="#52e5cf"/>
+<text x="700" y="104" text-anchor="end" fill="#52e5cf">2,5357 %</text>
 <text x="16" y="140" fill="white">Go</text>
-<rect x="142" y="124" width="8.5928" height="18" fill="#52e5cf"/>
-<text x="700" y="140" text-anchor="end" fill="#52e5cf">1,9529 %</text>
+<rect x="142" y="124" width="8.5655" height="18" fill="#52e5cf"/>
+<text x="700" y="140" text-anchor="end" fill="#52e5cf">1,9467 %</text>
 <text x="16" y="176" fill="white">KR</text>
-<rect x="142" y="160" width="0.4519" height="18" fill="#ffda24"/>
-<text x="700" y="176" text-anchor="end" fill="#ffda24">0,1027 %</text>
+<rect x="142" y="160" width="0.4504" height="18" fill="#ffda24"/>
+<text x="700" y="176" text-anchor="end" fill="#ffda24">0,1024 %</text>
 <text x="16" y="212" fill="white">Shell</text>
-<rect x="142" y="196" width="0.3227" height="18" fill="#52e5cf"/>
-<text x="700" y="212" text-anchor="end" fill="#52e5cf">0,0733 %</text>
+<rect x="142" y="196" width="0.3217" height="18" fill="#52e5cf"/>
+<text x="700" y="212" text-anchor="end" fill="#52e5cf">0,0731 %</text>
 <text x="16" y="248" fill="white">Rust</text>
-<rect x="142" y="232" width="0.0868" height="18" fill="#52e5cf"/>
+<rect x="142" y="232" width="0.0865" height="18" fill="#52e5cf"/>
 <text x="700" y="248" text-anchor="end" fill="#52e5cf">0,0197 %</text>
 <text x="16" y="284" fill="white">C</text>
-<rect x="142" y="268" width="0.0591" height="18" fill="#52e5cf"/>
+<rect x="142" y="268" width="0.0589" height="18" fill="#52e5cf"/>
 <text x="700" y="284" text-anchor="end" fill="#52e5cf">0,0134 %</text>
 <text x="16" y="320" fill="white">Java</text>
-<rect x="142" y="304" width="0.0569" height="18" fill="#52e5cf"/>
+<rect x="142" y="304" width="0.0568" height="18" fill="#52e5cf"/>
 <text x="700" y="320" text-anchor="end" fill="#52e5cf">0,0129 %</text>
 </svg>
